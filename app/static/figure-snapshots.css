@@ -1,0 +1,11 @@
+#figures ul{list-style:none;margin:0;padding:0}
+#figures li{border-top:1px solid var(--border);padding:8px 0;overflow-wrap:anywhere}
+#figures summary{min-height:var(--touch);padding-block:.7rem}
+#figures summary span{display:block;font-weight:400;color:var(--muted)}
+#figures .figures-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 20px}
+#figures .figures-bar,#figures .figures-ask{display:flex;flex-wrap:wrap;gap:8px}
+#figures .figures-ask{border-left:4px solid var(--accent);padding-left:12px;margin:12px 0}
+#figures .figures-ask p{flex-basis:100%;margin:0}
+#figures button{min-height:var(--touch)}
+@media(max-width:640px){#figures .figures-grid{grid-template-columns:minmax(0,1fr)}}
+#figures-board h3{margin-top:28px}

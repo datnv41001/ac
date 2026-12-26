@@ -24,14 +24,14 @@ function createBillingDesk(api) {
   const by = id => document.getElementById(id);
   const section = by('billing-desk'), catalogue = by('billing-plans'), card = by('billing-subscription'), notice = by('billing-notice'),
         block = by('billing-invoices'), previewBox = by('billing-preview'), creditBox = by('billing-credits'),
-        payBox = by('billing-payments'), refundBox = by('billing-refunds'), dunBox = by('billing-dunning');
+        payBox = by('billing-payments'), refundBox = by('billing-refunds'), dunBox = by('billing-dunning'), callBox = by('billing-callbacks');
   const periodStates = {open:'đang mở',past:'đã qua',closed:'đã đóng'}, invoiceStates = {draft:'nháp',open:'đã phát hành',paid:'đã trả',void:'đã vô hiệu'};
   const creditKinds = {grant:'Cấp',use:'Dùng',expire:'Hết hạn'};
   const paymentStates = {succeeded:'Thành công',failed:'Thất bại',pending:'Đang chờ'};
   const refundStates = {requested:'đã yêu cầu',approved:'đã duyệt',rejected:'đã từ chối',recorded:'đã ghi'};
   const deciders = ['admin','owner'], granters = ['editor','admin','owner'], readers = ['viewer','admin','owner'];
   let tenant='', role='', user='', plans=[], row=null, papers=null, ledger=null, pays=null, schedule=null, epoch=0, focus=null,
-        draft=null, rateDraft=null, creditDraft=null, payDraft=null, refundDraft=null;
+        draft=null, rateDraft=null, creditDraft=null, payDraft=null, refundDraft=null, calls=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/billing';
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
@@ -74,6 +74,9 @@ function createBillingDesk(api) {
     return el;
   }
 
+  /* The callbacks of the payment provider are drawn by their own file; its two actions go through the path of the invoice section. */
+  const callbackDesk=createBillingCallbacks({money,moment:momentUTC,act:(button,path,body,told)=>decide(button,()=>api(root()+'/callbacks'+path,'POST',body),told,{callbacks:true})});
+
   async function load() {
     const generation=epoch;
     /* No subscription yet reads as an empty page: the server answers null, so the browser logs no error. Any refusal is shown. */
@@ -84,6 +87,8 @@ function createBillingDesk(api) {
        refusal of that read is told inside the section; the rest of the page is drawn all the same. */
     papers=null;
     ledger=null;
+    /* The callbacks are asked for beside the invoices, so the page does not wait one more round for them. */
+    const asked=decides() ? api(root()+'/callbacks').catch(e=>({error:e.message})) : null;
     if(held && reads()){
       papers={invoices:[],rates:[],error:''};
       try {
@@ -119,6 +124,12 @@ function createBillingDesk(api) {
         pays.error=e.message;
         schedule.error=e.message;
       }
+    }
+    calls=null;
+    if(asked){
+      const told=await asked;
+      if(generation!==epoch)return;
+      if(held || told.error || told.items.length)calls=told;
     }
     show(held);
   }
@@ -164,12 +175,14 @@ function createBillingDesk(api) {
     invoices();
     previewOf(view);
     creditsOf();
+    callbackDesk.draw(callBox,calls);
     paymentsOf();
     refundsOf();
     dunningOf();
     if(!focus)return;
     const home=focus.number ? block.querySelector('article[data-number="'+focus.number+'"]') : focus.rates ? block.querySelector('.billing-rates')
       : focus.credits ? creditBox.querySelector('.billing-credit-panel') : focus.payments ? payBox.querySelector('.billing-payment-panel')
+      : focus.callbacks ? callBox.querySelector('.billing-callback-panel')
       : focus.refunds ? refundBox.querySelector('.billing-refund-panel') : focus.dunning ? dunBox.querySelector('.billing-dunning-panel')
       : focus.id ? card.querySelector('[data-id="'+focus.id+'"]') : card;
     const held=home && focus.label ? [...home.querySelectorAll('button')].find(b=>b.textContent===focus.label) : null;
@@ -581,7 +594,7 @@ function createBillingDesk(api) {
       for(const x of book){
         const line='Hóa đơn '+numberOf(x.invoice_id)+' · '+money(x.amount_minor)+' · '+paymentStates[x.simulated_outcome]
           +(x.status==='succeeded' ? ' · mã tham chiếu '+x.reference : '')
-          +(x.note ? ' · '+x.note : '')+' · lúc '+momentUTC(x.created_at)+' bởi '+who(x.created_by);
+          +(x.note ? ' · '+(x.note.startsWith('callback:') ? 'theo báo về của cổng thanh toán' : x.note) : '')+' · lúc '+momentUTC(x.created_at)+' bởi '+who(x.created_by);
         const li=node(list,'li',line);
         /* Under each succeeded payment, the requests for a refund of it. */
         if(x.status==='succeeded' && x.refunds && x.refunds.length){
@@ -736,7 +749,7 @@ function createBillingDesk(api) {
   }
 
   function scope(t,r,u) {
-    if(t!==tenant || r!==role || u!==user){epoch++;row=null;focus=null;draft=null;rateDraft=null;creditDraft=null;payDraft=null;refundDraft=null;plans=[];papers=null;ledger=null;pays=null;schedule=null;notice.textContent='';card.replaceChildren();catalogue.replaceChildren();block.replaceChildren();block.hidden=true;previewBox.replaceChildren();previewBox.hidden=true;creditBox.replaceChildren();creditBox.hidden=true;payBox.replaceChildren();payBox.hidden=true;refundBox.replaceChildren();refundBox.hidden=true;dunBox.replaceChildren();dunBox.hidden=true;}
+    if(t!==tenant || r!==role || u!==user){epoch++;row=null;focus=null;draft=null;rateDraft=null;creditDraft=null;payDraft=null;refundDraft=null;plans=[];papers=null;ledger=null;pays=null;schedule=null;notice.textContent='';card.replaceChildren();catalogue.replaceChildren();block.replaceChildren();block.hidden=true;previewBox.replaceChildren();previewBox.hidden=true;creditBox.replaceChildren();creditBox.hidden=true;payBox.replaceChildren();payBox.hidden=true;refundBox.replaceChildren();refundBox.hidden=true;dunBox.replaceChildren();dunBox.hidden=true;calls=null;callbackDesk.forget();callbackDesk.draw(callBox,null);}
     tenant=t;role=r;user=u;
     /* The subscription of the agency is staff business: a client contact has nothing on this page. */
     section.hidden=!t || r==='client_viewer';

@@ -22,6 +22,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/actions": (
         "campaign_id",
     ),
+    "POST /api/tenants/{tenant_id}/billing/callbacks/settle": (
+        "event_ids",
+    ),
     "POST /api/tenants/{tenant_id}/billing/credits": (
         "credit_id",
         "invoice_id",
@@ -31,6 +34,16 @@ PINNED = {
     ),
     "POST /api/tenants/{tenant_id}/campaigns": (
         "brand_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/decisions": (
+        "key",
+        "proposal_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/invocations": (
+        "key",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/proposals": (
+        "key",
     ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/grants": (
         "key",
@@ -50,6 +63,12 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/battlecards": (
         "left",
         "right",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/battlecards/{card_id}/approve": (
+        "comparison",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/battlecards/{card_id}/prices": (
+        "quotes.quote",
     ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/positionings": (
         "manifest_id",
@@ -83,16 +102,6 @@ PINNED = {
         "preview_id",
         "request_id",
     ),
-    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/decisions": (
-        "key",
-        "proposal_id",
-    ),
-    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/invocations": (
-        "key",
-    ),
-    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/proposals": (
-        "key",
-    ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/approvals": (
         "key",
         "proposal_id",
@@ -106,6 +115,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/weekly-handovers": (
         "lines.package_id",
         "lines.receiver_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/weekly-reports": (
+        "actions.owner_id",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/account-owner": (
         "owner_id",
@@ -168,6 +180,16 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/evaluations/{evaluation_id}/returns": (
         "case",
         "marks.criterion",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/figures": (
+        "corrects.id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/figures/check": (
+        "corrects.id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/icp": (
+        "parts.explanations.observations",
+        "product",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/knowledge/authorize": (
         "previous_receipt",

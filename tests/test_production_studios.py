@@ -25,6 +25,7 @@ from app.security import sign_actor
 from campaign_planner_fixtures import CASES, facts
 from knowledge_fixtures import accepted
 from test_channel_editions import commission, lifecycle, pool, sqlite_channel, workforce  # noqa: F401
+from rolling_upgrade import rolling_upgrade
 from test_claim_desk import reader
 from test_registry import PG
 from test_studio_postgres import agency_draft
@@ -280,9 +281,32 @@ def test_scoped_production(api, workforce, monkeypatch, case):  # noqa: F811
     rehearsal(api, workforce, monkeypatch, case, consult=case["id"]=="index-tray")
 
 
+@pytest.fixture
+def upgraded_pool(monkeypatch):
+    """The pool lab on a database that was upgraded under two running predecessors: the one before structured intake, and the one the
+    consultation journey names. previous_api then answers from these processes."""
+    import intake_previous_api as previous
+    from app import session_state
+    from pool_lab import Lab, lab_client
+
+    # One sign-in has to last through three releases and the whole journey, which takes longer than its five minutes on a busy machine.
+    monkeypatch.setattr(session_state, "ACCESS_SECONDS", 3600)
+    pins = (previous.PIN, "c5c6329599a66fd2dc6011428e7ab8eed9208df4")
+    with rolling_upgrade(*((pin, previous.serve) for pin in pins)) as calls:
+        for pin, call in zip(pins, calls, strict=True):
+            monkeypatch.setitem(previous.RUNNING, pin, call)
+        with lab_client(app) as api:
+            lab = Lab(api, os.environ["AMC_MIGRATION_DSN"], workflow="dynamic-v1")
+            try:
+                yield lab
+            finally:
+                lab.close()
+
+
 @PG
 @pytest.mark.parametrize("legacy_without_unit", [False, True])
-def test_restricted_production(pool, legacy_without_unit):  # noqa: F811
+def test_restricted_production(request, legacy_without_unit):
+    pool = request.getfixturevalue("pool" if legacy_without_unit else "upgraded_pool")  # noqa: F811
     base, owner, buyer, _, cid = pool.cases[0]
     plan = {}
 
@@ -321,8 +345,9 @@ def test_restricted_production(pool, legacy_without_unit):  # noqa: F811
 
 
 @PG
-def test_predecessor_can_still_serve_approved_v1(pool):  # noqa: F811
+def test_predecessor_can_still_serve_approved_v1(upgraded_pool):
     from intake_previous_api import previous_api
+    pool = upgraded_pool  # noqa: F811
     base, owner, buyer, _, cid = pool.cases[0]
     old_plan = {}
     with previous_api() as old:

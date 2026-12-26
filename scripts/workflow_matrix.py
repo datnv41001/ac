@@ -46,9 +46,10 @@ READ_LINKS = {
         "Rút nguồn thì dừng, nhưng nguồn là câu chữ: Brand Kit chưa có ảnh kèm quyền dùng thu hồi được khi editor đang mở nháp.",
         "Bảng hỏi, tải tệp và trích xuất tệp của khách."),
     "WF-03": link(
-        "market_observations::observation_keeps_excerpt_and_date_and_the_conclusion_falls_with_its_source",
-        "strategy_study::positive_source_control_and_counterevidence strategy_workpaper::competing_product_claims_are_visible_to_research_but_no_claim_is_handed_on",
-        "Quan sát giữ nguồn, trích đoạn và ngày nhưng chưa gắn vào một hồ sơ ICP.",
+        "icp_profile::profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides",
+        "icp_profile::profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides "
+        "icp_profile::a_new_revision_names_the_questions_it_closes_and_replaces_the_old_basis",
+        "",
         "Tự lấy nguồn từ web."),
     "WF-04": link(
         "strategy_study::same_task_two_arms strategy_study::corrected_record_and_buyer_change_the_strategy_without_changing_decoder",
@@ -56,9 +57,14 @@ READ_LINKS = {
         "Chưa có bản strategy theo quý; kế hoạch chiến dịch không có primary KPI vẫn được duyệt.",
         "Kịch bản ngân sách theo quý."),
     "WF-05": link(
+        "rival_prices::the_battlecard_compares_in_one_unit_and_a_changed_unit_or_factor_ends_the_approval "
         "gtm_battlecard::two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences "
         "gtm_battlecard::the_comparison_reads_whole_terms_of_the_approved_brief_and_never_fills_an_open_need",
-        "", "Chưa có báo giá đối thủ kèm đơn vị, nên chưa có gì để chuẩn hóa lại khi đổi đơn vị.", "Theo dõi sau ra mắt."),
+        "rival_prices::the_battlecard_compares_in_one_unit_and_a_changed_unit_or_factor_ends_the_approval "
+        "rival_prices::two_boxes_are_one_unit_only_after_their_contents_were_compared_and_approved "
+        "rival_prices::clinic_visits_in_a_package_keep_the_exact_price_and_old_quotes_are_flagged",
+        "",
+        "Theo dõi sau ra mắt; tự lấy giá từ trang của đối thủ; quy đổi tỷ giá."),
     "WF-06": link(
         "work_order_delay::a_late_input_moves_the_work_that_depends_on_it_in_a_plan_scheduled_from_its_time_of_use "
         "campaign_backward_schedule::a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan",
@@ -119,16 +125,22 @@ READ_LINKS = {
         "case_split::cases_and_pieces_become_a_quantity_per_sku_and_an_unstated_figure_goes_to_catalog",
         "", "Tồn kho thật, kế hoạch khuyến mãi và đăng lên sàn."),
     "WF-17": link(
-        "webhooks::two_deliveries_with_the_same_clock_value_keep_their_order_of_arrival",
+        "figure_snapshots::a_file_is_kept_unchanged_counted_once_and_corrected_by_a_new_revision "
+        "figure_snapshots::exports_of_ai_answers_have_a_ready_column_map",
+        "figure_snapshots::events_and_snapshot_are_reconciled_by_id_time_zone_and_revision "
+        "figure_snapshots::a_file_is_kept_unchanged_counted_once_and_corrected_by_a_new_revision "
         "webhooks::a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing",
-        "Từng event có nguồn và giờ nhận; chưa có snapshot nguyên bản của một lần lấy số liệu theo lịch hoặc CSV.",
-        "Đồng bộ từ nền tảng thật."),
+        "",
+        "Lấy số liệu theo lịch hoặc qua API từ nền tảng thật; hiện chỉ có tệp CSV do người nhập và sự kiện webhook có chữ ký."),
     "WF-18": link(
-        "period_report::a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it "
-        "measurement_integrity::rescheduling_cannot_reenter_a_prior_confirmation_cohort "
-        "budget_burn::burn_and_the_unmeasured_share_are_reported_for_the_approved_plan",
-        "", "Báo cáo theo tháng, không theo tuần; cohort, đơn hoàn và phần chưa đo nằm ở ba nơi, chưa gộp cùng việc kế tiếp.",
-        "Xuất PDF và gửi qua cổng khách."),
+        "weekly_report::a_customer_gets_one_weekly_report_that_is_approved_shared_and_revised_after_a_late_correction "
+        "weekly_report::visits_are_counted_by_the_week_they_were_asked_for_and_carry_no_money "
+        "weekly_report::work_past_its_day_at_the_end_of_the_week_is_an_exception",
+        "weekly_report::a_customer_gets_one_weekly_report_that_is_approved_shared_and_revised_after_a_late_correction "
+        "weekly_report::visits_are_counted_by_the_week_they_were_asked_for_and_carry_no_money "
+        "weekly_report::work_past_its_day_at_the_end_of_the_week_is_an_exception",
+        "",
+        "Xuất tệp PDF ngoài chức năng in của trình duyệt; gộp nhiều chiến dịch của một khách vào một trang; lấy số từ tài khoản quảng cáo hoặc tệp số liệu đã nhập; gửi email báo cáo; tự lập báo cáo khi tuần kết thúc."),
     "WF-19": link(
         "optimization_scope::new_service_plan_uses_signed_denominator_cohort_even_with_secondary_rfq_or_old_no_show",
         "wf03_shadow::counter_fails_closed measurement_integrity::frozen_holdout_rejects_denominator_window_attribution_and_duplicates",
@@ -154,11 +166,13 @@ READ_LINKS = {
         "weekly_handover::a_unit_past_its_day_is_late_until_the_customer_side_accepted_it",
         "", "Tình trạng hóa đơn và chi so với kế hoạch đọc ở màn khác; phiếu lập khi người duyệt yêu cầu, không chạy theo lịch."),
     "WF-24": link(
-        "billing::a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted "
-        "billing_payments::a_refund_never_passes_what_was_recorded_as_success billing_balance::a_credit_pays_the_open_invoices_in_order_and_within_the_balance",
-        "billing_payments::the_same_request_key_writes_once_and_other_content_is_a_conflict webhooks::a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing",
-        "Gửi lại một khoản thu và gửi lại một webhook đều chỉ ghi một lần, nhưng hai phần này chưa nối: chưa callback nào ghi khoản thu vào hồ sơ gói.",
-        "Cổng thanh toán thật; tiền là mô phỏng."),
+        "billing_callbacks::a_signed_callback_books_the_payment_and_the_refund_once_and_the_books_reconcile "
+        "billing_callbacks::a_refund_recorded_by_hand_without_a_callback_is_named_until_the_provider_confirms_it",
+        "billing_callbacks::a_signed_callback_books_the_payment_and_the_refund_once_and_the_books_reconcile "
+        "billing_callbacks::every_callback_that_does_not_fit_is_booked_nowhere_and_waits_with_its_reason "
+        "billing_callbacks::one_refund_of_the_provider_is_recorded_once_whatever_payment_a_callback_names",
+        "",
+        "Cổng thanh toán thật và tiền thật; việc ghi sổ tự động không cần người bấm; báo về thu thất bại và trả một phần."),
 }
 
 

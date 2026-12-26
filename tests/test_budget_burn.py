@@ -80,13 +80,13 @@ def test_burn_counts_the_executed_spend_of_its_own_plan_and_never_divides_by_zer
              {"plan_id": "p0", "id": "u0", "cost_coverage": {"verified_vnd": 99}}]
     burn = summarize_burn(plan, actions, units)
     # spent = executed only; committed adds what is booked or failed; a scheduled or cancelled action costs nothing yet
-    assert (burn["cap_vnd"], burn["spent_vnd"], burn["committed_vnd"], burn["remaining_vnd"]) == (500, 120, 240, 260)
+    assert (burn["cap_vnd"], burn["spent_vnd"], burn["committed_vnd"], burn["remaining_vnd"]) == (500, 120, 240, -140)  # 400 went with the earlier plan
     assert burn["burn_ratio"] == 120 / 500 and (burn["units"], burn["unmeasured_units"]) == (2, 1)
     assert burn["production_cost_vnd"] is None and burn["status"] == "unmeasured_production_cost"
     measured = summarize_burn(plan, actions, units[1:])
     assert (measured["units"], measured["unmeasured_units"], measured["production_cost_vnd"], measured["status"]) == (1, 0, 30, "all_measured")
     zero = summarize_burn(plan | {"budget_vnd": 0}, actions, units)
-    assert (zero["cap_vnd"], zero["burn_ratio"], zero["spent_vnd"], zero["committed_vnd"], zero["remaining_vnd"]) == (0, None, 120, 240, -240)
+    assert (zero["cap_vnd"], zero["burn_ratio"], zero["spent_vnd"], zero["committed_vnd"], zero["remaining_vnd"]) == (0, None, 120, 240, -640)
     assert summarize_burn(None, actions, units) is None
 
 

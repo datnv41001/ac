@@ -175,7 +175,13 @@ class Lab:
             "select tenant,client,brand,campaign,operator from amc_ops.routes where tenant=%s and campaign=%s limit 1", (admin["tenant"], self.cases[0][-1])
         ).fetchone()
         assert not process_one(engine, Scope(*row), self.config, lambda *_: pytest.fail("legacy worker reached inference"))
-        assert self.api.post(base + "/workforce/briefs/" + rid + "/run", headers=reader["headers"], json={"tenant": self.y["tenant"]}).status_code == 422
+        start = base + "/workforce/briefs/" + rid + "/run"
+        body = {"budget_microusd": 10000, "tenant": self.y["tenant"]}
+        # The role is checked before the body, so a reader learns nothing about the fields of a start.
+        assert self.api.post(start, headers=reader["headers"], json=body).status_code == 404
+        # Whoever may start work still cannot name a tenant in the body: that field alone is what is refused.
+        refused = self.api.post(start, headers=admin["headers"], json=body)
+        assert refused.status_code == 422 and [error["loc"] for error in refused.json()["detail"]] == [["body", "tenant"]]
 
     def revoke_and_restore_a(self):
         base, admin, reader, client, _ = self.cases[0]

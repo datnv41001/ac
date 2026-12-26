@@ -251,4 +251,7 @@ def issue_battlecard(tenant_id: str, campaign_id: str, body: Issue, user: User =
 def battlecards(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     s = campaign_store(db, user, tenant_id, campaign_id, write=False)
     records = s.query(KnowledgeCommand).filter_by(operation=CARD).where(KnowledgeCommand.result["campaign_id"].as_string() == campaign_id)
-    return [command.result for command in sorted(s.db.scalars(records), key=lambda command: command.effective_at)]
+    cards = [command.result for command in sorted(s.db.scalars(records), key=lambda command: command.effective_at)]
+    from .rival_prices import with_prices  # that module reads the battlecards of this one
+
+    return with_prices(s, campaign_id, cards)

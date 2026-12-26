@@ -1,0 +1,38 @@
+/* The weekly report: one sheet of paper on the screen, and the same sheet alone when it is printed. */
+#weekly-report,#weekly-report-reader{min-width:0;overflow-wrap:anywhere}
+.weekly-bar{display:flex;flex-wrap:wrap;gap:12px}
+.weekly-bar label{flex:1 1 14rem;min-width:0}
+.weekly-bar select,.weekly-action :is(textarea,input,select),#weekly-report form textarea{width:100%;min-height:var(--touch)}
+.weekly-status{min-height:3em}
+.weekly-page{min-height:24rem;margin:12px 0}
+#weekly-report-reader .weekly-page{min-height:0}
+.weekly-sheet{max-width:52rem;padding:clamp(16px,3vw,32px);border:1px solid var(--border);border-radius:var(--radius);background:var(--paper);color:var(--ink)}
+.weekly-sheet h4{margin:0 0 .5rem;font-size:1.35rem;line-height:1.3}
+.weekly-sheet h5{margin:1.1rem 0 .25rem;font-size:.9rem;color:var(--accent)}
+.weekly-sheet p{margin:.2rem 0;color:var(--ink)}
+.weekly-sheet ul,.weekly-list{list-style:none;margin:0;padding:0}
+.weekly-sheet li{padding:6px 0;border-top:1px solid var(--border)}
+.weekly-sheet strong{font-variant-numeric:tabular-nums}
+.weekly-sheet small{display:block;color:var(--muted)}
+.weekly-tools{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin:0 0 16px}
+.weekly-tools a{display:inline-flex;align-items:center;min-height:var(--touch)}
+.weekly-list li{margin:0 0 8px}
+.weekly-list button{text-align:left;white-space:normal;min-height:var(--touch)}
+#weekly-report form{display:grid;gap:12px;max-width:52rem}
+#weekly-report form>button{justify-self:start}
+.weekly-action{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.weekly-action label:first-of-type{grid-column:1/-1}
+.weekly-action button{justify-self:start;min-height:var(--touch)}
+@media(max-width:700px){.weekly-action{grid-template-columns:minmax(0,1fr)}}
+@media screen{#weekly-print{display:none}}
+@media print{
+  body[data-weekly-print]>:not(#weekly-print){display:none!important}
+  body[data-weekly-print]{background:#fff;margin:0;padding:0}
+  #weekly-print .weekly-sheet{max-width:none;padding:0;border:0;background:#fff;color:#000;font-size:9.5pt;line-height:1.3}
+  #weekly-print h4{font-size:14pt;color:#000}
+  #weekly-print h5{margin:7pt 0 1pt;font-size:9.5pt;color:#000;break-after:avoid}
+  #weekly-print p{color:#000;margin:1pt 0}
+  #weekly-print li{padding:2pt 0;border-color:#bbb;break-inside:avoid}
+  #weekly-print small{display:inline;color:#444;font-size:8pt;margin-left:4pt}
+  @page{size:A4;margin:14mm}
+}

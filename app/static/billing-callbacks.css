@@ -1,0 +1,14 @@
+/* The callbacks of the payment provider on the billing page: one column whose tracks may shrink, so nothing scrolls sideways. */
+#billing-callbacks{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
+#billing-callbacks[hidden]{display:none}
+#billing-callbacks p,#billing-callbacks li{margin:.2rem 0;overflow-wrap:anywhere}
+#billing-callbacks h3{margin:.25rem 0}
+#billing-callbacks h4{margin:.75rem 0 .25rem}
+#billing-callbacks ul{margin:.25rem 0;padding-left:1.25rem}
+#billing-callbacks .billing-callback-open ul{list-style:none;padding:0;display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+.billing-callback{padding:.75rem 1rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--paper)}
+.billing-callback form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;max-width:40rem;margin:.5rem 0 0}
+.billing-callback form label{flex:1 1 14rem;min-width:0}
+.billing-callback form input{width:100%;min-height:44px}
+.billing-callback-result{font-weight:650}
+.billing-callback-done summary{min-height:44px;align-content:center;cursor:pointer}

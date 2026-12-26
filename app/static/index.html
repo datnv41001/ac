@@ -20,6 +20,8 @@
   <link rel="stylesheet" href="/static/campaign-engine.css">
   <script src="/static/campaign-operations.js" defer></script>
   <script src="/static/campaign-engine.js" defer></script>
+  <link rel="stylesheet" href="/static/rival-prices.css">
+  <script src="/static/rival-prices.js" defer></script>
   <script src="/static/campaign-role-desk.js" defer></script>
   <script src="/static/brand-memory.js" defer></script>
   <link rel="stylesheet" href="/static/support-desk.css">
@@ -33,6 +35,8 @@
   <link rel="stylesheet" href="/static/contract-desk.css">
   <script src="/static/contract-desk.js" defer></script>
   <link rel="stylesheet" href="/static/billing-desk.css">
+  <link rel="stylesheet" href="/static/billing-callbacks.css">
+  <script src="/static/billing-callbacks.js" defer></script>
   <script src="/static/billing-desk.js" defer></script>
   <link rel="stylesheet" href="/static/influence-desk.css">
   <script src="/static/influence-desk.js" defer></script>
@@ -44,6 +48,10 @@
   <script src="/static/knowledge.js" defer></script>
   <link rel="stylesheet" href="/static/knowledge-watch.css">
   <script src="/static/knowledge-watch.js" defer></script>
+  <link rel="stylesheet" href="/static/figure-snapshots.css">
+  <script src="/static/figure-snapshots.js" defer></script>
+  <link rel="stylesheet" href="/static/icp-profile.css">
+  <script src="/static/icp-profile.js" defer></script>
   <link rel="stylesheet" href="/static/marketing-studio.css">
   <link rel="stylesheet" href="/static/product-guide.css">
   <script src="/static/production-studios.js" defer></script>
@@ -61,6 +69,8 @@
   <script src="/static/owner-overview.js" defer></script>
   <link rel="stylesheet" href="/static/handoff-desk.css">
   <script src="/static/handoff-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/weekly-report.css">
+  <script src="/static/weekly-report.js" defer></script>
   <link rel="stylesheet" href="/static/unsaved-guard.css">
   <script src="/static/unsaved-guard.js" defer></script>
   <script src="/static/app.js" defer></script>
@@ -181,12 +191,25 @@
           <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
         </section>
         <section id="owner-overview" data-screen="owner" aria-label="Doanh nghiệp của bạn" hidden></section>
+        <section id="icp-profile" data-screen="knowledge" class="knowledge" aria-labelledby="icp-title" hidden>
+          <header class="knowledge-heading"><h2 id="icp-title">Chân dung khách hàng mục tiêu</h2><button id="icp-reload" type="button" class="secondary">Tải lại</button></header>
+          <p>Mỗi sản phẩm có một chân dung khách hàng, viết từ những điều đã thấy trong nguồn được duyệt. Chiến lược chỉ được dùng phần đã duyệt và còn nguồn.</p>
+          <label>Sản phẩm đang xem<select id="icp-product"></select></label>
+          <p id="icp-status" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="icp-board"></div>
+        </section>
         <section id="knowledge-watch" data-screen="knowledge" class="knowledge" aria-labelledby="knowledge-watch-title" hidden>
           <header class="knowledge-heading"><h2 id="knowledge-watch-title">Nguồn cần xem lại</h2><button id="knowledge-watch-reload" type="button" class="secondary">Tải lại</button></header>
           <p>Giá, nguồn và quy định đã duyệt của thương hiệu đang chọn. Mở một mục để xem việc nào đang dựa vào. Màn hình này không sửa hay thu hồi gì, bạn quyết định việc cần làm.</p>
           <p>Chỉ tính việc có ghi liên kết tới nguồn. Tài liệu viết tay không gắn nguồn không nằm trong danh sách, hãy tự kiểm tra.</p>
           <p id="knowledge-watch-status" role="status" aria-live="polite"></p>
           <div id="knowledge-watch-board"></div>
+        </section>
+        <section id="figures" data-screen="knowledge" class="knowledge" aria-labelledby="figures-title" hidden>
+          <header class="knowledge-heading"><h2 id="figures-title">Số liệu đã nhập</h2><button id="figures-reload" type="button" class="secondary">Tải lại</button></header>
+          <p>Nhập tệp CSV số liệu quảng cáo, trang web, tìm kiếm hoặc câu trả lời AI của thương hiệu đang chọn. Tệp gốc được giữ nguyên, cùng một tệp chỉ tính một lần.</p>
+          <p id="figures-status" role="status" aria-live="polite"></p>
+          <div id="figures-board"></div>
         </section>
         <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
           <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
@@ -197,6 +220,7 @@
         <section id="handoff-runs" data-screen="workforce" class="panel" aria-labelledby="handoff-runs-title" hidden></section>
         <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
         <section id="review-panel" data-screen="reviews" class="panel"></section>
+        <section id="weekly-report-reader" data-screen="reviews" class="panel" aria-label="Báo cáo tuần" hidden></section>
         <section id="support-desk" data-screen="support" class="panel" aria-labelledby="support-title" hidden>
           <h2 id="support-title">Hỗ trợ và sự cố</h2>
           <p>Báo sự cố, biết người chịu trách nhiệm và hạn xử lý. Sự cố chỉ đóng khi điều kiện khôi phục đã được xác nhận.</p>
@@ -302,6 +326,7 @@
           <div id="billing-preview" hidden></div>
           <div id="billing-invoices"></div>
           <div id="billing-credits" hidden></div>
+          <div id="billing-callbacks" hidden></div>
           <div id="billing-payments" hidden></div>
           <div id="billing-refunds" hidden></div>
           <div id="billing-dunning" hidden></div>
@@ -359,6 +384,15 @@
           <p id="engine-status" role="status" aria-live="polite"></p>
           <div id="engine-dashboard"></div>
         </section>
+        <section id="rival-prices" data-screen="campaigns" aria-labelledby="rival-title" hidden>
+          <h3 id="rival-title">Giá đối thủ</h3>
+          <p>So giá của mình với báo giá đối thủ trên thẻ bán hàng, sau khi quy về cùng đơn vị và cùng cách tính thuế.</p>
+          <label>Chiến dịch cần so giá<select id="rival-campaign"></select></label>
+          <button type="button" id="rival-again">Đọc lại</button>
+          <p id="rival-status" role="status" aria-live="polite"></p>
+          <div id="rival-board"></div>
+        </section>
+        <section id="weekly-report" data-screen="campaigns" class="panel" aria-label="Báo cáo tuần cho khách" hidden></section>
         <section id="brand-memory" data-screen="campaigns" class="engine-card" aria-labelledby="memory-title" hidden>
           <h3 id="memory-title">Điều đã học về thương hiệu</h3>
           <p>Những quyết định, điều cần sửa và sở thích rút ra từ các lần làm trước. Đây là ghi chú để bạn tham khảo, hệ thống không tự làm theo.</p>

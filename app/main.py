@@ -19,6 +19,7 @@ from .input_rules import gate, refusal
 from .business_knowledge import router as knowledge_router
 from . import c3_boundaries, http_limits, redaction
 from .knowledge_watch import router as knowledge_watch_router
+from .figure_snapshots import router as figure_snapshots_router
 from .c3_evidence_review import router as content_evidence_router
 from .c3_studio_routes import router as studio_router
 from . import product_guide_studio
@@ -28,6 +29,7 @@ from .campaign_lab import replay as replay_campaign_lab
 from .campaign_planner import router as campaign_planner_router
 from .campaign_operations import router as campaign_operations_router
 from .campaign_gtm import router as campaign_gtm_router
+from .rival_prices import router as rival_prices_router
 from .claim_sheets import router as claim_sheets_router
 from .community_desk import router as community_desk_router
 from .brand_memory import router as brand_memory_router
@@ -37,9 +39,11 @@ from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
 from .market_observations import router as market_observations_router
+from .icp_profile import router as icp_profile_router
 from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
 from .weekly_handover import router as weekly_handover_router
+from .weekly_report import check_approval as check_weekly_report, router as weekly_report_router
 from .account_owner import router as account_owner_router
 from .discovery_brief import router as discovery_router
 from .task_stop import router as task_stop_router
@@ -55,6 +59,7 @@ from .billing import router as billing_router
 from .billing_invoicing import router as billing_invoicing_router
 from .billing_balance import router as billing_balance_router
 from .billing_payments import router as billing_payments_router
+from .billing_callbacks import router as billing_callbacks_router
 from .influence import router as influence_router
 from .influence_execution import router as influence_execution_router
 from .handoff_outcome import router as handoff_outcome_router
@@ -118,6 +123,7 @@ app.include_router(registry_router)
 app.include_router(operations_router)
 app.include_router(knowledge_router)
 app.include_router(knowledge_watch_router)
+app.include_router(figure_snapshots_router)
 app.include_router(marketing_projection_router)
 app.include_router(content_evidence_router)
 app.include_router(studio_router, dependencies=[Depends(edge_guard.start_limit)])
@@ -135,15 +141,18 @@ app.include_router(handoff_outcome_router)
 app.include_router(period_report_router)
 app.include_router(owner_overview_router)
 app.include_router(weekly_handover_router)
+app.include_router(weekly_report_router)
 app.include_router(account_owner_router)
 app.include_router(discovery_router)
 app.include_router(task_stop_router)
 app.include_router(evaluation_desk_router)
 app.include_router(market_observations_router)
+app.include_router(icp_profile_router)
 app.include_router(case_split_router)
 app.include_router(skill_packages_router)
 app.include_router(tool_broker_router)
 app.include_router(campaign_gtm_router)
+app.include_router(rival_prices_router)
 app.include_router(claim_sheets_router)
 app.include_router(community_desk_router)
 app.include_router(brand_memory_router)
@@ -164,6 +173,7 @@ app.include_router(billing_router)
 app.include_router(billing_invoicing_router)
 app.include_router(billing_balance_router)
 app.include_router(billing_payments_router)
+app.include_router(billing_callbacks_router)
 app.include_router(influence_router)
 app.include_router(influence_execution_router)
 app.include_router(webhook_manage_router)
@@ -524,6 +534,7 @@ def review_deliverable(tenant_id: str, deliverable_id: str, body: DeliverableRev
     if user.id in (item.created_by, item.last_editor_id):
         raise HTTPException(403, "Self-approval is forbidden")
     if body.decision == "approved":
+        check_weekly_report(db, user, item)
         gate = (product_guide_studio.proof(db, user, item, guide_run, digest, "qa", assessment=body.guide_review)
                 if guide_run else c3_boundaries.boundary(db, user, item, digest, "qa"))
         if gate:

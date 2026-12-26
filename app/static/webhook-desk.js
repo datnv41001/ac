@@ -21,7 +21,7 @@ function createWebhookDesk(api) {
   const effectText=e => ({spend:'Chi tiêu '+count(e.amount)+' '+(e.currency || '')+' của chiến dịch '+e.subject,
     post:'Bài đăng '+e.subject+' trên '+(e.detail.channel || ''),
     mail:'Thư '+e.subject+' gửi '+count(e.detail.recipient_count)+' người',
-    invoice:'Hóa đơn '+e.subject+' trị giá '+count(e.amount)+' '+(e.currency || '')})[e.kind] || 'Hiệu ứng '+(kinds[e.kind] || e.kind);
+    invoice:({payment:'Thanh toán cho hóa đơn ',refund:'Hoàn tiền cho hóa đơn '}[e.detail.event] || 'Hóa đơn ')+e.subject+' trị giá '+count(e.amount)+' '+(e.currency || '')})[e.kind] || 'Hiệu ứng '+(kinds[e.kind] || e.kind);
 
   function input(parent,label,kind,extra) {
     const wrapper=node(parent,'label',label), el=node(wrapper,kind==='textarea'?'textarea':'input');

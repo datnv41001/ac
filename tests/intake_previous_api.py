@@ -1,4 +1,6 @@
-"""Exercise the actual eff86cda predecessor against the same private acceptance database."""
+"""Exercise the actual eff86cda predecessor against the same private acceptance database.
+
+It has to be running before the schema is upgraded: see tests/rolling_upgrade.py."""
 from contextlib import contextmanager
 import json
 import os
@@ -11,6 +13,7 @@ from check_c3_cutover import unpack
 
 
 PIN = "eff86cda2f99dd10244dc8127451e941bb546a3c"
+RUNNING = {}  # pin -> the call of a process that lives through the upgrade
 CLIENT = """
 import json, sys
 from pathlib import Path
@@ -34,20 +37,28 @@ with TestClient(app) as client:
 
 
 @contextmanager
+def serve(old, env):
+    paths = [s for s in os.getenv("PYTHONPATH", "").split(os.pathsep) if s and Path(s).resolve() != Path.cwd()]
+    env = {**env, "PYTHONPATH": os.pathsep.join([str(old), *paths])}
+    with subprocess.Popen([sys.executable, "-u", "-c", CLIENT], env=env, cwd=old, text=True,
+                          encoding="utf-8", stdin=subprocess.PIPE, stdout=subprocess.PIPE) as worker:
+        try:
+            assert worker.stdout.readline().strip() == "ready"
+            def call(method, path, actor, data=None):
+                worker.stdin.write(json.dumps({"method": method, "url": path, "headers": actor["headers"], "json": data}) + "\n")
+                worker.stdin.flush()
+                return json.loads(worker.stdout.readline())
+            yield call
+        finally:
+            worker.stdin.close()
+            worker.wait(timeout=30)
+
+
+@contextmanager
 def previous_api(pin=PIN):
+    if pin in RUNNING:
+        yield RUNNING[pin]
+        return
     with TemporaryDirectory() as tmp:
-        old = unpack(pin, Path(tmp))
-        paths = [s for s in os.getenv("PYTHONPATH", "").split(os.pathsep) if s and Path(s).resolve() != Path.cwd()]
-        env = {**os.environ, "PYTHONPATH": os.pathsep.join([str(old), *paths])}
-        with subprocess.Popen([sys.executable, "-u", "-c", CLIENT], env=env, cwd=old, text=True,
-                              encoding="utf-8", stdin=subprocess.PIPE, stdout=subprocess.PIPE) as worker:
-            try:
-                assert worker.stdout.readline().strip() == "ready"
-                def call(method, path, actor, data=None):
-                    worker.stdin.write(json.dumps({"method": method, "url": path, "headers": actor["headers"], "json": data}) + "\n")
-                    worker.stdin.flush()
-                    return json.loads(worker.stdout.readline())
-                yield call
-            finally:
-                worker.stdin.close()
-                worker.wait(timeout=30)
+        with serve(unpack(pin, Path(tmp)), os.environ) as call:
+            yield call

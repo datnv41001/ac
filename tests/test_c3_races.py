@@ -4,14 +4,14 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 import os
 from queue import Queue
-from threading import Event
+from threading import Event, local
 
 import psycopg
 import pytest
 from sqlalchemy import event, text
 from sqlalchemy.orm import Session
 
-from app import c3_marketing
+from app import c3_marketing, identity_quota
 from c3_fixtures import withdraw
 from knowledge_fixtures import accepted
 from test_c3_authority import doc_and_decision, run_workers, setup_pool
@@ -24,7 +24,7 @@ pool = registry_pool
 @PG
 @pytest.mark.parametrize("stage", ["queue", "qa", "share"])
 @pytest.mark.parametrize("first", ["decision", "withdrawal"])
-def test_serial_authority_on_side_effect(pool, stage, first):
+def test_serial_authority_on_side_effect(pool, monkeypatch, stage, first):
     lab = pool
     api = lab.api
     base, owner, *_ = lab.cases[0]
@@ -56,9 +56,21 @@ def test_serial_authority_on_side_effect(pool, stage, first):
 
             decide = share
     blocked, release = Queue(), Event()
+    admission, admit = local(), identity_quota.admit
+
+    def charge(*args, **kwargs):
+        admission.open = True
+        try:
+            return admit(*args, **kwargs)
+        finally:
+            admission.open = False
+
+    # A start of AI work commits its quota charge first, in a transaction of its own that holds no business lock.
+    # Hold the business decision, not that charge.
+    monkeypatch.setattr(identity_quota, "admit", charge)
 
     def gate(session):
-        if release.is_set():
+        if release.is_set() or getattr(admission, "open", False):
             return
         session.flush()
         blocked.put(session.connection().scalar(text("select pg_backend_pid()")))

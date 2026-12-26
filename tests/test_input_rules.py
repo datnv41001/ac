@@ -150,7 +150,11 @@ def workplace(api, label):
 
 
 def test_a_giant_offset_is_refused_on_every_route(api):
+    from test_figure_snapshots import bring
+
     owner, ids = workplace(api, "Coffee")
+    brand = filled("/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}", **ids)
+    ids |= {"snapshot_id": bring(api, owner, brand, "Page,Clicks\n/a,1\n").json()["id"], "revision": 1}
     seen = set()
     for method, path, operation in operations():
         for parameter in operation.get("parameters", ()):

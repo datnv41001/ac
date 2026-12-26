@@ -443,10 +443,21 @@ def add_payment(tenant_id: str, invoice_id: str, body: Payment, response: Respon
     decided in the same transaction, and the answer carries what the payment made of the invoice and of the subscription.
     The same request sent again returns the same payment and writes nothing; the same key with other content is a conflict."""
     admin(db, user, tenant_id)
+    if body.request_key.startswith("callback:"):
+        raise HTTPException(422, "Khoá yêu cầu này dành cho báo về của cổng thanh toán")
     now = clock(db)
     invoice = fetch_invoice(db, tenant_id, invoice_id)
     answer = GATEWAY.charge(Charge(tenant_id=tenant_id, invoice_id=invoice.id, amount_minor=body.amount_minor,
                                    request_key=body.request_key, simulated_outcome=body.simulated_outcome))
+    result, created = post_payment(db, tenant_id, invoice, body, answer, user, now)
+    db.commit()
+    response.status_code = 201 if created else 200
+    return result
+
+
+def post_payment(db, tenant_id, invoice, body, answer, user, now):
+    """Write one payment whose answer is already known, without asking the gateway; the caller has checked the role and
+    commits. Returns the view and whether a row was written."""
     digest = digest_of(invoice.id, body.amount_minor, body.simulated_outcome, body.note)
     created = False
     if db.get_bind().dialect.name == "postgresql":
@@ -477,9 +488,7 @@ def add_payment(tenant_id: str, invoice_id: str, body: Payment, response: Respon
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = {"payment": payment_view(db, held), "invoice_status": invoice.status, "due_minor": due_of(db, invoice),
               "subscription_status": subscription.status}
-    db.commit()
-    response.status_code = 201 if created else 200
-    return result
+    return result, created
 
 
 @router.get("/payments")
@@ -566,7 +575,13 @@ def record_refund(tenant_id: str, refund_id: str, body: Record, user: User = Dep
     made of the invoice."""
     admin(db, user, tenant_id)
     now = clock(db)
-    refund = fetch_refund(db, tenant_id, refund_id)
+    result = post_refund_record(db, tenant_id, fetch_refund(db, tenant_id, refund_id), body, user, now)
+    db.commit()
+    return result
+
+
+def post_refund_record(db, tenant_id, refund, body, user, now):
+    """Record one approved refund; the caller has checked the role and commits."""
     if db.get_bind().dialect.name == "postgresql":
         try:
             db.scalar(text("SELECT amc_acl.refund_record(:tenant, :refund, :reference, :version, :now, :actor)"),
@@ -586,9 +601,7 @@ def record_refund(tenant_id: str, refund_id: str, body: Record, user: User = Dep
     audit(db, user, "billing.refund_recorded", refund, reference=refund.record_reference, amount_minor=refund.amount_minor,
           payment_id=refund.payment_id, invoice_id=invoice.id, invoice_status=invoice.status)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
-    result = refund_view(refund) | {"invoice_status": invoice.status}
-    db.commit()
-    return result
+    return refund_view(refund) | {"invoice_status": invoice.status}
 
 
 @router.post("/dunning/run")

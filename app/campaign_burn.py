@@ -14,6 +14,8 @@ def summarize_burn(plan, actions, units):
     spent = sum(a["cost_vnd"] for a in mine if a["state"] == "executed")
     # Booked but not yet executed spend still counts against what is left, as it does when an action is authorized.
     committed = spent + sum(a["cost_vnd"] for a in mine if a["state"] in ("authorized", "failed"))
+    # What other plans of the campaign executed stays spent after a replan, by the rule that refuses an action.
+    others = sum(a["cost_vnd"] for a in actions if a["plan_id"] != plan["id"] and a["state"] == "executed")
     cap = plan["budget_vnd"]
     own = [u for u in units if u["plan_id"] == plan["id"]]
     verified = [(u.get("cost_coverage") or {}).get("verified_vnd") for u in own]
@@ -26,7 +28,8 @@ def summarize_burn(plan, actions, units):
         "cap_vnd": cap,
         "spent_vnd": spent,
         "committed_vnd": committed,
-        "remaining_vnd": cap - committed,
+        "other_plans_spent_vnd": others,
+        "remaining_vnd": cap - committed - others,
         "burn_ratio": spent / cap if cap else None,
         "units": len(own),
         "unmeasured_units": unmeasured,

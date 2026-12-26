@@ -117,6 +117,8 @@ def largest(node, schemas, seen=()):
     if "const" in node or "enum" in node:
         return max(len(json.dumps(value)) for value in node.get("enum", [node.get("const")]))
     kind = node.get("type")
+    if node.get("contentEncoding") == "base64" and "maxLength" in node:
+        return node["maxLength"] * 2 + 2  # none of its letters needs \\uXXXX; some clients write / as \\/
     if kind == "string":
         return node["maxLength"] * 6 + 2 if "maxLength" in node else 80 if "pattern" in node or "format" in node else math.inf
     if kind == "array":

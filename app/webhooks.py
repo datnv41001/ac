@@ -40,9 +40,15 @@ RECEIVER = "webhook-receiver"
 WINDOW = timedelta(minutes=5)
 ENDPOINT_HEADER, TIMESTAMP_HEADER, SIGNATURE_HEADER = "X-AMC-Webhook-Endpoint", "X-AMC-Webhook-Timestamp", "X-AMC-Webhook-Signature"
 # The fields of each kind of delivery, and the field that names what the effect is about.
-FIELDS = {"spend": ("amount", "campaign_ref", "currency"), "post": ("channel", "post_ref"), "mail": ("mail_ref", "recipient_count"), "invoice": ("amount", "currency", "invoice_ref")}
-SUBJECT = {"spend": "campaign_ref", "post": "post_ref", "mail": "mail_ref", "invoice": "invoice_ref"}
+FIELDS = {"spend": ("amount", "campaign_ref", "currency"), "post": ("channel", "post_ref"), "mail": ("mail_ref", "recipient_count"), "invoice": ("amount", "currency", "invoice_ref"),
+          "payment": ("amount", "currency", "customer_ref", "invoice_ref", "payment_ref"),
+          "refund": ("amount", "currency", "customer_ref", "invoice_ref", "payment_ref", "refund_ref")}
+SUBJECT = {"spend": "campaign_ref", "post": "post_ref", "mail": "mail_ref", "invoice": "invoice_ref", "payment": "invoice_ref", "refund": "invoice_ref"}
+# A payment or a refund is about an invoice: the ledger keeps it under that kind, and its detail names what happened.
+ABOUT_AN_INVOICE = ("payment", "refund")
 _REFERENCE = Field(default=None, min_length=1, max_length=200, pattern=r"\S")
+# The reference of a payment provider is copied into the billing record, whose column takes 80 characters.
+_PROVIDER_REFERENCE = Field(default=None, pattern=r"^[A-Za-z0-9][A-Za-z0-9._:/-]{0,79}$")
 _NAMED = text("SELECT set_config('amc.webhook_endpoint',:endpoint,true)")
 
 
@@ -55,11 +61,14 @@ class Delivery(BaseModel):
     """What a provider may send: an id of its own, a kind and the fields of that kind; every other name is refused."""
     model_config = ConfigDict(extra="forbid")
     id: str = Field(min_length=1, max_length=200, pattern=r"\S")
-    type: Literal["spend", "post", "mail", "invoice"]
+    type: Literal["spend", "post", "mail", "invoice", "payment", "refund"]
     campaign_ref: str | None = _REFERENCE
     post_ref: str | None = _REFERENCE
     mail_ref: str | None = _REFERENCE
     invoice_ref: str | None = _REFERENCE
+    customer_ref: str | None = _REFERENCE
+    payment_ref: str | None = _PROVIDER_REFERENCE
+    refund_ref: str | None = _PROVIDER_REFERENCE
     channel: str | None = Field(default=None, min_length=1, max_length=40, pattern=r"\S")
     amount: StrictInt | None = None
     currency: str | None = Field(default=None, pattern=r"^[A-Z]{3}$")
@@ -111,7 +120,10 @@ def effect_of(delivery):
         not_acceptable()
     if (("amount" in needed and data["amount"] <= 0) or ("recipient_count" in needed and data["recipient_count"] < 0)):
         not_acceptable()
-    return kind, data[SUBJECT[kind]], data.get("amount"), data.get("currency"), {name: data[name] for name in needed if name not in ("amount", "currency", SUBJECT[kind])}
+    detail = {name: data[name] for name in needed if name not in ("amount", "currency", SUBJECT[kind])}
+    if kind in ABOUT_AN_INVOICE:
+        return "invoice", data[SUBJECT[kind]], data["amount"], data["currency"], detail | {"event": kind}
+    return kind, data[SUBJECT[kind]], data.get("amount"), data.get("currency"), detail
 
 
 def effect_view(effect):

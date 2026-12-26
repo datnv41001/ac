@@ -49,7 +49,7 @@ class ConclusionIn(Input):
     observations: Annotated[list[Ref], Field(min_length=1, max_length=12)]
 
 
-def _source(store, revision_id, at, sources):
+def pinned_source(store, revision_id, at, sources):
     """The pinned revision and its state now; `sources` keeps the ones already read in this request."""
     if revision_id not in sources:
         row = store.get(KnowledgeRevision, revision_id)
@@ -60,7 +60,7 @@ def _source(store, revision_id, at, sources):
 def observed(store, row, at, sources):
     """One observation as the API shows it: its excerpt, its date with the state of that date, and the source as it stands now."""
     pinned = row.result
-    source, state = _source(store, pinned["source_revision"], at, sources)
+    source, state = pinned_source(store, pinned["source_revision"], at, sources)
     when = parse_time(pinned["observed_at"]) if pinned["observed_at"] else None
     until = when + timedelta(days=pinned["fresh_days"]) if when else None
     return {"id": pinned["id"], "excerpt": pinned["excerpt"], "observed_at": pinned["observed_at"], "fresh_days": pinned["fresh_days"],
@@ -71,13 +71,14 @@ def observed(store, row, at, sources):
             "recorded_by": row.actor, "recorded_at": stamp(row.effective_at)}
 
 
-def _cited(store, ids):
+def cited_rows(store, ids):
     """The observation rows behind the ids. One that this reader may not see is missing, like one that does not exist."""
     rows = store.db.scalars(store.query(Record).filter_by(operation=OBSERVATION).where(Record.result["id"].as_string().in_(ids)))
     return {row.result["id"]: row for row in rows}
 
 
-def _concluded(row, observations):
+def support(observations):
+    """(state, reasons) of a statement that rests on these observations, as `observed` shows them now."""
     reasons = []
     for item in observations:
         if item["source"]["state"] != "approved":
@@ -85,8 +86,13 @@ def _concluded(row, observations):
         if item["date_state"] != "current":
             reasons.append({"observation_id": item["id"], "issue": item["date_state"]})
     lost = any(reason["issue"].startswith("source_") for reason in reasons)
-    return {"id": row.result["id"], "statement": row.result["statement"], "state": "unsupported" if lost else "needs_review" if reasons else "supported",
-            "reasons": reasons, "observations": observations, "recorded_by": row.actor, "recorded_at": stamp(row.effective_at)}
+    return "unsupported" if lost else "needs_review" if reasons else "supported", reasons
+
+
+def _concluded(row, observations):
+    state, reasons = support(observations)
+    return {"id": row.result["id"], "statement": row.result["statement"], "state": state, "reasons": reasons, "observations": observations,
+            "recorded_by": row.actor, "recorded_at": stamp(row.effective_at)}
 
 
 def _page(store, operation, limit, offset):
@@ -98,7 +104,7 @@ def _page(store, operation, limit, offset):
 @router.post("/observations", status_code=201)
 def observe(body: ObservationIn, store=Depends(writer)):
     def pin(at):
-        source, state = _source(store, body.source_revision, at, {})
+        source, state = pinned_source(store, body.source_revision, at, {})
         if source.kind != "source":
             invalid("An observation needs a source revision")
         if source.digest != body.source_digest:
@@ -130,10 +136,10 @@ def conclude(body: ConclusionIn, store=Depends(writer)):
     def draw(at):
         if len(set(body.observations)) != len(body.observations):
             invalid("Duplicate observation")
-        rows, sources = _cited(store, body.observations), {}
+        rows, sources = cited_rows(store, body.observations), {}
         if len(rows) != len(body.observations):
             missing()
-        if any(_source(store, row.result["source_revision"], at, sources)[1] != "approved" for row in rows.values()):
+        if any(pinned_source(store, row.result["source_revision"], at, sources)[1] != "approved" for row in rows.values()):
             conflict("A cited source is no longer approved")
         return ({"id": new_id(), "statement": body.statement, "observations": body.observations},
                 restrictive(*(row.visibility for row in rows.values())), None)
@@ -145,6 +151,6 @@ def conclude(body: ConclusionIn, store=Depends(writer)):
 def conclusions(limit: Limit = 30, offset: Offset = 0, store=Depends(reader)):
     at, sources = store.now(), {}
     rows, more = _page(store, CONCLUSION, limit, offset)
-    cited = _cited(store, {key for row in rows for key in row.result["observations"]})
+    cited = cited_rows(store, {key for row in rows for key in row.result["observations"]})
     shown = {key: observed(store, row, at, sources) for key, row in cited.items()}
     return {"items": [_concluded(row, [shown[key] for key in row.result["observations"]]) for row in rows], "more": more}
