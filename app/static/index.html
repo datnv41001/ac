@@ -18,18 +18,28 @@
   <link rel="stylesheet" href="/static/campaign-lab.css">
   <script src="/static/campaign-lab.js" defer></script>
   <link rel="stylesheet" href="/static/campaign-engine.css">
+  <script src="/static/ad-accounts.js" defer></script>
   <script src="/static/campaign-operations.js" defer></script>
+  <script src="/static/run-again.js" defer></script>
   <script src="/static/campaign-engine.js" defer></script>
   <link rel="stylesheet" href="/static/rival-prices.css">
   <script src="/static/rival-prices.js" defer></script>
+  <link rel="stylesheet" href="/static/optimization-questions.css">
+  <script src="/static/optimization-questions.js" defer></script>
   <script src="/static/campaign-role-desk.js" defer></script>
   <script src="/static/brand-memory.js" defer></script>
+  <link rel="stylesheet" href="/static/quarter-strategy.css">
+  <script src="/static/quarter-strategy.js" defer></script>
   <link rel="stylesheet" href="/static/support-desk.css">
   <script src="/static/support-desk.js" defer></script>
   <link rel="stylesheet" href="/static/support-ops.css">
   <script src="/static/support-ops.js" defer></script>
   <link rel="stylesheet" href="/static/commercial-desk.css">
   <script src="/static/commercial-desk.js" defer></script>
+  <link rel="stylesheet" href="/static/revision-rounds.css">
+  <script src="/static/revision-rounds.js" defer></script>
+  <link rel="stylesheet" href="/static/lead-desk.css">
+  <script src="/static/lead-desk.js" defer></script>
   <link rel="stylesheet" href="/static/quote-desk.css">
   <script src="/static/quote-desk.js" defer></script>
   <link rel="stylesheet" href="/static/contract-desk.css">
@@ -73,6 +83,8 @@
   <script src="/static/weekly-report.js" defer></script>
   <link rel="stylesheet" href="/static/unsaved-guard.css">
   <script src="/static/unsaved-guard.js" defer></script>
+  <link rel="stylesheet" href="/static/change-points.css">
+  <script src="/static/change-points.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -221,6 +233,7 @@
         <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
         <section id="review-panel" data-screen="reviews" class="panel"></section>
         <section id="weekly-report-reader" data-screen="reviews" class="panel" aria-label="Báo cáo tuần" hidden></section>
+        <section id="change-points" data-screen="reviews" class="panel change-points" aria-labelledby="change-points-title" hidden></section>
         <section id="support-desk" data-screen="support" class="panel" aria-labelledby="support-title" hidden>
           <h2 id="support-title">Hỗ trợ và sự cố</h2>
           <p>Báo sự cố, biết người chịu trách nhiệm và hạn xử lý. Sự cố chỉ đóng khi điều kiện khôi phục đã được xác nhận.</p>
@@ -277,6 +290,22 @@
           </details>
           <p id="commercial-notice" role="status" aria-live="polite"></p>
           <div id="commercial-list"></div>
+        </section>
+        <section id="rounds-desk" data-screen="commercial" class="panel" aria-labelledby="rounds-title" hidden>
+          <h2 id="rounds-title">Vòng sửa của khách</h2>
+          <p>Mỗi lần khách trả lại một bản là một dòng. Lỗi của chúng tôi không tính vòng. Vòng vượt số trong hợp đồng chỉ bắt đầu khi được làm miễn phí hoặc khách đã ký giá.</p>
+          <button type="button" id="rounds-reload" class="secondary">Đọc lại</button>
+          <p id="rounds-notice" role="status" aria-live="polite"></p>
+          <div id="rounds-list"></div>
+        </section>
+        <section id="lead-desk" data-screen="commercial" class="panel" aria-labelledby="lead-title" hidden>
+          <h2 id="lead-title">Khách gửi biểu mẫu</h2>
+          <p>Các biểu mẫu trùng số điện thoại hoặc địa chỉ thư được gom vào một khách. Mỗi khách đi từ biểu mẫu, sang hợp đồng đã ký, rồi tới bước khởi động.</p>
+          <div class="lead-head"><label>Khách hàng (hoặc công ty của bạn)<select id="lead-client"></select></label><button type="button" id="lead-reload" class="secondary">Đọc lại</button></div>
+          <p id="lead-empty" hidden>Chưa có khách hàng nào có thương hiệu. Lập ở «Thiết lập nghiệp vụ» trước.</p>
+          <details id="lead-new"><summary>Ghi biểu mẫu mới</summary><form id="lead-form"></form></details>
+          <p id="lead-notice" role="status" aria-live="polite"></p>
+          <div id="lead-list"></div>
         </section>
         <section id="quote-desk" data-screen="quotes" class="panel" aria-labelledby="quote-title" hidden>
           <h2 id="quote-title">Biểu giá và báo giá</h2>
@@ -377,6 +406,14 @@
         </div>
         <div data-screen="campaigns" class="section-head"><div><h2>Chiến dịch & nhiệm vụ</h2></div></div>
         <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Hãy tạo khách hàng, thương hiệu và chiến dịch ở trên.</div></div>
+        <section id="quarter-strategy" data-screen="campaigns" class="engine-card" aria-labelledby="quarter-title" hidden>
+          <h3 id="quarter-title">Chiến lược quý</h3>
+          <p>Mỗi quý một chiến lược: đã chọn gì, không chọn gì và vì sao, ba mức ngân sách và một KPI chính. Kế hoạch chiến dịch bên dưới có thể gắn vào chiến lược đã duyệt.</p>
+          <label>Thương hiệu của chiến lược<select id="quarter-brand"></select></label>
+          <button id="quarter-reload" type="button" class="secondary">Tải lại</button>
+          <p id="quarter-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="quarter-board"></div>
+        </section>
         <section id="campaign-engine" data-screen="campaigns" aria-labelledby="engine-title" hidden>
           <header class="engine-header"><div><h3 id="engine-title">Điều hành chiến dịch</h3><p id="engine-caption">Chọn chiến dịch để xem mục tiêu, kế hoạch và kết quả sandbox.</p></div>
             <label>Chiến dịch điều hành<select id="engine-select"></select></label>
@@ -393,6 +430,12 @@
           <div id="rival-board"></div>
         </section>
         <section id="weekly-report" data-screen="campaigns" class="panel" aria-label="Báo cáo tuần cho khách" hidden></section>
+        <section id="optimization-questions" data-screen="campaigns" class="engine-card" aria-labelledby="questions-title" hidden>
+          <h3 id="questions-title">Giữ, đổi, dừng hay thử nghiệm</h3>
+          <p>Đặt câu hỏi trước khi có số liệu, rồi xem kết quả đúng ngày đã hẹn. Khi chưa đủ điều kiện, câu trả lời là HOLD và nêu rõ còn thiếu gì. Chọn chiến dịch ở phần trên.</p>
+          <p id="questions-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="questions-board"></div>
+        </section>
         <section id="brand-memory" data-screen="campaigns" class="engine-card" aria-labelledby="memory-title" hidden>
           <h3 id="memory-title">Điều đã học về thương hiệu</h3>
           <p>Những quyết định, điều cần sửa và sở thích rút ra từ các lần làm trước. Đây là ghi chú để bạn tham khảo, hệ thống không tự làm theo.</p>

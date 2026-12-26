@@ -37,6 +37,8 @@ def exercise_dispatch(pool,base,root,owner,qa,plan,monkeypatch):
     cmd("schedule",owner,status=409,**{**schedule,"target":target|{"group_digest":"a"*64}})
     cmd("schedule",owner,status=409,**{**schedule,"target":target|{"destination":"sandbox_ad_slot"}})
     cmd("schedule",owner,status=422,**{**schedule,"target":target|{"destination":"https://invalid.example"}})
+    from test_ad_accounts import named_account
+    schedule |= named_account(api,root,owner,qa)
     issued=cmd("schedule",owner,**schedule)
     from test_spend_lock import lock_spend
     cmd("authorize",qa,status=409,action_id=schedule["action_id"])

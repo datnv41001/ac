@@ -80,6 +80,8 @@ def prepared(api, admin, base, client, brand, campaign, bid, workflow=c3_marketi
             "name": info["kpi"],
             "objective": goal["id"],
             "source": kpi_source["id"],
+            # WF-04: a campaign plan is approved only when its primary KPI has a baseline and a target; None leaves one out.
+            **{k: v for k, v in (("baseline", info.get("kpi_baseline", "12")), ("target", info.get("kpi_target", "20"))) if v is not None},
             **({"measurement": info["measurement"]} if "measurement" in info else {
                 "owner": "Analyst",
                 "unit": info.get("kpi_unit", "requests"),

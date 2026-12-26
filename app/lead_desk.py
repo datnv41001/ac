@@ -1,0 +1,345 @@
+"""Lead desk (WF-01): forms of one person become one lead, and the lead leads to a signed statement of work and to onboarding.
+
+Forms are put together by a telephone number or a mail address, never by a name, and only inside one customer of one agency. A person can
+take a form out again or put it with another lead. A form, its consents and every decision are append-only records of the journal; the
+leads are worked out from them at every read, so nothing is merged or lost. What a person typed about themselves lies in a restricted
+record: other staff see a masked copy. Whether the scope is signed is asked from the statement of work itself, so a new price ends it."""
+import hmac
+import re
+import unicodedata
+from typing import Annotated, Literal
+
+from fastapi import APIRouter, Depends, Query
+from pydantic import AfterValidator, BeforeValidator, EmailStr, Field, model_validator
+from sqlalchemy import select, text
+from sqlalchemy.orm import Session
+
+from . import commercial, redaction
+from .commercial_models import SowDocument
+from .contact_sequences import Digest, Moment
+from .database import get_db
+from .input_rules import Offset
+from .knowledge_contracts import Input, Key, Ref
+from .knowledge_models import KnowledgeCommand as Record
+from .knowledge_store import Store, canonical, conflict, digest, missing, parse_time, stamp
+from .models import Brand, new_id
+from .security import current_user, require_tenant
+from .session_keys import key as secret
+from .text_hygiene import IGNORABLE
+from .text_search import exact, plain
+
+router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/leads", tags=["Leads"])
+FORM, PLACE, SCOPE, ONBOARD = OPS = ("lead_form", "lead_place", "lead_scope", "lead_onboarding")
+CONTACT, HIDDEN = "lead_contact", "•••"
+LIMITS = ["Synthetic people only; nobody is written to or called from here.",
+          "Forms are put together by telephone number or mail address, never by name; a person can take them apart."]
+
+
+def _seen(value):
+    """The characters a person sees: no hidden ones, full-width digits as ordinary digits."""
+    return "".join(c for c in unicodedata.normalize("NFKC", IGNORABLE.sub("", value)) if unicodedata.category(c) != "Cf").strip()
+
+
+def phone_key(value):
+    """One form of a number however it is written: 0900 000 678, +84 (0) 900.000.678 and 84900000678 are +84900000678."""
+    number = re.sub(r"[\s().\-/\u2010-\u2015]", "", _seen(value))
+    number = "+" + number[2:] if number.startswith("00") else number
+    local = re.fullmatch(r"(?:\+840?|0)([1-9]\d{8,9})|84([1-9]\d{8,9})|([35789]\d{8})", number, re.ASCII)
+    if local:
+        return "+84" + next(filter(None, local.groups()))
+    if number.startswith("+84") or not re.fullmatch(r"\+[1-9]\d{7,14}", number, re.ASCII):
+        raise ValueError("Write the whole telephone number, starting with 0 or +84")
+    return number
+
+
+def mail_key(value):
+    return _seen(value).casefold()
+
+
+def _open_text(value):
+    if redaction.mask(_seen(value)) != _seen(value):
+        raise ValueError("Everybody at the agency reads this field; leave telephone numbers, addresses and link parameters out")
+    return value
+
+
+def _number(value):
+    phone_key(value)
+    return value
+
+
+Line = Annotated[str, Field(min_length=1, max_length=200, pattern=r"^[^\x00-\x1f\x7f]+$")]
+Open = Annotated[Line, AfterValidator(_open_text)]
+Whole = Annotated[int, Field(strict=True, ge=1)]
+Mail = Annotated[EmailStr, BeforeValidator(lambda v: _seen(v) if isinstance(v, str) else v)]
+
+
+class Consent(Input):
+    purpose: Literal["quote_request", "appointment_request", "newsletter", "offers", "service_follow_up"]
+    wording: Open
+
+
+class Form(Input):
+    key: Key
+    synthetic: Literal[True]
+    brand_id: Ref
+    form: Open
+    page: Open
+    received_at: Moment
+    name: Line
+    phone: Annotated[str, Field(max_length=60), AfterValidator(_number)] | None
+    email: Mail | None
+    need: Annotated[str, Field(min_length=1, max_length=1000, pattern=r"^[^\x00-\x08\x0b-\x1f\x7f]+$")]
+    consents: Annotated[list[Consent], Field(max_length=5)]
+
+    @model_validator(mode="after")
+    def usable(self):
+        if not self.phone and not self.email:
+            raise ValueError("A form needs a telephone number or a mail address")
+        if len({c.purpose for c in self.consents}) != len(self.consents):
+            raise ValueError("A form names each purpose once")
+        return self
+
+
+class Change(Input):
+    key: Key
+    expected_revision: Whole
+
+
+class Placement(Change):
+    form_id: Ref
+    to_lead: Ref | None  # None: another person, who gets a lead of their own; the lead itself: a form that waited stays here
+    reason: Open
+
+
+class Scope(Change):
+    sow_id: Ref | None  # None: linked by mistake, so another lead can take it
+
+
+class Onboarding(Change):
+    brand_id: Ref
+    sow_revision: Whole
+    sow_digest: Digest
+
+
+class Desk(Store):
+    """The journal of one customer across its brands; a write also holds the customer, because two brands may get a form at once."""
+
+    def __init__(self, db, user, tenant_id, client_id, brand_id=None, *, write=False):
+        require_tenant(db, user, tenant_id)
+        brand_id = brand_id or db.scalar(select(Brand.id).filter_by(tenant_id=tenant_id, client_id=client_id).order_by(Brand.id).limit(1))
+        super().__init__(db, user, tenant_id, client_id, brand_id, write=write)
+        if write and self.postgres:
+            db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:held,145))"), {"held": f"leads:{tenant_id}:{client_id}"})
+
+    def query(self, table):
+        rows = select(table).where(table.tenant_id == self.scope["tenant_id"], table.client_id == self.scope["client_id"])
+        return rows if self.approver else rows.where(table.visibility != "restricted")
+
+    def keyed(self, *parts):
+        """The same contact gives another digest at another agency or customer, and none can be guessed without the key."""
+        message = canonical(["lead-desk/1", self.scope["tenant_id"], self.scope["client_id"], *parts])
+        return hmac.new(secret("AMC_QUOTA_KEY"), message.encode(), "sha256").hexdigest()
+
+    def sow(self, sow_id, lock=False):
+        found = select(SowDocument).filter_by(tenant_id=self.scope["tenant_id"], client_id=self.scope["client_id"], id=sow_id)
+        row = self.db.scalar(found.with_for_update() if lock and self.postgres else found)
+        if not row:
+            missing()
+        return commercial.view(self.db, row)
+
+    def change(self, operation, lead_id, body, make):
+        """One decision about a lead as it was read; `make` gets the leads and the lead and returns what the journal keeps."""
+        def write(at):
+            leads, count = _leads(self)
+            lead = leads.get(lead_id) or missing()
+            if lead["revision"] != body.expected_revision:
+                conflict("The lead changed since it was read; reload it")
+            return {"n": count + 1, "lead_id": lead_id, "by": self.actor, "at": stamp(at), **make(leads, lead)}, "internal", None
+        return _public(self.command(operation, body, write, target=lead_id))
+
+
+def _public(row):
+    return {k: v for k, v in row.items() if k not in ("match", "request_key", "n")}
+
+
+def _leads(s):
+    """Every lead with its forms, worked out from the journal in the order it was written (`n`, never the clock)."""
+    events = [(row.operation, row.result) for row in s.db.scalars(s.query(Record).where(Record.operation.in_(OPS)))]
+    leads, forms = {}, {}
+    for operation, event in sorted(events, key=lambda e: e[1]["n"]):
+        lead = leads.setdefault(event["lead_id"], {"id": event["lead_id"], "forms": [], "placements": [], "sow_id": None, "onboarding": None})
+        lead["revision"] = event["n"]
+        if operation == FORM:
+            forms[event["form_id"]] = event
+            lead["forms"].append(event)
+        elif operation == SCOPE:
+            lead["sow_id"] = event["sow_id"]
+        elif operation == ONBOARD:
+            lead["onboarding"] = event
+        else:
+            # A person decided: what the desk guessed about this form no longer counts.
+            form, move = {**forms[event["form_id"]], "candidates": [], "matched_on": [], "differs_on": []}, _public(event)
+            target = leads.setdefault(event["to_lead"], {**lead, "id": event["to_lead"], "forms": [], "placements": [], "sow_id": None, "onboarding": None})
+            lead["forms"] = [f for f in lead["forms"] if f["form_id"] != event["form_id"]]
+            target["forms"] = sorted([*target["forms"], form], key=lambda f: f["n"])
+            target["revision"] = event["n"]
+            for touched in {lead["id"]: lead, target["id"]: target}.values():
+                touched["placements"] = [*touched["placements"], move]
+    return {k: lead for k, lead in leads.items() if lead["forms"]}, len(events)
+
+
+def _place(leads, match):
+    """The lead that shares most contact details with a form. Two leads that share equally many are left to a person."""
+    shared = {}
+    for lead in leads.values():
+        if kinds := [k for k, v in match.items() if any(f["match"].get(k) == v for f in lead["forms"])]:
+            shared[lead["id"]] = kinds
+    best = [k for k, kinds in shared.items() if len(kinds) == max(map(len, shared.values()))]
+    if len(best) != 1:
+        return None, [], [], sorted(best)
+    others = [k for k in match if k not in shared[best[0]] and any(k in f["match"] for f in leads[best[0]]["forms"])]
+    return best[0], shared[best[0]], others, []
+
+
+def _masked(body):
+    """The copy for staff without the right. The name is hidden in any case and also without its accents, but «mái» stays when the name is Mai."""
+    need = redaction.mask(_seen(body.need)).replace(redaction.HIDDEN, HIDDEN)
+    if body.phone:  # also without the 0 in front, which nobody would take for a number elsewhere
+        need = re.sub(r"\D{0,3}".join(phone_key(body.phone)[-9:]), HIDDEN, need)
+    name = {form(word) for word in re.findall(r"\w\w+", _seen(body.name)) for form in (exact, plain)}
+    need = re.sub(r"\w+", lambda word: HIDDEN if exact(word[0]) in name else word[0], need)
+    return {"masked": True, "name": " ".join(w[0].upper() + "." for w in body.name.split()), "phone": f"{HIDDEN} {phone_key(body.phone)[-3:]}" if body.phone else None,
+            "email": f"{body.email[0]}{HIDDEN}@{HIDDEN}" if body.email else None, "need": need}
+
+
+def _show(s, leads, chosen):
+    """The chain of each lead as one record: forms, consents, statement of work and onboarding as they stand now."""
+    raw = {}
+    if s.approver:
+        raw = {r.result["form_id"]: {"masked": False, **{k: r.result[k] for k in ("name", "phone", "email", "need")}}
+               for r in s.db.scalars(s.query(Record).filter_by(operation=CONTACT))}
+    shown = []
+    for lead in chosen:
+        scope, opened, state = None, lead["onboarding"], "new"
+        if lead["sow_id"]:
+            sow = s.sow(lead["sow_id"])
+            now, state = sow["revisions"][-1], "signed" if sow["effective"] else "signoff_needed"
+            scope = {"sow_id": sow["id"], "title": sow["title"], "signed": sow["effective"], "signed_before": any(r["signed_by"] for r in sow["revisions"][:-1]),
+                     **{k: now[k] for k in ("revision", "digest", "scope", "price_amount", "currency", "signed_by", "signed_at")}}
+            if opened:
+                same = (opened["sow_id"], opened["sow_revision"], opened["sow_digest"]) == (sow["id"], now["revision"], now["digest"])
+                stands = "signoff_needed" if not sow["effective"] else "in_force" if same else "terms_changed"
+                opened, state = {**_public(opened), "state": stands}, {"in_force": "onboarding", "terms_changed": "confirm_onboarding"}.get(stands, state)
+        forms = [{"id": f["form_id"], **{k: f[k] for k in ("brand_id", "form", "page", "received_at", "matched_on", "differs_on", "by")},
+                  "contact": raw.get(f["form_id"], f["contact"])} for f in lead["forms"]]
+        shown.append({"id": lead["id"], "revision": lead["revision"], "state": state, "forms": forms, "placements": lead["placements"],
+                      "consents": [{**c, "form_id": f["form_id"], **{k: f[k] for k in ("form", "page", "brand_id", "received_at")}} for f in lead["forms"] for c in f["consents"]],
+                      "candidates": sorted({c for f in lead["forms"] for c in f["candidates"] if c in leads and c != lead["id"]}), "scope": scope, "onboarding": opened})
+    return shown
+
+
+def onboarding_for(db, user, tenant_id, client_id, brand_id):
+    """For the next step (brand kit, WF-02): the newest onboarding of this brand whose signed scope still holds, or None."""
+    s = Desk(db, user, tenant_id, client_id, brand_id)
+    leads, _ = _leads(s)
+    newest = sorted((lead for lead in leads.values() if (lead["onboarding"] or {}).get("brand_id") == brand_id), key=lambda lead: -lead["onboarding"]["n"])
+    return next((row["onboarding"] for row in _show(s, leads, newest) if row["onboarding"]["state"] == "in_force"), None)
+
+
+def reader(tenant_id: str, client_id: str, user=Depends(current_user), db: Session = Depends(get_db)):
+    return Desk(db, user, tenant_id, client_id)
+
+
+def writer(tenant_id: str, client_id: str, user=Depends(current_user), db: Session = Depends(get_db)):
+    return Desk(db, user, tenant_id, client_id, write=True)
+
+
+@router.get("")
+def listed(s=Depends(reader), limit: Annotated[int, Query(ge=1, le=100)] = 50, offset: Offset = 0):
+    leads, _ = _leads(s)
+    newest = sorted(leads.values(), key=lambda lead: -lead["revision"])
+    return {"synthetic": True, "limits": LIMITS, "total": len(leads), "leads": _show(s, leads, newest[offset:offset + limit])}
+
+
+@router.get("/{lead_id}")
+def one(lead_id: str, s=Depends(reader)):
+    leads, _ = _leads(s)
+    return _show(s, leads, [leads.get(lead_id) or missing()])[0]
+
+
+@router.post("/forms", status_code=201)
+def record(tenant_id: str, client_id: str, body: Form, user=Depends(current_user), db: Session = Depends(get_db)):
+    s = Desk(db, user, tenant_id, client_id, body.brand_id, write=True)
+    if not s.approver:  # the contact goes into a restricted record, which only an approver may write
+        missing()
+
+    def make(at):
+        if parse_time(body.received_at) > at:
+            conflict("A form cannot arrive in the future")
+        leads, count = _leads(s)
+        request = s.keyed("request", body.key)
+        if any(f["request_key"] == request for lead in leads.values() for f in lead["forms"]):
+            conflict("This request is already recorded for this customer")
+        match = {k: s.keyed(k, v) for k, v in (("phone", body.phone and phone_key(body.phone)), ("email", body.email and mail_key(body.email))) if v}
+        lead_id, matched, differs, candidates = _place(leads, match)
+        form_id = new_id()
+        s.insert(Record, "restricted", operation=CONTACT, actor=s.actor, key="lead-contact:" + form_id, request_digest=s.keyed("contact", form_id), snapshot_id=None,
+                 effective_at=at, queued_at=None, result={"form_id": form_id, **body.model_dump(include={"name", "phone", "email", "need"})})
+        return {"n": count + 1, "form_id": form_id, "lead_id": lead_id or new_id(), "joined": bool(lead_id), "matched_on": sorted(matched), "differs_on": differs,
+                "candidates": candidates, "match": match, "request_key": request, "contact": _masked(body), "by": s.actor, "at": stamp(at),
+                **body.model_dump(include={"brand_id", "form", "page", "received_at", "consents"})}, "internal", None
+    return _public(s.command(FORM, body, make, fingerprint_input=s.keyed("form", body.model_dump(mode="json"))))
+
+
+@router.post("/{lead_id}/placements", status_code=201)
+def place(lead_id: str, body: Placement, s=Depends(writer)):
+    def make(leads, lead):
+        form = next((f for f in lead["forms"] if f["form_id"] == body.form_id), None) or missing()
+        only, target = len(lead["forms"]) == 1, body.to_lead
+        if only and not target:
+            if not form["candidates"]:
+                conflict("This is the only form of the lead; there is nothing to separate")
+            target = lead_id
+        if target and target not in leads or target == lead_id and not form["candidates"]:
+            missing()
+        if only and target != lead_id and lead["sow_id"]:
+            conflict("This lead already has a statement of work; move the forms of the other lead here instead")
+        return {"form_id": body.form_id, "to_lead": target or new_id(), "reason": body.reason}
+    done = s.change(PLACE, lead_id, body, make)
+    return {**done, "lead_id": done["to_lead"], "from_lead": lead_id}
+
+
+@router.post("/{lead_id}/scope", status_code=201)
+def link(lead_id: str, body: Scope, s=Depends(writer)):
+    def make(leads, lead):
+        if body.sow_id:
+            s.sow(body.sow_id)  # a statement of work of another customer reads as one that exists nowhere
+            if any(other["sow_id"] == body.sow_id for other in leads.values()):
+                conflict("This statement of work already belongs to a lead")
+        elif not lead["sow_id"]:
+            conflict("No statement of work is linked")
+        if lead["onboarding"]:
+            conflict("Onboarding is open on the linked statement of work; change its price or scope there")
+        return {"sow_id": body.sow_id}
+    return s.change(SCOPE, lead_id, body, make)
+
+
+@router.post("/{lead_id}/onboarding", status_code=201)
+def onboard(tenant_id: str, client_id: str, lead_id: str, body: Onboarding, user=Depends(current_user), db: Session = Depends(get_db)):
+    s = Desk(db, user, tenant_id, client_id, body.brand_id, write=True)
+
+    def make(leads, lead):
+        if not lead["sow_id"]:
+            conflict("Link the statement of work first")
+        sow, before = s.sow(lead["sow_id"], lock=True), lead["onboarding"]  # held, so the price cannot change while this is written
+        now, read = sow["revisions"][-1], (body.sow_revision, body.sow_digest)
+        if read != (now["revision"], now["digest"]):
+            conflict("The statement of work changed; read the current revision")
+        if not sow["effective"]:
+            conflict("The customer has not signed the current revision")
+        if before and (*read, body.brand_id) == (before["sow_revision"], before["sow_digest"], before["brand_id"]):
+            conflict("Onboarding is already open on these terms for this brand")
+        opened = {"id": new_id(), "revision": before["revision"] + 1 if before else 1, "brand_id": body.brand_id, "sow_id": sow["id"],
+                  "sow_revision": now["revision"], "sow_digest": now["digest"], "opened_by": s.actor, "opened_at": stamp(s.now())}
+        return {**opened, "digest": digest(canonical({**opened, "lead_id": lead_id}))}
+    return s.change(ONBOARD, lead_id, body, make)

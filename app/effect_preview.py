@@ -4,10 +4,11 @@ A preview holds the effect itself (destination, public fields, content digest) a
 membership epoch of the authorizer and the approval of the content group. Execution derives both again under the campaign lock
 and stops before the effect when either differs, so an authorizer who lost the role and got it back needs a new preview too. Nothing
 here sends: the targets are the fixed local destinations of the sandbox and every effect reports `external_writes` 0."""
-from . import campaign_operations_capabilities as capabilities
+from . import ad_accounts, campaign_operations_capabilities as capabilities
 from .c3_reviewer import active_approver
 from .knowledge_store import conflict, stamp
 from .models import new_id
+from .spend_lock import could_spend
 
 AGAIN = "; preview the outgoing effect again"
 
@@ -23,13 +24,19 @@ def _right(store, campaign_id, row, inspect=None):
             "approval_receipt": row["target"]["approval_receipt"]}
 
 
+def effect(store, doc, row, *, inspect=None):
+    """What the action does, and for a paid one the ad account it pays from."""
+    done = capabilities.perform(store, doc, row["target"], inspect=inspect)
+    return {**done, "ad_account": ad_accounts.require(store, row, inspect)} if could_spend(row) else done
+
+
 def preview(store, campaign_id, doc, row, *, inspect=None):
     if row["state"] not in {"authorized", "failed"}:
         conflict("Only an authorized action that did not run yet has an outgoing effect to preview")
     if not row.get("target"):
         conflict("This action names no target; retarget it first")
     return {**row, "preview": {"id": new_id(), "by": store.actor, "at": stamp(store.now()),
-                               "effect": capabilities.perform(store, doc, row["target"], inspect=inspect),
+                               "effect": effect(store, doc, row, inspect=inspect),
                                "right": _right(store, campaign_id, row, inspect)}}
 
 
@@ -59,7 +66,10 @@ def require_current(store, campaign_id, doc, row, preview_id, *, dispatched, ins
         if preview_id:
             conflict("This action has no current preview with that ID")
         return
-    if seen["effect"] != capabilities.perform(store, doc, row["target"], inspect=inspect):
+    now = effect(store, doc, row, inspect=inspect)
+    if seen["effect"] != now:
+        if {**seen["effect"], "ad_account": None} == {**now, "ad_account": None}:
+            conflict("The ad account changed after the preview" + AGAIN)
         conflict("The target changed after the preview" + AGAIN)
     if seen["right"] != _right(store, campaign_id, row, inspect):
         conflict("The right changed after the preview" + AGAIN)

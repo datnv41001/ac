@@ -1,0 +1,13 @@
+.change-points blockquote { margin: .5rem 0; padding: .5rem .75rem; border-inline-start: 3px solid var(--accent); overflow-wrap: anywhere; white-space: pre-wrap; }
+.change-points [role=status] { min-height: 2.6rem; max-height: 12rem; overflow: auto; }
+.change-points form { display: grid; gap: .75rem; margin-block: .75rem; }
+.change-points form > * { margin: 0; }
+.change-points form button { justify-self: start; }
+.change-points :is(select, textarea) { display: block; width: 100%; max-width: 100%; margin-block-start: .3rem; }
+.change-points .change-words { color: var(--ink); overflow-wrap: anywhere; white-space: pre-line; }
+.change-points :is(small, li) { color: var(--muted); }
+.change-points ol { padding-inline-start: 1.4rem; }
+.change-points li + li { margin-block-start: .75rem; }
+.change-points article { padding-block: .75rem; border-block-start: 1px solid var(--border); }
+.change-points h4 { overflow-wrap: anywhere; }
+::highlight(change-passage) { background-color: #ffe08a; color: #172c28; }

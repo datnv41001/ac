@@ -10,12 +10,11 @@ from datetime import date, datetime, timezone
 from typing import Annotated
 
 from fastapi import Query, Request
-from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
-from fastapi.responses import JSONResponse
 from pydantic import AfterValidator, AwareDatetime, WrapValidator
 
-UNSTORABLE = re.compile("[\x00\ud800-\udfff]")
+from .safe_errors import UNSTORABLE, refusal  # noqa: F401  the 422 that `gate` raises becomes an answer there
+
 LARGEST, DEEPEST = 2**63, 100
 INTEGER = 2**31 - 1  # the largest value of an integer column
 
@@ -56,18 +55,6 @@ async def gate(request: Request):
             raise RequestValidationError([error])
     if error := problem(getattr(request, "_json", None), "body"):
         raise RequestValidationError([error])
-
-
-def refusal(exc: RequestValidationError):
-    """The usual 422 with the refused input, or without it when the input cannot be written as JSON."""
-    try:
-        return JSONResponse({"detail": jsonable_encoder(exc.errors())}, 422)
-    except (ValueError, RecursionError):  # UnicodeError is a ValueError
-        def plain(text):
-            return text.encode("utf-8", "replace").decode() if isinstance(text, str) else text
-
-        return JSONResponse({"detail": [{"type": error["type"], "loc": [plain(part) for part in error["loc"]], "msg": plain(error["msg"])}
-                                        for error in exc.errors()]}, 422)
 
 
 def storable(value: str):

@@ -42,8 +42,13 @@ def a_free_action_moved_to_a_paid_placement(desk):
     paid = {"contract": "sandbox-capability/1", "mode": "manual", "group": "ad", "channel": "paid_media", "destination": "sandbox_ad_slot",
             "group_digest": next(a["digest"] for a in made if a["kind"] == "ad"), "action_type": "rehearse_placement"}
 
+    from test_ad_accounts import named_account
+    paying = named_account(desk.api, desk.root, desk.owner, desk.authorizer)
+
     def move(action, target):
-        return {"target_digest": desk.send("retarget_action", action, target=target)["value"]["target"]["capability_digest"]}
+        desk.send("retarget_action", action, target=target)
+        row = desk.send("name_account", action, **paying)["value"]
+        return {"target_digest": row["target"]["capability_digest"], "account_digest": row["ad_account"]["digest"]}
 
     def lock(revision):
         return lock_spend(desk.api, desk.root, plan, desk.owner, desk.authorizer, cap=0, revision=revision)["digest"]

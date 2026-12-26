@@ -32,6 +32,16 @@ def state(doc, digest, review_digest, review_status):
     return BEFORE_SHARE.get(doc.status, "awaiting_qa")
 
 
+def first_of_same(versions):
+    """The number of the version whose content the last one repeats, or None when the last one brought its own content."""
+    first = last = versions[-1]
+    for row in reversed(versions):
+        if row.digest != last.digest:
+            break
+        first = row
+    return None if first is last else first.version
+
+
 def emails(db, member):
     """The addresses of the customers' readers: for approvers only, as on the screen that manages their rights."""
     if member.role not in ("admin", "owner"):
@@ -72,7 +82,7 @@ def views(db, member, documents):
             return doc.qa_revision if shared and row is last else revisions.get(row.id)
 
         sent = last and {"review_id": last.id, "version": last.version, "revision": revision(last), "digest": last.digest,
-                         "at": stamp(last.created_at), "expires_at": stamp(as_utc(last.expires_at))}
+                         "at": stamp(last.created_at), "expires_at": stamp(as_utc(last.expires_at)), "same_as": first_of_same(versions)}
         answer = next((row for row in reversed(versions) if row.kind in DECIDED), None)
         decision = answer and {
             "kind": answer.kind, "note": answer.note, "at": stamp(answer.decided_at),

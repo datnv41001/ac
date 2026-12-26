@@ -11,6 +11,7 @@ from browser_decision_screens import MARKUP, SQLITE, screen
 from campaign_planner_fixtures import CASES
 from knowledge_fixtures import accepted, scope
 from test_action_outlook import withdraw_product
+from test_ad_accounts import named_account
 from test_case_split import _sku
 from test_channel_editions import sqlite_channel, workforce  # noqa: F401
 from test_effect_preview import Gateway
@@ -43,7 +44,7 @@ def test_the_target_changes_on_the_screen_and_a_refused_step_is_not_offered(api,
     asset = gate.assets["landing"]
     for action, cost, minutes in (("co-phi", 10, -1), ("ngay-mai", 0, 1440)):
         gate.send("schedule", action, deliverable_id=asset["deliverable_id"], expected_revision=asset["revision"], cost_vnd=cost,
-                  expected_digest=asset["document_digest"], target=gate.target("landing"),
+                  expected_digest=asset["document_digest"], target=gate.target("landing"), **(named_account(api, gate.root, owner, gate.reviewer) if cost else {}),
                   due_at=(datetime.now(timezone.utc) + timedelta(minutes=minutes)).isoformat())
     gate.allow("ngay-mai")
     lock_spend(api, gate.root, plan, gate.reviewer, owner, cap=5)

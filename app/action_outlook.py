@@ -5,7 +5,7 @@ and the list of the local dispatcher cannot promise more than the server keeps. 
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from . import campaign_operations as operations, spend_lock
+from . import ad_accounts, campaign_operations as operations, spend_lock
 from .campaign_operations_contracts import DecideAction, Execute, PreviewAction
 from .campaign_planner import active_plan
 from .delivery_models import PortalInvitation
@@ -40,6 +40,11 @@ def outlook(store, user, campaign_id, state):
     inspect = Inspection()
 
     def refusal(kind, row):
+        """The plain click does not name the account that was named later. When nothing else stands in the way, that is the answer."""
+        why = asked(kind, row, (row.get("ad_account") or {}).get("digest") if kind == "authorize" else None)
+        return why or (ad_accounts.UNREAD if kind == "authorize" and row.get("account_named_by") and row.get("ad_account") else None)
+
+    def asked(kind, row, account):
         if stopped:
             return stopped
         if row["plan_id"] != plan["id"]:
@@ -57,7 +62,7 @@ def outlook(store, user, campaign_id, state):
             if kind == "execute":
                 cmd = Execute(**named, preview_id=read["id"] if read and not dispatched else None)
             else:
-                cmd = (PreviewAction if kind == "preview_action" else DecideAction)(**named, target_digest=target["capability_digest"] if target else None)
+                cmd = (PreviewAction if kind == "preview_action" else DecideAction)(**named, target_digest=target["capability_digest"] if target else None, account_digest=account)
             spend_lock.require(cmd, state, plan, store, inspect=inspect)
             operations.action_command(cmd, state, plan, store, user, campaign_id, dispatched=dispatched and kind == "execute", inspect=inspect)
         except HTTPException as refused:
@@ -94,6 +99,6 @@ def people(store, ids):
 
 def named(state):
     """The ids of the people whose part in this campaign the screen tells."""
-    fields = {"actions": ("scheduled_by", "authorized_by", "retargeted_by"), "spend_locks": ("owner_id", "proposed_by", "approved_by"),
+    fields = {"actions": ("scheduled_by", "authorized_by", "retargeted_by", "account_named_by"), "spend_locks": ("owner_id", "proposed_by", "approved_by"),
               "appointments": ("assignee_id",), "leads": ("assignee_id",)}
     return {row.get(field) for bucket, names in fields.items() for row in state[bucket].values() for field in names}

@@ -23,6 +23,7 @@ from .security import current_user, require_tenant
 from .workforce_models import WorkforceBrief, WorkforceRun
 from .business_intake import Selections
 from .campaign_planner_pack import KINDS, compose_plan
+from .quarter_strategy import StrategyPin, bind_plan, check_plan
 from .task_stop import Stops, attach, check_approval
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/engine", tags=["Campaign planner"])
@@ -45,6 +46,8 @@ class Proposal(Input):
     owners: Annotated[dict[Annotated[str, Field(min_length=1, max_length=40)], Annotated[str, Field(max_length=80)]], Field(max_length=8)] | None = None
     # When a task must stop, by package; without it the last day of the plan applies (AIO-01).
     stops: Stops | None = None
+    # The approved quarter strategy this plan serves (WF-04).
+    quarter_strategy: StrategyPin | None = None
 
     @field_validator("usage_date")
     @classmethod
@@ -238,7 +241,8 @@ def propose(tenant_id: str, campaign_id: str, body: Proposal, user: User = Depen
         selected = [selection(s, campaign_id, mid, stage="queue") for mid in sorted(body.manifest_ids)]
         if len({p[1]["options"]["workflow"] for p in selected}) != len(selected):
             conflict("Choose at most one manifest per production workflow")
-        return attach(compose_plan(s, campaign_id, selected, body, new_id()), body.stops), "restricted", None
+        plan = attach(compose_plan(s, campaign_id, selected, body, new_id()), body.stops)
+        return bind_plan(s, plan, selected[0][1], body.quarter_strategy), "restricted", None
 
     inputs = body.model_dump(mode="json")
     if inputs["intake_fields"] is None:
@@ -249,7 +253,7 @@ def propose(tenant_id: str, campaign_id: str, body: Proposal, user: User = Depen
     if inputs["ai_budget_microusd_per_run"] == 10000:
         del inputs["ai_budget_microusd_per_run"]
     # Plans proposed before these fields existed carry none of them: their retries keep their digest.
-    for optional in ("usage_date", "owners", "stops"):
+    for optional in ("usage_date", "owners", "stops", "quarter_strategy"):
         if inputs[optional] is None:
             del inputs[optional]
     return s.command("campaign_plan", body, make, target=campaign_id, fingerprint_input=inputs)
@@ -276,8 +280,9 @@ def approve(tenant_id: str, campaign_id: str, plan_id: str, body: Approval, user
         for ref in plan["manifests"].values():
             if ref["brief_id"] in commissioned and ref not in carried:
                 conflict("This brief already belongs to a commissioned plan. Prepare a new brief for the next revision")
-            snap, _, projection = selection(s, campaign_id, ref["id"], stage="queue")
+            snap, manifest, projection = selection(s, campaign_id, ref["id"], stage="queue")
             check_requirements(plan, projection)
+            check_plan(s, plan, manifest)
             if db.scalar(select(WorkforceRun.id).filter_by(tenant_id=tenant_id, campaign_id=campaign_id, brief_id=ref["brief_id"])):
                 conflict("A commissioned workflow requires a fresh brief before production")
             # Publish only an opaque reservation under the brief's scope. Plan details stay restricted.

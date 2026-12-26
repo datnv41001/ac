@@ -2,13 +2,10 @@
 
 `python -X utf8 -m app.edge_guard` prints every sensitive route with its limit. The list is computed from the code of the routes."""
 
-import base64
 from functools import lru_cache
-import hashlib
 import inspect
 import ipaddress
 import mimetypes
-import re
 import sys
 import types
 from typing import get_args
@@ -33,6 +30,8 @@ FIXED = ("default-src 'none'; object-src 'none'; base-uri 'none'; frame-ancestor
 POLICY = (FIXED + "script-src 'self' " + " ".join(f"'sha256-{digest}'" for digest in LANDING_SCRIPTS)
           + "; style-src 'self' 'unsafe-inline'; style-src-attr 'none'; img-src 'self' data:; media-src data:; font-src 'self'; "
           "trusted-types default; require-trusted-types-for 'script'")
+# The API page of app/api_reference.py is one piece of markup with its style; nothing else may run or load there.
+REFERENCE, REFERENCE_POLICY = ("/docs", "/redoc"), FIXED + "script-src 'none'; style-src 'unsafe-inline'"
 HEADERS = {
     "X-Content-Type-Options": "nosniff", "X-Frame-Options": "DENY", "Referrer-Policy": "same-origin",
     "Cross-Origin-Opener-Policy": "same-origin", "Cross-Origin-Resource-Policy": "same-origin",
@@ -82,40 +81,22 @@ def behind_tls(scope):
             and Headers(scope=scope).getlist("x-forwarded-proto") == ["https"])
 
 
-def reference_policy(html):
-    """FastAPI's API reference loads its viewer from a public host: only the addresses and scripts of that very page."""
-    links = " ".join(sorted(set(re.findall(r'(?:src|href)="(https://[^"?]+)', html))))
-    inline = " ".join(f"'sha256-{base64.b64encode(hashlib.sha256(script.encode()).digest()).decode()}'"
-                      for script in re.findall(r"<script>(.*?)</script>", html, re.S))
-    return (f"{FIXED}script-src {links} {inline}; style-src {links} 'unsafe-inline'; img-src {links} data:; "
-            "font-src https://fonts.gstatic.com; worker-src blob:")
-
-
 class Guard:
-    def __init__(self, app, reference):
-        self.app, self.reference = app, reference
+    def __init__(self, app):
+        self.app = app
 
     async def __call__(self, scope, receive, send):
         if scope["type"] != "http":
             return await self.app(scope, receive, send)
-        held = None
 
         async def guarded(message):
-            nonlocal held
             if message["type"] == "http.response.start":
                 headers = MutableHeaders(scope=message)
-                headers["Content-Security-Policy"] = POLICY
+                headers["Content-Security-Policy"] = REFERENCE_POLICY if scope["path"] in REFERENCE else POLICY
                 for name, value in HEADERS.items():
                     headers.setdefault(name, value)
                 if behind_tls(scope):
                     headers["Strict-Transport-Security"] = "max-age=31536000"
-                if scope["path"] in self.reference and message["status"] == 200:
-                    held = message
-                    return
-            elif held:
-                MutableHeaders(scope=held)["Content-Security-Policy"] = reference_policy(message.get("body", b"").decode())
-                await send(held)
-                held = None
             await send(message)
 
         await self.app(scope, receive, guarded)
@@ -128,7 +109,7 @@ def install(app):
     mimetypes.add_type("text/javascript", ".js")
     # Around the whole stack, because Starlette writes the answer to an unexpected error outside every middleware.
     build = app.build_middleware_stack
-    app.build_middleware_stack = lambda: Guard(build(), {app.docs_url, app.redoc_url} - {None})
+    app.build_middleware_stack = lambda: Guard(build())
 
 
 def reached(call, seen):

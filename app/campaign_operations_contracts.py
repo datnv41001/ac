@@ -29,6 +29,13 @@ class ActionTarget(Input):
     mode: Literal["manual", "scheduled"]
 
 
+class AccountRef(Input):
+    """One entry of the list of ad accounts, as it was read."""
+
+    account_id: Id
+    digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
+
+
 class Schedule(Command):
     kind: Literal["schedule"]
     action_id: Id
@@ -38,12 +45,15 @@ class Schedule(Command):
     cost_vnd: Money
     due_at: Moment
     target: ActionTarget | None = None
+    ad_account: AccountRef | None = None
 
 
 class DecideAction(Command):
     kind: Literal["authorize", "cancel"]
     action_id: Id
     target_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None  # the capability digest of the target that was read
+    expected_revision: Annotated[int, Field(strict=True, ge=0, le=2_147_483_647)] | None = None  # the revision of the action that was read
+    account_digest: Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")] | None = None  # the same for its ad account
 
 
 class PreviewAction(DecideAction):
@@ -53,6 +63,11 @@ class PreviewAction(DecideAction):
 class RetargetAction(DecideAction):
     kind: Literal["retarget_action"]
     target: ActionTarget
+
+
+class NameAccount(DecideAction):
+    kind: Literal["name_account"]
+    ad_account: AccountRef
 
 
 class Execute(Command):
@@ -263,6 +278,6 @@ class ApproveSpendLock(Command):
 
 
 SandboxCommand = Annotated[
-    Schedule | DecideAction | PreviewAction | RetargetAction | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | DelayWorkOrder | UnitReceipt | CostClose | ReconcileCost | Optimization | ProposeSpendLock | ApproveSpendLock | Appointment | AppointmentDecision,
+    Schedule | DecideAction | PreviewAction | RetargetAction | NameAccount | Execute | SessionEvent | RFQ | CompleteRFQ | Sales | Labor | DelayWorkOrder | UnitReceipt | CostClose | ReconcileCost | Optimization | ProposeSpendLock | ApproveSpendLock | Appointment | AppointmentDecision,
     Field(discriminator="kind"),
 ]

@@ -3,8 +3,9 @@
 One digest covers every term and the plan it belongs to. An approver proposes the terms and a different one approves that digest; a
 change of any term is a new revision that needs its own approval. An action that could spend is authorized and executed only under
 the lock in force, and one authorized under earlier terms never runs. All money is simulated and a forecast is an estimate; the cap
-counts spend the way the plan budget does, with everything the campaign has already executed."""
+counts spend the way the plan budget does, with everything the campaign has already executed. The same gate asks for the ad account."""
 
+from . import ad_accounts
 from .c3_reviewer import active_approver
 from .campaign_operations_contracts import ProposeSpendLock
 from .knowledge_store import canonical, conflict, digest, stamp
@@ -74,6 +75,7 @@ def require(cmd, state, plan, store, *, inspect=None):
         conflict("The spend lock changed after this action was authorized; cancel it and schedule it again")
     if not _in_force(lock, store, hold=not inspect):
         conflict("The owner or the approver of the spend lock is no longer an approver; approve a new spend lock")
+    ad_accounts.require(store, action, inspect)
     committed = sum(a["cost_vnd"] for a in state["actions"].values() if a["id"] != action["id"] and (
         a["state"] == "executed" or (a["plan_id"] == plan["id"] and a["state"] in ("authorized", "failed"))))
     if committed + action["cost_vnd"] > lock["cap_vnd"]:

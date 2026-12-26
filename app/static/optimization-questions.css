@@ -1,0 +1,9 @@
+#optimization-questions{margin-block:0 1rem}
+#optimization-questions[hidden]{display:none}
+#questions-board{min-width:0;overflow-wrap:anywhere}
+#questions-notice{min-height:1.5em}
+.questions-standing{padding:.75rem 1rem;border-left:3px solid var(--border);background:var(--layer)}
+.questions-row{border-top:1px solid var(--border);padding-block:.9rem}
+#questions-board ul{margin:.4rem 0;padding-left:1.2rem}
+#questions-board small{display:block;color:var(--muted)}
+#questions-board button,#questions-board input,#questions-board select{min-height:44px}

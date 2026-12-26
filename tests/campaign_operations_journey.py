@@ -30,6 +30,8 @@ def exercise(api, base, owner, plan, landing_doc, terms, customer, *, approver, 
     schedule = dict(action_id=action, deliverable_id=landing_doc, expected_revision=terms["expected_qa_revision"],
                     expected_digest=terms["expected_content_digest"], due_at=(datetime.now(timezone.utc)-timedelta(minutes=1)).isoformat(), cost_vnd=amount)
     post("schedule", owner, status=409, **{**schedule, "expected_revision": schedule["expected_revision"] + 1})
+    from test_ad_accounts import named_account
+    schedule |= named_account(api, base + "/campaigns/" + plan["campaign_id"], owner, approver)
     post("schedule", owner, **schedule)
     from test_spend_lock import lock_spend
     post("authorize", approver, status=409, action_id=action)

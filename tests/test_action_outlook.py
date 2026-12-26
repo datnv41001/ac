@@ -52,8 +52,9 @@ def refusals(desk, action, by=None):
 
 
 def schedule(desk, action, cost=0, kind="landing", mode="scheduled", due=-5):
+    from test_ad_accounts import named_account  # that module imports this one
     asset = desk.assets[kind]
-    desk.send("schedule", action, deliverable_id=asset["deliverable_id"], expected_revision=asset["revision"], expected_digest=asset["document_digest"],
+    desk.send("schedule", action, **(named_account(desk.api, desk.root, desk.owner, desk.authorizer) if cost else {}), deliverable_id=asset["deliverable_id"], expected_revision=asset["revision"], expected_digest=asset["document_digest"],
               cost_vnd=cost, target=desk.target(kind, mode), due_at=(datetime.now(timezone.utc) + timedelta(seconds=due)).isoformat())
 
 

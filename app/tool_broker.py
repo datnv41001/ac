@@ -36,6 +36,7 @@ from .knowledge_models import KnowledgeRevision
 from .knowledge_store import canonical, conflict, digest, missing, parse_time, stamp
 from .models import Campaign, User, new_id
 from .period_report import period_report
+from .safe_errors import UNNAMED, named, told
 from .security import ISSUER, access_key, current_user, security
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["AI tools"])
@@ -336,7 +337,8 @@ def _check(headers, message):
         if (_plain(sent) if name == "Mcp-Name" else sent) != value:
             raise Refused("header_mismatch", f"Header mismatch: {name} is missing or differs from the body", -32020, 400)
     if version != VERSION:
-        raise Refused("unsupported_version", "Unsupported protocol version", -32022, 400, {"supported": [VERSION], "requested": version})
+        asked = version if re.fullmatch(r"\d{4}-\d\d-\d\d", version) else UNNAMED
+        raise Refused("unsupported_version", "Unsupported protocol version", -32022, 400, {"supported": [VERSION], "requested": asked})
     return method, params
 
 
@@ -345,12 +347,12 @@ def _run(store, user, invocation, names, closed, name, arguments):
     if closed:
         raise Refused(closed, "This invocation is closed: it expired or the tool list of its role changed. Ask your operator to open a new one")
     if name not in names:
-        raise Refused("not_on_list" if name in TOOLS else "unknown_tool", "Unknown tool: " + name, -32602)
+        raise Refused("not_on_list" if name in TOOLS else "unknown_tool", "Unknown tool: " + named(name), -32602)
     _, _, model, read = TOOLS[name]
     try:
         args = model.model_validate(arguments)
     except ValidationError as error:
-        raise Refused("invalid_arguments", "; ".join(f"{'.'.join(map(str, e['loc']))}: {e['msg']}" for e in error.errors()[:5])) from None
+        raise Refused("invalid_arguments", told(error, 5)) from None
     if args.campaign_id != invocation["campaign_id"]:
         raise Refused("other_campaign", "This invocation reads only for campaign " + invocation["campaign_id"])
     try:

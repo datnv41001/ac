@@ -1,0 +1,224 @@
+"""The section «Khách gửi biểu mẫu» of the screen «Hợp đồng phạm vi công việc»: two forms, one person, the split, the chain and the masks."""
+import json
+import os
+from datetime import datetime, timedelta
+
+import pytest
+from playwright.sync_api import expect, sync_playwright
+
+from agency_fixtures import api  # noqa: F401
+from browser_c3_content_gate import client, local_api  # noqa: F401 -- file-backed browser database
+from browser_visual_checks import contrast
+from test_lead_desk import TILES, Desk, accepted
+
+ODD = 'Trần <img src=x onerror="window.ran=1"> Mai'
+
+
+def enter(page, origin, person, tenant):
+    page.goto(origin + "/?workspace=" + tenant + "#/commercial")
+    login = page.locator("#login-form")
+    login.get_by_label("Email").fill(person["email"])
+    login.get_by_label("Mật khẩu").fill(person["password"])
+    login.get_by_role("button").click()
+    expect(page.locator("#commercial-title")).to_be_visible()
+
+
+def looks_right(page):
+    for theme in ("light", "dark"):
+        page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+        page.evaluate("() => new Promise(done => requestAnimationFrame(() => requestAnimationFrame(done)))")
+        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+        seen = contrast(page, "#lead-desk", theme)
+        assert not seen["failed"], json.dumps([theme, seen["failed"]])
+    for control in page.locator("#lead-desk :is(button,summary,select,textarea,label.lead-check,input:not([type=checkbox]))").all():
+        if control.is_visible():
+            assert control.bounding_box()["height"] >= 43.5, control.evaluate("el => el.outerHTML")
+
+
+def send(page, name, phone, form, purpose):
+    fields = page.locator("#lead-form")
+    fields.get_by_label("Họ tên người gửi").fill(name)
+    fields.get_by_label("Số điện thoại").fill(phone)
+    fields.get_by_label("Khách cần gì").fill(TILES["need"])
+    fields.get_by_label("Tên biểu mẫu").fill(form)
+    fields.get_by_label("Trang có biểu mẫu").fill("/bao-gia")
+    fields.get_by_label("Khách gửi lúc").fill((datetime.now() - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M"))
+    fields.get_by_label(purpose).check()
+    fields.get_by_label("Nguyên văn câu đồng ý").fill("Tôi đồng ý được liên hệ")
+    fields.get_by_label("Đây là dữ liệu thử").check()
+    fields.get_by_role("button", name="Ghi biểu mẫu").press("Enter")
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+@pytest.mark.parametrize("width", [1440, 820, 390])
+def test_a_person_brings_a_lead_from_two_forms_to_onboarding(api, width):  # noqa: F811
+    desk = Desk(api)
+    sow = desk.sow()
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def fresh(person):
+                page = browser.new_context(viewport={"width": width, "height": 900}, reduced_motion="reduce").new_page()
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                enter(page, origin, person, desk.owner["tenant"])
+                return page
+
+            errors, tokens = [], []
+            page = fresh(desk.owner)
+            page.on("request", lambda request: tokens.append(request.headers["authorization"]) if "authorization" in request.headers else None)
+            root, notice, cards = page.locator("#lead-desk"), page.locator("#lead-notice"), page.locator("#lead-list article")
+            expect(root).to_contain_text("Chưa có ai gửi biểu mẫu cho khách hàng này.")
+            # Two forms of one person, the number written in two ways: one card with both forms and both consents.
+            root.get_by_text("Ghi biểu mẫu mới").press("Enter")
+            send(page, ODD, TILES["phones"][0], "Biểu mẫu báo giá", "Nhận báo giá")
+            expect(notice).to_have_text("Đã ghi khách mới.")
+            looks_right(page)
+            send(page, "Chị Mai", TILES["phones"][1], "Biểu mẫu tải tài liệu", "Nhận bản tin")
+            expect(notice).to_have_text("Đã thêm biểu mẫu vào khách đã có, vì trùng số điện thoại.")
+            expect(cards).to_have_count(1)
+            expect(cards.get_by_role("heading", level=3)).to_have_text(ODD)
+            expect(cards.get_by_role("heading", level=3)).to_be_focused()
+            cards.get_by_text("Lời đồng ý: 2").press("Enter")
+            expect(cards).to_contain_text("Nhận báo giá · Biểu mẫu báo giá")
+            expect(cards).to_contain_text("Nhận bản tin · Biểu mẫu tải tài liệu")
+            # «Not the same person», with the keyboard. What is typed survives a reload of the list.
+            cards.get_by_text("Biểu mẫu đã gửi: 2").press("Enter")
+            second = cards.locator("li").filter(has_text="Biểu mẫu tải tài liệu").filter(has=page.locator("details"))
+            second.get_by_text("Không phải cùng một người?").press("Enter")
+            second.get_by_label("Vì sao").fill("Hai chị em dùng chung số")
+            root.get_by_role("button", name="Đọc lại").press("Enter")
+            expect(notice).to_have_text("")
+            expect(second.get_by_label("Vì sao")).to_have_value("Hai chị em dùng chung số")
+            looks_right(page)
+            second.get_by_role("button", name="Lưu").press("Enter")
+            expect(cards).to_have_count(2)
+            other = cards.filter(has_text="Biểu mẫu tải tài liệu")
+            expect(other.get_by_role("heading", level=3)).to_have_text("Chị Mai")
+            expect(other).not_to_contain_text("Ghép vào khách này")
+            # The statement of work of this customer, signed by its contact, then onboarding.
+            first = cards.filter(has=page.get_by_role("heading", name=ODD))
+            # Linked to the wrong person first: taken off again, then given to the right one.
+            other.get_by_role("button", name="Gắn hợp đồng").press("Enter")
+            expect(first).to_contain_text("Chưa có hợp đồng nào để gắn.")
+            other.get_by_label("Gắn nhầm hợp đồng?").select_option(label="Gỡ hợp đồng khỏi khách này")
+            other.get_by_role("button", name="Đổi hợp đồng").press("Enter")
+            first.get_by_role("button", name="Gắn hợp đồng").press("Enter")
+            expect(first).to_contain_text("Đang chờ khách ký bản 1.")
+            expect(first.get_by_role("button", name="Mở bước khởi động")).to_have_count(0)
+            accepted(desk.sign(sow))
+            root.get_by_role("button", name="Đọc lại").press("Enter")
+            first.get_by_role("button", name="Mở bước khởi động").press("Enter")
+            expect(first.locator(".state-chip")).to_have_text("Đang khởi động")
+            expect(first.get_by_role("button", name="Đổi thương hiệu")).to_have_count(0)  # this customer has one brand
+            # A new price stops it until the customer signs again.
+            dearer = desk.revise(sow, "15500000")
+            root.get_by_role("button", name="Đọc lại").press("Enter")
+            expect(first).to_contain_text("Giá hoặc phạm vi đã đổi sau khi ký. Khách cần ký lại bản 2.")
+            expect(first).to_contain_text("Tạm dừng: hợp đồng đã có bản mới.")
+            looks_right(page)
+            accepted(desk.sign(dearer))
+            root.get_by_role("button", name="Đọc lại").press("Enter")
+            first.get_by_role("button", name="Xác nhận theo bản 2").press("Enter")
+            expect(first.locator(".state-chip")).to_have_text("Đang khởi động")
+            # A session that ended leaves no contact behind, not even in the hidden page.
+            assert api.post("/api/auth/logout", headers={"Authorization": tokens[-1]}).is_success
+            page.evaluate("document.dispatchEvent(new Event('visibilitychange'))")
+            expect(page.locator("#login-form")).to_be_visible()
+            expect(cards).to_have_count(0)
+            # An editor works with the same cards, but reads no contact and records none; the customer's contact sees no such section.
+            page = fresh(desk.editor)
+            expect(page.locator("#lead-list article")).to_have_count(2)
+            seen = page.locator("#lead-list").text_content()  # not the HTML: an identifier in it may hold the same digits
+            assert "0900" not in seen and "900 000" not in seen and "900.000" not in seen and "Mai" not in seen, seen
+            expect(page.locator("#lead-new")).to_be_hidden()
+            page = fresh(desk.viewer)
+            expect(page.locator("#lead-list article")).to_have_count(2)
+            expect(page.locator("#lead-empty")).to_be_hidden()
+            assert "Mai" not in page.locator("#lead-list").text_content()
+            expect(page.locator("#lead-list button")).to_have_count(0)
+            page = fresh(desk.contact)
+            expect(page.locator("#commercial-list article")).to_have_count(1)
+            expect(page.locator("#lead-desk")).to_be_hidden()
+            assert not errors and page.evaluate("window.ran") is None
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_the_wrong_customer_is_corrected_without_typing_again(api):  # noqa: F811
+    desk = Desk(api)
+    second, brand, _ = desk.customer("Khách hàng thứ hai")
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_context(viewport={"width": 1440, "height": 900}).new_page()
+            enter(page, origin, desk.owner, desk.owner["tenant"])
+            root, picker = page.locator("#lead-desk"), page.locator("#lead-client")
+            picker.select_option(desk.client)
+            expect(root).to_contain_text("Chưa có ai gửi biểu mẫu cho khách hàng này.")
+            root.get_by_text("Ghi biểu mẫu mới").press("Enter")
+            fields = page.locator("#lead-form")
+            fields.get_by_label("Trang có biểu mẫu").fill("/bao-gia?utm_source=thu-nghiem")
+            fields.get_by_label("Họ tên người gửi").fill("Chị Mai")
+            picker.select_option(second)
+            expect(fields.get_by_label("Họ tên người gửi")).to_have_value("Chị Mai")
+            expect(fields.get_by_label("Gửi cho thương hiệu")).to_have_value(brand)
+            expect(root).to_contain_text("Chưa có ai gửi biểu mẫu cho khách hàng này.")
+            # The refusal of a link with parameters says what to remove.
+            fields.get_by_label("Số điện thoại").fill(TILES["phones"][0])
+            fields.get_by_label("Khách cần gì").fill(TILES["need"])
+            fields.get_by_label("Tên biểu mẫu").fill("Biểu mẫu báo giá")
+            fields.get_by_label("Khách gửi lúc").fill((datetime.now() - timedelta(hours=3)).strftime("%Y-%m-%dT%H:%M"))
+            fields.get_by_label("Đây là dữ liệu thử").check()
+            fields.get_by_role("button", name="Ghi biểu mẫu").click()
+            expect(page.locator("#lead-notice")).to_contain_text("phần sau dấu hỏi của đường dẫn")
+            fields.get_by_label("Trang có biểu mẫu").fill("/bao-gia")
+            fields.get_by_role("button", name="Ghi biểu mẫu").click()
+            expect(page.locator("#lead-notice")).to_have_text("Đã ghi khách mới.")
+            assert len(desk.leads(base=f"{desk.tenant}/clients/{second}/leads")) == 1 and desk.leads() == []
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_an_older_person_and_a_waiting_form_are_reached_on_the_screen(api):  # noqa: F811
+    desk = Desk(api)
+    sister = desk.new_brand(desk.client, "Gạch cao cấp")
+    first = accepted(desk.form(0, name="Chị Mai"))
+    second = accepted(desk.form(0, name="Anh Bình"))
+    accepted(desk.act(desk.lead(first["lead_id"]), "placements", {"form_id": second["form_id"], "to_lead": None, "reason": "Hai người dùng chung số"}))
+    sow = desk.sow()
+    accepted(desk.act(desk.lead(first["lead_id"]), "scope", {"sow_id": sow["id"]}))
+    accepted(desk.sign(sow))
+    accepted(desk.open(desk.lead(first["lead_id"]), sow))
+    accepted(desk.form(0, name="Cô Lan", phone="0900 000 111"))
+    accepted(desk.form(0, name="Người gọi lại"))
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_context(viewport={"width": 390, "height": 900}).new_page()
+            page.route("**/leads?limit=100*", lambda route: route.continue_(url=route.request.url.replace("limit=100", "limit=2")))  # real pages, only shorter
+            enter(page, origin, desk.owner, desk.owner["tenant"])
+            page.locator("#lead-client").select_option(desk.client)
+            cards, more = page.locator("#lead-list article"), page.get_by_role("button", name="Hiện khách cũ hơn")
+            expect(cards).to_have_count(2)
+            waiting = cards.filter(has=page.get_by_role("heading", name="Người gọi lại"))
+            expect(waiting).to_contain_text("Có người chưa hiện trong danh sách")
+            more.press("Enter")
+            expect(cards).to_have_count(4)
+            expect(more).to_have_count(0)
+            expect(waiting).not_to_contain_text("Có người chưa hiện trong danh sách")
+            # The person that was on the second page is chosen; the list stays as long as it was opened.
+            waiting.get_by_label("Biểu mẫu này là của").select_option(label="Cùng người với Chị Mai (1 biểu mẫu, 0900 000 678)")
+            waiting.get_by_label("Vì sao").fill("Khách xác nhận qua điện thoại")
+            waiting.get_by_role("button", name="Lưu").press("Enter")
+            expect(cards).to_have_count(3)
+            mai = cards.filter(has=page.get_by_role("heading", name="Chị Mai"))
+            expect(mai).to_contain_text("Biểu mẫu đã gửi: 2")
+            # Onboarding was opened for the wrong brand.
+            mai.get_by_label("Chọn nhầm thương hiệu?").select_option(sister)
+            mai.get_by_role("button", name="Đổi thương hiệu").press("Enter")
+            expect(mai).to_contain_text("cho Gạch cao cấp, theo bản 1 của hợp đồng.")
+        finally:
+            browser.close()

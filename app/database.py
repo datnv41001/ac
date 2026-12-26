@@ -11,7 +11,7 @@ from .text_search import register_sqlite
 # Only shared application settings cross the native API startup boundary.
 for name, value in dotenv_values().items():
     if value is not None and name in ("DATABASE_URL", "APP_ENV", "JWT_SECRET", "JWT_ISSUER", "AMC_IDENTITY_TRUSTED_PROXIES",
-                                      "AMC_DB_PROOF_KEY", "AMC_QUOTA_KEY", "AMC_SESSION_GENERATION","AMC_PUBLIC_ORIGIN"):
+                                      "AMC_DB_PROOF_KEY", "AMC_QUOTA_KEY", "AMC_SESSION_GENERATION","AMC_PUBLIC_ORIGIN","AMC_API_REFERENCE"):
         os.environ.setdefault(name, value)
 
 DATABASE_URL = os.getenv("DATABASE_URL", "sqlite:///./amc_local.db")

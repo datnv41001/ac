@@ -38,9 +38,10 @@ function createCommercialDesk(api) {
     const price=input(parent,'Giá','text',revision ? {} : {inputmode:'decimal',pattern:'[0-9]{1,12}([.][0-9]{1,2})?',placeholder:'12000000 hoặc 12000000.50',maxlength:'15',autocomplete:'off'});
     const cash=input(parent,'Tiền tệ (mã ba chữ cái)','text',revision ? {maxlength:'3',autocomplete:'off'} : {pattern:'[A-Z]{3}',placeholder:'VND',maxlength:'3',autocomplete:'off'});
     const scope=input(parent,'Phạm vi','textarea');scope.maxLength=4000;
+    const rounds=input(parent,'Số vòng sửa cho mỗi tài liệu (để trống nếu không nêu)','number',{min:'0',max:'99',step:'1',inputmode:'numeric'});rounds.required=false;
     cash.addEventListener('input',()=>{cash.value=cash.value.toUpperCase();});
-    if(revision){price.value=revision.price_amount;cash.value=revision.currency;scope.value=revision.scope;}
-    return ()=>({price_amount:price.value.trim(),currency:cash.value.trim(),scope:scope.value.trim()});
+    if(revision){price.value=revision.price_amount;cash.value=revision.currency;scope.value=revision.scope_text;rounds.value=revision.revision_rounds ?? '';}
+    return ()=>({price_amount:price.value.trim(),currency:cash.value.trim(),scope:scope.value.trim(),revision_rounds:rounds.value===''?null:Number(rounds.value)});
   }
 
   function buildForm() {
@@ -153,13 +154,14 @@ function createCommercialDesk(api) {
     }
   }
 
-  function scope(t,r,c,u) {
+  function scope(t,r,c,u,show) {
     if(t!==tenant || r!==role || u!==user){epoch++;rows=[];focus=null;notice.textContent='';list.replaceChildren();builtFor='';}
     tenant=t;role=r;user=u;clients=c || [];
     section.hidden=!t;
     fresh.hidden=!mayWrite();
     if(!t)return;
     buildForm();
+    if(show)focus={id:show};
     load().catch(e=>{notice.textContent=refused(e);});
   }
   return {scope};

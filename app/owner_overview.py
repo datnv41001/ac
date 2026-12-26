@@ -137,7 +137,7 @@ def _decisions(campaign, plans, plan, state, me):
         if newest and newest["status"] == "proposed" and newest["plan_id"] == plan["id"]:
             found.append(item("spend_lock", newest["id"], None, "execution", newest["proposed_by"] != me, amount_vnd=newest["cap_vnd"],
                               revision=newest["revision"], digest=newest["digest"]))
-        found += [item("action", a["id"], a["id"], "execution", me not in (a["scheduled_by"], a.get("retargeted_by")), amount_vnd=a["cost_vnd"])
+        found += [item("action", a["id"], a["id"], "execution", me not in (a["scheduled_by"], a.get("retargeted_by"), a.get("account_named_by")), amount_vnd=a["cost_vnd"])
                   for a in state["actions"].values() if a["plan_id"] == plan["id"] and a["state"] == "scheduled"]
         found += [item("optimization", p["id"], p["recommendation"], "analytics", p["author"] != me)
                   for p in state["proposals"].values() if p["plan_id"] == plan["id"] and p["status"] == "proposed"]

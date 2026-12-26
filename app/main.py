@@ -18,6 +18,7 @@ from . import edge_guard
 from .input_rules import gate, refusal
 from .business_knowledge import router as knowledge_router
 from . import c3_boundaries, http_limits, redaction
+from . import api_reference, safe_errors
 from .knowledge_watch import router as knowledge_watch_router
 from .figure_snapshots import router as figure_snapshots_router
 from .c3_evidence_review import router as content_evidence_router
@@ -34,16 +35,22 @@ from .claim_sheets import router as claim_sheets_router
 from .community_desk import router as community_desk_router
 from .brand_memory import router as brand_memory_router
 from .reply_drafts import router as reply_drafts_router
+from .ad_accounts import router as ad_accounts_router
 from .contact_sequences import router as contact_sequences_router
+from .lead_desk import router as lead_desk_router
 from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
+from .revision_rounds import router as revision_rounds_router
+from .change_points import require_answers, router as change_points_router
 from .market_observations import router as market_observations_router
 from .icp_profile import router as icp_profile_router
+from .quarter_strategy import router as quarter_strategy_router
 from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
 from .weekly_handover import router as weekly_handover_router
 from .weekly_report import check_approval as check_weekly_report, router as weekly_report_router
+from .optimization_questions import router as optimization_questions_router
 from .account_owner import router as account_owner_router
 from .discovery_brief import router as discovery_router
 from .task_stop import router as task_stop_router
@@ -63,6 +70,7 @@ from .billing_callbacks import router as billing_callbacks_router
 from .influence import router as influence_router
 from .influence_execution import router as influence_execution_router
 from .handoff_outcome import router as handoff_outcome_router
+from .run_again import router as run_again_router
 from .landing_mobile import router as landing_mobile_router
 from .production_studios import router as production_studios_router
 from .storyboard_distribution import router as storyboard_distribution_router
@@ -110,8 +118,10 @@ async def lifespan(_app: FastAPI):
 
 
 app = FastAPI(title="AI Marketing Company - Engineering Bootstrap", version="0.1.0", lifespan=lifespan,
+              docs_url=None, redoc_url=None, openapi_url=None,  # app/api_reference.py has the page of the operator
               max_body_size=http_limits.MAX_BODY, dependencies=[Depends(http_limits.declared_size), Depends(gate)])
 redaction.install(app)
+safe_errors.install(app)
 app.include_router(identity_router)
 app.include_router(devices_router)
 app.include_router(delivery_router)
@@ -137,17 +147,22 @@ app.include_router(campaign_planner_router, dependencies=[Depends(edge_guard.sta
 app.include_router(campaign_operations_router)
 app.include_router(service_finance_router)
 app.include_router(review_changes_router)
+app.include_router(revision_rounds_router)
+app.include_router(change_points_router)
 app.include_router(handoff_outcome_router)
+app.include_router(run_again_router)
 app.include_router(period_report_router)
 app.include_router(owner_overview_router)
 app.include_router(weekly_handover_router)
 app.include_router(weekly_report_router)
+app.include_router(optimization_questions_router)
 app.include_router(account_owner_router)
 app.include_router(discovery_router)
 app.include_router(task_stop_router)
 app.include_router(evaluation_desk_router)
 app.include_router(market_observations_router)
 app.include_router(icp_profile_router)
+app.include_router(quarter_strategy_router)
 app.include_router(case_split_router)
 app.include_router(skill_packages_router)
 app.include_router(tool_broker_router)
@@ -158,6 +173,8 @@ app.include_router(community_desk_router)
 app.include_router(brand_memory_router)
 app.include_router(reply_drafts_router)
 app.include_router(contact_sequences_router)
+app.include_router(lead_desk_router)
+app.include_router(ad_accounts_router)
 app.include_router(localization_router)
 app.include_router(campaign_role_router)
 app.include_router(production_studios_router)
@@ -180,6 +197,7 @@ app.include_router(webhook_manage_router)
 app.include_router(audit_seals_router)
 app.include_router(webhook_receive_router, max_body_size=http_limits.MAX_WEBHOOK, dependencies=[Depends(edge_guard.delivery_limit)])
 edge_guard.install(app)
+api_reference.install(app)
 screen_files = http_limits.FreshFiles(directory=ROOT / "static")
 app.mount("/static", screen_files, name="static")
 
@@ -483,6 +501,7 @@ def submit_deliverable(tenant_id: str, deliverable_id: str, body: dict | None = 
         version.check(item)
     if item.status != "draft":
         raise HTTPException(409, "Only draft deliverables may be submitted")
+    require_answers(db, item)
     if (item.qa_evidence or {}).get("qa_revision") != item.qa_revision:
         evaluate(db, item, user.id)
     item.status = "submitted"

@@ -5,12 +5,13 @@ is computed when it is read, never stored."""
 
 import hashlib
 import json
+import re
 from datetime import timezone
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException
-from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select, text
+from pydantic import BaseModel, ConfigDict, Field, model_validator
+from sqlalchemy import and_, func, or_, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -18,16 +19,49 @@ from .commercial_models import SowDocument as Document
 from .commercial_models import SowRevision as Revision
 from .commercial_models import SowSignoff as Signoff
 from .database import get_db
+from .delivery_models import ClientReview, PortalGrant, ReviewEntry
 from .models import AuditEvent, Client, User, new_id, utcnow
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])
 POLICY = "sow-revision-signoff/1"
 WRITERS = ("editor", "admin", "owner")
+ROUND_KEY = "round:"  # the price of one revision round; the id of the customer's request follows
 CURRENCY, HEX = r"^[A-Z]{3}$", r"^[0-9a-f]{64}$"
+# The agreed number of revision rounds is one line of the scope, so the digest covers it and the customer signs it.
+ROUNDS_LINE = "Số vòng sửa đã gồm trong giá: {} vòng cho mỗi tài liệu."
+ROUNDS = re.compile(r"^Số vòng sửa đã gồm trong giá: (\d{1,2}) vòng cho mỗi tài liệu\.[ \t]*\r?$\n?", re.M)
 
 
-class Terms(BaseModel):
+def rounds_of(scope):
+    """The number of revision rounds a scope states for each document, or None."""
+    stated = ROUNDS.search(scope)
+    return int(stated[1]) if stated else None
+
+
+def scope_text(scope):
+    return ROUNDS.sub("", scope).rstrip()
+
+
+class Scoped(BaseModel):
+    """With `revision_rounds` the line is written here and replaces one that was there; without it the scope stays as it was sent."""
+    revision_rounds: int | None = Field(default=None, ge=0, le=99, strict=True)
+
+    @model_validator(mode="after")
+    def one_number(self):
+        if self.revision_rounds is None and len(ROUNDS.findall(self.scope)) > 1:
+            raise ValueError("The scope states the number of revision rounds more than once")
+        if not scope_text(self.scope):
+            raise ValueError("The scope says nothing but the number of revision rounds")
+        return self
+
+    def full_scope(self):
+        if self.revision_rounds is None:
+            return self.scope
+        return scope_text(self.scope) + "\n" + ROUNDS_LINE.format(self.revision_rounds)
+
+
+class Terms(Scoped):
     """The scope and the price of one revision; the price has at most two decimals."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     scope: str = Field(min_length=1, max_length=4000)
@@ -41,7 +75,7 @@ class Create(Terms):
     request_key: str = Field(min_length=8, max_length=96)
 
 
-class Change(BaseModel):
+class Change(Scoped):
     """A new revision, made from the revision the editor read; a reason is part of every change."""
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     base_revision: int = Field(ge=1)
@@ -83,9 +117,16 @@ def stamp(value):
 
 
 def visible(membership):
-    """Every statement of work of the tenant for staff, those of the member's own client for a client contact."""
+    """Every statement of work of the tenant for staff, those of the member's own client for a client contact. The price of a revision
+    round quotes the document it is about, so a contact whose rights cover one brand or campaign reads it only inside them."""
     stmt = select(Document).where(Document.tenant_id == membership.tenant_id)
-    return stmt if membership.role != "client_viewer" else stmt.where(Document.client_id == membership.client_id)
+    if membership.role != "client_viewer":
+        return stmt
+    r, e, g = ClientReview, ReviewEntry, PortalGrant
+    readable = (select(e.id).join(r, r.id == e.review_id).join(g, and_(g.tenant_id == r.tenant_id, g.client_id == r.client_id))
+                .where(e.id == func.substr(Document.request_key, len(ROUND_KEY) + 1, 36), r.tenant_id == Document.tenant_id, g.user_id == membership.user_id,
+                       or_(g.brand_id.is_(None), g.brand_id == r.brand_id), or_(g.campaign_id.is_(None), g.campaign_id == r.campaign_id)).exists())
+    return stmt.where(Document.client_id == membership.client_id, or_(~Document.request_key.startswith(ROUND_KEY), readable))
 
 
 def fetch(db, membership, sow_id, lock=False):
@@ -118,12 +159,48 @@ def view(db, document):
     for revision in revisions:
         signed, current = signoffs.get(revision.revision), revision.revision == document.current_revision
         rows.append({"revision": revision.revision, "price_amount": shown(revision.price_minor), "price_minor": revision.price_minor, "currency": revision.currency,
-                     "scope": revision.scope, "reason": revision.reason, "digest": revision.digest, "author_id": revision.author_id, "created_at": stamp(revision.created_at),
+                     "scope": revision.scope, "scope_text": scope_text(revision.scope), "revision_rounds": rounds_of(revision.scope), "reason": revision.reason, "digest": revision.digest, "author_id": revision.author_id, "created_at": stamp(revision.created_at),
                      "state": "current" if current else "superseded", "signed_by": signed.signer_id if signed else None,
                      "signed_at": stamp(signed.created_at) if signed else None, "valid": current and signed is not None})
     return {"id": document.id, "tenant_id": document.tenant_id, "client_id": document.client_id, "title": document.title, "policy": POLICY,
             "current_revision": document.current_revision, "author_id": document.author_id, "created_at": stamp(document.created_at),
             "effective": any(row["valid"] for row in rows), "revisions": rows}
+
+
+def add_document(db, membership, user, client_id, title, request_key, fingerprint, minor, currency, scope):
+    """A statement of work with its first revision, in the transaction of the caller, who commits."""
+    document = Document(id=new_id(), tenant_id=membership.tenant_id, client_id=client_id, title=title, current_revision=1, author_id=user.id,
+                        request_key=request_key, request_digest=fingerprint, created_at=clock(db))
+    db.add(document)
+    try:
+        db.flush()
+    except IntegrityError:
+        # The same key arrived twice at once; the first one is the statement of work.
+        db.rollback()
+        raise HTTPException(409, "The statement of work was already recorded") from None
+    # The revision row stands before the view is read: the database itself checks that revision 1 belongs to its document.
+    db.add(Revision(id=new_id(), tenant_id=document.tenant_id, sow_id=document.id, revision=1, price_minor=minor, currency=currency, scope=scope,
+                    reason=None, digest=digest_of(document, 1, minor, currency, scope), author_id=user.id, created_at=clock(db)))
+    db.flush()
+    audit(db, membership, user, "commercial.sow_created", document, revision=1)
+    return document
+
+
+def add_revision(db, membership, user, document, minor, currency, scope, reason):
+    """The next revision of a locked statement of work, in the transaction of the caller, who commits."""
+    base, number = document.current_revision, document.current_revision + 1
+    # The revision is written first; the pointer follows it, one step at a time, as the database checks.
+    db.add(Revision(id=new_id(), tenant_id=document.tenant_id, sow_id=document.id, revision=number, price_minor=minor, currency=currency, scope=scope,
+                    reason=reason, digest=digest_of(document, number, minor, currency, scope), author_id=user.id, created_at=clock(db)))
+    try:
+        db.flush()
+    except IntegrityError:
+        # Another editor added the same revision number first; this one has to read again.
+        db.rollback()
+        raise HTTPException(409, "The statement of work was already changed") from None
+    document.current_revision = number
+    db.flush()
+    audit(db, membership, user, "commercial.sow_revised", document, revision=number, base_revision=base)
 
 
 @router.get("")
@@ -139,27 +216,14 @@ def create_sow(tenant_id: str, body: Create, user: User = Depends(current_user),
     # An id outside the caller's tenant reads as not found, whether it exists elsewhere or nowhere.
     if not client or client.tenant_id != tenant_id:
         raise HTTPException(404, "Resource not found")
-    minor = minor_units(body.price_amount)
-    fingerprint = hashlib.sha256(json.dumps([body.client_id, body.title, body.scope, minor, body.currency], ensure_ascii=False).encode()).hexdigest()
+    minor, scope = minor_units(body.price_amount), body.full_scope()
+    fingerprint = hashlib.sha256(json.dumps([body.client_id, body.title, scope, minor, body.currency], ensure_ascii=False).encode()).hexdigest()
     prior = db.scalar(visible(membership).where(Document.author_id == user.id, Document.request_key == body.request_key))
     if prior:
         if prior.request_digest != fingerprint:
             raise HTTPException(409, "The request key was already used for a different statement of work")
         return view(db, prior)
-    document = Document(id=new_id(), tenant_id=tenant_id, client_id=client.id, title=body.title, current_revision=1, author_id=user.id,
-                        request_key=body.request_key, request_digest=fingerprint, created_at=clock(db))
-    db.add(document)
-    try:
-        db.flush()
-    except IntegrityError:
-        # The same key arrived twice at once; the first one is the statement of work.
-        db.rollback()
-        raise HTTPException(409, "The statement of work was already recorded") from None
-    # The revision row stands before the view is read: the database itself checks that revision 1 belongs to its document.
-    db.add(Revision(id=new_id(), tenant_id=tenant_id, sow_id=document.id, revision=1, price_minor=minor, currency=body.currency, scope=body.scope,
-                    reason=None, digest=digest_of(document, 1, minor, body.currency, body.scope), author_id=user.id, created_at=clock(db)))
-    db.flush()
-    audit(db, membership, user, "commercial.sow_created", document, revision=1)
+    document = add_document(db, membership, user, client.id, body.title, body.request_key, fingerprint, minor, body.currency, scope)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = view(db, document)
     db.commit()
@@ -176,25 +240,15 @@ def read_sow(tenant_id: str, sow_id: str, user: User = Depends(current_user), db
 def revise_sow(tenant_id: str, sow_id: str, body: Change, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id, "editor")
     document = fetch(db, membership, sow_id, lock=True)
+    if document.request_key.startswith(ROUND_KEY) and membership.role == "editor":
+        raise HTTPException(403, "An approver changes the price of a revision round")
     if body.base_revision != document.current_revision:
         raise HTTPException(409, "The statement of work changed since it was read")
     current = revision_of(db, document, document.current_revision)
-    minor = minor_units(body.price_amount)
-    if (minor, body.currency, body.scope) == (current.price_minor, current.currency, current.scope):
+    minor, scope = minor_units(body.price_amount), body.full_scope()
+    if (minor, body.currency, scope) == (current.price_minor, current.currency, current.scope):
         raise HTTPException(422, "The revision changes neither the price nor the scope")
-    number = document.current_revision + 1
-    # The revision is written first; the pointer follows it, one step at a time, as the database checks.
-    db.add(Revision(id=new_id(), tenant_id=tenant_id, sow_id=document.id, revision=number, price_minor=minor, currency=body.currency, scope=body.scope,
-                    reason=body.reason, digest=digest_of(document, number, minor, body.currency, body.scope), author_id=user.id, created_at=clock(db)))
-    try:
-        db.flush()
-    except IntegrityError:
-        # Another editor added the same revision number first; this one has to read again.
-        db.rollback()
-        raise HTTPException(409, "The statement of work was already changed") from None
-    document.current_revision = number
-    db.flush()
-    audit(db, membership, user, "commercial.sow_revised", document, revision=number, base_revision=body.base_revision)
+    add_revision(db, membership, user, document, minor, body.currency, scope, body.reason)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = view(db, document)
     db.commit()

@@ -3,7 +3,6 @@
 import os
 from uuid import uuid4
 
-import httpx
 import pytest
 from fastapi.testclient import TestClient
 from sqlalchemy import create_engine, event
@@ -67,17 +66,6 @@ def failing(marks, kind, where=main):
     return (Session, "commit", commit)
 
 
-def request(client, method, url, **kwargs):
-    """None when the real server of the lab closed the connection instead of answering (AD-53): a closed connection reveals nothing.
-    The closed connection may be the pooled one the next request starts on, so that request is sent once more."""
-    for attempt in (1, 2):
-        try:
-            return client.request(method, url, **kwargs)
-        except httpx.ReadError:
-            if attempt == 2:
-                return None
-
-
 @pytest.mark.parametrize("route", ROUTES)
 @pytest.mark.parametrize("kind", ["service", "database"])
 def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkeypatch, route, kind):
@@ -100,16 +88,15 @@ def test_failed_request_returns_one_generic_body_and_leaves_no_row(quiet, monkey
     with monkeypatch.context() as patch:
         patch.setattr(*failing(marks, kind))
         for actor in (owner, other):
-            response = request(quiet, "POST", bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
-            if response is not None:
-                assert response.status_code == 500, response.text
-                assert not any(value in response.text for value in marks.values()), response.text
-                assert "Traceback" not in response.text and 'File "' not in response.text
-            bodies.append(None if response is None else response.content)
-    if all(body is not None for body in bodies):
-        assert bodies[0] == bodies[1]
-    listing = request(quiet, "GET", bases[owner["id"]] + "/" + route, headers=owner["headers"])
-    assert listing is not None and listing.status_code == 200 and name not in listing.text
+            response = quiet.request("POST", bases[actor["id"]] + "/" + route, headers=actor["headers"], json=payload(actor))
+            # Every failure is answered, on a pooled connection of a real server too (AD-53, app/safe_errors.py).
+            assert response.status_code == 500, response.text
+            assert not any(value in response.text for value in marks.values()), response.text
+            assert "Traceback" not in response.text and 'File "' not in response.text
+            bodies.append(response.content)
+    assert bodies[0] == bodies[1]
+    listing = quiet.request("GET", bases[owner["id"]] + "/" + route, headers=owner["headers"])
+    assert listing.status_code == 200 and name not in listing.text
 
 
 def test_audit_listing_holds_no_event_or_secret_of_another_tenant(api):
@@ -235,8 +222,7 @@ def test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no
     def rows(actor):
         """The rows of the listing of this actor that the request would have created."""
         path, body, name = calls[actor["id"]]
-        response = request(quiet, "GET", path, headers=actor["headers"])
-        assert response is not None
+        response = quiet.request("GET", path, headers=actor["headers"])
         if module == "billing":
             found = [response.json()] if response.status_code == 200 else []
             return [row for row in found if row["plan"] == body["plan_code"]]  # the view of a subscription names its plan «plan»
@@ -249,17 +235,16 @@ def test_failed_request_on_a_module_route_returns_one_generic_body_and_leaves_no
         patch.setattr(*failing(marks, kind, where=MODULES[module]))
         for actor in (owner, other):
             path, body, _ = calls[actor["id"]]
-            response = request(quiet, "POST", path, headers=actor["headers"], json=body)
-            if response is not None:
-                assert response.status_code == 500, response.text
-                assert not any(value in response.text for value in marks.values()), response.text
-                assert "Traceback" not in response.text and 'File "' not in response.text
-            bodies.append(None if response is None else response.content)
-    if all(body is not None for body in bodies):
-        assert bodies[0] == bodies[1]
+            response = quiet.request("POST", path, headers=actor["headers"], json=body)
+            # Every failure is answered, on a pooled connection of a real server too (AD-53, app/safe_errors.py).
+            assert response.status_code == 500, response.text
+            assert not any(value in response.text for value in marks.values()), response.text
+            assert "Traceback" not in response.text and 'File "' not in response.text
+            bodies.append(response.content)
+    assert bodies[0] == bodies[1]
     assert [len(rows(actor)) for actor in (owner, other)] == [0, 0]
     for actor in (owner, other):
         path, body, _ = calls[actor["id"]]
-        accepted = request(quiet, "POST", path, headers=actor["headers"], json=body)
-        assert accepted is not None and accepted.status_code == 201, accepted.text
+        accepted = quiet.request("POST", path, headers=actor["headers"], json=body)
+        assert accepted.status_code == 201, accepted.text
     assert [len(rows(actor)) for actor in (owner, other)] == [1, 1]

@@ -25,7 +25,7 @@
       return trimmed.startsWith('[') || trimmed.startsWith('{') ? fallback : detail || fallback;
     }
     if (!Array.isArray(detail)) return fallback;
-    const labels = {name:'Tên', title:'Tên bản nháp', email:'Email', password:'Mật khẩu', amount:'Giá', currency:'Tiền tệ',
+    const labels = {name:'Tên', sector:'Lĩnh vực', title:'Tên bản nháp', email:'Email', password:'Mật khẩu', amount:'Giá', currency:'Tiền tệ',
       parent:'Mục tiêu cha', campaign_id:'Chiến dịch', owner:'Người phụ trách', valid_from:'Ngày bắt đầu', valid_until:'Ngày kết thúc'};
     const fields = [...new Set(detail.flatMap(issue => (Array.isArray(issue?.loc) ? issue.loc : [])
       .filter(key => Object.hasOwn(labels, key)).map(key => labels[key])))];
@@ -82,7 +82,7 @@
       throw Object.assign(new Error(text),{status:response.status,reference});
     }
     if(!response.ok) throw Object.assign(new Error(response.status === 422 ? validationMessage(result.detail) :
-      typeof result.detail === 'string' ? result.detail : `HTTP ${response.status}`),{status:response.status});
+      typeof result.detail === 'string' ? revisionRoundText(result.detail) : `HTTP ${response.status}`),{status:response.status});
     return withCursor ? {items:result, next:response.headers.get("X-Next-Cursor")} : result;
   };
   const knowledge = createKnowledgePanel($('knowledge-panel'), api, refreshWorkforce);
@@ -90,21 +90,28 @@
   createFigureSnapshots(api, () => ({tenant:state.tenantId, role:state.role}));
   createIcpProfile(api, () => ({tenant:state.tenantId, role:state.role}));
   const campaignLab = createCampaignLab(api);
-  const campaignEngine = createCampaignEngine(api, id=>{
+  const quarterStrategy = createQuarterStrategy(api, keeps=>unsaved.mayLeave(keeps));
+  const campaignEngine = createCampaignEngine(quarterStrategy.planApi, id=>{
     const params=screens.params();
     return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api);
   const rivalPrices = createRivalPrices(api);
   const brandMemory = createBrandMemory(api);
+  const optimizationQuestions = createOptimizationQuestions(api);
   const supportDesk = createSupportDesk(api);
   const supportOps = createSupportOps(api);
   const commercialDesk = createCommercialDesk(api);
+  const revisionRounds = createRevisionRounds(api, async id => {
+    if (!await unsaved.mayLeave({keeps:refreshKeeps + ',#rounds-desk'})) return;
+    commercialDesk.scope(state.tenantId, state.role, state.readOnly ? [] : state.clients, state.userId, id);
+  });
   const quoteDesk = createQuoteDesk(api, () => {
     commercialDesk.scope(state.tenantId, state.role, state.readOnly ? [] : state.clients, state.userId);
     screens.navigate('commercial');
   });
   const contractDesk = createContractDesk(api);
+  const leadDesk = createLeadDesk(api);
   const billingDesk = createBillingDesk(api);
   const influenceDesk = createInfluenceDesk(api);
   const webhookDesk = createWebhookDesk(api);
@@ -114,6 +121,7 @@
       (!params.get('brand') || c.brand_id===params.get('brand')));
     if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
     if(campaign)brandMemory.follow(campaign.id);
+    if(campaign)optimizationQuestions.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
@@ -141,7 +149,8 @@
     screens.navigate('campaigns',{params:query});
   });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
-  const portal = createReviewPanel($('review-panel'),api,msg);
+  const changePoints = createChangePoints($('review-panel'),$('change-points'),api,msg);
+  const portal = createReviewPanel($('review-panel'),changePoints.api,msg);
   const weeklyReport = createWeeklyReport($('weekly-report'),$('weekly-report-reader'),api);
   const handoffDesk = createHandoffDesk($('handoff-desk'),$('handoff-runs'),api,row=>{
     screens.navigate('reviews');
@@ -150,7 +159,7 @@
     pick.closest('details').open=true;
     pick.value=row.document.id;pick.dispatchEvent(new Event('change'));pick.focus();
     msg('Khách trả lại phiên bản '+row.decision.version+'. Lý do: '+row.returned.reason);
-  });
+  },async()=>!unsaved.unsaved().length && (await refresh(),true));
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
     invitation = null;
     document.body.classList.remove('invitation-entry');
@@ -235,6 +244,7 @@
     portal.setContext({tenant:tenantId,role:membership.role});
     $('operations-panel').classList.add('hidden'); clearOperations();
     accessPanel.reset(); workforce.reset(); handoffDesk.reset(); weeklyReport.reset();
+    changePoints.reset();
     state.role = membership.role;
     state.readOnly = ['viewer', 'client_viewer'].includes(membership.role);
     $('workspace-select').value = tenantId;
@@ -450,16 +460,20 @@
       : '';
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
+    quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
+    optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     supportOps.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    revisionRounds.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     quoteDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     contractDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
+    leadDesk.scope(state.tenantId,state.role,state.clients,state.brands,state.userId); // a viewer reads the leads too, masked
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
@@ -487,6 +501,7 @@
     profileRemoved=false;
     screens.reset();
     command.clear(); knowledge.reset(); workforce.reset(); accessPanel.reset(); portal.setContext(null); handoffDesk.reset(); weeklyReport.reset();
+    changePoints.reset();
     state.clients=[]; state.brands=[]; state.campaigns=[];
     render([],[]);
     $('operations-panel').classList.add('hidden');
@@ -548,6 +563,7 @@
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',
         clients, brands
       }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh),handoffDesk.show(tenantId,state.role),weeklyReport.show(tenantId,state.role,campaigns,state.userId),
+        changePoints.show(tenantId,state.role),
         accessPanel.show(tenantId, state.role, clients, brands, campaigns,membership.organization_name)]);
     } catch (error) {
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
@@ -559,6 +575,7 @@
       command.clear();
       $('operations-panel').classList.add('hidden'); clearOperations();
       knowledge.reset(); accessPanel.reset(); workforce.reset(); handoffDesk.reset(); weeklyReport.reset();
+      changePoints.reset();
       $('review-panel').replaceChildren();
       throw error;
     }

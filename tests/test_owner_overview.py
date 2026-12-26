@@ -74,8 +74,9 @@ class Walk:
         return self.approved
 
     def schedule(self, name, cost):
+        from test_ad_accounts import named_account
         self.send("schedule", self.owner, action_id=name, deliverable_id=self.document, expected_revision=1, expected_digest="a" * 64,
-                  cost_vnd=cost, due_at=ago(minutes=1))
+                  cost_vnd=cost, due_at=ago(minutes=1), **(named_account(self.api, self.root, self.owner, self.approver) if cost else {}))
 
     def run(self, name):
         self.send("authorize", self.approver, action_id=name)

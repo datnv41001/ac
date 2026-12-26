@@ -67,9 +67,11 @@ def test_no_action_spends_before_its_forecast_cap_and_owner_are_locked(api, agen
     def view():
         return accepted(api.get(root + "/sandbox", headers=owner["headers"]))
 
+    from test_ad_accounts import named_account  # that module imports this one
+
     def schedule(name, cost, **kw):
         send("schedule", owner, action_id=name, deliverable_id=document, expected_revision=1, expected_digest="a" * 64, cost_vnd=cost,
-             due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), **kw)
+             due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), **(named_account(api, root, owner, approver) if cost else {}), **kw)
 
     def propose(actor=owner, code=200, revision=0, forecast=FORECAST, **kw):
         terms = {"cap_vnd": 10000, "owner_id": owner["id"], "expected_revision": revision, "forecast": forecast} | kw
@@ -184,6 +186,7 @@ def test_the_lock_ends_with_the_authority_of_its_owner_or_its_approver(api, agen
     root = base + "/campaigns/" + cid
     plan = approved_plan(api, owner, base, root, snaps[0]["id"], 0, 30000)
     send, approver = sandbox_sender(api, root, plan), reader(api, owner, "admin")
+    from test_ad_accounts import named_account
     for revision, leaving in enumerate(("owner_id", "approved_by")):
         leaver = reader(api, owner, "admin")
         lock = lock_spend(api, root, plan, owner, leaver if leaving == "approved_by" else approver, cap=10000, revision=revision,
@@ -191,7 +194,7 @@ def test_the_lock_ends_with_the_authority_of_its_owner_or_its_approver(api, agen
         assert lock[leaving] == leaver["id"]
         name = "ad-" + str(revision)
         send("schedule", owner, action_id=name, deliverable_id=document, expected_revision=1, expected_digest="a" * 64, cost_vnd=10,
-             due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat())
+             due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), **named_account(api, root, owner, approver))
         send("authorize", approver, action_id=name)
         change_fixture_membership(api, owner["tenant"], leaver["id"], "viewer")
         assert accepted(api.get(root + "/sandbox", headers=owner["headers"]))["spend_lock"]["in_force"] is False
@@ -213,13 +216,15 @@ def test_a_reviewed_paid_placement_needs_the_lock_even_when_it_is_booked_without
     send = sandbox_sender(api, root, plan)
 
     def place(_owner, _buyer, did, _shared, _plan):
+        from test_ad_accounts import named_account
+        paying = named_account(api, root, owner, approver)
         assets = accepted(api.get(root + "/engine/plans/" + plan["id"] + "/production", headers=owner["headers"]))["assets"]
         ad = next(a for a in assets if a["kind"] == "ad")
         target = {"contract": "sandbox-capability/1", "mode": "manual", "group": "ad", "channel": "paid_media",
                   "destination": "sandbox_ad_slot", "group_digest": ad["digest"], "action_type": "rehearse_placement"}
         for name, cost in (("paid", 4000), ("booked-free", 0)):
             send("schedule", owner, action_id=name, deliverable_id=did, expected_revision=ad["revision"], target=target, cost_vnd=cost,
-                 expected_digest=ad["document_digest"], due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat())
+                 expected_digest=ad["document_digest"], due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), **paying)
             assert "spend lock" in send("authorize", approver, code=409, action_id=name)["detail"]
         lock = lock_spend(api, root, plan, owner, approver, cap=4000)
         for name in ("paid", "booked-free"):
@@ -231,7 +236,7 @@ def test_a_reviewed_paid_placement_needs_the_lock_even_when_it_is_booked_without
         queue = TestClient(api.app, client=("127.0.0.1", 50000))
         for name, code in (("queued", 409), ("queued-again", 200)):
             send("schedule", owner, action_id=name, deliverable_id=did, expected_revision=ad["revision"], target=target | {"mode": "scheduled"},
-                 cost_vnd=0, expected_digest=ad["document_digest"], due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat())
+                 cost_vnd=0, expected_digest=ad["document_digest"], due_at=(datetime.now(timezone.utc) - timedelta(minutes=1)).isoformat(), **paying)
             send("authorize", approver, action_id=name)
             if code == 409:
                 lock_spend(api, root, plan, owner, approver, cap=4000, revision=1, source="Báo giá mới của kênh.")

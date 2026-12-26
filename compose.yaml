@@ -43,6 +43,7 @@ services:
       AMC_DEV_MAILBOX_DIR: /home/amc/mailbox
       AMC_HTTP_PORT: ${AMC_HTTP_PORT:-8000}
       AMC_PUBLIC_ORIGIN: ${AMC_PUBLIC_ORIGIN:-}
+      AMC_API_REFERENCE: ${AMC_API_REFERENCE:-}
     volumes:
       - dev_mailbox:/home/amc/mailbox
     healthcheck:

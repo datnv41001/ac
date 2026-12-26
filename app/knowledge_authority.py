@@ -15,6 +15,7 @@ from .commercial_scope import same_placement, condition_keys, commercial_basis
 from .knowledge_contracts import TYPES, approval_category, price_wording
 from .knowledge_store import canonical, conflict, digest, in_window, parse_time, restrictive
 from .models import Campaign, Membership
+from .safe_errors import fields
 
 
 def invalid(reason):
@@ -103,7 +104,7 @@ def new_revision(store, body, at):
     try:
         data = TYPES[body.kind].model_validate(body.data).model_dump(mode="json")
     except ValidationError as exc:
-        invalid(str(exc.errors(include_input=False, include_url=False, include_context=False)))
+        invalid([error | {"loc": ["body", "data", *error["loc"]]} for error in fields(exc.errors())])
     prior = store.db.scalar(store.query(m.KnowledgeRevision).filter_by(subject=body.subject).order_by(m.KnowledgeRevision.revision.desc()).limit(1))
     if (prior.revision if prior else 0) != body.expected_revision or (prior and prior.kind != body.kind):
         conflict("Revision changed or subject has another type")

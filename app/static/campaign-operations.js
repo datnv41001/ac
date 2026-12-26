@@ -30,6 +30,18 @@ function campaignOperationMessage(text) {
     ['Knowledge dependencies changed','Dữ liệu nguồn của kế hoạch đã đổi. Cần lập và duyệt kế hoạch mới.'],
     ['Revision lacks current approved authority','Dữ liệu nguồn của kế hoạch không còn được duyệt. Cần duyệt lại nguồn, hoặc lập và duyệt kế hoạch mới.'],
     ['Campaign revision is no longer active','Kế hoạch đã được thay bằng bản mới. Hủy việc này rồi lên lịch lại.'],
+    ['Name the ad account of this action first','Việc này chưa ghi tài khoản quảng cáo. Ghi một tài khoản đã duyệt trước.'],
+    ['This ad account is not on the approved list','Tài khoản này không có trong danh sách đã duyệt của thương hiệu này.'],
+    ['The ad account was withdrawn','Tài khoản quảng cáo đã ngừng dùng. Ghi một tài khoản đã duyệt khác.'],
+    ['The ad account changed after the preview','Tài khoản quảng cáo đã đổi sau khi xem trước. Tải lại trạng thái rồi xem trước lại.'],
+    ['The ad account changed; read it again','Thông tin tài khoản quảng cáo đã đổi. Đọc lại rồi ghi lại tài khoản cho việc này.'],
+    ['The ad account pays in another currency','Tài khoản quảng cáo trả bằng đơn vị tiền khác với kế hoạch.'],
+    ['This ad account is approved for another customer','Tài khoản này đang được duyệt cho một khách hàng khác. Ngừng dùng ở khách hàng đó trước.'],
+    ['The ad account is not the one you read','Tài khoản quảng cáo không còn là tài khoản bạn vừa đọc. Tải lại trạng thái để đọc lại.'],
+    ['Only pending sandbox work can change its ad account','Việc này đã chạy hoặc đã hủy nên không đổi tài khoản được. Tải lại trạng thái.'],
+    ['The ad account has a newer revision','Tài khoản này đã có trong danh sách hoặc vừa được sửa. Tải lại trạng thái để đọc bản mới.'],
+    ['The ad account entry was changed or decided already','Mục này đã đổi hoặc đã có quyết định. Tải lại trạng thái để đọc bản mới.'],
+    ['A different approver must approve the ad account','Cần một người duyệt khác đồng ý với tài khoản này.'],
     ['Campaign has no approved plan','Chiến dịch chưa có kế hoạch đang được duyệt.'],
   ];
   return known.find(([start])=>String(text).startsWith(start))?.[1]||text;
@@ -48,6 +60,7 @@ function campaignRefusal(action,kind,reason) {
     if(action.attempts>=3)return 'Đã hết lượt thử. Hủy việc này rồi lên lịch lại.';
     return timed?'Bộ điều phối sẽ chạy việc này khi đến giờ.':'Chưa đến giờ chạy. Khi đến giờ, tải lại trạng thái để chạy.';
   }
+  if(reason.startsWith(adUnread))return 'Đọc tài khoản quảng cáo của việc này, rồi cho phép chạy bằng nút bên dưới.';
   const said=campaignOperationMessage(reason);
   return (kind==='authorize'?'Chưa cho phép chạy được. ':timed?'Bộ điều phối sẽ không chạy việc này. ':'Chưa chạy được. ')
     +(said===reason?'Tài liệu, kế hoạch hoặc dữ liệu nguồn không còn đủ điều kiện. Nhờ người phụ trách nội dung kiểm tra. Hệ thống trả lời: '+reason:said);
@@ -89,6 +102,7 @@ function campaignRetarget({row,action,plan,targets,add,details,pick,command,sand
 }
 function campaignOperationForms({plan,production,ops,actions,sales,add,details,field,pick,command,sandbox,actor,targets:options}) {
   const who=id=>campaignPerson(ops.people?.[id],id,actor);
+  campaignAdAccounts({plan,ops,actions,who,add,details,field,pick,command,sandbox,actor});
   // A cost or a paid placement runs only under an approved spend lock of this plan.
   const lock=ops.spend_lock, locks=ops.spend_locks||[], newest=locks[locks.length-1];
   const vnd=value=>value.toLocaleString('vi-VN')+' VND';
@@ -128,11 +142,12 @@ function campaignOperationForms({plan,production,ops,actions,sales,add,details,f
     const target=pick(f,'Tài sản và đích mô phỏng',options.map((o,i)=>[String(i),o.asset.title+' · '+o.name]));
     const mode=pick(f,'Cách thực hiện',campaignModes);
     const id=field(f,'Mã lịch nhóm','text'), due=field(f,'Thời gian đến hạn','datetime-local'), fee=field(f,'Dự toán (VND)','number','0');
+    const account=adAccountChoice(f,ops,pick);
     command(f,'Giao tác vụ sandbox',()=>{
       const o=options[Number(target.value)];
       return sandbox(plan,{kind:'schedule',action_id:id.value,due_at:new Date(due.value).toISOString(),cost_vnd:fee.valueAsNumber,
         deliverable_id:o.asset.deliverable_id,expected_revision:o.asset.revision,expected_digest:o.asset.document_digest,
-        target:campaignTarget(o,mode.value)});
+        target:campaignTarget(o,mode.value),...account()});
     },{form:true});
   }
   if(production.assets.some(asset=>!asset.approval_receipt))add(actions,'small','Chỉ nhóm nội dung trên bản giao đã qua QA và có biên nhận duyệt riêng mới xuất hiện trong danh sách điều phối.');

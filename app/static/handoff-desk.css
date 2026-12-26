@@ -4,3 +4,6 @@
 .handoff-row .handoff-reason { color: var(--ink); font-weight: 600; white-space: pre-line; }
 .handoff-row details { margin-block-start: .75rem; }
 .handoff-row summary { min-height: 44px; align-content: center; cursor: pointer; }
+.handoff-row form { display: grid; gap: .5rem; max-width: 40rem; }
+.handoff-row form :is(input, textarea, button) { min-height: 44px; }
+.handoff-row .handoff-refusal { padding: .5rem; color: var(--danger); background: var(--danger-bg); }

@@ -76,10 +76,22 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans": (
         "intake_fields.id",
         "manifest_ids",
+        "quarter_strategy.id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/optimization-questions": (
+        "action_a",
+        "action_b",
+        "plan_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/optimization-questions/estimate": (
+        "action_a",
+        "action_b",
+        "plan_id",
     ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": (
         "action_id",
         "actor_key",
+        "ad_account.account_id",
         "appointment_id",
         "assignee_id",
         "deliverable_id",
@@ -233,8 +245,24 @@ PINNED = {
         "learned_in",
         "source.revision_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/quarter-strategies": (
+        "audience",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
         "subject",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/forms": (
+        "brand_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/onboarding": (
+        "brand_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/placements": (
+        "form_id",
+        "to_lead",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/scope": (
+        "sow_id",
     ),
     "POST /api/tenants/{tenant_id}/commercial/contracts": (
         "sow_id",
@@ -307,6 +335,9 @@ PINNED = {
     ),
     "POST /api/tenants/{tenant_id}/members": (
         "client_id",
+    ),
+    "POST /api/tenants/{tenant_id}/revision-rounds/{request_id}/reason": (
+        "sow_id",
     ),
     "POST /api/tenants/{tenant_id}/support/incidents": (
         "brand_id",

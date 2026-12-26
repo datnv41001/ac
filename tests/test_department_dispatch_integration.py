@@ -47,6 +47,7 @@ def test_dispatch_reviewed_channel_editions(pool,monkeypatch):
                         json={"kind": kind, "request_id": uuid4().hex, "plan_id": plan["id"], **payload})
 
     def inspect(_owner, _buyer, did, _shared, approved):
+        from test_ad_accounts import named_account
         from test_spend_lock import lock_spend
         lock_spend(api, root, plan, owner, approver, cap=0)  # a paid placement needs it even without a cost
         rows = accepted(api.get(root + "/engine/plans/" + approved["id"] + "/production", headers=owner["headers"]))
@@ -60,7 +61,8 @@ def test_dispatch_reviewed_channel_editions(pool,monkeypatch):
             target = {"contract": "sandbox-capability/1", "mode": "manual", "group": group,
                       "channel": channel, "destination": destination, "group_digest": asset["digest"], "action_type": action_type}
             args = {"action_id": "channel-" + group, "deliverable_id": did, "expected_revision": asset["revision"],
-                    "expected_digest": asset["document_digest"], "due_at": (utcnow() - timedelta(seconds=1)).isoformat(), "cost_vnd": 0}
+                    "expected_digest": asset["document_digest"], "due_at": (utcnow() - timedelta(seconds=1)).isoformat(), "cost_vnd": 0,
+                    **(named_account(api, root, owner, approver) if group == "ad" else {})}
             assert command("schedule", owner, **args, target=target | {"group_digest": "0"*64}).status_code == 409
             scheduled = accepted(command("schedule", owner, **args, target=target))
             auth = accepted(command("authorize", approver, action_id=args["action_id"]))

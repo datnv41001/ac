@@ -8,10 +8,11 @@ from fastapi import APIRouter, Depends, Query, Request
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from . import action_outlook, c3_boundaries, campaign_channels, effect_preview, measurement_integrity, spend_lock, work_order_delay
+from . import action_outlook, ad_accounts, c3_boundaries, campaign_channels, effect_preview, measurement_integrity, optimization_questions, spend_lock, work_order_delay
+from . import run_again
 from .c3_reviewer import active_approver
 from .campaign_burn import summarize_burn
-from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, DelayWorkOrder, Optimization, PreviewAction, ProposeSpendLock, ApproveSpendLock, ReconcileCost, RetargetAction, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
+from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, DelayWorkOrder, NameAccount, Optimization, PreviewAction, ProposeSpendLock, ApproveSpendLock, ReconcileCost, RetargetAction, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
 from . import campaign_operations_appointments as appointments, campaign_operations_capabilities as capabilities, campaign_operations_cost as costs
 from .campaign_operations_crm import observation, reconcile, secondary_rfq_funnel
 from .campaign_planner import active_plan, campaign_store, history
@@ -167,12 +168,18 @@ def action_command(cmd, state, plan, store, user, cid, *, dispatched=False, insp
                 "deliverable_id": cmd.deliverable_id, "asset_revision": cmd.expected_revision, "asset_digest": cmd.expected_digest,
                 "cost_vnd": cmd.cost_vnd, "due_at": stamp(cmd.due_at), "state": "scheduled", "scheduled_by": user.id,
                 "authorized_by": None, "attempts": 0, "execution_receipt": None, "executed_at": None,
-                "target":target, "execution_mode":target["mode"] if target else "manual"}
+                "target":target, "execution_mode":target["mode"] if target else "manual",
+                **({"ad_account": ad_accounts.bind(store, cmd.ad_account.model_dump())} if cmd.ad_account else {})}
     old = actions.get(cmd.action_id)
     if not old or old["plan_id"] != cmd.plan_id:
         missing()
     row = dict(old)
     effect_preview.require_read(cmd, row)
+    run_again.require_read(cmd, row, user.id, inspect=inspect)
+    if isinstance(cmd, DecideAction):
+        ad_accounts.require_read(cmd, row)
+    if isinstance(cmd, NameAccount):
+        return "actions", row["id"], ad_accounts.name(store, row, cmd.ad_account.model_dump())
     if cmd.kind == "cancel":
         if row["state"] not in {"scheduled", "authorized", "failed"}:
             conflict("Only pending sandbox work can be cancelled")
@@ -189,14 +196,14 @@ def action_command(cmd, state, plan, store, user, cid, *, dispatched=False, insp
     if isinstance(cmd, PreviewAction):
         return "actions", row["id"], effect_preview.preview(store, cid, doc, row, inspect=inspect)
     if cmd.kind == "authorize":
-        if row["state"] != "scheduled" or not store.approver or user.id in (row["scheduled_by"], row.get("retargeted_by")):
+        if not (row["state"] == "scheduled" or run_again.used_up(row)) or not store.approver or user.id in (row["scheduled_by"], row.get("retargeted_by"), row.get("account_named_by")):
             conflict("A different campaign approver must authorize the scheduled action")
         row.update(state="authorized", authorized_by=user.id, authorization=new_id())
     else:
         effect_preview.require_current(store, cid, doc, row, cmd.preview_id, dispatched=dispatched, inspect=inspect)
         if (row.get("execution_mode") == "scheduled") != dispatched:
             conflict("Use the execution path authorized for this sandbox action")
-        pending = row["state"] in {"authorized", "failed"} and row["attempts"] < 3
+        pending = row["state"] in {"authorized", "failed"} and row["attempts"] < run_again.LIMIT
         # Asked before the hour: a screen must not promise a later run that nobody authorizes any more.
         if pending and not active_approver(store.db, store.scope["tenant_id"], row["authorized_by"], lock=not inspect):
             conflict("Execution authority was withdrawn")
@@ -209,7 +216,7 @@ def action_command(cmd, state, plan, store, user, cid, *, dispatched=False, insp
             row.update(state="executed", execution_receipt=new_id(), executed_at=stamp(store.now()),
                        executed_via="local_dispatcher" if dispatched else "manual_sandbox")
             if target:
-                row["sandbox_output"] = capabilities.perform(store,doc,target,inspect=inspect)
+                row["sandbox_output"] = effect_preview.effect(store, doc, row, inspect=inspect)
     # The scope lock serializes budget reservations. Old revisions cannot run, but completed spend survives every replan.
     committed = sum(a["cost_vnd"] for a in actions.values() if a["id"] != row["id"] and
                     (a["state"] == "executed" or (a["plan_id"] == cmd.plan_id and a["state"] in {"authorized", "failed"})))
@@ -374,7 +381,7 @@ def optimize_command(cmd, state, store, plan):
             conflict("Proposal ID already exists")
         report = optimization_evidence(state, plan, store.now(), store.scope)
         value = {"id": cmd.proposal_id, "plan_id": plan["id"], "status": "proposed", "author": store.actor,
-                 **optimization(report), "evidence": report, "report_digest": digest(canonical(report)),
+                 **optimization(report), **optimization_questions.HOLD, "evidence": report, "report_digest": digest(canonical(report)),
                  "measurement_inputs_digest": measurement_inputs_digest(state, plan)}
     else:
         value = proposals.get(cmd.proposal_id)
@@ -424,12 +431,16 @@ def view(tenant_id: str, campaign_id: str, user: User = Depends(current_user), d
     work_schedule, fits = work_order_delay.schedule(state, selected) if selected else (None, None)
     return {"synthetic": True, "campaign_id": campaign_id, **{k: list(v.values()) for k, v in state.items()}, "report": report,
             "burn": summarize_burn(selected, list(state["actions"].values()), units),
-            "optimization": {**optimization(evidence), "evidence": evidence}, "requested_units": len(units), "business_accepted_units": accepted,
+            "optimization": {**optimization(evidence), **optimization_questions.HOLD, "evidence": evidence}, "requested_units": len(units), "business_accepted_units": accepted,
             "recorded_allocated_cost_vnd": sum(v for v in allocated if v is not None) if any(v is not None for v in allocated) else None,
             **coverage,"appointment_summary":appointments.summary(state),
             "work_schedule":work_schedule,"schedule_fits":fits,
             "action_refusals": action_outlook.refusals(store, user, campaign_id, state),
-            "people": action_outlook.people(store, action_outlook.named(state)),
+            "attempt_budgets": run_again.budgets(store, user, campaign_id, state),
+            "ad_accounts": (accounts := ad_accounts.view(store)),
+            "people": action_outlook.people(store, action_outlook.named(state) | run_again.named(state)
+                                            | {row[part] for row in accounts for part in ("proposed_by", "approved_by")}
+                                            | {row["waiting"]["proposed_by"] for row in accounts if row["waiting"]}),
             "spend_lock": spend_lock.view(state, next((p for p in plans if p["status"] == "approved"), None), store),
             **({"intake_measurement": intake_funnel} if intake_funnel else {}),
             "receipts": [{"id": r.id, "kind": r.result["kind"], "actor": r.actor, "at": stamp(r.effective_at),
@@ -450,7 +461,7 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     did = body.deliverable_id if isinstance(body, Schedule) else None
     if isinstance(body, (DecideAction, Execute)) and body.kind != "cancel":
         action = state_of(entries(before, campaign_id))["actions"].get(body.action_id)
-        if not action and isinstance(body, (PreviewAction, RetargetAction)):
+        if not action and isinstance(body, (PreviewAction, RetargetAction, NameAccount)):
             missing()
         did = action["deliverable_id"] if action else None
     if did:
@@ -465,6 +476,8 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     payload = body.model_dump(mode="json")
     if isinstance(body,Schedule) and body.target is None:
         payload.pop("target",None)  # Preserve retries of document schedules written by the earlier contract.
+    if isinstance(body,Schedule) and body.ad_account is None:
+        payload.pop("ad_account")
     if isinstance(body,(DecideAction,Execute)):
         payload = {k:v for k,v in payload.items() if v is not None}  # The same for commands sent before previews existed.
     fingerprint = digest(canonical(["local_dispatcher",payload] if dispatched else payload))
@@ -487,12 +500,13 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
         locked = spend_lock.require(body, state, plan, store)
         kind, ident, value = action_command(body, state, plan, store, user, campaign_id, dispatched=dispatched)
         value = {**value, **locked}
+        value = run_again.settle(body, state["actions"].get(body.action_id), value, store)
     elif isinstance(body,(Appointment,AppointmentDecision)):
         kind, ident, value = appointments.appointment(body,state,plan,store)
     elif isinstance(body, (RFQ, SessionEvent, Sales, CompleteRFQ)):
         kind, ident, value = observation(body, state, plan, store)
     elif isinstance(body, Optimization):
-        kind, ident, value = optimize_command(body, state, store, plan)
+        kind, ident, value = optimization_questions.command(body, state, plan, store) or optimize_command(body, state, store, plan)
     elif isinstance(body, DelayWorkOrder):
         kind, ident, value = work_order_delay.delay(body, state, plan, store)
     elif isinstance(body, (ProposeSpendLock, ApproveSpendLock)):
@@ -527,7 +541,7 @@ def dispatch_ready(tenant_id: str,campaign_id: str,request: Request,after: str="
     now = aware(store.now())
     state = state_of(entries(store,campaign_id))
     due = [a for a in state["actions"].values() if a["plan_id"]==active["id"] and a.get("execution_mode")=="scheduled"
-           and a["state"] in ("authorized","failed") and a["attempts"]<3 and parse_time(a["due_at"])<=now]
+           and a["state"] in ("authorized","failed") and a["attempts"]<run_again.LIMIT and parse_time(a["due_at"])<=now]
     ordered = sorted(due,key=lambda a:(a["id"] <= after,a["id"]))
     refusal = action_outlook.outlook(store,user,campaign_id,state) if due else None
     ready = (a for a in ordered if not refusal("execute",a))  # a refused action takes no place of the batch; the screen tells why

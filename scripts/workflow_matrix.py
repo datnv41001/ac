@@ -36,10 +36,13 @@ def link(output, check, missing, beyond):
 # «đã đọc»: file::function, without the prefixes tests/test_ and test_. Read the body of a test before it is written here.
 READ_LINKS = {
     "WF-01": link(
+        "lead_desk::two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record "
         "commercial::only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work",
-        "commercial::a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision campaign_operations::scoped_rfq_pipeline_idempotency_and_commission_identity",
-        "Lead chỉ chống trùng theo cùng một mã yêu cầu; hai form khác mã của cùng một người vẫn thành hai lead.",
-        "Chuỗi lead → SOW → onboarding chưa là một bản ghi nối liền."),
+        "lead_desk::two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record "
+        "lead_desk::a_person_says_not_the_same_person_and_takes_it_back "
+        "commercial::a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision",
+        "Hai câu đã được kiểm thử với biểu mẫu do nhân viên ghi vào bàn. Yêu cầu báo giá gửi từ landing thử nghiệm không có số hay thư, nên hai yêu cầu khác mã của cùng một người ở đó vẫn là hai lead.",
+        "Tự động đưa biểu mẫu từ landing vào bàn; rút lại lời đồng ý; nối hợp đồng khung và phụ lục (app/contracts.py) vào thẻ; nối bước khởi động sang bộ nhận diện thương hiệu (WF-02) chờ giai đoạn ghép chung; nhánh PostgreSQL."),
     "WF-02": link(
         "campaign_planner::plan_is_revision_scoped_and_commissions_only_current_approved_inputs",
         "knowledge_authority_race::withdrawal_and_authorization_have_one_serial_order influence::the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over",
@@ -52,10 +55,14 @@ READ_LINKS = {
         "",
         "Tự lấy nguồn từ web."),
     "WF-04": link(
-        "strategy_study::same_task_two_arms strategy_study::corrected_record_and_buyer_change_the_strategy_without_changing_decoder",
-        "campaign_commission::conflicting_commissions_require_new_approved_inputs strategy_workpaper::negative_or_non_authoritative_metric_cannot_activate_measurement",
-        "Chưa có bản strategy theo quý; kế hoạch chiến dịch không có primary KPI vẫn được duyệt.",
-        "Kịch bản ngân sách theo quý."),
+        "quarter_strategy::a_quarter_strategy_is_approved_by_somebody_else_on_its_exact_revision "
+        "quarter_strategy::what_a_strategy_must_say_is_checked_before_it_is_saved "
+        "quarter_strategy::a_campaign_plan_serves_the_approved_strategy_and_falls_with_it",
+        "quarter_strategy::a_plan_without_a_complete_primary_kpi_is_not_approved "
+        "quarter_strategy::a_strategy_with_a_gap_in_its_primary_kpi_is_saved_and_not_approved "
+        "quarter_strategy::a_plan_approved_before_the_rule_stays_readable_and_a_waiting_one_is_held_to_it",
+        "",
+        "Chiến lược theo năm; nối tự động từ chân dung khách hàng của WF-03; đối chiếu ngân sách và thời hạn của các kế hoạch với ba mức ngân sách và với quý; bắt buộc người khác duyệt kế hoạch chiến dịch; đo kết quả thực của KPI chính vào cuối quý."),
     "WF-05": link(
         "rival_prices::the_battlecard_compares_in_one_unit_and_a_changed_unit_or_factor_ends_the_approval "
         "gtm_battlecard::two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences "
@@ -97,10 +104,12 @@ READ_LINKS = {
         "Có danh sách chỗ lệch của trang; chưa có đề xuất sửa gắn URL đi qua duyệt.",
         "Tự đọc website và ghi vào CMS."),
     "WF-12": link(
-        "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked",
-        "effect_preview::a_changed_target_or_a_withdrawn_right_stops_execution_until_a_new_preview",
-        "Đổi đích thì dừng trước khi ghi, nhưng dữ liệu chưa có khái niệm ad account để kiểm sai tài khoản.",
-        "Gọi API quảng cáo thật."),
+        "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked "
+        "ad_accounts::work_booked_before_the_list_never_runs_silently_and_the_preview_shows_the_account",
+        "ad_accounts::a_paid_action_stops_before_it_reserves_money_unless_its_account_is_approved_for_this_customer "
+        "ad_accounts::an_account_two_customers_hold_pays_for_neither",
+        "",
+        "Gọi API quảng cáo thật; đối chiếu tài khoản với nền tảng do người làm."),
     "WF-13": link(
         "production_studios::scoped_production",
         "landing_mobile::the_phone_check_precedes_the_approval_and_the_form_keeps_its_errors_consent_and_event",
@@ -142,10 +151,13 @@ READ_LINKS = {
         "",
         "Xuất tệp PDF ngoài chức năng in của trình duyệt; gộp nhiều chiến dịch của một khách vào một trang; lấy số từ tài khoản quảng cáo hoặc tệp số liệu đã nhập; gửi email báo cáo; tự lập báo cáo khi tuần kết thúc."),
     "WF-19": link(
-        "optimization_scope::new_service_plan_uses_signed_denominator_cohort_even_with_secondary_rfq_or_old_no_show",
-        "wf03_shadow::counter_fails_closed measurement_integrity::frozen_holdout_rejects_denominator_window_attribution_and_duplicates",
-        "Đổi qualifier thì phiếu nghiên cứu giữ HOLD; chưa có phép thử cùng kiểu trên chính khuyến nghị tối ưu.",
-        "Mô phỏng và đo lại sau khi áp dụng."),
+        "optimization_questions::a_recommendation_waits_for_its_planned_day_and_visitors_and_a_second_person_accepts_it "
+        "optimization_questions::every_rule_can_hold_the_recommendation_and_is_named "
+        "optimization_questions::repeated_looks_at_two_equal_ads_do_not_invent_a_winner",
+        "optimization_questions::too_few_visitors_hold_and_an_easier_question_starts_over_as_one_that_cannot_be_compared "
+        "optimization_questions::the_terms_are_shown_first_and_nothing_can_be_eased",
+        "",
+        "Phát hiện bất thường tự động, mô phỏng trước khi áp dụng, thực hiện thay đổi thật và đo lại sau khi áp dụng nằm ngoài phép thử; giả thuyết nguyên nhân chỉ được ghi thành một dòng chữ."),
     "WF-20": link(
         "sales_journey_reliability::scoped_rfq_from_marketing_to_sales_acceptance campaign_operations::scoped_rfq_pipeline_idempotency_and_commission_identity",
         "sales_journey_reliability::scoped_rfq_from_marketing_to_sales_acceptance business_intake::consultation_referral_requires_buyer_permission_and_campaign_grant",
