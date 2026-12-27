@@ -13,13 +13,13 @@
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-13 · IN_PROGRESS. MS146 đã nối phản hồi Sales cho Marketing tại WF-20 trong lab. 18 workflow có liên kết cho cả hai vế và 6 một phần, gồm WF-01/02/06/07/11/22. |
 | Việc kế | AD-13 · WF-01. Xác minh nguồn định danh và quyền của RFQ trước đề xuất ghép lead. Không ghép theo phiên hoặc tên. |
-| Lượt trước | MS147 · chuyển quy chế, hướng dẫn máy mới và cơ chế điều phối. Xem lưu trữ A/B/D/G. Phiên chủ dự án, không cộng bộ đếm lịch. |
+| Lượt trước | MS147 · chuyển quy chế, hướng dẫn máy mới và cơ chế điều phối tại `13da8fe100`. Xem lưu trữ A/B/D/G. Phiên chủ dự án, không cộng bộ đếm lịch. |
 | Phụ thuộc | Dữ liệu và RevOps lần từ `app/production_studios.py` (visitor mô phỏng, tạo RFQ), `app/campaign_operations_contracts.py` và `app/campaign_operations_crm.py` (hợp đồng, mã RFQ), qua `app/business_intake.py` (mục đích), đối chiếu nhánh nhập riêng ở `app/lead_desk.py` và `tests/test_lead_desk.py`. QA thử hai người chung phiên, một người hai RFQ, đổi khách và rút quyền. Chưa đủ căn cứ thì giữ tách biệt. Không nhập nguyên bản thử r145. Sau đó kiểm chờ giao lại và SLA P06. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
 | Blocker | Không cản nghiên cứu và triển khai cục bộ được phép. GitHub datnv41001/ac tại lần đọc MS147 có quyền pull, không push. Origin trên máy nguồn là thư mục khác, không tự ghi vào đó. Xác minh lại trên mỗi máy. |
-| Sàn test | MS146 trên 0dfaa05f · 2997 ca, 1878 đạt, 1119 bỏ qua, 0 lỗi sau chạy lại phần có lỗi, 43 subtest. Xem lưu trữ D. |
+| Sàn test | MS147 trên 13da8fe100 · 3001 ca, 1882 đạt, 1119 bỏ qua, 0 lỗi, 43 subtest. Không mất hay đổi kết quả ca cũ. Xem lưu trữ D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. Chạy `scripts/auto_runtime_lock.py check` tại đúng cây. Mốc MS146 và đầu MS147 là APPROVED dd9cfae3e9c6. |
+| Fingerprint runtime | CPython 3.12.16. Chạy `scripts/auto_runtime_lock.py check` tại đúng cây. MS146 và MS147 trước và sau thay đổi đều APPROVED dd9cfae3e9c6. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -186,25 +186,6 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 **Backlog động.** Hạng mục mới ghi thêm dòng vào bảng trên với mã kế tiếp, người nhận, tín hiệu xong và lý do nguồn gốc.
 
 ## 8. Phiếu hạng mục đang làm
-
-### MS147 · Phiếu chuyển đổi
-
-1. Điều phối MS147-R, nhiệm vụ tiếp quản V2.0. Tác tử kiến trúc MS147-A và tiếp quản MS147-C chỉ đọc. Dự kiến một tác tử sạch kiểm lại sau tích hợp.
-2. Máy mới gặp prompt khởi tạo, lịch và checkpoint lỗi thời, không rõ quyền và phụ thuộc đường dẫn PC.
-3. Máy mới xác định đúng sản phẩm, SHA, việc tiếp theo, quyền và lệnh an toàn kể cả khi không có dữ liệu phiên.
-4. Yêu cầu mới nhất của chủ dự án áp dụng Master Prompt V2.0 đính kèm, §6, §11–16, §22–27, §29, §33–35, §39–42, G-18/XD-08, AGENTS và sổ. Rà cấu trúc trước sửa.
-5. main 6e8ceb0ac6470c418d7f803d6bd91f0a190602d5. Mốc đọc GitHub datnv41001/ac main 7828c1be882798bb563c9005f82d8b87f15f1ce7, quyền pull, không push, khác origin vật lý.
-6. Phạm vi duy nhất gồm các điểm tiếp quản cấp gốc, .codex, mẫu PR, bốn tầng, bản đồ, sứ mệnh, lộ trình, quyết định, tài liệu thiết lập, ma trận sinh, scripts/auto_lab.py, scripts/amc_takeover.py, tests/test_auto_tooling.py.
-7. Không cấp quyền remote, không sửa lịch, phục hồi bí mật cũ, đổi runtime, dữ liệu hay API sản phẩm. Không đổi chương trình kiểm định hoặc nới chuẩn.
-8. Thay chỉ dẫn cũ theo yêu cầu người có thẩm quyền. Giữ nguyên văn prompt. Tách lịch sử, chỉ có một sổ. Kiểm đường đọc trên checkout mới và cơ chế giữ việc, tài nguyên, tích hợp, main và ghi sổ dưới khóa lượt.
-9. Không làm mất lịch sử và kết quả thất bại. Git trên main do một người ghi, công cụ kiểm máy mới chạy cục bộ không cần gói ngoài. Chi phí mô hình sản phẩm bằng 0, không cấp dịch vụ, dừng trong 2 giờ.
-10. Kiểm prompt đầy đủ, SHA và đường dẫn tham chiếu, cờ dừng, thiếu môi trường, xung đột nhiệm vụ, không trả sai khóa, bàn giao từ GitHub qua phần bù không đính kèm lịch sử cũ.
-11. Sàn trước và sau, RED/GREEN, kiểm tra có cấu hình lab, ruff, ma trận, runtime, thử checkout sạch, đối chiếu dữ liệu và agent nhận việc. Không thay UI.
-12. Không in môi trường, bí mật, token, đối số tiến trình. Không chạy mã trong gói handover cũ, không push hay đổi remote.
-13. Đồng bộ các tài liệu, phiếu, quyết định và bước tiếp quản. Dùng sổ §0 cho công việc.
-14. Bằng chứng ở evidence/MS147 và logs/MS147-* ngoài repo, commit và backup kiểm hash. Báo rõ giới hạn kiểm và quyền chưa cấp.
-15. Dừng nếu khóa đổi, sai SHA, mất lịch sử hay kiểm tra không đạt. Lùi thay đổi riêng bằng commit đã phê duyệt, giữ bằng chứng và quy chế được chủ dự án xác nhận.
-
 
 **Điều phối V2.0.** Ghi đủ trường §13 và mẫu AGENTS. Chỉ điều phối cập nhật bảng sau. Các câu về quyền, đẩy Git và lịch bên trong phiếu cũ chỉ nêu bối cảnh tại thời điểm mở.
 
