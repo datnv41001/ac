@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS150 · Giữ điều kiện của sản phẩm trong mô tả tìm kiếm · 27/12/2026
+
+Trong **Soạn và bàn giao cho khách**, chọn bản làm việc, mở **Biên tập tài liệu Marketing → SEO**. Nếu mô tả thiếu điều kiện, nhấn **Mô tả tìm kiếm · Thiếu điều kiện áp dụng** để tới đúng trường. Đọc **Nguồn của trường này**, mở đề xuất và so câu thay thế với căn cứ. Ví dụ, nếu chỉ ghi “Lớp mặt phủ veneer.” thì còn thiếu “Dùng trong nhà.”. Khi câu đầy đủ trùng nguyên lợi ích hay điều khoản, Studio có thể đề nghị thêm ngữ cảnh từ brief. Có thể sửa đề xuất trước khi dùng.
+
+**Thay câu này** chỉ sửa nháp. Nếu đã thay đổi mô tả, lưu rồi kiểm lại trước khi thay cả trường. Lưu bản biên tập, gửi duyệt lại và nhờ một người độc lập đối chiếu. Bản mới phải ký lại. Kiểm riêng mô tả trong bản khách nhận, kể cả khi nội dung trang đã đúng. Sales cần đối chiếu điều kiện gốc trước khi tư vấn. Kiểm thử chỉ xác nhận bản giao trên cổng khách hàng thử nghiệm. Nội dung hiển thị bởi công cụ tìm kiếm có thể khác.
+
+API Studio bổ sung `requires_other_reviewer` cho bản gửi duyệt và `includes_brief_context` cho đề xuất có thêm ngữ cảnh. Nguồn `evidence` vẫn nguyên văn. Luôn kiểm phiên bản, mã băm, quyền và bằng chứng ở máy chủ khi duyệt. Không đổi hợp đồng lưu, schema hoặc adapter. Khi cần lùi, lùi UI và gợi ý cùng nhau, giữ các phiên bản cùng biên nhận đã tạo. Đọc việc kế ở mục 0 của sổ.
+
 ## MS149 · Phiếu chờ Sales nhận · 27/12/2026
 
 Vào **Chiến dịch → Bàn giao nghiệp vụ**, chọn chiến dịch và vai trò. Điều phối Marketing hoặc người phụ trách kinh doanh thấy phiếu chờ lâu nhất trước. Lọc **Cần kiểm tra quyền nhận** khi một người chưa có quyền Sales hiệu lực trên bàn giao. Đối chiếu với quản trị hoặc chọn **Chuyển người phụ trách**, điền mã người có quyền, lý do rồi ghi nhận. Sales mở đúng chiến dịch và tiếp nhận phiếu của mình. Dùng **Đọc lại bàn giao** để xem lại trạng thái và quyền. Nếu có nháp, hủy thao tác tải lại để giữ nội dung.

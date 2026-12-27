@@ -193,7 +193,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 |---|---|---|---|
 | AD-13 / WF-01 | Dữ liệu và RevOps | MS148 67b0815823 tích hợp local | Chưa ghép khi thiếu bằng chứng. Giữ dấu rút khi lùi. |
 | P06 / SLA | Sales và QA | MS149 5dee1baccb tích hợp local | Tách thời gian từ giao đầu với lần giao hiện tại, chờ chính sách lịch và hạn. |
-| WF-07 | Marketing và QA | Kế tiếp | Kiểm mất điều kiện riêng ở bản kênh. |
+| WF-07 | Marketing và QA | MS150 đang làm | Kiểm mất điều kiện riêng ở bản kênh. |
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
@@ -221,13 +221,13 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-[Phiếu MS148](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms148) giữ nguyên. **MS149 · AD-13 P06/WF-20 ngày 27/12/2026**. Kế thừa phiếu AD-13 và các cổng V2.0 trên main `fc8ce95d56567ce7631209aae00212e0b80dcd8f`. Phụ thuộc MS146, MS148. Điều phối giữ khóa, ghi và tích hợp. clock149 rà dữ liệu, qa149 rà quyền, ux149 rà hành trình. Ba nhóm chỉ đọc và phản biện chéo. Không gọi mô hình ứng dụng, không mua dịch vụ, không thêm phụ thuộc. Chứng cứ `evidence/AD-13/MS149`.
+[Phiếu MS149](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms149) giữ nguyên. **MS150 · AD-13 WF-07 · 27/12/2026**, main `a1d2e9c3ef4496de80a9ac422b04a7a2662010ed`. Bổ sung phiếu 15 trường AD-13, V2.0 §§13, 15, 27. Hành trình lõi Marketing, Sales và người mua cần cùng điều kiện nguồn khi nội dung trang đúng mà SEO thiếu điều kiện. Dùng brief, kế hoạch, nguồn và bản kênh đã ghim. Đầu ra là cảnh báo, đề xuất có thể sửa, bản đã duyệt và bằng chứng nhận đúng trường.
 
-1. Bậc §27 hành trình lõi và phối hợp. Điều phối cần biết phiếu nào chờ lâu, đặc biệt phiếu không có người đủ quyền nhận trên bàn. Sales cần biết thời gian của việc được giao cho mình. Lấy thời điểm nghiệp vụ gần nhất của RFQ đang assigned tại cùng lần đọc máy chủ. Tách tư vấn, chờ giao và lịch dịch vụ. Không suy thời gian làm việc, phản hồi khách hoặc hạn SLA.
-2. Phạm vi app/campaign_role_desk.py, JS bàn giao, CSS chiến dịch, test_campaign_role_desk và browser_role_desk. Không thay journal, grant, RLS hay migration. Sau kiểm tra quyền, chỉ dùng hồ sơ hiển thị, kiểm người nhận theo từng tài khoản trong một lần đọc. Đổi người đặt lại mốc. Rút quyền phải chặn truy cập, cảnh báo điều phối, không làm mới mốc. Đọc lại và lọc không được âm thầm làm mất bản nháp.
-3. Đỏ/xanh trước sau, SQLite và PG, kiểm lệch múi giờ, sai phiên bản, phát lại, mất quyền, người khác, dữ liệu thiếu. Chromium ba độ rộng sáng tối và bàn phím. Phần PG bổ sung bỏ qua trong sàn mặc định phải chạy ở lab. Chạy sàn và runtime theo §5. Chốt HANDOFF, lộ trình, sổ và lưu trữ. Dừng phần sai quyền hoặc thay nguồn đóng băng, có thể lùi cả thay đổi đọc bằng revert được duyệt mà không phải sửa dữ liệu.
+1. Điều phối giữ khóa AD-13, ghi và tích hợp. qa149 kiểm luồng duyệt và nguồn, clock149 kiểm SQLite, PG và ma trận, ux149 kiểm giao diện và người nhận. Ba nhóm chỉ đọc, phản biện chéo. Nối app/seo_qualifiers.py vào Studio, JS và CSS Studio, test_seo_qualifiers và browser_seo_qualifiers. Chỉ cập nhật script và tài liệu ma trận khi đủ chứng cứ. HANDOFF, lộ trình, sổ và lưu trữ theo kết quả. Không thay nguồn đóng băng, schema, quyền, quy tắc chống lặp, gửi ra ngoài hoặc gọi mô hình. Không mua dịch vụ.
+2. Gợi ý nguyên câu có thể trùng lợi ích và tiếp tục bị chặn. Theo hướng dẫn Google về mô tả riêng theo trang, thử dùng đúng ngữ cảnh từ brief khi trùng. Tách nguồn và gợi ý. Người viết chủ động áp dụng. Không tự sửa, rút ngắn điều kiện theo số ký tự hoặc suy nội dung Google hiển thị. So với gợi ý cũ trên cùng đầu vào. Dừng nếu không giữ được khóa phiên bản hoặc làm mất điều kiện.
+3. Đỏ rồi xanh. Hai loại hành động SQLite và một ca PG restricted, kiểm tài khoản khác, chặn ký sai phần, 409, 412, chỉ ký lại sau khi sửa, đọc đúng mô tả bên khách. Chromium 1440/820/390 sáng tối, bàn phím, cảm ứng, đo và lưu evidence/AD-13/MS150. Sàn mặc định tăng một ca bỏ qua PG cần chạy tại lab. Thực hiện §5 trước và sau, kiểm hai ma trận và fingerprint. Nếu lùi, revert phần gợi ý, UI và liên kết tương ứng cùng nhau sau duyệt, giữ bản đã lưu và kiểm lại bằng chứng.
 
-**Kết quả MS149** · 5dee1baccb · L3 trong lab. Đã kiểm chuyển người, quyền, giữ nháp, phía nhận sau tải lại. Mốc từ lần giao hiện hành có thể khác tổng thời gian chờ. Thách thức tiếp quản là kiểm người thứ ba không đọc được hồ sơ, phiếu cũ không đổi mốc khi cấp lại quyền và không lẫn phản hồi khách. WF-01 vẫn thiếu định danh độc lập. Thông tin tiếp theo tại mục 0.
+4. Mở rộng kiểm tra đã giao cho browser_seo_qualifiers trong cùng phiên. Sau khi cả hai nền qua cổng, đối chiếu SEO từ bản khách nhận với HTML và thông tin hiển thị, gửi phiếu tổng hợp có đồng ý, kiểm Marketing giao đúng người, Sales nhận và Marketing đọc lại phản hồi. Chỉ thêm phép thử trình duyệt chạy riêng ngoài sàn mặc định, không gọi hệ ngoài.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

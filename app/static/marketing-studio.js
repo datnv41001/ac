@@ -96,7 +96,24 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
     if(['admin','owner'].includes(role) && ['copy','creative_brief'].includes(group) && view.channel_edition?.plan){
       mountProductionStudio(edit,api,path,view,group==='copy'?'landing':'creative',()=>dirty);
     }
-    const state=add(edit,'p',view.approvals[group]?'Đã duyệt phần này':'Chờ duyệt độc lập');
+    const pending=view.findings.filter(i=>i.field.startsWith('studio.') && !['verified','reviewed','editorial'].includes(i.outcome));
+    const problems=new Map();
+    for(const i of view.quality_issues)problems.set(i.group+'.'+i.field,states[i.reason]||'Cần sửa nội dung');
+    for(const i of pending)problems.set(i.field.slice(7),states[i.diagnostic]||states[i.outcome]||'Cần xác minh');
+    // An unresolved interpretation can be cleared in the independent evidence panel without saving again.
+    const mandatory=new Set(view.quality_issues.map(i=>i.group+'.'+i.field));
+    for(const i of pending)if(['contradiction','needs_correction'].includes(i.outcome))mandatory.add(i.field.slice(7));
+    const blockers=[...problems].filter(([field])=>field.startsWith(group+'.') && mandatory.has(field));
+    const state=add(edit,'p',view.approvals[group]?'Đã duyệt phần này':blockers.length?'Cần sửa trước khi duyệt':'Chờ duyệt độc lập');
+    if(blockers.length){
+      const warning=add(edit,'div');warning.className='studio-blockers';
+      add(warning,'strong',(view.mode==='saved'?'Bản đã lưu':'Bản đề xuất')+' · '+blockers.length+' trường cần kiểm tra');
+      for(const [field,reason] of blockers){
+        const key=field.split('.')[1];
+        button(warning,name(key)+' · '+reason,()=>editField(key)).className='secondary';
+      }
+      add(warning,'small','Chọn trường để đối chiếu với nguồn. Sau khi sửa, lưu lại để kiểm tra.');
+    }
     state.className='studio-decision';state.dataset.signed=String(Boolean(view.approvals[group]));
     let refreshSample=()=>{};
     if(['ad','creative_brief'].includes(group)){
@@ -151,11 +168,14 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
         const box=add(edit,'details');add(box,'summary',states[s.reason]||'Sửa câu theo căn cứ');
         add(box,'strong','Câu trong bản đã lưu');add(box,'p',s.original);
         add(box,'strong','Căn cứ '+(s.handles.join(', ')||'từ giả thuyết đã ghim'));add(box,'p',s.evidence);
+        if(s.includes_brief_context)add(box,'p','Đề xuất giữ đủ điều kiện và thêm mô tả từ brief để tránh lặp nguyên phần lợi ích. Bạn có thể sửa trước khi lưu.');
         const label=add(box,'label','Câu thay thế có thể biên tập');const replacement=add(label,'textarea');replacement.value=s.proposed;
+        if(s.includes_brief_context)replacement.rows=5;
         button(box,'Thay câu này',()=>{
           // Evidence offsets are Unicode code points. Re-anchor only a unique,
           // unchanged sentence if an earlier edit moved it within this draft.
           const saved=view.groups[group][key], points=Array.from(saved);
+          if(s.includes_brief_context && input.value!==saved)throw new Error('Mô tả đã thay đổi. Lưu và kiểm tra lại trước khi thay cả mô tả.');
           if(points.slice(s.start,s.end).join('')!==s.original)throw new Error('Tải lại bản đã lưu để đối chiếu câu.');
           const start=input.value===saved?points.slice(0,s.start).join('').length:input.value.indexOf(s.original);
           if(start<0 || (input.value!==saved && start!==input.value.lastIndexOf(s.original)))throw new Error('Câu đã thay đổi hoặc lặp lại. Lưu và kiểm tra QA lại.');
@@ -177,11 +197,7 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
     }
     const side=add(layout,'aside');side.setAttribute('aria-label','Nguồn được duyệt');add(side,'h4','Nguồn được duyệt');
     for(const src of view.references){add(side,'strong',src.handle);add(side,'p',src.text);}
-    const pending=view.findings.filter(i=>i.field.startsWith('studio.') && !['verified','reviewed','editorial'].includes(i.outcome));
     const qa=add(side,'details');add(qa,'summary','QA của bản đã lưu');
-    const problems=new Map();
-    for(const i of view.quality_issues)problems.set(i.group+'.'+i.field,states[i.reason]||'Cần sửa nội dung');
-    for(const i of pending)problems.set(i.field.slice(7),states[i.diagnostic]||states[i.outcome]||'Cần xác minh');
     if(!problems.size)add(qa,'p',view.mode==='saved'?'Chưa có trường cần sửa trong kết quả hiện tại.':'Lưu nội dung để kiểm tra bằng chứng.');
     for(const [field,reason] of problems){
       const [g,k]=field.split('.');
@@ -217,12 +233,17 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
       if(use()){install(v);if(afterSave)afterSave(v);}
     });
     if(['admin','owner'].includes(role) && view.status==='submitted' && !view.approvals[group]){
-      const rationale=add(edit,'label','Nhận xét về chất lượng và mức phù hợp');const reason=add(rationale,'textarea');reason.maxLength=500;
-      button(edit,'Duyệt riêng phần '+name(group),async()=>{
-        if(dirty)throw new Error('Hãy lưu các thay đổi trước khi duyệt.');
-        const v=await api(path+'/approvals','POST',{expected_revision:view.revision,expected_asset_digest:view.asset_digests[group],group,note:reason.value});
-        if(use())install(v);
-      });
+      if(view.requires_other_reviewer){
+        add(edit,'p','Cần người duyệt độc lập khác với người tạo, người giao việc nội bộ và người sửa bản này.');
+      }else{
+        const rationale=add(edit,'label','Nhận xét về chất lượng và mức phù hợp');const reason=add(rationale,'textarea');reason.maxLength=500;
+        const approve=button(edit,'Duyệt riêng phần '+name(group),async()=>{
+          if(dirty)throw new Error('Hãy lưu các thay đổi trước khi duyệt.');
+          const v=await api(path+'/approvals','POST',{expected_revision:view.revision,expected_asset_digest:view.asset_digests[group],group,note:reason.value});
+          if(use())install(v);
+        });
+        approve.disabled=blockers.length>0;
+      }
     }
     if(dirty)note('Có thay đổi chưa lưu');
   }

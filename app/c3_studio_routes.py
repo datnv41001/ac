@@ -10,6 +10,7 @@ from sqlalchemy.orm import Session
 from . import c3_assets, c3_boundaries, c3_customer_assets, c3_evidence_review, c3_order_units, c3_studio
 from . import campaign_channels, c3_strategy_handoff
 from .product_guide_admission import start_guide
+from .seo_qualifiers import description_suggestions
 from .database import get_db
 from .delivery import save_working_revision, working_copy
 from .knowledge_contracts import Input
@@ -101,7 +102,11 @@ def require_all_approved(db, doc, run, *, lock_reviewers=True):
         return {group: r["receipt"] for group, r in signed.items()}
 
 
-def present(db, doc, run):
+def requires_other_reviewer(doc, brief, user):
+    return user.id in (doc.created_by, doc.last_editor_id, c3_boundaries.internal_author(brief))
+
+
+def present(db, doc, run, user):
     from .c3_journey import candidates
     from .commercial_meaning import assertion, suggestions
 
@@ -131,6 +136,7 @@ def present(db, doc, run):
         "revision": doc.qa_revision,
         "mode": "saved" if bundle else "proposal",
         "status": doc.status,
+        "requires_other_reviewer": doc.status == "submitted" and requires_other_reviewer(doc, db.get(WorkforceBrief, run.brief_id), user),
         "strategy_handoff_available": c3_strategy_handoff.available(db, run),
         "groups": groups,
         "delivery_version": edition,
@@ -150,7 +156,7 @@ def present(db, doc, run):
         "quality_issues": hints,
         "references": references,
         "findings": findings,
-        "segment_suggestions": suggestions(findings, projection, references),
+        "segment_suggestions": description_suggestions(suggestions(findings, projection, references), groups, controls),
         "preview": {"title": doc.title, "body": doc.content.get("client_preview", "")},
     }
 
@@ -164,7 +170,7 @@ def channel_spec(workflow, projection, ctx, customer):
 @router.get("")
 def view(tenant_id: str, did: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     doc, run = scoped(db, user, tenant_id, did, "editor")
-    result = present(db, doc, run)
+    result = present(db, doc, run, user)
     store = Store(db, user, run.tenant_id, run.client_id, run.brand_id, write=False)
     if not result["channel_edition"] and (ctx := campaign_channels.context(store, run)):
         result["channel_edition"] = channel_spec(result["workflow"], run.knowledge["c3_projection"], ctx, result["customer_edition"]["groups"])
@@ -229,7 +235,7 @@ def save(tenant_id: str, did: str, body: StudioEdit, user: User = Depends(curren
         )
     )
     db.flush()
-    response = present(db, doc, run)
+    response = present(db, doc, run, user)
     db.commit()
     return response
 
@@ -244,13 +250,13 @@ def review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = De
     if doc.qa_revision != body.expected_revision or signature != body.expected_asset_digest:
         raise HTTPException(412, "The reviewed asset changed")
     brief = db.get(WorkforceBrief, run.brief_id)
-    if user.id in (doc.created_by, doc.last_editor_id, c3_boundaries.internal_author(brief)):
+    if requires_other_reviewer(doc, brief, user):
         raise HTTPException(403, "Independent review is required")
     if len(body.note.strip()) < 10:
         raise HTTPException(422, "Explain the evidence and relevance of the asset")
     if existing := signoffs(db, doc, run).get(body.group):
         if existing["actor"] == user.id and existing["note"] == body.note.strip():
-            return present(db, doc, run)
+            return present(db, doc, run, user)
         conflict("This revision already has an independent signoff for the asset")
     if doc.status != "submitted":
         conflict("Submit the current working revision before independent review")
@@ -278,7 +284,7 @@ def review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = De
     if not prior:
         c3_boundaries.record(store, snap, "studio_qa", key, record)
         db.flush()
-    response = present(db, doc, run)
+    response = present(db, doc, run, user)
     response["findings"] = report["statements"]
     db.commit()
     return response

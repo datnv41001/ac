@@ -82,8 +82,9 @@ READ_LINKS = {
         "Kế hoạch đăng thật."),
     "WF-07": link(
         "content_pack_outputs::department_pack_for_approved_study_case channel_editions::channel_edition_sqlite",
-        "c3_content_gate::content_contradictions_through_api c3_content_gate::qualified_resolution_is_scoped_to_a_save_and_rechecked_at_share",
-        "Mất qualifier bị chặn duyệt ở bản nội dung gốc; chưa có phép thử bỏ qualifier riêng trong bản SEO của kênh.",
+        "c3_content_gate::content_contradictions_through_api c3_content_gate::qualified_resolution_is_scoped_to_a_save_and_rechecked_at_share "
+        "seo_qualifiers::channel_seo_qualifier_sqlite seo_qualifiers::channel_seo_qualifier_postgres",
+        "",
         "Lịch chỉ có ngày của từng gói, không đặt giờ lên kênh thật."),
     "WF-08": link(
         "production_studios::scoped_production video_storyboard::queued_storyboard_and_revised_qa",
