@@ -1,6 +1,8 @@
-# AMC — Product Mission & Commercial North Star
+# AI Marketing & Sales Company · Sứ mệnh V2.0
 
-**Sứ mệnh của AI Marketing Company là vận hành một phòng Marketing bằng AI có thể đảm nhiệm tối đa những công việc số hóa được, từ mục tiêu kinh doanh đến kết quả đã đối soát.** Người có thẩm quyền của doanh nghiệp giữ trách nhiệm về ngân sách, pháp lý và rủi ro kinh doanh. Tài liệu này là chuẩn để chọn tính năng và nghiệm thu giá trị. Đặc tả V1 xác định phạm vi sản phẩm và các cổng GA xác định điều kiện phát hành. [Đặc tả V1](PRODUCT_SPEC_V1.md) · [Điều kiện GA](SECURITY_AND_GA_BLOCKERS.md)
+Giúp cá nhân, người bán, doanh nghiệp, đội nội bộ và agency vận hành Marketing và Sales cùng một quy trình từ hiểu thị trường, hình thành nhu cầu, tư vấn có căn cứ, xử lý cơ hội, đến giao dịch được xác nhận và chăm sóc. Dùng một nền tảng chung cho quyền, tri thức, dữ liệu, AI và đối soát. Mỗi đầu ra cần có người nhận, cách sử dụng, nguồn, phiên bản, quyền và thước đo chất lượng, thời gian, chi phí. Nhận xử lý một yêu cầu chưa chứng minh có giao dịch. Chỉ đối soát doanh thu khi xác nhận được nguồn, giao dịch và các điều chỉnh liên quan.
+
+Áp dụng [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md) §§2–10, [bản đồ liên phòng](AMC-ROADMAP.md#ms146) và toàn bộ các điều kiện chất lượng V1 còn hiệu lực. Các mục bên dưới mô tả phần Marketing đã có. Cần kiểm hiệu quả phối hợp hai phòng và giá trị thực trước khi đề nghị phát hành.
 
 ## Khách hàng mua công việc Marketing được hoàn thành
 

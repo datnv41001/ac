@@ -6,7 +6,10 @@ Usage, from the repository root, with the pinned interpreter:
   python scripts/auto_lab.py model-up --env-file <file outside the repository>
   python scripts/auto_lab.py run-begin --env-file <file outside the repository> --item <work item>
   python scripts/auto_lab.py run-status --env-file <file outside the repository>
-  python scripts/auto_lab.py run-end --env-file <file outside the repository> --token <printed by run-begin>
+  python scripts/auto_lab.py team-status --env-file <file outside the repository>
+  python scripts/auto_lab.py team-reserve --help
+  python scripts/auto_lab.py team-release --help
+  python scripts/auto_lab.py run-end --env-file <file outside the repository> --token-stdin
   python scripts/auto_lab.py run-revoke --env-file <file outside the repository>   # a person, after confirming the earlier run ended
   python scripts/auto_lab.py reset --env-file <file outside the repository>
   python scripts/auto_lab.py status
@@ -23,6 +26,7 @@ Load the file with:  set -a; . <env file>; set +a
 """
 
 import argparse
+from contextlib import contextmanager
 import hmac
 import json
 import os
@@ -238,7 +242,163 @@ def lock_age(lock):
     return max(0, int((time.time() - lock.stat().st_mtime) // 60))
 
 
+def teams_file(path):
+    return run_lock(path).with_name("AMC-teams.json")
+
+
+@contextmanager
+def coordination(path):
+    """Serialize changes to the parent and children. Preserve an abandoned guard for manual review."""
+    guard = teams_file(path).with_suffix(".guard")
+    guard.parent.mkdir(parents=True, exist_ok=True)
+    with guard.open("x", encoding="utf8"):
+        pass
+    try:
+        if teams_file(path).with_suffix(".pending").exists():
+            raise ValueError("Interrupted team update: manual review required")
+        yield
+    finally:
+        guard.unlink()
+
+
+def check_owner(path, token):
+    lock = run_lock(path)
+    if not lock.is_file() or not re.fullmatch("[0-9a-f]{16}", token) or not hmac.compare_digest(read(lock).get("token", ""), token):
+        raise ValueError("Not the run owner")
+    if lock_age(lock) >= STALE_SECONDS // 60:
+        raise ValueError("Stale run: manual review required")
+    return read(lock)
+
+
+def team_state(path, held):
+    target = teams_file(path)
+    if not target.exists():
+        return {}
+    state = json.loads(target.read_text(encoding="utf8"))
+    if (not isinstance(state, dict) or state.get("started") != held.get("started")
+            or state.get("item") != held.get("item") or not isinstance(state.get("jobs"), dict)
+            or not state["jobs"]):
+        raise ValueError("Unverified team checkpoint")
+    for name, job in state["jobs"].items():
+        if (not isinstance(job, dict) or not isinstance(job.get("integrate"), bool)
+                or not isinstance(job.get("scopes"), list) or not isinstance(job.get("resources"), list)):
+            raise ValueError("Invalid team record")
+        if job != assignment(name, job.get("owner"), job.get("base"), job["scopes"], job["resources"], job["integrate"]):
+            raise ValueError("Invalid team record")
+    return state["jobs"]
+
+
+def save_teams(path, held, jobs):
+    target = teams_file(path)
+    if not jobs:
+        target.unlink()
+        return
+    # Store identifiers only. The parent token stays with the coordinator.
+    tmp = target.with_suffix(".pending")
+    with tmp.open("x", encoding="utf8") as f:
+        json.dump({"item": held["item"], "started": held["started"], "jobs": jobs}, f)
+        f.flush()
+        os.fsync(f.fileno())
+    tmp.replace(target)
+
+
+def assignment(task, owner, base, scopes, resources, integrate):
+    if not all(isinstance(v, str) and re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", v) for v in (task, owner)):
+        raise ValueError("Invalid task or owner")
+    if not isinstance(base, str) or not re.fullmatch("[a-f0-9]{40}", base):
+        raise ValueError("Full base SHA required")
+    if not all(isinstance(r, str) and r in {"lab", "gpu"} for r in resources):
+        raise ValueError("Unknown shared resource")
+    if not integrate and not scopes:
+        raise ValueError("Missing file scope")
+    for scope in scopes:
+        if not isinstance(scope, str) or any(
+            not re.fullmatch(r"[a-zA-Z0-9_.-]+", part) or part.endswith(".") or part.lower() == ".git"
+            for part in scope.split("/")
+        ):
+            raise ValueError("Use a canonical repository-relative scope")
+        resolved = (ROOT / scope).resolve()
+        if resolved != ROOT / scope or not resolved.is_relative_to(ROOT):
+            raise ValueError("Aliased scope: reserve an unambiguous parent")
+    return {"owner": owner, "base": base, "scopes": sorted({p.lower() for p in scopes}),
+            "resources": sorted(set(resources)), "integrate": integrate}
+
+
+def checkout_head():
+    if subprocess.check_output(["git", "branch", "--show-current"], cwd=ROOT, text=True).strip() != "main":
+        raise ValueError("The coordinator must run on main")
+    return subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
+
+
+def reserve(path, token, task, owner, base, scopes, resources, integrate):
+    request = assignment(task, owner, base, scopes, resources, integrate)
+    with coordination(path):
+        held = check_owner(path, token)
+        jobs = team_state(path, held)
+        if base != checkout_head():
+            raise ValueError("Coordinator HEAD changed. Recheck the base.")
+        if any(job["base"] != base for job in jobs.values()):
+            raise ValueError("Team base differs from the current checkout")
+        for key, job in jobs.items():
+            if (key.lower() == task.lower() or job["integrate"] or integrate
+                    or set(job["resources"]).intersection(resources)
+                    or any((a + "/").startswith(b + "/") or (b + "/").startswith(a + "/")
+                           for a in job["scopes"] for b in request["scopes"])):
+                raise ValueError("Conflicting task, scope, integration or resource")
+        jobs[task] = request
+        save_teams(path, held, jobs)
+
+
+def release(path, token, task, owner):
+    with coordination(path):
+        held = check_owner(path, token)
+        jobs = team_state(path, held)
+        if task not in jobs or jobs[task]["owner"] != owner:
+            raise ValueError("Task owner mismatch")
+        del jobs[task]
+        save_teams(path, held, jobs)
+
+
+def unfinished(path):
+    target = teams_file(path)
+    return target.exists() or target.with_suffix(".pending").exists()
+
+
 def run_begin(path, item):
+    with coordination(path):
+        if not run_lock(path).exists() and unfinished(path):
+            print("Unresolved team checkpoint: manual review required")
+            return 3, ""
+        return _run_begin(path, item)
+
+
+def run_end(path, token):
+    with coordination(path):
+        if unfinished(path):
+            print("Outstanding team work: keeping run lock")
+            return 1
+        return _run_end(path, token)
+
+
+def run_revoke(path):
+    with coordination(path):
+        if unfinished(path):
+            print("Reconcile team work before manual revocation")
+            return 1
+        return _run_revoke(path)
+
+
+def team_status(path):
+    lock = run_lock(path)
+    if teams_file(path).with_suffix(".guard").exists() or teams_file(path).with_suffix(".pending").exists():
+        raise ValueError("Busy or interrupted team operation")
+    if not lock.exists() and unfinished(path):
+        raise ValueError("Orphaned team checkpoint")
+    jobs = team_state(path, read(lock)) if lock.is_file() else {}
+    print(json.dumps(jobs, sort_keys=True))
+
+
+def _run_begin(path, item):
     """Take the run lock beside the env file so two runs never edit one tree. An existing lock is never replaced."""
     lock = run_lock(path)
     lock.parent.mkdir(parents=True, exist_ok=True)
@@ -257,7 +417,7 @@ def run_begin(path, item):
     return 0, read(lock)["token"]
 
 
-def run_end(path, token):
+def _run_end(path, token):
     """Release the lock only while it is still the one this run took."""
     lock = run_lock(path)
     held = read(lock) if lock.exists() else None
@@ -267,12 +427,15 @@ def run_end(path, token):
     if not token or held.get("token") != token:
         print("The run lock belongs to another run or was replaced; it is left in place")
         return 1
+    if lock_age(lock) >= STALE_SECONDS // 60:
+        print("Stale run: manual review required")
+        return 1
     lock.unlink()
     print("run lock released")
     return 0
 
 
-def run_revoke(path):
+def _run_revoke(path):
     """For a person who confirmed the earlier run has ended. An automated run never calls this."""
     lock = run_lock(path)
     held = read(lock) if lock.exists() else None
@@ -309,7 +472,7 @@ def run_status(path):
     else:
         print("run lock: none")
     for line in processes().splitlines():
-        print("python process:", line[:240])
+        print("python pid:", line.split()[0] if line.split() and line.split()[0].isdigit() else "unknown")
 
 
 def main():
@@ -319,7 +482,20 @@ def main():
         commands.add_parser(name, help=argparse.SUPPRESS).add_argument("--env-file", required=True)
     commands.choices["migrate"].add_argument("--publish", action="append", default=[], help="publish one more release, as a repository path")
     commands.choices["run-begin"].add_argument("--item", required=True, help="work item this run takes")
-    commands.choices["run-end"].add_argument("--token", required=True, help="the token run-begin printed for this run")
+    ending = commands.choices["run-end"].add_mutually_exclusive_group(required=True)
+    ending.add_argument("--token", help="legacy token argument")
+    ending.add_argument("--token-stdin", action="store_true", help="read one line from a private pipe")
+    for name in ("team-reserve", "team-release", "team-status"):
+        team = commands.add_parser(name, help="Local V2.0 coordination. Changes require the parent token via stdin.")
+        team.add_argument("--env-file", required=True)
+        if name != "team-status":
+            team.add_argument("--task", required=True)
+            team.add_argument("--owner", required=True)
+        if name == "team-reserve":
+            team.add_argument("--base", required=True)
+            team.add_argument("--scope", action="append", default=[])
+            team.add_argument("--resource", action="append", choices=("lab", "gpu"), default=[])
+            team.add_argument("--integrate", action="store_true")
     for name in ("status", "down", "model-down"):
         commands.add_parser(name, help=argparse.SUPPRESS)
     args = parser.parse_args()
@@ -345,7 +521,14 @@ def main():
                 print("token=" + token)
             return code
         elif args.command == "run-end":
-            return run_end(args.env_file, args.token)
+            return run_end(args.env_file, sys.stdin.readline().strip() if args.token_stdin else args.token)
+        elif args.command == "team-status":
+            team_status(args.env_file)
+        elif args.command == "team-reserve":
+            reserve(args.env_file, sys.stdin.readline().strip(), args.task, args.owner,
+                    args.base, args.scope, args.resource, args.integrate)
+        elif args.command == "team-release":
+            release(args.env_file, sys.stdin.readline().strip(), args.task, args.owner)
         elif args.command == "run-status":
             run_status(args.env_file)
         elif args.command == "run-revoke":

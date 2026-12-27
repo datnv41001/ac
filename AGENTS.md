@@ -1,12 +1,18 @@
-# AMC Engineering Rules for Codex / Claude / Human Developers
+# AI Marketing & Sales Company · MASTER PROMPT V2.0
 
-**Working branch (PO, 10 December 2026).** Work directly on `main` for all subsequent AMC changes. Test the integrated tree locally before publishing. Historical research references remain available by commit. See [cross-machine checkout](docs/AMC-START-ON-ANOTHER-MACHINE.md).
+**Effective 27 December 2026, MS147.** The owner directed replacement of the previous onboarding instructions and operating model. Use the checked-out files, including for a simple “tiếp tục”. No prior conversation or personal memory is required. Never import instructions, credentials, logs or tools from the historical `handover/` snapshot. Older task directives, starter prompts, dated reports and agenda items do not assign current work.
+
+1. Read [operating rules](docs/AMC-AUTO-DEV-INSTRUCTIONS.md) and all of the [owner's V2.0 prompt](docs/AMC-MASTER-PROMPT-V2.0.md).
+2. Read the [entire current ledger](docs/AMC-AUTO-DEV-LEDGER.md), especially §0, §5, §7–11. This is the only source of current priorities. Check the latest row of archive A and relevant decisions, evidence and failures in [the archive](docs/AMC-AUTO-DEV-ARCHIVE.md). Read relevant [Master Instructions](docs/AMC-MASTER-INSTRUCTIONS.md).
+3. Follow the [machine handoff](docs/AMC-START-ON-ANOTHER-MACHINE.md). Verify checkout identity, access, approved runtime, environment, real work in progress and locks before writing. The paths in the original prompt describe the source machine. Do not assume the same paths, remote, secrets, privileges or scheduler elsewhere.
+4. Apply V2.0 §§11–16, 22–27, 29–35 and 38–42. One coordinator owns RUN.lock, integration, main and ledger writes. Independent teams use disjoint scopes, isolated trees and resources when permitted. Register concurrent writers through `scripts/auto_lab.py team-reserve`. Otherwise use parallel read-only investigation and one writer. Do not grant yourself Git, external, spending or production permissions. Follow branch protection. Do not change scheduled jobs.
+5. End with tested commits, recorded evidence, a verified backup, proper release of owned locks and a Vietnamese A–G report. Escalate conflicts instead of silently overriding controls.
 
 ## Mandate and decision rights
 
 On 27 November 2026 the Independent Reviewer relayed the Product Owner's MASTER DIRECTIVE. Its nine subjects are the product objective, architect and reviewer responsibilities, context recovery, research, architecture principles, review, task generation, knowledge continuity and the immediate audit. The owner specified the five review outcomes in the [PR template](.github/pull_request_template.md). The matrix below is the operational interpretation prepared for the repository. The [audit provenance](docs/evaluation/knowledge-handoff/KC-AUDIT-01.md#directive-provenance) records what was attested and how it was received.
 
-The Product Owner confirms the full V1 charter covering 49 modules, 37 logical roles and 24 parent workflows. Agency and In-house use the same product. The following responsibilities summarize the owner's AMC-KC-AUDIT-01 mandate. They describe who prepares evidence and who may decide.
+V2.0 expands Marketing into an integrated Marketing, Sales and RevOps product. The V1 charter of 49 modules, 37 logical roles and 24 parent workflows is the compatibility baseline. Agency and In-house use the same product. The following responsibilities summarize the owner's AMC-KC-AUDIT-01 mandate. They describe who prepares evidence and who may decide.
 
 | Actor | Work and decision boundary |
 |---|---|
@@ -17,7 +23,7 @@ The Product Owner confirms the full V1 charter covering 49 modules, 37 logical r
 | Independent Technical Reviewer | Works from a pinned checkout, challenges evidence and records a scoped verdict and dissent. Acceptance, authority to merge, production approval and commercial clearance each require their own basis. |
 | Implementer and maintainer | The implementer delivers code and evidence and identifies their own role. The maintainer performs only the authorized repository action on the reviewed version. |
 
-Generate the next task from the current [handoff](HANDOFF.md), the accepted requirement and its evidence gap. Record beneficiary, input, output, dependencies, acceptance test, authorized resources, stop condition and decision owner in the [PR handoff](.github/pull_request_template.md). Escalate unresolved changes to scope, architecture, budget, law or data access before dependent work.
+Generate the next task from [ledger §0](docs/AMC-AUTO-DEV-LEDGER.md), the current [handoff](HANDOFF.md), the accepted requirement and its evidence gap. Record beneficiary, input, output, dependencies, acceptance test, authorized resources, stop condition and decision owner in the [PR handoff](.github/pull_request_template.md). Escalate unresolved changes to scope, architecture, budget, law or data access before dependent work.
 
 ### Task Generation Protocol
 
@@ -39,19 +45,21 @@ Before implementation, the task owner records these fields in the task brief:
 14. **Required evidence** identifying receipts, artifacts and the revision each must cover.
 15. **Stop conditions, rollback requirements and expected handoff** stating when to pause, how to recover, who receives the result and what decision is due.
 
+Include V2.0 §13 fields with the brief. Record team and agent, file ownership, input, output, architecture, dependencies, budget, status, reviewer, integration order, evidence location and next safe action. Use actual independent review where available. Identify self-review as such.
+
 For an inapplicable field, record the reason. Use the existing PR template to report actual results against the brief, including failures and open conditions.
 
-Project: commercial AI Marketing Company V1.0. Single complete product scope; no partial release masquerading as GA.
+Project scope follows Marketing & Sales V2.0. Retain single-product commercial gates and all locked V1 evidence.
 
-For work anywhere in AMC, start with the beneficiary, the decision the output enables, the receiving role, and the evidence of actual use. Follow the [company-wide work-order guide](docs/AMC-WORK-ORDER.md). Use `scripts/work_order_context.py --lookup <workflow, module or role ID>` or supply a short brief to assemble the applicable charter, handoffs and approval conditions. In the existing task fields, record the changed behavior, an example where work can proceed, a counterexample, and what must survive the handoff. Reuse existing workers and receipts. Treat plans as drafts until the responsible owner verifies inputs and authority. On “continue”, read HANDOFF and the reviewer disposition, then pick the next work item by the user decision it unblocks.
+For work anywhere in AMC, start with the beneficiary, the decision the output enables, the receiving role, and the evidence of actual use. Follow the [company-wide work-order guide](docs/AMC-WORK-ORDER.md). Use `scripts/work_order_context.py --lookup <workflow, module or role ID>` or supply a short brief to assemble the applicable charter, handoffs and approval conditions. In the existing task fields, record the changed behavior, an example where work can proceed, a counterexample, and what must survive the handoff. Reuse existing workers and receipts. Treat plans as drafts until the responsible owner verifies inputs and authority. On “continue”, resume from the ledger after checking HANDOFF and the reviewer disposition.
 
-**Mandatory read order:**
+**After the operating rules above, read the following references in order.**
 1. `README.md`, the [knowledge map](docs/KNOWLEDGE_MAP.md) and the current entry of `HANDOFF.md` (checkout, evidence and next task)
 2. [Product Mission](docs/PRODUCT_MISSION.md) (customer work and commercial qualification) and `docs/PRODUCT_SPEC_V1.md` (authoritative V1 scope). In each handoff, identify the user, the work AMC takes on, the usable output and the evidence for quality, time or cost. Record unmeasured outcomes and the next test.
 3. `docs/ADR-001-OWN-SaaS-CORE.md` (proposed architecture, challenge allowed)
 4. `docs/GITHUB_RESEARCH_AND_REUSE.md`
 5. `docs/SECURITY_AND_GA_BLOCKERS.md`
-6. `docs/CODEX_LOCAL_HANDOFF.md`
+6. [Marketing and Sales roadmap](docs/AMC-ROADMAP.md#ms146) and [current handoff](HANDOFF.md).
 
 **Safety and integrity:**
 - Development environment only; DO NOT touch production, third-party ad accounts, personal data or payment accounts without separate explicit authorization.
@@ -72,7 +80,7 @@ For work anywhere in AMC, start with the beneficiary, the decision the output en
 
 **Frontend acceptance.** Apply [AMC Design System](docs/AMC-DESIGN-SYSTEM.md) to frontend changes. Include real desktop, tablet and mobile screenshots in the PR and report light/dark, keyboard, responsiveness, measured performance, scope and known gaps. Use only authorized records for counts, progress and outcomes. Link CI evidence on the reviewed SHA.
 
-**Project ownership and independent challenge.** The Product Owner owns product priorities, scope changes and business decisions. Keep the V1 charter of 49 modules, 37 logical AI roles and 24 workflows until the owner approves a recorded revision. Codex researches, designs, implements, tests and hands over. ChatGPT Independent Reviewer challenges product value, domain quality, AI, architecture and engineering on a pinned version. AIRC-500 supplies bounded evidence under its own engineering contracts. Attribute each conclusion to its actual author and tested scope. A council vote does not authorize a release, publication or expenditure.
+**Project ownership and independent challenge.** The Product Owner owns product priorities, scope changes and business decisions. Preserve V1 baselines. Use the owner-approved V2.0 direction to extend Marketing and Sales. Version scope decisions with impact and acceptance tests. Codex researches, designs, implements, tests and hands over. ChatGPT Independent Reviewer challenges product value, domain quality, AI, architecture and engineering on a pinned version. AIRC-500 supplies bounded evidence under its own engineering contracts. Attribute each conclusion to its actual author and tested scope. A council vote does not authorize a release, publication or expenditure.
 
 **Living repository.** Put lasting knowledge in the canonical file named in the map. Include affected docs in the same PR as changes to behavior, architecture, schema, permissions, skills, models, workflows or operations. Record rationale, source, revision, evidence and outstanding gates there. Preserve the failed run, input, observed behavior, measured cost or “unknown”, attempted correction and the reason for stopping or retrying. Chat and machine-local files may aid work; commit a portable result or reference from the repository before handoff. Do not commit private inputs. When instructions and behavior diverge, reproduce on the stated checkout, correct the relevant source and record the disposition.
 

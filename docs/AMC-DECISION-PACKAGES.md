@@ -13,7 +13,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-05 | Production | Chưa lập; chờ AD-16 đến AD-18 và đánh giá bảo mật độc lập |
 | XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
 | XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
-| XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | Đề xuất ngày 27/12/2026, chờ duyệt |
+| XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | MS147 đã áp dụng quy chế trong repo. Quyền Git từ xa và CI cần xác minh riêng |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -91,6 +91,8 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | Việc tiếp tục được khi chưa duyệt | Mỗi lần đẩy đều quét bí mật; không tệp khóa nào khác được thêm vào kho. |
 
 ## XD-08 · V2.0, tích hợp nhiều đội và quyền cập nhật remote
+
+**Kết luận MS147.** Chủ dự án chỉ thị chuyển hướng dẫn và cơ chế trong repo sang V2.0 ngày 27/12/2026. Thực thi phối hợp cục bộ có khóa. Bảng dưới lưu đề xuất đầu vào. Lời gọi trong repo là nguồn cho bộ gọi, chưa xác minh cấu hình bộ gọi thực tế. Không cấp quyền quản trị Git, push, chạy CI phát sinh phí hoặc triển khai. Xem [quy chế có hiệu lực](AMC-AUTO-DEV-INSTRUCTIONS.md).
 
 | Trường | Nội dung |
 |---|---|

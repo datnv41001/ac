@@ -230,3 +230,118 @@ def test_backup_tracks_main_and_never_lands_inside_the_repository(monkeypatch, t
         auto_backup.restore(folder / "amc-main.bundle", restored)
     with pytest.raises(ValueError, match="outside the repository"):
         auto_backup.restore(folder / "amc-main.bundle", repo / "restored")
+
+
+def test_v2_resume_validates_the_actual_prompt_and_reads_one_checkpoint(tmp_path):
+    from scripts import amc_takeover
+
+    for rel in amc_takeover.REQUIRED:
+        target = tmp_path / rel
+        target.parent.mkdir(exist_ok=True, parents=True)
+        target.write_bytes((ROOT / rel).read_bytes())
+    info = amc_takeover.read_package(tmp_path)
+    assert info["version"] == "V2.0" and info["next"]
+    # Schedule state may already request a stop when the suite runs.
+    ledger = tmp_path / amc_takeover.LEDGER
+    original = ledger.read_text(encoding="utf8")
+    ledger.write_text(original.replace("ĐANG CHẠY", "YÊU CẦU DỪNG"), encoding="utf8")
+    assert amc_takeover.read_package(tmp_path)["stop"]
+    ledger.write_text(original.replace("| Việc kế |", "| Việc kế | Other |\n| Việc kế |"), encoding="utf8")
+    with pytest.raises(ValueError, match="checkpoint"):
+        amc_takeover.read_package(tmp_path)
+    ledger.write_text(original, encoding="utf8")
+    (tmp_path / amc_takeover.PROMPT).write_text("V2.0", encoding="utf8")
+    with pytest.raises(ValueError, match="prompt"):
+        amc_takeover.read_package(tmp_path)
+
+
+def test_team_leases_isolate_scope_assets_and_integration(tmp_path, capsys, monkeypatch):
+    env = tmp_path / "auto.env"
+    _, token = auto_lab.run_begin(env, "MS-1")
+    base = "a" * 40
+    current = [base]
+    monkeypatch.setattr(auto_lab, "checkout_head", lambda: current[0])
+
+    def reserve(task, path, resources=()):
+        auto_lab.reserve(env, token, task, "sales", base, [path], resources, False)
+
+    reserve("A", "app/static", ["lab"])
+    for task, path, resources in [
+        ("B", "APP/static/forms.js", []), ("B", "app", []), ("B", "app/static", []),
+        ("A", "tests", []), ("B", "tests", ["lab"]), ("B", "app/../tests", []),
+        ("B", "/outside", []), ("B", "app\\static", []), ("B", ".git/config", []),
+    ]:
+        with pytest.raises(ValueError):
+            reserve(task, path, resources)
+    current[0] = "e" * 40
+    with pytest.raises(ValueError, match="HEAD"):
+        reserve("B", "tests")
+    with pytest.raises(ValueError, match="base"):
+        auto_lab.reserve(env, token, "B", "sales", current[0], ["tests"], [], False)
+    current[0] = base
+    reserve("B", "app/static2", ["gpu"])
+    with pytest.raises(ValueError):
+        auto_lab.reserve(env, token, "I", "lead", base, [], [], True)
+    assert auto_lab.run_end(env, token) != 0
+    assert auto_lab.run_revoke(env) != 0
+    for wrong, owner in [(token, "other"), ("wrong", "sales")]:
+        with pytest.raises(ValueError):
+            auto_lab.release(env, wrong, "A", owner)
+    auto_lab.release(env, token, "A", "sales")
+    auto_lab.release(env, token, "B", "sales")
+    auto_lab.reserve(env, token, "I", "lead", base, [], [], True)
+    with pytest.raises(ValueError):
+        reserve("B", "tests")
+    assert token not in auto_lab.teams_file(env).read_text(encoding="utf8")
+    auto_lab.release(env, token, "I", "lead")
+    assert auto_lab.run_end(env, token) == 0
+    assert token not in capsys.readouterr().out
+
+
+def test_team_claims_fail_closed_without_parent_or_with_abandoned_state(tmp_path):
+    env = tmp_path / "auto.env"
+
+    def reserve(token):
+        auto_lab.reserve(env, token, "T", "agent", "b" * 40, ["app"], [], False)
+
+    with pytest.raises(ValueError):
+        reserve("unknown")
+    _, token = auto_lab.run_begin(env, "AD-13")
+    with pytest.raises(ValueError):
+        reserve("wrong")
+    lock_file = auto_lab.run_lock(env)
+    old = time.time() - auto_lab.STALE_SECONDS - 1
+    os.utime(lock_file, (old, old))
+    with pytest.raises(ValueError):
+        reserve(token)
+    assert auto_lab.run_end(env, token) != 0 and lock_file.is_file()
+    os.utime(lock_file)
+    auto_lab.teams_file(env).write_text("broken", encoding="utf8")
+    with pytest.raises(ValueError):
+        reserve(token)
+    assert auto_lab.run_end(env, token) != 0
+    assert lock_file.exists()
+
+
+def test_team_reservation_race_has_only_one_winner(tmp_path, monkeypatch):
+    monkeypatch.setattr(auto_lab, "checkout_head", lambda: "c" * 40)
+    from concurrent.futures import ThreadPoolExecutor
+    from threading import Barrier
+
+    env = tmp_path / "auto.env"
+    _, token = auto_lab.run_begin(env, "MS-2")
+    barrier = Barrier(2)
+
+    def claim(task):
+        barrier.wait(timeout=10)
+        try:
+            auto_lab.reserve(env, token, task, "agent", "c" * 40, ["app/static"], [], False)
+            return task
+        except (FileExistsError, ValueError):
+            return None
+
+    with ThreadPoolExecutor(max_workers=2) as pool:
+        winners = [t for t in pool.map(claim, ["A", "B"]) if t]
+    assert len(winners) == 1
+    auto_lab.release(env, token, winners[0], "agent")
+    assert auto_lab.run_end(env, token) == 0

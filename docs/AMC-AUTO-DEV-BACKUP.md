@@ -2,6 +2,8 @@
 
 Áp dụng cho vòng phát triển tự động trên máy phát triển. Lịch sử `main`, bundle sao lưu và bằng chứng đang nằm trên một ổ đĩa của một máy; chưa có bản nào ở nơi khác. Gói quyết định cho sao lưu ngoài ổ đĩa là XD-01 trong [`AMC-DECISION-PACKAGES.md`](AMC-DECISION-PACKAGES.md).
 
+**MS147 · V2.0.** Lịch sử có bản chụp `handover/` chứa thông tin lab cũ. Không phát tán bản sao toàn lịch sử. Dùng gói gia tăng đã kiểm tra trên nền có sẵn khi được phép. Không dùng khóa, môi trường, lời gọi hoặc bộ nhớ trong lịch sử. Theo [máy mới](AMC-START-ON-ANOTHER-MACHINE.md). Bảng số liệu bên dưới mô tả mốc cũ.
+
 ## Bundle
 
 `scripts/auto_backup.py --folder <thư mục ngoài repo>` tạo `amc-main.bundle` bằng `git bundle create … HEAD main`, kiểm tra bằng `git bundle verify` rồi mới thay bản cũ, và ghi commit vào `HEAD.txt`. Chỉ ghi khi `main` đã chuyển sang commit khác. Bundle chứa lịch sử của `main`; không chứa tệp bị Git bỏ qua và không có gì được đẩy đi đâu.

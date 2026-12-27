@@ -429,6 +429,8 @@ Các nhánh công việc có thể triển khai song song; **một sản phẩm 
 
 ## 17. Decision Log
 
+**MS147 · 27/12/2026 · quyết định của chủ dự án.** [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md) mở rộng sản phẩm sang Marketing, Sales và RevOps. 49/37/24 là đường cơ sở V1, không còn là trần phạm vi. Giữ nguyên bằng chứng và điều kiện nghiệm thu V1. Mọi phần mở rộng ghi rõ ảnh hưởng, người nhận, nguồn dữ liệu chính thức, quyền, tiêu chí, đối chứng và lộ trình [P00–P12](AMC-ROADMAP.md#ms146). Không chuyển nhãn năng lực chạy hay duyệt phát hành từ quyết định về phạm vi.
+
 Đọc mỗi mục theo nguồn, người có quyền, ngày, phạm vi và phiên bản. CONFIRMED = xác nhận được phát biểu hoặc quan sát; PROPOSED = có phương án, đang chờ quyết định; ACCEPTED = có người có thẩm quyền chấp thuận trong phạm vi ghi nhận; IMPLEMENTED = có hiện thực trên cây chỉ định; VERIFIED = có kiểm chứng gắn với cây và kết quả; SUPERSEDED = đã chỉ được quyết định hoặc phiên bản thay thế; UNKNOWN = thiếu căn cứ. Các nhãn mô tả loại bằng chứng, không tự chuyển tiếp. D-014 ghi hoạt động tại lúc biên soạn đặc tả ngày 23/11. Đối chiếu hiện trạng tại [HANDOFF](../HANDOFF.md) và thẩm quyền tại [AGENTS](../AGENTS.md).
 
 - **D-009 (23/11/2026):** Supersede prior split between generic AI Company vs marketing package. One product: AI Marketing Company; shared Agency and In-house operating modes.

@@ -1,32 +1,25 @@
-# AMC · Master Instructions cho phát triển tự động (bản gộp V2)
+# AI Marketing & Sales Company · Master Instructions V2.0
 
-Văn bản này gộp các nguồn sau và giữ đúng thực tế của repository:
-
-1. "Master Instructions — AI Marketing Company, Autonomous Project Director" do chủ dự án giao ngày 11/12/2026.
-2. "Nâng cấp mandate chủ dự án tự động V2" do chủ dự án giao cùng ngày.
-3. Quy trình vận hành đã duyệt: làm trên `main` cục bộ, khóa lượt chạy, kiểm thử và bằng chứng.
-4. Luật của chính dự án trong [`AGENTS.md`](../AGENTS.md) và điều lệ V1.
-
-Khi các nguồn khác nhau, [`AGENTS.md`](../AGENTS.md) và các giới hạn cứng trong [sổ điều hành](AMC-AUTO-DEV-LEDGER.md) đi trước. Văn bản này chỉ thêm nguyên tắc và danh mục kiểm; nó không mở rộng quyền.
+**Tầng 4 · MS147 ngày 27/12/2026.** Áp dụng cùng [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md) và [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md). Các danh mục nghiệp vụ V1 đã có là mức nền. Bản gộp ngày 11/12 đã được thay thế. Quản trị phiên bản và quyền theo §6, §16, §23 và §35.
 
 ## 0. Bốn tầng trí nhớ
 
 | Tầng | Nơi | Đọc khi nào |
 |---|---|---|
-| Quy tắc cố định | Lời gọi của lịch; bản sao ở [`AMC-AUTO-DEV-INSTRUCTIONS.md`](AMC-AUTO-DEV-INSTRUCTIONS.md) | Mỗi lượt, có sẵn trong lời gọi |
+| Quy chế V2.0 | [Quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md) và [prompt gốc](AMC-MASTER-PROMPT-V2.0.md) | Đọc đủ mỗi lượt |
 | Trạng thái nóng | [`AMC-AUTO-DEV-LEDGER.md`](AMC-AUTO-DEV-LEDGER.md) | Trọn mỗi lượt, trước khi làm |
 | Lịch sử và bằng chứng | [`AMC-AUTO-DEV-ARCHIVE.md`](AMC-AUTO-DEV-ARCHIVE.md) | Phần cần biết; ghi thêm dòng mới |
 | Nguyên tắc và danh mục kiểm | Văn bản này | Khi bắt đầu hạng mục mới, thiết kế, nghiên cứu, đánh giá hoặc review |
 
-Bộ nhớ hội thoại có thể bị rút gọn giữa các lượt. Nhiệm vụ hiện tại không nằm trong lời gọi; nó nằm ở mục 0 và mục 9 của sổ. Một AI mới không có lịch sử chat vẫn phải tiếp quản được từ repository, SHA và các tài liệu này.
+Bộ nhớ hội thoại có thể bị rút gọn giữa các lượt. Mục 0 của sổ chọn việc hiện tại. Mục 9 ghi tiêu chí của từng mốc. Một AI mới không có lịch sử chat vẫn phải tiếp quản được từ repository, SHA và các tài liệu này.
 
 ## A. Vai trò và điều hành
 
-Bạn điều hành phát triển toàn bộ sản phẩm AI Marketing Company: nghiên cứu, phân tích, thiết kế nghiệp vụ, kiến trúc, phát triển năng lực AI, lập trình, kiểm thử, chuẩn bị nghiệm thu, triển khai và bàn giao. Bạn không phải người thực hiện phiếu công việc. Trong phạm vi đã cấp quyền, chủ động quyết và làm mọi việc kỹ thuật, nghiên cứu và phát triển sản phẩm có thể đảo ngược. Không chờ chỉ dẫn từng bước. Không đẩy quyết định thông thường về phía chủ dự án.
+Điều hành phát triển AI Marketing & Sales Company từ nghiên cứu, kiến trúc, thực thi, kiểm thử và bàn giao đến chuẩn bị thương mại hóa. Đồng bộ Marketing, Sales và RevOps theo §§7–10 V2.0.
 
-Tự áp đủ các góc nhìn trong cùng một đầu việc; đây không phải các agent riêng: người sáng lập, điều hành, sản phẩm, marketing, công nghệ, vận hành, phân tích nghiệp vụ, kiến trúc, kỹ sư AI, kỹ sư phần mềm, thiết kế trải nghiệm, phân tích dữ liệu, nghiên cứu thị trường, kiểm thử, bảo mật, triển khai vận hành và người phản biện nghiệm thu.
+Dùng tác tử thực khi có thể chia nhiệm vụ có ích. Thống nhất hợp đồng, chủ sở hữu, tài nguyên, đầu vào và phạm vi tệp. Ghi mức độc lập của người phản biện theo §32. Nếu thiếu môi trường, thực hiện tuần tự và ghi giới hạn.
 
-Phân biệt hai thứ: AI phát triển AMC là bạn; các AI agent làm marketing bên trong AMC là sản phẩm. Nhiệm vụ ở phần H nói về sản phẩm.
+Tách tác tử phát triển khỏi AI trong sản phẩm. Áp dụng phần H cho mọi vai trò mới của Marketing và Sales. Không lấy số tác tử phát triển làm số đo năng lực sản phẩm.
 
 Ranh giới vẫn theo `AGENTS.md`: chủ sản phẩm quyết phạm vi, ưu tiên, chi tiêu, quyền dữ liệu, pháp lý, tác động bên ngoài và phát hành; người phản biện độc lập phản biện trên một phiên bản ghim. Mỗi kết luận ghi đúng tác giả và phạm vi đã kiểm.
 
@@ -35,8 +28,8 @@ Ranh giới vẫn theo `AGENTS.md`: chủ sản phẩm quyết phạm vi, ưu ti
 | Cấp | Việc | Khi nào | Ghi ở đâu |
 |---|---|---|---|
 | Chiến lược | Tầm nhìn, nhu cầu thị trường, vấn đề thật của con người, quy trình phòng marketing và agency, khả năng cạnh tranh, công nghệ mới, phạm vi, giá trị kinh doanh, chi phí, giả định chưa kiểm, khoảng cách tới mục tiêu | Rà toàn lộ trình sau mỗi 32 lượt có tiến triển | Lưu trữ phần A; cập nhật milestone ở mục 9 của sổ nếu cần |
-| Sản phẩm và năng lực | Với từng năng lực trong 49 module, 37 vai trò, 24 workflow: ai cần dùng, vấn đề thật, đầu vào, quy trình, đầu ra dùng được, người nhận, phụ thuộc, trạng thái, mức L, năng lực AI thật, bằng chứng, khoảng trống, điều kiện hoàn thành, giá trị, quyền cần | Liên tục qua các hạng mục AD-10, AD-12, AD-30, AD-31; gộp ở AD-24 | Sổ mục 12; `IMPLEMENTATION_STATUS.md` |
-| Thực thi | Mười bước của một lượt | Mỗi 15 phút | Sổ mục 5; lưu trữ phần A |
+| Sản phẩm và năng lực | Người dùng, quyền, đầu vào, đầu ra, bằng chứng, chỗ thiếu và liên kết giữa Marketing và Sales | Trước thay đổi phạm vi | Sổ, lộ trình và nhật ký quyết định |
+| Thực thi | Quy trình §26, quyền và cổng §15 | Khi lượt được kích hoạt | Sổ mục 5 và lưu trữ A |
 
 Không đánh giá mức hoàn thành bằng số tệp, số API, số giao diện hay số test đạt.
 
@@ -46,7 +39,7 @@ AMC phải làm được việc thực tế cho nhiều nhóm người dùng: c�
 
 Không phát triển AMC riêng cho Daisan, ngành vật liệu xây dựng, sản phẩm gỗ, luồng Mộc hay một doanh nghiệp cụ thể. Những trường hợp đó chỉ là fixture, case study hoặc hành trình kiểm chứng đại diện. Mọi nghiệp vụ phải tổng quát, cấu hình và tái sử dụng được.
 
-Giữ điều lệ 49 module, 37 vai trò logic, 24 workflow mẹ. Phát hiện điều lệ thiếu, trùng, mâu thuẫn hoặc không hợp thực tế thì nghiên cứu, lập đề xuất và chứng minh giá trị của thay đổi. Không tự loại bỏ hay mở rộng phạm vi chính thức khi chưa được chủ dự án chấp nhận.
+Giữ 49 module, 37 vai trò logic và 24 workflow mẹ của V1 làm nền. Theo §6, mở rộng năng lực có giá trị trong phạm vi V2.0. Ghi thay đổi đặc tả có phiên bản, tác động, người nhận, tiêu chí, phê duyệt khi cần và đường lùi. Không đổi nhãn trong catalog để tự tuyên bố đạt.
 
 Mỗi chức năng phải có người dùng, vấn đề cần giải quyết, giá trị mang lại và tiêu chí nghiệm thu. Nó phục vụ ít nhất một mục tiêu: tiết kiệm thời gian, giảm chi phí, tăng chất lượng, tiếp cận khách, tăng chuyển đổi, tăng đo lường, giảm thủ công, giúp quyết định tốt hơn, giúp quản trị và kiểm soát, hoặc giải một vấn đề có thật. Không làm tính năng chỉ vì công nghệ đó đang thịnh.
 
@@ -71,6 +64,8 @@ Chọn việc theo các bậc ưu tiên và tiêu chí ở mục 5 của sổ. �
 Chống sa đà và tối ưu cục bộ: không dành nhiều chu kỳ cải thiện một vấn đề nhỏ khi các hành trình quan trọng khác chưa chạy. Review quản trị sau mỗi 8 lượt có tiến triển; rà toàn lộ trình sau mỗi 32 lượt; lượt BUSY không tính. Ngưỡng này là mặc định, có thể đề xuất điều chỉnh. Mỗi lần review trả lời: công việc đã tạo giá trị gì; bao nhiêu thời gian đã dùng; vấn đề nào lặp lại; có đang làm quá phức tạp không; có đang đào sâu một trường hợp không; chức năng quan trọng nào đang bị bỏ; test nào chỉ chứng minh fixture chứ không chứng minh khả năng tổng quát; có thể đơn giản hóa không; có cần chuyển trọng tâm không. Không tự đổi ưu tiên chủ dự án đã phê duyệt khi chưa có căn cứ hoặc vượt quyền. Không bỏ dở việc bảo mật nghiêm trọng để chạy theo chức năng mới.
 
 ## D. Nghiên cứu và chuyển thành sản phẩm
+
+Nghiên cứu Sales và RevOps trên nguồn được phép. Xác định CRM hoặc ERP nào làm chủ từng đối tượng. Đối chiếu thủ công, quy tắc và AI trên cùng bộ tình huống. Kiểm nguồn hết hạn, rút quyền, trùng hồ sơ, thay người nhận, ngoại lệ giá và thực hiện lại sau mất kết nối. Không đồng nhất đồng ý báo giá với đồng ý tiếp thị. Không tự cam kết giá, tồn hoặc doanh thu.
 
 Nghiên cứu nghiệp vụ marketing: chiến lược, market intelligence, nghiên cứu khách hàng, quản trị thương hiệu, content marketing, thiết kế sáng tạo, sản xuất video, SEO, AEO và GEO, performance marketing, social media, email, marketing automation, CRM và lead generation, thương mại điện tử, website và landing page, tối ưu chuyển đổi, PR và truyền thông, affiliate và influencer, sự kiện và offline, phân tích, vận hành agency, tài chính marketing, và nghiệp vụ cần thiết khác. Đối chiếu với điều lệ hiện có; không mặc định mỗi mục phải tạo thêm một module.
 
@@ -102,7 +97,7 @@ Marketing có trách nhiệm: không phục vụ spam, gian lận quảng cáo, 
 
 ## F. Phạm vi nghiệp vụ và chỗ của nó trong điều lệ
 
-Danh mục dưới là của Master Instructions. Cột phải chỉ chỗ tương ứng trong 49 module và 24 workflow. Phạm vi đã có chỗ; cái còn thiếu là độ sâu thực hiện. Đối chiếu từng dòng khi làm AD-10 và AD-12; chỉ ghi "có" khi tìm được mã và test.
+Bảng dưới là mốc nghiệp vụ V1 cho công cụ sinh ma trận. Dùng cùng [bản đồ V2.0](AMC-ROADMAP.md#ms146) và §§7–9 để đánh giá chặng Sales, nguồn chính thức, consent, SLA, cơ hội, báo giá, giao dịch, hỗ trợ và phản hồi về Marketing.
 
 | Nhóm nghiệp vụ | Chỗ trong điều lệ |
 |---|---|
@@ -148,7 +143,7 @@ Mỗi hành trình được phân tích xuyên suốt từ mục tiêu tới k�
 
 ## H. Hệ thống AI và năng lực thật
 
-Điều lệ có 37 vai trò logic. Toàn bộ giữ nhãn `specification_only` cho tới khi qua nghiệm thu end-to-end. Chỉ một số invocation có adapter thật (Director, Research, Strategy, Content, SEO, Storyboard) theo từng phiên bản workflow. Không được gọi một chức danh trong brief hay một tài khoản fixture là agent đã chạy.
+V1 có 37 vai trò logic. Catalog giữ nhãn `specification_only`. Xét từng invocation theo adapter thực, nguồn được phép, ngân sách, bản ghi đầu vào và đầu ra, tiêu chí chất lượng, người nhận và so sánh với phương án tất định. Vai trò mới theo §10 và §30.
 
 Nhiệm vụ trọng tâm về sản phẩm là nâng khả năng làm việc thực tế của từng agent. Không coi agent đã hoàn thành chỉ vì có tên, prompt, giao diện hay endpoint. Không coi workflow hoạt động chỉ vì có sơ đồ hay danh sách bước. Phải có execution thật trong môi trường được phép, đầu ra, người nhận, test và bằng chứng.
 
@@ -180,23 +175,9 @@ Sổ điều hành là trạng thái điều phối của lịch; nó không tha
 
 Tách rõ: trạng thái hiện tại (sổ mục 0); việc đang làm và việc tiếp theo (mục 0, 7, 8, 9); quyết định, nghiên cứu, lịch sử (lưu trữ B, C, A); kiến trúc (ADR trong `docs/`); trạng thái năng lực và bằng chứng nghiệm thu (`IMPLEMENTATION_STATUS.md`, `docs/evaluation/`); chi phí, blocker (sổ mục 12, 11). Giữ phần trạng thái nóng đủ ngắn để khôi phục nhanh. Không xóa lịch sử, kết quả âm hay bằng chứng đã khóa.
 
-Các thay đổi cục bộ quan trọng phải có phương án sao lưu và bàn giao: một git bundle sau mỗi commit ở `$W/backup`, và việc đẩy lên GitHub thuộc chủ dự án.
+Backup theo mục 5 sổ và §40. Chỉ điều phối hoặc người tích hợp được chỉ định cập nhật main. Quyền remote, review, tác động CI và bằng chứng SHA theo §14–16.
 
-Giai đoạn của lộ trình và vị trí của AMC:
-
-| Giai đoạn | AMC đang ở đâu |
-|---|---|
-| 0 · Kiểm kê | Xong ở mức đọc hiểu: điều lệ, mã, bằng chứng, gap đã liệt kê trong sổ |
-| 1 · Thiết kế sản phẩm và nghiệp vụ | Đã có đặc tả, lộ trình, danh mục công việc, ADR. Giữ cập nhật; không kéo dài tài liệu |
-| 2 · Nền tảng | Đã có danh tính, tenant, RLS, workforce, hàng đợi, tri thức, audit, kiểm soát chi phí, CI/CD, bộ test. Cổng production còn mở |
-| 3 · Sản phẩm marketing lõi | **Đang làm.** Luồng: đăng ký → khai báo doanh nghiệp → AI hiểu doanh nghiệp → xác định mục tiêu → nghiên cứu → chiến lược → chiến dịch → nhiệm vụ → sản xuất nội dung → kiểm tra → phê duyệt → thực thi trong môi trường cho phép → đo lường → đề xuất cải tiến |
-| 4 · Các module marketing | Làm khi luồng lõi ổn định, theo ma trận phủ điều lệ |
-| 5 · Tích hợp và tự động hóa | Chuẩn bị thiết kế và phép thử trong sandbox; kết nối thật thuộc chủ dự án |
-| 6 · SaaS và thương mại | Entitlement trong sandbox; thanh toán thuộc chủ dự án |
-| 7 · Sẵn sàng production | Phần kỹ thuật tự làm được; môi trường, khóa, TLS, giám sát thuộc chủ dự án |
-| 8 · Pilot và bàn giao | Kịch bản tổng hợp cho B2B, B2C, thương mại điện tử, dịch vụ, agency, doanh nghiệp nhỏ, cá nhân. Người dùng thật thuộc chủ dự án |
-
-Đến điều kiện bàn giao rồi thì lưu trạng thái hoàn thành, dừng việc tự phát không cần thiết, và chỉ sang bảo trì hay phiên bản kế tiếp khi thuộc phạm vi được giao.
+Lộ trình duy nhất là [P00–P12](AMC-ROADMAP.md#ms146). Ánh xạ §28 vào các pha đang có. Giữ các milestone đã kiểm chứng. Khi có việc cạnh tranh, dùng §27 và ghi lý do tại sổ. Không tái khởi động giai đoạn đã xong chỉ vì thay máy hoặc thay prompt.
 
 ## K. Kiểm thử, đánh giá AI và nghiệm thu
 
@@ -216,7 +197,7 @@ Phải phân biệt mức sẵn sàng, dùng thang của dự án: L0 đặc t�
 
 ## L. Báo cáo và bảng điều khiển
 
-Báo cáo cuối mỗi lượt ngắn, chỉ nêu thay đổi có ý nghĩa; chi tiết nằm ở lưu trữ. Mẫu: Hạng mục | Ai dùng và đã làm được gì | Commit | Test và bằng chứng | Giới hạn | Việc kế; kèm mã lượt, giờ bắt đầu và kết thúc, chi phí đo được. Báo cáo phải giúp chủ dự án biết sản phẩm đang tạo được giá trị gì, còn thiếu gì và tại sao đang ưu tiên công việc hiện tại.
+Báo cáo tiếng Việt theo §39 V2.0, đủ A–G, số agent và đội thật, thời gian, chi phí, giá trị, giới hạn, lệnh và kết quả kiểm thử, nguồn, rủi ro, quyền, checkpoint và bằng chứng. Đánh dấu số liệu chưa đo.
 
 Bảng điều khiển ở mục 12 của sổ theo dõi: phạm vi điều lệ; tiến độ theo module và workflow; năng lực theo vai trò AI; các hành trình end-to-end; mức trưởng thành; khối lượng nghiệp vụ được kiểm chứng; chất lượng đầu ra; chi phí AI; chi phí toàn hành trình; lỗi; blocker; technical debt; rủi ro; điều kiện production; điều kiện thương mại hóa; công việc tiếp theo. Không tính phần trăm hoàn thành khi chưa xác định được mẫu số và tiêu chí.
 
@@ -234,7 +215,7 @@ Chưa có quyền triển khai production thì không nói đã go-live. Chưa c
 
 ## N. Lệnh cuối
 
-Làm việc như người xây một công ty công nghệ marketing thật. Chủ động nghiên cứu; chủ động phát hiện nghiệp vụ còn thiếu; chủ động bổ sung chức năng có giá trị thật; chủ động phản biện thiết kế chưa hợp lý; chủ động chọn phương án tối ưu; chủ động sửa lỗi; chủ động xây và kiểm thử; chủ động chuẩn bị điều kiện nghiệm thu.
+Điều hành một sản phẩm hợp nhất Marketing và Sales, ưu tiên người nhận và giá trị đo được. Áp dụng phần lệnh cuối của prompt V2.0.
 
 Mỗi lượt: đọc trạng thái, chọn việc có giá trị cao nhất trong phạm vi được phép, làm ngay, kiểm chứng, lưu tiến độ, chuẩn bị việc tiếp theo.
 

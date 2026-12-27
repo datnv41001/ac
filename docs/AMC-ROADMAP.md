@@ -1,6 +1,6 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-Xem [bản đồ Marketing và Sales V2.0](#ms146) bổ sung ngày 27/12/2026. Các mốc bên dưới giữ nguyên căn cứ theo ngày ghi.
+**V2.0 có hiệu lực từ MS147.** Đọc [bản đồ Marketing và Sales](#ms146) trên cùng P00–P12. Lấy việc từ [sổ mục 0](AMC-AUTO-DEV-LEDGER.md) theo [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md). Tiêu đề, đề xuất và trật tự công việc ở các mục có ngày cũ chỉ ghi lại lịch sử.
 
 Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
@@ -14,17 +14,17 @@ Từ 10/12/2026, PO chọn `main` cho phát triển và bàn giao giữa các m�
 | Hàng đợi Catalog và quyền QA ở từng điểm tiếp xúc | [Lộ trình tại fb36a00c](https://github.com/datnv41001/ac/blob/fb36a00c8daa1826de92660571d2b6ac1d6f7ede/docs/AMC-ROADMAP.md) |
 | CTA đối chiếu SKU/lô và phiếu Catalog | [Lộ trình tại 214a180f](https://github.com/datnv41001/ac/blob/214a180ff1b57b62bc0b2e531adc5c967617f2e3/docs/AMC-ROADMAP.md) |
 
-## Khi chủ sản phẩm nói “tiếp tục”
+## Lịch sử lựa chọn công việc tháng 12 trước V2.0
 
-**10/12/2026 · 9 màn nội bộ đã chốt PASS_DEV tại `3be111b3` trên nhánh `research/amc-workspace-focus`.** Reviewer đóng 3/3 điểm: mở thẳng phần Kế hoạch của đúng chiến dịch cả sau đăng nhập lại, đọc rõ nhãn và số đếm Thương hiệu sau khi chạm, mở đúng ID brief khi trùng tên. Hà Nội đã bàn giao đúng tài liệu, Đà Nẵng vẫn chờ QA trên cả desktop 1440 px và Chromium cảm ứng mô phỏng 390 px. [Kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
+**10/12/2026 · 9 màn nội bộ đã chốt PASS_DEV tại `3be111b3` trên nhánh `research/amc-workspace-focus`.** Reviewer đóng 3/3 điểm: mở thẳng phần Kế hoạch của đúng chiến dịch cả sau đăng nhập lại, đọc rõ nhãn và số đếm Thương hiệu sau khi chạm, mở đúng ID brief khi trùng tên. Hà Nội đã bàn giao đúng tài liệu, Đà Nẵng vẫn chờ QA trên cả desktop 1440 px và Chromium cảm ứng mô phỏng 390 px. Kết luận reviewer lưu ở phiên lịch sử, chưa có bản độc lập tại đây.
 
-**10/12/2026 · PASS_DEV tại `82904378`.** Reviewer chạy đạt 2/2 trên desktop và cảm ứng mô phỏng. Cả bốn lần đọc, gồm sau tải lại, đều trỏ về đúng kế hoạch v1 của Hà Nội, mục tiêu tăng yêu cầu báo giá gỗ tiêu âm cho phòng thu và thời hạn 14 ngày. V2 thời hạn 21 ngày vẫn chờ duyệt. Tài liệu Hà Nội đã bàn giao đúng ID; Đà Nẵng vẫn chờ QA. Tài liệu Hà Nội trong lượt này được tạo sẵn cho chiến dịch. [Biên nhận và kết luận reviewer](codex://threads/01a23969-5608-7be2-bfc9-5a76a42c1869).
+**10/12/2026 · PASS_DEV tại `82904378`.** Reviewer chạy đạt 2/2 trên desktop và cảm ứng mô phỏng. Cả bốn lần đọc, gồm sau tải lại, đều trỏ về đúng kế hoạch v1 của Hà Nội, mục tiêu tăng yêu cầu báo giá gỗ tiêu âm cho phòng thu và thời hạn 14 ngày. V2 thời hạn 21 ngày vẫn chờ duyệt. Tài liệu Hà Nội đã bàn giao đúng ID; Đà Nẵng vẫn chờ QA. Tài liệu Hà Nội trong lượt này được tạo sẵn cho chiến dịch. Biên nhận và kết luận reviewer thuộc phiên lịch sử.
 
 **13/12/2026 · Milestone M3 chốt ở L3 trong lab, chưa PASS_DEV.** Hai hạng mục AD-04, AD-05 đạt tín hiệu: tám dạng tấn công hoặc sự cố bắt buộc có bộ phép thử âm trên mã hiện có, trừ phần còn thiếu của hai dòng đã có hạng mục (webhook: AD-56; tenant tạm ngưng: AD-52); tiêu chí (5) đạt kèm một ngoại lệ đã ghi (AD-53); báo cáo tám câu ở [lưu trữ phần A](AMC-AUTO-DEV-ARCHIVE.md). Việc còn lại: chạy lại bộ PostgreSQL đầy đủ (AD-55), AD-14 đến AD-19; bốn module trong sandbox (AD-06 đến AD-09) là giai đoạn kế tiếp.
 
 **11/12/2026 · Milestone M1 chốt ở L3 trong lab, chưa PASS_DEV.** Ba hạng mục AD-01, AD-02, AD-03 đạt tín hiệu; báo cáo tám câu ở [lưu trữ phần A](AMC-AUTO-DEV-ARCHIVE.md). Trong lúc chốt đã lộ và sửa một hồi quy chia sẻ trên PostgreSQL (AD-43). Việc còn lại: AD-39, AD-40, AD-42, AD-44, AD-45; năng lực AI chưa chứng minh; Business-accepted Marketing Work Units = 0.
 
-**11/12/2026 · Đã chạy trong lab tới L3, chưa PASS_DEV.** Tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo đã đi qua ký độc lập, duyệt QA, chia sẻ tới người nhận thử nghiệm; trang nhận có khối kế hoạch v1 với thời hạn 14 ngày. Chuỗi truy nguồn từ bản người nhận về kế hoạch được kiểm bằng `scripts/provenance_chain.py`: 13 mắt xích khớp, 3 mắt xích thiếu, 0 lệch. Chi tiết, giới hạn và thách thức phản biện ở [bằng chứng truy nguồn](docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md). Toàn bộ do một phiên tự tạo và tự kiểm; chưa có reviewer độc lập, chưa có người dùng thật. Business-accepted Marketing Work Units = 0.
+**11/12/2026 · Đã chạy trong lab tới L3, chưa PASS_DEV.** Tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo đã đi qua ký độc lập, duyệt QA, chia sẻ tới người nhận thử nghiệm; trang nhận có khối kế hoạch v1 với thời hạn 14 ngày. Chuỗi truy nguồn từ bản người nhận về kế hoạch được kiểm bằng `scripts/provenance_chain.py`: 13 mắt xích khớp, 3 mắt xích thiếu, 0 lệch. Chi tiết, giới hạn và thách thức phản biện ở [bằng chứng truy nguồn](AMC-STRATEGY-PROVENANCE-EVIDENCE.md). Toàn bộ do một phiên tự tạo và tự kiểm; chưa có reviewer độc lập, chưa có người dùng thật. Business-accepted Marketing Work Units = 0.
 
 **Điểm tiếp tục · Một tài liệu Strategy do kế hoạch Hà Nội v1 giao tạo (đề xuất, chưa chạy).**
 
@@ -71,7 +71,7 @@ Từ 10/12/2026, PO chọn `main` cho phát triển và bàn giao giữa các m�
 
 **Các bộ đếm hiện tại** · AI-qualified static editorial 4 · AI-qualified runtime 0 · Business-accepted Marketing Work Units 0. Production và Commercial GA vẫn NO-GO. Technical Qualification cần kết quả từ mã tại SHA cụ thể. Marketing Professional Qualification cần rubric nghiệp vụ có revision. AI-qualified Work Unit cần reviewer AI khóa phiếu của chính đầu ra. Business acceptance còn cần bằng chứng sử dụng và người có thẩm quyền nhận. Các góc nhìn của cùng một AI được ghi dưới cùng một reviewer.
 
-## Hàng việc ưu tiên theo giá trị và điều kiện vào
+## Danh sách ưu tiên lịch sử trước MS147
 
 Ba hành trình giúp quyết định một đề xuất có đáng làm. **Người bán lẻ/cá nhân** cần trả lời một câu hỏi mua hàng trong cùng lượt, nhận phần đã xác minh và một yêu cầu cụ thể cho Catalog. **Đội B2B in-house** cần đưa một RFQ đúng sản phẩm, consent và điều kiện thương mại đến người có quyền báo giá; đo số trường Sales phải hỏi lại. **Agency nhiều khách** cần tái sử dụng cách làm nhưng tách nguồn, tài sản và chữ duyệt từng client; đo số lần phải gửi lại bản sửa và kiểm việc khách B đọc dữ liệu khách A bị từ chối. Đây là hành trình mục tiêu. Thời gian tiết kiệm, tỷ lệ chuyển đổi và giá trị thương mại chỉ ghi sau khi có quan sát thực.
 
@@ -149,9 +149,9 @@ Ghi **đã làm / đang làm / bước kế / chủ quyết định / điều ki
 
 <a id="ms146"></a>
 
-## Marketing và Sales cùng xử lý một nhu cầu · đề xuất V2.0 · MS146
+## Marketing và Sales cùng xử lý một nhu cầu · V2.0 · MS146–MS147
 
-Ngày 27/12/2026, chủ dự án giao mở rộng sản phẩm sang Sales theo Master Prompt V2.0. Đây là bản đồ triển khai trên P00–P12 của AMC. Sổ điều hành giữ trạng thái công việc. Đặc tả và catalog V1 tiếp tục có hiệu lực cho đến khi hoàn tất chuyển đổi có thẩm quyền. Mốc kiểm kê là 7828c1be. [Ma trận module](AMC-ACCEPTANCE-MATRIX.md), [quy trình](AMC-WORKFLOW-MATRIX.md) và [vai trò](AMC-WORK-BREAKDOWN.md) giữ chi tiết từng mục. Bằng chứng của một tiêu chí trong lab không xác nhận toàn bộ hành trình.
+Ngày 27/12/2026, chủ dự án giao mở rộng sản phẩm sang Sales theo Master Prompt V2.0. Đây là bản đồ triển khai trên P00–P12 của AMC. Sổ điều hành giữ trạng thái công việc. Đặc tả và catalog V1 là đường cơ sở cho phạm vi V2.0. Mốc kiểm kê là 7828c1be. [Ma trận module](AMC-ACCEPTANCE-MATRIX.md), [quy trình](AMC-WORKFLOW-MATRIX.md) và [vai trò](AMC-WORK-BREAKDOWN.md) giữ chi tiết từng mục. Bằng chứng của một tiêu chí trong lab không xác nhận toàn bộ hành trình.
 
 ### Quyết định của người sử dụng
 
@@ -205,4 +205,4 @@ Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người
 | P09 → P10 | Thử B2B sản xuất, dịch vụ theo lịch và thuê bao. So chất lượng, thời gian, chi phí trên cùng loại việc. Kiểm ba sổ riêng. |
 | P11 → P12 | Xác nhận phục hồi quyền và dữ liệu, CI, giấy phép, hỗ trợ và chi phí. Pilot với người có thẩm quyền đo số việc được nhận, thời gian, số lần làm lại, từ chối có lý do và chi phí. Giữ production và thương mại ở NO-GO. |
 
-**Chuyển đổi điều hành được đề xuất.** Giữ một người ghi, nhóm khác nghiên cứu và phản biện chỉ đọc. Người có thẩm quyền phải điều chỉnh đồng bộ quy chế bảo vệ, lời gọi và bản lưu trước khi cấp quyền mới. Sau đó mới thử môi trường tách biệt theo nhiệm vụ, khóa tài nguyên theo DB và phạm vi tệp, một hàng đợi tích hợp, kiểm tra quyền remote, chính sách nhánh, lịch sử bí mật và tác động chi phí của CI. Cần xác nhận nhánh đích, review, kết quả test, backup, quyền push và SHA từ xa. Không lấy kết quả lab làm quyền phát hành. Nếu có xung đột, dừng tích hợp và giữ nguyên bằng chứng của từng đội.
+**MS147.** Đã cập nhật quy chế trong repo theo yêu cầu chủ dự án. Đọc [quyền và khóa](AMC-AUTO-DEV-INSTRUCTIONS.md) trước khi giao việc. Chưa suy ra quyền remote, quyền chạy CI, ngân sách hoặc lịch từ việc chuyển quy chế.

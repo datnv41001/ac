@@ -1,10 +1,10 @@
-# Tiếp quản AMC từ một checkout
+# Bản đồ tri thức AI Marketing & Sales Company · V2.0
 
 Để giao một công việc qua nhiều phòng, mở [quy trình từ nhu cầu đến tiếp nhận](AMC-WORK-ORDER.md). Hai brief mẫu tạo phiếu theo catalog thật và giữ các xác nhận còn thiếu để PO, chủ nghiệp vụ hoặc Director quyết định.
 
-**Lộ trình đang dùng ngày 02/12/2026.** [Điểm tiếp tục và hàng ưu tiên](AMC-ROADMAP.md) · [Đầu ra/phép kiểm theo từng module, vai trò và workflow](AMC-WORK-BREAKDOWN.md) · [Nguồn công khai và phép thử áp dụng](research/AMC-APPLIED-SOURCES.md). Cập nhật điểm tiếp tục khi một milestone có receipt mới hoặc khi PO đổi ưu tiên.
+Xem [P00–P12 và bản đồ V2.0](AMC-ROADMAP.md#ms146), [danh mục V1](AMC-WORK-BREAKDOWN.md) và [ma trận quy trình](AMC-WORKFLOW-MATRIX.md).
 
-Muốn biết **bản nào hiện ở main, bản nào còn đang review và việc kế tiếp thuộc ai**, bắt đầu tại [đầu HANDOFF](../HANDOFF.md). Khi thấy mục có ngày cũ trong bất kỳ report nào, chỉ áp dụng số liệu cho SHA của mục đó. [Kiểm toán continuity ngày 27/11](evaluation/knowledge-handoff/KC-AUDIT-01.md)
+Điểm vào là [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md), [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md) và [sổ hiện hành](AMC-AUTO-DEV-LEDGER.md). Bốn tầng được mô tả trong quy chế. Lấy việc ở mục 0, đối chiếu các phần 7–11, lưu trữ và Git. [HANDOFF](../HANDOFF.md) hướng dẫn tiếp nhận.
 
 | Loại tri thức | Nơi cập nhật khi thay đổi |
 |---|---|
@@ -17,10 +17,10 @@ Muốn biết **bản nào hiện ở main, bản nào còn đang review và vi�
 
 Đọc theo thứ tự dưới đây. Trước khi báo cáo trạng thái, ghi kết quả của `git rev-parse HEAD`, `git status --short --branch` và nhánh đích. Khi làm việc ngoại tuyến, ghi mốc đồng bộ gần nhất. Mỗi kết quả nghiệm thu chỉ áp dụng cho phiên bản và hành trình đã thử.
 
-1. Đọc [README](../README.md) để chọn cách chạy và [AGENTS](../AGENTS.md) để biết quyền quyết định. [HANDOFF](../HANDOFF.md) mở đầu bằng mốc đang bàn giao. Các mục có ngày, schema hoặc PR cũ là lịch sử.
+1. Theo [AGENTS](../AGENTS.md) và [quy trình máy mới](AMC-START-ON-ANOTHER-MACHINE.md).
 2. Đọc [sứ mệnh](PRODUCT_MISSION.md) để xác định ai dùng đầu ra và đo công việc được doanh nghiệp chấp nhận như thế nào. [Đặc tả V1](PRODUCT_SPEC_V1.md) giữ phạm vi, mô hình Agency/In-house, các gói dịch vụ, ba sổ tài chính và tiêu chí phát hành. Product Owner quyết định thay đổi phạm vi.
 3. Tra [trạng thái module, vai trò và workflow](IMPLEMENTATION_STATUS.md). Dùng bảng dưới để lần từ một tuyên bố đến mã thực thi và bằng chứng trên đúng cây. [Các điều kiện GA](SECURITY_AND_GA_BLOCKERS.md) là căn cứ cho quyết định phát hành.
-4. Chọn đầu việc theo mục hiện hành của HANDOFF. So với cơ hội trong [backlog nghiên cứu](research/PRODUCT_OPPORTUNITIES.md), dependency và kết quả đã bị bác bỏ. Ghi người nhận, đầu ra, tiêu chí nghiệm thu và phép đo còn thiếu trước khi sửa.
+4. Chọn theo mục 0 của sổ và ưu tiên §27 V2.0. Kiểm phụ thuộc, quyền và bằng chứng trước khi thực thi.
 
 | Cần biết | Nguồn chính thức và điểm kiểm tra |
 |---|---|

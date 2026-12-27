@@ -1,5 +1,7 @@
 ## Mục tiêu và quyết định
 
+**AMC V2.0 · §13–15.** Mã lượt, mã nhiệm vụ, trạng thái, đội và tác tử, người phản biện, SHA nền, phạm vi tệp và tài nguyên đã giữ, quyền, hợp đồng dữ liệu, đầu vào và đầu ra, phụ thuộc và thứ tự tích hợp, ngân sách và chi phí, điều kiện dừng, vị trí bằng chứng và cách tiếp quản. Đối chiếu [quy chế](../docs/AMC-AUTO-DEV-INSTRUCTIONS.md) và sổ mục 8. Xác nhận riêng remote, CI, quyền tích hợp và phát hành.
+
 1. **Mục tiêu.** Ai giao việc, AMC đảm nhiệm bước nào, ai dùng đầu ra và tiêu chí chấp nhận là gì?
 2. **Trước thay đổi.** Mô tả hành vi quan sát được, bằng chứng ban đầu và ảnh hưởng.
    Với việc xuyên phòng, ghi thứ tự workflow và người nhận ở mỗi lần chuyển. Liên kết [phiếu ngữ cảnh](../docs/AMC-WORK-ORDER.md) nếu đã có. Trong task hiện hữu, nêu ca đủ căn cứ, ca phải dừng hoặc trả một phần và tiêu chí phân biệt hai ca.
