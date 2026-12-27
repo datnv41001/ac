@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS151 · Diễn tập kiểm tra quyền trước phục hồi · 27/12/2026
+
+Tại gốc repo với Python đã xác minh, chạy `python scripts/restore_authority.py`. Thêm `--evidence` để in các bộ dữ liệu tổng hợp kèm mã băm và kết quả đối chiếu. Lệnh chỉ dùng các tình huống dựng sẵn, không đọc DB hoặc nhận bản sao thật. Mã thoát 0 chỉ xác nhận đã chạy xong. Đọc `restore` trên từng dòng kết quả, luôn là `BLOCKED`.
+
+1. Người phụ trách sự cố ghi nhận phiếu và đặt điều kiện kiểm tra độc lập trong Support Desk. Chỉ đưa lý do an toàn lên phiếu. Giữ riêng lịch sử, biên nhận và thông tin nguồn. Xác nhận phiếu không mở lại quyền.
+2. Khi thiếu lịch sử, phạm vi, xác nhận không có sự kiện hoặc mốc chốt đã đổi, giữ toàn bộ đích cách ly. Trường hợp `WITHDRAWN` cho biết chuỗi đủ trong mẫu nhưng có thu hồi, kể cả khi mã băm bản cũ không đổi. `REVIEW_ONLY` chỉ cho phép xem xét mẫu không có sự kiện.
+3. Chưa xác minh cách ly thật. Cần chủ Knowledge, DBA và người phê duyệt riêng trước bất kỳ bước mở lại nào. Xem [quy trình và giới hạn](docs/evaluation/bounded-operations/RESTORE.md#ms151). Không có thay đổi API, schema hoặc quyền. Khi lùi, gỡ công cụ với kiểm thử và liên kết tương ứng, giữ bằng chứng và chặn phục hồi.
+
 ## MS150 · Giữ điều kiện của sản phẩm trong mô tả tìm kiếm · 27/12/2026
 
 Trong **Soạn và bàn giao cho khách**, chọn bản làm việc, mở **Biên tập tài liệu Marketing → SEO**. Nếu mô tả thiếu điều kiện, nhấn **Mô tả tìm kiếm · Thiếu điều kiện áp dụng** để tới đúng trường. Đọc **Nguồn của trường này**, mở đề xuất và so câu thay thế với căn cứ. Ví dụ, nếu chỉ ghi “Lớp mặt phủ veneer.” thì còn thiếu “Dùng trong nhà.”. Khi câu đầy đủ trùng nguyên lợi ích hay điều khoản, Studio có thể đề nghị thêm ngữ cảnh từ brief. Có thể sửa đề xuất trước khi dùng.

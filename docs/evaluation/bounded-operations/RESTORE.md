@@ -21,3 +21,23 @@
 4. **Gap.** Hệ thống có writer Knowledge, journal và fence dựa vào dữ liệu hiện tại của database. Test restore hiện hữu so dữ liệu, fence và các guide theo snapshot. Không tìm thấy contract tự lấy mọi thu hồi Knowledge sau recovery point từ một nguồn độc lập có thẩm quyền rồi chứng minh lịch sử đầy đủ. Nếu chỉ còn archive cũ, không có nguồn đủ mới hoặc không chứng minh được đầy đủ, **giữ cách ly, cấm thực thi**. Không mở lại quyền, tự phát lệnh thu hồi hoặc sửa journal để làm đẹp kết quả. [Kiểm restore hiện hữu](../../../tests/check_postgres_upgrade.py) · [Fence tại thời điểm consume](../../../migrations/product_guide.sql)
 
 Bằng chứng lịch sử #71 khôi phục được 34 bảng, 8 guide và authority fence của snapshot. Năng lực đối soát thu hồi WF-06 phát sinh sau snapshot vẫn phải kiểm riêng. Nhóm DBA và chủ Knowledge cần phê duyệt thời hạn lưu active/backup/WAL và cách chứng minh freshness trước khi cân nhắc đóng R71-01. [Chứng nhận lịch sử](../sales-reliability/MAIN-71.md)
+
+<a id="ms151"></a>
+## MS151 · Kiểm phạm vi sau mốc sao lưu trong lab
+
+**R71-01 vẫn mở.** Chạy `python scripts/restore_authority.py --evidence` từ gốc repo. Tám bộ dữ liệu tổng hợp in ra dưới `fixtures`. `fixture_digest` ràng buộc nội dung bộ mẫu. `reports` ghi kết quả. Các mã băm dùng SHA-256 của JSON với khóa sắp thứ tự, không khoảng trắng, ký tự ngoài ASCII được escape. Chúng phát hiện lệch dữ liệu, không xác thực thẩm quyền. Hàm `check` chỉ phục vụ đối chiếu mẫu trong bộ thử. Không đưa dữ liệu thật vào đây.
+
+| Mẫu | Kết quả | Người phụ trách cần kiểm |
+|---|---|---|
+| missing_writer | MISSING_EVIDENCE | Chủ Knowledge xác nhận nguồn còn sống độc lập với bản sao và đích. |
+| missing_scope | INVENTORY | DBA so toàn bộ tenant, khách, thương hiệu và chiến dịch, kể cả phạm vi không có thay đổi. |
+| unconfirmed | UNCONFIRMED_SILENCE | Yêu cầu xác nhận riêng từng phạm vi trống, số sự kiện bằng 0 và mốc không đổi. |
+| gap | GAP | Đối chiếu từ vị trí ngay sau snapshot đến hết mốc cuối. Không tự bỏ qua đoạn thiếu. |
+| late | CUTOVER_CHANGED | Đọc lại mốc và toàn bộ xác nhận dưới cùng khóa ghi. Có thay đổi thì cần bổ sung phần chênh lệch và kiểm lại. |
+| shared | SHARED_DECISION | Hai chiến dịch của cùng thương hiệu dùng chung nguồn. Đối chiếu lại nếu quyết định khác nhau. |
+| withdrawals | WITHDRAWN | Ba thu hồi trong chiến dịch A, gồm nguồn và ủy quyền. B dùng nguồn riêng. Phải chặn sử dụng quyền cũ. |
+| control | PROVEN_SILENCE | Hai xác nhận trống đầy đủ trong mẫu. Chỉ chuyển xem xét, vẫn cách ly. |
+
+Mẫu giới hạn ở các quyết định đang có hiệu lực lúc sao lưu. Mỗi phạm vi có luồng riêng, epoch và mốc đầu riêng. `sequence` là thứ tự quyết định trên một phiên bản, `position` là thứ tự trong luồng mẫu. Mỗi sự kiện rút quyền kết thúc hiệu lực trên đúng đối tượng, không mô phỏng cấp lại. Biên nhận ràng buộc nội dung sự kiện. Mã chuỗi bắt đầu từ mã snapshot cùng điểm đầu phạm vi, sau đó gắn lần lượt từng biên nhận duy nhất. Phát lại cùng ID và nội dung chỉ tính một lần. Xung đột, sai luồng, sai phiên bản hoặc thay đổi bằng chứng khi đọc lại đều giữ chặn. Khi kiểm không trọn vẹn, bỏ toàn bộ kết quả áp dụng tạm. Chỉ số `affected.index` bắt đầu từ 0 theo `snapshot.points`.
+
+`isolation_required=true` và `isolation_verified=false` ở cả tám trường hợp. Chưa có nguồn độc lập đã xác thực, khóa ghi thật, replay bền vững qua sự cố, đối soát chi phí, kiểm dispatch/consume trên đích phục hồi hay chữ ký mở lại. Không lấy số thứ tự từng phiên bản trong API làm journal toàn cục. [Kiểm thử](../../../tests/test_restore_authority.py) dùng đối chứng API đang sống. [Hợp đồng đầy đủ](mailbox-b/RESTORE-AUTHORITY.md) vẫn cần chủ Knowledge và DBA quyết định.

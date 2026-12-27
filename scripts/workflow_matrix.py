@@ -171,9 +171,15 @@ READ_LINKS = {
         "", "Tính phí của lần sửa nối tự động vào SOW."),
     "WF-22": link(
         "support_desk::an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved",
-        "sandbox_storage_contract::file_retires_v1_and_preserves_pre_cutover_backup",
-        "Bản sao lưu giữ nguyên, nhưng chưa có bước nào trả BLOCKED khi journal thiếu đủ scope sau recovery point.",
-        "Cảnh báo tự động ra ngoài và báo cáo hậu kiểm."),
+        "sandbox_storage_contract::file_retires_v1_and_preserves_pre_cutover_backup "
+        "restore_authority::incomplete_scope_inventory_is_blocked_even_for_a_silent_scope "
+        "restore_authority::only_proven_silence_is_reviewable_and_never_reopens "
+        "restore_authority::gap_after_snapshot_blocks_the_entire_target "
+        "restore_authority::cutover_reread_detects_late_withdrawal_even_after_proven_silence "
+        "restore_authority::campaigns_sharing_a_source_cannot_disagree_about_withdrawal "
+        "restore_authority::restore_cannot_reuse_authority_after_source_withdrawal "
+        "knowledge_permissions::second_qualified_approver support_desk::only_this_tenant_and_this_client_see_or_change_an_incident",
+        "", "Diễn tập ngoại tuyến với lịch sử tổng hợp. API kiểm writer còn sống. Phục hồi thật vẫn BLOCKED, thiếu nguồn độc lập, xác minh cách ly và chốt ghi. Cảnh báo ngoài và hậu kiểm còn mở."),
     "WF-23": link(
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts",
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts weekly_handover::the_receiver_the_day_and_the_week_are_checked "

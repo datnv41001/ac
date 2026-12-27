@@ -143,9 +143,18 @@ def test_second_qualified_approver(api):
     assert call(api, expert, path, transition, qualification_revision=mandate["id"], **terms).status_code == 200
     preview = accepted(call(api, expert, path, "/previews", claims=[claim["id"]]))
     assert "appointment" not in preview["canonical"] and evidence["id"] not in preview["canonical"] and "Synthetic lab" not in preview["canonical"]
+    ref = {"snapshot_id": preview["id"], "digest": preview["digest"]}
+    queued = accepted(call(api, expert, path, "/authorize", operation="queue", **ref))
+    qa = accepted(call(api, expert, path, "/authorize", operation="qa", previous_receipt=queued["id"], **ref))
     accepted(
         call(
             api, owner, path, f"/revisions/{mandate['id']}/events", state="withdrawn", expected_digest=mandate["digest"], expected_sequence=1, reason="Retired"
         )
     )
     assert call(api, expert, path, "/authorize", operation="queue", snapshot_id=preview["id"], digest=preview["digest"]).status_code == 409
+    # The old QA receipt cannot carry the withdrawn mandate across a new decision.
+    denied = call(api, expert, path, "/authorize", operation="share", previous_receipt=qa["id"], **ref)
+    assert denied.status_code == 409
+    history = accepted(api.get(path + "/snapshots/" + preview["id"], headers=expert["headers"]))
+    assert history["canonical"] == preview["canonical"] and history["digest"] == preview["digest"]
+    assert history["current_authority_issue"] == denied.json()["detail"] == "Revision lacks current approved authority"

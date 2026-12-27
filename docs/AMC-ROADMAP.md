@@ -166,7 +166,7 @@ Chủ doanh nghiệp cần biết khách cần gì, ai xử lý và phần kết
 | Nuôi dưỡng, PR, thương mại · WF-14/15/16 | contact_sequences, influence_execution, marketing_catalog, case_split | Phải phân biệt mục đích, quyền và kênh của từng người. Khi rút đồng ý giữa hai bước, dừng đúng nơi. Cần phát triển quy trình chăm sóc, gia hạn, mua lại theo sự cho phép mới. |
 | Ghi nhận, báo cáo và tối ưu · WF-17/18/19 | figure_snapshots, weekly_report, period_report, optimization_questions | Đối soát trùng, dữ kiện thiếu và điều chỉnh muộn. So sánh theo nguồn và nhóm khách khi có quyền. Chưa suy ra ROI hoặc dự báo từ một tập thử. |
 | Tư vấn và tiếp nhận · WF-20 | business_intake, campaign_operations_crm, campaign_role_desk, campaign-role-desk.js | MS146 trả lại lý do cho điều phối. MS149 xếp hàng chờ theo lần giao hiện hành và cảnh báo quyền. Còn thiếu chính sách lịch và hạn theo cấu hình. Cần tách báo giá cho người mua khỏi báo giá dịch vụ của agency. |
-| Phản hồi, hỗ trợ, vận hành · WF-21/22/23/24 | delivery, change_points, revision_rounds, support_desk, weekly_handover, billing_callbacks | WF-22 cần chặn khôi phục thiếu lịch sử quyền sau mốc sao lưu. Xử lý khiếu nại, hỗ trợ sau bán và gia hạn phải tách khỏi quyết định liên hệ tiếp thị. |
+| Phản hồi, hỗ trợ, vận hành · WF-21/22/23/24 | delivery, change_points, revision_rounds, support_desk, weekly_handover, billing_callbacks | WF-22 MS151 kiểm trường hợp thiếu lịch sử thu hồi sau mốc sao lưu bằng dữ liệu tổng hợp. Phục hồi thật vẫn BLOCKED theo [R71-01](evaluation/bounded-operations/RESTORE.md#ms151). Xử lý khiếu nại, hỗ trợ sau bán và gia hạn phải tách khỏi quyết định liên hệ tiếp thị. |
 
 ### Hợp đồng giữa hai phòng
 
