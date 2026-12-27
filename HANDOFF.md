@@ -2,6 +2,12 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS152 · Dừng và chạy tiếp khi đang ghi thu hồi · 27/12/2026
+
+Tại gốc dự án với môi trường đã xác minh, chạy `python -m scripts.restore_rehearsal`. Lệnh tự tạo vùng SQLite tạm, thử dừng tiến trình con trước và sau ba lần ghi rồi dọn vùng tạm khi kết thúc. Chỉ chạy dữ liệu dựng sẵn. Không nhận đường dẫn sao lưu hoặc kết nối DB ứng dụng.
+
+Đọc `replay` để biết kết quả sáu ca và `restore` để biết trạng thái khôi phục. `VERIFIED` và mã thoát 0 xác nhận chỉ phần diễn tập. `restore` vẫn là `BLOCKED`. Mã 1 báo diễn tập bị chặn. Giữ riêng JSON, mã thoát và SHA. Chỉ ghi lý do an toàn lên phiếu. Xem [đối chiếu trạng thái và giới hạn](docs/evaluation/bounded-operations/RESTORE.md#ms152). Giữ bản kiểm phạm vi MS151 và chặn khôi phục nếu lùi công cụ mới.
+
 ## MS151 · Diễn tập kiểm tra quyền trước phục hồi · 27/12/2026
 
 Tại gốc repo với Python đã xác minh, chạy `python scripts/restore_authority.py`. Thêm `--evidence` để in các bộ dữ liệu tổng hợp kèm mã băm và kết quả đối chiếu. Lệnh chỉ dùng các tình huống dựng sẵn, không đọc DB hoặc nhận bản sao thật. Mã thoát 0 chỉ xác nhận đã chạy xong. Đọc `restore` trên từng dòng kết quả, luôn là `BLOCKED`.

@@ -12,7 +12,7 @@
 | HEAD của `main` | Đọc `git rev-parse HEAD` và nhật ký A, mã nguồn gần nhất ở biên nhận. Không dùng SHA nền làm HEAD hiện hành. |
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-13 · IN_PROGRESS. WF-22 có diễn tập ngoại tuyến. Ma trận V1 có 20 đủ liên kết và 4 một phần (WF-01/02/06/11). |
-| Việc kế | AD-13 · WF-06. Kiểm hai brief trùng tên ở hai run khác nhau của kế hoạch chiến dịch. Giữ đúng đầu vào và người nhận khi chạy lại. |
+| Việc kế | AD-13 · WF-22 kiểm gián đoạn theo yêu cầu chủ dự án. Sau đó WF-06. Kiểm hai brief trùng tên ở hai run khác nhau của kế hoạch chiến dịch. Giữ đúng đầu vào và người nhận khi chạy lại. |
 | Lượt trước | MS151 · e6886760a8 · AD-13 WF-22. Phục hồi thật vẫn BLOCKED. Xem lưu trữ A–D. Phiên chủ dự án, không tăng bộ đếm lịch. |
 | Phụ thuộc | Đọc app/campaign_operations.py, tests/campaign_planner_fixtures.py và campaign_planner_journey.py. Dùng prepare_inputs với cùng tiêu đề Strategy và Landing. Kiểm đảo thứ tự, phát lại, đúng brief_id, manifest, run, queue_receipt, người nhận và hạn. PostgreSQL dùng pool thử, SQLite xem test_channel_editions.py. Không gọi mô hình hoặc đăng thật. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
@@ -194,7 +194,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 | AD-13 / WF-01 | Dữ liệu và RevOps | MS148 67b0815823 tích hợp local | Chưa ghép khi thiếu bằng chứng. Giữ dấu rút khi lùi. |
 | P06 / SLA | Sales và QA | MS149 5dee1baccb tích hợp local | Tách thời gian từ giao đầu với lần giao hiện tại, chờ chính sách lịch và hạn. |
 | WF-07 | Marketing và QA | MS150 7e937451de tích hợp local | Đã kiểm sửa, duyệt lại, cổng khách và bàn giao Sales thử. |
-| WF-22 | Nền tảng, Knowledge và QA | MS151 e6886760a8 tích hợp local | Chỉ diễn tập. Thiếu nguồn độc lập, cách ly thật và duyệt mở lại. |
+| WF-22 | Nền tảng, Knowledge và QA | MS152 đang kiểm gián đoạn sau MS151 | Chỉ diễn tập. Thiếu nguồn độc lập, cách ly thật và duyệt mở lại. |
 | WF-06 | Marketing và QA | Kế tiếp | Hai brief cùng tên khác run phải giao đúng bản. |
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
@@ -223,13 +223,11 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-[Phiếu MS150](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms150) giữ nguyên. **MS151 · AD-13 WF-22 · 27/12/2026**, main `a3ae3b27758054ee2bdeb527d4350debea38d6c4`. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố, DBA và Knowledge cần phát hiện lịch sử quyền thiếu trước khi Marketing hay Sales dùng bản sao cũ.
+[Phiếu MS151](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms151) giữ nguyên. **MS152 · AD-13 WF-22 · 27/12/2026**, main `0a1ce3a89d99a9ffdff24a82adc711495777bae2`. Chủ dự án tiếp tục ưu tiên WF-22, giữ WF-06 kế tiếp. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố, Knowledge và DBA cần chứng minh gián đoạn không bỏ sót thu hồi hoặc đếm lại biên nhận.
 
-1. Điều phối giữ khóa, ghi và tích hợp. clock149 rà quyền, qa149 rà kiểm thử hai nền, ux149 rà sự cố và ma trận. Ba nhóm chỉ đọc và phản biện. Sau kiểm nền, thêm tests/test_restore_authority.py rồi scripts/restore_authority.py, ma trận và hướng dẫn, sổ và lưu trữ. Không đổi runtime, schema, quyền, nguồn đóng băng, lịch hoặc ngân sách. Không gọi mô hình, mua dịch vụ hay phục hồi thật.
-2. Đầu vào tổng hợp theo RESTORE-AUTHORITY, đối chiếu danh sách phạm vi, mốc, chuỗi và bằng chứng khi khóa ghi. Đầu ra nội bộ có lý do giữ cách ly. Thử thiếu nguồn, mất phạm vi, không xác nhận rỗng, đứt chuỗi và thu hồi muộn. Đối chứng đủ vẫn không mở quyền. Dừng nếu cần nguồn thật hoặc phê duyệt mới.
-3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge và Support. Sàn mặc định thêm nhánh bỏ qua PG cho kiểm tra mới, chạy riêng tại lab. Kiểm §5, ma trận, lưu evidence/AD-13/MS151. Chỉ nâng ma trận theo hai vế thực chứng. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ chặn phục hồi và bằng chứng.
-
-**Kết quả MS151** · e6886760a8 · Đủ hai vế WF-22 trong lab. Tám mẫu phân biệt thiếu lịch sử với im lặng có xác nhận. Trên cả hai nền kiểm phiếu sự cố và quyền hiện hành khi mất nguồn hoặc ủy quyền. Thách thức phản biện là bỏ một chiến dịch im lặng, đổi mốc sau khi kiểm hoặc cho hai chiến dịch dùng chung nguồn báo khác nhau. Phải chặn cả đích. Chưa phục hồi thật.
+1. Điều phối giữ khóa, ghi và tích hợp. clock149 rà ràng buộc quyền, qa149 kiểm ca lỗi, ux149 rà vận hành. Ba nhóm chỉ đọc và phản biện. Sau sàn thêm tests/test_restore_rehearsal.py và scripts/restore_rehearsal.py, nối kiểm API trong test_restore_authority, cập nhật ma trận, bàn giao và sổ. Không đổi runtime, schema ứng dụng, quyền, nguồn đóng băng, lịch hoặc ngân sách. Không gọi mô hình, mua dịch vụ hay phục hồi thật.
+2. Dùng kiểm định MS151 trên mẫu tổng hợp, SQLite tạm riêng. Thử dừng tiến trình trước và sau commit, tiếp tục từ biên nhận đã kiểm. So kết quả với lượt liền mạch. Sai chuỗi, mốc, nguồn hoặc điểm dừng phải giữ chặn. Dừng nếu cần quyền hay dữ liệu thật.
+3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge, kiểm §5 và ma trận, lưu evidence/AD-13/MS152. Không tăng độ phủ 20/24 do bổ sung cùng workflow. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

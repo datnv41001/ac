@@ -8,6 +8,7 @@ from test_knowledge_authorize_identifier_scope import campaign_target
 
 from app.knowledge_store import digest
 from scripts.restore_authority import check, checksum, drill, example
+from scripts.restore_rehearsal import Blocked, advance, begin
 
 
 def blocked(case, reason):
@@ -154,7 +155,7 @@ def test_operator_drill_reports_no_verified_isolation_or_reopening():
     assert all(row["restore"] == "BLOCKED" and row["synthetic"] and not row["isolation_verified"] for row in reports.values())
 
 
-def test_restore_cannot_reuse_authority_after_source_withdrawal(api):
+def test_restore_cannot_reuse_authority_after_source_withdrawal(api, tmp_path):
     owner, path, source, claim, _ = bundle(api)
     target = campaign_target(api, owner, path)
     outsider = account(api, "OtherAgency")
@@ -169,7 +170,10 @@ def test_restore_cannot_reuse_authority_after_source_withdrawal(api):
 
     tenant, client, brand = path.split("/")[3:8:2]
     scope = dict(tenant=tenant, client=client, brand=brand, campaign=target["campaign_id"])
-    case = example(scope=scope, backup_digest=snap["digest"], source_id=source["id"])
+    inputs = dict(scope=scope, backup_digest=snap["digest"], source_id=source["id"])
+    quiet = example(quiet=True, **inputs)
+    checkpoint = tmp_path / "paused.sqlite"
+    paused = begin(checkpoint, quiet)
     before = accepted(api.get(path + "/revisions/" + source["id"], headers=owner["headers"]))
     assert (before["state"], before["sequence"]) == ("approved", 1)
     revoked = accepted(call(
@@ -181,6 +185,15 @@ def test_restore_cannot_reuse_authority_after_source_withdrawal(api):
     history = accepted(api.get(path + "/revisions/" + source["id"] + "/events", headers=owner["headers"]))
     assert [(row["sequence"], row["state"]) for row in history] == [(1, "approved"), (2, "withdrawn")]
     # Model only this withdrawal. Neither API response is an independent writer.
+    case = example(**inputs)
+    with pytest.raises(Blocked, match="CUTOVER_CHANGED"):
+        advance(checkpoint, quiet | {"reread": case["proof"]}, paused)
+    with pytest.raises(Blocked, match="BINDING"):
+        advance(checkpoint, case, paused)
+    # A fresh drill for the new manifest, never a change of the old checkpoint.
+    separate = tmp_path / "withdrawal.sqlite"
+    applied = advance(separate, case, begin(separate, case))
+    assert applied.receipts == (case["events"][0]["receipt"],)
     event = case["events"][0]
     assert event["object_id"] == revoked["id"] == source["id"]
     assert revoked["digest"] == before["digest"] == source["digest"]

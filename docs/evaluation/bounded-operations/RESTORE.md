@@ -41,3 +41,22 @@ Bằng chứng lịch sử #71 khôi phục được 34 bảng, 8 guide và auth
 Mẫu giới hạn ở các quyết định đang có hiệu lực lúc sao lưu. Mỗi phạm vi có luồng riêng, epoch và mốc đầu riêng. `sequence` là thứ tự quyết định trên một phiên bản, `position` là thứ tự trong luồng mẫu. Mỗi sự kiện rút quyền kết thúc hiệu lực trên đúng đối tượng, không mô phỏng cấp lại. Biên nhận ràng buộc nội dung sự kiện. Mã chuỗi bắt đầu từ mã snapshot cùng điểm đầu phạm vi, sau đó gắn lần lượt từng biên nhận duy nhất. Phát lại cùng ID và nội dung chỉ tính một lần. Xung đột, sai luồng, sai phiên bản hoặc thay đổi bằng chứng khi đọc lại đều giữ chặn. Khi kiểm không trọn vẹn, bỏ toàn bộ kết quả áp dụng tạm. Chỉ số `affected.index` bắt đầu từ 0 theo `snapshot.points`.
 
 `isolation_required=true` và `isolation_verified=false` ở cả tám trường hợp. Chưa có nguồn độc lập đã xác thực, khóa ghi thật, replay bền vững qua sự cố, đối soát chi phí, kiểm dispatch/consume trên đích phục hồi hay chữ ký mở lại. Không lấy số thứ tự từng phiên bản trong API làm journal toàn cục. [Kiểm thử](../../../tests/test_restore_authority.py) dùng đối chứng API đang sống. [Hợp đồng đầy đủ](mailbox-b/RESTORE-AUTHORITY.md) vẫn cần chủ Knowledge và DBA quyết định.
+
+<a id="ms152"></a>
+## MS152 · Kiểm gián đoạn ghi thu hồi
+
+Chạy `python -m scripts.restore_rehearsal` từ gốc repo. Lệnh chỉ dùng mẫu MS151, không nhập tệp, không đọc dữ liệu khách hàng, không khởi động bộ phát lệnh. `restore=BLOCKED`, `isolation_required=true` và `isolation_verified=false` luôn giữ nguyên. Kết quả kiểm phạm vi MS151 vẫn xem bằng `python scripts/restore_authority.py --evidence`.
+
+Một lần thử giữ tiến trình cha sống để nhớ mốc đã xác nhận. Tiến trình con được phép ghi đúng một sự kiện trong vùng tạm. Trạng thái nguồn hoặc ủy quyền, biên nhận và vị trí đã áp dụng nằm trong cùng giao dịch SQLite. Chỉ một tiến trình ghi được bắt đầu giao dịch ghi tại một thời điểm. Chạy tiếp từ kết nối mới phải xác minh lại toàn bộ chứng cứ MS151, so `binding` gồm phiên bản quy ước, snapshot và manifest, kiểm biên nhận theo thứ tự và dựng lại trạng thái từng đối tượng để đối chiếu. Khi gặp yêu cầu lặp, chỉ nhận lại kết quả đã ghi nếu khớp đầy đủ và đúng một bước chưa được xác nhận.
+
+| Dừng tiến trình con | Số biên nhận khi mở lại trước commit | Số biên nhận khi mở lại sau commit |
+|---|---:|---:|
+| Thu hồi nguồn thứ nhất | 0 | 1 |
+| Thu hồi ủy quyền | 1 | 2 |
+| Thu hồi nguồn thứ hai | 2 | 3 |
+
+Mỗi lần mở lại, gửi lặp toàn bộ sự kiện. Đối chiếu `interruptions[].on_reopen` với bảng. Sau khi chạy tiếp, mỗi danh sách `receipts` phải đúng ba biên nhận như `reference`. `decisions` là trạng thái đối chứng đã xác minh. Phạm vi 0 có ba quyết định đã rút, phạm vi 1 có một nguồn riêng không đổi. Trạng thái chưa rút trong mẫu không cấp quyền dùng nguồn.
+
+`replay=VERIFIED` xác nhận sáu phép thử cục bộ. Nếu `replay=BLOCKED`, lưu mã lý do và giữ cách ly. `CHECKPOINT` hoặc `PROJECTION` yêu cầu đối chiếu biên nhận và quyết định. `BINDING` hoặc `CUTOVER_CHANGED` yêu cầu kiểm lại lịch sử và mốc chốt, không ghép với mốc cũ. `STORAGE` cần kiểm nơi lưu. Không tạo lại dữ liệu đã mất rồi coi là chạy tiếp. Giữ SHA, mã thoát và JSON riêng, không sao chép biên nhận lên phiếu khách hàng.
+
+Không thử mất điện, mất cả tiến trình cha, hỏng thiết bị, phục hồi PostgreSQL, chi phí thực hay chữ ký độc lập. Vùng tạm không phải kho checkpoint vận hành lâu dài. Trong kiểm thử API, nếu nguồn bị thu hồi giữa hai lần kiểm thì mốc cũ bị từ chối. Cả hai nền dùng writer đang sống, không có khôi phục thật. [Điều kiện để mở lại](mailbox-b/RESTORE-AUTHORITY.md) vẫn giữ nguyên.

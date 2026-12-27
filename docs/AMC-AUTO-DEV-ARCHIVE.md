@@ -2237,3 +2237,13 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 4. Mở rộng kiểm tra đã giao cho browser_seo_qualifiers trong cùng phiên. Sau khi cả hai nền qua cổng, đối chiếu SEO từ bản khách nhận với HTML và thông tin hiển thị, gửi phiếu tổng hợp có đồng ý, kiểm Marketing giao đúng người, Sales nhận và Marketing đọc lại phản hồi. Chỉ thêm phép thử trình duyệt chạy riêng ngoài sàn mặc định, không gọi hệ ngoài.
 
 **Kết quả MS150** · 7e937451de · Đủ hai vế WF-07 trong lab, L3. Chỉ báo duyệt độc lập và đề xuất có ngữ cảnh. Kiểm nhận qua cổng khách trên hai nền, HTML và Sales trên SQLite. Thách thức phản biện là bỏ điều kiện riêng ở SEO, thử lại chữ ký cũ và thử thay nháp đã sửa. Phải bị chặn. Chưa có lịch đăng thật. WF-01 vẫn thiếu định danh độc lập. WF-22 cần kiểm trước khi có thể phục hồi an toàn.
+
+## Phiếu MS151
+
+[Phiếu MS150](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms150) giữ nguyên. **MS151 · AD-13 WF-22 · 27/12/2026**, main `a3ae3b27758054ee2bdeb527d4350debea38d6c4`. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố, DBA và Knowledge cần phát hiện lịch sử quyền thiếu trước khi Marketing hay Sales dùng bản sao cũ.
+
+1. Điều phối giữ khóa, ghi và tích hợp. clock149 rà quyền, qa149 rà kiểm thử hai nền, ux149 rà sự cố và ma trận. Ba nhóm chỉ đọc và phản biện. Sau kiểm nền, thêm tests/test_restore_authority.py rồi scripts/restore_authority.py, ma trận và hướng dẫn, sổ và lưu trữ. Không đổi runtime, schema, quyền, nguồn đóng băng, lịch hoặc ngân sách. Không gọi mô hình, mua dịch vụ hay phục hồi thật.
+2. Đầu vào tổng hợp theo RESTORE-AUTHORITY, đối chiếu danh sách phạm vi, mốc, chuỗi và bằng chứng khi khóa ghi. Đầu ra nội bộ có lý do giữ cách ly. Thử thiếu nguồn, mất phạm vi, không xác nhận rỗng, đứt chuỗi và thu hồi muộn. Đối chứng đủ vẫn không mở quyền. Dừng nếu cần nguồn thật hoặc phê duyệt mới.
+3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge và Support. Sàn mặc định thêm nhánh bỏ qua PG cho kiểm tra mới, chạy riêng tại lab. Kiểm §5, ma trận, lưu evidence/AD-13/MS151. Chỉ nâng ma trận theo hai vế thực chứng. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ chặn phục hồi và bằng chứng.
+
+**Kết quả MS151** · e6886760a8 · Đủ hai vế WF-22 trong lab. Tám mẫu phân biệt thiếu lịch sử với im lặng có xác nhận. Trên cả hai nền kiểm phiếu sự cố và quyền hiện hành khi mất nguồn hoặc ủy quyền. Thách thức phản biện là bỏ một chiến dịch im lặng, đổi mốc sau khi kiểm hoặc cho hai chiến dịch dùng chung nguồn báo khác nhau. Phải chặn cả đích. Chưa phục hồi thật.

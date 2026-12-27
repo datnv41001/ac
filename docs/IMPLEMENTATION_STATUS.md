@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS152 · WF-22 ngày 27/12/2026.** [Diễn tập dừng và chạy tiếp](evaluation/bounded-operations/RESTORE.md#ms152) kiểm vị trí, biên nhận và trạng thái từng quyết định sau khi tiến trình con dừng. Dùng SQLite tạm. Kiểm riêng quyền qua API trên SQLite và PostgreSQL. Không thay quyền, migration hoặc runtime. R71-01 vẫn mở.
+
 **MS151 · WF-22 ngày 27/12/2026.** [Diễn tập ngoại tuyến](evaluation/bounded-operations/RESTORE.md#ms151) phát hiện thiếu phạm vi hoặc đứt chuỗi sau sao lưu. Trong lab, kiểm thử đưa mã lỗi lên phiếu sự cố, kiểm người phụ trách, điều kiện đóng và từ chối sử dụng quyền cũ trên writer đang sống. Không có kết nối tự động từ công cụ đến Support Desk. Trạng thái phục hồi thật vẫn BLOCKED. [Hướng dẫn](../HANDOFF.md).
 
 **MS150 · WF-07 ngày 27/12/2026.** Studio hiển thị các trường bắt buộc sửa theo từng phần. Nếu mô tả SEO chỉ có một tuyên bố thiếu điều kiện, thay bằng đúng nguồn có thể trùng lợi ích. Trong trường hợp đó, gợi ý ghép thêm mô tả theo brief trên dòng riêng. Giữ nguyên kiểm tra chống lặp, phiên bản, quyền và nguồn. Người viết quyết định có dùng gợi ý. Kiểm `tests/test_seo_qualifiers.py` trên SQLite và PostgreSQL, `tests/browser_seo_qualifiers.py` trên Chromium. Phạm vi [ma trận WF-07](AMC-WORKFLOW-MATRIX.md) bao gồm bản khách nhận trong lab, không xác nhận đăng thật hoặc tự động kiểm mọi cách diễn đạt. Xem [cách dùng](../HANDOFF.md).
