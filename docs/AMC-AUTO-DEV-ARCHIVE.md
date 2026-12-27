@@ -2251,3 +2251,13 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge và Support. Sàn mặc định thêm nhánh bỏ qua PG cho kiểm tra mới, chạy riêng tại lab. Kiểm §5, ma trận, lưu evidence/AD-13/MS151. Chỉ nâng ma trận theo hai vế thực chứng. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ chặn phục hồi và bằng chứng.
 
 **Kết quả MS151** · e6886760a8 · Đủ hai vế WF-22 trong lab. Tám mẫu phân biệt thiếu lịch sử với im lặng có xác nhận. Trên cả hai nền kiểm phiếu sự cố và quyền hiện hành khi mất nguồn hoặc ủy quyền. Thách thức phản biện là bỏ một chiến dịch im lặng, đổi mốc sau khi kiểm hoặc cho hai chiến dịch dùng chung nguồn báo khác nhau. Phải chặn cả đích. Chưa phục hồi thật.
+
+## Phiếu MS152
+
+[Phiếu MS151](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms151) giữ nguyên. **MS152 · AD-13 WF-22 · 27/12/2026**, main `0a1ce3a89d99a9ffdff24a82adc711495777bae2`. Chủ dự án tiếp tục ưu tiên WF-22, giữ WF-06 kế tiếp. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố, Knowledge và DBA cần chứng minh gián đoạn không bỏ sót thu hồi hoặc đếm lại biên nhận.
+
+1. Điều phối giữ khóa, ghi và tích hợp. clock149 rà ràng buộc quyền, qa149 kiểm ca lỗi, ux149 rà vận hành. Ba nhóm chỉ đọc và phản biện. Sau sàn thêm tests/test_restore_rehearsal.py và scripts/restore_rehearsal.py, nối kiểm API trong test_restore_authority, cập nhật ma trận, bàn giao và sổ. Không đổi runtime, schema ứng dụng, quyền, nguồn đóng băng, lịch hoặc ngân sách. Không gọi mô hình, mua dịch vụ hay phục hồi thật.
+2. Dùng kiểm định MS151 trên mẫu tổng hợp, SQLite tạm riêng. Thử dừng tiến trình trước và sau commit, tiếp tục từ biên nhận đã kiểm. So kết quả với lượt liền mạch. Sai chuỗi, mốc, nguồn hoặc điểm dừng phải giữ chặn. Dừng nếu cần quyền hay dữ liệu thật.
+3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge, kiểm §5 và ma trận, lưu evidence/AD-13/MS152. Không tăng độ phủ 20/24 do bổ sung cùng workflow. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
+
+**Kết quả MS152** · 38f0fc6316 · Sáu điểm dừng trong SQLite tạm. Xác minh đủ biên nhận và quyết định từng phạm vi. API còn sống trên hai nền từ chối lệnh sau thu hồi. Thách thức phản biện là bỏ hoặc sửa một biên nhận, đảo trạng thái quyết định trong chiến dịch im lặng, đổi nguồn hoặc gửi lại đồng thời. Không được tự mở quyền, bỏ qua khoảng trống hoặc ghi trùng. Giữ WF-06 kế tiếp, R71-01 mở.

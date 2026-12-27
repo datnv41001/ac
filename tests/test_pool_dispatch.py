@@ -296,3 +296,88 @@ def test_two_late_invoices_for_one_run_commit_independent_deltas(one_run):
         right.result()
     assert exposure(lab) == (400, 400)
     assert lab.balance_x() == (0, 400)
+
+
+def test_recovery_costs_match_real_pool_rows_after_timeout_refund_and_rate_change(one_run):
+    """Live synthetic pool control. The recovery checker itself cannot dispatch, bill or restore."""
+    from dataclasses import replace
+
+    from scripts.restore_authority import example
+    from scripts.restore_costs import audit, inventory_digest
+    from scripts.restore_rehearsal import expected_point
+
+    lab = one_run
+    run = lab.runs[0]
+    first = sent_timeout(lab)
+    assert exposure(lab) == (700, 700)
+    original = lab.config
+    lab.config = replace(original, input_rate=1_000_001, output_rate=2_000_000)
+    assert lab.dispatch(reserve=200)
+    worker, second = next((w, j) for w in lab.workers if (j := w.take()))
+    assert first["run"] == second["run"] == run
+    assert worker.complete(second)  # Synthetic 90 input tokens, 36 output tokens.
+    lab.config = original  # The reset rates must not be applied to the earlier reservation.
+    assert lab.consume()
+    assert exposure(lab) == (863, 863)
+    tenant, client, brand, campaign = lab.owner.execute(
+        "SELECT tenant_id, client_id, brand_id, campaign_id FROM workforce_runs WHERE id=%s", (run,)
+    ).fetchone()
+    scope = dict(tenant=tenant, client=client, brand=brand, campaign=campaign)
+    case = example(scope=scope)
+    binding = expected_point(case).binding
+    invoices = []
+    months = {str(i): m.isoformat() for i, m in lab.owner.execute(
+        "SELECT id,month FROM amc_ops.attempts WHERE run=%s", (run,)
+    ).fetchall()}
+    usage = dict(inputs=90, outputs=36, input_rate=1_000_001, output_rate=2_000_000)
+    expected = [
+        dict(tenant=tenant, run=run, attempt=str(job["id"]), month=months[str(job["id"])], reserved=amount,
+             sent=True, closed=True, usage=measured, receipts=receipts)
+        for job, amount, measured, receipts in [(first, 700, None, invoices), (second, 200, usage, [])]
+    ]
+
+    def inspect():
+        inventory = inventory_digest(binding, [dict(run=run, scope=scope)], expected)
+        with lab.owner.transaction():
+            lab.owner.execute("SET TRANSACTION ISOLATION LEVEL REPEATABLE READ, READ ONLY")
+            balance, derived = exposure(lab)
+            assert balance == derived
+            attempts = []
+            for job in (first, second):
+                month, status, reserved, inputs, outputs, ir, output_rate = lab.owner.execute(
+                    """SELECT month,status,reserved,input_tokens,output_tokens,input_rate,output_rate
+                       FROM amc_ops.attempts WHERE id=%s AND run=%s AND tenant=%s""",
+                    (job["id"], run, tenant),
+                ).fetchone()
+                assert status == "closed"
+                measured = None if inputs is outputs is None else dict(inputs=inputs, outputs=outputs, input_rate=ir, output_rate=output_rate)
+                assert measured == (None if job is first else usage)
+                attempts.append(dict(tenant=tenant, run=run, attempt=str(job["id"]), month=month.isoformat(),
+                                     reserved=reserved, sent=True, closed=True, usage=measured, receipts=invoices if job is first else []))
+            records = lab.owner.execute(
+                """SELECT l.tenant,a.run,l.id,l.month,l.event,l.held,l.spent,l.receipt,l.absolute_cost
+                   FROM amc_ops.ledger l JOIN amc_ops.attempts a USING(id) WHERE a.run=%s ORDER BY l.seq""", (run,)
+            ).fetchall()
+        ledger = [dict(tenant=t, run=r, attempt=str(i), month=m.isoformat(), event=e, held=h, spent=s, ref=ref, absolute=cost)
+                  for t, r, i, m, e, h, s, ref, cost in records]
+        result = audit(case=case, binding=binding, inventory=inventory, runs=[dict(run=run, scope=scope, exposure=balance)], attempts=attempts, ledger=ledger)
+        assert result["restore"] == "BLOCKED" and not result["isolation_verified"]
+        return result
+
+    pending = inspect()
+    assert (pending["costs"], pending["held"], pending["spent"]) == ("PENDING", 700, 163)
+    lab.bill(first, 350, "late")
+    invoices.append(dict(amount=350, ref="late"))
+    paid = inspect()
+    assert (paid["costs"], paid["held"], paid["spent"]) == ("MATCHED", 0, 513)
+    assert lab.receipt(first, 400, "late").status_code == 409
+    assert lab.receipt(second, 350, "late").status_code == 409
+    assert inspect() == paid
+    lab.bill(first, 0, "refund")
+    invoices.append(dict(amount=0, ref="refund"))
+    refunded = inspect()
+    assert (refunded["spent"], refunded["rows"]) == (163, 5)
+    lab.bill(first, 350, "late")
+    invoices.append(dict(amount=350, ref="late"))
+    assert inspect() == refunded
+    assert lab.balance_x() == (0, 163)

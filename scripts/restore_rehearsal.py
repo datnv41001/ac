@@ -26,7 +26,7 @@ class Point:
     receipts: tuple[str, ...]
 
 
-def _expected(case):
+def expected_point(case):
     report = check(**case)
     if report["reason"] not in ("WITHDRAWN", "PROVEN_SILENCE"):
         raise Blocked(report["reason"])
@@ -52,7 +52,7 @@ def _open(path):
 
 
 def begin(path, case):
-    expected = _expected(case)
+    expected = expected_point(case)
     try:
         with path.open("xb"):
             pass
@@ -93,7 +93,7 @@ def _read(db, case, expected, confirmed):
 
 def advance(path, case, confirmed, *, observe_only=False, boundary=None):
     """Return a recovered acknowledgement or perform one step. Recheck even at EOF."""
-    expected = _expected(case)
+    expected = expected_point(case)
     if confirmed.binding != expected.binding:
         raise Blocked("BINDING")
     if confirmed.receipts != expected.receipts[:len(confirmed.receipts)]:
@@ -142,7 +142,7 @@ def _interrupt(path, case, confirmed, side):
 
 
 def _finish(path, case, point):
-    total = len(_expected(case).receipts)
+    total = len(expected_point(case).receipts)
     for _ in range(total - len(point.receipts)):
         point = advance(path, case, point)
     return advance(path, case, point, observe_only=True)
@@ -182,7 +182,7 @@ def rehearse():
             case = example()
             path = Path(folder) / "control.sqlite"
             reference = _finish(path, case, begin(path, case))
-            if reference != _expected(case) or len(reference.receipts) != 3:
+            if reference != expected_point(case) or len(reference.receipts) != 3:
                 raise Blocked("CONTROL")
             trials = [
                 _trial(Path(folder) / f"{n}-{side}.sqlite", case, n, side, reference)

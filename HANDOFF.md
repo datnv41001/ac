@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS153 · Kiểm chi phí trước phục hồi · 27/12/2026
+
+Chạy `python -m scripts.restore_costs` tại gốc dự án trong môi trường đã xác minh. Bảy mẫu dựng sẵn không kết nối DB, gửi yêu cầu hoặc ghi tiền. Mã 0 chỉ báo đã in kết quả. Đọc `costs` và `restore` riêng.
+
+- `PENDING` giữ nguyên khoản chờ xác minh. `MATCHED` xác nhận các dòng sổ khớp với tập bằng chứng đã ghim. Không tự giải phóng ngân sách.
+- `BLOCKED` trong `costs` yêu cầu đối chiếu lại nguyên nhân. Chỉ đưa mã lý do lên phiếu. Giữ riêng biên nhận và số liệu.
+- `restore` luôn bị chặn. Cần phê duyệt độc lập. Xem [hướng dẫn đọc kết quả](docs/evaluation/bounded-operations/RESTORE.md#ms153). Nếu lùi, hoàn nguyên công cụ, liên kết, kiểm thử và tên hàm dùng chung cùng nhau, giữ MS151–152 và bằng chứng.
+
 ## MS152 · Dừng và chạy tiếp khi đang ghi thu hồi · 27/12/2026
 
 Tại gốc dự án với môi trường đã xác minh, chạy `python -m scripts.restore_rehearsal`. Lệnh tự tạo vùng SQLite tạm, thử dừng tiến trình con trước và sau ba lần ghi rồi dọn vùng tạm khi kết thúc. Chỉ chạy dữ liệu dựng sẵn. Không nhận đường dẫn sao lưu hoặc kết nối DB ứng dụng.

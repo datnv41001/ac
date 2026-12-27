@@ -180,8 +180,10 @@ READ_LINKS = {
         "restore_authority::restore_cannot_reuse_authority_after_source_withdrawal "
         "restore_rehearsal::process_loss_at_every_commit_boundary_matches_uninterrupted_replay "
         "restore_rehearsal::resume_rechecks_the_entire_history_before_progress "
+        "restore_costs::zero_net_attempt_or_refund_cannot_disappear_even_if_totals_match "
+        "restore_costs::receipt_replay_after_refund_does_not_resurrect_spend "
         "knowledge_permissions::second_qualified_approver support_desk::only_this_tenant_and_this_client_see_or_change_an_incident",
-        "", "Diễn tập ngoại tuyến với lịch sử tổng hợp và ngắt tiến trình con trên SQLite tạm. API kiểm writer còn sống. Phục hồi thật vẫn BLOCKED, thiếu nguồn độc lập, xác minh cách ly và chốt ghi. Cảnh báo ngoài và hậu kiểm còn mở."),
+        "", "Diễn tập ngoại tuyến với lịch sử tổng hợp và ngắt tiến trình con trên SQLite tạm. Đối chiếu chi phí trên dữ liệu tổng hợp. API kiểm writer còn sống. Phục hồi thật vẫn BLOCKED, thiếu nguồn độc lập, xác minh cách ly và chốt ghi. Cảnh báo ngoài và hậu kiểm còn mở."),
     "WF-23": link(
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts",
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts weekly_handover::the_receiver_the_day_and_the_week_are_checked "

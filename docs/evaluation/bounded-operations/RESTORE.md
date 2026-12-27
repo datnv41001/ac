@@ -60,3 +60,24 @@ Mỗi lần mở lại, gửi lặp toàn bộ sự kiện. Đối chiếu `inte
 `replay=VERIFIED` xác nhận sáu phép thử cục bộ. Nếu `replay=BLOCKED`, lưu mã lý do và giữ cách ly. `CHECKPOINT` hoặc `PROJECTION` yêu cầu đối chiếu biên nhận và quyết định. `BINDING` hoặc `CUTOVER_CHANGED` yêu cầu kiểm lại lịch sử và mốc chốt, không ghép với mốc cũ. `STORAGE` cần kiểm nơi lưu. Không tạo lại dữ liệu đã mất rồi coi là chạy tiếp. Giữ SHA, mã thoát và JSON riêng, không sao chép biên nhận lên phiếu khách hàng.
 
 Không thử mất điện, mất cả tiến trình cha, hỏng thiết bị, phục hồi PostgreSQL, chi phí thực hay chữ ký độc lập. Vùng tạm không phải kho checkpoint vận hành lâu dài. Trong kiểm thử API, nếu nguồn bị thu hồi giữa hai lần kiểm thì mốc cũ bị từ chối. Cả hai nền dùng writer đang sống, không có khôi phục thật. [Điều kiện để mở lại](mailbox-b/RESTORE-AUTHORITY.md) vẫn giữ nguyên.
+
+<a id="ms153"></a>
+## MS153 · Kiểm khoản giữ, mức dùng và biên nhận
+
+Chạy `python -m scripts.restore_costs` tại gốc dự án. Công cụ chỉ đọc mẫu dựng sẵn, không truy cập tài khoản, không sửa sổ hoặc phát lệnh. Kết quả theo micro-USD, một phần triệu USD. Mã thoát 0 chỉ xác nhận đã xuất kết quả. `restore=BLOCKED` và `isolation_verified=false` kể cả khi số dư khớp.
+
+| Mẫu | Kỳ vọng | Người phụ trách cần lưu ý |
+|---|---|---|
+| unknown | PENDING | Chưa xác minh một lần đã gửi. Giữ 700. Lần khác ghi chi 31. |
+| refunded | MATCHED | Sau hóa đơn 350 và hoàn đủ, gửi lại hóa đơn cũ không làm chi phí tăng. Còn chi 31 của lần khác. |
+| duplicate_usage | LEDGER_MISMATCH | Mức dùng bị ghi hai lần. So từng dòng theo thứ tự gốc. |
+| conflict | RECEIPT_CONFLICT | Cùng mã trong cùng tenant phải trỏ cùng lần thực thi và số tiền. |
+| lost_hold | LEDGER_MISMATCH | Thiếu dòng tạm giữ. Không tự bù số dư. |
+| omitted | INVENTORY | Bỏ cả lần thực thi đã hoàn và các dòng đi kèm. Tổng tiền vẫn khớp nhưng sai kiểm kê. |
+| late | CUTOVER_CHANGED | Bằng chứng lúc chốt đã đổi. Lấy lại xác nhận của nguồn độc lập. |
+
+`binding` dùng cùng snapshot và manifest với MS152. Trước đối chiếu, ghim riêng danh sách run, phạm vi, lần thực thi, kỳ gốc, khoản giữ, tình trạng gửi và đóng, số dùng và biên nhận theo thứ tự. Chỉ bỏ lần gửi lại y hệt. So từng bút toán trong từng lần thực thi rồi so khoản giữ cộng chi của từng run. Không dùng tổng cả công ty để bù sai giữa các bên.
+
+Chỉ xét các lần đã đóng. Nếu chưa gửi, giải phóng đúng khoản giữ và từ chối ghi chi. Với yêu cầu đã gửi nhưng chưa xác minh, không suy ra mức dùng bằng 0. Khi có số token hợp lệ trong mẫu, nhân đơn giá đã ghim lúc đặt trước, cộng rồi làm tròn lên một lần. Với hóa đơn, số tiền là giá trị thay thế tuyệt đối, phần ghi sổ là chênh lệch. Hóa đơn có thể vượt khoản giữ. Chỉ mã mới được điều chỉnh chi phí. Không tự giải phóng ngân sách hoặc cấp lại quyền vì hóa đơn khớp.
+
+[Thử nghiệm PostgreSQL](../../../tests/test_pool_dispatch.py) tạo tình huống riêng trong lab rồi đọc số liệu cùng một snapshot giao dịch để kiểm. Phân biệt với [bảy mẫu ngoại tuyến](../../../tests/test_restore_costs.py). Dữ liệu chi phí và mã băm tổng hợp không chứng minh nguồn độc lập, thông tin xác thực, sang tháng thật hoặc toàn bộ sổ production. Chỉ kiểm mẫu token dương và xác nhận chưa có số liệu, không thay thế kiểm hạn mức token của gateway hay mô hình ghi nhận riêng của adapter cục bộ không token. [Hợp đồng mở quyền](mailbox-b/RESTORE-AUTHORITY.md) giữ nguyên.

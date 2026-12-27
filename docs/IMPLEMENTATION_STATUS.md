@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS153 · WF-22 ngày 27/12/2026.** [Đối chiếu chi phí](evaluation/bounded-operations/RESTORE.md#ms153) kiểm từng lần thực thi, kỳ gốc, đơn giá, biên nhận và tổng khoản giữ cộng chi. Có đối chứng trên sổ PostgreSQL thử nghiệm. Công cụ không ghi sổ, không xác minh nguồn độc lập hoặc mở quyền. R71-01 vẫn mở.
+
 **MS152 · WF-22 ngày 27/12/2026.** [Diễn tập dừng và chạy tiếp](evaluation/bounded-operations/RESTORE.md#ms152) kiểm vị trí, biên nhận và trạng thái từng quyết định sau khi tiến trình con dừng. Dùng SQLite tạm. Kiểm riêng quyền qua API trên SQLite và PostgreSQL. Không thay quyền, migration hoặc runtime. R71-01 vẫn mở.
 
 **MS151 · WF-22 ngày 27/12/2026.** [Diễn tập ngoại tuyến](evaluation/bounded-operations/RESTORE.md#ms151) phát hiện thiếu phạm vi hoặc đứt chuỗi sau sao lưu. Trong lab, kiểm thử đưa mã lỗi lên phiếu sự cố, kiểm người phụ trách, điều kiện đóng và từ chối sử dụng quyền cũ trên writer đang sống. Không có kết nối tự động từ công cụ đến Support Desk. Trạng thái phục hồi thật vẫn BLOCKED. [Hướng dẫn](../HANDOFF.md).
