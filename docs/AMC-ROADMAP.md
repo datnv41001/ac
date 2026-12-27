@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+Xem [bản đồ Marketing và Sales V2.0](#ms146) bổ sung ngày 27/12/2026. Các mốc bên dưới giữ nguyên căn cứ theo ngày ghi.
+
 Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.
 
 ## Nhánh làm việc và các mốc đã gộp
@@ -144,3 +146,63 @@ Các pha dưới đây là lộ trình chính thức của sản phẩm. Thứ t
 ## Bảo toàn tri thức ở mỗi lần giao
 
 Ghi **đã làm / đang làm / bước kế / chủ quyết định / điều kiện dừng**, SHA/tree, liên kết test hoặc output, điều chưa đo và chi phí thực nếu có. Trước khi công bố, rà diff, thông tin riêng và triggers CI/preview. Bằng chứng kín chỉ ghi digest, mô tả phạm vi và kênh tiếp nhận được phép. Khi có công nghệ mới, lưu ngày/phiên bản, license, nhu cầu, baseline đối chứng, lợi ích đo được, chi phí/rủi ro và đường quay lại. Một thay đổi có ích đi vào đúng module, tài liệu và quy trình đang có. [Quản trị tri thức](KNOWLEDGE_MAP.md) · [Tái sử dụng nguồn mở](GITHUB_RESEARCH_AND_REUSE.md)
+
+<a id="ms146"></a>
+
+## Marketing và Sales cùng xử lý một nhu cầu · đề xuất V2.0 · MS146
+
+Ngày 27/12/2026, chủ dự án giao mở rộng sản phẩm sang Sales theo Master Prompt V2.0. Đây là bản đồ triển khai trên P00–P12 của AMC. Sổ điều hành giữ trạng thái công việc. Đặc tả và catalog V1 tiếp tục có hiệu lực cho đến khi hoàn tất chuyển đổi có thẩm quyền. Mốc kiểm kê là 7828c1be. [Ma trận module](AMC-ACCEPTANCE-MATRIX.md), [quy trình](AMC-WORKFLOW-MATRIX.md) và [vai trò](AMC-WORK-BREAKDOWN.md) giữ chi tiết từng mục. Bằng chứng của một tiêu chí trong lab không xác nhận toàn bộ hành trình.
+
+### Quyết định của người sử dụng
+
+Chủ doanh nghiệp cần biết khách cần gì, ai xử lý và phần kết quả nào có thể quy cho chiến dịch. Marketing cần biết lý do Sales nhận hoặc từ chối để sửa nhắm chọn, câu hỏi, điều kiện sử dụng và thông tin giá. Sales cần biết nguồn, sản phẩm, mục đích liên hệ, điều còn thiếu và ai chịu trách nhiệm. Chỉ quy doanh thu khi giao dịch được xác nhận và nối được nguồn hợp lệ. Tách riêng hủy, hoàn, chi phí phục vụ, ngân sách truyền thông và doanh thu thuê bao.
+
+| Chặng và nhóm người dùng | Giữ hoặc tái sử dụng trên main | Mở rộng và tiêu chí kiểm chứng |
+|---|---|---|
+| Thị trường, phân khúc và định vị · WF-03/04/05 | market_observations, icp_profile, quarter_strategy, rival_prices, campaign_gtm | Đối chiếu hồ sơ mục tiêu với lý do từ chối theo sản phẩm. Khi nguồn hết hiệu lực, giữ phần chưa biết. Mục tiêu Sales, chỉ tiêu nhóm và dự báo vẫn cần thiết kế. |
+| Tiếp nhận khách dịch vụ · WF-01/02 | lead_desk, commercial, quotes, contracts, brand_memory | Dùng lại phạm vi tenant và client. Biểu mẫu trùng có thể tách lại. WF-01 thiếu nhận dạng cùng người từ hai RFQ của trang thử. WF-02 thiếu quyền ảnh bị rút khi đang soạn. |
+| Giao việc và sản xuất · WF-06/07/08 | campaign_planner, campaign_schedule, c3_studio_routes, campaign_channels, production_studios | WF-06 cần kiểm hai brief trùng tên khác run. WF-07 cần từ chối riêng bản SEO mất điều kiện. Nội dung Sales phải giữ phiên bản SKU, điều kiện giá và chữ ký trước bàn giao. |
+| Kênh và chuyển đổi · WF-09/10/11/12/13 | campaign_operations, community_desk, reply_drafts, page_structured_data, ad_accounts, production_landing | WF-11 thiếu đề xuất gắn URL được duyệt. Chỉ nối phản hồi khi có mã nguồn tương ứng. Không suy diễn nhu cầu từ lượt xem. Các kênh ngoài vẫn khóa ghi. |
+| Nuôi dưỡng, PR, thương mại · WF-14/15/16 | contact_sequences, influence_execution, marketing_catalog, case_split | Phải phân biệt mục đích, quyền và kênh của từng người. Khi rút đồng ý giữa hai bước, dừng đúng nơi. Cần phát triển quy trình chăm sóc, gia hạn, mua lại theo sự cho phép mới. |
+| Ghi nhận, báo cáo và tối ưu · WF-17/18/19 | figure_snapshots, weekly_report, period_report, optimization_questions | Đối soát trùng, dữ kiện thiếu và điều chỉnh muộn. So sánh theo nguồn và nhóm khách khi có quyền. Chưa suy ra ROI hoặc dự báo từ một tập thử. |
+| Tư vấn và tiếp nhận · WF-20 | business_intake, campaign_operations_crm, campaign_role_desk, campaign-role-desk.js | MS146 trả lại lý do cho điều phối. Tiếp theo đo thời gian chờ theo lần giao, nhận lại sau đổi người, hạn theo cấu hình và ngoại lệ khi không có lịch. Cần tách báo giá cho người mua khỏi báo giá dịch vụ của agency. |
+| Phản hồi, hỗ trợ, vận hành · WF-21/22/23/24 | delivery, change_points, revision_rounds, support_desk, weekly_handover, billing_callbacks | WF-22 cần chặn khôi phục thiếu lịch sử quyền sau mốc sao lưu. Xử lý khiếu nại, hỗ trợ sau bán và gia hạn phải tách khỏi quyết định liên hệ tiếp thị. |
+
+### Hợp đồng giữa hai phòng
+
+- **Nguồn chính thức.** Hồ sơ workspace, quyền, kế hoạch, tri thức và quyết định trong AMC dùng phiên bản nội bộ. Nhật ký campaign là nguồn của RFQ mô phỏng. Khi doanh nghiệp có CRM, kết nối đã được phê duyệt phải chỉ rõ bên sở hữu Contact, Account, Opportunity và từng trường. Mặc định đề xuất CRM làm chủ ba đối tượng này, ERP làm chủ tồn, hạn mức, đơn và thanh toán. Thiếu kết nối thì ghi chưa xác minh. Chưa có đồng bộ thật.
+- **Từ điển dự kiến.** Lead là nhu cầu có nguồn. MQL cần tiêu chí Marketing được phê duyệt theo phân khúc. SQL cần Sales xác nhận phù hợp theo tiêu chí đã định. Opportunity cần mã cơ hội, người phụ trách và bước tiếp theo. Trạng thái qualified của RFQ chỉ kiểm đủ dữ liệu theo hợp đồng. Một lần accept chỉ xác nhận nhận việc. Không tự chuyển thành SQL, cơ hội hay đơn.
+- **Bàn giao.** Ghép tenant, client, brand, campaign, plan, entity và mã RFQ. Truy lần cập nhật, request_id, thời điểm, vai trò, assignee, mục đích liên hệ, trường thiếu, giới hạn và phản hồi. Gửi lại cùng lệnh trả biên nhận cũ. Khi lệch phiên bản phải đọc lại. Đổi người xử lý buộc kiểm lại grant. Phân biệt yêu cầu đủ điều kiện đang chờ phân công với yêu cầu đã giao đang chờ nhận. Khi có cả accept lẫn reject, trạng thái cuối quyết định hàng chờ. Lý do cũ chỉ là lịch sử.
+- **Đầu nối dự kiến.** Map theo tổ chức, hệ nguồn, loại đối tượng, ID ngoài, phiên bản và ID sự kiện. Xác thực ở adapter, tối thiểu quyền, từ chối sai phạm vi, cách ly sai mapping. Hạn thời gian và số lần thử theo nhà cung cấp. Khi mất phản hồi ghi, đối soát trước thử lại. Không ghi khi chưa có quyền. Không hợp nhất theo tên, tài khoản thử hoặc phiên truy cập. Không coi một ghi chú là sự đồng ý liên hệ.
+- **Năng lực AI cần thử.** Trợ lý Sales dự kiến chỉ đọc dữ liệu được cấp, soạn câu hỏi bổ sung và chỉ ra nguồn. Cấm tự xác nhận giá, tồn, chiết khấu hoặc thực hiện giao dịch. So với danh sách tất định các trường thiếu trên cùng bộ ca, kiểm bịa đặt, mất quyền, tỷ lệ phải sửa, thời gian và chi phí. Khi không có căn cứ, trả việc cho nhân viên. Chưa đăng ký vai trò chạy mới. MS146 chỉ cần đọc trạng thái đã ghi, không cần suy luận.
+
+### Công việc của phòng kinh doanh theo §8 V2.0
+
+Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người phụ trách nhận một đầu ra để quyết định bước tiếp. Cần kiểm chứng với người sử dụng trước khi chuẩn hóa cho từng doanh nghiệp.
+
+| Phạm vi | Người nhận và đầu ra | Nguồn dùng lại, tình huống phải thử và cách đo |
+|---|---|---|
+| 8.1 · Kế hoạch | Giám đốc Sales duyệt chỉ tiêu theo kỳ, địa bàn, đội và năng lực phục vụ | Dùng ICP, mục tiêu chiến dịch và dữ liệu đối soát. Chuyển vùng giữa kỳ giữ lịch sử phân bổ. So tổng theo nhân viên với tổng theo đội và ghi khoản chưa phân bổ. |
+| 8.2 · Tìm kiếm | Nhân viên phụ trách tài khoản nhận danh sách doanh nghiệp có nguồn và câu hỏi cần xác minh | Dùng market_observations và icp_profile. Ghi cơ sở sử dụng, ngày kiểm, vai trò ra quyết định nếu có chứng cứ. Rút quyền một nguồn thì không dùng lại nhận định phụ thuộc nó. |
+| 8.3 · CRM | Điều phối nhận hàng chờ có chủ sở hữu, việc tiếp theo, hạn và lý do trễ | Ghép bằng định danh đã xác minh. Phân biệt hai người cùng máy và một người gửi hai RFQ. Lưu đề xuất ghép, người xác nhận và đường tách lại. Đo thời gian từ lần giao hợp lệ đến phản hồi đầu tiên và đếm riêng hồ sơ chưa trả lời. |
+| 8.4 · Tiếp cận | Nhân viên nhận bản nháp trao đổi và lịch đề xuất | Dùng mẫu và contact_sequences. Kiểm mục đích, giới hạn tần suất, từ chối nhận tin và quyền tại thời điểm thao tác. Bản nháp hợp lệ hôm qua phải bị chặn khi hôm nay đã rút đồng ý. |
+| 8.5 · Khai thác nhu cầu | Người tư vấn nhận phiếu câu hỏi còn thiếu | RFQ sản xuất cần quy cách, số lượng và hạn giao. Dịch vụ theo lịch cần thời điểm và khả năng tiếp nhận. Với B2B nhiều bên, chỉ ghi ngân sách và người phê duyệt khi được xác minh. Đo số câu hỏi lặp và số điều kiện bỏ sót. |
+| 8.6 · Giải pháp | Chuyên gia sản phẩm nhận bảng lựa chọn và căn cứ theo phiên bản | Dùng tri thức thương hiệu và danh mục. Phương án thay thế phải giữ giới hạn kỹ thuật, xuất xứ, điều kiện dùng. Thiếu chứng nhận hoặc mất nguồn thì bỏ cam kết và yêu cầu kiểm tra. |
+| 8.7 · Báo giá, cơ hội | Quản lý duyệt báo giá, ngoại lệ chiết khấu và bước đàm phán | Dùng lại cách quản lý phiên bản của quotes. Tách bên mua. Đối chiếu bảng giá, tồn, hạn mức, giao hàng và điều khoản từ nguồn được cấp. Bản hết hạn, đổi giá hoặc thiếu dữ kiện chỉ được nháp. Một mã cơ hội không sinh hai đơn khi thử lại. |
+| 8.8 · Sau bán | CS nhận việc bàn giao, khiếu nại, mốc gia hạn và ý định mua lại | Dùng support_desk và trạng thái đơn. Hoàn một phần phải điều chỉnh giá trị khách. Xử lý hỗ trợ vẫn hoạt động khi khách đã từ chối tiếp thị. Không dùng thuê bao AMC để đo giữ chân khách của doanh nghiệp. |
+| 8.9 · Hiệu quả | RevOps nhận đối soát nguồn, thắng thua, thời gian chốt và dự báo | Tỷ lệ thắng tính theo cơ hội đã đóng thắng trên tổng đã đóng thắng và thua trong kỳ, để trống khi mẫu số bằng 0. Đếm một cơ hội một lần. Theo dõi riêng cơ hội mở, hủy, hoàn, chi phí và phần thiếu nguồn. So dự báo chốt tại đầu kỳ với số thực nhận cùng phạm vi và với phương án dùng kỳ trước. |
+
+**Đối chiếu thiết kế ngày 27/12/2026.** Tách nhận việc khỏi giai đoạn khách hàng và việc tạo cơ hội. [HubSpot lifecycle](https://knowledge.hubspot.com/records/use-lifecycle-stages) · [Dynamics 365 qualification](https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales). Dùng lại lý do từ chối của chính hồ sơ. Xem xét hàng chờ bước tiếp theo khi có quy tắc thời hạn. [Odoo 19 CRM](https://www.odoo.com/documentation/19.0/applications/sales/crm/pipeline/lost_opportunities.html) · [Dynamics 365 work list](https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list). Hai điều kiện thiết kế tiếp theo là hạn của báo giá và khả năng giải thích số dự báo theo người và kỳ. [Odoo 19 Sales](https://www.odoo.com/documentation/19.0/applications/sales/sales/sales_quotations/deadline.html) · [Dynamics 365 forecast](https://learn.microsoft.com/en-us/dynamics365/sales/view-forecasts). Đây là suy luận thiết kế cho AMC. Không nhập mã, mua dịch vụ hay xác nhận hiệu quả kinh doanh từ tài liệu của hãng.
+
+### Đường đi và điều kiện tiếp tục
+
+| Pha cũ | Thứ tự và bằng chứng cần thêm |
+|---|---|
+| P00 → P01 | Đối chiếu nhánh, bundle, bản thử và trùng lặp. Định nghĩa hợp đồng cho nhiệm vụ Sales theo quyền và người nhận. Chỉ đánh dấu AI chạy khi có invocation. |
+| P02 → P03 → P04 | Chặn mất điều kiện giá, mất quyền ảnh và lẫn sản phẩm. Kiểm đầu ra SEO theo URL, đối chiếu dữ kiện với phiên bản người nhận. |
+| P05 → P06 | Quyết định nguồn chuẩn và mục đích trước khi nối lead. Đi trọn thu nhận → tư vấn → giao → nhận hoặc từ chối → Marketing xem lý do → đối soát. Bước sau MS146 là hàng chờ SLA có chủ sở hữu và kiểm chứng qua đổi người. |
+| P07 → P08 | Pilot adapter đọc một chiều trong sandbox khi được phép. Kiểm nhận lặp, mất kết nối, thu hồi và đồng bộ lại trước lịch nhắc. Không thêm lịch tự động trong lượt này. |
+| P09 → P10 | Thử B2B sản xuất, dịch vụ theo lịch và thuê bao. So chất lượng, thời gian, chi phí trên cùng loại việc. Kiểm ba sổ riêng. |
+| P11 → P12 | Xác nhận phục hồi quyền và dữ liệu, CI, giấy phép, hỗ trợ và chi phí. Pilot với người có thẩm quyền đo số việc được nhận, thời gian, số lần làm lại, từ chối có lý do và chi phí. Giữ production và thương mại ở NO-GO. |
+
+**Chuyển đổi điều hành được đề xuất.** Giữ một người ghi, nhóm khác nghiên cứu và phản biện chỉ đọc. Người có thẩm quyền phải điều chỉnh đồng bộ quy chế bảo vệ, lời gọi và bản lưu trước khi cấp quyền mới. Sau đó mới thử môi trường tách biệt theo nhiệm vụ, khóa tài nguyên theo DB và phạm vi tệp, một hàng đợi tích hợp, kiểm tra quyền remote, chính sách nhánh, lịch sử bí mật và tác động chi phí của CI. Cần xác nhận nhánh đích, review, kết quả test, backup, quyền push và SHA từ xa. Không lấy kết quả lab làm quyền phát hành. Nếu có xung đột, dừng tích hợp và giữ nguyên bằng chứng của từng đội.

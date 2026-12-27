@@ -13,6 +13,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-05 | Production | Chưa lập; chờ AD-16 đến AD-18 và đánh giá bảo mật độc lập |
 | XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
 | XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
+| XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | Đề xuất ngày 27/12/2026, chờ duyệt |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -88,6 +89,22 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | Điều kiện dừng | Dừng nếu lab không khởi động được với khóa mới. |
 | Rollback | Khóa mới hỏng thì đặt lại một khóa mới khác; không quay về khóa đã lộ. |
 | Việc tiếp tục được khi chưa duyệt | Mỗi lần đẩy đều quét bí mật; không tệp khóa nào khác được thêm vào kho. |
+
+## XD-08 · V2.0, tích hợp nhiều đội và quyền cập nhật remote
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | Chỉ thị 27/12/2026 §16 đặt đích nhiều đội và main từ xa sau chuyển đổi hợp lệ. Hôm nay áp dụng giới hạn của sổ §3. |
+| Vì sao quyền hiện tại không đủ | Lời gọi, bản lưu, quy chế và Master Instructions được bảo vệ. RUN.lock giữ một lượt ghi. Thao tác Git từ xa, tạo nhánh và merge đều bị chặn trong cơ chế hiện hành. |
+| Phương án | Duy trì một người ghi và nhiều người đọc. Hoặc từng nhóm làm tại vùng tách biệt rồi một người tích hợp. Hoặc cấp quyền ghi chung cùng cây, có rủi ro ghi đè nên loại. |
+| Phương án đề xuất | Theo G-18 ở lưu trữ, chủ dự án cập nhật đồng bộ quy chế và lời gọi. Thử cách ly nội bộ trước. Xét duyệt quyền cập nhật từ xa riêng sau khi thử phục hồi và kiểm CI. |
+| Chi phí | Chưa đo phút Actions và dung lượng lưu. Có bước tải mô hình và dựng container ở .github/workflows/ci.yml. Không cấp mặc định quyền dùng ngân sách. |
+| Rủi ro | Lộ dữ liệu trong lịch sử, trộn kết quả lab, đè mã, tác dụng phụ CI, công việc dở của lượt 145. Đối chiếu XD-07 và SHA thực tế trước khi công bố. |
+| Phạm vi quyền cần bổ sung | Ghi danh người tích hợp, repo và nhánh được phép, loại thao tác, giới hạn thời gian và ngân sách. Cấp quyền theo đợt, chỉ cấp ghi từ xa sau phê duyệt riêng. Cấm force push, xóa lịch sử, tự duyệt và tự phát hành. |
+| Tiêu chí nghiệm thu | Thử hai nhóm xung đột cùng tệp, mất khóa, test lỗi, remote đổi SHA và phục hồi bundle. Tất cả tình huống phải dừng an toàn. Đợt hợp lệ có kiểm độc lập, sàn test, quét lịch sử, runtime, giấy phép, CI đã định ngân sách và SHA đích xác minh được. |
+| Điều kiện dừng | Sai repo hoặc chủ sở hữu, quyền không rõ, khóa không hợp lệ, có bí mật, rủi ro mất dữ liệu, vượt trần hoặc không kiểm chứng được kết quả. |
+| Rollback | Trước khi cập nhật, giữ nguyên main và chứng cứ từng đội. Sau khi tích hợp, chỉ hoàn nguyên bằng commit đã duyệt đúng thẩm quyền. Thu quyền tạm, dùng lại cơ chế một người ghi. |
+| Việc tiếp tục được khi chưa duyệt | Nghiên cứu, phản biện và đọc song song. Một người có khóa tiếp tục AD-13, kiểm thử và backup main cục bộ. |
 
 ## Số đo máy phát triển
 

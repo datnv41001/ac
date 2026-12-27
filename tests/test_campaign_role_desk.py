@@ -112,3 +112,60 @@ def test_scoped_role_cannot_read_another_customers_business_case(api,agency):
             "service_revision":done["value"]["revision"],"service_role":done["desk_role"],"review_receipt":note["id"],
             "reviewed_lead_revision":note["reviewed_revision"],"distinct_assignee":done["actor"]!=owner["id"],
             "confirmed_revenue_vnd":report["confirmed_revenue_vnd"],"business_acceptance":"unmeasured"})
+
+
+def rfq_handoff(api, agency):
+    """Two requests in the same campaign. One Sales decision must never describe the other."""
+    owner, root, plan, other, sibling = service_campaign(api, agency, secondary=True)
+    desk = root + "/business-desk"
+    operator, sales = (reader(api, owner, "viewer") for _ in range(2))
+    for actor, role in [(operator, "marketing_operator"), (sales, "sales_recipient"), (owner, "business_owner")]:
+        accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+            "subject": actor["id"], "role": role, "enabled": True, "expected_revision": 0, "key": uuid4().hex}))
+    at = (datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()
+    for ref in ("rfq-101", "rfq-102"):
+        accepted(api.post(root + "/sandbox/commands", headers=owner["headers"], json={
+            "kind": "rfq", "plan_id": plan["id"], "request_id": uuid4().hex, "rfq_id": ref, "product_id": plan["product_id"],
+            "unit": "machine", "quantity": "2", "location": "Xưởng thử nghiệm", "required_date": at[:10],
+            "contact_purpose": "quote_request", "occurred_at": at}))
+        accepted(api.post(desk + "/marketing_operator/decisions", headers=operator["headers"], json={
+            "kind": "sales", "plan_id": plan["id"], "request_id": uuid4().hex, "rfq_id": ref, "assignee_id": sales["id"],
+            "expected_revision": 1, "step": "assign", "occurred_at": at}))
+    return owner, desk, plan, operator, sales, other, sibling
+
+
+def test_sales_reasons_are_scoped_ordered_and_replay_safe(api, agency):
+    owner, desk, plan, operator, sales, other, sibling = rfq_handoff(api, agency)
+    path = desk + "/sales_recipient/decisions"
+    now = datetime.now(timezone.utc).isoformat()
+    base = dict(kind="sales", plan_id=plan["id"], occurred_at=now, rfq_id="rfq-101")
+    take = dict(base, step="accept", expected_revision=2, request_id=uuid4().hex, reason="Đủ thông tin báo giá")
+    refuse = dict(base, step="reject", expected_revision=3, request_id=uuid4().hex, reason="Không kịp ngày giao")
+
+    def decide(payload):
+        return api.post(path, headers=sales["headers"], json=payload)
+
+    assert decide(refuse).status_code == 409
+    accepted(decide(take))
+    assert decide({**refuse, "reason": None}).status_code == 409
+    receipt = accepted(decide(refuse))
+    assert accepted(decide(refuse)) == receipt
+    assert decide({**refuse, "reason": "Khác"}).status_code == 409
+    for actor, role in [(operator, "marketing_operator"), (owner, "business_owner")]:
+        inbox = accepted(api.get(desk + "/" + role + "/inbox", headers=actor["headers"]))
+        rows = {x["value"]["id"]: x["value"] for x in inbox["items"]}
+        assert rows["rfq-101"]["revision"] == 4 and rows["rfq-101"]["state"] == "rejected"
+        assert [(x["step"], x["text"]) for x in rows["rfq-101"]["feedback"]] == [("accept", take["reason"]), ("reject", refuse["reason"])]
+        assert rows["rfq-102"]["state"] == "assigned" and rows["rfq-102"]["feedback"] == []
+    accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+        "subject": operator["id"], "role": "reviewer", "enabled": True, "expected_revision": 0, "key": uuid4().hex}))
+    limited = accepted(api.get(desk + "/reviewer/inbox", headers=operator["headers"]))
+    assert len(limited["items"]) == 2 and all("feedback" not in x["value"] for x in limited["items"])
+    read = desk + "/marketing_operator/inbox"
+    for url, actor in [(read, other), (sibling + "/business-desk/marketing_operator/inbox", operator),
+                       (read.replace(owner["tenant"], operator["tenant"]), operator)]:
+        denied = api.get(url, headers=actor["headers"])
+        assert denied.status_code == 404 and refuse["reason"] not in denied.text
+    accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+        "subject": operator["id"], "role": "marketing_operator", "enabled": False, "expected_revision": 1, "key": uuid4().hex}))
+    assert api.get(read, headers=operator["headers"]).status_code == 404

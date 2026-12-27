@@ -134,9 +134,10 @@ function createUnsavedGuard({open}) {
   return {
     unsaved,
     /* True when nothing is lost or the person lets it go. `keeps` is a selector of forms the next step leaves as they are. */
-    async mayLeave({keeps} = {}) {
+    async mayLeave({keeps, within, except} = {}) {
       if (answer) return false;
-      const items = pending(keeps);
+      // A local redraw replaces one panel, and may be saving one form inside that panel.
+      const items = pending(keeps).filter(el => (!within || within.contains(el)) && !except?.contains(el));
       if (!items.length) return true;
       text.textContent = 'Bạn còn nội dung chưa lưu ở: ' + [...new Set(items.map(place))].join(', ') + '. Bỏ các thay đổi này?';
       return new Promise(resolve => { answer = {resolve, items}; dialog.showModal(); buttons[0].focus(); });

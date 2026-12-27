@@ -186,3 +186,150 @@ def test_assigned_sales_consultation(api,workforce,monkeypatch,tmp_path):  # noq
             finally:
                 browser.close()
     rehearsal(api,workforce,monkeypatch,case,inspect)
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
+    from test_campaign_role_desk import rfq_handoff
+
+    owner, desk, plan, operator, sales, _, sibling = rfq_handoff(api, agency)
+    output = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "sales-feedback"
+    output.mkdir(parents=True, exist_ok=True)
+    taken = "Đủ thông tin để lập báo giá."
+    refused = "Xưởng không kịp giao hàng trước ngày khách yêu cầu."
+    note = "Kiểm tra lại số lượng <b>đợt 2</b>"
+    accepted(api.post(desk + "/business_owner/decisions", headers=owner["headers"], json={
+        "request_id": uuid4().hex, "kind": "review_feedback", "plan_id": plan["id"], "entity": "leads",
+        "entity_id": "rfq-102", "expected_revision": 2, "note": note}))
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def enter(page, actor):
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_label("Mật khẩu").press("Enter")
+                panel = page.locator("#campaign-role-desk")
+                selector = panel.get_by_label("Chiến dịch bàn giao")
+                expect(selector).to_be_visible()
+                selector.select_option(plan["campaign_id"])
+                return panel
+
+            def workspace(actor, **options):
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, **options)
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
+                return page, enter(page, actor)
+
+            seller, panel = workspace(sales)
+            card = panel.locator("article").filter(has_text="rfq-101")
+            for step, reason, version in [("accept", taken, 3), ("reject", refused, 4)]:
+                card.get_by_label("Thao tác").select_option(step)
+                text = card.get_by_label("Nhận xét và lý do")
+                text.fill(reason)
+                text.press("Tab")
+                expect(card.get_by_role("button", name="Ghi nhận")).to_be_focused()
+                seller.keyboard.press("Enter")
+                expect(card).to_contain_text(f"Lần cập nhật {version}")
+            seller.close()
+            page, panel = workspace(operator, has_touch=True)
+            expect(panel).to_contain_text("Đã từ chối · Lần cập nhật 4")
+            page.reload()
+            start = monotonic()
+            panel = enter(page, operator)
+            rejected = panel.locator("article").filter(has_text="rfq-101")
+            pending = panel.locator("article").filter(has_text="rfq-102")
+            expect(rejected).to_contain_text(refused)
+            elapsed = round(1000 * (monotonic() - start))
+            expect(rejected).to_contain_text(taken)
+            expect(panel.get_by_text(note, exact=False)).to_be_visible()
+            expect(panel.locator("#desk-cases b")).to_have_count(0)
+            expect(pending).not_to_contain_text(refused)
+            expect(pending).not_to_contain_text(taken)
+            choice = panel.get_by_label("Lọc hồ sơ bàn giao")
+            draft = pending.get_by_label("Mã người nhận")
+            draft.fill("chua-luu")
+            choice.focus()
+            choice.press("ArrowDown")
+            expect(choice).to_have_value("assigned")
+            expect(rejected).to_be_hidden()
+            expect(pending).to_be_visible()
+            choice.press("End")
+            expect(choice).to_have_value("rejected")
+            expect(rejected).to_be_visible()
+            expect(pending).to_be_hidden()
+            expect(panel.get_by_text(note, exact=False)).to_be_hidden()
+            expect(panel.locator("#desk-notice")).to_contain_text("1 yêu cầu")
+            readings = []
+            for width, height in [(1440, 900), (820, 1000), (390, 844)]:
+                page.set_viewport_size({"width": width, "height": height})
+                if width == 1440:
+                    choice.click()
+                else:
+                    choice.tap()
+                page.keyboard.press("Escape")
+                expect(choice).to_have_value("rejected")
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                    assert rejected.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    audit = contrast(page, "#desk-cases article:visible", f"{width}-{theme}")
+                    assert not audit["failed"] and not audit["unresolved"]
+                    readings.append(dict(width=width, theme=theme, contrast=audit["minimum_ratio"]))
+                    panel.screenshot(path=output / f"{width}-{theme}.png", animations="disabled")
+            choice.select_option("accepted")
+            expect(panel.locator("#desk-cases article:visible")).to_have_count(0)
+            expect(panel.locator("#desk-notice")).to_contain_text("Không có")
+            choice.select_option("all")
+            expect(draft).to_have_value("chua-luu")
+            draft.fill("")
+            accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+                "key": uuid4().hex, "subject": operator["id"], "role": "reviewer", "enabled": True, "expected_revision": 0}))
+            page.locator("#refresh").press("Enter")
+            roles = panel.get_by_label("Vai trò đang làm việc")
+            expect(roles.locator("option")).to_have_count(2)
+            roles.select_option("reviewer")
+            expect(rejected).to_contain_text("Đã từ chối")
+            expect(rejected).not_to_contain_text(refused)
+            expect(choice).to_have_count(0)
+            roles.select_option("marketing_operator")
+            expect(rejected).to_contain_text(refused)
+            accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+                "key": uuid4().hex, "subject": operator["id"], "role": "reviewer", "enabled": False, "expected_revision": 1}))
+            selector = panel.get_by_label("Chiến dịch bàn giao")
+            draft.fill("giu-ban-nhap")
+            choice.select_option("rejected")
+            selector.select_option(sibling.rsplit("/", 1)[1])
+            expect(page.locator(".unsaved-dialog")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(selector).to_have_value(plan["campaign_id"])
+            expect(draft).to_have_value("giu-ban-nhap")
+            expect(draft).to_be_visible()
+            draft.fill("")
+            selector.select_option(sibling.rsplit("/", 1)[1])
+            expect(panel).to_contain_text("Tài khoản chưa được giao vai trò")
+            expect(panel).not_to_contain_text(refused)
+            expect(choice).to_have_count(0)
+            selector.select_option(plan["campaign_id"])
+            expect(rejected).to_contain_text(refused)
+            accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+                "key": uuid4().hex, "subject": operator["id"], "role": "marketing_operator", "enabled": False, "expected_revision": 1}))
+            page.locator("#refresh").press("Enter")
+            expect(panel).to_contain_text("Tài khoản chưa được giao vai trò")
+            expect(panel).not_to_contain_text(refused)
+            expect(choice).to_have_count(0)
+            accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+                "key": uuid4().hex, "subject": operator["id"], "role": "marketing_operator", "enabled": True, "expected_revision": 2}))
+            page.locator("#refresh").press("Enter")
+            expect(rejected).to_contain_text(refused)
+            accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+                "key": uuid4().hex, "subject": operator["id"], "role": "marketing_operator", "enabled": False, "expected_revision": 3}))
+            pending.get_by_label("Thao tác").select_option("cancel")
+            pending.get_by_label("Nhận xét và lý do").fill("Quyền đã thu hồi")
+            pending.get_by_role("button", name="Ghi nhận").press("Enter")
+            expect(panel).to_contain_text("Tài khoản chưa được giao vai trò")
+            expect(panel).not_to_contain_text(refused)
+            (output / "metrics.json").write_text(json.dumps(dict(browser=browser.version, login_to_feedback_ms=elapsed,
+                synthetic=True, readings=readings), indent=2), encoding="utf8")
+        finally:
+            browser.close()

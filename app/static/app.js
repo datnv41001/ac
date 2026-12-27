@@ -95,7 +95,7 @@
     const params=screens.params();
     return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
-  const campaignDesk = createCampaignRoleDesk(api);
+  const campaignDesk = createCampaignRoleDesk(api, options=>unsaved.mayLeave(options));
   const rivalPrices = createRivalPrices(api);
   const brandMemory = createBrandMemory(api);
   const optimizationQuestions = createOptimizationQuestions(api);
@@ -451,7 +451,7 @@
     $(id).innerHTML = `<option value="">${esc(empty)}</option>` + items.map(i=>`<option value="${esc(i.id)}">${esc(i.name)}</option>`).join('');
     if (items.some(i=>i.id===chosen)) $(id).value = chosen;
   };
-  const render = (actions, deliverables) => {
+  const render = (actions, deliverables, manualRefresh=false) => {
     $('settings-client-count').textContent=state.clients.length;
     $('settings-brand-count').textContent=state.brands.length;
     $('settings-campaign-count').textContent=state.campaigns.length;
@@ -465,7 +465,7 @@
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
-    campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId);
+    campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId,manualRefresh);
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     supportOps.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
@@ -556,7 +556,7 @@
       const go = !pressed || await unsaved.mayLeave({keeps:refreshKeeps});
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
       if (!go) { await refreshWorkforce(tenantId); return; }
-      state.clients=clients;state.brands=brands;state.campaigns=campaigns;render(actions,deliverables);
+      state.clients=clients;state.brands=brands;state.campaigns=campaigns;render(actions,deliverables,pressed);
       await Promise.all([dashboardTicket===overviewRequest ? showCommand({clients,brands,campaigns,deliverables}) : null, profileRemoved ? knowledge.permissionChanged() : knowledge.show({
         tenant: tenantId, actor: state.userId, role: state.role, mode: state.mode, campaigns,
         requestedBrand: document.body.dataset.screen==='knowledge' ? screens.params().get('brand') : null,
