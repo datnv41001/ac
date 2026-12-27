@@ -245,6 +245,15 @@ async def lose_a_task(text):
 
 
 def test_every_logger_is_covered_and_a_broken_log_call_does_not_fail(caplog):
+    check_broken_log(caplog, OSError, 111)
+
+
+@pytest.mark.parametrize("failure_type, number", [(OSError, 9999), (ConnectionRefusedError, 111)])
+def test_redaction_preserves_explicit_exception_types(caplog, failure_type, number):
+    check_broken_log(caplog, failure_type, number)
+
+
+def check_broken_log(caplog, failure_type, number):
     values = private({"headers": {"Authorization": "Bearer eyJhbGciOiJ9.eyJzdWIi.c2ln"}})
     log, text = logging.getLogger("some.library.child"), " ".join(values.values())
     group = ExceptionGroup(text, [ValueError(text)])
@@ -253,7 +262,10 @@ def test_every_logger_is_covered_and_a_broken_log_call_does_not_fail(caplog):
         try:
             raise group
         except ExceptionGroup:
-            raise OSError(111, text)
+            # OSError(111, ...) is a ConnectionRefusedError on Linux, an OSError on Windows.
+            error = failure_type(number, text)
+            expected = "builtins." + type(error).__name__
+            raise error
     except OSError as failure:
         log.exception("stopped")
         log.warning("stopped by %s", failure)
@@ -266,5 +278,5 @@ def test_every_logger_is_covered_and_a_broken_log_call_does_not_fail(caplog):
     absent(values, caplog.text)
     # A handler that writes the traceback itself, as many collectors do, finds none to write.
     absent(values, "".join(logging.Formatter().formatException(record.exc_info) for record in caplog.records if record.exc_info))
-    for kept in ("OSError errno=111", "builtins.ValueError", "ExceptionGroup", "Log message withheld", "stopped by builtins.", "3 of 5 done", "line ", "never retrieved", "exception=builtins.LookupError", "job failed: builtins.OSError"):
+    for kept in (f"{expected} errno={number}", "builtins.ValueError", "ExceptionGroup", "Log message withheld", "stopped by builtins.", "3 of 5 done", "line ", "never retrieved", "exception=builtins.LookupError", f"job failed: {expected}"):
         assert kept in caplog.text, kept

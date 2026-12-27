@@ -136,9 +136,9 @@
       <details id="device-panel" class="panel hidden">
         <summary>Phiên đăng nhập trên thiết bị</summary>
         <ul id="device-list"></ul>
-        <form id="device-reauth"><label>Xác thực lại để thu hồi phiên khác
-          <input name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
-          <button type="submit">Xác thực mật khẩu</button></form>
+        <form method="post" id="device-reauth"><label>Xác thực lại để thu hồi phiên khác
+          <input disabled name="password" type="password" autocomplete="current-password" required maxlength="128"></label>
+          <button disabled type="submit">Xác thực mật khẩu</button></form>
       </details>
           <button type="button" id="switch-account" class="secondary hidden">Đổi tài khoản</button>
         </div>
@@ -149,14 +149,15 @@
       <button type="button" id="leave-tab" class="secondary hidden">Về đăng nhập trên tab này</button>
       <section id="auth" class="section-panel">
         <div class="section-head"><div><h3>Tài khoản AMC</h3></div></div>
+        <p id="auth-starting" role="status">Đang mở biểu mẫu an toàn. Nếu chờ lâu, hãy kiểm tra JavaScript và tải lại trang.</p>
         <div class="auth-grid">
-          <form id="register-form" class="panel"><h4>Tạo tài khoản</h4><label>Email<input name="email" type="email" required placeholder="name@company.com"></label><label>Mật khẩu (≥12 ký tự)<input name="password" type="password" minlength="12" required></label><button type="submit">Tạo tài khoản</button></form>
-          <form id="login-form" class="panel"><h4>Đăng nhập</h4><label>Email<input name="email" type="email" required></label><label>Mật khẩu<input name="password" type="password" required></label><button type="submit">Đăng nhập →</button></form>
+          <form method="post" id="register-form" class="panel"><h4>Tạo tài khoản</h4><label>Email<input disabled name="email" type="email" required placeholder="name@company.com"></label><label>Mật khẩu (≥12 ký tự)<input disabled name="password" type="password" minlength="12" required></label><button disabled type="submit">Tạo tài khoản</button></form>
+          <form method="post" id="login-form" class="panel"><h4>Đăng nhập</h4><label>Email<input disabled name="email" type="email" required></label><label>Mật khẩu<input disabled name="password" type="password" required></label><button disabled type="submit">Đăng nhập →</button></form>
         </div>
       </section>
-      <form id="verify-form" class="panel hidden"><h3>Xác minh email</h3><p id="verify-address"></p>
-        <label>Mã từ hộp thư phát triển<input name="token" type="password" autocomplete="one-time-code" required maxlength="128"></label>
-        <button type="submit">Xác minh email</button><button id="resend-proof" type="button">Gửi mã mới</button>
+      <form method="post" id="verify-form" class="panel hidden"><h3>Xác minh email</h3><p id="verify-address"></p>
+        <label>Mã từ hộp thư phát triển<input disabled name="token" type="password" autocomplete="one-time-code" required maxlength="128"></label>
+        <button disabled type="submit">Xác minh email</button><button disabled id="resend-proof" type="button">Gửi mã mới</button>
       </form>
       <section id="workspace" class="hidden">
         <div id="workspace-loading" role="status">

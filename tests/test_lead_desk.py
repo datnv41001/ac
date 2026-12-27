@@ -412,3 +412,100 @@ def test_every_vietnamese_way_of_writing_a_number_gives_one_key():
     assert phone_key("+1 202 555 0143") == "+12025550143" != phone_key("0202 555 0143")
     assert len({phone_key("0900000678"), phone_key("0900000679"), phone_key("+85 900 000 678")}) == 3
     assert mail_key(" Mai.Tran@Example.COM ") == mail_key("mai.tran@example.com") != mail_key("maitran@example.com")
+
+
+def test_suggested_people_follow_the_contact_not_an_old_card(api):
+    desk = Desk(api)
+    first = accepted(desk.form())
+    two = accepted(desk.form(email="binh@example.com"))
+    a = first["lead_id"]
+    b = accepted(desk.act(desk.lead(a), "placements", {
+        "form_id": two["form_id"], "to_lead": None, "reason": "Dùng chung số bàn"}))["lead_id"]
+    # A second, unrelated address stays on card B after the shared phone is moved away.
+    other = accepted(desk.form(phone=None, email="binh@example.com"))
+    assert other["lead_id"] == b
+    pending = accepted(desk.form(1))
+    c = pending["lead_id"]
+    before = desk.lead(c)
+    assert set(before["candidates"]) == {a, b}
+    move = {"form_id": pending["form_id"], "to_lead": b, "reason": "Đối chiếu thẻ đã đọc",
+            "expected_target_revision": desk.lead(b)["revision"]}
+    accepted(desk.act(desk.lead(b), "placements", {
+        "form_id": two["form_id"], "to_lead": a, "reason": "Đã đối chiếu lại hai phiếu"}))
+    assert desk.lead(c)["candidates"] == [a]
+    assert desk.lead(c, desk.viewer)["forms"][0]["candidates"] == [a]
+    assert desk.act(before, "placements", move).status_code == 409
+    assert len(desk.leads()) == 3 and len(desk.lead(b)["forms"]) == 1
+    # A deliberate choice based on the current card is still possible.
+    accepted(desk.act(desk.lead(c), "placements", move | {"to_lead": a, "expected_target_revision": desk.lead(a)["revision"]}))
+    assert len(desk.leads()) == 2
+
+
+def test_withdrawal_stays_with_one_purpose_of_one_form_through_split_and_rejoin(api):
+    desk = Desk(api)
+    purposes = [{"purpose": p, "wording": "Đồng ý cho mục đích này"} for p in ("quote_request", "newsletter")]
+    a = accepted(desk.form(consents=purposes))
+    b = accepted(desk.form(1, consents=purposes))
+    lead = desk.lead(a["lead_id"])
+    data = {"key": uuid4().hex, "form_id": b["form_id"], "purpose": "newsletter"}
+    def withdraw(**fields):
+        return desk.act(lead, "withdrawals", data | fields, desk.owner)
+    for actor in (desk.viewer, desk.editor, desk.contact):
+        assert desk.act(lead, "withdrawals", data, actor).status_code == 404
+    assert withdraw(form_id=str(uuid4())).status_code == 404
+    assert withdraw(purpose="offers").status_code == 404
+    assert withdraw(purpose="everything").status_code == 422
+    assert withdraw(expected_revision=1).status_code == 409
+    receipt = accepted(withdraw())
+    assert receipt == accepted(withdraw()) and receipt["by"] == desk.owner["id"]
+    assert withdraw(purpose="quote_request").status_code == 409
+    assert desk.act(lead, "withdrawals", data, desk.editor).status_code == 404
+    current = desk.lead(lead["id"])
+    assert len(current["consents"]) == 3
+    assert desk.act(current, "withdrawals", data | {"key": uuid4().hex}, desk.owner).status_code == 409
+    split = accepted(desk.act(current, "placements", {"form_id": b["form_id"], "to_lead": None, "reason": "Hồ sơ riêng"}))
+    separate = desk.lead(split["lead_id"], desk.viewer)
+    assert [item["purpose"] for item in separate["consents"]] == ["quote_request"]
+    [withdrawn] = separate["withdrawals"]
+    assert (withdrawn["form_id"], withdrawn["purpose"], withdrawn["at"]) == (b["form_id"], "newsletter", receipt["at"])
+    assert desk.lead(lead["id"])["withdrawals"] == []
+    assert desk.act(desk.lead(lead["id"]), "withdrawals", data | {"key": uuid4().hex}, desk.owner).status_code == 404
+    accepted(desk.act(separate, "placements", {"form_id": b["form_id"], "to_lead": lead["id"], "reason": "Khách đã xác nhận"}))
+    final, = desk.leads()
+    assert final["withdrawals"] == [withdrawn]
+    assert [(c["form_id"], c["purpose"]) for c in final["consents"]] == [
+        (a["form_id"], "quote_request"), (a["form_id"], "newsletter"), (b["form_id"], "quote_request")]
+    assert accepted(withdraw()) == receipt and desk.leads() == [final]
+
+
+def test_withdrawals_cannot_cross_agency_or_customer_or_replay_after_demotion(api):
+    desk, foreign = Desk(api), Desk(api)
+    first = accepted(desk.form())
+    client, brand, _ = desk.customer("Khách riêng")
+    base = f"{desk.tenant}/clients/{client}/leads"
+    other = accepted(desk.form(base=base, brand_id=brand))
+    lead = desk.lead(first["lead_id"])
+    body = {"key": uuid4().hex, "form_id": first["form_id"], "purpose": "quote_request"}
+    assert desk.act(lead, "withdrawals", body, foreign.owner).status_code == 404
+    assert desk.act(lead, "withdrawals", body | {"form_id": other["form_id"]}, desk.owner).status_code == 404
+    admin = reader(api, desk.owner, "admin")
+    accepted(desk.act(lead, "withdrawals", body, admin))
+    change_fixture_membership(api, desk.owner["tenant"], admin["id"], "editor")
+    assert desk.act(lead, "withdrawals", body, admin).status_code == 404
+    assert len(desk.leads(base=base)[0]["consents"]) == 1
+
+
+def test_legacy_placement_digest(api):
+    from app.knowledge_store import canonical, digest
+
+    desk = Desk(api)
+    a, b = accepted(desk.form()), accepted(desk.form())
+    lead = desk.lead(a["lead_id"])
+    body = {"key": uuid4().hex, "form_id": b["form_id"], "to_lead": None, "reason": "Hai người cùng số", "expected_revision": lead["revision"]}
+    result = accepted(desk.act(lead, "placements", body))
+    with Session(bind_of()) as db:
+        set_context(db, actor=desk.owner["id"], tenant=desk.owner["tenant"])
+        sign_actor(db, desk.owner["id"])
+        stored = db.scalar(select(KnowledgeCommand.request_digest).filter_by(client_id=desk.client, key=body["key"]))
+    assert stored == digest(canonical(["lead_place", lead["id"], body]))
+    assert accepted(desk.act(lead, "placements", body)) == result

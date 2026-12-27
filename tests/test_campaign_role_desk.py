@@ -169,3 +169,48 @@ def test_sales_reasons_are_scoped_ordered_and_replay_safe(api, agency):
     accepted(api.post(desk + "/grants", headers=owner["headers"], json={
         "subject": operator["id"], "role": "marketing_operator", "enabled": False, "expected_revision": 1, "key": uuid4().hex}))
     assert api.get(read, headers=operator["headers"]).status_code == 404
+
+
+def test_same_session_is_not_a_buyer_or_a_contact_permission(api, agency):
+    owner, desk, plan, operator, sales, other, sibling = rfq_handoff(api, agency)
+    url = desk + "/marketing_operator/inbox"
+    def inbox():
+        return {i["value"]["id"]: i for i in accepted(api.get(url, headers=operator["headers"]))["items"]}
+    root = desk.removesuffix("/business-desk") + "/sandbox"
+    at = (datetime.now(timezone.utc) - timedelta(minutes=5)).isoformat()
+    def send(kind, **fields):
+        return accepted(api.post(root + "/commands", headers=owner["headers"], json={
+            "kind": kind, "plan_id": plan["id"], "request_id": uuid4().hex, "occurred_at": at, **fields}))
+    send("session", session_id="shared", actor_key="anonymous")
+    for i, purpose in enumerate(["quote_request", "none"]):
+        send("rfq", rfq_id=f"other-{i}", session_id="shared", product_id=plan["product_id"], unit="machine",
+             quantity="2", required_date=at[:10], location="Kho thử", contact_purpose=purpose)
+    rows = inbox()
+    assert len(rows) == 4
+    assert rows["other-0"]["identity_review"] == {"decision": "keep_separate", "reason": "unverified_identity"}
+    assert rows["other-1"]["identity_review"] == {"decision": "keep_separate", "reason": "no_quote_permission"}
+    assert [r["value"]["id"] for r in accepted(api.get(desk + "/sales_recipient/inbox", headers=sales["headers"]))["items"]
+            if r["value"]["id"].startswith("other-")] == []
+    accepted(api.post(desk + "/marketing_operator/decisions", headers=operator["headers"], json={
+        "kind": "sales", "plan_id": plan["id"], "request_id": uuid4().hex, "rfq_id": "rfq-101", "step": "cancel",
+        "expected_revision": 2, "occurred_at": at, "reason": "Khách rút yêu cầu"}))
+    after = inbox()
+    assert after["rfq-101"]["identity_review"]["reason"] == "inactive_request"
+    assert after["rfq-102"] == rows["rfq-102"]
+    report = accepted(api.get(root, headers=owner["headers"]))["report"]
+    assert report["rfqs"] == 4 and report["confirmed_revenue_vnd"] == 0
+    assert api.get(sibling + "/business-desk/marketing_operator/inbox", headers=operator["headers"]).status_code == 404
+    assert api.get(url, headers=other["headers"]).status_code == 404
+    accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+        "subject": operator["id"], "role": "marketing_operator", "enabled": False, "expected_revision": 1, "key": uuid4().hex}))
+    assert api.get(url, headers=operator["headers"]).status_code == 404
+
+
+def test_landing_purpose_never_substitutes_for_identity():
+    from app.campaign_role_desk import rfq_identity_review
+
+    row = {"state": "received", "contact_purpose": "quote_request"}
+    for consent in (None, {"granted": False, "purpose": "quote_request"}, {"granted": True, "purpose": "newsletter"}):
+        assert rfq_identity_review(row | {"intake": {"consent": consent}})["reason"] == "no_quote_permission"
+    valid = {"granted": True, "purpose": "quote_request"}
+    assert rfq_identity_review(row | {"intake": {"consent": valid}})["reason"] == "unverified_identity"

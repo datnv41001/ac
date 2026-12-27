@@ -423,6 +423,11 @@
     try { await api('/api/auth/request-verification', 'POST'); msg('Đã gửi mã mới vào hộp thư phát triển.'); }
     catch (error) { msg(error.message, true); }
   };
+  // Before these handlers exist, a native submission must never put credentials in the URL.
+  for (const id of ['register-form', 'login-form', 'verify-form', 'device-reauth']) {
+    for (const control of $(id).elements) control.disabled = false;
+  }
+  $('auth-starting').remove();
   $('workspace-select').addEventListener('change', async event => {
     const membership = state.memberships.find(m => m.tenant_id === event.target.value);
     if (membership) {

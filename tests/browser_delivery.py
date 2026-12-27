@@ -20,7 +20,10 @@ def register_and_login(page,address):
     form = page.locator("#register-form")
     form.locator('[name="email"]').fill(address)
     form.locator('[name="password"]').fill(password)
-    form.get_by_role("button").click()
+    with page.expect_response(lambda response: response.url.endswith("/api/auth/register") and
+                              response.request.method == "POST") as sent:
+        form.get_by_role("button").click()
+    assert sent.value.status == 202, sent.value.status
     login = page.locator("#login-form")
     expect(login.locator('[name="email"]')).to_have_value(address)
     login.get_by_label("Mật khẩu").fill(password)
@@ -121,6 +124,7 @@ def exercise():
                 wrong.get_by_role("button").click()
                 expect(visitor.locator("#link-hint")).to_contain_text("email khác")
                 switch_account(visitor)
+                expect(visitor.locator("#link-hint")).to_have_text("Đăng nhập hoặc tạo tài khoản bằng email nhận lời mời.")
                 register_and_login(visitor,address)
                 verify = visitor.locator("#verify-form")
                 expect(verify).to_be_visible()

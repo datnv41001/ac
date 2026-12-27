@@ -102,22 +102,23 @@ function createLeadDesk(api) {
 
   function sent(parent,lead,item) {
     const li=add(parent,'li'), c=item.contact;
-    add(li,'strong',item.form+' · '+item.page);
+    add(li,'strong','Phiếu '+(lead.forms.indexOf(item)+1)+' · '+item.form+' · '+item.page);
     add(li,'p',when(item.received_at)+' · '+brandName(item.brand_id));
     add(li,'p',[c.name,c.phone,c.email].filter(Boolean).join(' · '));
     add(li,'p','Cần: '+c.need);
     if(item.matched_on.length)add(li,'p','Ghép vào khách này vì trùng '+item.matched_on.map(k=>kinds[k]).join(' và ')
       +(item.differs_on.length ? ', nhưng '+item.differs_on.map(k=>kinds[k]).join(' và ')+' khác. Hãy kiểm tra.' : '.'));
-    const others=leads.filter(l=>l.id!==lead.id), waits=lead.candidates.length>0, only=lead.forms.length===1;
+    const others=leads.filter(l=>l.id!==lead.id), waits=item.candidates.length>0, only=lead.forms.length===1;
     if(!writes() || only && !waits && !others.length)return;
     const more=add(li,'details');more.open=waits;add(more,'summary',waits ? 'Ai đã gửi biểu mẫu này?' : only ? 'Cùng người với một khách khác?' : 'Không phải cùng một người?');
     decision(more,lead,'placements','Lưu',box=>{
-      const first=others.filter(l=>lead.candidates.includes(l.id)), rest=others.filter(l=>!first.includes(l));
+      const first=others.filter(l=>item.candidates.includes(l.id)), rest=others.filter(l=>!first.includes(l));
       const named=[...first,...rest].map(l=>[l.id,'Cùng người với '+personName(l)+' ('+l.forms.length+' biểu mẫu, '+(l.forms[0].contact.phone || l.forms[0].contact.email)+')']);
       return [choose(box,'Biểu mẫu này là của',[...(waits && !only ? [[lead.id,'Đúng người ở thẻ này, giữ nguyên']] : []),
         ...(only && !waits ? [] : [['',only ? 'Người khác, để riêng' : 'Người khác, tách thành khách mới']]),...named]),
         field(box,'Vì sao','input',{required:true,maxLength:200,placeholder:'Đừng ghi tên hay số của khách'})];
-    },([to,why])=>({form_id:item.id,to_lead:to.value || null,reason:why.value}),'Đã lưu. Biểu mẫu và lời đồng ý đi cùng đúng người gửi.',item.id);
+    },([to,why])=>({form_id:item.id,to_lead:to.value || null,reason:why.value,
+      expected_target_revision:leads.find(l=>l.id===to.value)?.revision}),'Đã lưu. Biểu mẫu và lời đồng ý đi cùng đúng người gửi.',item.id);
     more.querySelector('select').required=false;
   }
 
@@ -126,15 +127,28 @@ function createLeadDesk(api) {
     const head=add(box,'h3',personName(lead)), [text,tone]=steps[lead.state];
     head.id='lead-'+lead.id;head.tabIndex=-1;box.setAttribute('aria-labelledby',head.id);
     const chip=add(box,'span',text,'state-chip');if(tone)chip.dataset.tone=tone;
-    if(lead.candidates.length)add(box,'p','Thông tin liên hệ này đang thuộc nhiều khách. Hãy mở biểu mẫu và chọn đúng người.'
+    if(lead.candidates.length)add(box,'p','Có thông tin liên hệ trùng. Kiểm tra từng biểu mẫu trước khi chọn người gửi.'
       +(lead.candidates.every(id=>leads.some(l=>l.id===id)) ? '' : ' Có người chưa hiện trong danh sách: bấm «Hiện khách cũ hơn» ở cuối.'),'lead-alert');
     const forms=add(box,'details');forms.open=lead.candidates.length>0;add(forms,'summary','Biểu mẫu đã gửi: '+lead.forms.length);
     const all=add(forms,'ul');for(const item of lead.forms)sent(all,lead,item);
     for(const move of lead.placements)add(forms,'p','Đã xếp lại lúc '+when(move.at)+': '+move.reason);
     const agreed=add(box,'details');add(agreed,'summary','Lời đồng ý: '+lead.consents.length);
-    if(!lead.consents.length)add(agreed,'p','Khách chưa đồng ý cho dùng thông tin vào việc nào.');
+    agreed.dataset.consents=lead.id;
+    if(!lead.consents.length)add(agreed,'p','Không có sự đồng ý còn hiệu lực trên thẻ này.');
     const lines=add(agreed,'ul');
-    for(const c of lead.consents)add(lines,'li',purposes[c.purpose]+' · '+c.form+' ('+c.page+') · '+brandName(c.brand_id)+' · '+when(c.received_at)+' · «'+c.wording+'»');
+    const numbers=new Map(lead.forms.map((f,i)=>[f.id,i+1]));
+    const source=c=>purposes[c.purpose]+' · '+c.form+' ('+c.page+') · Phiếu '+numbers.get(c.form_id)+' · '+brandName(c.brand_id)+' · '+when(c.received_at);
+    if(records() && lead.consents.length)add(agreed,'p','Đối chiếu số phiếu trước khi ghi nhận. Chỉ cập nhật biểu mẫu này, chưa đồng bộ sang yêu cầu báo giá hay chuỗi liên hệ.');
+    for(const c of lead.consents){
+      const line=add(lines,'li',source(c)+' · «'+c.wording+'»');
+      if(records())decision(line,lead,'withdrawals','Ghi nhận đã rút',
+        box=>choose(box,'Khách đã rút đồng ý cho mục đích này?', [['','Chọn để xác nhận'],['withdraw','Đúng, chỉ trên biểu mẫu này']]),
+        ()=>({form_id:c.form_id,purpose:c.purpose}),'Đã ghi nhận khách rút đồng ý · '+purposes[c.purpose]+'.',c.form_id+'|'+c.purpose);
+    }
+    if(lead.withdrawals.length){
+      add(box,'p','Đã rút đồng ý trên '+lead.withdrawals.length+' mục. Xem chi tiết trong phần Lời đồng ý.','lead-alert');
+      for(const c of lead.withdrawals)add(lines,'li','Đã rút · '+source(c)+' · Ghi nhận lúc '+when(c.at));
+    }
     add(box,'h4','Hợp đồng phạm vi công việc');
     const s=lead.scope;
     if(s){
@@ -159,18 +173,25 @@ function createLeadDesk(api) {
         pick=>({brand_id:pick.value,sow_revision:s.revision,sow_digest:s.digest}),again ? 'Đã đổi thương hiệu.' : 'Đã mở bước khởi động.');
   }
 
-  const typed=()=>[...list.querySelectorAll('[data-keep]')].map(box=>[box.dataset.keep,box.querySelector('select')?.value,box.querySelector('input')?.value]).filter(row=>row[2]);
+  const typed=()=>[...list.querySelectorAll('[data-keep]')].map(box=>[box.dataset.keep,box.querySelector('select')?.selectedIndex===-1 ? null : box.querySelector('select')?.value,box.querySelector('input')?.value,
+    leads.find(l=>l.id===box.querySelector('select')?.value)?.revision]).filter(row=>row[2]);
   function restore(rows) {
-    for(const [keep,choice,words] of rows){
+    for(const [keep,choice,words,revision] of rows){
       const box=[...list.querySelectorAll('[data-keep]')].find(b=>b.dataset.keep===keep), pick=box?.querySelector('select');
       if(!box)continue;
-      if([...pick.options].some(o=>o.value===choice))pick.value=choice;
+      if(![...pick.options].some(o=>o.value===choice) || (choice && !leads.some(l=>l.id===choice && l.revision===revision))){
+        pick.selectedIndex=-1;
+        pick.setCustomValidity('Thẻ đích đã thay đổi. Hãy chọn lại người gửi.');
+        pick.onchange=()=>pick.setCustomValidity('');
+        add(box,'p','Thẻ đích đã thay đổi. Hãy chọn lại người gửi.','lead-alert');
+      }else pick.value=choice;
       box.querySelector('input').value=words;
       for(let up=box.closest('details');up;up=up.parentElement.closest('details'))up.open=true;
     }
   }
   async function load(message,focus) {
-    const mine=++turn, open=new Set([...list.querySelectorAll('article')].filter(a=>a.querySelector('details[open]')).map(a=>a.dataset.id));
+    const mine=++turn, open=new Set([...list.querySelectorAll('article')].filter(a=>a.querySelector('details:first-of-type[open]')).map(a=>a.dataset.id));
+    const consents=new Set([...list.querySelectorAll('details[data-consents][open]')].map(d=>d.dataset.consents));
     loaded=[tenant,user,role,picker.value].join('|');
     if(!picker.value)return;
     if(!message)notice.textContent='Đang tải danh sách khách…';
@@ -189,6 +210,7 @@ function createLeadDesk(api) {
       if(!leads.length)add(list,'p','Chưa có ai gửi biểu mẫu cho khách hàng này.','empty');
       for(const lead of leads)card(lead);
       for(const id of open){const first=list.querySelector('[data-id="'+CSS.escape(id)+'"] details');if(first)first.open=true;}
+      for(const el of list.querySelectorAll('details[data-consents]'))el.open=consents.has(el.dataset.consents);
       restore(drafts);
       if(part.total>read){
         add(list,'p','Đang hiện '+leads.length+' khách mới nhất trong '+part.total+'.');

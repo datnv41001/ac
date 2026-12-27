@@ -119,6 +119,11 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     node(card,'p',(labels[value.state]||value.state)+' · Lần cập nhật '+value.revision);
     if(x.entity==='leads' && active!=='reviewer'){
+      if(x.identity_review?.decision==='keep_separate'){
+        const why={inactive_request:'Yêu cầu đã đóng.',no_quote_permission:'Chưa có quyền phản hồi báo giá.',
+          unverified_identity:'Chưa xác minh người mua. Phiên truy cập không xác định người gửi.'};
+        node(card,'p','Giữ riêng phiếu · '+why[x.identity_review.reason]);
+      }
       const history=(value.feedback||[]).filter(f=>f.step==='accept' || f.step==='reject');
       if(history.length){
         node(card,'strong','Lịch sử tiếp nhận và từ chối');

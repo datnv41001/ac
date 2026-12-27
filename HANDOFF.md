@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS148 · Biểu mẫu, yêu cầu báo giá và đồng ý · 27/12/2026
+
+Dùng mục 0 của sổ cho việc tiếp theo. Khi làm việc với dữ liệu thử, mở **Hợp đồng phạm vi công việc → Khách gửi biểu mẫu**. Xem từng phiếu ở phần biểu mẫu. Trong **Lời đồng ý**, đối chiếu số phiếu trên cùng thẻ, mục đích, thương hiệu và thời điểm. Chủ tài khoản hoặc quản trị chọn xác nhận rồi bấm **Ghi nhận đã rút** nếu khách đã rút cho mục đích đó. Người biên tập đọc lại thẻ để thấy mục đã rút. Số phiếu là vị trí hiển thị trên thẻ hiện tại, khóa bền vững là `form_id`. Tách hoặc chuyển thẻ vẫn giữ dấu rút. Không dùng thao tác này để thay đổi RFQ hay gửi tin.
+
+Khi thẻ đích thay đổi giữa lúc soạn và lưu, đọc lại rồi chọn lại khách. Ở **Chiến dịch → Bàn giao nghiệp vụ**, đọc lý do giữ riêng từng RFQ. Không lấy phiên làm danh tính. Nếu màn đăng nhập chưa sẵn sàng, đợi trình xử lý hoặc tải lại. Không nhập khi ứng dụng chưa khởi động.
+
+**Tương thích** · API bổ sung `POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/withdrawals` nhận `key`, `expected_revision`, `form_id`, `purpose`. Chỉ rút mục của một biểu mẫu do nhân viên nhập. GET trả `consents` còn hiệu lực và `withdrawals`. Xếp lại nhận thêm `expected_target_revision`. Gửi lại lệnh cũ không có trường này vẫn giữ biên nhận. Không thay schema. Nếu có bản ghi `lead_withdraw`, không dùng lại trình đọc cũ cho dữ liệu đó vì có thể hiện nhầm đồng ý còn hiệu lực. Khi cần lùi, dừng ghi, giữ nguyên nhật ký, dùng bản đọc hiểu dấu rút và thử phục hồi trên bản cách ly trước.
+
 ## MS147 · thay cơ chế tiếp quản ngày 27/12/2026
 
 Chủ dự án chuyển quy chế trong repo sang V2.0. Dùng `scripts/amc_takeover.py` để kiểm bản nhận. Một điều phối giữ `RUN.lock`. Điều phối có thể dành phạm vi và tài nguyên cho từng đội, tách thời điểm tích hợp và ghi sổ qua `scripts/auto_lab.py`. [Cú pháp và điều kiện](docs/AMC-AUTO-DEV-INSTRUCTIONS.md). Quyền remote, CI, lịch thật, cài đặt và nghiệm thu phải được xác minh riêng. Mọi hướng dẫn trước MS147 về việc tiếp theo, quyền Git, đường dẫn và lịch chỉ mô tả thời điểm cũ.

@@ -264,6 +264,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/scope": (
         "sow_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/withdrawals": (
+        "form_id",
+    ),
     "POST /api/tenants/{tenant_id}/commercial/contracts": (
         "sow_id",
     ),

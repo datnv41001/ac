@@ -194,6 +194,12 @@ Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người
 
 **Đối chiếu thiết kế ngày 27/12/2026.** Tách nhận việc khỏi giai đoạn khách hàng và việc tạo cơ hội. [HubSpot lifecycle](https://knowledge.hubspot.com/records/use-lifecycle-stages) · [Dynamics 365 qualification](https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales). Dùng lại lý do từ chối của chính hồ sơ. Xem xét hàng chờ bước tiếp theo khi có quy tắc thời hạn. [Odoo 19 CRM](https://www.odoo.com/documentation/19.0/applications/sales/crm/pipeline/lost_opportunities.html) · [Dynamics 365 work list](https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list). Hai điều kiện thiết kế tiếp theo là hạn của báo giá và khả năng giải thích số dự báo theo người và kỳ. [Odoo 19 Sales](https://www.odoo.com/documentation/19.0/applications/sales/sales/sales_quotations/deadline.html) · [Dynamics 365 forecast](https://learn.microsoft.com/en-us/dynamics365/sales/view-forecasts). Đây là suy luận thiết kế cho AMC. Không nhập mã, mua dịch vụ hay xác nhận hiệu quả kinh doanh từ tài liệu của hãng.
 
+### Điều chỉnh P05–P06 sau rà soát nguồn · MS148 · 27/12/2026
+
+- **Marketing và Sales** đọc trên inbox có phân quyền. Khi yêu cầu đã hủy hoặc bị từ chối thì hiện đã đóng. Khi thiếu mục đích thì báo chưa có quyền phản hồi. Ngay cả khi có quyền báo giá vẫn thiếu định danh. Hai RFQ được giữ riêng, không phát sinh cơ hội, đơn hoặc doanh thu do suy đoán.
+- **RevOps** giữ giao dịch nguồn riêng với thẻ người liên hệ. Danh sách gợi ý kiểm lại liên hệ của từng phiếu. Việc rút một mục chỉ tác động lên đúng phiếu, kể cả sau chuyển. Bàn lead vẫn dùng quy tắc liên hệ cũ cho biểu mẫu nhân viên nhập. Dữ liệu đó không phải chứng cứ nhận dạng người gửi RFQ. Phân biệt gợi ý, lựa chọn của nhân viên và nguồn đã xác minh. Tham khảo [quy trình xem và tách lead trùng của Dynamics 365](https://learn.microsoft.com/en-us/dynamics365/sales/manage-duplicate-leads).
+- **Tiếp theo** đo thời gian chờ từ lần giao hiện hành và thử đổi người, từ chối, giao lại, mất quyền và thời gian thiếu. Không đặt hạn giả. Song song thiết kế bằng chứng định danh độc lập có bên cấp, phạm vi, phiên bản, thời hạn và cơ chế rút. Chỉ khi có nguồn được phép mới đánh giá hai RFQ cùng người và thử tách lại. Đo ghép sai, bỏ sót và thời gian nhân viên xử lý, đối chiếu trên dữ liệu tổng hợp trước pilot.
+
 ### Đường đi và điều kiện tiếp tục
 
 | Pha cũ | Thứ tự và bằng chứng cần thêm |

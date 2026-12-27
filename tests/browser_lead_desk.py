@@ -1,6 +1,8 @@
 """The section «Khách gửi biểu mẫu» of the screen «Hợp đồng phạm vi công việc»: two forms, one person, the split, the chain and the masks."""
 import json
 import os
+from pathlib import Path
+from time import monotonic
 from datetime import datetime, timedelta
 
 import pytest
@@ -220,5 +222,82 @@ def test_an_older_person_and_a_waiting_form_are_reached_on_the_screen(api):  # n
             mai.get_by_label("Chọn nhầm thương hiệu?").select_option(sister)
             mai.get_by_role("button", name="Đổi thương hiệu").press("Enter")
             expect(mai).to_contain_text("cho Gạch cao cấp, theo bản 1 của hợp đồng.")
+        finally:
+            browser.close()
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+@pytest.mark.parametrize("width", [1440, 820, 390])
+def test_withdraw_one_purpose_and_read_it_as_an_editor(api, width, tmp_path):  # noqa: F811
+    desk = Desk(api)
+    accepted(desk.form(consents=[{"purpose": p, "wording": "Tôi đồng ý"} for p in ("quote_request", "newsletter")]))
+    folder = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "consent"
+    folder.mkdir(parents=True, exist_ok=True)
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page(viewport={"width": width, "height": 900}, has_touch=width < 1440, reduced_motion="reduce")
+            enter(page, origin, desk.owner, desk.owner["tenant"])
+            card = page.locator("#lead-list article")
+            card.get_by_text("Lời đồng ý: 2").press("Enter")
+            row = card.locator("li").filter(has_text="Nhận bản tin")
+            choice = row.get_by_label("Khách đã rút đồng ý")
+            expect(choice).to_have_count(1)
+            button = row.get_by_role("button", name="Ghi nhận đã rút")
+            button.press("Enter")
+            expect(choice).to_be_focused()
+            choice.select_option("withdraw")
+            choice.press("Tab")
+            expect(button).to_be_focused()
+            start = monotonic()
+            page.keyboard.press("Enter")
+            expect(page.locator("#lead-notice")).to_contain_text("Đã ghi nhận khách rút đồng ý")
+            elapsed = round((monotonic() - start) * 1000)
+            expect(card.get_by_text("Đã rút · Nhận bản tin", exact=False)).to_be_visible()
+            expect(card).to_contain_text("Nhận báo giá · Biểu mẫu báo giá")
+            looks_right(page)
+            for theme in ("light", "dark"):
+                page.emulate_media(color_scheme=theme)
+                expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                card.screenshot(path=folder / f"{width}-{theme}.png", animations="disabled")
+            (folder / f"{width}.json").write_text(json.dumps({"withdraw_reload_ms": elapsed}))
+            page.close()
+            other = browser.new_page(viewport={"width": width, "height": 900})
+            enter(other, origin, desk.editor, desk.owner["tenant"])
+            other.locator("#lead-list").get_by_text("Lời đồng ý: 1").press("Enter")
+            expect(other.get_by_text("Đã rút · Nhận bản tin", exact=False)).to_be_visible()
+            expect(other.get_by_role("button", name="Ghi nhận đã rút")).to_have_count(0)
+            expect(other.locator("#lead-list")).not_to_contain_text(TILES["name"])
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_reload_stale_person_twice(api):  # noqa: F811
+    desk = Desk(api)
+    a = accepted(desk.form(name="Mai"))
+    b = accepted(desk.form(name="Bình", phone="0900 000 111"))
+    accepted(desk.form(name="Khánh", phone="0900 000 222"))
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page()
+            enter(page, origin, desk.owner, desk.owner["tenant"])
+            card = page.locator("#lead-list article").filter(has=page.get_by_role("heading", name="Mai", exact=True))
+            card.get_by_text("Biểu mẫu đã gửi: 1").press("Enter")
+            card.get_by_text("Cùng người với một khách khác?").press("Enter")
+            pick = card.get_by_label("Biểu mẫu này là của")
+            pick.select_option(b["lead_id"])
+            card.get_by_label("Vì sao").fill("Đang đối chiếu")
+            accepted(desk.form(name="Bình", phone="0900 000 111"))
+            for _ in range(2):
+                with page.expect_response("**/leads?limit=*"):
+                    page.locator("#lead-reload").click()
+                expect(card.get_by_text("Thẻ đích đã thay đổi", exact=False)).to_be_visible()
+                expect(pick).to_have_value("")
+                assert not pick.evaluate("el => el.validity.valid")
+            expect(card.get_by_label("Vì sao")).to_have_value("Đang đối chiếu")
+            pick.select_option(b["lead_id"])
+            assert pick.evaluate("el => el.validity.valid")
+            assert desk.lead(a["lead_id"])["placements"] == []
         finally:
             browser.close()

@@ -271,8 +271,12 @@ def test_a_visit_with_an_agreed_hour_and_no_person_still_waits(api, agency, monk
     walk = Walk(api, agency, CASES[1], monkeypatch)
     walk.plan()
     walk.request("visit", ago(seconds=2))
-    walk.send("appointment_decision", walk.owner, appointment_id="visit", expected_revision=1, step="confirm", confirmed_for=ago(seconds=1),
-              occurred_at=ago(seconds=1))
+    when = ago(seconds=1)
+    earlier = (datetime.fromisoformat(when) - timedelta(microseconds=1)).isoformat()
+    walk.send("appointment_decision", walk.owner, appointment_id="visit", expected_revision=1, step="confirm",
+              confirmed_for=earlier, occurred_at=when, code=409)
+    walk.send("appointment_decision", walk.owner, appointment_id="visit", expected_revision=1, step="confirm",
+              confirmed_for=when, occurred_at=when)
     # the hour is agreed but nobody was named to come: the request still waits for a person
     [assign] = of(walk.see()["decisions"]["items"], "assign_request")
     assert assign["count"] == 1

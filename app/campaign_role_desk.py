@@ -208,10 +208,28 @@ class Desk:
             self.db.execute(Record.__table__.insert().values(**row))
 
 
+def rfq_identity_review(value):
+    """Campaign attribution and permission to answer are not buyer identity proofs."""
+    consent = (value.get("intake") or {}).get("consent")
+    if value["state"] in {"cancelled", "rejected"}:
+        reason = "inactive_request"
+    elif value.get("contact_purpose") != "quote_request" or (
+            "intake" in value and consent != {"purpose": "quote_request", "granted": True}):
+        reason = "no_quote_permission"
+    else:
+        # Neither the manual nor landing contract provides a verified contact yet.
+        reason = "unverified_identity"
+    return {"decision": "keep_separate", "reason": reason}
+
+
 @router.get("/{role}/inbox")
 def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user),db:Session=Depends(get_db)):
     desk=Desk(db,user,tenant_id,campaign_id,role,write=False)
     state=desk.inspect()
+    if role in ROUTING or role == "sales_recipient":
+        for item in state["items"]:
+            if item["entity"] == "leads":
+                item["identity_review"] = rfq_identity_review(item["value"])
     return {"campaign_id":campaign_id,"role":role,"items":state["items"],"feedback":state["feedback"]}
 
 

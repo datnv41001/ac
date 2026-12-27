@@ -29,7 +29,7 @@ from .text_hygiene import IGNORABLE
 from .text_search import exact, plain
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/leads", tags=["Leads"])
-FORM, PLACE, SCOPE, ONBOARD = OPS = ("lead_form", "lead_place", "lead_scope", "lead_onboarding")
+FORM, PLACE, SCOPE, ONBOARD, WITHDRAW = OPS = ("lead_form", "lead_place", "lead_scope", "lead_onboarding", "lead_withdraw")
 CONTACT, HIDDEN = "lead_contact", "•••"
 LIMITS = ["Synthetic people only; nobody is written to or called from here.",
           "Forms are put together by telephone number or mail address, never by name; a person can take them apart."]
@@ -73,8 +73,11 @@ Whole = Annotated[int, Field(strict=True, ge=1)]
 Mail = Annotated[EmailStr, BeforeValidator(lambda v: _seen(v) if isinstance(v, str) else v)]
 
 
+Purpose = Literal["quote_request", "appointment_request", "newsletter", "offers", "service_follow_up"]
+
+
 class Consent(Input):
-    purpose: Literal["quote_request", "appointment_request", "newsletter", "offers", "service_follow_up"]
+    purpose: Purpose
     wording: Open
 
 
@@ -105,7 +108,13 @@ class Change(Input):
     expected_revision: Whole
 
 
+class Withdrawal(Change):
+    form_id: Ref
+    purpose: Purpose
+
+
 class Placement(Change):
+    expected_target_revision: Whole | None = None
     form_id: Ref
     to_lead: Ref | None  # None: another person, who gets a lead of their own; the lead itself: a form that waited stays here
     reason: Open
@@ -155,7 +164,11 @@ class Desk(Store):
             if lead["revision"] != body.expected_revision:
                 conflict("The lead changed since it was read; reload it")
             return {"n": count + 1, "lead_id": lead_id, "by": self.actor, "at": stamp(at), **make(leads, lead)}, "internal", None
-        return _public(self.command(operation, body, write, target=lead_id))
+        # Older placement receipts include to_lead=null on splits, but predate the target revision.
+        inputs = None
+        if operation == PLACE and body.expected_target_revision is None:
+            inputs = body.model_dump(mode="json", exclude={"expected_target_revision"})
+        return _public(self.command(operation, body, write, target=lead_id, fingerprint_input=inputs))
 
 
 def _public(row):
@@ -165,13 +178,15 @@ def _public(row):
 def _leads(s):
     """Every lead with its forms, worked out from the journal in the order it was written (`n`, never the clock)."""
     events = [(row.operation, row.result) for row in s.db.scalars(s.query(Record).where(Record.operation.in_(OPS)))]
-    leads, forms = {}, {}
+    leads, forms, withdrawn = {}, {}, {}
     for operation, event in sorted(events, key=lambda e: e[1]["n"]):
         lead = leads.setdefault(event["lead_id"], {"id": event["lead_id"], "forms": [], "placements": [], "sow_id": None, "onboarding": None})
         lead["revision"] = event["n"]
         if operation == FORM:
             forms[event["form_id"]] = event
             lead["forms"].append(event)
+        elif operation == WITHDRAW:
+            withdrawn.setdefault(event["form_id"], {})[event["purpose"]] = event
         elif operation == SCOPE:
             lead["sow_id"] = event["sow_id"]
         elif operation == ONBOARD:
@@ -185,6 +200,10 @@ def _leads(s):
             target["revision"] = event["n"]
             for touched in {lead["id"]: lead, target["id"]: target}.values():
                 touched["placements"] = [*touched["placements"], move]
+    # Project withdrawals only after all placements. A move must not resurrect a grant
+    # by reading the immutable original form, or revoke a different person's purpose.
+    for lead in leads.values():
+        lead["forms"] = [{**f, "withdrawn": withdrawn.get(f["form_id"], {})} for f in lead["forms"]]
     return {k: lead for k, lead in leads.items() if lead["forms"]}, len(events)
 
 
@@ -212,6 +231,13 @@ def _masked(body):
             "email": f"{body.email[0]}{HIDDEN}@{HIDDEN}" if body.email else None, "need": need}
 
 
+def _current_candidates(form, leads):
+    # Only recheck the original suggestions. A new form with a shared phone must
+    # never silently resolve an earlier ambiguity or make two waiting forms point at each other.
+    return [key for key in form["candidates"] if key in leads and any(
+        f["match"].get(kind) == value for f in leads[key]["forms"] for kind, value in form["match"].items())]
+
+
 def _show(s, leads, chosen):
     """The chain of each lead as one record: forms, consents, statement of work and onboarding as they stand now."""
     raw = {}
@@ -231,10 +257,19 @@ def _show(s, leads, chosen):
                 stands = "signoff_needed" if not sow["effective"] else "in_force" if same else "terms_changed"
                 opened, state = {**_public(opened), "state": stands}, {"in_force": "onboarding", "terms_changed": "confirm_onboarding"}.get(stands, state)
         forms = [{"id": f["form_id"], **{k: f[k] for k in ("brand_id", "form", "page", "received_at", "matched_on", "differs_on", "by")},
-                  "contact": raw.get(f["form_id"], f["contact"])} for f in lead["forms"]]
+                  "contact": raw.get(f["form_id"], f["contact"]), "candidates": _current_candidates(f, leads)} for f in lead["forms"]]
+        consents, withdrawals = [], []
+        for form in lead["forms"]:
+            origin = {k: form[k] for k in ("form_id", "form", "page", "brand_id", "received_at")}
+            for consent in form["consents"]:
+                event = form["withdrawn"].get(consent["purpose"])
+                if event:
+                    withdrawals.append({**origin, **consent, "at": event["at"], "by": event["by"]})
+                else:
+                    consents.append({**origin, **consent})
         shown.append({"id": lead["id"], "revision": lead["revision"], "state": state, "forms": forms, "placements": lead["placements"],
-                      "consents": [{**c, "form_id": f["form_id"], **{k: f[k] for k in ("form", "page", "brand_id", "received_at")}} for f in lead["forms"] for c in f["consents"]],
-                      "candidates": sorted({c for f in lead["forms"] for c in f["candidates"] if c in leads and c != lead["id"]}), "scope": scope, "onboarding": opened})
+                      "consents": consents, "withdrawals": withdrawals,
+                      "candidates": sorted({c for f in forms for c in f["candidates"]}), "scope": scope, "onboarding": opened})
     return shown
 
 
@@ -291,6 +326,22 @@ def record(tenant_id: str, client_id: str, body: Form, user=Depends(current_user
     return _public(s.command(FORM, body, make, fingerprint_input=s.keyed("form", body.model_dump(mode="json"))))
 
 
+@router.post("/{lead_id}/withdrawals", status_code=201)
+def withdraw(lead_id: str, body: Withdrawal, s=Depends(writer)):
+    if not s.approver:  # authorise before replaying any receipt
+        missing()
+
+    def make(leads, lead):
+        form = next((f for f in lead["forms"] if f["form_id"] == body.form_id), None)
+        if not form or not any(c["purpose"] == body.purpose for c in form["consents"]):
+            missing()
+        if body.purpose in form["withdrawn"]:
+            conflict("Consent already withdrawn for this form and purpose")
+        return {"form_id": body.form_id, "purpose": body.purpose, "brand_id": form["brand_id"]}
+
+    return s.change(WITHDRAW, lead_id, body, make)
+
+
 @router.post("/{lead_id}/placements", status_code=201)
 def place(lead_id: str, body: Placement, s=Depends(writer)):
     def make(leads, lead):
@@ -302,6 +353,10 @@ def place(lead_id: str, body: Placement, s=Depends(writer)):
             target = lead_id
         if target and target not in leads or target == lead_id and not form["candidates"]:
             missing()
+        if body.expected_target_revision is not None and (not target or leads[target]["revision"] != body.expected_target_revision):
+            conflict("The target changed since it was read; reload both cards")
+        if target in form["candidates"] and target not in _current_candidates(form, leads) and body.expected_target_revision is None:
+            conflict("The suggested contact changed since it was read; reload both cards")
         if only and target != lead_id and lead["sow_id"]:
             conflict("This lead already has a statement of work; move the forms of the other lead here instead")
         return {"form_id": body.form_id, "to_lead": target or new_id(), "reason": body.reason}
