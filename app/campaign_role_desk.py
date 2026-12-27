@@ -13,7 +13,7 @@ from .campaign_planner import campaign_store
 from .database import get_db
 from .knowledge_contracts import Input
 from .knowledge_models import KnowledgeCommand as Record
-from .knowledge_store import canonical, conflict, digest, missing, signed_document, stamp
+from .knowledge_store import aware, canonical, conflict, digest, missing, parse_time, signed_document, stamp
 from .models import Membership, User, new_id
 from .security import current_user
 
@@ -222,15 +222,56 @@ def rfq_identity_review(value):
     return {"decision": "keep_separate", "reason": reason}
 
 
+def assignment_time(value, now):
+    # In the RFQ state machine only assign and commercial reassign enter assigned.
+    # Use business time, never substitute the journal write time or the original intake.
+    start, event_at = value.get("occurred_at"), value.get("last_event_at")
+    if not value.get("assignee_id") or not isinstance(start, str) or not isinstance(event_at, str):
+        return None
+    try:
+        received, assigned = parse_time(start), parse_time(event_at)
+        if received.tzinfo is None or assigned.tzinfo is None:
+            return None
+        if aware(received) <= aware(assigned) <= now:
+            return aware(assigned)
+    except (ValueError, OverflowError):
+        return None
+    return None
+
+
+def sales_queue(items, observed_at, eligible):
+    """Read projection of visible pending assignments. Never stored in a decision receipt."""
+    now = aware(observed_at)
+    access, entries = {}, []
+    for item in items:
+        value = item["value"]
+        if item["entity"] != "leads" or value["state"] != "assigned":
+            continue
+        subject = value.get("assignee_id")
+        if subject not in access:
+            access[subject] = bool(subject and eligible(subject, "sales_recipient"))
+        assigned = assignment_time(value, now)
+        entries.append({
+            "plan_id": value["plan_id"], "rfq_id": value["id"], "revision": value["revision"],
+            "assigned_at": stamp(assigned) if assigned else None,
+            "elapsed_seconds": int((now - assigned).total_seconds()) if assigned else None,
+            "recipient_has_access": access[subject],
+        })
+    entries.sort(key=lambda row: (row["assigned_at"] is None, row["assigned_at"] or "", row["rfq_id"]))
+    return {"observed_at": stamp(now), "entries": entries}
+
+
 @router.get("/{role}/inbox")
 def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user),db:Session=Depends(get_db)):
     desk=Desk(db,user,tenant_id,campaign_id,role,write=False)
     state=desk.inspect()
+    result = {"campaign_id": campaign_id, "role": role, "items": state["items"], "feedback": state["feedback"]}
     if role in ROUTING or role == "sales_recipient":
         for item in state["items"]:
             if item["entity"] == "leads":
                 item["identity_review"] = rfq_identity_review(item["value"])
-    return {"campaign_id":campaign_id,"role":role,"items":state["items"],"feedback":state["feedback"]}
+        result["sales_queue"] = sales_queue(state["items"], desk.store.now(), desk.eligible)
+    return result
 
 
 def permitted(role,cmd):

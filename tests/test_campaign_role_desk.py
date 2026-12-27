@@ -214,3 +214,112 @@ def test_landing_purpose_never_substitutes_for_identity():
         assert rfq_identity_review(row | {"intake": {"consent": consent}})["reason"] == "no_quote_permission"
     valid = {"granted": True, "purpose": "quote_request"}
     assert rfq_identity_review(row | {"intake": {"consent": valid}})["reason"] == "unverified_identity"
+
+
+def test_current_sales_queue_survives_reassignment_revocation_and_replay(api, agency):
+    owner, desk, plan, operator, sales, other, sibling = rfq_handoff(api, agency)
+    new = reader(api, owner, "viewer")
+    route, recipient = "marketing_operator", "sales_recipient"
+
+    def grant(actor, role, rev=0, enabled=True):
+        accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+            "key": uuid4().hex, "subject": actor["id"], "role": role, "enabled": enabled, "expected_revision": rev}))
+
+    def read(actor=operator, role=route):
+        return api.get(desk + "/" + role + "/inbox", headers=actor["headers"])
+
+    def queue(actor=operator, role=route):
+        body = accepted(read(actor, role))
+        clock = body["sales_queue"]
+        snapshot = datetime.fromisoformat(clock["observed_at"])
+        visible = {i["value"]["id"]: i["value"] for i in body["items"] if i["entity"] == "leads" and i["value"]["state"] == "assigned"}
+        assert len(visible) == len(clock["entries"])
+        for item in clock["entries"]:
+            value = visible[item["rfq_id"]]
+            assert item["plan_id"] == value["plan_id"] and item["revision"] == value["revision"]
+            assert item["assigned_at"] == value["last_event_at"]
+            assert item["elapsed_seconds"] == int((snapshot - datetime.fromisoformat(item["assigned_at"])).total_seconds())
+        return clock["entries"]
+
+    def act(who, role, data):
+        return api.post(desk + "/" + role + "/decisions", headers=who["headers"], json=data)
+
+    first = queue()
+    assert [r["rfq_id"] for r in first] == ["rfq-101", "rfq-102"]
+    assert all(r["elapsed_seconds"] >= 3600 and r["recipient_has_access"] for r in first)
+    assert read(other).status_code == 404
+    assert api.get(sibling + "/business-desk/" + route + "/inbox", headers=operator["headers"]).status_code == 404
+    grant(operator, "reviewer")
+    assert "sales_queue" not in accepted(read(operator, "reviewer"))
+    grant(new, recipient)
+    assert queue(new, recipient) == []
+    grant(sales, recipient, 1, False)
+    assert read(sales, recipient).status_code == 404
+    assert all(not item["recipient_has_access"] for item in queue())
+    # Regrant doesn't create a new assignment; even an unchanged role name can mask a changed membership epoch.
+    grant(sales, recipient, 2)
+    assert queue(sales, recipient)[0]["assigned_at"] == first[0]["assigned_at"]
+    change_fixture_membership(api, owner["tenant"], sales["id"], "editor")
+    change_fixture_membership(api, owner["tenant"], sales["id"], "viewer")
+    assert read(sales, recipient).status_code == 404
+    assert not queue(owner, "business_owner")[0]["recipient_has_access"]
+    grant(sales, recipient, 3)
+    instant = datetime.now(timezone(timedelta(hours=7))) - timedelta(minutes=12)
+    common = dict(kind="sales", plan_id=plan["id"], rfq_id="rfq-101")
+    move = dict(common, step="reassign", assignee_id=new["id"], reason="Đổi ca", request_id=uuid4().hex,
+                expected_revision=2, occurred_at=instant.isoformat())
+    moved = accepted(act(operator, route, move))
+    assert accepted(act(operator, route, move)) == moved
+    assert "sales_queue" not in moved and "elapsed_seconds" not in moved["value"]
+    pending, recent = queue()
+    assert pending["rfq_id"] == "rfq-102" and pending["assigned_at"] == first[1]["assigned_at"]
+    assert recent["rfq_id"] == "rfq-101" and recent["assigned_at"] == instant.astimezone(timezone.utc).isoformat()
+    assert recent["elapsed_seconds"] < pending["elapsed_seconds"]
+    assert [r["rfq_id"] for r in queue(sales, recipient)] == ["rfq-102"]
+    assert [r["rfq_id"] for r in queue(new, recipient)] == ["rfq-101"]
+    take = dict(common, step="accept", expected_revision=3, reason="Đã kiểm tra", request_id=uuid4().hex,
+                occurred_at=datetime.now(timezone.utc).isoformat())
+    assert act(sales, recipient, take).status_code == 404
+    assert act(new, recipient, take | {"expected_revision": 2}).status_code == 409
+    receipt = accepted(act(new, recipient, take))
+    assert accepted(act(new, recipient, take)) == receipt
+    assert queue(new, recipient) == []
+    assert [r["rfq_id"] for r in queue()] == ["rfq-102"]
+    grant(new, recipient, 1, False)
+    assert act(new, recipient, take).status_code == 404
+    accepted(act(operator, route, dict(common, rfq_id="rfq-102", step="cancel", reason="Rút yêu cầu",
+                                       request_id=uuid4().hex, expected_revision=2, occurred_at=datetime.now(timezone.utc).isoformat())))
+    assert queue() == []
+
+
+def test_sales_queue_has_one_read_clock_and_never_guesses_missing_times():
+    from app.campaign_role_desk import sales_queue
+
+    checks = []
+    now = datetime(2026, 12, 27, 12, tzinfo=timezone.utc)
+
+    def eligible(subject, role):
+        checks.append((subject, role))
+        return subject == "current"
+
+    def item(ident, at, **fields):
+        return {"entity": "leads", "value": {"id": ident, "plan_id": "p", "revision": 2, "state": "assigned",
+                "assignee_id": "current", "occurred_at": "2026-12-25T12:00:00Z", "last_event_at": at, **fields}}
+
+    known = "2026-12-27T11:15:00+07:00"
+    rows = [item("zero", now.isoformat()), item("previous", known), item("older", "2026-12-25T12:00:00Z", assignee_id="gone")]
+    invalid = [None, "", "invalid", "2026-12-27T09:30:00", "2026-12-27T12:00:01Z", "2025-12-27T12:00:00Z"]
+    rows += [item(f"unknown-{i}", at) for i, at in enumerate(invalid)]
+    rows += [item("bad-source", known, occurred_at=None), item("no-owner", known, assignee_id=None)]
+    rows += [item("same", known) | {"entity": "appointments"}]
+    rows += [item(f"excluded-{s}", known, state=s) for s in (
+        "received", "consulting", "awaiting_assignment", "qualified", "accepted", "rejected", "cancelled", "confirmed", "quoted", "ordered")]
+    snapshot = sales_queue(rows, now, eligible)
+    assert snapshot["observed_at"] == now.isoformat()
+    older, previous, just_now, *unknown = snapshot["entries"]
+    assert [r["rfq_id"] for r in (older, previous, just_now)] == ["older", "previous", "zero"]
+    assert [r["elapsed_seconds"] for r in (older, previous, just_now)] == [172800, 27900, 0]
+    assert not older["recipient_has_access"] and previous["recipient_has_access"]
+    assert len(unknown) == len(invalid) + 2
+    assert all(r["elapsed_seconds"] is None and r["assigned_at"] is None for r in unknown)
+    assert sorted(checks) == [("current", "sales_recipient"), ("gone", "sales_recipient")]

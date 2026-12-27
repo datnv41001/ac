@@ -32,3 +32,16 @@
 .engine-card button { margin:.2rem .35rem .2rem 0; }
 @media(max-width:760px){.engine-grid{grid-template-columns:minmax(0,1fr)}.engine-header label{width:100%}.engine-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:630px){.engine-card .engine-row[data-entity]{grid-template-columns:minmax(0,1fr)}.engine-row[data-entity]>.state-chip{order:-1;justify-self:start}}
+
+#campaign-role-desk .desk-queue, #campaign-role-desk .desk-wait {
+  display:grid; gap:.3rem; margin:.75rem 0; padding:.75rem 1rem; border-radius:8px;
+  background:var(--layer); color:var(--ink); font-variant-numeric:tabular-nums;
+}
+#campaign-role-desk .desk-queue { grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:.8rem; }
+#campaign-role-desk .desk-queue button { grid-area:1 / 2 / 3; }
+#campaign-role-desk .desk-wait { border-inline-start:4px solid var(--accent); }
+#campaign-role-desk .desk-wait p { margin:.2rem 0 0; padding:.6rem; border-radius:6px; color:var(--warn); background:var(--warn-bg); }
+@media(max-width:630px) {
+  #campaign-role-desk .desk-queue { grid-template-columns:minmax(0,1fr); }
+  #campaign-role-desk .desk-queue button { grid-area:auto; margin-top:.35rem; }
+}

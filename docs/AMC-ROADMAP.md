@@ -165,7 +165,7 @@ Chủ doanh nghiệp cần biết khách cần gì, ai xử lý và phần kết
 | Kênh và chuyển đổi · WF-09/10/11/12/13 | campaign_operations, community_desk, reply_drafts, page_structured_data, ad_accounts, production_landing | WF-11 thiếu đề xuất gắn URL được duyệt. Chỉ nối phản hồi khi có mã nguồn tương ứng. Không suy diễn nhu cầu từ lượt xem. Các kênh ngoài vẫn khóa ghi. |
 | Nuôi dưỡng, PR, thương mại · WF-14/15/16 | contact_sequences, influence_execution, marketing_catalog, case_split | Phải phân biệt mục đích, quyền và kênh của từng người. Khi rút đồng ý giữa hai bước, dừng đúng nơi. Cần phát triển quy trình chăm sóc, gia hạn, mua lại theo sự cho phép mới. |
 | Ghi nhận, báo cáo và tối ưu · WF-17/18/19 | figure_snapshots, weekly_report, period_report, optimization_questions | Đối soát trùng, dữ kiện thiếu và điều chỉnh muộn. So sánh theo nguồn và nhóm khách khi có quyền. Chưa suy ra ROI hoặc dự báo từ một tập thử. |
-| Tư vấn và tiếp nhận · WF-20 | business_intake, campaign_operations_crm, campaign_role_desk, campaign-role-desk.js | MS146 trả lại lý do cho điều phối. Tiếp theo đo thời gian chờ theo lần giao, nhận lại sau đổi người, hạn theo cấu hình và ngoại lệ khi không có lịch. Cần tách báo giá cho người mua khỏi báo giá dịch vụ của agency. |
+| Tư vấn và tiếp nhận · WF-20 | business_intake, campaign_operations_crm, campaign_role_desk, campaign-role-desk.js | MS146 trả lại lý do cho điều phối. MS149 xếp hàng chờ theo lần giao hiện hành và cảnh báo quyền. Còn thiếu chính sách lịch và hạn theo cấu hình. Cần tách báo giá cho người mua khỏi báo giá dịch vụ của agency. |
 | Phản hồi, hỗ trợ, vận hành · WF-21/22/23/24 | delivery, change_points, revision_rounds, support_desk, weekly_handover, billing_callbacks | WF-22 cần chặn khôi phục thiếu lịch sử quyền sau mốc sao lưu. Xử lý khiếu nại, hỗ trợ sau bán và gia hạn phải tách khỏi quyết định liên hệ tiếp thị. |
 
 ### Hợp đồng giữa hai phòng
@@ -194,6 +194,12 @@ Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người
 
 **Đối chiếu thiết kế ngày 27/12/2026.** Tách nhận việc khỏi giai đoạn khách hàng và việc tạo cơ hội. [HubSpot lifecycle](https://knowledge.hubspot.com/records/use-lifecycle-stages) · [Dynamics 365 qualification](https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales). Dùng lại lý do từ chối của chính hồ sơ. Xem xét hàng chờ bước tiếp theo khi có quy tắc thời hạn. [Odoo 19 CRM](https://www.odoo.com/documentation/19.0/applications/sales/crm/pipeline/lost_opportunities.html) · [Dynamics 365 work list](https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list). Hai điều kiện thiết kế tiếp theo là hạn của báo giá và khả năng giải thích số dự báo theo người và kỳ. [Odoo 19 Sales](https://www.odoo.com/documentation/19.0/applications/sales/sales/sales_quotations/deadline.html) · [Dynamics 365 forecast](https://learn.microsoft.com/en-us/dynamics365/sales/view-forecasts). Đây là suy luận thiết kế cho AMC. Không nhập mã, mua dịch vụ hay xác nhận hiệu quả kinh doanh từ tài liệu của hãng.
 
+### Hàng chờ giao nhận P06 · MS149 · 27/12/2026
+
+Trong WF-20, Marketing cần nhận ra phiếu có thể bị bỏ sót khi người được giao mất quyền. Sales cần biết phần việc chuyển đến mình. Lấy trạng thái mới nhất có quyền xem, dùng mốc giao nghiệp vụ và kiểm quyền lại khi đọc. Kiểm thu hồi, đổi người, giữ nháp, đọc lại và tiếp nhận trong lab. Chưa đo tỷ lệ bỏ sót ngoài thực tế.
+
+Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, từ lần giao đầu hay từ lần giao hiện tại. Theo dõi riêng để đổi người không che thời gian khách thực sự chờ. Chỉ gắn hạn khi có lịch, múi giờ, ngày nghỉ, quy tắc tạm dừng và người duyệt. Đánh giá tải theo số người nhận khác nhau trước khi đề xuất thay truy vấn quyền. Ưu tiên hiện tại theo [sổ điều hành](AMC-AUTO-DEV-LEDGER.md).
+
 ### Điều chỉnh P05–P06 sau rà soát nguồn · MS148 · 27/12/2026
 
 - **Marketing và Sales** đọc trên inbox có phân quyền. Khi yêu cầu đã hủy hoặc bị từ chối thì hiện đã đóng. Khi thiếu mục đích thì báo chưa có quyền phản hồi. Ngay cả khi có quyền báo giá vẫn thiếu định danh. Hai RFQ được giữ riêng, không phát sinh cơ hội, đơn hoặc doanh thu do suy đoán.
@@ -206,7 +212,7 @@ Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người
 |---|---|
 | P00 → P01 | Đối chiếu nhánh, bundle, bản thử và trùng lặp. Định nghĩa hợp đồng cho nhiệm vụ Sales theo quyền và người nhận. Chỉ đánh dấu AI chạy khi có invocation. |
 | P02 → P03 → P04 | Chặn mất điều kiện giá, mất quyền ảnh và lẫn sản phẩm. Kiểm đầu ra SEO theo URL, đối chiếu dữ kiện với phiên bản người nhận. |
-| P05 → P06 | Quyết định nguồn chuẩn và mục đích trước khi nối lead. Đi trọn thu nhận → tư vấn → giao → nhận hoặc từ chối → Marketing xem lý do → đối soát. Bước sau MS146 là hàng chờ SLA có chủ sở hữu và kiểm chứng qua đổi người. |
+| P05 → P06 | Quyết định nguồn chuẩn và mục đích trước khi nối lead. Đi trọn thu nhận → tư vấn → giao → nhận hoặc từ chối → Marketing xem lý do → đối soát. MS149 đã kiểm đổi người trên hàng chờ. Cần quyết định cách đo và lịch trước khi đặt hạn. |
 | P07 → P08 | Pilot adapter đọc một chiều trong sandbox khi được phép. Kiểm nhận lặp, mất kết nối, thu hồi và đồng bộ lại trước lịch nhắc. Không thêm lịch tự động trong lượt này. |
 | P09 → P10 | Thử B2B sản xuất, dịch vụ theo lịch và thuê bao. So chất lượng, thời gian, chi phí trên cùng loại việc. Kiểm ba sổ riêng. |
 | P11 → P12 | Xác nhận phục hồi quyền và dữ liệu, CI, giấy phép, hỗ trợ và chi phí. Pilot với người có thẩm quyền đo số việc được nhận, thời gian, số lần làm lại, từ chối có lý do và chi phí. Giữ production và thương mại ở NO-GO. |

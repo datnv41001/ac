@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS149 · Phiếu chờ Sales nhận · 27/12/2026
+
+Vào **Chiến dịch → Bàn giao nghiệp vụ**, chọn chiến dịch và vai trò. Điều phối Marketing hoặc người phụ trách kinh doanh thấy phiếu chờ lâu nhất trước. Lọc **Cần kiểm tra quyền nhận** khi một người chưa có quyền Sales hiệu lực trên bàn giao. Đối chiếu với quản trị hoặc chọn **Chuyển người phụ trách**, điền mã người có quyền, lý do rồi ghi nhận. Sales mở đúng chiến dịch và tiếp nhận phiếu của mình. Dùng **Đọc lại bàn giao** để xem lại trạng thái và quyền. Nếu có nháp, hủy thao tác tải lại để giữ nội dung.
+
+Thời gian trên màn hình dùng giờ Việt Nam. Khoảng chờ tính liên tục từ mốc nghiệp vụ của lần giao Sales hiện tại tới lần đọc, kể cả ngoài giờ. Cấp lại quyền không thay mốc. Đổi người bắt đầu mốc mới. Thời điểm có thể được nhập sau sự kiện. Không dùng để suy ra thời điểm gửi, khách đã được trả lời, người nhận rảnh hay vi phạm SLA. Phiếu thiếu mốc đáng tin xếp cuối nhóm chờ. Không tự gửi, tự giao hoặc cấp thêm quyền.
+
+GET `.../business-desk/{role}/inbox` bổ sung `sales_queue` cho hai vai trò điều phối và `sales_recipient`. `observed_at` là thời điểm máy chủ đọc. `entries` chỉ chứa phiếu `leads` ở trạng thái `assigned` nằm trong phạm vi xem, khóa theo chiến dịch, kế hoạch, phiếu và phiên bản. `assigned_at` theo UTC và `elapsed_seconds` cùng để null khi không xác định. `recipient_has_access` chỉ phản ánh quyền bàn giao khi đọc. Quyền vẫn được kiểm tra khi lưu. Nếu lùi bản, lùi giao diện và phần đọc cùng nhau, giữ trình đọc dấu rút MS148. Không cần chuyển dữ liệu.
+
 ## MS148 · Biểu mẫu, yêu cầu báo giá và đồng ý · 27/12/2026
 
 Dùng mục 0 của sổ cho việc tiếp theo. Khi làm việc với dữ liệu thử, mở **Hợp đồng phạm vi công việc → Khách gửi biểu mẫu**. Xem từng phiếu ở phần biểu mẫu. Trong **Lời đồng ý**, đối chiếu số phiếu trên cùng thẻ, mục đích, thương hiệu và thời điểm. Chủ tài khoản hoặc quản trị chọn xác nhận rồi bấm **Ghi nhận đã rút** nếu khách đã rút cho mục đích đó. Người biên tập đọc lại thẻ để thấy mục đã rút. Số phiếu là vị trí hiển thị trên thẻ hiện tại, khóa bền vững là `form_id`. Tách hoặc chuyển thẻ vẫn giữ dấu rút. Không dùng thao tác này để thay đổi RFQ hay gửi tin.

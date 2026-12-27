@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**P06 · WF-20 · MS149 ngày 27/12/2026.** Bàn giao báo giá xếp phiếu đang chờ theo lần giao Sales mới nhất, hiển thị thời gian tại lần đọc, cho điều phối lọc người chưa có quyền hiệu lực và giao lại. Chỉ đọc sau khi giới hạn vai trò, cùng API và biên nhận quyết định cũ. Kiểm tại `tests/test_campaign_role_desk.py` và `tests/browser_role_desk.py`. Không migration. Không tính giờ làm việc, tự động nhắc, ghép người mua hay đưa ra kết luận SLA. Xem [cách dùng](../HANDOFF.md), [bằng chứng D](AMC-AUTO-DEV-ARCHIVE.md) và [việc kế tiếp](AMC-AUTO-DEV-LEDGER.md).
+
 **Mở rộng V2.0 · MS148 · 27/12/2026**. WF-01 có gợi ý theo từng biểu mẫu, kiểm phiên bản thẻ đích do UI gửi và lưu dấu rút theo phiếu, mục đích. Quyền ở API được kiểm trước khi trả biên nhận cũ. Xem [hướng dẫn](../HANDOFF.md) và [ma trận](AMC-WORKFLOW-MATRIX.md). Trên inbox của người nhận và điều phối, `identity_review` giải thích lý do giữ riêng RFQ. Đầu vào hiện tại chưa xác thực người mua. Kiểm tra ở `tests/test_lead_desk.py`, `test_campaign_role_desk.py`, `browser_lead_desk.py`, `browser_role_desk.py`. Chưa có đồng bộ rút quyền sang kênh ngoài. Giữ nguyên trạng thái một phần.
 
 **Khởi động tài khoản.** Các trường nhạy cảm mặc định khóa đến khi có trình xử lý, biểu mẫu dùng POST dự phòng. Kiểm `tests/browser_auth_startup.py` và luồng đổi tài khoản `tests/browser_delivery.py`. Đối chiếu kết quả từng môi trường tại lưu trữ D. Không dùng kết quả local để thay CI.

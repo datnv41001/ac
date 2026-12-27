@@ -112,6 +112,7 @@ def test_assigned_sales_consultation(api,workforce,monkeypatch,tmp_path):  # noq
                 card.get_by_label("Mã người nhận").fill(assigned["id"])
                 card.get_by_role("button",name="Ghi nhận").click()
                 expect(card).to_contain_text("Đang tư vấn · Lần cập nhật 2")
+                expect(card.locator(".desk-wait")).to_have_count(0)
                 page,panel=open_workspace(assigned)
                 lead=panel.locator("article")
                 expect(lead).to_have_count(1)
@@ -133,6 +134,7 @@ def test_assigned_sales_consultation(api,workforce,monkeypatch,tmp_path):  # noq
                 lead.get_by_role("button",name="Ghi nhận").press("Enter")
                 expect(lead).to_contain_text("Đủ điều kiện, chờ giao Sales · Lần cập nhật 3")
                 expect(lead).to_contain_text("Hồ sơ hiện tại · 5")
+                expect(lead.locator(".desk-wait")).to_have_count(0)
                 expect(lead.get_by_role("button",name="Ghi nhận")).to_have_count(0)
                 elapsed=round((monotonic()-mark)*1000)
                 engine=manager.locator("#campaign-engine")
@@ -221,6 +223,7 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
                 return page, enter(page, actor)
 
             seller, panel = workspace(sales)
+            expect(panel.locator(".desk-wait")).to_have_count(2)
             card = panel.locator("article").filter(has_text="rfq-101")
             for step, reason, version in [("accept", taken, 3), ("reject", refused, 4)]:
                 card.get_by_label("Thao tác").select_option(step)
@@ -230,6 +233,7 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
                 expect(card.get_by_role("button", name="Ghi nhận")).to_be_focused()
                 seller.keyboard.press("Enter")
                 expect(card).to_contain_text(f"Lần cập nhật {version}")
+                expect(card.locator(".desk-wait")).to_have_count(0)
             seller.close()
             page, panel = workspace(operator, has_touch=True)
             expect(panel).to_contain_text("Đã từ chối · Lần cập nhật 4")
@@ -294,6 +298,7 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
             roles.select_option("reviewer")
             expect(rejected).to_contain_text("Đã từ chối")
             expect(rejected).not_to_contain_text(refused)
+            expect(panel.locator(".desk-queue")).to_have_count(0)
             expect(choice).to_have_count(0)
             roles.select_option("marketing_operator")
             expect(rejected).to_contain_text(refused)
@@ -334,5 +339,138 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
             expect(panel).not_to_contain_text(refused)
             (output / "metrics.json").write_text(json.dumps(dict(browser=browser.version, login_to_feedback_ms=elapsed,
                 synthetic=True, readings=readings), indent=2), encoding="utf8")
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_sales_queue_priority_access_filter_and_draft(api, agency, tmp_path):
+    import re
+    from test_campaign_role_desk import rfq_handoff
+
+    owner, desk, plan, operator, sales, _, _ = rfq_handoff(api, agency)
+    output = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "queue"
+    output.mkdir(parents=True, exist_ok=True)
+    new = reader(api, owner, "viewer")
+
+    def grant(actor, enabled, revision):
+        accepted(api.post(desk + "/grants", headers=owner["headers"], json={
+            "subject": actor["id"], "role": "sales_recipient", "enabled": enabled,
+            "expected_revision": revision, "key": uuid4().hex}))
+
+    grant(new, True, 0)
+    accepted(api.post(desk + "/marketing_operator/decisions", headers=operator["headers"], json={
+        "kind": "sales", "plan_id": plan["id"], "rfq_id": "rfq-101", "step": "reassign", "expected_revision": 2,
+        "assignee_id": new["id"], "occurred_at": (datetime.now(timezone.utc) - timedelta(minutes=10)).isoformat(),
+        "reason": "Đổi ca", "request_id": uuid4().hex}))
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page(viewport={"width": 1440, "height": 900}, has_touch=True)
+            page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
+            login = page.locator("#login-form")
+            login.get_by_label("Email").fill(operator["email"])
+            login.get_by_label("Mật khẩu").fill(operator["password"])
+            login.get_by_label("Mật khẩu").press("Enter")
+            panel = page.locator("#campaign-role-desk")
+            panel.get_by_label("Chiến dịch bàn giao").select_option(plan["campaign_id"])
+            cards = panel.locator("#desk-cases article")
+            expect(cards.first).to_contain_text("rfq-102")
+            expect(cards.first).to_contain_text("Chờ Sales nhận · 1 giờ")
+            expect(cards.last).to_contain_text(re.compile(r"Chờ Sales nhận · 1[0-9] phút"))
+            expect(panel).to_contain_text("2 phiếu chờ Sales nhận")
+            expect(panel).not_to_contain_text("quá hạn")
+            grant(sales, False, 1)
+            refresh = panel.get_by_role("button", name="Đọc lại bàn giao")
+            started = monotonic()
+            refresh.press("Enter")
+            expect(cards.first).to_contain_text("Người nhận chưa có quyền")
+            elapsed = round((monotonic() - started) * 1000)
+            expect(refresh).to_be_focused()
+            expect(cards.last).not_to_contain_text("Người nhận chưa có quyền")
+            expect(panel).to_contain_text("1 cần kiểm tra quyền")
+            draft = cards.last.get_by_label("Mã người nhận")
+            draft.fill("giu-lai")
+            choice = panel.get_by_label("Lọc hồ sơ bàn giao")
+            choice.select_option("access")
+            expect(cards.last).to_be_hidden()
+            expect(cards.first).to_be_visible()
+            expect(panel.locator("#desk-notice")).to_contain_text("1 yêu cầu")
+            refresh.tap()
+            expect(page.locator(".unsaved-dialog")).to_be_visible()
+            page.keyboard.press("Escape")
+            expect(draft).to_be_visible()
+            expect(draft).to_be_focused()
+            expect(draft).to_have_value("giu-lai")
+            draft.fill("")
+            choice.select_option("access")
+            readings = []
+            for width, height in [(1440, 900), (820, 1000), (390, 844)]:
+                page.set_viewport_size({"width": width, "height": height})
+                if width==1440:
+                    choice.click()
+                else:
+                    choice.tap()
+                page.keyboard.press("Escape")
+                expect(choice).to_have_value("access")
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                    assert cards.first.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    audit = contrast(page, "#desk-cases article:visible", f"{width}-{theme}")
+                    assert not audit["failed"] and not audit["unresolved"]
+                    summary = contrast(page, "#desk-controls .desk-queue", f"{width}-{theme}")
+                    assert not summary["failed"] and not summary["unresolved"]
+                    assert not no_motion(page)
+                    readings.append(dict(width=width, theme=theme, contrast=audit["minimum_ratio"],
+                                         summary_contrast=summary["minimum_ratio"]))
+                    # Chromium can include off-viewport fixed elements in a tall element capture.
+                    # Audit at the actual viewport first, then fit the whole panel for the evidence.
+                    assert page.locator(".skip-link").evaluate("el => el.getBoundingClientRect().bottom <= 0")
+                    capture_height = max(height, panel.evaluate("e => e.offsetHeight + 20"))
+                    page.set_viewport_size({"width": width, "height": capture_height})
+                    panel.evaluate("e => e.scrollIntoView({block:'start'})")
+                    panel.screenshot(path=output / f"{width}-{theme}.png", animations="disabled")
+                    page.set_viewport_size({"width": width, "height": height})
+            cards.first.get_by_label("Thao tác").select_option("reassign")
+            cards.first.get_by_label("Mã người nhận").fill(new["id"])
+            cards.first.get_by_label("Nhận xét và lý do").fill("Chuyển cho người có quyền")
+            cards.first.get_by_role("button", name="Ghi nhận").tap()
+            expect(cards.first).to_contain_text("rfq-101")
+            expect(cards.last).to_contain_text(re.compile(r"Chờ Sales nhận · (Dưới 1|[1-9]) phút"))
+            expect(panel).not_to_contain_text("Người nhận chưa có quyền")
+            choice.select_option("access")
+            expect(panel.locator("#desk-cases article:visible")).to_have_count(0)
+            page.close()
+            page = browser.new_page(viewport={"width": 390, "height": 844}, has_touch=True)
+            page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
+            for attempt in range(2):
+                if attempt:
+                    page.reload()
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(new["email"])
+                login.get_by_label("Mật khẩu").fill(new["password"])
+                login.get_by_label("Mật khẩu").press("Enter")
+                panel = page.locator("#campaign-role-desk")
+                selector = panel.get_by_label("Chiến dịch bàn giao")
+                expect(selector).to_be_visible()
+                started = monotonic()
+                selector.select_option(plan["campaign_id"])
+                expect(panel).to_contain_text("2 phiếu chờ Sales nhận")
+                ready = round((monotonic() - started) * 1000)
+                expect(panel.get_by_label("Lọc hồ sơ bàn giao")).to_have_count(0)
+                cards = panel.locator("#desk-cases article")
+                expect(cards.first).to_contain_text("rfq-101")
+                expect(cards.last).to_contain_text("rfq-102")
+                expect(cards.last).to_contain_text(re.compile(r"Chờ Sales nhận · (Dưới 1|[1-9]) phút"))
+            cards.last.get_by_label("Thao tác").select_option("accept")
+            cards.last.get_by_label("Nhận xét và lý do").fill("Nhận phiếu sau khi chuyển ca")
+            cards.last.get_by_role("button", name="Ghi nhận").tap()
+            expect(panel).to_contain_text("1 phiếu chờ Sales nhận")
+            expect(cards.last).to_contain_text("Sales đã nhận")
+            expect(cards.last.locator(".desk-wait")).to_have_count(0)
+            metrics = dict(local_refresh_ms=elapsed, sales_inbox_ms=ready, views=readings)
+            (output / "metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
         finally:
             browser.close()

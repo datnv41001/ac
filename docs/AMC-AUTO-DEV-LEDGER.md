@@ -192,7 +192,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 | Việc | Chủ sở hữu và phụ thuộc | Phạm vi và trạng thái | Cổng tiếp theo |
 |---|---|---|---|
 | AD-13 / WF-01 | Dữ liệu và RevOps | MS148 67b0815823 tích hợp local | Chưa ghép khi thiếu bằng chứng. Giữ dấu rút khi lùi. |
-| P06 / SLA | Sales và QA, phụ thuộc thời điểm giao và nhận | Chờ giao trên SHA mới | Kiểm chuyển chủ không lẫn thời gian và quyền, không tự đặt hạn. |
+| P06 / SLA | Sales và QA, phụ thuộc thời điểm giao và nhận | MS149 đang làm sau MS148 | Kiểm chuyển chủ không lẫn thời gian và quyền, không tự đặt hạn. |
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
@@ -220,13 +220,11 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-**MS148 · AD-13/WF-01 cùng AD-15 và AD-27 · 27/12/2026**. Nền main `b5bd1bb70b85516aafa3749c8db7c6ec33f04f10`. Một điều phối ghi. Ba nhóm chỉ đọc ms148qa (CI và an toàn), ms148data (liên hệ và quyền), ms148sales (giao nhận và kiến trúc). Người triển khai kiểm lại và giao phản biện chéo. Không dùng model sản phẩm, dịch vụ trả phí hoặc dữ liệu thật. Chứng cứ `evidence/AD-13/MS148`.
+[Phiếu MS148](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms148) giữ nguyên. **MS149 · AD-13 P06/WF-20 ngày 27/12/2026**. Kế thừa phiếu AD-13 và các cổng V2.0 trên main `fc8ce95d56567ce7631209aae00212e0b80dcd8f`. Phụ thuộc MS146, MS148. Điều phối giữ khóa, ghi và tích hợp. clock149 rà dữ liệu, qa149 rà quyền, ux149 rà hành trình. Ba nhóm chỉ đọc và phản biện chéo. Không gọi mô hình ứng dụng, không mua dịch vụ, không thêm phụ thuộc. Chứng cứ `evidence/AD-13/MS149`.
 
-1. Ưu tiên §27 bảo vệ đăng nhập khi tải chậm và gỡ lỗi CI #449. Kiểm khi app.js bị chặn, rồi đăng ký thật trong lab. Giữ phép thử 409 nếu hẹn trước lúc xác nhận và lớp ngoại lệ cùng errno đúng nền tảng. Phạm vi index.html, app.js, test_owner_overview, test_redaction và browser_delivery.
-2. Sau đó WF-01. Nhân viên cần tách hai RFQ cùng phiên, biết lý do chưa đủ định danh và không chọn nhầm gợi ý khi chuyển biểu mẫu. Chủ tài khoản hoặc quản trị ghi rút đồng ý theo đúng biểu mẫu và mục đích. Không khôi phục đồng ý khi chuyển thẻ. Dùng nhật ký sẵn có, không ghi ngoài. Phạm vi lead_desk, campaign_role_desk, JS tương ứng và test API, trình duyệt. Không dùng quyền nhận báo giá để suy quyền tiếp thị. Không nhập RFQ vào bàn nếu thiếu nguồn.
-3. Cổng trước tích hợp gồm test đỏ/xanh, thu hồi quyền, sai khách, gửi lại, xung đột, giao diện và sàn §5. Đếm ca PG mới bị bỏ ở sàn riêng và chạy thật trên lab. Ghi HANDOFF, roadmap, sổ, lưu trữ. Không triển khai bản đọc cũ nếu đã phát sinh rút quyền. Giữ nhật ký, khóa ghi và khôi phục trình đọc tương thích trước khi lùi. Dừng riêng phần thiếu quyền.
-
-**Kết quả MS148** · 67b0815823 · L3 trong lab cho phạm vi kiểm. Dùng cùng journal, quyền và HMAC. Chưa có CRM thật. Không đọc dữ liệu đã rút bằng bản cũ. QA thử tách, chuyển và rút quyền. Hai phát hiện review đã tái hiện và sửa. Xem lưu trữ D và HANDOFF.
+1. Bậc §27 hành trình lõi và phối hợp. Điều phối cần biết phiếu nào chờ lâu, đặc biệt phiếu không có người đủ quyền nhận trên bàn. Sales cần biết thời gian của việc được giao cho mình. Lấy thời điểm nghiệp vụ gần nhất của RFQ đang assigned tại cùng lần đọc máy chủ. Tách tư vấn, chờ giao và lịch dịch vụ. Không suy thời gian làm việc, phản hồi khách hoặc hạn SLA.
+2. Phạm vi app/campaign_role_desk.py, JS bàn giao, CSS chiến dịch, test_campaign_role_desk và browser_role_desk. Không thay journal, grant, RLS hay migration. Sau kiểm tra quyền, chỉ dùng hồ sơ hiển thị, kiểm người nhận theo từng tài khoản trong một lần đọc. Đổi người đặt lại mốc. Rút quyền phải chặn truy cập, cảnh báo điều phối, không làm mới mốc. Đọc lại và lọc không được âm thầm làm mất bản nháp.
+3. Đỏ/xanh trước sau, SQLite và PG, kiểm lệch múi giờ, sai phiên bản, phát lại, mất quyền, người khác, dữ liệu thiếu. Chromium ba độ rộng sáng tối và bàn phím. Phần PG bổ sung bỏ qua trong sàn mặc định phải chạy ở lab. Chạy sàn và runtime theo §5. Chốt HANDOFF, lộ trình, sổ và lưu trữ. Dừng phần sai quyền hoặc thay nguồn đóng băng, có thể lùi cả thay đổi đọc bằng revert được duyệt mà không phải sửa dữ liệu.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

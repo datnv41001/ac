@@ -50,8 +50,12 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(!ok){
       const filter=controls.querySelector('[data-desk-filter]');
       if(filter && filter.value!=='all'){
+        // The draft guard cannot focus a field while its card is hidden.
+        const draft=[...cases.querySelectorAll('article[hidden] form input,article[hidden] form select')]
+          .find(el=>!except?.contains(el) && (el.options ? el.selectedIndex>0 : el.value!==el.defaultValue));
         filter.value='all';
         filter.dispatchEvent(new Event('change'));
+        if(!cases.contains(document.activeElement))draft?.focus();
       }
     }
     return ok;
@@ -89,7 +93,16 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(['reviewer','business_owner'].includes(active))result=[...result,'review_feedback'];
     return result;
   }
-  function renderCase(x) {
+  const localTime=iso=>new Date(iso).toLocaleString('vi-VN',{
+    timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'
+  })+' (giờ Việt Nam)';
+  function waitLabel(seconds) {
+    if(seconds==null)return 'Chưa rõ thời gian';
+    if(seconds<60)return 'Dưới 1 phút';
+    const days=Math.floor(seconds/86400), hours=Math.floor(seconds/3600)%24, minutes=Math.floor(seconds/60)%60;
+    return [days && days+' ngày',hours && hours+' giờ',minutes && minutes+' phút'].filter(Boolean).join(' ');
+  }
+  function renderCase(x,wait) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     node(card,'h4',(x.entity==='leads'?'Yêu cầu báo giá':'Lịch dịch vụ')+' · '+value.id);
     if(value.intake){
@@ -119,6 +132,14 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     node(card,'p',(labels[value.state]||value.state)+' · Lần cập nhật '+value.revision);
     if(x.entity==='leads' && active!=='reviewer'){
+      if(wait){
+        const info=node(card,'div');info.className='desk-wait';
+        node(info,'strong','Chờ Sales nhận · '+waitLabel(wait.elapsed_seconds));
+        if(wait.assigned_at)node(info,'span','Giao gần nhất lúc '+localTime(wait.assigned_at));
+        if(!wait.recipient_has_access){
+          node(info,'p','Người nhận chưa có quyền trên bàn giao. Kiểm tra quyền hoặc chuyển người phụ trách.');
+        }
+      }
       if(x.identity_review?.decision==='keep_separate'){
         const why={inactive_request:'Yêu cầu đã đóng.',no_quote_permission:'Chưa có quyền phản hồi báo giá.',
           unverified_identity:'Chưa xác minh người mua. Phiên truy cập không xác định người gửi.'};
@@ -172,22 +193,47 @@ function createCampaignRoleDesk(api,mayLeave) {
     return card;
   }
   function showInbox(state) {
-    const rows=state.items.map(x=>({item:x,card:renderCase(x)}));
+    const queue=state.sales_queue, pending=new Map();
+    if(queue){
+      const blocked=queue.entries.filter(entry=>!entry.recipient_has_access).length;
+      queue.entries.forEach((entry,rank)=>pending.set(entry.rfq_id,{...entry,rank}));
+      const summary=node(controls,'div');summary.className='desk-queue';
+      node(summary,'strong',pending.size+' phiếu chờ Sales nhận'+(blocked?' · '+blocked+' cần kiểm tra quyền':''));
+      node(summary,'span','Tính đến '+localTime(queue.observed_at));
+      const refresh=node(summary,'button','Đọc lại bàn giao');refresh.type='button';
+      refresh.addEventListener('click',async ()=>{
+        if(!await allowRedraw())return;
+        const next=epoch+1;
+        await load();
+        if(epoch===next && document.activeElement===document.body){
+          (controls.querySelector('.desk-queue button')||campaign).focus();
+        }
+      });
+    }
+    const rows=state.items.map(item=>{
+      const v=item.value, entry=pending.get(v.id);
+      const wait=item.entity==='leads' && v.state==='assigned' && entry?.revision===v.revision && entry?.plan_id===v.plan_id
+        ?entry:null;
+      return {item,wait};
+    });
+    rows.sort((a,b)=>(a.wait?.rank??pending.size)-(b.wait?.rank??pending.size));
+    for(const row of rows)row.card=renderCase(row.item,row.wait);
     const notes=state.feedback.map(f=>({entry:f,line:node(cases,'p',f.entity_id+' · Nhận xét lần '+f.reviewed_revision+' · '+f.note)}));
     const total=rows.length;
     const overview=total?total+' hồ sơ trong phạm vi phụ trách.':'Chưa có hồ sơ được giao.';
     notice.textContent=overview;
     if(!['marketing_operator','business_owner'].includes(active) || !rows.some(r=>r.item.entity==='leads'))return;
     const filter=field(controls,'Lọc hồ sơ bàn giao',null,[
-      ['all','Tất cả hồ sơ'],['assigned','Chờ Sales tiếp nhận'],['accepted','Đã nhận, chưa báo giá'],['rejected','Yêu cầu đã từ chối']
+      ['all','Tất cả hồ sơ'],['assigned','Chờ Sales tiếp nhận'],['access','Cần kiểm tra quyền nhận'],
+      ['accepted','Đã nhận, chưa báo giá'],['rejected','Yêu cầu đã từ chối']
     ]);
     filter.dataset.deskFilter='';
     filter.addEventListener('change',()=>{
       // Filter by current state. A previously accepted request can since have been rejected.
       // Keep the live cards so changing this view never drops an unfinished form.
       const all=filter.value==='all', visible=new Set();
-      for(const {item,card} of rows){
-        const match=item.entity==='leads' && item.value.state===filter.value;
+      for(const {item,card,wait} of rows){
+        const match=filter.value==='access' ? wait?.recipient_has_access===false : item.entity==='leads' && item.value.state===filter.value;
         card.hidden=!all && !match;
         if(match)visible.add(item.value.id);
       }
