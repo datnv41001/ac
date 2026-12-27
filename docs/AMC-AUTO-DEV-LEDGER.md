@@ -13,10 +13,10 @@
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-13 · IN_PROGRESS. MS146 đã nối phản hồi Sales cho Marketing tại WF-20 trong lab. 18 workflow có liên kết cho cả hai vế và 6 một phần, gồm WF-01/02/06/07/11/22. |
 | Việc kế | AD-13 · WF-01. Xác minh nguồn định danh và quyền của RFQ trước đề xuất ghép lead. Không ghép theo phiên hoặc tên. |
-| Lượt trước | MS147 · chuyển quy chế, hướng dẫn máy mới và cơ chế điều phối tại `13da8fe100`. Xem lưu trữ A/B/D/G. Phiên chủ dự án, không cộng bộ đếm lịch. |
+| Lượt trước | AUDIT-V2 · Tiếp tục thủ công, một máy ghi. Xem lưu trữ A–D. Kiểm CI theo §27 trước WF-01. |
 | Phụ thuộc | Dữ liệu và RevOps lần từ `app/production_studios.py` (visitor mô phỏng, tạo RFQ), `app/campaign_operations_contracts.py` và `app/campaign_operations_crm.py` (hợp đồng, mã RFQ), qua `app/business_intake.py` (mục đích), đối chiếu nhánh nhập riêng ở `app/lead_desk.py` và `tests/test_lead_desk.py`. QA thử hai người chung phiên, một người hai RFQ, đổi khách và rút quyền. Chưa đủ căn cứ thì giữ tách biệt. Không nhập nguyên bản thử r145. Sau đó kiểm chờ giao lại và SLA P06. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
-| Blocker | Không cản nghiên cứu và triển khai cục bộ được phép. GitHub datnv41001/ac tại lần đọc MS147 có quyền pull, không push. Origin trên máy nguồn là thư mục khác, không tự ghi vào đó. Xác minh lại trên mỗi máy. |
+| Blocker | GitHub datnv41001/ac chỉ đọc, origin máy nguồn là thư mục khác. Xác minh quyền từng máy. |
 | Sàn test | MS147 trên 13da8fe100 · 3001 ca, 1882 đạt, 1119 bỏ qua, 0 lỗi, 43 subtest. Không mất hay đổi kết quả ca cũ. Xem lưu trữ D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
 | Fingerprint runtime | CPython 3.12.16. Chạy `scripts/auto_runtime_lock.py check` tại đúng cây. MS146 và MS147 trước và sau thay đổi đều APPROVED dd9cfae3e9c6. |
@@ -361,6 +361,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 
 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
 |---|---|---|---|
+| AUDIT-V2 · CI #449 lỗi, §5 lệch §42 | Ghi sai quyền | Chủ dự án | Xem lưu trữ B. Không đổi lịch hoặc ghi sau nhả khóa. |
 | MS147 · Hai máy không dùng chung khóa hệ điều hành | Ghi đè hoặc hiểu sai bản remote | Người điều phối và chủ dự án | Mở. Chỉ một máy được giao ghi, chuyển quyền sau đối chiếu SHA, phiên, quyền và checkpoint. Không tự công bố gói chứa lịch sử nhạy cảm. |
 | MS146 · Bản thử ngoài main của lượt 145 | Có thể nhầm kết quả của hai cây hoặc bỏ qua lỗi thật | Tích hợp và QA | Mở. Bản tách 57f659e8 có 17 commit bổ sung. Kết quả j6 thuộc 7594188, 2198 đạt, 1253 bỏ qua và 31 lỗi. Phân loại ban đầu gồm 29 liên quan adapter hoặc fingerprint, hai ca cần xem lại contact_list quá lớn và revision page-changes không giới hạn. Chưa xác minh lại trên đỉnh bản tách. Không nhập nguyên khối. |
 | MS146 · Hai phép thử từng đỏ rồi qua | Khó phân biệt lỗi chức năng và bất ổn thời điểm | QA | Mở. Giữ log browser và after-2. Đổi tài khoản lần hai không tìm thấy nút Ở lại, chưa rõ nguyên nhân. Share có hạn 900 ms bị từ chối ở bước tạo. Đề xuất dùng đồng hồ kiểm soát được cho test hạn và ghi trạng thái focus, không nới điều kiện sản phẩm. |
