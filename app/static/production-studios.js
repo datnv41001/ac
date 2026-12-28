@@ -5,7 +5,7 @@ window.addEventListener('message', e=>{
   }
 });
 function mountProductionStudio(host,api,path,view,kind,isDirty){
-  const root=document.createElement('details');root.className='production-studio';host.append(root);
+  const root=document.createElement('details');root.className='production-studio';root.dataset.kind=kind;host.append(root);
   const add=(parent,tag,text)=>{const n=document.createElement(tag);if(text!==undefined)n.textContent=text;parent.append(n);return n;};
   add(root,'summary',kind==='creative'?'Creative Studio · sản xuất ảnh và video':'Landing Studio · trang thử nghiệm');
   const body=add(root,'section'), base=path+'/production';
@@ -33,6 +33,7 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
       return {...data,uri:'data:'+data.mime+';base64,'+data.base64};
     }
     if(!item){tell.textContent='Lưu và duyệt nội dung nguồn để tạo bản sản xuất đầu tiên.';return;}
+    if(item.image_withdrawn){tell.textContent='Quyền dùng ảnh đã bị rút. Bản sản xuất này không còn tải được.';return;}
     tell.textContent='Bản sản xuất '+item.version+' · Studio '+item.studio_revision+(item.approval?' · Đã duyệt file':' · Chờ người thứ hai kiểm tra file');
     if(kind==='creative'){
       const stage=add(result,'figure');stage.className='production-canvas';
@@ -117,17 +118,21 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
       const versions=select(controls,'Lịch sử bản sản xuất',all.map(row=>[row.id,'Bản '+row.version+' · Studio '+row.studio_revision]));
       versions.onchange=()=>show(all.find(row=>row.id===versions.value)).catch(e=>tell.textContent=e.message);
     }
-    let palette,motif,layout,custom,landingLayout;
+    let palette,paletteForm,motif,layout,custom,landingLayout;
     if(kind==='creative'){
+      if(view.brand_image){
+        add(controls,'p','Dùng minh họa và bảng màu đã duyệt của Brand Kit.');
+      }else{
       palette=select(controls,'Bảng màu đề xuất',[['forest','Rừng và chanh'],['cobalt','Cobalt và san hô'],['custom','Chọn màu theo brand']]);
-      const paletteForm=add(controls,'div');paletteForm.hidden=true;
+      paletteForm=add(controls,'div');paletteForm.hidden=true;
       custom=[['Màu chữ và nút','#123d31'],['Màu nhấn','#e5f39a'],['Nền giấy','#fcf9ed']].map(([label,initial])=>{
         const field=add(add(paletteForm,'label',label),'input');field.type='color';field.value=initial;return field;
       });
       palette.onchange=()=>{paletteForm.hidden=palette.value!=='custom';};
       motif=select(controls,'Minh họa tổng hợp',[['arches','Vòm đồng tâm'],['planes','Mảng gấp']]);
+      }
       layout=select(controls,'Bố cục master',[['art_first','Minh họa trên'],['text_first','Nội dung trên']]);
-      if(current?.design){const design=current.design;palette.value=design.palette;motif.value=design.motif;layout.value=design.layout;
+      if(current?.design && !view.brand_image && !current.image_withdrawn){const design=current.design;palette.value=design.palette;motif.value=design.motif;layout.value=design.layout;
         if(design.palette==='custom'){paletteForm.hidden=false;custom.forEach((field,i)=>field.value=design.colors[i]);}}
     }
     if(kind==='landing'){
@@ -143,7 +148,8 @@ function mountProductionStudio(host,api,path,view,kind,isDirty){
       const args={kind,expected_revision:view.revision,expected_plan_digest:view.channel_edition.plan.plan_digest,
         expected_groups:Object.fromEntries(groups.map(g=>[g,view.asset_digests[g]])),expected_version:current?.version||0};
       if(kind==='landing' && landingLayout.value)args.landing_layout=landingLayout.value;
-      if(kind==='creative')Object.assign(args,{palette:palette.value==='custom'?'forest':palette.value,
+      if(kind==='creative' && view.brand_image)args.layout=layout.value;
+      if(kind==='creative' && !view.brand_image)Object.assign(args,{palette:palette.value==='custom'?'forest':palette.value,
         ...(palette.value==='custom'?{colors:custom.map(c=>c.value)}:{}),motif:motif.value,layout:layout.value});
       await api(base,'POST',args);await load();
     });

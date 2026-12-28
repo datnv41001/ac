@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS160 · WF-02 ngày 28/12/2026.** [Quyền ảnh mẫu](WF-02.md) kiểm theo tài liệu khi biên tập, duyệt và tải tệp. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) đủ liên kết cho 24 quy trình trong lab. Sáu quy trình V2 còn tiêu chí riêng. Chưa nghiệm thu vận hành thật.
+
 **MS159 · WF-01 ngày 28/12/2026.** Đã kiểm hai RFQ landing khác mã về cùng một lead qua [đối chiếu nội bộ](WF-01.md) trên SQLite và PostgreSQL. Mỗi liên kết có thể ngừng riêng. Đổi giá cần ký lại. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) còn WF-02 một phần. Các mốc bên dưới ghi nhận theo ngày.
 
 **MS158 · WF-11 ngày 28/12/2026.** [Đề xuất thay đổi có URL và mã SKU](WF-11.md) được kiểm trên trang HTML mẫu rồi đưa qua duyệt độc lập. Không cấp quyền xuất bản, không chứng nhận giá thương mại. Còn WF-01 và WF-02 thiếu bằng chứng trong [ma trận V1](AMC-WORKFLOW-MATRIX.md).

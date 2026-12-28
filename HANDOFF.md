@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS160 · Quyền ảnh Brand Kit · 28/12/2026
+
+Xem [WF-02](docs/WF-02.md) và `tests/test_brand_kit.py`. Khi quyền thay đổi, giữ phần chữ, gỡ ảnh cũ và duyệt lại. 24/24 quy trình V1 có liên kết đầu ra và kiểm tra kế tiếp trong lab. Tiếp quản theo mục 0 của sổ, tách riêng [bàn giao Sales V2-W02](docs/COMPANY-V2.md).
+
 ## MS159 · Đối chiếu RFQ và lead · 28/12/2026
 
 Xem [hợp đồng WF-01](docs/WF-01.md) và `tests/test_rfq_lead_links.py`. Hãy lấy trạng thái mới sau khi rút đồng ý, đổi người hoặc nhận lại biên nhận cũ. Giữ tách nếu thiếu liên hệ gắn đúng mã phiếu. Quyền báo giá, phê duyệt liên kết và ký phạm vi công việc được kiểm riêng.

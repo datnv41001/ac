@@ -70,6 +70,9 @@ def boundary(db, user, doc, content_digest, stage, *, inspect_only=False):
             conflict("Prepare the customer asset edition in Marketing Studio and review it before sharing")
     ref = run.knowledge["c3_manifest"]
     store, snap, _ = checked(db, user, brief, ref, binding["workflow"], stage,write=not inspect_only)
+    from . import brand_kit
+    if pin_image := brand_kit.attachment(doc):
+        brand_kit.require_image(store, doc, run, pin_image)
     if doc.content.get("studio") and not store.approver:
         conflict("Current approval authority is required for this Studio decision")
     if (doc.content.get("studio") or {}).get("channel_context"):
@@ -142,6 +145,9 @@ def existing_share(db, user, doc, expires, run):
         return None
     brief = db.get(WorkforceBrief, run.brief_id)
     _, store = context(db, user, brief)
+    from . import brand_kit
+    if pin := brand_kit.attachment(doc):
+        brand_kit.require_image(store, doc, run, pin)
     key = share_key(run.id, doc.qa_revision, doc.qa_approved_digest, expires)
     saved = db.scalar(store.query(KnowledgeCommand).filter_by(actor=user.id, snapshot_id=run.knowledge["c3_manifest"]["id"], key=key, operation="c3_share"))
     return saved.result["review_id"] if saved else None

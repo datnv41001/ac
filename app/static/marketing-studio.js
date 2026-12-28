@@ -22,6 +22,7 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
     missing_qualifier:'Thiếu điều kiện áp dụng',unsupported_format:'Cách trình bày chưa đối chiếu được',unsupported_assertion:'Chưa có căn cứ cho nhận định này',
     known_contradiction:'Mâu thuẫn với nguồn hoặc quy tắc đã duyệt',semantic_interpretation:'Cần người có chuyên môn xác minh ý nghĩa'};
   let view,group,draft,dirty=false,openRequest=0;
+  let pin=null, refreshKit=null;
   let edition=false;
   let journeyIndex='', dismissed=new Set();
   const use=()=>body.isConnected && panel.open;
@@ -38,6 +39,7 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
   function install(value){
     if(view?.revision!==value.revision){journeyIndex='';dismissed.clear();}
     view=value;draft=structuredClone(view.groups);setDirty(false);
+    pin=view.brand_image ?? null;
     edition=view.delivery_version;
     if(!draft[group])group=Object.keys(draft)[0];
     draw();
@@ -67,6 +69,10 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
       });
     }
     if(spec.plan)add(body,'p','Kế hoạch v'+spec.plan.plan_revision+' · '+spec.plan.channel_plan.join(' · ')+' · '+spec.plan.plan_digest.slice(0,12));
+    refreshKit=null;
+    if(view.brand_kit_available && spec.plan){
+      refreshKit=mountBrandKit(body,api,path,role,add,view.brand_image,()=>pin,value=>{pin=value;setDirty(true);note('Có thay đổi chưa lưu');});
+    }
     const nav=add(body,'div');nav.className='studio-nav';nav.setAttribute('aria-label','Phần tài liệu');
     for(const id of Object.keys(draft)){
       const b=button(nav,name(id),()=>{
@@ -228,8 +234,16 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
       }}
     const trace=add(side,'details');add(trace,'summary','Thông tin kiểm toán');add(trace,'p',view.version);add(trace,'code',view.asset_digests[group]);
     button(edit,'Lưu bản biên tập',async()=>{
-      const v=await api(path,'PATCH',{expected_revision:view.revision,groups:draft,...(edition?{delivery_version:spec.version}:{}),
-        ...(spec.plan?{expected_plan_digest:spec.plan.plan_digest}:{})});
+      let v;
+      body.inert=true;
+      try{
+        v=await api(path,'PATCH',{expected_revision:view.revision,groups:draft,...(edition?{delivery_version:spec.version}:{}),
+          ...(spec.plan?{expected_plan_digest:spec.plan.plan_digest}:{}),
+          ...(pin!==null || view.brand_image?{brand_image:pin}:{})});
+      }catch(e){
+        if(use() && refreshKit)await refreshKit();
+        throw e;
+      }finally{body.inert=false;}
       if(use()){install(v);if(afterSave)afterSave(v);}
     });
     if(['admin','owner'].includes(role) && view.status==='submitted' && !view.approvals[group]){
@@ -239,8 +253,14 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
         const rationale=add(edit,'label','Nhận xét về chất lượng và mức phù hợp');const reason=add(rationale,'textarea');reason.maxLength=500;
         const approve=button(edit,'Duyệt riêng phần '+name(group),async()=>{
           if(dirty)throw new Error('Hãy lưu các thay đổi trước khi duyệt.');
-          const v=await api(path+'/approvals','POST',{expected_revision:view.revision,expected_asset_digest:view.asset_digests[group],group,note:reason.value});
-          if(use())install(v);
+          body.inert=true;
+          try{
+            const v=await api(path+'/approvals','POST',{expected_revision:view.revision,expected_asset_digest:view.asset_digests[group],group,note:reason.value});
+            if(use())install(v);
+          }catch(e){
+            if(use() && refreshKit)await refreshKit();
+            throw e;
+          }finally{body.inert=false;}
         });
         approve.disabled=blockers.length>0;
       }
@@ -249,9 +269,103 @@ function mountMarketingStudio(host,api,path,role,afterSave,previewDirty=()=>fals
   }
   panel.addEventListener('toggle',async()=>{
     const ticket=++openRequest;
-    if(!panel.open || view)return;
+    if(!panel.open)return;
+    if(view){if(refreshKit)await refreshKit();return;}
     body.textContent='Đang tải tài liệu…';
     try{const v=await api(path);if(use() && openRequest===ticket)install(v);}
     catch(e){if(use() && openRequest===ticket)body.textContent=e.message;}
   });
+}
+
+// Only the grant digest travels with edits. Refreshing a grant must never replace unsaved copy.
+function mountBrandKit(host,api,path,role,add,saved,selected,select){
+  const root=add(host,'section');
+  root.className='brand-kit';
+  root.setAttribute('aria-label','Quyền dùng ảnh Brand Kit');
+  const box=add(root,'div'), info=add(box,'div'), actions=add(box,'div');
+  const notice=add(info,'p');
+  notice.setAttribute('role','status');
+  const admin=['owner','admin'].includes(role);
+  const names={lagoon:'Vòm xanh',orchid:'Nếp tím'};
+  const endpoint=path+'/brand-kit';
+  let attempt=0;
+
+  function action(label,run){
+    const button=add(actions,'button',label);
+    button.type='button';
+    button.onclick=async()=>{
+      button.disabled=true;
+      try{await run();}
+      catch(e){
+        if(root.isConnected){await refresh();notice.textContent=e.message;}
+      }finally{button.disabled=false;}
+    };
+    return button;
+  }
+  function render(data){
+    root.querySelector('img')?.remove();
+    info.replaceChildren();
+    actions.replaceChildren();
+    const pin=selected();
+    const attached=pin && data?.state==='approved' && data.digest===pin && data.preview;
+    const invalid=pin && !attached;
+    const kit=data?.kit;
+    if(saved && !(data?.state==='approved' && data.digest===saved && data.preview)){
+      for(const preview of host.querySelectorAll('.production-studio[data-kind="creative"]')){
+        preview.replaceChildren();
+        add(preview,'summary','Minh họa tạm ẩn · kiểm tra quyền ảnh rồi mở lại phần sáng tạo');
+      }
+    }
+    root.dataset.state=invalid?'blocked':data?.state || 'unknown';
+    const heading=add(info,'h5','Brand Kit');
+    if(kit)add(heading,'span',names[kit.design]+' · v'+data.revision);
+    info.append(notice);
+    if(!data)notice.textContent='Chưa kiểm tra được quyền ảnh. Hãy thử lại trước khi lưu.';
+    else if(invalid)notice.textContent='Quyền dùng ảnh đã bị rút hoặc thay đổi. Nội dung bạn nhập vẫn còn. Gỡ ảnh cũ rồi lưu lại.';
+    else if(attached)notice.textContent='Đã gắn ảnh được duyệt · Chỉ dùng trong Studio thử nghiệm.';
+    else notice.textContent=({empty:'Chưa có ảnh. Bạn vẫn có thể lưu phần chữ.',
+      proposed:'Chờ quản trị viên khác kiểm tra và duyệt ảnh.',
+      approved:data.preview?'Ảnh đã được duyệt, chưa gắn vào bản nháp.':'Không thể xác nhận ảnh. Cần duyệt lại.',
+      withdrawn:'Quyền dùng ảnh đã bị rút. Có thể tiếp tục soạn phần chữ.'})[data.state];
+    if(kit && !invalid && data.state!=='withdrawn'){
+      add(info,'small','Hướng dẫn v'+kit.guidelines.revision+' · SHA-256 ảnh '+kit.image_sha256.slice(0,12));
+      if(data.preview){
+        const image=add(root,'img');
+        image.alt='Minh họa hình học · '+names[kit.design];
+        image.src='data:image/png;base64,'+data.preview;
+      }
+    }
+    action('Kiểm tra quyền ảnh',refresh);
+    if(pin)action('Gỡ ảnh khỏi bản nháp',()=>{select(null);render(data);});
+    if(!data)return;
+    if(data.state==='approved' && data.preview && !pin){
+      action('Gắn ảnh vào bản nháp',()=>{select(data.digest);render(data);});
+    }
+    if(!admin)return;
+    async function change(kind,design){
+      await api(endpoint,'POST',{key:crypto.randomUUID(),action:kind,expected_revision:data.revision,
+        ...(design?{design}:{expected_digest:data.digest})});
+      await refresh();
+    }
+    if(['empty','withdrawn'].includes(data.state)){
+      const pick=add(actions,'select');
+      pick.setAttribute('aria-label','Minh họa cho Brand Kit');
+      for(const [value,label] of Object.entries(names))pick.add(new Option(label,value));
+      action('Đề xuất ảnh',()=>change('propose',pick.value));
+    }else{
+      if(!invalid && data.can_approve)action('Duyệt ảnh',()=>change('approve'));
+      action('Rút quyền ảnh',async()=>{
+        if(window.confirm('Dừng dùng ảnh này trong tài liệu và các bản sản xuất liên quan?'))await change('withdraw');
+      });
+    }
+  }
+  async function refresh(){
+    const id=++attempt;
+    let data;
+    try{data=await api(endpoint);}catch{data=null;}
+    if(id===attempt && root.isConnected)render(data);
+  }
+  notice.textContent='Đang kiểm tra quyền ảnh…';
+  refresh();
+  return refresh;
 }

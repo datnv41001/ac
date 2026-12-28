@@ -48,10 +48,12 @@ READ_LINKS = {
         "",
         "Chỉ đối chiếu nội bộ khi có biểu mẫu gắn đúng biên nhận landing và hai quản trị viên. Ngoài phạm vi có xác minh chủ số hay email, CRM thật, hợp đồng khung, phụ lục và chuyển bộ nhận diện sang WF-02."),
     "WF-02": link(
+        "brand_kit::open_editor_withdrawal_sqlite brand_kit::open_editor_withdrawal_restricted_postgres "
         "campaign_planner::plan_is_revision_scoped_and_commissions_only_current_approved_inputs",
+        "brand_kit::open_editor_withdrawal_sqlite brand_kit::open_editor_withdrawal_restricted_postgres brand_kit::creative_files_require_the_original_grant_sqlite brand_kit::creative_files_require_the_original_grant_postgres "
         "knowledge_authority_race::withdrawal_and_authorization_have_one_serial_order influence::the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over",
-        "Rút nguồn thì dừng, nhưng nguồn là câu chữ: Brand Kit chưa có ảnh kèm quyền dùng thu hồi được khi editor đang mở nháp.",
-        "Bảng hỏi, tải tệp và trích xuất tệp của khách."),
+        "",
+        "Chỉ hai ảnh mẫu cho một tài liệu Studio. Kiểm lại khi thao tác. Chưa có tải ảnh khách, bảng hỏi, trích xuất tệp hoặc thu hồi bản đã tải ra ngoài."),
     "WF-03": link(
         "icp_profile::profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides",
         "icp_profile::profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides "

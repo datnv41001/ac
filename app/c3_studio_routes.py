@@ -8,7 +8,7 @@ from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from . import c3_assets, c3_boundaries, c3_customer_assets, c3_evidence_review, c3_order_units, c3_studio
-from . import campaign_channels, c3_strategy_handoff
+from . import brand_kit, campaign_channels, c3_strategy_handoff
 from .product_guide_admission import start_guide
 from .seo_qualifiers import description_suggestions
 from .database import get_db
@@ -23,6 +23,7 @@ from .security import current_user, require_tenant
 from .workforce_models import WorkforceBrief
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/studio", tags=["Marketing Studio"])
+router.include_router(brand_kit.router)
 router.include_router(c3_strategy_handoff.router)
 router.add_api_route("/content-handoff/product-guide", start_guide, methods=["POST"])
 Text = Annotated[str, Field(max_length=30000)]
@@ -30,6 +31,7 @@ Text = Annotated[str, Field(max_length=30000)]
 
 class StudioEdit(Input):
     expected_revision: Annotated[int, Field(ge=1, strict=True)]
+    brand_image: brand_kit.Signature | None = None
     groups: dict[str, dict[str, Text]]
     delivery_version: Literal["amc.customer-marketing-assets/1", "amc.customer-marketing-assets/2"] | None = None
     expected_plan_digest: Annotated[str, Field(pattern=r"^[0-9a-f]{64}$")] | None = None
@@ -70,6 +72,8 @@ def asset_digest(doc, run, group, fields):
     parts = [contract, doc.id, doc.qa_revision, run.knowledge["c3_manifest"]["digest"], group, fields]
     if contract == campaign_channels.VERSION:
         parts.append(doc.content["studio"]["channel_context"]["plan_digest"])
+    if pin := brand_kit.attachment(doc):
+        parts.append({"brand_image": pin})
     return digest(canonical(parts))
 
 
@@ -134,6 +138,8 @@ def present(db, doc, run, user):
         "version": c3_studio.VERSION,
         "workflow": workflow,
         "revision": doc.qa_revision,
+        "brand_image": brand_kit.attachment(doc),
+        "brand_kit_available": workflow == c3_assets.LANDING,
         "mode": "saved" if bundle else "proposal",
         "status": doc.status,
         "requires_other_reviewer": doc.status == "submitted" and requires_other_reviewer(doc, db.get(WorkforceBrief, run.brief_id), user),
@@ -206,6 +212,12 @@ def save(tenant_id: str, did: str, body: StudioEdit, user: User = Depends(curren
             conflict("Prepare the channel edition from the approved plan and reload its digest")
     elif body.expected_plan_digest:
         conflict("A plan digest requires a channel edition")
+    # Omitting a field cannot remove rights checks on an existing draft. Explicit null detaches it.
+    pin = body.brand_image if "brand_image" in body.model_fields_set else brand_kit.attachment(doc)
+    if pin:
+        if not ctx or workflow != c3_assets.LANDING:
+            conflict("Choose the approved channel edition for this illustration")
+        brand_kit.require_image(Store(db, user, run.tenant_id, run.client_id, run.brand_id, write=False), doc, run, pin)
     schema = {**c3_studio.FIELDS[workflow], **(c3_customer_assets.schema(workflow, ctx) if edition else {})}
     groups = body.groups
     if set(groups) != set(schema) or any(set(groups[g]) != set(schema[g]) for g in schema):
@@ -222,6 +234,8 @@ def save(tenant_id: str, did: str, body: StudioEdit, user: User = Depends(curren
         bundle["delivery_version"] = edition
     if ctx:
         bundle["channel_context"] = ctx
+    if pin:
+        bundle["brand_image"] = pin
     doc.content = {**doc.content, "studio": bundle}
     save_working_revision(db, doc, user.id, preview["title"], preview["body"])
     db.add(
@@ -231,6 +245,7 @@ def save(tenant_id: str, did: str, body: StudioEdit, user: User = Depends(curren
             subject_id=did,
             event="studio.saved",
             details={"revision": doc.qa_revision, "groups": groups, "version": c3_studio.VERSION, "delivery_version": edition,
+                     **({"brand_image": pin} if pin else {}),
                      **({"channel_context": ctx} if ctx else {})},
         )
     )
@@ -254,6 +269,7 @@ def review_asset(tenant_id: str, did: str, body: StudioApproval, user: User = De
         raise HTTPException(403, "Independent review is required")
     if len(body.note.strip()) < 10:
         raise HTTPException(422, "Explain the evidence and relevance of the asset")
+    brand_kit.check_document(db, user, doc, run)
     if existing := signoffs(db, doc, run).get(body.group):
         if existing["actor"] == user.id and existing["note"] == body.note.strip():
             return present(db, doc, run, user)

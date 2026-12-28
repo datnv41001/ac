@@ -78,3 +78,22 @@
   justify-self:start; text-align:start; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere;
 }
 .marketing-studio .studio-blockers small { color:inherit; }
+
+.marketing-studio .brand-kit {
+  display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+  gap:1rem; padding:clamp(.8rem,2vw,1.25rem); margin-block:1rem;
+  background:var(--layer); border:1px solid var(--border); border-radius:var(--radius);
+  overflow-wrap:anywhere;
+}
+.brand-kit > div { flex:1 1 21rem; min-width:0; }
+.brand-kit h5 { display:flex; align-items:baseline; flex-wrap:wrap; gap:.35rem .85rem; margin:0; font-size:1rem; }
+.brand-kit h5 span, .brand-kit small { font-size:.84rem; font-weight:500; }
+.brand-kit p { margin:.4rem 0; }
+.brand-kit img { display:block; width:min(100%,13rem); aspect-ratio:8/5; border-radius:.7rem; }
+.brand-kit > div > div:last-child { display:flex; flex-wrap:wrap; gap:.55rem; margin-top:.8rem; }
+.brand-kit button, .brand-kit select { min-height:44px; width:auto; max-width:100%; white-space:normal; }
+.brand-kit[data-state="blocked"] { border-inline-start:4px solid currentColor; }
+.brand-kit[data-state="blocked"] p { font-weight:650; }
+@media(max-width:600px){
+  .brand-kit img, .brand-kit button, .brand-kit select { width:100%; }
+}

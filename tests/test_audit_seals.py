@@ -77,7 +77,7 @@ def workspace(api, label="Agency"):
 
 
 def act(api, owner, base, *names):
-    """Real actions of a person; each leaves one event. Returns the ids of those events, oldest first."""
+    """Real actions of a person; each leaves one event. Returns event ids in the order of the requests."""
     clients = [create(api, base + "/clients", owner, {"name": name})["id"] for name in names]
     return [api.get(base + "/audit", headers=owner["headers"], params={"subject_id": c}).json()[0]["id"] for c in clients]
 
@@ -112,6 +112,13 @@ def test_the_check_names_the_first_event_somebody_changed_removed_or_inserted(ap
     owner, base = workspace(api)
     other, other_base = workspace(api, "Other")
     _, second, third = act(api, owner, base, "Bakery on the corner", "Dental clinic", "Bicycle workshop")
+    # The log sorts by (occurred_at, id), not API call order. Force a tie in one case.
+    # Keep distinct instants for a copy, whose new id must not move it past the other damaged event.
+    tied = name == "kind of event"
+    for ident, instant in ((second, "00:00:00"), (third, "00:00:00" if tied else "00:00:01")):
+        tamper("UPDATE audit_events SET occurred_at=:at WHERE id=:id", id=ident, at=zoned("2020-01-01 " + instant))
+    if tied:
+        second, third = sorted((second, third))
     act(api, other, other_base, "Language school")
     first_seal = seal(api, owner, base)["seals"][0]
     act(api, owner, base, "Flower shop")

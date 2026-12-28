@@ -27,7 +27,7 @@ Nét liền mô tả các bước có thể kiểm tra riêng trong lab. Nét đ
 | [Bổ sung Sales và RevOps](catalog/company/sales_revops.json) | 6 | 5 | 6 |
 | **Tổng V2.0** | **55** | **42** | **30** |
 
-Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 23/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab, gồm [duyệt sửa JSON-LD theo URL và SKU](docs/WF-11.md). [WF-01](docs/WF-01.md) đối chiếu từng yêu cầu báo giá với lead. WF-02 còn thiếu kiểm tra thu hồi quyền ảnh. Sáu quy trình mới có đặc tả và giới hạn riêng.
+Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 24/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab, gồm [duyệt sửa JSON-LD theo URL và SKU](docs/WF-11.md). [WF-01](docs/WF-01.md) đối chiếu từng yêu cầu báo giá với lead. [WF-02](docs/WF-02.md) kiểm rút quyền ảnh mẫu trong Studio. Sáu quy trình mới có đặc tả và giới hạn riêng.
 
 ## Chạy thử trên máy mới
 

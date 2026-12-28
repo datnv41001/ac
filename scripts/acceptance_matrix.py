@@ -251,6 +251,8 @@ READ_LINKS = {
     "MKT-03": {
         "level": "có",
         "tests": [
+            "tests/test_brand_kit.py::test_open_editor_withdrawal_sqlite",
+            "tests/test_brand_kit.py::test_open_editor_withdrawal_restricted_postgres",
             "tests/test_knowledge_commercial.py::test_prices_quantity_conditions_and_multiple_skus",
             "tests/test_knowledge_identifier_scope.py::test_claim_draft_cannot_bind_a_source_of_another_scope",
             "tests/test_knowledge_identifier_scope.py::test_preview_cannot_use_claims_or_a_target_of_another_scope",
@@ -525,6 +527,8 @@ READ_LINKS = {
     "AIO-06": {
         "level": "có",
         "tests": [
+            "tests/test_brand_kit.py::test_creative_files_require_the_original_grant_sqlite",
+            "tests/test_brand_kit.py::test_creative_files_require_the_original_grant_postgres",
             "tests/test_strategy_runtime_handoff.py::test_signed_holds_and_withdrawn_source",
             "tests/test_mi03_manifest_access.py::test_editor_comparison_rechecks_access_before_reading_annotations",
             "tests/test_wf03_decision_candidate.py::test_real_scoped_manifest_and_withdrawn_source",

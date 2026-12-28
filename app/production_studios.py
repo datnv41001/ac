@@ -13,7 +13,7 @@ from sqlalchemy import JSON, cast, func, select, type_coerce
 from sqlalchemy.dialects.postgresql import JSONB
 from sqlalchemy.orm import Session
 
-from . import c3_boundaries, c3_reviewer, c3_studio_routes, campaign_operations as operations
+from . import brand_kit, c3_boundaries, c3_reviewer, c3_studio_routes, campaign_operations as operations
 from . import campaign_operations_appointments as appointments
 from . import campaign_operations_crm as crm, production_creative, production_landing
 from .business_intake import validate_answers
@@ -21,6 +21,7 @@ from .landing_layouts import Layout
 from .campaign_operations_contracts import Appointment, IntakeAppointment, RFQ, SessionEvent
 from .campaign_planner import active_plan, campaign_store
 from .database import get_db
+from .claim_desk import no_cache
 from .edge_guard import work_limit
 from .knowledge_contracts import Input
 from .knowledge_models import KnowledgeCommand
@@ -209,7 +210,12 @@ def approved_landing_destination(store, user, plan):
 
 @router.get("")
 def history(tenant_id: str, did: str, user: Actor, db: DB):
-    doc, _, store = scope(db, user, tenant_id, did, False)
+    doc, run, store = scope(db, user, tenant_id, did, False)
+    active = brand_kit.latest(store, doc.id)
+
+    def withdrawn(item):
+        return "brand_image" in item and (active["state"] != "approved" or item["brand_image"] != active["digest"])
+
     return [
         {
             "id": row.id,
@@ -219,9 +225,10 @@ def history(tenant_id: str, did: str, user: Actor, db: DB):
             "created_by": row.actor,
             "studio_revision": row.result["studio_revision"],
             "files": row.result["files"],
-            "design": {k: row.result["master"][k] for k in ("palette", "motif", "layout", "colors")} if row.result["kind"] == "creative" else None,
+            "design": {k: row.result["master"][k] for k in ("palette", "motif", "layout", "colors")} if row.result["kind"] == "creative" and not withdrawn(row.result) else None,
             "landing_layout": row.result["master"].get("landing_layout"),
-            "approval": None if not (signed := approval(store, row)) else {"id": signed.id, "actor": signed.actor},
+            "image_withdrawn": withdrawn(row.result),
+            "approval": None if withdrawn(row.result) or not (signed := approval(store, row)) else {"id": signed.id, "actor": signed.actor},
         }
         for row in packages(store, doc)
     ]
@@ -238,6 +245,8 @@ def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
     if body.kind == "landing" and not plan["selling_unit"]:
         conflict("Approve the product selling unit before producing a transactional landing page")
     options = body.model_dump(include={"palette", "layout", "motif", "colors"}, exclude_none=True) if body.kind == "creative" else {}
+    if body.kind == "creative":
+        options = brand_kit.creative_options(store, doc, run, body, options)
     if body.landing_layout is not None:
         if body.kind != "landing":
             raise HTTPException(422, "Landing layout requires a landing package")
@@ -272,6 +281,10 @@ def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
         "master": master,
         "files": inventory,
     }
+    if body.kind == "creative":
+        if pin := brand_kit.attachment(doc):
+            value["brand_image"] = pin
+        brand_kit.check_export(store, doc, run, value)
     value["digest"] = digest(canonical(value))
     value["measurement"] = {
         "render_ms": round((perf_counter() - started) * 1000, 2),
@@ -286,10 +299,11 @@ def prepare(tenant_id: str, did: str, body: Prepare, user: Actor, db: DB):
     return public(row)
 
 
-@router.get("/{pid}/files/{filename}")
+@router.get("/{pid}/files/{filename}", dependencies=[Depends(no_cache)])
 def artifact(tenant_id: str, did: str, pid: str, filename: str, user: Actor, db: DB):
-    doc, _, store = scope(db, user, tenant_id, did, False)
+    doc, run, store = scope(db, user, tenant_id, did, False)
     item = get_package(store, doc, pid).result
+    brand_kit.check_export(store, doc, run, item)
     if filename not in item["files"]:
         missing()
     return {**item["files"][filename], "base64": item["payloads"][filename]}

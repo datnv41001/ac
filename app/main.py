@@ -17,7 +17,7 @@ from .identity_quota import admit
 from . import edge_guard
 from .input_rules import gate, refusal
 from .business_knowledge import router as knowledge_router
-from . import c3_boundaries, http_limits, redaction
+from . import brand_kit, c3_boundaries, http_limits, redaction
 from . import api_reference, safe_errors
 from .knowledge_watch import router as knowledge_watch_router
 from .figure_snapshots import router as figure_snapshots_router
@@ -505,6 +505,7 @@ def submit_deliverable(tenant_id: str, deliverable_id: str, body: dict | None = 
         version.check(item)
     if item.status != "draft":
         raise HTTPException(409, "Only draft deliverables may be submitted")
+    brand_kit.check_document(db, user, item)
     require_answers(db, item)
     if (item.qa_evidence or {}).get("qa_revision") != item.qa_revision:
         evaluate(db, item, user.id)
