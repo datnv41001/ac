@@ -3,7 +3,7 @@ LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE
  q jsonb := doc::jsonb; t text:=q->>'tenant_id'; c text:=q->>'client_id'; b text:=q->>'brand_id'; cid text:=q->>'campaign_id';
  u text:=current_setting('amc.user_id',true); r text:=q->>'role'; subject text:=q->>'subject'; op text:=q->>'mode';
- sources jsonb; items jsonb; notes jsonb; replay jsonb; v jsonb; prior jsonb; seq integer; eligible boolean; allowed boolean; event jsonb;
+ grant_id text; sources jsonb; items jsonb; notes jsonb; replay jsonb; v jsonb; prior jsonb; seq integer; eligible boolean; allowed boolean; event jsonb;
 BEGIN
  IF amc_acl.valid_knowledge_append('campaign_role_desk',doc,proof) IS NOT TRUE
  OR amc_acl.knowledge_read(t,'internal') IS NOT TRUE OR q->>'actor' IS DISTINCT FROM u
@@ -16,7 +16,7 @@ BEGIN
  PERFORM pg_advisory_xact_lock(hashtextextended('k22:'||t||':'||c||':'||b,22));
  PERFORM 1 FROM public.memberships WHERE tenant_id=t AND user_id=u AND role IN ('owner','admin','editor','viewer') FOR SHARE;
  IF NOT FOUND THEN RAISE insufficient_privilege; END IF;
- IF op IN ('eligible','grant_epoch') THEN
+ IF op IN ('eligible','grant_epoch','active_grant') THEN
    IF NOT EXISTS(SELECT FROM public.memberships WHERE tenant_id=t AND user_id=subject AND role IN ('owner','admin','editor','viewer') FOR SHARE)
      THEN RETURN 'false'::jsonb; END IF;
  ELSE subject:=u; END IF;
@@ -26,12 +26,13 @@ BEGIN
  END IF;
  SELECT (k.result->>'enabled')::boolean AND (k.result->>'membership_epoch')::bigint =
     coalesce((SELECT epoch FROM amc_acl.campaign_member_epochs WHERE tenant_id=t AND user_id=subject),0)
- INTO eligible FROM public.knowledge_commands k
+   , k.result->>'id' INTO eligible, grant_id FROM public.knowledge_commands k
  WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_role_grant' AND k.visibility='restricted'
  AND k.result->>'campaign_id'=cid AND k.result->>'subject'=subject AND k.result->>'role'=r
  ORDER BY (k.result->>'revision')::integer DESC LIMIT 1;
  IF op='eligible' THEN RETURN to_jsonb(coalesce(eligible,false)); END IF;
  IF eligible IS NOT TRUE THEN RETURN NULL; END IF;
+ IF op='active_grant' THEN RETURN to_jsonb(grant_id); END IF;
  WITH newest AS (
   SELECT DISTINCT ON (k.result->>'entity', k.result->>'entity_id') k.result::jsonb AS e FROM public.knowledge_commands k
   WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
@@ -53,10 +54,14 @@ BEGIN
  -- Issue only a scoped reference and public claim identifiers. The caller checks current
  -- consent independently and reruns the public offer selector before a commercial decision.
  IF op='advice' THEN
-  IF r IS DISTINCT FROM 'sales_recipient' OR NOT EXISTS(
+  IF r NOT IN ('sales_recipient','business_owner') OR NOT EXISTS(
     SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads'
-      AND x#>>'{value,id}'=q->>'rfq_id' AND x#>>'{value,assignee_id}'=u AND x#>'{value,landing_source}' IS NOT NULL
+      AND x#>>'{value,id}'=q->>'rfq_id' AND x#>'{value,landing_source}' IS NOT NULL
+      AND (x#>>'{value,assignee_id}'=u OR (r='business_owner' AND x#>>'{value,opportunity,status}'='draft'))
   ) THEN RETURN NULL; END IF;
+  -- Profile writers lock the company before the brand. Never wait in reverse order.
+  IF NOT pg_try_advisory_xact_lock_shared(hashtextextended('workspace-company:'||t||':'||c,1))
+    THEN RETURN NULL; END IF;
   PERFORM 1 FROM public.campaigns WHERE (tenant_id,brand_id,id)=(t,b,cid) FOR SHARE;
   -- Match company_objectives.lock_subject before reading the latest decision.
   PERFORM pg_advisory_xact_lock_shared(hashtextextended('objective:'||t||':'||c||':'||obj.subject,3))
@@ -177,8 +182,14 @@ BEGIN
  WHERE x->>'entity'=event->>'entity' AND x->'value'->>'id'=event->>'entity_id';
  allowed:=CASE WHEN v->>'operation'='campaign_desk_feedback' THEN r IN ('reviewer','business_owner')
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='sales'
-     THEN (r IN ('marketing_operator','business_owner') AND event->>'step' IN ('refer','assign','reassign','cancel')
+     THEN NOT (prior ? 'landing_source' AND event->>'step' IN ('quote','order'))
+       AND (r IN ('marketing_operator','business_owner') AND event->>'step' IN ('refer','assign','reassign','cancel')
         OR r='sales_recipient' AND event->>'step' IN ('accept','reject','quote','order'))
+   WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='quotation'
+     THEN prior ? 'landing_source' AND prior->>'state' IN ('accepted','quoted')
+       AND ((r='sales_recipient' AND prior->>'assignee_id'=u AND event->>'step' IN ('draft','win','lose'))
+         OR (r='business_owner' AND prior->>'assignee_id'<>u AND event->>'step'='approve'
+             AND prior#>>'{opportunity,status}'='draft'))
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='consultation'
      THEN r='sales_recipient' AND prior->>'assignee_id'=u AND prior->>'state'='consulting'
        AND prior->>'contact_purpose'='quote_request' AND event->>'step'='consultation'
@@ -198,4 +209,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/4';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/5';

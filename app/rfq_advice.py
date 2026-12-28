@@ -21,7 +21,6 @@ QUESTIONS = {
     "budget": "Anh/chị muốn cân nhắc trong khoảng ngân sách nào?",
     "decision_maker": "Ai sẽ cùng xem xét và phê duyệt phương án?",
 }
-COMMITMENTS = {"quote", "order"}
 
 
 def available(store, claims, value):
@@ -34,7 +33,7 @@ def available(store, claims, value):
             assertion = row.data["assertion"]
             check_assertion(store, assertion, now)
             if assertion["category"] == "price":
-                if assertion["placement"]["product"] != value["product_id"] or assertion["price"]["unit"] != value["unit"]:
+                if (assertion["placement"].get("variant") or assertion["placement"]["product"]) != value["product_id"] or assertion["price"]["unit"] != value["unit"]:
                     return False
                 priced = True
                 if value.get("quantity") and "commercial_moq" not in value["missing"]:
@@ -44,6 +43,24 @@ def available(store, claims, value):
             raise
         return False
     return priced
+
+
+def bound_plan(desk, value):
+    """Bind a single visible RFQ to the current approved plan and its evidence."""
+    rid = value["id"]
+    src = value["landing_source"]
+    intake = value.get("intake", {})
+    plan = desk.procedure("advice", rfq_id=rid) if desk.store.postgres else sqlite_plan(desk.store, desk.cid)
+    if not plan:
+        return None
+    expected = {**desk.store.scope, "campaign_id": desk.cid, "plan_id": value["plan_id"],
+                "plan_digest": plan["plan_digest"], "intake_contract_digest": plan["intake_contract_digest"]}
+    if (any(v is None or src.get(k) != v for k, v in expected.items())
+            or (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"])
+            or intake.get("contract_digest") != plan["intake_contract_digest"]
+            or src.get("package_digest") != value["landing_digest"]):
+        return None
+    return plan
 
 
 def advice(desk, user, value, sources, *, writing=False):
@@ -61,15 +78,8 @@ def advice(desk, user, value, sources, *, writing=False):
     result.update(state="source_unavailable", questions=[{"key": k, "text": QUESTIONS[k]} for k in keys if k in QUESTIONS])
     if not src:
         return result
-    plan = desk.procedure("advice", rfq_id=rid) if desk.store.postgres else sqlite_plan(desk.store, desk.cid)
-    if not plan:
-        return result
-    expected = {**desk.store.scope, "campaign_id": desk.cid, "plan_id": value["plan_id"],
-                "plan_digest": plan["plan_digest"], "intake_contract_digest": plan["intake_contract_digest"]}
-    if (any(v is None or src.get(k) != v for k, v in expected.items())
-            or (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"])
-            or intake.get("contract_digest") != plan["intake_contract_digest"]
-            or src.get("package_digest") != value["landing_digest"] or not available(desk.store, plan["claims"], value)):
+    plan = bound_plan(desk, value)
+    if not plan or not available(desk.store, plan["claims"], value):
         return result
 
     unit = next((f["unit_label"] for f in intake["fields"] if f["maps_to"] == "quantity"
@@ -95,11 +105,13 @@ def verify(desk, user, body, prior, state, event):
     step = getattr(body, "step", body.kind)
     if step == "consultation" and any(mask(s) != s for s in (body.note, body.location or "")):
         conflict("Bỏ thông tin liên hệ hoặc dữ liệu nhạy cảm khỏi ghi chú và địa điểm tư vấn.")
-    if step not in COMMITMENTS | {"consultation"} or not prior.get("landing_source"):
+    if step in {"quote", "order"} and prior.get("landing_source"):
+        conflict("Dùng bản báo giá có phê duyệt trong cơ hội Sales.")
+    if step != "consultation" or not prior.get("landing_source"):
         if body.advice_digest is not None:
-            conflict("Gợi ý chỉ áp dụng cho tư vấn, báo giá và đơn của phiếu trang đích.")
+            conflict("Gợi ý chỉ áp dụng khi tư vấn phiếu trang đích.")
         return
-    if step == "consultation" and body.advice_digest is None:
+    if body.advice_digest is None:
         return  # Recording a clarification is still possible without making an offer.
     fresh = advice(desk, user, prior, state["sources"], writing=True)
     if fresh["state"] != "ready" or (body.advice_digest and body.advice_digest != fresh["digest"]):

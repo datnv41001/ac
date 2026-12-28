@@ -129,8 +129,23 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         conflict("Assignee is only set by the assignment command")
     if cmd.step in {"reject", "cancel", "correct", "refund", "accept","reassign"} and not cmd.reason:
         conflict("Record the Sales feedback or correction reason")
+    if cmd.reason and row.get("opportunity"):
+        from .redaction import mask
+        if not cmd.reason.strip() or mask(cmd.reason) != cmd.reason:
+            conflict("Ghi lý do xử lý cơ hội, bỏ thông tin liên hệ.")
     if cmd.reason:
         row["feedback"] = [*row["feedback"], {"step": cmd.step, "text": cmd.reason, "actor": store.actor}]
+    if row.get("landing_source") and cmd.step == "accept":
+        from .rfq_quotes import open_opportunity
+        row["opportunity"] = open_opportunity()
+    if deal := row.get("opportunity"):
+        if cmd.step in {"reject", "cancel"}:
+            if deal["status"] == "won":
+                deal = {**deal, "won_reason": deal["reason"], "won_at": deal["closed_at"], "won_by": deal["closed_by"]}
+            row["opportunity"] = {**deal, "status": "lost" if cmd.step == "reject" else "cancelled",
+                                  "reason": cmd.reason.strip(), "closed_by": store.actor, "closed_at": stamp(cmd.occurred_at)}
+        if cmd.step in {"confirm", "correct"} and deal.get("order_amount_vnd") != cmd.amount_vnd:
+            conflict("Số tiền xác nhận phải khớp bản báo giá đã duyệt.")
     if cmd.step in ("confirm", "correct", "refund"):
         if not cmd.amount_vnd or (cmd.step == "correct" and cmd.amount_vnd < row["refunded_vnd"]):
             conflict("Valid confirmed or refunded VND amount required")

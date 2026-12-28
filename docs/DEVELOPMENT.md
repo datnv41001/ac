@@ -26,7 +26,9 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 2. Tạo chiến dịch có mục tiêu và brief. Chọn **Phân rã việc** để lập bảy tác vụ theo quy tắc. Xem lại biên nhận khi thử lại.
 3. Với worker đã được cấp quyền riêng, đối chiếu mã brief và lượt chạy trước khi xếp việc. QA kiểm đúng phiên bản. Bản sửa cần duyệt lại, người tạo không tự duyệt.
 4. Xem [V2-W02](V2-W02.md) và kiểm bản hàm PostgreSQL trước khi mở hộp thư. Với RFQ tổng hợp, kiểm quyền và người nhận qua [ca kiểm thử Sales](../tests/test_rfq_desk_authority.py). Lần đọc lại phải giữ đúng phiên bản, quyết định về định danh và không sinh lệnh mới. Trạng thái nhận việc chưa xác nhận đơn hàng.
-5. Đăng nhập bằng Sales phụ trách, mở **Gợi ý tư vấn** trên phiếu trang đích và làm theo [V2-W03](V2-W03.md). Từ MS162, kiểm tra hàm `campaign-role-desk/4` sau khi chạy migration trong lab. Thử rút nguồn khi phiếu đang mở, kiểm tra lại trước khi ghi.
+5. Đăng nhập bằng Sales phụ trách, mở **Gợi ý tư vấn** trên phiếu trang đích và làm theo [V2-W03](V2-W03.md). Từ MS163, kiểm tra hàm `campaign-role-desk/5` sau khi chạy migration trong lab. Thử rút nguồn khi phiếu đang mở, kiểm tra lại trước khi ghi.
+
+6. Thử [V2-W04](V2-W04.md) bằng hai tài khoản. Sửa giá đã duyệt, xác nhận cần duyệt lại rồi kiểm tra đơn và lý do trên phiếu sau khi tải lại. Trong lab, dùng `tests/test_rfq_quotes.py` và `tests/browser_rfq_quotes.py`.
 
 ## CI
 

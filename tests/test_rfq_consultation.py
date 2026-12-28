@@ -25,6 +25,10 @@ def tiered_facts():
     return rows
 
 
+def stocked_facts():
+    return [*tiered_facts(), {"category": "availability", "wording": "available", "qualifiers": []}]
+
+
 def stop_consent(api, owner, base, inquiry):
     """Withdraw only this RFQ's quote grant using the exact original form receipt."""
     scope = inquiry["value"]["landing_source"]
@@ -77,7 +81,7 @@ def consult(api, base, owner, buyer, other, doc, snap, plan, editor, inspect):
 
 
 def sqlite_consultation(api, workforce, monkeypatch, inspect):
-    monkeypatch.setattr("campaign_planner_fixtures.facts", lambda _: tiered_facts())
+    monkeypatch.setattr("campaign_planner_fixtures.facts", lambda _: stocked_facts())
     doc, snap, plan, editor, other, _ = sqlite_channel(api, workforce, monkeypatch, CASE)
     owner, buyer, _, base, *_ = workforce
     consult(api, base, owner, buyer, other, doc, snap, plan, editor, inspect)
@@ -163,7 +167,7 @@ def check_advice(api, owner, operator, sales, alternate, base, plan, first, seco
     assert valid["offer"]["text"] and valid["offer"]["plan_digest"] == plan["digest"]
 
     # A separate RFQ can be quoted while its source is valid. An unrelated Sandbox
-    # RFQ has no Desk assignment, so the Sandbox denial below must be source-based.
+    # RFQ has no Desk assignment. It cannot bypass mandatory independent review.
     def qualified(quantity=5):
         src = second["value"]["landing_source"]
         path = base + "/deliverables/" + src["document_id"] + "/studio/production/" + src["package_id"]
@@ -181,11 +185,19 @@ def check_advice(api, owner, operator, sales, alternate, base, plan, first, seco
     accepted(post(operator, cmd(c, "assign", 1, assignee_id=alternate["id"])))
     accepted(post(alternate, cmd(c, "accept", 2, reason="Đã kiểm tra đủ năm hộp.")))
     offer = advice(alternate, c, 3)
-    quote_c = cmd(c, "quote", 3, advice_digest=offer["digest"])
-    quoted = accepted(post(alternate, quote_c))
-    assert quoted["value"]["state"] == "quoted" and quoted["value"]["revision"] == 4
-    assert accepted(post(alternate, quote_c)) == quoted
-    order_c = cmd(c, "order", 4)
+    assert post(alternate, cmd(c, "quote", 3, advice_digest=offer["digest"])).status_code == 409
+    grant(api, desk, owner, owner, "business_owner")
+    draft = accepted(post(alternate, cmd(c, "draft", 3, kind="quotation")))
+    version = draft["value"]["opportunity"]["versions"][0]
+    quote_c = cmd(c, "approve", 4, kind="quotation", quote_digest=version["digest"])
+
+    def approve():
+        return accepted(api.post(desk + "/business_owner/decisions", headers=owner["headers"], json=quote_c))
+
+    quoted = approve()
+    assert quoted["value"]["state"] == "quoted" and quoted["value"]["revision"] == 5
+    assert approve() == quoted
+    order_c = cmd(c, "win", 5, kind="quotation", quote_digest=version["digest"], reason="Khách chấp thuận.")
 
     def sandbox(body):
         return api.post(root + "/sandbox/commands", headers=owner["headers"], json=body)
@@ -211,7 +223,7 @@ def check_advice(api, owner, operator, sales, alternate, base, plan, first, seco
     assert post(alternate, quote | {"advice_digest": valid["digest"]}).status_code == 409
     assert post(alternate, quote).status_code == 409
     assert post(alternate, order_c).status_code == 409
-    assert accepted(post(alternate, quote_c)) == quoted
+    assert approve() == quoted
     assert sandbox(quote_d).status_code == 409
     unchanged = current(alternate, b)
     assert unchanged["revision"] == 6 and unchanged["state"] == "accepted" and not unchanged["quoted"]
@@ -234,6 +246,6 @@ def test_current_consultation_and_source_loss_postgres(pool):
     api = pool.api
     base, owner, buyer, _, campaign = pool.cases[0]
     plan = {}
-    doc, _, snap = agency_draft(pool, c3_assets.LANDING, rfq=True, approved_facts=tiered_facts(),
+    doc, _, snap = agency_draft(pool, c3_assets.LANDING, rfq=True, approved_facts=stocked_facts(),
                                 before_queue=lambda snapshot, *_: plan.update(commission(api, base, owner, campaign, snapshot)))
     consult(api, base, owner, buyer, pool.cases[1][2], doc, snap, plan, reader(api, owner, "editor"), check_advice)

@@ -247,9 +247,15 @@ def qualify(api, base, doc, owner, buyer, other, plan, action, observe=None, pre
     return exports
 
 
+def inquiry_facts(case):
+    return [*facts(case), {"category": "availability", "wording": "available", "qualifiers": []}]
+
+
 def rehearsal(api, workforce, monkeypatch, case, observe=None, consult=False):  # noqa: F811
     if os.getenv("AMC_INTAKE_EVIDENCE"):
         monkeypatch.setenv("AMC_INTAKE_CASE", case["id"])
+    if consult:
+        monkeypatch.setattr("campaign_planner_fixtures.facts", inquiry_facts)
     if case["id"] == "index-tray":
         case = case | {"moq": "5"}
     if case["buyer_action"] == "appointment":
@@ -314,7 +320,7 @@ def test_restricted_production(request, legacy_without_unit):
         plan.update(commission(pool.api, base, owner, cid, snap))
 
     doc, _, snap = agency_draft(pool, c3_assets.LANDING, rfq=True, before_queue=before,
-                                approved_facts=None if legacy_without_unit else facts(CASES[0] | {"moq":"5"}))
+                                approved_facts=None if legacy_without_unit else inquiry_facts(CASES[0] | {"moq":"5"}))
     editor = reader(pool.api, owner, "editor")
     other = pool.cases[1][2]
 

@@ -19,9 +19,9 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
     plan, ident = original["plan_id"], original["entity_id"]
     assert value["missing"] == ["commercial_moq"] and value["quantity"] == "3"
     assert value["state"] == "received" and value["contact_purpose"] == "quote_request"
-    def grant(actor, enabled=True, revision=0):
+    def grant(actor, enabled=True, revision=0, profile="sales_recipient"):
         return accepted(api.post(desk+"/grants", headers=owner["headers"], json={"key":uuid4().hex,
-            "subject":actor["id"], "role":"sales_recipient", "enabled":enabled,"expected_revision":revision}))
+            "subject":actor["id"], "role":profile, "enabled":enabled,"expected_revision":revision}))
     def payload(step, rev, **extra):
         common = {"request_id":uuid4().hex,"plan_id":plan,"rfq_id":ident,"expected_revision":rev,
                   "occurred_at":datetime.now(timezone.utc).isoformat(),**extra}
@@ -111,10 +111,19 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
     assert accepted(inbox(alternate))["items"]==[] and decision(alternate,role,enough).status_code==404
     record(sales,role,payload("accept",7,reason="Verified updated quantity and approval."))
     assert measure()["sales_accepted"]==1 and measure()["quotes_issued"]==0
-    record(sales,role,payload("quote",8))
+    assert decision(sales,role,payload("quote",8)).status_code==409
+    grant(owner, profile="business_owner")
+    draft=record(sales,role,payload("draft",8) | {"kind":"quotation"})
+    version,=draft["value"]["opportunity"]["versions"]
+    amount=version["amount_vnd"]
+    assert version["terms"]["ready"] and amount==version["terms"]["amount_vnd"] and amount>1000
+    assert measure()["quotes_issued"]==0
+    signed={"kind":"quotation","quote_digest":version["digest"]}
+    record(owner,"business_owner",payload("approve",9) | signed)
     assert measure()["quotes_issued"]==1 and measure()["orders"]==0
-    record(sales,role,payload("order",9))
-    confirmed=payload("confirm",10,amount_vnd=5000)
+    assert decision(sales,role,payload("order",10)).status_code==409
+    record(sales,role,payload("win",10,reason="Buyer accepted the five-box quotation.") | signed)
+    confirmed=payload("confirm",11,amount_vnd=amount)
     if pg:
         with previous_api("c5c6329599a66fd2dc6011428e7ab8eed9208df4") as old:
             assert old("POST",sandbox+"/commands",owner,confirmed)["body"]["value"]["state"]=="confirmed"
@@ -122,10 +131,10 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
         accepted(api.post(sandbox+"/commands",headers=owner["headers"],json=confirmed))
     settled=measure()
     assert settled["current_states"]=={"confirmed":1}
-    assert settled["valid_submissions"]==settled["orders"]==1 and settled["confirmed_revenue_vnd"]==5000
-    accepted(api.post(sandbox+"/commands",headers=owner["headers"],json=payload("refund",11,amount_vnd=1000,reason="Partial refund.")))
-    assert measure()["confirmed_revenue_vnd"]==4000
-    record(operator,routing,payload("cancel",12,reason="Synthetic cancellation."))
+    assert settled["valid_submissions"]==settled["orders"]==1 and settled["confirmed_revenue_vnd"]==amount
+    accepted(api.post(sandbox+"/commands",headers=owner["headers"],json=payload("refund",12,amount_vnd=1000,reason="Partial refund.")))
+    assert measure()["confirmed_revenue_vnd"]==amount-1000
+    record(operator,routing,payload("cancel",13,reason="Synthetic cancellation."))
     final=measure()
     assert final["current_states"]=={"cancelled":1} and final["confirmed_revenue_vnd"]==0
     assert final["orders"]==final["quotes_issued"]==final["sales_accepted"]==final["qualified_rfqs"]==1

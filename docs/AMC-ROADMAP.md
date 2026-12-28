@@ -236,3 +236,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS162 · Tư vấn có điều kiện
 
 [V2-W03](V2-W03.md) trả câu hỏi theo phiếu, giữ nháp khi kiểm lại và chặn báo giá, lên đơn khi nguồn hết hiệu lực. Bước [V2-W04](COMPANY-V2.md) cần tách cơ hội khỏi báo giá có phiên bản, kiểm giá và tồn, duyệt lại khi điều kiện đổi, ghi lý do thắng thua và thử gửi lại không tạo đơn trùng.
+
+## MS163 · Từ cơ hội đến đơn nội bộ
+
+[V2-W04](V2-W04.md) giữ lịch sử giá, yêu cầu người khác duyệt bản hiện hành, ghi lý do thắng thua và ngăn nhân đơn khi gửi lại. Tiếp theo là V2-W05, dùng sự kiện đóng cơ hội để trả lại Marketing hoặc chuyển yêu cầu gắn đơn cho bộ phận chăm sóc. Kiểm quyền tiếp thị riêng với quyền hỗ trợ.

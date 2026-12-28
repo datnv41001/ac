@@ -68,7 +68,7 @@ Cột bước giữ số thứ tự trong §9. Đây là các tiêu chí để t
 | V2-W01 · 1–2 · Mục tiêu chung | V2-M01 · V2-R01, V2-R05 | Trưởng Sales nhận chỉ tiêu và danh sách tài khoản. Tổng đã giao cộng phần chưa phân bổ phải khớp mục tiêu. Đổi vùng giữ lịch sử. |
 | [V2-W02 · 3–7 · Bàn giao RFQ](V2-W02.md) | V2-M02 · V2-R02 | Sales được cấp quyền nhận phiếu. Phải phân biệt hai người dùng cùng máy, ngăn người cũ nhận sau khi đổi và không tạo phiếu mới khi gửi lại. |
 | V2-W03 · 8–9 · [Xác minh và tư vấn](V2-W03.md) | V2-M02, V2-M03 · V2-R02, V2-R03 | Người tư vấn nhận câu hỏi còn thiếu và phương án có điều kiện. Rút đồng ý chặn tiếp cận. Mất nguồn chặn cam kết. |
-| V2-W04 · 10 · Cơ hội và báo giá | V2-M04 · V2-R02, V2-R03 | Quản lý thương mại nhận báo giá phiên bản và lý do thắng thua. Thiếu giá hoặc tồn chỉ cho nháp. Đổi giá cần duyệt lại. Thử lại không sinh đơn trùng. |
+| V2-W04 · 10 · [Cơ hội và báo giá](V2-W04.md) | V2-M04 · V2-R02, V2-R03 | Quản lý thương mại nhận báo giá phiên bản và lý do thắng thua. Thiếu giá hoặc tồn chỉ cho nháp. Đổi giá cần duyệt lại. Thử lại không sinh đơn trùng. |
 | V2-W05 · 11 · Trả nuôi dưỡng và hỗ trợ | V2-M03, V2-M05 · V2-R02, V2-R04 | Marketing nhận lý do trả lại, bộ phận chăm sóc nhận yêu cầu gắn đơn. Từ chối tiếp thị vẫn cho phép hỗ trợ theo đúng quyền. |
 | V2-W06 · 12–15 · Đối soát và phản hồi | V2-M01, V2-M06 · V2-R05, V2-R01 | Marketing và trưởng Sales nhận báo cáo theo kỳ. Đếm mỗi cơ hội đóng một lần, để trống tỷ lệ thắng nếu chưa có cơ hội đóng. Theo dõi nguồn thiếu và hoàn tiền riêng. So dự báo với kỳ trước. |
 

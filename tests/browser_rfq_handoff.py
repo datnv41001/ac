@@ -211,9 +211,9 @@ def test_contact_review_is_scoped_to_one_rfq_and_hidden_from_sales(api, workforc
             assert not get(links.rstrip("/") + "?lead_id=" + a["lead_id"])["rfqs"]
             expect(checker.locator(card_selector).get_by_label("Thao tác")).to_be_disabled()
             capture(checker, "suspended")
-            assigned.get_by_label("Thao tác").select_option("quote")
+            assigned.locator("details.rfq-quote summary").click()
             with sales.expect_response(lambda r: r.url.endswith("/sales_recipient/decisions")) as blocked:
-                assigned.get_by_role("button", name="Ghi nhận", exact=True).click()
+                assigned.get_by_role("button", name="Lưu bản báo giá", exact=True).click()
             assert blocked.value.status == 409
             expect(assigned).to_contain_text("Đã dừng xử lý báo giá")
             expect(assigned.get_by_label("Thao tác")).to_have_value("reject")

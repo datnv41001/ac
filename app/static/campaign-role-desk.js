@@ -41,7 +41,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(generation+1===epoch && cases.children.length)notice.textContent=e.message;
         return;
       }
-      if(e.status===409 && (payload.kind==='sales' || payload.kind==='consultation')){
+      if(e.status===409 && ['sales','consultation','quotation'].includes(payload.kind)){
         // Another session may have withdrawn permission while this decision was open.
         try{
           const fresh=await api(root()+'/'+active+'/inbox');
@@ -60,6 +60,12 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
       }
       notice.textContent=e.message;button.disabled=false;
+      if(payload.kind==='quotation'){
+        const box=form.closest('.rfq-quote');
+        box.querySelector('[role=status]').textContent=e.status===409?
+          'Không thể ghi. Đọc lại bàn giao, kiểm tra phiên bản và nguồn trước khi thử lại.':e.message;
+        if(e.status===409)for(const btn of box.querySelectorAll('button'))btn.disabled=true;
+      }
     }
   }
   async function allowRedraw(except) {
@@ -109,6 +115,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(routes)result=({received:value.contact_purpose==='quote_request'?['refer']:[],consulting:['reassign','cancel'],qualified:['assign'],awaiting_assignment:['assign','cancel'],assigned:['reassign','cancel'],accepted:['cancel'],quoted:['cancel'],ordered:['cancel'],confirmed:['cancel']})[state]||[];
       if(active==='sales_recipient')result=({consulting:['consultation','reject'],assigned:['accept','reject'],accepted:['quote','reject'],quoted:['order','reject']})[state]||[];
     }
+    if(entity==='leads' && value.landing_source)result=result.filter(step=>!['quote','order'].includes(step));
     if(['reviewer','business_owner'].includes(active))result=[...result,'review_feedback'];
     return result;
   }
@@ -256,6 +263,9 @@ function createCampaignRoleDesk(api,mayLeave) {
     function state(kind,message){
       digest=null;content.replaceChildren();status.textContent=message;
       box.dataset.state=kind;
+      if(['stale','source_unavailable'].includes(kind)){
+        card.dispatchEvent(new CustomEvent('rfq-evidence',{detail:kind}));
+      }
       if(commercial){
         commercial.disabled=kind!=='ready';
         if(commercial.disabled && step.value===commercial.value)step.value='';
@@ -290,6 +300,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           state('blocked','Đã dừng xử lý báo giá. Chỉ có thể từ chối phiếu này.');
           card.dataset.quoteBlocked='true';
           card.querySelector('.rfq-due')?.remove();
+          card.dispatchEvent(new Event('rfq-stop'));
           retry.hidden=true;return;
         }
         if(data.state==='ready' && data.digest && data.offer?.text && data.offer.source_digest &&
@@ -334,6 +345,120 @@ function createCampaignRoleDesk(api,mayLeave) {
     };
   }
 
+  // The inbox supplies immutable evidence for each revision. A new proposal supersedes every older approval.
+  function quotation(card,value,blocked){
+    const deal=value.opportunity, status=deal?.status||'open', versions=deal?.versions||[], latest=versions.at(-1);
+    const titles={open:'Đang mở',draft:'Bản nháp',approved:'Đã duyệt nội bộ',won:'Đã chốt',lost:'Đã mất cơ hội',cancelled:'Đã hủy'};
+    const money=n=>Number.isSafeInteger(n)?n.toLocaleString('vi-VN')+' VND':'Chưa xác định';
+    const quoteTime=iso=>new Date(iso).toLocaleString('vi-VN',{
+      timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'
+    })+' (giờ Việt Nam)';
+    const box=node(card,'details');box.className='rfq-quote';
+    box.dataset.state=status;box.dataset.rfq=value.id;
+    node(box,'summary','Cơ hội và báo giá · '+titles[status]);
+    const body=node(box,'div');
+    if(deal?.id)node(body,'small','Cơ hội '+deal.id);
+    node(body,'p','Chỉ ghi nhận nội bộ. Hệ thống không gửi báo giá, giữ hàng hay ghi doanh thu.');
+    if(deal?.order_id)node(body,'small','Đơn nội bộ '+deal.order_id);
+    if(deal?.won_reason)node(body,'p','Lý do chốt trước khi hủy · '+deal.won_reason);
+    if(deal?.reason)node(body,'p','Lý do · '+deal.reason);
+    if(latest){
+      const terms=latest.terms;
+      node(body,'strong','Bản '+latest.number+' · '+money(latest.amount_vnd));
+      node(body,'p','Tổng theo nguồn · '+money(terms.amount_vnd));
+      const price=terms.price, stock=terms.stock;
+      if(price){
+        const unit=value.intake?.fields?.find(f=>f.maps_to==='quantity' && f.unit===price.unit)?.unit_label || price.unit;
+        const delta=latest.amount_vnd-terms.amount_vnd;
+        if(delta)node(body,'strong',(delta<0?'Giảm ':'Tăng ')+money(Math.abs(delta))+' so với nguồn');
+        node(body,'p','Số lượng '+latest.quantity+' '+unit+' · '+money(price.amount_minor)+' / '+price.basis_quantity+' '+unit);
+        const notes=[price.tax==='included'?'Giá đã bao gồm thuế':null,price.conditions,price.qualifiers].flat().filter(Boolean);
+        node(body,'p',[...new Set(notes)].join(' · '));
+        if(price.valid_until)node(body,'small','Giá đến '+quoteTime(price.valid_until));
+      }
+      if(stock){
+        node(body,'p','Ghi nhận còn hàng lúc '+quoteTime(stock.observed_at)+'. Cần xác minh số lượng và ngày giao.');
+        if(stock.qualifiers?.length)node(body,'p',stock.qualifiers.join(' · '));
+        if(stock.valid_until)node(body,'small','Nguồn tồn có hiệu lực đến '+quoteTime(stock.valid_until));
+      }
+      if(!terms.ready){
+        const missing=terms.missing.map(key=>({price:'giá',stock:'tồn kho'}[key]||key));
+        node(body,'p','Thiếu nguồn '+missing.join(', ')+'. Cần lập bản mới sau khi bổ sung.').className='rfq-stop';
+      }
+      node(body,'small','Bằng chứng tại lúc lập. Hệ thống kiểm lại khi duyệt hoặc chốt.');
+      const history=node(body,'ol');history.className='rfq-versions';
+      for(const v of versions){
+        const approval=v.approval?'Đã duyệt lúc '+quoteTime(v.approval.at):'Chưa duyệt';
+        node(history,'li',money(v.amount_vnd)+' · '+approval+(v===latest?'':' · Đã thay thế'));
+      }
+    }
+    if(blocked || !['accepted','quoted'].includes(value.state) || ['won','lost'].includes(status))return;
+    const info=node(body,'p');info.setAttribute('role','status');
+    const generation=epoch, path=root()+'/'+active+'/decisions';
+    let locked=false, busy=false;
+    function stop(message,all){
+      if(locked)return;
+      locked=all;
+      info.textContent=message;
+      for(const btn of body.querySelectorAll('button')){
+        if(all || ['approve','win'].includes(btn.form.dataset.step))btn.disabled=true;
+      }
+    }
+    card.addEventListener('rfq-stop',()=>stop('Đã dừng xử lý báo giá. Đọc lại bàn giao.',true));
+    card.addEventListener('rfq-evidence',e=>e.detail==='stale'?
+      stop('Phiếu đã đổi. Đọc lại bàn giao.',true):
+      stop('Nguồn không còn hợp lệ. Kiểm tra lại trước khi lập bản mới.',false));
+
+    function action(step,label){
+      const form=node(body,'form');form.dataset.step=step;
+      let fieldValue;
+      if(step==='draft'){
+        fieldValue=field(form,'Tổng đề xuất (VND)','number');
+        fieldValue.required=false;fieldValue.min='1';fieldValue.max='9000000000000';fieldValue.step='1';
+        node(form,'small','Để trống để tính theo nguồn. Bản mới phải được duyệt lại.');
+      }else if(step==='win' || step==='lose'){
+        fieldValue=field(form,step==='win'?'Lý do chốt đơn':'Lý do mất cơ hội','text');
+        fieldValue.maxLength=480;fieldValue.pattern='.*[^ ]+.*';
+        node(form,'small','Không nhập thông tin liên hệ.');
+      }
+      let previous, request;
+      submit(form,label,async()=>{
+        if(locked || busy || generation!==epoch || card.dataset.quoteBlocked || form.querySelector('button').disabled)return;
+        const payload={kind:'quotation',step,plan_id:value.plan_id,rfq_id:value.id,expected_revision:value.revision};
+        if(step==='draft' && fieldValue.value)payload.amount_vnd=fieldValue.valueAsNumber;
+        if(step==='approve' || step==='win')payload.quote_digest=latest.digest;
+        if(step==='win' || step==='lose')payload.reason=fieldValue.value.trim();
+        const logical=JSON.stringify(payload);
+        if(previous!==logical){
+          previous=logical;
+          request={...payload,request_id:crypto.randomUUID(),occurred_at:new Date().toISOString()};
+        }
+        busy=true;info.textContent='Đang ghi…';
+        for(const input of body.querySelectorAll('input'))input.readOnly=true;
+        try{
+          await post(form,path,request);
+          if(generation+1===epoch && document.activeElement===document.body){
+            const next=[...cases.querySelectorAll('.rfq-quote')].find(el=>el.dataset.rfq===value.id);
+            if(next){next.open=true;next.querySelector('summary').focus();}
+          }
+        }finally{
+          busy=false;
+          for(const input of body.querySelectorAll('input'))input.readOnly=false;
+        }
+      });
+    }
+    if(active==='business_owner'){
+      if(status==='draft' && latest?.terms.ready){
+        if(latest.author_id===actor)node(body,'p','Cần người khác duyệt bản do bạn lập.');
+        else action('approve','Duyệt bản '+latest.number);
+      }else if(!latest)node(body,'p','Chờ Sales lập báo giá.');
+      return;
+    }
+    if(status==='approved' && latest?.approval)action('win','Ghi nhận chốt đơn');
+    action('draft','Lưu bản báo giá');
+    action('lose','Ghi nhận mất cơ hội');
+  }
+
   function renderCase(x,wait) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     node(card,'h4',(x.entity==='leads'?'Yêu cầu báo giá':'Lịch dịch vụ')+' · '+value.id);
@@ -362,7 +487,9 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(value.feedback?.some(x=>x.step==='consultation')){
       node(card,'p','Hồ sơ hiện tại · '+[value.quantity,value.location,value.required_date].filter(Boolean).join(' · '));
     }
-    node(card,'p',(labels[value.state]||value.state)+' · Lần cập nhật '+value.revision);
+    const commercial=value.opportunity && value.landing_source &&
+      ({quoted:'Báo giá nội bộ',ordered:'Đã chốt nội bộ',rejected:value.opportunity.status==='lost'?'Đã mất cơ hội':null})[value.state];
+    node(card,'p',(commercial || labels[value.state]||value.state)+' · Lần cập nhật '+value.revision);
     if(x.entity==='leads' && active!=='reviewer'){
       if(wait){
         const info=node(card,'div');info.className='desk-wait';
@@ -394,6 +521,8 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     if(value.location)node(card,'p',value.location);
     if(value.confirmed_for)node(card,'p','Lịch xác nhận · '+new Date(value.confirmed_for).toLocaleString('vi-VN'));
+    if(x.entity==='leads' && value.landing_source && ['sales_recipient','business_owner'].includes(active) &&
+       (value.opportunity || ['accepted','quoted'].includes(value.state)))quotation(card,value,x.quote_blocked);
     const options=actions(x.entity,value).filter(step=>!x.quote_blocked || ['review_feedback','reject','cancel'].includes(step));
     if(!options.length)return card;
     const form=node(card,'form'),step=field(form,'Thao tác',null,options.map(s=>[s,labels[s]])),fields=node(form,'div');

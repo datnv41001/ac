@@ -1,8 +1,12 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS163 · Cơ hội và báo giá · 28/12/2026
+
+Xem [V2-W04](docs/V2-W04.md). Chạy migration lab để nâng `campaign-role-desk/5` trước khi mở API mới. Giữ nhật ký cũ, lập phiên bản mới cho phiếu trang đích đang chờ chốt. Xem mục 0 của sổ để chọn việc tiếp theo.
+
 ## MS162 · Tư vấn Sales theo nguồn · 28/12/2026
 
-Xem [V2-W03](docs/V2-W03.md). Chạy migration lab để nâng `campaign-role-desk/4` trước khi mở API mới. Kiểm lại lượng khách đặt, căn cứ và đồng ý trên từng phiếu. Ghi nhận báo giá trong lab chưa tạo chứng từ gửi khách. Xem mục 0 của sổ để chọn việc kế tiếp.
+Xem [V2-W03](docs/V2-W03.md). MS162 dùng hàm `campaign-role-desk/4`. Kiểm lại lượng khách đặt, căn cứ và đồng ý trên từng phiếu. Ghi nhận báo giá trong lab chưa tạo chứng từ gửi khách. Xem mục 0 của sổ để chọn việc kế tiếp.
 
 ## MS161 · Bàn giao RFQ và xác nhận tiếp nhận · 28/12/2026
 

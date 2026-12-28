@@ -1,0 +1,200 @@
+"""V2-W04. Independent approval, revised pricing and a second RFQ with withdrawn stock."""
+import json
+import os
+from pathlib import Path
+from time import monotonic
+
+import pytest
+from playwright.sync_api import expect, sync_playwright
+
+from browser_c3_content_gate import client, local_api  # noqa: F401
+from browser_visual_checks import contrast, no_motion
+from test_channel_editions import workforce as workforce_fixture
+from test_rfq_quotes import OWNER, SALES, sqlite_quotes, stop_stock
+from test_sales_journey_reliability import grant
+
+workforce = workforce_fixture
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, monkeypatch, tmp_path):
+    out = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "rfq-quotes"
+    out.mkdir(parents=True, exist_ok=True)
+    views, timings, errors = [], {}, []
+
+    def capture(page, stage, target):
+        section = page.locator(target)
+        for width, height in ((1440, 900), (820, 1180), (390, 844)):
+            page.set_viewport_size({"width": width, "height": height})
+            for theme in ("light", "dark"):
+                page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+                expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                section.evaluate("e => e.scrollIntoView({block:'center'})")
+                assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                assert section.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                label = f"{stage}-{width}-{theme}"
+                audit = contrast(page, target, label)
+                assert not audit["failed"] and not audit["unresolved"], audit
+                assert not no_motion(page)
+                views.append(dict(stage=stage, width=width, height=height, theme=theme,
+                                  checked=audit["checked"], minimum_ratio=audit["minimum_ratio"]))
+                section.screenshot(path=out / f"{label}.png", animations="disabled")
+
+    def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
+        desk = base + "/campaigns/" + plan["campaign_id"] + "/business-desk"
+        a, b = first["entity_id"], second["entity_id"]
+
+        def selector(rid):
+            return f'#desk-cases details.rfq-quote[data-rfq="{rid}"]'
+
+        def enter(page, actor):
+            form = page.locator("#login-form")
+            form.get_by_label("Email").fill(actor["email"])
+            form.get_by_label("Mật khẩu").fill(actor["password"])
+            form.get_by_label("Mật khẩu").press("Enter")
+            panel = page.locator("#campaign-role-desk")
+            panel.get_by_label("Chiến dịch bàn giao").select_option(plan["campaign_id"])
+            expect(page.locator(selector(a))).to_be_visible()
+            expect(page.locator(selector(b))).to_be_visible()
+            return panel.get_by_label("Vai trò đang làm việc")
+
+        def read(page, rid, state, refresh=False):
+            if refresh:
+                with page.expect_response(lambda r: desk in r.url and r.url.endswith("/inbox")):
+                    page.get_by_role("button", name="Đọc lại bàn giao", exact=True).click()
+            section = page.locator(selector(rid))
+            expect(section).to_have_attribute("data-state", state)
+            summary = section.locator("summary")
+            expect(summary).to_contain_text("Cơ hội và báo giá")
+            summary.press("Enter")
+            expect(summary).to_be_focused()
+            expect(section).to_have_js_property("open", True)
+            return section
+
+        def decide(page, rid, step, label, state, stage, digest=None):
+            section = page.locator(selector(rid))
+            path = desk + "/" + (OWNER if step == "approve" else SALES) + "/decisions"
+            button = section.get_by_role("button", name=label, exact=True)
+            started = monotonic()
+            with page.expect_response(lambda r: r.url.endswith(path) and r.request.method == "POST") as result:
+                if step in ("win", "approve"):
+                    button.tap()
+                else:
+                    button.press("Enter")
+            response = result.value
+            body = response.request.post_data_json
+            assert (body["kind"], body["step"], body["rfq_id"]) == ("quotation", step, rid)
+            assert body.get("quote_digest") == digest
+            if state == "conflict":
+                assert response.status == 409
+                expect(section.get_by_role("status")).to_contain_text("Đọc lại bàn giao")
+                expect(button).to_be_disabled()
+            else:
+                assert response.ok, response.status
+                value = response.json()["value"]
+                assert value["revision"] == body["expected_revision"] + 1
+                assert value["opportunity"]["status"] == state
+                expect(section).to_have_attribute("data-state", state)
+                expect(section.locator("summary")).to_be_focused()
+                expect(section).to_have_js_property("open", True)
+            timings[stage + "_ms"] = round((monotonic() - started) * 1000)
+            if state != "conflict":
+                return value["opportunity"]
+
+        with local_api() as origin, sync_playwright() as pw:
+            browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+            try:
+                def workspace(actor):
+                    page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce", has_touch=True)
+                    page.on("pageerror", lambda error: errors.append(str(error)))
+                    page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
+                    enter(page, actor)
+                    return page
+
+                seller = workspace(sales)
+                request = read(seller, a, "open")
+                expect(seller.locator('#desk-cases option:is([value="quote"],[value="order"])')).to_have_count(0)
+                save = "Lưu bản báo giá"
+                draft = decide(seller, a, "draft", save, "draft", "draft")
+                v1, = draft["versions"]
+                expect(request).to_contain_text("2.150.000 VND")
+                expect(request.locator('form[data-step="approve"]')).to_have_count(0)
+                grant(api, desk, owner, sales, OWNER)
+                seller.get_by_role("button", name="Đọc lại bàn giao", exact=True).click()
+                role = seller.locator("#campaign-role-desk").get_by_label("Vai trò đang làm việc")
+                role.select_option(OWNER)
+                expect(role).to_have_value(OWNER)
+                read(seller, a, "draft")
+                expect(request).to_contain_text("Cần người khác duyệt")
+                expect(request.locator("button")).to_have_count(0)
+
+                manager = workspace(owner)
+                review = read(manager, a, "draft")
+                expect(review.locator('form[data-step="draft"]')).to_have_count(0)
+                decide(manager, a, "approve", "Duyệt bản 1", "approved", "approve_v1", v1["digest"])
+                role.select_option(SALES)
+                expect(role).to_have_value(SALES)
+                read(seller, a, "approved")
+                expect(request.get_by_label("Lý do chốt đơn")).to_be_visible()
+                request.get_by_label("Tổng đề xuất (VND)").fill("2100000")
+                revised = decide(seller, a, "draft", save, "draft", "revise")
+                assert revised["id"] == draft["id"]
+                _, v2 = revised["versions"]
+                assert v2["amount_vnd"] == 2_100_000 and v1["digest"] != v2["digest"]
+                expect(request.locator('form[data-step="win"]')).to_have_count(0)
+                read(manager, a, "draft", refresh=True)
+                expect(review).to_contain_text("Bản 2 · 2.100.000 VND")
+                expect(review).to_contain_text("Tổng theo nguồn · 2.150.000 VND")
+                expect(review).to_contain_text("Giảm 50.000 VND so với nguồn")
+                expect(review).to_contain_text("Số lượng 5 hộp")
+                assert review.inner_text().count("Xác nhận số lượng trước khi đặt.") == 1
+                expect(review.locator(".rfq-versions li")).to_have_count(2)
+                expect(review.locator(".rfq-versions li").first).to_contain_text("Đã thay thế")
+                capture(manager, "approve-revised", selector(a))
+                decide(manager, a, "approve", "Duyệt bản 2", "approved", "approve_v2", v2["digest"])
+                read(seller, a, "approved", refresh=True)
+                win = "Khách xác nhận phương án điều chỉnh."
+                request.get_by_label("Lý do chốt đơn").fill(win)
+                capture(seller, "close-sale", selector(a))
+                won = decide(seller, a, "win", "Ghi nhận chốt đơn", "won", "win", v2["digest"])
+                assert won["id"] == draft["id"] and won["reason"] == win
+                expect(request.locator("button")).to_have_count(0)
+
+                other = read(seller, b, "open")
+                pending = decide(seller, b, "draft", save, "draft", "second")
+                assert pending["id"] != won["id"]
+                review_b = read(manager, b, "draft", refresh=True)
+                expect(review_b.get_by_role("button", name="Duyệt bản 1")).to_be_enabled()
+                stop_stock(api, owner, base, second)
+                decide(manager, b, "approve", "Duyệt bản 1", "conflict", "withdrawn", pending["versions"][0]["digest"])
+                limited = decide(seller, b, "draft", save, "draft", "no_stock")
+                assert "stock" in limited["versions"][-1]["terms"]["missing"]
+                expect(other.locator(".rfq-stop")).to_contain_text("tồn kho")
+                read(manager, b, "draft", refresh=True)
+                expect(review_b.locator(".rfq-stop")).to_contain_text("tồn kho")
+                expect(review_b.locator("button")).to_have_count(0)
+                loss = "Khách dừng vì chưa xác nhận được tồn kho."
+                other.get_by_label("Lý do mất cơ hội").fill(loss)
+                capture(seller, "missing-stock", selector(b))
+                lost = decide(seller, b, "lose", "Ghi nhận mất cơ hội", "lost", "lost")
+                assert lost["reason"] == loss and lost["id"] == pending["id"]
+
+                seller.reload()
+                enter(seller, sales)
+                read(seller, a, "won")
+                read(seller, b, "lost")
+                expect(request).to_contain_text(win)
+                expect(request).not_to_contain_text(loss)
+                expect(other).to_contain_text(loss)
+                expect(other).not_to_contain_text(win)
+                expect(request.locator(".rfq-versions li")).to_have_count(2)
+                expect(seller.locator("#desk-cases .rfq-quote button")).to_have_count(0)
+                assert not errors, errors
+                (out / "metrics.json").write_text(json.dumps({
+                    "browser": browser.version, "synthetic": True, "database": "SQLite",
+                    "timings": timings, "views": views,
+                }, indent=2), encoding="utf8")
+            finally:
+                browser.close()
+
+    sqlite_quotes(api, workforce, monkeypatch, inspect)

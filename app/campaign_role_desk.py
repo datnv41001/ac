@@ -7,7 +7,7 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_advice, rfq_permission
+from . import rfq_advice, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
 from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
@@ -42,7 +42,7 @@ class Feedback(Command):
     note: Note
 
 
-Decision = Annotated[Sales | Consultation | AppointmentDecision | Feedback,Field(discriminator="kind")]
+Decision = Annotated[rfq_quotes.Quotation | Sales | Consultation | AppointmentDecision | Feedback,Field(discriminator="kind")]
 
 
 def sqlite_membership_epochs(connection):
@@ -175,6 +175,15 @@ class Desk:
         return (member and member.role in {"viewer","editor","admin","owner"} and entry and entry["enabled"]
                 and entry["membership_epoch"]==member_epoch(self.store,self.cid,subject,role))
 
+    def active_grant(self, subject, role):
+        """A later re-grant must not revive an earlier commercial approval."""
+        if self.store.postgres:
+            key = self.procedure("active_grant", subject=subject, role=role)
+            return key if isinstance(key, str) else None
+        if self.eligible(subject, role):
+            return grant_head(self.store, self.cid, subject, role)["id"]
+        return None
+
     def inspect(self,key=""):
         if self.store.postgres:
             result=self.procedure("inspect",key=key)
@@ -264,6 +273,13 @@ def sales_queue(items, observed_at, eligible):
     return {"observed_at": stamp(now), "entries": entries}
 
 
+def visible_decision(role, record):
+    value = record.get("value", {})
+    if role == "marketing_operator" and "opportunity" in value:
+        return {**record, "value": {k: v for k, v in value.items() if k != "opportunity"}}
+    return record
+
+
 @router.get("/{role}/inbox")
 def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user),db:Session=Depends(get_db)):
     desk=Desk(db,user,tenant_id,campaign_id,role,write=False)
@@ -278,6 +294,7 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
+        result["items"] = [visible_decision(role, item) for item in state["items"]]
         result["sales_queue"] = sales_queue(state["items"], desk.store.now(), desk.eligible)
     return result
 
@@ -294,6 +311,8 @@ def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
 
 
 def permitted(role,cmd):
+    if isinstance(cmd, rfq_quotes.Quotation):
+        return role == ("business_owner" if cmd.step == "approve" else "sales_recipient")
     if isinstance(cmd,Feedback):
         return role in {"reviewer","business_owner"}
     if isinstance(cmd,Consultation):
@@ -322,7 +341,7 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     state=desk.inspect(key)
     if isinstance(body,Feedback):
         entity,ident=body.entity,body.entity_id
-    elif isinstance(body,(Sales,Consultation)):
+    elif isinstance(body, (Sales, Consultation, rfq_quotes.Quotation)):
         entity,ident="leads",body.rfq_id
     else:
         entity,ident="appointments",body.appointment_id
@@ -332,7 +351,7 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     if old:=state["replay"]:
         if old["digest"]!=fingerprint:
             conflict("Request already used for another business decision")
-        return old["result"]
+        return visible_decision(role, old["result"])
     if prior["revision"]!=body.expected_revision:
         conflict("The business case revision changed; reload the inbox")
     event={"id":new_id(),"actor":user.id,"campaign_id":campaign_id,"plan_id":body.plan_id,"entity":entity,"entity_id":ident,
@@ -344,7 +363,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         op=OP
         state_slice={entity:{ident:prior}}
         plan={"id":body.plan_id}
-        if isinstance(body,(Sales,Consultation)):
+        if isinstance(body, rfq_quotes.Quotation):
+            rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
+            value = rfq_quotes.decide(desk, body, prior, event)
+        elif isinstance(body, (Sales, Consultation)):
             rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
             rfq_advice.verify(desk, user, body, prior, state, event)
             _,_,value=crm.observation(body,state_slice,plan,desk.store,recipient=desk.eligible,coordinator=role in ROUTING)
@@ -355,4 +377,4 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
                      origin="landing" if value.get("landing_source") else "manual")
     desk.append(prior["revision"],op,event,key,fingerprint)
     db.commit()
-    return event
+    return visible_decision(role, event)
