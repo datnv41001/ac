@@ -12,7 +12,7 @@
 
 On 27 November 2026 the Independent Reviewer relayed the Product Owner's MASTER DIRECTIVE. Its nine subjects are the product objective, architect and reviewer responsibilities, context recovery, research, architecture principles, review, task generation, knowledge continuity and the immediate audit. The owner specified the five review outcomes in the [PR template](.github/pull_request_template.md). The matrix below is the operational interpretation prepared for the repository. The [audit provenance](docs/evaluation/knowledge-handoff/KC-AUDIT-01.md#directive-provenance) records what was attested and how it was received.
 
-V2.0 expands Marketing into an integrated Marketing, Sales and RevOps product. The V1 charter of 49 modules, 37 logical roles and 24 parent workflows is the compatibility baseline. Agency and In-house use the same product. The following responsibilities summarize the owner's AMC-KC-AUDIT-01 mandate. They describe who prepares evidence and who may decide.
+V2.0 expands Marketing into an integrated Marketing, Sales and RevOps product. The V1 charter of 49 modules, 37 logical roles and 24 parent workflows is the compatibility baseline. See the [V2 Sales and RevOps crosswalk](docs/COMPANY-V2.md) for extensions, owners, evidence and missing capabilities. Look up V2 IDs with `python -X utf8 scripts/work_order_context.py --lookup V2-W02` for planning only. Use the Git checkout for development. The server ZIP is a runtime subset only. Agency and In-house use the same product. The following responsibilities summarize the owner's AMC-KC-AUDIT-01 mandate. They describe who prepares evidence and who may decide.
 
 | Actor | Work and decision boundary |
 |---|---|

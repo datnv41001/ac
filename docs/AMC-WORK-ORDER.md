@@ -39,6 +39,8 @@ Chi tiết theo từng workflow, 49 module và 37 vai trò được duy trì t�
 
 ## Mở việc từ checkout
 
+Với [phần mở rộng Sales và RevOps](COMPANY-V2.md), dùng `python -X utf8 scripts/work_order_context.py --lookup V2-W02` để tra bàn giao RFQ. Tra `V2-R02` theo vai trò hoặc `V2-M02` theo module. Kiểm người nhận, tiêu chí, thành phần cần bổ sung và bằng chứng liên quan. `--brief` và `--coverage` vẫn giới hạn ở điều lệ V1. Kết quả tra V2 chỉ để chuẩn bị công việc, không cấp quyền chạy. Mục 0 của [sổ](AMC-AUTO-DEV-LEDGER.md) quyết định ưu tiên hiện tại.
+
 Khi việc đi từ nội dung tới Sales, dùng [brief video → Landing → Sales](examples/work-order-video-to-sales.json) với cùng lệnh `--brief` bên dưới. [Bản giao mẫu](research/WECOMMIT-APPLIED.md) có hai câu mở, một CTA, việc giao Catalog và cách đo số lần hỏi lại. Ví dụ dùng dữ liệu DEV đã khóa.
 
 Khi phòng nhận việc có thể gặp một vướng mắc cụ thể, thêm `on_blocked` vào bước đó. Ghi `owner_role` theo mã vai trò trong charter, `resolve` cho đúng dữ kiện hoặc quyết định cần xử lý, và `continue_with` cho phần có thể giao ngay. Nếu toàn bộ đầu ra phụ thuộc cùng một căn cứ, ghi rõ phải chờ và điều kiện tiếp tục. Trường này chỉ mô tả việc chuyển nội bộ trong bản nháp. Tại lúc sử dụng vẫn phải kiểm quyền đọc nguồn, quyền của bên nhận và người có thẩm quyền hành động. Brief cũ có thể bỏ trường này. Hai ví dụ In-house và Agency minh họa việc quy trách nhiệm cho Catalog và Research.

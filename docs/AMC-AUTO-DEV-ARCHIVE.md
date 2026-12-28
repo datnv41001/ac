@@ -2293,3 +2293,13 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 3. Đỏ rồi xanh, SQLite và PG restricted theo §5, riêng diễn tập chỉ chạy SQLite. Kiểm ma trận, lưu evidence/AD-13/MS154. Không tăng mức 20/24 vì cùng workflow. Khi lùi, revert công cụ và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
 
 **Kết quả MS154** · 318b387c6d · Chín điểm dừng trên bản sao SQLite tổng hợp, đối chiếu cùng bằng chứng MS151–153. Thách thức phản biện là ghép nhầm tệp cùng đầu vào, đổi khoản đang giữ thành đã khớp hoặc để đích đi trước hai bước. Phải bị chặn. WF-06 kế tiếp. Không khôi phục thật.
+
+## Phiếu MS155
+
+[Phiếu MS154](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms154) lưu kết quả WF-22. **MS155 · AD-13 WF-06 · 28/12/2026**. Chủ dự án yêu cầu xử lý WF-06, kiểm CI #450, sửa lỗi nếu có và đẩy main qua datnv41001. Nền e12257c02c5cec57cb0e7e6f68eccf01d3716d51 đã xác minh trùng GitHub. Áp dụng phiếu AD-13 và V2.0 §§13–16.
+
+1. Người giao việc cần phân biệt hai brief trùng tên. Điều phối giữ khóa, ghi mã và tích hợp. clock149 rà liên kết, qa149 thiết kế kiểm thử, ux149 rà CI. Ba tác tử chỉ đọc. Không sửa lịch, cấp quyền, mua dịch vụ, chạy mô hình riêng, đăng thật hay triển khai.
+2. Thử hai người nhận cùng khách, cùng chiến dịch. Đảo thứ tự đầu vào và gửi lại. Đối chiếu brief, manifest, run, biên nhận, vai trò và hạn trên API và mã hiển thị. Dùng tests/campaign_planner_fixtures.py, app/campaign_operations.py và giao diện Workforce. Giữ hợp đồng và giới hạn PG, chỉ dựng quan hệ mẫu trên SQLite.
+3. Đỏ rồi xanh, kiểm trình duyệt, ma trận và §5, lưu evidence/AD-13/MS155. Dừng khi khác SHA, sai tài khoản, thiếu quyền hoặc cần dữ liệu thật. Khi cần lùi, revert nhóm thay đổi sau duyệt, giữ lịch sử runtime và bằng chứng.
+
+**Kết quả MS155** · 2c314ee7c7 · Chặn nộp chéo, không gán việc bằng tên. Đối chiếu đơn vị công việc, quyền, thứ tự và biên nhận. Không xuất bản. WF-11 tiếp theo nếu không có lỗi CI cần ưu tiên.

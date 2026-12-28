@@ -636,6 +636,28 @@ def role_catalog(user: User = Depends(current_user)):
     return json.loads((ROOT.parent / "catalog" / "agent_roles.json").read_text(encoding="utf-8"))
 
 
+@app.get("/api/catalog/company")
+def company_catalog(user: User = Depends(current_user)):
+    """Read the operating design. Entries do not register tools, jobs or grants."""
+    folder = ROOT.parent / "catalog"
+    extension = json.loads((folder / "company" / "sales_revops.json").read_text(encoding="utf-8"))
+    baseline = {
+        "modules": extension.pop("baseline_modules"),
+        "roles": role_catalog(user),
+        "workflows": json.loads((folder / "workflows.json").read_text(encoding="utf-8")),
+    }
+    # Source paths and test node IDs belong in the engineering copy only.
+    for module in extension["modules"]:
+        module.pop("app")
+        module.pop("tests")
+    return {
+        "status": extension["status"],
+        "baseline": baseline,
+        "extension": extension,
+        "totals": {key: len(items) + len(extension[key]) for key, items in baseline.items()},
+    }
+
+
 @app.exception_handler(RequestValidationError)
 async def validation_error(request: Request, exc: RequestValidationError):
     if request.scope.get("endpoint") not in (register, login, verify_email, preview_link, accept_link, reauthenticate):

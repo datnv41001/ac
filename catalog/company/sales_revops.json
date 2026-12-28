@@ -1,0 +1,663 @@
+{
+  "version": "2.0.0",
+  "status": "specification_only",
+  "baseline": {
+    "modules": 49,
+    "roles": 37,
+    "workflows": 24,
+    "source": [
+      "docs/AMC-WORK-BREAKDOWN.md",
+      "catalog/agent_roles.json",
+      "catalog/workflows.json"
+    ]
+  },
+  "references": [
+    "docs/AMC-MASTER-PROMPT-V2.0.md",
+    "docs/AMC-ROADMAP.md#ms146"
+  ],
+  "impact": "Mở rộng đặc tả trên thành phần có sẵn. Không sửa V1, đăng ký agent, thay quyền, chuyển dữ liệu hoặc bật kết nối. Mã và phép thử dưới đây chỉ là căn cứ của phần dùng lại.",
+  "authority": {
+    "campaign": "Nhật ký chiến dịch AMC chỉ xác nhận RFQ mô phỏng.",
+    "crm": "Contact, Account và Opportunity cần xác nhận hệ chủ theo từng trường. Chưa đồng bộ CRM.",
+    "erp": "Tồn kho, đơn, tín dụng và thanh toán cần nguồn được cấp quyền. Thiếu nguồn thì chưa xác minh.",
+    "external_actions": false,
+    "commercial_commitments": "Cần người có thẩm quyền duyệt đúng phiên bản."
+  },
+  "handoff": {
+    "scope": [
+      "tenant_id",
+      "client_id",
+      "brand_id",
+      "campaign_id",
+      "plan_id",
+      "entity_id"
+    ],
+    "required": [
+      "object_id",
+      "source",
+      "occurred_at",
+      "state",
+      "assignee",
+      "payload",
+      "access_scope",
+      "acceptance_criteria",
+      "rejection_conditions",
+      "error_handling",
+      "request_id",
+      "audit_id",
+      "confirmation"
+    ],
+    "guards": [
+      "Gửi lại cùng request_id và dữ liệu trả biên nhận cũ. Dữ liệu khác hoặc phiên bản cũ phải dừng.",
+      "Kiểm lại quyền, mục đích và đồng ý khi thao tác. Mất phản hồi phải đối soát trước khi thử lại.",
+      "RFQ qualified chỉ đủ trường. Sales accept chỉ nhận việc. MQL, SQL và Opportunity cần quyết định riêng."
+    ]
+  },
+  "modules": [
+    {
+      "id": "V2-M01",
+      "name": "Kế hoạch Sales và tài khoản mục tiêu",
+      "status": "specification_only",
+      "sections": [
+        "8.1",
+        "8.2"
+      ],
+      "extends": [
+        "MKT-01",
+        "MKT-02",
+        "MKT-05"
+      ],
+      "app": [
+        "app/icp_profile.py",
+        "app/quarter_strategy.py"
+      ],
+      "tests": [
+        "tests/test_icp_profile.py::test_profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides",
+        "tests/test_quarter_strategy.py::test_a_campaign_plan_serves_the_approved_strategy_and_falls_with_it"
+      ],
+      "gap": "Thiếu chỉ tiêu doanh thu, địa bàn, năng lực đội và kế hoạch cho từng doanh nghiệp có nguồn."
+    },
+    {
+      "id": "V2-M02",
+      "name": "Tiếp nhận, định tuyến và đánh giá nhu cầu",
+      "status": "specification_only",
+      "sections": [
+        "8.3",
+        "8.5",
+        "9"
+      ],
+      "extends": [
+        "AGY-01",
+        "AGY-02",
+        "MKT-13"
+      ],
+      "app": [
+        "app/lead_desk.py",
+        "app/business_intake.py",
+        "app/campaign_role_desk.py"
+      ],
+      "tests": [
+        "tests/test_lead_desk.py::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
+        "tests/test_campaign_role_desk.py::test_current_sales_queue_survives_reassignment_revocation_and_replay",
+        "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance"
+      ],
+      "gap": "Lead agency và RFQ chưa liên thông với CRM ngoài. Thiếu tiêu chí MQL/SQL theo phân khúc và lịch SLA cấu hình."
+    },
+    {
+      "id": "V2-M03",
+      "name": "Tiếp cận và tư vấn có căn cứ",
+      "status": "specification_only",
+      "sections": [
+        "8.4",
+        "8.6"
+      ],
+      "extends": [
+        "MKT-04",
+        "MKT-13"
+      ],
+      "app": [
+        "app/contact_sequences.py",
+        "app/campaign_gtm.py"
+      ],
+      "tests": [
+        "tests/test_contact_sequences.py::test_a_later_step_runs_on_its_day_and_leaves_out_who_left_while_it_waited",
+        "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences"
+      ],
+      "gap": "Chưa có kịch bản theo cơ hội, đối chiếu sản phẩm thay thế và lịch tiếp cận đa kênh theo quyền."
+    },
+    {
+      "id": "V2-M04",
+      "name": "Cơ hội và báo giá người mua",
+      "status": "specification_only",
+      "sections": [
+        "8.7"
+      ],
+      "extends": [
+        "AGY-03",
+        "MKT-13"
+      ],
+      "app": [
+        "app/quotes.py",
+        "app/campaign_operations_crm.py"
+      ],
+      "tests": [
+        "tests/test_quotes.py::test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order",
+        "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity"
+      ],
+      "gap": "Báo giá dịch vụ agency chỉ là mẫu quản lý phiên bản. Trạng thái quote mô phỏng chưa xác nhận giá, tồn, chiết khấu hay hợp đồng người mua."
+    },
+    {
+      "id": "V2-M05",
+      "name": "Hỗ trợ và phát triển khách hàng sau bán",
+      "status": "specification_only",
+      "sections": [
+        "8.8"
+      ],
+      "extends": [
+        "SAA-09",
+        "AGY-06",
+        "MKT-13"
+      ],
+      "app": [
+        "app/support_desk.py",
+        "app/contact_sequences.py"
+      ],
+      "tests": [
+        "tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved"
+      ],
+      "gap": "Chưa có hồ sơ sau bán gắn đơn, khiếu nại, gia hạn và giá trị vòng đời. Không dùng thuê bao AMC thay đơn người mua."
+    },
+    {
+      "id": "V2-M06",
+      "name": "RevOps và phản hồi kết quả cho Marketing",
+      "status": "specification_only",
+      "sections": [
+        "8.9",
+        "9"
+      ],
+      "extends": [
+        "MKT-17",
+        "AGY-07"
+      ],
+      "app": [
+        "app/period_report.py",
+        "app/campaign_role_desk.py",
+        "app/campaign_operations_crm.py"
+      ],
+      "tests": [
+        "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
+        "tests/test_campaign_role_desk.py::test_sales_reasons_are_scoped_ordered_and_replay_safe"
+      ],
+      "gap": "Chưa có dự báo chốt đầu kỳ, phân tích thắng thua theo cơ hội và chi phí doanh thu đã xác minh. Tách chi phí phục vụ, truyền thông và thuê bao."
+    }
+  ],
+  "roles": [
+    {
+      "id": "V2-R01",
+      "name": "Lập kế hoạch Sales",
+      "status": "specification_only",
+      "extends": [
+        "ai-business-development",
+        "ai-marketing-strategist"
+      ],
+      "tools": [],
+      "approval_default": "required_for_external_actions",
+      "output": "Đề xuất phân bổ chỉ tiêu và danh sách tài khoản cho trưởng Sales.",
+      "gap": "Thiếu dữ liệu vùng và năng lực đội."
+    },
+    {
+      "id": "V2-R02",
+      "name": "Điều phối cơ hội",
+      "status": "specification_only",
+      "extends": [
+        "ai-crm-lifecycle-specialist",
+        "ai-account-director"
+      ],
+      "tools": [],
+      "approval_default": "required_for_external_actions",
+      "output": "Phiếu giao việc có hạn, người nhận và trường thiếu.",
+      "gap": "Chưa có đồng bộ CRM và luật chuyển giai đoạn được duyệt."
+    },
+    {
+      "id": "V2-R03",
+      "name": "Tư vấn bán hàng",
+      "status": "specification_only",
+      "extends": [
+        "ai-solutions-consultant",
+        "ai-commercial-proposal-specialist"
+      ],
+      "tools": [],
+      "approval_default": "required_for_external_actions",
+      "output": "Câu hỏi và bản nháp giải pháp có nguồn để nhân viên kiểm.",
+      "gap": "Chưa có công cụ xác minh ERP hoặc quyền cam kết."
+    },
+    {
+      "id": "V2-R04",
+      "name": "Theo dõi sau bán",
+      "status": "specification_only",
+      "extends": [
+        "ai-client-success"
+      ],
+      "tools": [],
+      "approval_default": "required_for_external_actions",
+      "output": "Phiếu hỗ trợ theo đơn và việc cần xử lý.",
+      "gap": "Thiếu quyền sử dụng dữ liệu đơn thực và chính sách gia hạn."
+    },
+    {
+      "id": "V2-R05",
+      "name": "Phân tích RevOps",
+      "status": "specification_only",
+      "extends": [
+        "ai-attribution-experiment-analyst",
+        "ai-cost-capacity-analyst"
+      ],
+      "tools": [],
+      "approval_default": "required_for_external_actions",
+      "output": "Đối soát nguồn doanh thu và lý do phản hồi cho Marketing.",
+      "gap": "Thiếu dữ liệu cơ hội, chi phí và đối chứng dự báo."
+    }
+  ],
+  "workflows": [
+    {
+      "id": "V2-W01",
+      "name": "Phân bổ mục tiêu chung",
+      "status": "specification_only",
+      "extends": [
+        "WF-03",
+        "WF-04"
+      ],
+      "modules": [
+        "V2-M01"
+      ],
+      "roles": [
+        "V2-R01",
+        "V2-R05"
+      ],
+      "section_9_steps": [
+        1,
+        2
+      ],
+      "trigger": "Mục tiêu kỳ và ICP đã duyệt",
+      "receiver": "Trưởng Sales",
+      "output": "Chỉ tiêu theo đội và tài khoản có nguồn",
+      "acceptance": "Tổng phân bổ và phần chưa giao khớp mục tiêu. Đổi vùng giữ lịch sử, rút nguồn loại nhận định liên quan."
+    },
+    {
+      "id": "V2-W02",
+      "name": "Bàn giao RFQ và xác nhận tiếp nhận",
+      "status": "specification_only",
+      "extends": [
+        "WF-01",
+        "WF-13",
+        "WF-20"
+      ],
+      "modules": [
+        "V2-M02"
+      ],
+      "roles": [
+        "V2-R02"
+      ],
+      "section_9_steps": [
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "trigger": "Nhu cầu có nguồn và mục đích hợp lệ",
+      "receiver": "Nhân viên Sales được cấp quyền",
+      "output": "Phiếu nhận hoặc từ chối kèm lý do, hạn và biên nhận",
+      "acceptance": "Hai người dùng chung thiết bị không bị gộp. Khi đổi người, người cũ không thể nhận. Gửi lại không sinh phiếu mới."
+    },
+    {
+      "id": "V2-W03",
+      "name": "Xác minh nhu cầu và tư vấn",
+      "status": "specification_only",
+      "extends": [
+        "WF-05",
+        "WF-14",
+        "WF-20"
+      ],
+      "modules": [
+        "V2-M02",
+        "V2-M03"
+      ],
+      "roles": [
+        "V2-R02",
+        "V2-R03"
+      ],
+      "section_9_steps": [
+        8,
+        9
+      ],
+      "trigger": "Sales nhận phiếu",
+      "receiver": "Nhân viên tư vấn",
+      "output": "Câu hỏi chưa giải đáp và phương án có điều kiện",
+      "acceptance": "Rút đồng ý chặn liên hệ. Mất nguồn chặn cam kết. Chỉ ghi ngân sách hoặc người quyết định khi được xác minh."
+    },
+    {
+      "id": "V2-W04",
+      "name": "Quản lý cơ hội và báo giá",
+      "status": "specification_only",
+      "extends": [
+        "WF-01",
+        "WF-20"
+      ],
+      "modules": [
+        "V2-M04"
+      ],
+      "roles": [
+        "V2-R02",
+        "V2-R03"
+      ],
+      "section_9_steps": [
+        10
+      ],
+      "trigger": "SQL được xác nhận và có mã cơ hội",
+      "receiver": "Quản lý thương mại",
+      "output": "Báo giá theo phiên bản và lý do thắng hoặc thua",
+      "acceptance": "Thiếu giá hoặc tồn chỉ cho nháp. Điều chỉnh giá cần duyệt lại. Một cơ hội không sinh đơn trùng khi thử lại."
+    },
+    {
+      "id": "V2-W05",
+      "name": "Trả nuôi dưỡng và hỗ trợ sau bán",
+      "status": "specification_only",
+      "extends": [
+        "WF-14",
+        "WF-20",
+        "WF-21"
+      ],
+      "modules": [
+        "V2-M03",
+        "V2-M05"
+      ],
+      "roles": [
+        "V2-R02",
+        "V2-R04"
+      ],
+      "section_9_steps": [
+        11
+      ],
+      "trigger": "Phiếu chưa phù hợp hoặc đơn đã xác nhận",
+      "receiver": "Marketing hoặc bộ phận chăm sóc",
+      "output": "Lý do trả lại hoặc yêu cầu hỗ trợ gắn đơn",
+      "acceptance": "Từ chối tiếp thị chặn nuôi dưỡng và không cản hỗ trợ. Hoàn một phần điều chỉnh giá trị khách."
+    },
+    {
+      "id": "V2-W06",
+      "name": "Đối soát và điều chỉnh kế hoạch",
+      "status": "specification_only",
+      "extends": [
+        "WF-17",
+        "WF-18",
+        "WF-19",
+        "WF-20"
+      ],
+      "modules": [
+        "V2-M01",
+        "V2-M06"
+      ],
+      "roles": [
+        "V2-R05",
+        "V2-R01"
+      ],
+      "section_9_steps": [
+        12,
+        13,
+        14,
+        15
+      ],
+      "trigger": "Chốt kỳ hoặc có điều chỉnh muộn",
+      "receiver": "Marketing và trưởng Sales",
+      "output": "Nguồn, chi phí, tỷ lệ thắng, dự báo và đề xuất điều chỉnh",
+      "acceptance": "Đếm mỗi cơ hội đóng một lần. Mẫu số bằng 0 để trống. Hoàn tiền ghi đúng kỳ, thiếu nguồn không quy doanh thu. So dự báo với kỳ trước."
+    }
+  ],
+  "baseline_modules": [
+    {
+      "id": "SAA-01",
+      "name": "Website thương mại & đăng ký",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-02",
+      "name": "Identity/Access",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-03",
+      "name": "Tenant Lifecycle",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-04",
+      "name": "Company Builder",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-05",
+      "name": "Subscription & Billing",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-06",
+      "name": "Usage & Cost",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-07",
+      "name": "Marketplace nội bộ",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-08",
+      "name": "Workspace / Team",
+      "status": "specification_only"
+    },
+    {
+      "id": "SAA-09",
+      "name": "Support/Admin",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-01",
+      "name": "Client CRM",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-02",
+      "name": "Discovery & Brief",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-03",
+      "name": "Commercial",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-04",
+      "name": "Client Portal",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-05",
+      "name": "Project/PMO",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-06",
+      "name": "Account Operations",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-07",
+      "name": "Service Finance",
+      "status": "specification_only"
+    },
+    {
+      "id": "AGY-08",
+      "name": "Feedback & Change",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-01",
+      "name": "Market Intelligence",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-02",
+      "name": "Audience & Customer Journey",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-03",
+      "name": "Brand Management",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-04",
+      "name": "Product Marketing & GTM",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-05",
+      "name": "Marketing Strategy",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-06",
+      "name": "Integrated Campaign",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-07",
+      "name": "Content & Editorial",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-08",
+      "name": "Creative Asset Studio",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-09",
+      "name": "Social & Community",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-10",
+      "name": "Paid Media / Ads",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-11",
+      "name": "SEO/GEO",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-12",
+      "name": "Website & CRO",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-13",
+      "name": "CRM & Lifecycle",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-14",
+      "name": "PR & Influence",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-15",
+      "name": "Ecommerce/Trade",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-16",
+      "name": "Marketing Data Hub",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-17",
+      "name": "Analytics & Attribution",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-18",
+      "name": "Reporting & Intelligence",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-19",
+      "name": "Budget & Optimization",
+      "status": "specification_only"
+    },
+    {
+      "id": "MKT-20",
+      "name": "Localization & Regional",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-01",
+      "name": "AI Director Command Center",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-02",
+      "name": "Orchestration",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-03",
+      "name": "Agent Registry",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-04",
+      "name": "Model Gateway",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-05",
+      "name": "Tools/Connectors Gateway",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-06",
+      "name": "Knowledge & Memory",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-07",
+      "name": "Human-in-the-loop",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-08",
+      "name": "Artifact/Version",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-09",
+      "name": "Evals & QA",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-10",
+      "name": "Security & Audit",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-11",
+      "name": "Scheduling & Incident",
+      "status": "specification_only"
+    },
+    {
+      "id": "AIO-12",
+      "name": "Usage Economics",
+      "status": "specification_only"
+    }
+  ]
+}

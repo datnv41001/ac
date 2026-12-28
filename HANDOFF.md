@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS156 · Phạm vi Sales và gói thử máy chủ · 28/12/2026
+
+Đọc [bản đồ V2](docs/COMPANY-V2.md) trước khi giao việc. Mở rộng trên nền V1, 55 module, 42 vai trò và 30 quy trình trong thiết kế. Không tự kích hoạt vai trò. Xem [cách đọc CI](docs/DEVELOPMENT.md#ci). Kiểm SHA và các job trên GitHub, nhất là RFQ, giao diện và khởi động gói. Chỉ dùng [gói máy chủ](docs/SERVER.md) để thử ứng dụng với dữ liệu giả. Tiếp tục phát triển từ checkout Git đủ lịch sử đã xác minh. Không dùng bản chụp máy cũ để khởi tạo môi trường.
+
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
 ## MS155 · Phân biệt brief trùng tên · 28/12/2026

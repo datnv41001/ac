@@ -116,7 +116,11 @@ def check_authority(lab, owner, operator, scope, plan, initial, correction):
     before = count_commands(owner, tid, cid)
     for _ in range(2):
         latest = accepted(inbox(operator, "marketing_operator"))["items"]
-        assert latest == [{"entity": "leads", "value": correction["value"]}]
+        assert latest == [{
+            "entity": "leads",
+            "value": correction["value"],
+            "identity_review": {"decision": "keep_separate", "reason": "unverified_identity"},
+        }]
     check("repeat reads at an old cutoff return the current Desk revision", 2, latest[0]["value"]["revision"])
     check("repeat signed inbox GETs append no command", before, count_commands(owner, tid, cid))
     def route(step, recipient, revision):

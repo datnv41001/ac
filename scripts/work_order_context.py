@@ -165,6 +165,36 @@ def build_context(brief, routes):
             "open_decisions": pending, "staffing_review": staffing_review, "sources": REFERENCES}
 
 
+def company_lookup(root, key, routes):
+    """Resolve V2 design IDs for planning without adding runnable V1 routes."""
+    source = "catalog/company/sales_revops.json"
+    spec = json.loads((root / source).read_text(encoding="utf-8"))
+    if spec["status"] != "specification_only" or spec["authority"]["external_actions"] is not False:
+        raise ValueError("Company design must be read-only")
+    modules = {m["id"]: m for m in spec["modules"]}
+    roles = {r["id"]: r for r in spec["roles"]}
+    result = []
+    for flow in spec["workflows"]:
+        if key not in (flow["id"], *flow["modules"], *flow["roles"]):
+            continue
+        assigned = {r: roles[r] for r in flow["roles"]}
+        selected = {m: modules[m] for m in flow["modules"]}
+        if (any(item["status"] != spec["status"] for item in [flow, *assigned.values(), *selected.values()])
+                or any(r["tools"] or r["approval_default"] != "required_for_external_actions" for r in assigned.values())
+                or set(flow["extends"]) - routes.keys()):
+            raise ValueError("Review the company design before planning")
+        result.append({
+            "workflow": flow["id"], "catalog_status": spec["status"], "version": spec["version"],
+            "name": flow["name"], "trigger": flow["trigger"], "receiver": flow["receiver"],
+            "output": flow["output"], "acceptance": flow["acceptance"], "extends": flow["extends"],
+            "modules": selected, "roles": assigned, "handoff": spec["handoff"],
+            "authority": spec["authority"], "source": source,
+        })
+    if not result:
+        raise ValueError(f"Unknown ID: {key}")
+    return result
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     mode = cli.add_mutually_exclusive_group(required=True)
@@ -176,6 +206,8 @@ def main():
         routes = load_routes(ROOT)
         if args.brief:
             result = build_context(json.loads(args.brief.read_text(encoding="utf-8-sig")), routes)
+        elif args.lookup and args.lookup.startswith("V2-"):
+            result = company_lookup(ROOT, args.lookup, routes)
         elif args.lookup is not None:
             result = [r for key, r in routes.items()
                       if args.lookup == key or args.lookup in r["modules"] or args.lookup in r["roles"]]

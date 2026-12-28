@@ -1,0 +1,56 @@
+# Phát triển và kiểm thử AMC
+
+[Khởi tạo qua Docker và PostgreSQL](SERVER.md) · [Onboarding](PR15-IDENTITY.md) · [Bản đồ nghiệp vụ](COMPANY-V2.md) · [Trạng thái triển khai](IMPLEMENTATION_STATUS.md)
+
+## Thử nhanh trên SQLite
+
+Cần Git, Python 3.12 và checkout riêng. Để đối chiếu runtime với CI, dùng CPython 3.12.16. Hướng dẫn này dành cho người vận hành được phép. Với vòng phát triển tự động, chỉ dùng lab đã xác minh theo [sổ](AMC-AUTO-DEV-LEDGER.md).
+
+```bash
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r requirements-dev.txt
+python scripts/init_env.py
+python -m uvicorn app.main:app --no-proxy-headers --host 127.0.0.1 --port 8000
+```
+
+Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.ps1` cho hai dòng đầu. Chỉ dùng cấu hình phát triển trên máy riêng. Không thay khóa cũ. SQLite không kiểm được các chính sách theo hàng và hàng đợi PostgreSQL. Có thể dùng PostgreSQL cục bộ trên Windows khi đã cài công cụ PostgreSQL và chuẩn bị môi trường riêng.
+
+```powershell
+.\.venv\Scripts\python.exe scripts/start_local.py --pg-bin "C:\Program Files\PostgreSQL\16\bin"
+```
+
+## Thử một chiến dịch
+
+1. Tạo tài khoản và xác minh qua hộp thư phát triển. Với agency, thêm khách hàng. Với đội nội bộ, chọn khách hàng có sẵn. Thêm thương hiệu và nguồn thông tin đã kiểm chứng.
+2. Tạo chiến dịch có mục tiêu và brief. Chọn **Phân rã việc** để lập bảy tác vụ theo quy tắc. Xem lại biên nhận khi thử lại.
+3. Với worker đã được cấp quyền riêng, đối chiếu mã brief và lượt chạy trước khi xếp việc. QA kiểm đúng phiên bản. Bản sửa cần duyệt lại, người tạo không tự duyệt.
+4. Với RFQ tổng hợp, kiểm quyền và người nhận qua [ca kiểm thử Sales](../tests/test_rfq_desk_authority.py). Lần đọc lại phải giữ đúng phiên bản, quyết định về định danh và không sinh lệnh mới. Trạng thái nhận việc chưa xác nhận đơn hàng.
+
+## CI
+
+| Sự kiện | Phạm vi |
+|---|---|
+| Đẩy mã lên `main` | `quick` kiểm Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. Mỗi job tối đa 15 phút, chưa tính chờ runner. |
+| Chỉ cập nhật sổ, lưu trữ, lịch sử sổ hoặc HANDOFF trên `main` | Bỏ qua workflow Verify bootstrap. |
+| Pull request | Chạy bộ đầy đủ trên mã đề xuất và bản ghép thử. Kiểm gói trên bản ghép. |
+| Tag hoặc [Run workflow](https://github.com/datnv41001/ac/actions/workflows/ci.yml) | Kiểm gói và bộ đầy đủ trên phiên bản chọn. Dùng trước quyết định phát hành sau khi xác minh hạn mức và quyền. |
+
+Lượt mới thay lượt đang chạy của cùng PR hoặc cùng nhánh push. Giữ riêng tag và lượt thủ công. Bộ đầy đủ gồm thử API, trình duyệt và mô hình. Thí nghiệm có điều kiện riêng vẫn cần đúng sự kiện. Màu xanh của lượt nhanh chỉ áp dụng cho các ca đã chạy. Workflow không triển khai máy chủ thật.
+
+```bash
+python -m ruff check app tests migrations scripts
+python scripts/acceptance_matrix.py --check
+python scripts/workflow_matrix.py --check
+python -m pytest -q
+```
+
+Dùng môi trường thử tách biệt và dữ liệu giả. PostgreSQL cần cấu hình lab riêng. Đọc [workflow thực tế](../.github/workflows/ci.yml) để đối chiếu điều kiện, thư viện trình duyệt và môi trường. Với thay đổi mã ứng dụng hoặc danh mục, kiểm `python scripts/auto_runtime_lock.py check` theo quy chế trước khi tích hợp. Không sửa tệp khóa bằng tay.
+
+## Tài liệu kỹ thuật
+
+- [Gia nhập workspace](PR16-ONBOARDING.md) · [Xác thực](IDENTITY-ADMISSION.md) · [Cách ly khách hàng](reviews/POSTGRES_CLIENT_ISOLATION_20261123.md)
+- [Workforce](ADR-005-AI-WORKFORCE.md) · [QA theo phiên bản](ADR-007-QA-EVIDENCE-REVISION.md) · [Bản đồ tri thức](KNOWLEDGE_MAP.md)
+- [Đối chiếu công nghệ](GITHUB_RESEARCH_AND_REUSE.md) · [Kiến trúc](ADR-001-OWN-SaaS-CORE.md) · [Đặc tả gốc](PRODUCT_SPEC_V1.md)
+
+Giữ thông báo bản quyền Open Props theo MIT và Be Vietnam Pro theo OFL-1.1 khi phân phối. Kiểm phụ thuộc bằng [SBOM](../scripts/sbom.py) và [trạng thái giấy phép](../LICENSE-STATUS.md) trước khi tái sử dụng thương mại.

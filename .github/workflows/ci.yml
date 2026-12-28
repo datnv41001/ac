@@ -1,9 +1,116 @@
 name: Verify bootstrap
+run-name: ${{ github.event_name == 'push' && github.ref_type == 'branch' && 'Quick' || 'Full' }} · ${{ github.ref_name }} · ${{ github.event_name }}
 on:
   push:
+    branches: [main]
+    tags: ['**']
+    # Operational notes alone do not change the smoke checks. Keep all PRs and matrix documents covered.
+    paths-ignore:
+      - 'HANDOFF.md'
+      - 'docs/AMC-AUTO-DEV-LEDGER.md'
+      - 'docs/AMC-AUTO-DEV-ARCHIVE.md'
+      - 'docs/AMC-LEDGER-HISTORY-*.md'
   pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.event_name == 'workflow_dispatch' && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref_type == 'branch') }}
+
 jobs:
+  quick:
+    if: github.event_name == 'push' && github.ref_type == 'branch'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
+      - run: python -m pip install -r requirements-dev.txt -r requirements-browser.txt
+      - run: python -m playwright install --with-deps chromium
+      - run: ruff check app tests migrations scripts
+      - name: Check registry approval on the exact runtime
+        run: python -c "from migrations.runtime_bundle import reviewed_runtime; assert reviewed_runtime()"
+      - name: Check matrices, redaction, campaign isolation and sales replay on SQLite
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AMC_DEV_MAILBOX_DIR="$RUNNER_TEMP/quick-mail"
+          export JWT_SECRET="$(openssl rand -hex 48)"
+          python -m pytest -q -rs \
+            tests/test_company_catalog.py tests/test_server_kit.py tests/browser_campaign_brief_pair.py \
+            tests/test_edge_guard.py::test_every_launcher_leaves_the_forwarding_headers_to_the_application \
+            tests/test_acceptance_matrix.py tests/test_workflow_matrix.py \
+            tests/test_redaction.py::test_mask_hides_what_has_a_pattern \
+            tests/test_campaign_brief_pair.py::test_same_title_swapped_manifest_cannot_credit_a_sibling \
+            'tests/test_lead_desk.py::test_a_replay_gives_the_same_answer_and_a_stale_lead_is_refused[sqlite]'
+
+      - name: Verify RFQ, company catalog, campaign routing and dashboard on PostgreSQL
+        shell: bash
+        run: |
+          set -euo pipefail
+          export AMC_DEV_MAILBOX_DIR="$RUNNER_TEMP/quick-pg-mail"
+          export AMC_PREMIUM_EVIDENCE="$RUNNER_TEMP/quick-ui"
+          export POSTGRES_PASSWORD="$(openssl rand -hex 32)"
+          export AMC_RUNTIME_PASSWORD="$(openssl rand -hex 32)"
+          export JWT_SECRET="$(openssl rand -hex 48)"
+          export AMC_DB_PROOF_KEY="$(openssl rand -hex 32)"
+          export AMC_SESSION_GENERATION="$(openssl rand -hex 32)"
+          export AMC_QUOTA_KEY="$(python -c 'import hmac,os;print(hmac.digest(os.environ["JWT_SECRET"].encode(),b"amc/identity-quota/v1","sha256").hex())')"
+          docker run --detach --rm --name amc-test-pg -e POSTGRES_PASSWORD -e POSTGRES_DB=amc_test_ci \
+            -p 127.0.0.1::5432 postgres:16-alpine
+          trap 'docker stop amc-test-pg >/dev/null' EXIT
+          for i in {1..60}; do
+            if docker exec amc-test-pg pg_isready -h 127.0.0.1 -U postgres; then break; fi
+            sleep 1
+          done
+          port="$(docker port amc-test-pg 5432/tcp | cut -d: -f2)"
+          export AMC_MIGRATION_DSN="postgresql://postgres:$POSTGRES_PASSWORD@127.0.0.1:$port/amc_test_ci"
+          export DATABASE_URL="postgresql+psycopg://amc_runtime:$AMC_RUNTIME_PASSWORD@127.0.0.1:$port/amc_test_ci"
+          export AMC_TEST_PG=1 PYTHONPATH=.
+          python migrations/apply.py
+          python -m pytest -q -rs tests/test_rfq_desk_authority.py tests/test_campaign_brief_pair.py tests/test_company_catalog.py
+          python - <<'PY'
+          import os, sys
+          sys.path.insert(0, "tests")
+          from agency_fixtures import postgres_api
+          with postgres_api() as api:
+              os.environ["AMC_BROWSER_TEST_URL"] = str(api.base_url).rstrip("/")
+              import browser_premium_ui as ui
+              ui.run()
+          PY
+
+  server-kit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12.16'
+      - name: Boot only the contents of the committed server ZIP on an ephemeral runner
+        shell: bash
+        run: |
+          set -euo pipefail
+          python scripts/package_server.py "$RUNNER_TEMP/kit"
+          unzip -q "$RUNNER_TEMP"/kit/amc-server-*.zip -d "$RUNNER_TEMP/server"
+          cd "$RUNNER_TEMP/server"
+          python scripts/start_server.py
+          python scripts/start_server.py --status
+
+  # Only full runs produce the complete regression, browser and model evidence.
   api-tests:
+    if: &full_run github.event_name != 'push' || github.ref_type == 'tag'
     strategy: &revision_strategy
       fail-fast: false
       matrix:
@@ -12,11 +119,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: &tested_revision ${{ matrix.revision == 'integration' && github.sha || github.event.pull_request.head.sha || github.sha }}
           fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
       - run: python -m pip install -r requirements-dev.txt -r requirements-browser.txt
       - run: python -m playwright install --with-deps chromium
       - run: ruff check app tests migrations scripts
@@ -248,15 +358,19 @@ jobs:
           path: ${{ runner.temp }}/business-intake
           if-no-files-found: error
   compose-browser:
+    if: *full_run
     strategy: *revision_strategy
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: *tested_revision
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
       - run: python -m pip install -r requirements-browser.txt -r requirements-dev.txt
       - run: python -m playwright install --with-deps chromium
       - name: Rehearse a fresh-machine handoff
@@ -332,12 +446,14 @@ jobs:
           if-no-files-found: error
 
   workforce-model:
+    if: *full_run
     strategy: *revision_strategy
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
         with:
+          persist-credentials: false
           ref: *tested_revision
       - name: Check out the previously reviewed dispatcher for the rolling upgrade
         uses: actions/checkout@v4
@@ -348,6 +464,8 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.16'
+          cache: pip
+          cache-dependency-path: 'requirements*.txt'
       - run: python -m pip install -r requirements-dev.txt
       - if: matrix.revision == 'integration'
         run: python -m pip install -r requirements-browser.txt

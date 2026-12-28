@@ -1,5 +1,7 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+**MS156 · 28/12/2026.** Theo [bản đồ V2](COMPANY-V2.md), kiểm lần lượt người nhận RFQ, đồng ý và phạm vi, báo giá có thẩm quyền, sau bán và đối soát nguồn. Mỗi bước cần bằng chứng sử dụng và trường hợp từ chối. Mở rộng thiết kế chưa tạo quyền, tác động ngoài hoặc doanh thu.
+
 **V2.0 có hiệu lực từ MS147.** Đọc [bản đồ Marketing và Sales](#ms146) trên cùng P00–P12. Lấy việc từ [sổ mục 0](AMC-AUTO-DEV-LEDGER.md) theo [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md). Tiêu đề, đề xuất và trật tự công việc ở các mục có ngày cũ chỉ ghi lại lịch sử.
 
 Cập nhật ngày 10/12/2026 theo giờ Việt Nam. Chủ sản phẩm giữ quyền quyết định phạm vi, dữ liệu, ngân sách và phát hành. Mục tiêu là giảm phần việc Marketing và Sales mà cá nhân, đội in-house và agency phải làm lại. Đơn vị giá trị cuối cùng là **một đầu ra đúng revision mà doanh nghiệp thực sự sử dụng và người có thẩm quyền tiếp nhận**. Số đã xác minh hiện tại **0**.

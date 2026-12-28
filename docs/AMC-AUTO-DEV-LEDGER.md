@@ -223,13 +223,11 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-[Phiếu MS154](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms154) lưu kết quả WF-22. **MS155 · AD-13 WF-06 · 28/12/2026**. Chủ dự án yêu cầu xử lý WF-06, kiểm CI #450, sửa lỗi nếu có và đẩy main qua datnv41001. Nền e12257c02c5cec57cb0e7e6f68eccf01d3716d51 đã xác minh trùng GitHub. Áp dụng phiếu AD-13 và V2.0 §§13–16.
+[Phiếu MS155](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms155) lưu WF-06. **MS156 · AD-13 Sales, đóng gói và CI · 28/12/2026**. 15 trường AD-13 ở trên, nền 0de29d2b022b0d960952fb661aa31e662687997b. Chủ dự án yêu cầu bổ sung kiến trúc V2.0, gọn GitHub và giảm thời gian Actions. So prompt đính kèm, khớp bản trong kho. Giữ 49/37/24 theo §§7–9.
 
-1. Người giao việc cần phân biệt hai brief trùng tên. Điều phối giữ khóa, ghi mã và tích hợp. clock149 rà liên kết, qa149 thiết kế kiểm thử, ux149 rà CI. Ba tác tử chỉ đọc. Không sửa lịch, cấp quyền, mua dịch vụ, chạy mô hình riêng, đăng thật hay triển khai.
-2. Thử hai người nhận cùng khách, cùng chiến dịch. Đảo thứ tự đầu vào và gửi lại. Đối chiếu brief, manifest, run, biên nhận, vai trò và hạn trên API và mã hiển thị. Dùng tests/campaign_planner_fixtures.py, app/campaign_operations.py và giao diện Workforce. Giữ hợp đồng và giới hạn PG, chỉ dựng quan hệ mẫu trên SQLite.
-3. Đỏ rồi xanh, kiểm trình duyệt, ma trận và §5, lưu evidence/AD-13/MS155. Dừng khi khác SHA, sai tài khoản, thiếu quyền hoặc cần dữ liệu thật. Khi cần lùi, revert nhóm thay đổi sau duyệt, giữ lịch sử runtime và bằng chứng.
-
-**Kết quả MS155** · 2c314ee7c7 · Chặn nộp chéo, không gán việc bằng tên. Đối chiếu đơn vị công việc, quyền, thứ tự và biên nhận. Không xuất bản. WF-11 tiếp theo nếu không có lỗi CI cần ưu tiên.
+1. Đầu mối tích hợp giữ khóa, clock149 đề xuất danh mục, ux149 rà Docker và qa149 rà Actions. Ba tác tử chỉ soạn nháp ngoài repo. Sửa kiểm RFQ còn lại #450. Bổ sung đặc tả Sales/RevOps có ID, quyền mặc định đóng, kiểm tham chiếu và API đọc sau đăng nhập. Không coi khai báo là tác vụ đã vận hành.
+2. README có sơ đồ và cách kiểm tra. Gỡ handover khỏi index sau xác minh sao lưu, không xóa bản trên máy hay viết lại lịch sử. Gói Compose cho máy mới chỉ dùng loopback. Không đụng DB cũ, không tự bật worker, production hoặc mua dịch vụ. Giữ bộ đầy đủ cho PR, tag và chạy thủ công. Main có kiểm tra nhanh.
+3. Đỏ rồi xanh. Theo §5, kiểm lệnh nhanh, đóng gói, cấu hình, nhánh, danh mục, PG, runtime, ảnh hưởng CI và dữ liệu. Ghi evidence/AD-13/MS156. Lùi bằng revert sau duyệt, không đưa snapshot cũ vào Git mới. Chỉ đẩy fast-forward sau khi kiểm lại quyền và nền từ xa. Dừng nếu đổi chủ hoặc có dữ liệu thật.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
