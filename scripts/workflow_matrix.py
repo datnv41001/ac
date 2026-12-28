@@ -37,14 +37,16 @@ def link(output, check, missing, beyond):
 READ_LINKS = {
     "WF-01": link(
         "lead_desk::two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record "
+        "rfq_lead_links::two_landing_rfqs_and_lead_identity_sqlite rfq_lead_links::two_landing_rfqs_and_lead_identity_postgres "
         "commercial::only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work",
         "lead_desk::two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record "
         "lead_desk::a_person_says_not_the_same_person_and_takes_it_back "
         "lead_desk::suggested_people_follow_the_contact_not_an_old_card "
         "lead_desk::withdrawal_stays_with_one_purpose_of_one_form_through_split_and_rejoin "
+        "rfq_lead_links::two_landing_rfqs_and_lead_identity_sqlite rfq_lead_links::two_landing_rfqs_and_lead_identity_postgres "
         "commercial::a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision",
-        "Hai câu đã được kiểm thử với biểu mẫu do nhân viên ghi vào bàn. Yêu cầu báo giá gửi từ landing thử nghiệm không có số hay thư, nên hai yêu cầu khác mã của cùng một người ở đó vẫn là hai lead.",
-        "Định danh có căn cứ từ landing, đồng bộ việc rút đồng ý với từng hệ nguồn, nối hợp đồng khung và phụ lục (app/contracts.py) vào thẻ; nối bước khởi động sang bộ nhận diện thương hiệu (WF-02) chờ giai đoạn ghép chung; nhánh PostgreSQL."),
+        "",
+        "Chỉ đối chiếu nội bộ khi có biểu mẫu gắn đúng biên nhận landing và hai quản trị viên. Ngoài phạm vi có xác minh chủ số hay email, CRM thật, hợp đồng khung, phụ lục và chuyển bộ nhận diện sang WF-02."),
     "WF-02": link(
         "campaign_planner::plan_is_revision_scoped_and_commissions_only_current_approved_inputs",
         "knowledge_authority_race::withdrawal_and_authorization_have_one_serial_order influence::the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over",

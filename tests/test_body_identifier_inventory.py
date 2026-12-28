@@ -88,6 +88,15 @@ PINNED = {
         "action_b",
         "plan_id",
     ),
+    # tests/test_rfq_lead_links.py checks cross-client, brand, inquiry and unrecognised references.
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/rfq-links/{rfq_id}/decisions": (
+        "proposal_id",
+    ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/rfq-links/{rfq_id}/proposals": (
+        "form_id",
+        "lead_id",
+        "source_id",
+    ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": (
         "action_id",
         "actor_key",

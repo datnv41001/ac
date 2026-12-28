@@ -139,11 +139,13 @@ READ_LINKS = {
     "AGY-01": {
         "level": "có",
         "tests": [
+            "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_sqlite",
+            "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_postgres",
             "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
             "tests/test_business_intake.py::test_consultation_referral_requires_buyer_permission_and_campaign_grant",
             "tests/test_business_intake.py::test_sales_followup_rechecks_moq_before_transition",
         ],
-        "reason": "Vế trùng lặp được đi qua với mã trạng thái và dữ liệu lưu (cùng một lead gửi hai lần chỉ ra một bản ghi, khác khóa thì 409); vế consent được đi qua bằng phép thử từ chối lời giới thiệu; khử trùng tính theo mã lead, không có thực thể contact riêng.",
+        "reason": "Hai lượt gửi khác mã giữ hai RFQ. Mỗi biểu mẫu có mã biên nhận riêng và hai người kiểm. Cùng liên hệ có thể về một lead. Rút quyền một phiếu chỉ dừng liên kết đó. Bằng chứng trong lab, chưa xác minh chủ số hoặc email.",
     },
     "AGY-02": {
         "level": "có",

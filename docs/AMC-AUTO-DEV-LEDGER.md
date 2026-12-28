@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS158 · 9aa441ec02 · 2047 đạt, 1148 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ, 17 ca PG mới bỏ qua mặc định đều đạt khi bật PG. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS158 a488caf7703d APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS159 737523101783 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -226,13 +226,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS156](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu danh mục, gói thử và CI. [Phiếu MS157](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms157) lưu sửa CI và thứ tự biên nhận.
 
-**MS158 · AD-13 · 0db591e6** · WF-11. Marketing cần đề xuất sửa JSON-LD theo SKU và URL từ HTML mẫu. Quản trị viên khác kiểm lại nguồn, giá, điều kiện và danh mục trước khi quyết định. Bổ sung kiểm URL và cặp tiền tệ, đơn vị khi trùng giá. Chứng minh sai khác trước, khớp sau, chặn đổi nguồn, tự duyệt và duyệt lại. Giữ hợp đồng cũ khi thiếu URL. Điều phối ghi mã và tích hợp. clock149 rà URL, qa149 kiểm giá, ux149 kiểm phân quyền. SQLite, PG, toàn bộ sàn, ma trận, runtime và CI. Chỉ lab, không tải trang, lưu HTML, gọi model, phát hành hay ghi CMS. Rủi ro thiếu căn cứ và nhầm bản duyệt. Biên nhận tại evidence/AD-13/MS158. Số bỏ qua mặc định tăng tương ứng ca mới tham số hóa cho PG. Kiểm riêng các ca đó khi bật PG. Lùi bằng revert, giữ lịch sử.
+[Phiếu MS158](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms158) lưu WF-11 và sửa CI #455.
 
-**MS158** · e9338a4d88 tích hợp. Cùng số tiền vẫn kiểm đúng tiền tệ và đơn vị. Nếu hai người quyết định đồng thời, chỉ một biên nhận có hiệu lực. Thử phản biện bằng hai SKU trỏ cùng đích hoặc rút sản phẩm trước khi duyệt. Giới hạn ở mẫu HTML tĩnh, Offer đơn giản, còn thiếu đối soát nguồn giá và trang thực. Xem D.
-
-**MS158 · bổ sung CI #455 · a6dc9d8e** · Tái hiện chữ đổi trước nền, 1,109 ở 820 px. Điều phối sửa CSS giảm chuyển động. Chụp hai giao diện tại 1440, 820, 390, kiểm tương phản ngay khi chuyển chủ đề, kiểm lại SQLite, PG, sàn và gói. Giữ ngưỡng. Lùi bằng revert. Cùng phạm vi và ngân sách.
-
-**MS158** · 9aa441ec02 đã sửa #455 trong lab. Giữ nguyên WF-11 và fingerprint. Kiểm trạng thái CI của HEAD sau khi đẩy.
+**MS159 · AD-13 · e10cfccb** · WF-01. Sales và RevOps cần nhận ra hai yêu cầu khác mã của một người mà vẫn giữ từng phiếu và quyền riêng. Hai quản trị viên độc lập kiểm thủ công nguồn landing và biểu mẫu nội bộ theo từng yêu cầu. Chỉ liên hệ tổng hợp, không thêm PII vào landing. Chặn ghép nhầm, xung đột, phiên cũ, tự duyệt, nhầm khách và khôi phục quyền sau tách. Kiểm rút đúng mục đích, hủy liên kết và ký lại khi đổi giá. Điều phối ghi mã và tích hợp. clock149 kiểm nguồn, qa149 làm mẫu, ux149 kiểm quyền. Kiểm SQLite, PG, trình duyệt, sàn, runtime, ma trận, CI và gói. Chấp nhận thêm ca PG bị bỏ qua mặc định khi kiểm riêng đạt. Chỉ lab, không gọi mô hình sản phẩm, gửi tin hoặc ghi CRM. Chi phí phiên chưa đo. Lùi bằng revert, giữ nhật ký và dấu rút. Xem evidence/AD-13/MS159.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

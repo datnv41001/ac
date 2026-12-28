@@ -246,7 +246,7 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
             elapsed = round(1000 * (monotonic() - start))
             expect(rejected).to_contain_text(taken)
             expect(rejected).to_contain_text("Yêu cầu đã đóng")
-            expect(pending).to_contain_text("Chưa xác minh người mua")
+            expect(pending).to_contain_text("Chưa xác minh người mua từ riêng phiếu này")
             expect(pending).not_to_contain_text("Yêu cầu đã đóng")
             expect(panel.get_by_text(note, exact=False)).to_be_visible()
             expect(panel.locator("#desk-cases b")).to_have_count(0)

@@ -11,9 +11,10 @@ from campaign_capability_fixtures import write_evidence
 
 def change_fixture_membership(api,tenant,user,role):
     """The test membership owner changes synthetic staff authority in a separate transaction."""
-    if hasattr(api,"app"):
+    from app.database import get_db
+    # The PostgreSQL pool also uses TestClient, but never replaces the database dependency.
+    if hasattr(api, "app") and get_db in api.app.dependency_overrides:
         from sqlalchemy import text
-        from app.database import get_db
         session=api.app.dependency_overrides[get_db]()
         try:
             db=next(session)
@@ -197,6 +198,12 @@ def test_same_session_is_not_a_buyer_or_a_contact_permission(api, agency):
     after = inbox()
     assert after["rfq-101"]["identity_review"]["reason"] == "inactive_request"
     assert after["rfq-102"] == rows["rfq-102"]
+    links = desk.removesuffix("/business-desk") + "/rfq-links/"
+    for rid, reason in (("rfq-101", "inactive_request"), ("rfq-102", "unverified_source"), ("other-0", "unverified_source")):
+        status = accepted(api.get(links + rid, headers=owner["headers"]))
+        assert status["state"] == "separate" and status["reason"] == reason
+    for viewer in (operator, sales, other):
+        assert api.get(links + "rfq-102", headers=viewer["headers"]).status_code == 404
     report = accepted(api.get(root, headers=owner["headers"]))["report"]
     assert report["rfqs"] == 4 and report["confirmed_revenue_vnd"] == 0
     assert api.get(sibling + "/business-desk/marketing_operator/inbox", headers=operator["headers"]).status_code == 404

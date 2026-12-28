@@ -31,7 +31,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 | Sự kiện | Phạm vi |
 |---|---|
-| Đẩy mã lên `main` | `quick` kiểm Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. Mỗi job tối đa 15 phút, chưa tính chờ runner. |
+| Đẩy mã lên `main` | `quick` kiểm [WF-01](WF-01.md) trên SQLite, Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. Mỗi job tối đa 15 phút, chưa tính chờ runner. |
 | Chỉ cập nhật sổ, lưu trữ, lịch sử sổ hoặc HANDOFF trên `main` | Bỏ qua workflow Verify bootstrap. |
 | Pull request | Chạy bộ đầy đủ trên mã đề xuất và bản ghép thử. Kiểm gói trên bản ghép. |
 | Tag hoặc [Run workflow](https://github.com/datnv41001/ac/actions/workflows/ci.yml) | Kiểm gói và bộ đầy đủ trên phiên bản chọn. Dùng trước quyết định phát hành sau khi xác minh hạn mức và quyền. |

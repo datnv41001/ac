@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS159 · WF-01 ngày 28/12/2026.** Đã kiểm hai RFQ landing khác mã về cùng một lead qua [đối chiếu nội bộ](WF-01.md) trên SQLite và PostgreSQL. Mỗi liên kết có thể ngừng riêng. Đổi giá cần ký lại. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) còn WF-02 một phần. Các mốc bên dưới ghi nhận theo ngày.
+
 **MS158 · WF-11 ngày 28/12/2026.** [Đề xuất thay đổi có URL và mã SKU](WF-11.md) được kiểm trên trang HTML mẫu rồi đưa qua duyệt độc lập. Không cấp quyền xuất bản, không chứng nhận giá thương mại. Còn WF-01 và WF-02 thiếu bằng chứng trong [ma trận V1](AMC-WORKFLOW-MATRIX.md).
 
 **MS156 · 28/12/2026.** [Bản đồ V2](COMPANY-V2.md) thêm sáu module, năm vai trò, sáu quy trình Sales và RevOps ở mức đặc tả. API đọc yêu cầu đăng nhập. Kiểm hợp đồng RFQ xác nhận quyết định tách danh tính chưa xác minh. [Bản thử máy chủ](SERVER.md) dùng Docker cục bộ. Giữ nguyên tiêu chí nghiệm thu V1 và các cổng phát hành.

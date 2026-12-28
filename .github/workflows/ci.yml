@@ -49,6 +49,7 @@ jobs:
             tests/test_company_catalog.py tests/test_server_kit.py tests/browser_campaign_brief_pair.py tests/browser_auth_startup.py \
             tests/test_edge_guard.py::test_every_launcher_leaves_the_forwarding_headers_to_the_application \
             tests/test_acceptance_matrix.py tests/test_workflow_matrix.py \
+            tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_sqlite \
             tests/test_redaction.py::test_mask_hides_what_has_a_pattern \
             tests/test_campaign_brief_pair.py::test_same_title_swapped_manifest_cannot_credit_a_sibling \
             'tests/test_lead_desk.py::test_a_replay_gives_the_same_answer_and_a_stale_lead_is_refused[sqlite]'

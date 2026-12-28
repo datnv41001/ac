@@ -193,7 +193,7 @@ def _leads(s):
             lead["onboarding"] = event
         else:
             # A person decided: what the desk guessed about this form no longer counts.
-            form, move = {**forms[event["form_id"]], "candidates": [], "matched_on": [], "differs_on": []}, _public(event)
+            form, move = {**forms[event["form_id"]], "placement": event["n"], "candidates": [], "matched_on": [], "differs_on": []}, _public(event)
             target = leads.setdefault(event["to_lead"], {**lead, "id": event["to_lead"], "forms": [], "placements": [], "sow_id": None, "onboarding": None})
             lead["forms"] = [f for f in lead["forms"] if f["form_id"] != event["form_id"]]
             target["forms"] = sorted([*target["forms"], form], key=lambda f: f["n"])

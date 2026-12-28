@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS159 · Đối chiếu RFQ và lead · 28/12/2026
+
+Xem [hợp đồng WF-01](docs/WF-01.md) và `tests/test_rfq_lead_links.py`. Hãy lấy trạng thái mới sau khi rút đồng ý, đổi người hoặc nhận lại biên nhận cũ. Giữ tách nếu thiếu liên hệ gắn đúng mã phiếu. Quyền báo giá, phê duyệt liên kết và ký phạm vi công việc được kiểm riêng.
+
 ## MS158 · Phê duyệt đề xuất theo URL và SKU · 28/12/2026
 
 Xem [WF-11](docs/WF-11.md). Mẫu kiểm API tại `tests/test_page_proposals.py`. Xác minh hai người, đúng thương hiệu, URL, SHA và sản phẩm cha. Khi đề xuất hết hiệu lực, dùng lại trang đã làm sạch để tạo bản mới. Không khôi phục nội dung từ dữ liệu riêng, tự tải website, ghi CMS hoặc chuyển giá chưa xác minh sang Sales.

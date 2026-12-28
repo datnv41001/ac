@@ -142,7 +142,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
       if(x.identity_review?.decision==='keep_separate'){
         const why={inactive_request:'Yêu cầu đã đóng.',no_quote_permission:'Chưa có quyền phản hồi báo giá.',
-          unverified_identity:'Chưa xác minh người mua. Phiên truy cập không xác định người gửi.'};
+          unverified_identity:'Chưa xác minh người mua từ riêng phiếu này. Quản trị viên đối chiếu riêng từng yêu cầu với biểu mẫu.'};
         node(card,'p','Giữ riêng phiếu · '+why[x.identity_review.reason]);
       }
       const history=(value.feedback||[]).filter(f=>f.step==='accept' || f.step==='reject');

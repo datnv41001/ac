@@ -38,6 +38,7 @@ from .reply_drafts import router as reply_drafts_router
 from .ad_accounts import router as ad_accounts_router
 from .contact_sequences import router as contact_sequences_router
 from .lead_desk import router as lead_desk_router
+from .rfq_links import router as rfq_links_router
 from .localization import router as localization_router
 from .service_finance import router as service_finance_router
 from .review_changes import router as review_changes_router
@@ -176,6 +177,7 @@ app.include_router(brand_memory_router)
 app.include_router(reply_drafts_router)
 app.include_router(contact_sequences_router)
 app.include_router(lead_desk_router)
+app.include_router(rfq_links_router)
 app.include_router(ad_accounts_router)
 app.include_router(localization_router)
 app.include_router(campaign_role_router)
