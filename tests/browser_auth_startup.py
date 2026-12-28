@@ -66,8 +66,12 @@ def test_slow_auth_handler_does_not_move_the_forms_on_compact_screens(client):  
             after = page.evaluate(position)
             assert all(abs(x - y) <= 1 for x, y in zip(before, after)), (before, after)
             expect(page.locator("#login-form button")).to_be_visible()
-            page.locator("#login-form input[type=email]").focus()
-            page.keyboard.press("Tab")
+            # The handler can be installed before the initial navigation finishes.
+            page.wait_for_load_state("load")
+            email = page.locator("#login-form input[type=email]")
+            email.click()
+            expect(email).to_be_focused()
+            email.press("Tab")
             expect(page.locator("#login-form input[type=password]")).to_be_focused()
         finally:
             browser.close()

@@ -236,6 +236,8 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 **Kiểm bổ sung MS156** · 6c1db21cf8 · Giữ chỗ biểu mẫu khi chờ JavaScript, không mở sớm quyền nhập. Cùng commit fa152b55, bản đóng gói chuẩn hóa đã khớp SHA-256 ZIP Linux. Xem lưu trữ D.
 
+**Bổ sung #452** · AD-13, 8879a309. Chỉ sửa ca trình duyệt chờ trang và kiểm focus email trước khi nhấn Tab. Giữ yêu cầu tới mật khẩu. Không đổi ứng dụng. evidence/AD-13/MS156/ui452.
+
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
 Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
