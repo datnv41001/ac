@@ -13,11 +13,11 @@
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-13 · IN_PROGRESS. V1 có 21 đủ liên kết, WF-01/02/11 một phần. [Sales và RevOps](COMPANY-V2.md) mở rộng ở mức thiết kế, chưa nghiệm thu. |
 | Việc kế | AD-13 · Kiểm SHA và Actions mới nhất trên datnv41001/ac. Nếu lỗi thì tái hiện và sửa trước. Khi xanh, tiếp WF-11 kiểm URL, giá, đơn vị và điều kiện theo SKU trong dữ liệu có cấu trúc. |
-| Lượt trước | MS156 · 6c1db21cf8 · Bổ sung sau #451. Ổn định đăng nhập và chuẩn hóa ZIP. Xem A–D. Phiên chủ dự án. |
+| Lượt trước | MS156 · b88107a2c3 · Kiểm tiêu điểm sau CI #452. Xem A–D. Phiên chủ dự án. |
 | Phụ thuộc | WF-11 đọc app/page_structured_data.py và tests/test_page_structured_data.py. Chỉ dùng HTML mẫu. Không tải trang thật hay ghi CMS. Xem các khoảng trống tại catalog/company/sales_revops.json. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
-| Sàn test | MS156 · 6c1db21cf8 · 2030 đạt, 1131 bỏ qua, 0 lỗi, 43 subtest. Giữ kết quả từng ca. PostgreSQL và giao diện ở D. |
+| Sàn test | MS156 · b88107a2c3 · 2030 đạt, 1131 bỏ qua, 0 lỗi, 43 subtest. Giữ kết quả từng ca. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
 | Fingerprint runtime | CPython 3.12.16. MS156 500679d0f265 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
@@ -196,7 +196,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 | WF-07 | Marketing và QA | MS150 7e937451de tích hợp local | Đã kiểm sửa, duyệt lại, cổng khách và bàn giao Sales thử. |
 | WF-22 | Nền tảng, Knowledge và QA | MS154 318b387c6d tích hợp local | Đổi điều phối, cùng máy. Chưa mở quyền phục hồi. |
 | WF-06 | Marketing và QA | MS155 2c314ee7c7 tích hợp | Đối chiếu mã trước và sau xếp việc trong lab. |
-| MS156 | Sales, RevOps và nền tảng | 6c1db21cf8 tích hợp. Rà chéo tĩnh. | Kiểm CI và SHA gói sau sửa giao diện. |
+| MS156 | Sales, RevOps và nền tảng | b88107a2c3 tích hợp. | Kiểm CI và SHA gói. |
 
 Mỗi hạng mục khi bắt đầu có một bảng đủ 15 trường theo `AGENTS.md`, kèm mức ưu tiên, phụ thuộc và rủi ro. Khi hạng mục đóng, chuyển phiếu sang lưu trữ phần E.
 
@@ -236,7 +236,7 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 **Kiểm bổ sung MS156** · 6c1db21cf8 · Giữ chỗ biểu mẫu khi chờ JavaScript, không mở sớm quyền nhập. Cùng commit fa152b55, bản đóng gói chuẩn hóa đã khớp SHA-256 ZIP Linux. Xem lưu trữ D.
 
-**Bổ sung #452** · AD-13, 8879a309. Chỉ sửa ca trình duyệt chờ trang và kiểm focus email trước khi nhấn Tab. Giữ yêu cầu tới mật khẩu. Không đổi ứng dụng. evidence/AD-13/MS156/ui452.
+**Bổ sung #452** · AD-13, 8879a309 → b88107a2c3. Chờ trang và xác nhận tiêu điểm email trước Tab. Đạt ba lần trong lab. Xem evidence/AD-13/MS156/ui452.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
@@ -371,7 +371,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 
 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
 |---|---|---|---|
-| MS156 · [CI #451](https://github.com/datnv41001/ac/actions/runs/52221579495) và lịch | Đã qua RFQ, lỗi dịch bố cục lúc đăng nhập. §5 lệch §42. | Điều phối và chủ dự án | Đã sửa trên lab. Kiểm tiếp CI đúng SHA. Không đổi lịch. |
+| MS156 · [CI #452](https://github.com/datnv41001/ac/actions/runs/52225524528) | Gói chạy được. Lỗi Tab ở kiểm giao diện. | Điều phối và chủ dự án | Sửa ca thử, kiểm đúng SHA trên CI. Không đổi lịch. |
 | MS154 · R71-01 | Phục hồi thật BLOCKED. Không phát hiện toàn bộ tệp cùng lùi mốc | Chủ Knowledge, DBA và PO | Cần nguồn và mốc độc lập, khóa ghi, cách ly, kiểm sau mất máy, đối soát thật và phê duyệt riêng. |
 | MS150 · WF-07 | Đề xuất có thể dài hơn đoạn hiển thị, có thể bị viết lại bên ngoài | Marketing và Sales | So điều kiện với nguồn trước khi tư vấn. Chỉ kiểm được bản giao và HTML thử. |
 | MS149 · P06 | Mốc nghiệp vụ có thể nhập muộn, số lần kiểm quyền tăng theo người nhận | RevOps và nền tảng | Kiểm tải lớn trước triển khai. Không tự gắn hạn hay suy quyền từ khả năng nhận việc. |
@@ -406,7 +406,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 | Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đã xử lý: lượt định kỳ 11:43 làm việc tới nơi, ghi ở cột Lượt 1 của lưu trữ phần F |
 | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded` | Không dùng được để đếm tiến triển | Vòng tự động | Đã xử lý: bộ đếm riêng ở mục 0 |
 | Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự án (XD-01, XD-02) | Mở |
-| MS156 kiểm datnv41001. Lần đẩy đầu fa152b55. Kiểm lại SHA sau bản sửa #451. | Bản sao cùng ổ. Lịch sử Git còn bản chụp máy cũ. | Chủ dự án | Mở |
+| MS156 kiểm datnv41001, GitHub 8879a309 trước sửa #452. | Bản sao cùng ổ. Lịch sử Git còn bản chụp cũ. | Chủ dự án | Mở |
 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
 | Tài liệu dự án dẫn tới hai tệp nghiên cứu không có trong checkout | Reviewer không tra được nguồn | Vòng tự động | AD-29 |
