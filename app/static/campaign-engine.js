@@ -98,10 +98,11 @@ function createCampaignEngine(api,readArea,writeArea) {
   function planEditor(section, planner) {
     if(!planner.choices.length){add(section,'p','Chưa có hồ sơ C3 có hành động người mua để lập kế hoạch.');return;}
     const old=planner.proposed || planner.active, form=add(details(section,old?'Đề xuất phiên bản kế tiếp':'Lập kế hoạch từ hồ sơ đã duyệt'),'form');
+    const briefCode=workspaceCodes(planner.choices.map(item=>item.brief_id));
     const selections = planner.choices.map(item=>{
       const node=add(form,'label'), check=add(node,'input');check.type='checkbox';check.value=item.id;
       check.checked=Object.values(old?.manifests || {}).some(ref=>ref.id===item.id);
-      node.append(document.createTextNode(item.workflow.split('/')[0]+' · '+item.product+' · '+item.audience+' · '+item.digest.slice(0,8)));
+      node.append(document.createTextNode(item.workflow.split('/')[0]+' · '+item.product+' · '+item.audience+' · Brief '+briefCode(item.brief_id)+' · '+item.digest.slice(0,8)));
       if(item.channel)add(node,'small',channelName(item.channel)+' · '+item.objective+' · '+item.kpi);
       if(item.limits)add(node,'small','Tối đa '+item.limits.max_duration_days+' ngày · '+money(item.limits.max_media_budget_vnd)+' truyền thông');
       return check;
@@ -195,10 +196,14 @@ function createCampaignEngine(api,readArea,writeArea) {
     if(plan)for(const item of plan.work_packages)line(timeline,kinds[item.kind]||item.kind,department(item.role)+' · '+item.criteria,'Ngày '+item.due_day);
     else add(timeline,'p','Lịch và vai trò phụ trách xuất hiện sau khi lập kế hoạch.');
     const assets=card(grid,'Sản xuất và hàng chờ QA');
-    for(const [kind] of Object.entries(active?.manifests||{})) {
+    const manifests=Object.entries(active?.manifests||{});
+    const briefCode=workspaceCodes(manifests.map(([,ref])=>ref.brief_id));
+    const runCode=workspaceCodes(production.runs.map(r=>r.id));
+    for(const [kind,ref] of manifests) {
       const run=production.runs.find(r=>r.kind===kind);
-      if(run)line(assets,kinds[kind],run.checkpoint_count+' checkpoint · '+run.id.slice(0,8),label(run.state));
-      else command(assets,'Xếp việc '+(kinds[kind]||kind),()=>({path:'/engine/plans/'+active.id+'/runs/'+kind,payload:null}));
+      const brief='Brief '+briefCode(ref.brief_id);
+      if(run)line(assets,kinds[kind],brief+' · Lượt '+runCode(run.id)+' · '+run.checkpoint_count+' checkpoint',label(run.state));
+      else command(line(assets,kinds[kind]||kind,brief),'Xếp việc '+(kinds[kind]||kind),()=>({path:'/engine/plans/'+active.id+'/runs/'+kind,payload:null}));
     }
     for(const item of production.assets) {
       const b=details(assets,item.title+' · '+label(item.status));add(b,'p',item.body);

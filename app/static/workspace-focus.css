@@ -69,18 +69,12 @@
   letter-spacing: -.045em;
 }
 .command-hero,.engine-header {
-  background: radial-gradient(ellipse at 95% 0, #324e72 0, transparent 60%),
-    linear-gradient(110deg,#192540,#2a3056);
   border: 1px solid #415274;
   border-radius: 20px;
 }
 .command-hero { padding: clamp(16px,2.3vw,32px); }
-.command-hero::before {
-  content: "";
-  inset: 0;
-  background: radial-gradient(circle, #a5c9e64d 1px, transparent 1px) right top / 13px 13px;
-  mask-image: linear-gradient(105deg,transparent 35%,#000);
-}
+/* Keep decoration off the text surfaces so contrast is measurable in either theme. */
+.command-hero::before { content: none; }
 .hero-head select { color: #fff; background: #253552; border-color: #8d9db8; }
 .hero-progress { margin: 18px 0; }
 .hero-progress #command-progress-label {
@@ -91,8 +85,17 @@
   aspect-ratio: 1;
   border-radius: 50%;
   font-size: clamp(1.08rem,1.8vw,1.6rem);
-  background: radial-gradient(closest-side,#202d50 82%,transparent 84%),
-    conic-gradient(var(--signal) var(--portion,0%),#51607d 0);
+  position: relative;
+  background: var(--hero);
+}
+.hero-progress #command-progress-label::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: conic-gradient(var(--signal) var(--portion,0%),#51607d 0);
+  mask-image: radial-gradient(closest-side,transparent 82%,#000 84%);
 }
 .hero-progress > div { align-items: center; gap: 14px; }
 #command-progress { background: #495b79; }
@@ -141,12 +144,12 @@
 
 /* Finishes for the interactive chrome. Preserve native controls and focus in forced colors. */
 .sidebar {
-  background: linear-gradient(165deg,#211e39,#141623 72%);
+  background: var(--sidebar);
   border-inline-end: 1px solid #3b394c;
 }
 .sidebar .nav { border-radius: 9px; }
 .sidebar .nav[aria-current] {
-  background: linear-gradient(105deg,#42345f,#312e49);
+  background: var(--rail-active);
   box-shadow: inset 3px 0 #cbb6ff, inset 0 0 0 1px #58516f;
 }
 .logo-mark { background: linear-gradient(140deg,#b8fae9,#65cfd1); }
@@ -182,14 +185,8 @@
   .main :is(button,a,summary,select,input,textarea) { transition: none; }
 }
 .command-hero {
-  background: radial-gradient(ellipse at 96% 73%,#245964 0,transparent 43%),
-    radial-gradient(ellipse at 63% -50%,#62558b 0,transparent 70%),
-    linear-gradient(110deg,#211d3a,#182b42);
+  background: var(--hero);
   box-shadow: inset 0 1px #899cb54d, 0 12px 25px -22px #273452;
-}
-.command-hero::before {
-  background-image: linear-gradient(#95bac31a 1px,transparent 1px),linear-gradient(90deg,#95bac31a 1px,transparent 1px);
-  background-size: 26px 26px;
 }
 .hero-head h3 { font-size: clamp(1.45rem,2.6vw,2.45rem); overflow-wrap: anywhere; }
 .hero-progress { flex-direction: row-reverse; }
@@ -203,7 +200,8 @@
 .command-hero #command-progress {
   position: absolute; width: 1px; height: 1px; clip-path: inset(50%); overflow: hidden;
 }
-#command-flow { border-top: 1px solid #8aa9bc60; padding-top: 8px; }
+/* Reserve the same row height during loading. The separator and padding sit outside it. */
+#command-flow { box-sizing: content-box; border-top: 1px solid #8aa9bc60; padding-top: 8px; }
 #command-flow .phase-button { flex-wrap: wrap; align-content: center; }
 #command-flow [data-state=done] .step-number { color: #b7ffed; background: #21564f; border-color: #6ed6c2; }
 #command-flow [data-state=active] .step-number { color: #e7e1ff; background: #4b477f; border-color: #c7bbff; }
@@ -314,7 +312,7 @@
   #workspace-location { display: none; }
   .command-hero { padding: 15px; }
   .hero-progress { margin-block: 10px; }
-  .hero-progress p { min-height: 0; max-width: 100%; font-size:.9rem; }
+  .hero-progress p { max-width: 100%; font-size:.9rem; }
   .hero-head select { width: 100%; }
   .command-columns > .command-card { padding: 12px 15px; }
   .command-totals { grid-template-columns: repeat(2,minmax(0,1fr)); }

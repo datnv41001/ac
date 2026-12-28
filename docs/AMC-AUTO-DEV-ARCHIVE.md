@@ -2279,3 +2279,13 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 3. Đỏ rồi xanh, SQLite và PG restricted trong lab, có đối chứng độc lập trên sổ pool thử. Thêm một nhánh chỉ PG vào số bỏ qua mặc định và chạy riêng tại lab. Kiểm §5, ma trận, lưu evidence/AD-13/MS153. Giữ mức 20/24. Khi lùi, revert công cụ và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
 
 **Kết quả MS153** · 4fcb3f00a6 · Bảy mẫu chi phí và đối chứng trên PostgreSQL. Thách thức phản biện là gỡ cả lần đã hoàn, tráo chiến dịch hoặc giá có cùng kết quả làm tròn, phát lại hóa đơn đã hoàn. Phải chặn sai lệch và không ghi lặp. Giữ WF-06 kế tiếp, phục hồi thật BLOCKED.
+
+## Phiếu MS154
+
+[Phiếu MS153](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms153) giữ nguyên. **MS154 · AD-13 WF-22 · 28/12/2026**, main `71f41ca820696d47708f9bfe4ae00e65f3c55c5b`. Chủ dự án tiếp tục ưu tiên WF-22, giữ WF-06 kế tiếp. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố cần kiểm chứng tiến trình mới có thể đối chiếu quyền và chi phí sau khi mất điều phối cũ.
+
+1. Điều phối giữ khóa và ghi. clock149 rà checkpoint, qa149 rà gián đoạn, ux149 rà vận hành. Ba nhóm chỉ đọc và phản biện. Sau sàn, thêm tests/test_restore_restart.py và scripts/restore_restart.py, nối ma trận, tài liệu và bàn giao. Không đổi runtime, schema ứng dụng, nguồn đóng băng, quyền thực, lịch hoặc ngân sách. Không gọi mô hình, dịch vụ hay phục hồi thật.
+2. Dùng mẫu MS151–153, bản sao và sổ xác nhận SQLite tạm riêng. Cho điều phối dừng giữa các bước, khởi động tiến trình mới chỉ nhận đường dẫn. Kiểm đủ mốc, quyền, biên nhận và chi phí, giữ chặn khi sai hoặc thiếu. Không tự chỉ định nguồn tin cậy. Dừng nếu cần dữ liệu thật hoặc quyền mới.
+3. Đỏ rồi xanh, SQLite và PG restricted theo §5, riêng diễn tập chỉ chạy SQLite. Kiểm ma trận, lưu evidence/AD-13/MS154. Không tăng mức 20/24 vì cùng workflow. Khi lùi, revert công cụ và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
+
+**Kết quả MS154** · 318b387c6d · Chín điểm dừng trên bản sao SQLite tổng hợp, đối chiếu cùng bằng chứng MS151–153. Thách thức phản biện là ghép nhầm tệp cùng đầu vào, đổi khoản đang giữ thành đã khớp hoặc để đích đi trước hai bước. Phải bị chặn. WF-06 kế tiếp. Không khôi phục thật.

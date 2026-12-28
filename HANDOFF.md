@@ -2,6 +2,14 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS155 · Phân biệt brief trùng tên · 28/12/2026
+
+Tại **Đội ngũ AI**, khi nhiều brief trùng tên, đọc mã Brief ở danh sách, chọn dòng và đối chiếu mã trong chi tiết. Mỗi lượt chạy có mã Brief và mã Lượt. Tại **Chiến dịch**, so mã Brief ở hồ sơ đã chọn với dòng Chiến lược hoặc Trang đích trước khi xếp việc. Khi cần thử lại, kiểm đúng kế hoạch và mã Lượt cũ. Nếu khác, dừng và đối chiếu toàn bộ định danh cùng biên nhận trong API. Mã rút gọn chỉ hỗ trợ đọc. Không dùng tiêu đề hoặc tiền tố làm khóa.
+
+Kiểm `tests/test_campaign_brief_pair.py` trên lab PostgreSQL đã chuẩn bị theo sổ §5. Chạy `python -m pytest -q tests/browser_campaign_brief_pair.py` với Chromium trong môi trường thử. SQLite chỉ dựng hai liên kết chờ xử lý. Kiểm thử không gửi nội dung cho khách hay gọi mô hình. Khi cần lùi, hoàn nguyên thay đổi UI, kiểm thử, khai báo CI và liên kết ma trận cùng nhau sau duyệt.
+
+MS154 đã được đẩy lên `datnv41001/ac` bằng tài khoản do chủ dự án chỉ định. Các ghi chú chỉ đọc trước đó thuộc kết nối Codex. Luôn kiểm lại quyền từng đợt và đối chiếu SHA GitHub. Không suy ra quyền từ người viết commit hay từ origin trên máy nguồn.
+
 ## MS154 · Kiểm khi mất tiến trình điều phối · 28/12/2026
 
 Từ gốc dự án, trong môi trường đã xác minh, chạy `python -m scripts.restore_restart`. Lệnh tạo bản sao SQLite tổng hợp, ngắt điều phối ở chín điểm và khởi động tiến trình thay thế chỉ nhận đường dẫn vùng thử. Công cụ dọn tệp tạm khi kết thúc, không nhập bản sao của người dùng và không kết nối ứng dụng.

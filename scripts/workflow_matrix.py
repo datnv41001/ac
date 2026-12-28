@@ -76,10 +76,13 @@ READ_LINKS = {
         "Theo dõi sau ra mắt; tự lấy giá từ trang của đối thủ; quy đổi tỷ giá."),
     "WF-06": link(
         "work_order_delay::a_late_input_moves_the_work_that_depends_on_it_in_a_plan_scheduled_from_its_time_of_use "
-        "campaign_backward_schedule::a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan",
+        "campaign_backward_schedule::a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan "
+        "campaign_brief_pair::same_title_queue_replays_keep_the_original_recipient_and_orders",
+        "campaign_brief_pair::same_title_swapped_manifest_cannot_credit_a_sibling "
+        "campaign_brief_pair::same_title_queue_replays_keep_the_original_recipient_and_orders "
         "storyboard_brief::same_rfq_different_brief_and_tampered_predecessor",
-        "Hai brief khác nhau cho hai kết quả khác nhau ở storyboard; chưa có phép thử hai brief trùng tên ở hai run của kế hoạch chiến dịch.",
-        "Kế hoạch đăng thật."),
+        "",
+        "SQLite dựng liên kết có sẵn. PostgreSQL xếp việc thật trong lab, chưa chạy mô hình hay đăng thật."),
     "WF-07": link(
         "content_pack_outputs::department_pack_for_approved_study_case channel_editions::channel_edition_sqlite",
         "c3_content_gate::content_contradictions_through_api c3_content_gate::qualified_resolution_is_scoped_to_a_save_and_rechecked_at_share "

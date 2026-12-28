@@ -222,6 +222,16 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     const keepOpen=expanded ?? root.querySelector("details")?.open;
     root.replaceChildren();
     if(external&&!briefs.length)return;
+    const briefCode=workspaceCodes([...briefs.map(b=>b.id),...runs.map(r=>r.brief_id)]);
+    const runCode=workspaceCodes(runs.map(r=>r.id));
+    const titles=new Set(), repeated=new Set();
+    const titleKey=b=>b.title.normalize().trim().replace(/\s+/g,' ').toLowerCase();
+    for(const b of briefs) {
+      const key=titleKey(b);
+      if(titles.has(key))repeated.add(key);
+      titles.add(key);
+    }
+    const briefLabel=b=>repeated.has(titleKey(b))?b.title+' · Brief '+briefCode(b.id):b.title;
     const briefLinks=new Map();
     if (!external) {
       const overview=node(root,'section'); overview.className='panel team-overview';
@@ -231,7 +241,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       if (!briefs.length) node(overview,'p','Chưa có brief được giao.');
       for (const b of briefs) {
         const jump=node(overview,'button',b.title); jump.type='button'; jump.className='workspace-row-link';
-        labelCampaignRow(jump,b.title,b.campaign_id,campaigns);
+        labelCampaignRow(jump,briefLabel(b),b.campaign_id,campaigns);
         const badge=node(jump,'span',b.submitted?'Đã nhận brief':'Chờ brief');
         badge.className='state-chip'; badge.dataset.tone=workspaceTone(badge.textContent);
         briefLinks.set(b.id,jump);
@@ -287,7 +297,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       });
     }
     for(const b of briefs) {
-      const row=node(box,'details');node(row,'summary',b.title+(b.submitted?' · Đã nhận brief':' · Chờ brief'));
+      const row=node(box,'details');node(row,'summary',briefLabel(b)+(b.submitted?' · Đã nhận brief':' · Chờ brief'));
       row.id='workforce-brief-'+b.id;
       const jump=briefLinks.get(b.id);
       if (jump) {
@@ -328,6 +338,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       action(box,'Cập nhật tiến độ',reload);
       for(const r of runs) {
         const row=node(box,'div');node(row,'h4',r.title+' · '+(states[r.state]||r.state));
+        node(row,'p','Brief '+briefCode(r.brief_id)+' · Lượt '+runCode(r.id));
         node(row,'p',r.done+'/'+r.skills.length+' bước · '+(r.workflow==='diamond-v1'?'Director → Research → Strategy → (Content + SEO) → Join':r.skills.map(s=>labels[s]).join(' → ')));
         const info=node(row,'div');action(row,'Xem kết quả và chi phí',async()=>{
           const v=await api(base+'/runs/'+r.id);if(ticket!==revision)return;

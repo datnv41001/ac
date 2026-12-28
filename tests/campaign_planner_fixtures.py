@@ -68,13 +68,14 @@ def facts(case):
     ]
 
 
-def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING), fact_list=None):
+def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING), fact_list=None, *, recipients=None):
     """Build the brief inputs. A case that names its own facts, channel, region or locale keeps them in both the brief and the manifest."""
     base = "/api/tenants/" + owner["tenant"]
     prep, snaps = None, []
     for workflow in workflows:
+        recipient = (recipients or {}).get(workflow, customer)
         label = "marketing_strategy" if workflow == c3_assets.RESEARCH else "landing_page"
-        bid = create(api, base + "/workforce/briefs", owner, {"campaign_id": campaign, "recipient_id": customer["id"], "title": case["objective"]})["id"]
+        bid = create(api, base + "/workforce/briefs", owner, {"campaign_id": campaign, "recipient_id": recipient["id"], "title": case["objective"]})["id"]
         intent = INTENT | {k: case[k] for k in ("product", "audience", "buyer_action")} | {k: case[k] for k in ("channel", "region", "locale") if k in case}
         intent.update(
             deliverable_type=label,
@@ -85,7 +86,7 @@ def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflow
         )
         if "campaign_limits" in case:
             intent["campaign_limits"] = case["campaign_limits"]
-        accepted(api.put(base + "/workforce/briefs/" + bid + "/submission", headers=customer["headers"], json=DATA | {"task_intent": intent}))
+        accepted(api.put(base + "/workforce/briefs/" + bid + "/submission", headers=recipient["headers"], json=DATA | {"task_intent": intent}))
         if prep is None:
             prep = prepared(api, owner, base, client, brand, campaign, bid, workflow, case=case | {"facts": fact_list or facts(case)})
             guide = revision(
