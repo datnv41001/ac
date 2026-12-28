@@ -1,6 +1,7 @@
 """Export a small, versioned Compose kit from committed files only. No live settings."""
 import argparse
 import hashlib
+import os
 from io import BytesIO
 from pathlib import Path
 import subprocess
@@ -17,7 +18,9 @@ TREES = ("app/", "catalog/", "migrations/")
 
 
 def git(*args):
-    return subprocess.check_output(["git", *args], cwd=ROOT)
+    # Keep text checkout settings and local time zones out of the archive bytes.
+    return subprocess.check_output(["git", "-c", "core.autocrlf=false", *args],
+                                   cwd=ROOT, env=dict(os.environ, TZ="UTC"))
 
 
 def allowed(name):

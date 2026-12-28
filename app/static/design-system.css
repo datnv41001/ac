@@ -102,7 +102,10 @@ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 .section-head,.section-panel{scroll-margin-top:1rem}
 #workspace-forms,.two-col,.auth-grid{gap:16px}
 #auth h3{font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.05em}
-#auth{max-width:940px;margin:clamp(26px,6vw,72px) auto}
+#auth{position:relative;max-width:940px;margin:clamp(26px,6vw,72px) auto}
+/* Reserve the final form geometry while the deferred submit handlers load. */
+#auth-starting{position:absolute;inset-inline:0;margin:0}
+#auth-starting + .auth-grid{visibility:hidden}
 .auth-grid .panel{padding:clamp(20px,3vw,34px)}.auth-grid h4{font-size:1.28rem}
 #workspace-choice{display:flex;gap:8px;align-items:center;margin:0 auto 0 0;color:var(--muted);font-size:.78rem}
 #workspace-choice select{width:auto;max-width:23ch;min-height:38px;margin:0}

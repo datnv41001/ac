@@ -232,6 +232,8 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 **Kết quả MS156** · b294053130 · Tích hợp 6 module, 5 vai trò và 6 luồng ở mức đặc tả. Có API đọc và tra V2-W02 từ checkout. Giữ khóa cũ, không cấp quyền ngoài. [Hướng dẫn máy chủ](SERVER.md) và [CI](DEVELOPMENT.md#ci). Trước tiếp quản kiểm main bằng SHA chốt sổ cùng Actions tương ứng.
 
+**MS156 bổ sung sau CI #451** · Cùng khóa AD-13, nền fa152b55. Server-kit khởi động đạt. SQLite nhanh và PG đạt, giao diện 320 px dịch chuyển ở đăng nhập. Điều phối sửa bố cục và kiểm chờ app.js, ba nhóm chỉ rà tĩnh, giữ ngưỡng CLS 0,1, khóa nhập liệu và điều kiện đăng ký. Giữ §5, không đổi quyền, đo lại trình duyệt và gói. Lùi bằng revert sau duyệt. Bổ sung chuẩn hóa Git archive LF và UTC sau khi so SHA Linux với Windows. Bằng chứng tại evidence/AD-13/MS156/ui451.
+
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
 Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
