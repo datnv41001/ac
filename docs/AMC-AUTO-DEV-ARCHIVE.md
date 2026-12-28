@@ -2265,3 +2265,13 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 3. Đỏ rồi xanh, SQLite và PG restricted với API Knowledge, kiểm §5 và ma trận, lưu evidence/AD-13/MS152. Không tăng độ phủ 20/24 do bổ sung cùng workflow. Khi lùi, revert công cụ, test và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
 
 **Kết quả MS152** · 38f0fc6316 · Sáu điểm dừng trong SQLite tạm. Xác minh đủ biên nhận và quyết định từng phạm vi. API còn sống trên hai nền từ chối lệnh sau thu hồi. Thách thức phản biện là bỏ hoặc sửa một biên nhận, đảo trạng thái quyết định trong chiến dịch im lặng, đổi nguồn hoặc gửi lại đồng thời. Không được tự mở quyền, bỏ qua khoảng trống hoặc ghi trùng. Giữ WF-06 kế tiếp, R71-01 mở.
+
+## Phiếu MS153
+
+[Phiếu MS152](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms152) giữ nguyên. **MS153 · AD-13 WF-22 · 27/12/2026**, main `8cb0a9b5d8324bb96cd414b6adb177c7705d59ec`. Chủ dự án tiếp tục ưu tiên WF-22, giữ WF-06 kế tiếp. Bổ sung 15 trường AD-13 theo V2.0 §§13, 15, 27. Chủ sự cố và quản trị chi phí cần phân biệt khoản còn giữ với chi đã ghi và phát hiện lệch sổ trước phục hồi.
+
+1. Điều phối giữ khóa và ghi. clock149 rà nghiệp vụ chi phí, qa149 rà kiểm thử PG, ux149 rà hướng dẫn và giới hạn. Ba nhóm chỉ đọc và phản biện. Sau sàn, thêm tests/test_restore_costs.py, scripts/restore_costs.py, nối kiểm lab trong test_pool_dispatch và mã ràng buộc MS152. Cập nhật ma trận và hướng dẫn. Không đổi runtime, schema, nguồn đóng băng, quyền thực, lịch hoặc ngân sách. Không gọi mô hình, dịch vụ hay khôi phục thật.
+2. Đối chiếu run, attempt, kỳ gốc, hold, usage và biên nhận trên mẫu tổng hợp. Gắn cùng mốc WF-22, tách trạng thái chi phí và phục hồi. So từng dòng, từ chối trùng hoặc lệch, giữ khoản chưa xác minh. Dừng nếu cần dữ liệu thật hoặc quyền mới.
+3. Đỏ rồi xanh, SQLite và PG restricted trong lab, có đối chứng độc lập trên sổ pool thử. Thêm một nhánh chỉ PG vào số bỏ qua mặc định và chạy riêng tại lab. Kiểm §5, ma trận, lưu evidence/AD-13/MS153. Giữ mức 20/24. Khi lùi, revert công cụ và liên kết sau duyệt, giữ bằng chứng và chặn phục hồi.
+
+**Kết quả MS153** · 4fcb3f00a6 · Bảy mẫu chi phí và đối chứng trên PostgreSQL. Thách thức phản biện là gỡ cả lần đã hoàn, tráo chiến dịch hoặc giá có cùng kết quả làm tròn, phát lại hóa đơn đã hoàn. Phải chặn sai lệch và không ghi lặp. Giữ WF-06 kế tiếp, phục hồi thật BLOCKED.

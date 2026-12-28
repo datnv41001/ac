@@ -2,6 +2,12 @@
 
 **Bắt đầu bằng [hướng dẫn máy mới](docs/AMC-START-ON-ANOTHER-MACHINE.md).** Đọc [AGENTS](AGENTS.md), [quy chế](docs/AMC-AUTO-DEV-INSTRUCTIONS.md), [prompt nguyên văn](docs/AMC-MASTER-PROMPT-V2.0.md) và [trọn sổ](docs/AMC-AUTO-DEV-LEDGER.md). Không cần chat cũ. Chỉ mục 0 sổ xác định việc kế tiếp. Đối chiếu nhật ký A, bằng chứng, quyền và SHA trước khi làm.
 
+## MS154 · Kiểm khi mất tiến trình điều phối · 28/12/2026
+
+Từ gốc dự án, trong môi trường đã xác minh, chạy `python -m scripts.restore_restart`. Lệnh tạo bản sao SQLite tổng hợp, ngắt điều phối ở chín điểm và khởi động tiến trình thay thế chỉ nhận đường dẫn vùng thử. Công cụ dọn tệp tạm khi kết thúc, không nhập bản sao của người dùng và không kết nối ứng dụng.
+
+Đọc `interruptions[].on_reopen` để biết trạng thái ban đầu. Mỗi `final` phải có `confirmed=3` và `applied=3`. Kết quả `drill=VERIFIED` và mã thoát 0 xác nhận diễn tập đã hoàn tất. `restore=BLOCKED` và `isolation_verified=false` luôn giữ nguyên. Khi bị chặn, lưu riêng mã thoát, SHA và JSON. Chỉ ghi lý do an toàn lên phiếu. Đọc [giới hạn và xử lý](docs/evaluation/bounded-operations/RESTORE.md#ms154). Nếu lùi công cụ mới, giữ các kiểm tra MS151–153 và toàn bộ bằng chứng.
+
 ## MS153 · Kiểm chi phí trước phục hồi · 27/12/2026
 
 Chạy `python -m scripts.restore_costs` tại gốc dự án trong môi trường đã xác minh. Bảy mẫu dựng sẵn không kết nối DB, gửi yêu cầu hoặc ghi tiền. Mã 0 chỉ báo đã in kết quả. Đọc `costs` và `restore` riêng.

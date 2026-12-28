@@ -81,3 +81,29 @@ Chạy `python -m scripts.restore_costs` tại gốc dự án. Công cụ chỉ 
 Chỉ xét các lần đã đóng. Nếu chưa gửi, giải phóng đúng khoản giữ và từ chối ghi chi. Với yêu cầu đã gửi nhưng chưa xác minh, không suy ra mức dùng bằng 0. Khi có số token hợp lệ trong mẫu, nhân đơn giá đã ghim lúc đặt trước, cộng rồi làm tròn lên một lần. Với hóa đơn, số tiền là giá trị thay thế tuyệt đối, phần ghi sổ là chênh lệch. Hóa đơn có thể vượt khoản giữ. Chỉ mã mới được điều chỉnh chi phí. Không tự giải phóng ngân sách hoặc cấp lại quyền vì hóa đơn khớp.
 
 [Thử nghiệm PostgreSQL](../../../tests/test_pool_dispatch.py) tạo tình huống riêng trong lab rồi đọc số liệu cùng một snapshot giao dịch để kiểm. Phân biệt với [bảy mẫu ngoại tuyến](../../../tests/test_restore_costs.py). Dữ liệu chi phí và mã băm tổng hợp không chứng minh nguồn độc lập, thông tin xác thực, sang tháng thật hoặc toàn bộ sổ production. Chỉ kiểm mẫu token dương và xác nhận chưa có số liệu, không thay thế kiểm hạn mức token của gateway hay mô hình ghi nhận riêng của adapter cục bộ không token. [Hợp đồng mở quyền](mailbox-b/RESTORE-AUTHORITY.md) giữ nguyên.
+
+<a id="ms154"></a>
+## MS154 · Khởi động lại điều phối từ đĩa
+
+Chạy `python -m scripts.restore_restart` ở gốc repo. Đây là diễn tập ngoại tuyến trên SQLite tạm với mẫu dựng sẵn. Lệnh tạo một lượt đối chứng liền mạch và chín lượt gián đoạn. Mỗi lượt gián đoạn có hai tiến trình điều phối kế tiếp nhau. Tiến trình giám sát còn sống để khởi chạy và so kết quả, chỉ truyền đường dẫn thư mục cho tiến trình thay thế.
+
+### Chứng cứ trong một lượt
+
+- `archive.sqlite` là bản sao SQLite của trạng thái ban đầu trước khi áp dụng các thu hồi mẫu. Công cụ sao bản này vào `target.sqlite`. Đích lưu mã băm archive, định danh lượt và mã băm dữ liệu kiểm tra. Hai lượt có cùng nghiệp vụ vẫn khác định danh.
+- `evidence.json` chứa bằng chứng thu hồi và chi phí MS151–153. `witness.sqlite` ghi mã băm, mốc và từng xác nhận, tách khỏi giao dịch cập nhật quyết định. Đối chiếu toàn bộ chuỗi, kiểm kê, số dư và trạng thái từng đối tượng. Không dùng tệp bị thiếu như mốc rỗng.
+- Hàng đợi mô phỏng có một việc chưa nhận. Công cụ thử nhận việc trong giao dịch luôn hoàn tác. Cơ chế chặn trên bảng thử phải từ chối thao tác này cả trước và sau khi áp dụng. Không có dispatcher hoặc worker thật.
+- Chỉ khi đọc lại sau lần xác nhận cuối mới báo kết quả. `PENDING` trong ca kiểm thử riêng vẫn giữ khoản chờ dù đã ghi đủ thu hồi. `MATCHED` chỉ đối chiếu tập dữ liệu đã ghim. Không tự mở quyền.
+
+### Cách đọc JSON
+
+Với bước thứ `n` từ 1 đến 3, `confirmed` là số xác nhận trong sổ riêng, `applied` là số biên nhận trên đích. Đọc `on_reopen` ngay khi tiến trình thay thế mở lại và `final` khi kết thúc. Các trường ở cấp trên cùng thuộc lượt đối chứng.
+
+| Điểm ngắt | confirmed | applied | Hành động |
+|---|---:|---:|---|
+| before · trước commit quyết định | n − 1 | n − 1 | Áp dụng bước n |
+| after · sau commit, chưa ghi xác nhận | n − 1 | n | Đối chiếu rồi chỉ ghi xác nhận còn thiếu |
+| confirmed · sau commit xác nhận | n | n | Tiếp tục sau bước n |
+
+Đích lùi, tiến quá một bước, thiếu chứng cứ, sai chiến dịch, chi phí lệch hoặc không chặn nhận việc đều phải dừng. Giữ riêng JSON, mã thoát và SHA. Không ghi biên nhận chi tiết vào phiếu khách. Khi gặp `STORAGE`, `WITNESS`, `CHECKPOINT` hoặc `PROJECTION`, giữ cách ly và đối chiếu bản gốc. Với `INPUT_CHANGED`, `ARCHIVE_CHANGED` hoặc `WRONG_TARGET`, kiểm lại cùng lượt, phạm vi và mốc. Không tự ghi đè bằng chứng để tiếp tục.
+
+Lệnh chỉ tự tạo và dọn vùng tạm, không hỗ trợ nhập DB khác. Hai sổ cùng máy chưa phát hiện được khi toàn bộ tệp cùng quay về một mốc hợp lệ trước đó. Mã băm cục bộ không xác thực tác giả. Không kiểm mất điện, mất cả máy, nguồn độc lập, quyền hạ tầng hay khôi phục PostgreSQL. `drill=VERIFIED` xác nhận chín ca, `restore=BLOCKED` giữ nguyên. [Điều kiện mở lại](mailbox-b/RESTORE-AUTHORITY.md) vẫn cần thẩm quyền riêng.
