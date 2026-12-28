@@ -144,6 +144,27 @@ class Links:
             result["state"] = "suspended"
         return result
 
+    def review(self, rfq_id):
+        """Allow the two administrators to re-enter evidence without copying contact values."""
+        result = self.status(rfq_id)
+        if "form_key" not in result:
+            return result
+        key = self.desk.keyed("request", result["form_key"])
+        for lead in self.leads.values():
+            for form in lead["forms"]:
+                if form["request_key"] != key or form["brand_id"] != self.brand:
+                    continue
+                candidate = {"lead_id": lead["id"], "lead_revision": lead["revision"], "form_id": form["form_id"]}
+                _, reason = self.eligible(rfq_id, {**candidate, "source_id": result["source_id"],
+                                                   "placement": form.get("placement", 0)})
+                result["contact_fields"] = sorted(form["match"])
+                if reason:
+                    result["blocked"] = reason
+                elif result["state"] in {"separate", "rejected", "revoked"}:
+                    result["candidate"] = candidate
+                return result
+        return result
+
     def submit(self, rfq_id, body):
         def action(at):
             self.load()
@@ -218,7 +239,7 @@ def for_lead(lead_id: Annotated[str, Query(min_length=36, max_length=36)], links
 
 @router.get("/{rfq_id}")
 def status(rfq_id: Id, links=Depends(read)):
-    return links.status(rfq_id)
+    return links.review(rfq_id)
 
 
 @router.post("/{rfq_id}/proposals", status_code=201)

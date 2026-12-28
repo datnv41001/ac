@@ -10,6 +10,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     ordered:'Đã đặt hàng',rejected:'Đã từ chối',assign:'Phân công',reassign:'Chuyển người phụ trách',confirm:'Xác nhận lịch',
     reschedule:'Đổi lịch',cancel:'Hủy',complete:'Xác nhận hoàn thành',accept:'Tiếp nhận',reject:'Từ chối',quote:'Đã gửi báo giá',
     order:'Đã nhận đơn',review_feedback:'Gửi nhận xét',refer:'Giao tư vấn',consulting:'Đang tư vấn',awaiting_assignment:'Đủ điều kiện, chờ giao Sales',consultation:'Ghi nhận tư vấn'};
+  let salesOptions=[];
   let tenant='', actor='', membership='', cid='', active='', epoch=0;
   const node=(parent,tag,text)=>{const n=document.createElement(tag); if(text!=null)n.textContent=text; parent.append(n);return n;};
   function field(form,label,type,options) {
@@ -19,7 +20,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     return el;
   }
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid)+'/business-desk';
-  function clear() {epoch++;controls.replaceChildren();cases.replaceChildren();notice.textContent='';}
+  function clear() {epoch++;salesOptions=[];controls.replaceChildren();cases.replaceChildren();notice.textContent='';}
   function scope(t,r,rows,user,manualRefresh) {
     const same=t===tenant && r===membership && user===actor && rows.some(x=>x.id===cid);
     if(!same){clear();cid='';active='';}
@@ -40,6 +41,20 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(generation+1===epoch && cases.children.length)notice.textContent=e.message;
         return;
       }
+      if(e.status===409 && (payload.kind==='sales' || payload.kind==='consultation')){
+        // Another session may have withdrawn permission while this decision was open.
+        try{
+          const fresh=await api(root()+'/'+active+'/inbox');
+          if(generation!==epoch)return;
+          const item=fresh.items.find(x=>x.entity==='leads' && x.value.id===payload.rfq_id);
+          if((!item || item.quote_blocked) && await allowRedraw(form)){
+            await load();return;
+          }
+        }catch{
+          if(generation!==epoch)return;
+          await load();return;
+        }
+      }
       notice.textContent=e.message;button.disabled=false;
     }
   }
@@ -52,7 +67,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(filter && filter.value!=='all'){
         // The draft guard cannot focus a field while its card is hidden.
         const draft=[...cases.querySelectorAll('article[hidden] form input,article[hidden] form select')]
-          .find(el=>!except?.contains(el) && (el.options ? el.selectedIndex>0 : el.value!==el.defaultValue));
+          .find(el=>!except?.contains(el) && (el.options ? el.selectedIndex>0 : el.type==='checkbox'?el.checked!==el.defaultChecked:el.value!==el.defaultValue));
         filter.value='all';
         filter.dispatchEvent(new Event('change'));
         if(!cases.contains(document.activeElement))draft?.focus();
@@ -102,6 +117,118 @@ function createCampaignRoleDesk(api,mayLeave) {
     const days=Math.floor(seconds/86400), hours=Math.floor(seconds/3600)%24, minutes=Math.floor(seconds/60)%60;
     return [days && days+' ngày',hours && hours+' giờ',minutes && minutes+' phút'].filter(Boolean).join(' ');
   }
+  function contactReview(card,value){
+    const box=node(card,'details');box.className='rfq-link';
+    const summary=node(box,'summary','Đối chiếu liên hệ');
+    const body=node(box,'div'), info=node(box,'p');info.setAttribute('role','status');
+    const generation=epoch, source=value.landing_source;
+    const path='/api/tenants/'+encodeURIComponent(tenant);
+    const url=path+'/campaigns/'+encodeURIComponent(cid)+'/rfq-links/'+encodeURIComponent(value.id);
+    const current=()=>generation===epoch && box.isConnected;
+    let busy=false;
+    function action(parent,title,handler){
+      const button=node(parent,'button',title);button.type='button';
+      button.onclick=()=>{if(!busy && current())handler();};
+    }
+    async function refresh(destination,payload){
+      if(busy || !current())return;
+      const restore=box.contains(document.activeElement);
+      busy=true;body.inert=true;
+      info.textContent=destination?'Đang ghi quyết định…':'Đang kiểm tra phiếu…';
+      try{
+        if(destination)await api(destination,'POST',payload);
+        if(!current())return;
+        const data=await api(url);
+        if(current()){info.textContent='';draw(data);}
+      }catch(e){
+        if(!current())return;
+        // A revoked role or stale decision must not leave contact inputs and stale controls active.
+        body.replaceChildren();box.dataset.state='unknown';
+        info.textContent=[401,403,404].includes(e.status)?'Không còn quyền đối chiếu phiếu này.':
+          e.status===409?'Thông tin không khớp hoặc phiếu đã đổi. Kiểm tra lại trước khi xác nhận.':
+          'Chưa xác nhận được kết quả. Kiểm tra lại phiếu trước khi thử tiếp.';
+        action(body,'Kiểm tra lại',()=>refresh());
+      }finally{
+        body.inert=false;busy=false;
+        if(restore && current() && document.activeElement===document.body)summary.focus({preventScroll:true});
+      }
+    }
+    function draw(data){
+      body.replaceChildren();box.dataset.state=data.state;
+      const state=data.state, pending=state==='pending', proposedByMe=pending && data.proposal.actor===actor;
+      const blocked=data.blocked || (pending || state==='suspended' || !data.form_key?data.reason:null);
+      const labels={separate:'Chưa liên kết',pending:'Chờ duyệt độc lập',approved:'Đã đối chiếu',
+        suspended:'Tạm dừng liên kết',rejected:'Đã từ chối liên kết',revoked:'Đã thu hồi liên kết'};
+      node(body,'strong',labels[state]+' · Phiên bản '+data.revision);
+      const reason={inactive_request:'Phiếu đã đóng.',no_quote_permission:'Không còn đồng ý nhận báo giá.',
+        revision_changed:'Phiếu hoặc hồ sơ đã thay đổi. Từ chối đề xuất cũ trước khi lập lại.',
+        placement_changed:'Biểu mẫu đã chuyển hồ sơ.',ambiguous_contact:'Liên hệ còn mâu thuẫn. Cần kiểm tra lại hồ sơ.'};
+      if(blocked)node(body,'p',reason[blocked]||'Chưa đủ căn cứ từ phiếu gốc. Giữ riêng yêu cầu.');
+      if(blocked==='no_quote_permission' && !card.dataset.quoteBlocked){
+        card.dataset.quoteBlocked='true';
+        const routing=card.querySelector(':scope > form');
+        if(routing){
+          for(const el of routing.elements)el.disabled=true;
+          node(body,'p','Đọc lại bàn giao để cập nhật các thao tác còn được phép.');
+        }
+        card.querySelector('.desk-wait')?.remove();
+        card.querySelector('.rfq-due')?.remove();
+        card.dispatchEvent(new Event('rfq-stop'));
+      }
+      if(state==='approved')node(body,'p','Hồ sơ '+data.lead_id+' · Chỉ đối chiếu nội bộ. Không cấp quyền gửi tin.');
+      if(proposedByMe)node(body,'p','Cần quản trị viên khác đối chiếu biểu mẫu gốc.');
+      const decision=kind=>({key:crypto.randomUUID(),synthetic:true,decision:kind,expected_revision:data.revision,
+        proposal_id:data.proposal_id,expected_digest:data.digest});
+      const capture=!data.contact_fields && data.form_key && !pending && !['approved','suspended'].includes(state);
+      const canReview=!blocked && (capture || data.candidate || (pending && !proposedByMe));
+      let form;
+      if(canReview){
+        node(body,'p',capture?'Chưa có biểu mẫu. Chỉ ghi dữ liệu thử đã được đồng ý cho đúng phiếu này.':
+          'Nhập lại liên hệ trên biểu mẫu gốc của phiếu này. Chỉ dùng dữ liệu thử.');
+        form=node(body,'form');form.autocomplete='off';
+        const inputs={};
+        if(capture)inputs.name=field(form,'Họ tên mẫu','text');
+        for(const key of data.contact_fields||['phone']){
+          const input=field(form,key==='phone'?'Số điện thoại':'Email',key==='phone'?'tel':'email');
+          input.autocomplete='off';inputs[key]=input;
+        }
+        if(capture){
+          inputs.name.maxLength=200;
+          const confirm=field(form,'Đã đối chiếu đồng ý nhận báo giá cho đúng phiếu thử','checkbox');
+          confirm.required=true;
+        }
+        const send=node(form,'button',capture?'Ghi biểu mẫu thử':pending?'Duyệt liên kết':'Đề xuất liên kết');
+        send.type='submit';
+        form.onsubmit=e=>{
+          e.preventDefault();
+          if(!current() || busy || !form.reportValidity())return;
+          const evidence=Object.fromEntries(Object.entries(inputs).map(([key,input])=>[key,input.value.trim()]));
+          if(capture){
+            refresh(path+'/clients/'+encodeURIComponent(source.client_id)+'/leads/forms',{
+              key:data.form_key,synthetic:true,brand_id:source.brand_id,form:'Phiếu báo giá',page:'/bao-gia',
+              received_at:value.occurred_at,need:'Yêu cầu báo giá mẫu',email:null,...evidence,
+              consents:[{purpose:'quote_request',wording:'Đã đối chiếu đồng ý nhận báo giá trên phiếu thử'}]});
+          }else if(pending)refresh(url+'/decisions',{...decision('approve'),...evidence});
+          else refresh(url+'/proposals',{key:crypto.randomUUID(),synthetic:true,expected_revision:data.revision,
+            source_id:data.source_id,rfq_revision:data.rfq_revision,...data.candidate,...evidence});
+        };
+      }
+      const controls=node(body,'div');controls.className='rfq-actions';
+      if(pending || ['approved','suspended'].includes(state)){
+        const title=pending?'Từ chối liên kết':'Thu hồi liên kết';
+        action(controls,title,()=>{
+          if(window.confirm(title+' cho riêng phiếu này?'))refresh(url+'/decisions',decision(pending?'reject':'revoke'));
+        });
+      }
+      action(controls,'Kiểm tra lại',async()=>{
+        if(!form || await mayLeave({within:form}))refresh();
+      });
+    }
+    box.ontoggle=()=>{
+      if(box.open && !busy && !body.querySelector('input'))refresh();
+    };
+  }
+
   function renderCase(x,wait) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     node(card,'h4',(x.entity==='leads'?'Yêu cầu báo giá':'Lịch dịch vụ')+' · '+value.id);
@@ -140,7 +267,15 @@ function createCampaignRoleDesk(api,mayLeave) {
           node(info,'p','Người nhận chưa có quyền trên bàn giao. Kiểm tra quyền hoặc chuyển người phụ trách.');
         }
       }
-      if(x.identity_review?.decision==='keep_separate'){
+      if(value.response_due_at && !x.quote_blocked)node(card,'p','Hạn phản hồi Sales · '+localTime(value.response_due_at)).className='rfq-due';
+      if(x.quote_blocked){
+        card.dataset.quoteBlocked='true';
+        const pause=node(card,'p','Đã dừng xử lý báo giá. Chỉ có thể từ chối hoặc hủy theo quyền.');
+        pause.className='rfq-stop';
+      }
+      if(value.landing_source && ['owner','admin'].includes(membership) && ['marketing_operator','business_owner'].includes(active)){
+        contactReview(card,value);
+      }else if(x.identity_review?.decision==='keep_separate'){
         const why={inactive_request:'Yêu cầu đã đóng.',no_quote_permission:'Chưa có quyền phản hồi báo giá.',
           unverified_identity:'Chưa xác minh người mua từ riêng phiếu này. Quản trị viên đối chiếu riêng từng yêu cầu với biểu mẫu.'};
         node(card,'p','Giữ riêng phiếu · '+why[x.identity_review.reason]);
@@ -154,12 +289,24 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     if(value.location)node(card,'p',value.location);
     if(value.confirmed_for)node(card,'p','Lịch xác nhận · '+new Date(value.confirmed_for).toLocaleString('vi-VN'));
-    const options=actions(x.entity,value);if(!options.length)return card;
+    const options=actions(x.entity,value).filter(step=>!x.quote_blocked || ['review_feedback','reject','cancel'].includes(step));
+    if(!options.length)return card;
     const form=node(card,'form'),step=field(form,'Thao tác',null,options.map(s=>[s,labels[s]])),fields=node(form,'div');
-    let extra,reason,changes;
+    let extra,reason,changes,due;
     function update() {
-      fields.replaceChildren();extra=null;reason=null;changes={};
+      fields.replaceChildren();extra=null;reason=null;changes={};due=null;
       if(['refer','assign','reassign'].includes(step.value))extra=field(fields,'Mã người nhận có quyền trong chiến dịch','text');
+      if(x.entity==='leads' && value.state!=='consulting' && ['assign','reassign'].includes(step.value)){
+        const available=salesOptions.filter(g=>g.subject!==value.assignee_id);
+        if(available.length){
+          const list=node(fields,'datalist');list.id='sales-'+crypto.randomUUID();extra.setAttribute('list',list.id);
+          for(const g of available){
+            const option=node(list,'option');option.value=g.subject;option.label=campaignPerson(g.member,g.subject,actor);
+          }
+        }
+        due=field(fields,'Hạn phản hồi Sales theo giờ máy (tùy chọn)','datetime-local');due.required=false;
+        if(value.response_due_at)node(fields,'small','Để trống để giữ hạn đã giao.');
+      }
       if(step.value==='consultation'){
         reason=field(fields,'Nội dung tư vấn','text');
         changes.quantity=field(fields,'Số lượng khách bổ sung','number');
@@ -184,6 +331,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         payload[kind==='sales'?'rfq_id':'appointment_id']=value.id;payload.step=step.value;
         if(extra) {if(extra.type==='datetime-local')payload.confirmed_for=new Date(extra.value).toISOString();else payload.assignee_id=extra.value.trim();}
         if(reason)payload[kind==='sales'?'reason':'feedback']=reason.value;
+        if(due?.value)payload.response_due_at=new Date(due.value).toISOString();
       }
       const logical=JSON.stringify(payload);
       if(logical!==previous){key=crypto.randomUUID();previous=logical;form.dataset.at=new Date().toISOString();}
@@ -217,7 +365,19 @@ function createCampaignRoleDesk(api,mayLeave) {
       return {item,wait};
     });
     rows.sort((a,b)=>(a.wait?.rank??pending.size)-(b.wait?.rank??pending.size));
-    for(const row of rows)row.card=renderCase(row.item,row.wait);
+    for(const row of rows){
+      row.card=renderCase(row.item,row.wait);
+      row.card.addEventListener('rfq-stop',()=>{
+        pending.delete(row.item.value.id);row.wait=null;
+        const label=controls.querySelector('.desk-queue strong');
+        const blocked=[...pending.values()].filter(x=>!x.recipient_has_access).length;
+        if(label)label.textContent=pending.size+' phiếu chờ Sales nhận'+(blocked?' · '+blocked+' cần kiểm tra quyền':'');
+        const filter=controls.querySelector('[data-desk-filter]');
+        if(filter && ['assigned','access'].includes(filter.value)){
+          filter.value='all';filter.dispatchEvent(new Event('change'));
+        }
+      });
+    }
     const notes=state.feedback.map(f=>({entry:f,line:node(cases,'p',f.entity_id+' · Nhận xét lần '+f.reviewed_revision+' · '+f.note)}));
     const total=rows.length;
     const overview=total?total+' hồ sơ trong phạm vi phụ trách.':'Chưa có hồ sơ được giao.';
@@ -233,7 +393,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       // Keep the live cards so changing this view never drops an unfinished form.
       const all=filter.value==='all', visible=new Set();
       for(const {item,card,wait} of rows){
-        const match=filter.value==='access' ? wait?.recipient_has_access===false : item.entity==='leads' && item.value.state===filter.value;
+        const match=filter.value==='assigned' ? !!wait : filter.value==='access' ? wait?.recipient_has_access===false : item.entity==='leads' && item.value.state===filter.value;
         card.hidden=!all && !match;
         if(match)visible.add(item.value.id);
       }
@@ -248,6 +408,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       const access=await api(path+'/access');if(generation!==epoch)return;
       const grantList=access.may_manage?await api(path+'/grants'):[];if(generation!==epoch)return;
       if(access.may_manage)manager(grantList);
+      salesOptions=grantList.filter(g=>g.role==='sales_recipient' && g.effective);
       if(!access.roles.length){notice.textContent='Tài khoản chưa được giao vai trò trong chiến dịch này.';return;}
       if(!access.roles.includes(active))active=access.roles[0];
       const chooser=field(controls,'Vai trò đang làm việc',null,access.roles.map(r=>[r,roles[r]]));chooser.value=active;

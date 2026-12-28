@@ -7,6 +7,7 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
+from . import rfq_permission
 from .campaign_operations import OP
 from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
 from .campaign_planner import campaign_store
@@ -195,7 +196,8 @@ class Desk:
         replay=next(({"digest":r.request_digest,"result":r.result} for r in rows if r.actor==self.actor and r.key==key),None)
         allowed={(x["entity"],x["value"]["id"]) for x in items}
         notes=[r.result for r in rows if r.operation==FEEDBACK and (r.result["entity"],r.result["entity_id"]) in allowed]
-        return {"items":items,"feedback":sorted(notes,key=lambda r:(r["recorded_at"],r["id"])),"replay":replay,
+        visible = {rid for kind, rid in allowed if kind == "leads" and self.role != "reviewer"}
+        return {"sources": rfq_permission.originals(rows, visible), "items":items,"feedback":sorted(notes,key=lambda r:(r["recorded_at"],r["id"])),"replay":replay,
                 "sequence":(journal[-1]["sequence"] if journal else 0)+1}
 
     def append(self,prior,op,receipt,key,fp):
@@ -245,7 +247,7 @@ def sales_queue(items, observed_at, eligible):
     access, entries = {}, []
     for item in items:
         value = item["value"]
-        if item["entity"] != "leads" or value["state"] != "assigned":
+        if item["entity"] != "leads" or value["state"] != "assigned" or item.get("quote_blocked"):
             continue
         subject = value.get("assignee_id")
         if subject not in access:
@@ -267,9 +269,14 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
     state=desk.inspect()
     result = {"campaign_id": campaign_id, "role": role, "items": state["items"], "feedback": state["feedback"]}
     if role in ROUTING or role == "sales_recipient":
+        stopped = rfq_permission.stopped(desk.store, user, campaign_id, state["sources"])
         for item in state["items"]:
             if item["entity"] == "leads":
-                item["identity_review"] = rfq_identity_review(item["value"])
+                value = item["value"]
+                item["identity_review"] = rfq_identity_review(value)
+                if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
+                    item["quote_blocked"] = True
+                    item["identity_review"]["reason"] = "no_quote_permission"
         result["sales_queue"] = sales_queue(state["items"], desk.store.now(), desk.eligible)
     return result
 
@@ -294,7 +301,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         missing()
     desk=Desk(db,user,tenant_id,campaign_id,role,write=True)
     key="desk:"+digest(canonical([campaign_id,body.request_id]))
-    fingerprint=digest(canonical([role,body.model_dump(mode="json")]))
+    payload = body.model_dump(mode="json")
+    if isinstance(body, Sales) and body.response_due_at is None:
+        payload.pop("response_due_at")  # Keep historical request fingerprints stable.
+    fingerprint=digest(canonical([role, payload]))
     state=desk.inspect(key)
     if isinstance(body,Feedback):
         entity,ident=body.entity,body.entity_id
@@ -321,6 +331,7 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         state_slice={entity:{ident:prior}}
         plan={"id":body.plan_id}
         if isinstance(body,(Sales,Consultation)):
+            rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
             _,_,value=crm.observation(body,state_slice,plan,desk.store,recipient=desk.eligible,coordinator=role in ROUTING)
         else:
             _,_,value=appointments.appointment(body,state_slice,plan,desk.store,recipient=desk.eligible)

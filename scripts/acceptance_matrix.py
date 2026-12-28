@@ -139,6 +139,8 @@ READ_LINKS = {
     "AGY-01": {
         "level": "có",
         "tests": [
+            "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_sqlite",
+            "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_postgres",
             "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_sqlite",
             "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_postgres",
             "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",

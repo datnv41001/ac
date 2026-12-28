@@ -474,6 +474,8 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     rows = entries(store, campaign_id)
     key = "sandbox:" + digest(canonical([campaign_id, body.request_id]))
     payload = body.model_dump(mode="json")
+    if isinstance(body, Sales) and body.response_due_at is None:
+        payload.pop("response_due_at")
     if isinstance(body,Schedule) and body.target is None:
         payload.pop("target",None)  # Preserve retries of document schedules written by the earlier contract.
     if isinstance(body,Schedule) and body.ad_account is None:
@@ -504,6 +506,18 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     elif isinstance(body,(Appointment,AppointmentDecision)):
         kind, ident, value = appointments.appointment(body,state,plan,store)
     elif isinstance(body, (RFQ, SessionEvent, Sales, CompleteRFQ)):
+        if isinstance(body, (Sales, CompleteRFQ)):
+            from . import rfq_permission
+            # Once routed by campaign role, only its current grantee can act for Sales.
+            # Sandbox administrators retain settlement and cancellation, not an alternate inbox.
+            if isinstance(body, Sales) and body.step in {"refer", "assign", "reassign", "accept", "reject", "quote", "order"} and any(
+                r.result.get("entity_id") == body.rfq_id and r.result.get("kind") == "sales"
+                and r.result.get("desk_role") in {"marketing_operator", "business_owner"}
+                and r.result.get("step") in {"refer", "assign", "reassign"} for r in rows
+            ):
+                conflict("Use the current campaign handoff to record this decision")
+            rfq_permission.check(store, user, campaign_id, body, state["leads"].get(body.rfq_id, {}),
+                                 rfq_permission.originals(rows, {body.rfq_id}))
         kind, ident, value = observation(body, state, plan, store)
     elif isinstance(body, Optimization):
         kind, ident, value = optimization_questions.command(body, state, plan, store) or optimize_command(body, state, store, plan)

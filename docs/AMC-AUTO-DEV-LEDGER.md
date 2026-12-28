@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS160 · 850dfe73cb · 2050 đạt, 1151 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ. Hai ca mới bỏ qua mặc định đạt khi bật PG. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS160 d0260797e05f APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS161 eac4e3a07bc2 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -230,13 +230,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS159](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms159) lưu đối chiếu RFQ và biểu mẫu.
 
-**MS160 · AD-13 · WF-02** · datnv41001/ac main ac6f8a4d6c74c4687b54696336811eff2519f22b. Theo bảng WF-02 và mục 0, Marketing cần quyền theo ảnh khi sửa, QA và xuất bản thử, tránh dùng bản đã bị rút khi cửa sổ vẫn mở. Đầu vào là manifest P1 đã duyệt và ảnh hình học AMC tự dựng. Đầu ra là Brand Kit theo tài liệu có phiên bản, hai người duyệt và mã kiểm ảnh. Chặn lưu, duyệt, tải và dựng lại sau rút, cho gỡ ảnh mà giữ nội dung. Bảo toàn bản cũ. Không dùng ảnh thật, chi phí bên ngoài, mô hình sản phẩm hay phát hành. Điều phối tích hợp. clock149 kiểm nguồn và đầu ra, qa149 thử API, ux149 thử giao diện. Đỏ trước sửa, kiểm SQLite, PG, Chromium 3 cỡ 2 màu, runtime, sàn, ma trận, gói và CI. Ca riêng PG bỏ qua mặc định nếu đạt khi bật PG. Dừng khi có xung đột quyền. Lùi bằng tắt truy cập tệp chịu quyền trước khi revert, giữ nhật ký rút. Chưa đo phí phiên. Xem evidence/AD-13/MS160.
+[Phiếu MS160](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms160) lưu quyền ảnh khi đang soạn.
 
-**MS160 rà chéo** · Sàn lần đầu báo 46 đường gọi có thể dựng ảnh khi kiểm quyền. Dựng trước hai mẫu cố định khi khởi động. Giữ giới hạn xuất và kiểm kê, chạy lại sàn.
-
-**MS160 bổ sung** · Nền MS159 sai ở kiểm nhật ký kind of event. Đặt cùng thời điểm và đổi thứ tự mã để tái hiện, kiểm thứ tự thời gian rồi mã. Giữ mọi phép thử âm. Không đổi thuật toán hoặc nhật ký thật.
-
-**MS160** · 850dfe73cb tích hợp. Giữ lịch sử quyết định, kiểm lại tệp gốc và xử lý rút quyền trong khi soạn. Sửa kiểm thứ tự cùng thời điểm trong dữ liệu thử nhật ký. Chưa có giấy phép ảnh khách, làm mới tự động hoặc phục hồi thật. Xem A–D.
+**MS161 · AD-13 · V2-W02** · Nền datnv41001/ac main 75a89ffaf020ee612990d25ede3ff3175c6d9f55. Theo mục 0, V2 §8–9 và COMPANY-V2, Marketing bàn giao đúng RFQ cho Sales. Dùng landing thử và biểu mẫu đồng ý báo giá theo biên nhận MS159. Quản trị viên đối chiếu độc lập ngay trên phiếu, điều phối đặt hạn khi giao, người nhận có quyền phản hồi kèm lý do. Không ghép theo thiết bị. Chặn nhận và báo giá sau rút đồng ý cả hộp thư và sandbox. Bảo toàn gửi lại, đổi phụ trách, cô lập khách, vai trò và nhật ký. Chỉ nâng hàm lựa chọn trong lab PG, không bảng mới. Không gửi thật, chi phí ngoài, mô hình hay dữ liệu khách. Điều phối tích hợp, clock149 rà truy cập, qa149 soạn kiểm API, ux149 thử UI. Đỏ trước sửa, SQLite, PG, Chromium 3 cỡ 2 màu, runtime, ma trận, toàn sàn, CI và gói. Ca riêng PG cho phép bỏ qua mặc định khi đạt trên PG. Dừng nếu lộ dữ liệu hoặc mất quyền. Lùi bằng dừng ghi, phục hồi mã và hàm trên bản sao, giữ dấu rút. Bằng chứng evidence/AD-13/MS161. Phí phiên chưa đo.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

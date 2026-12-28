@@ -25,7 +25,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 1. Tạo tài khoản và xác minh qua hộp thư phát triển. Với agency, thêm khách hàng. Với đội nội bộ, chọn khách hàng có sẵn. Thêm thương hiệu và nguồn thông tin đã kiểm chứng.
 2. Tạo chiến dịch có mục tiêu và brief. Chọn **Phân rã việc** để lập bảy tác vụ theo quy tắc. Xem lại biên nhận khi thử lại.
 3. Với worker đã được cấp quyền riêng, đối chiếu mã brief và lượt chạy trước khi xếp việc. QA kiểm đúng phiên bản. Bản sửa cần duyệt lại, người tạo không tự duyệt.
-4. Với RFQ tổng hợp, kiểm quyền và người nhận qua [ca kiểm thử Sales](../tests/test_rfq_desk_authority.py). Lần đọc lại phải giữ đúng phiên bản, quyết định về định danh và không sinh lệnh mới. Trạng thái nhận việc chưa xác nhận đơn hàng.
+4. Xem [V2-W02](V2-W02.md) và kiểm bản hàm PostgreSQL trước khi mở hộp thư. Với RFQ tổng hợp, kiểm quyền và người nhận qua [ca kiểm thử Sales](../tests/test_rfq_desk_authority.py). Lần đọc lại phải giữ đúng phiên bản, quyết định về định danh và không sinh lệnh mới. Trạng thái nhận việc chưa xác nhận đơn hàng.
 
 ## CI
 

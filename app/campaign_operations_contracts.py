@@ -181,6 +181,7 @@ class Sales(Observation):
     assignee_id: Id | None = None
     amount_vnd: Money | None = None
     reason: Note | None = None
+    response_due_at: Moment | None = None
 
 
 class Consultation(Observation):

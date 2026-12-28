@@ -228,3 +228,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 | P11 → P12 | Xác nhận phục hồi quyền và dữ liệu, CI, giấy phép, hỗ trợ và chi phí. Pilot với người có thẩm quyền đo số việc được nhận, thời gian, số lần làm lại, từ chối có lý do và chi phí. Giữ production và thương mại ở NO-GO. |
 
 **MS147.** Đã cập nhật quy chế trong repo theo yêu cầu chủ dự án. Đọc [quyền và khóa](AMC-AUTO-DEV-INSTRUCTIONS.md) trước khi giao việc. Chưa suy ra quyền remote, quyền chạy CI, ngân sách hoặc lịch từ việc chuyển quy chế.
+
+## MS161 · Quyền phản hồi theo từng phiếu
+
+[V2-W02](V2-W02.md) thử hai phiếu từ cùng khách truy cập giả lập, đổi người phụ trách, đặt hạn, từ chối và nhận lại biên nhận. Việc rút đồng ý báo giá có hiệu lực cho phiếu tương ứng, kể cả sau chuyển hồ sơ. V2-W03 cần kiểm nhu cầu còn thiếu, căn cứ tư vấn và xử lý khi nguồn mất hiệu lực. Lịch SLA, xác minh danh tính thật và tích hợp CRM vẫn mở.

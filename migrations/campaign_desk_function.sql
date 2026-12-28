@@ -3,7 +3,7 @@ LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog AS $$
 DECLARE
  q jsonb := doc::jsonb; t text:=q->>'tenant_id'; c text:=q->>'client_id'; b text:=q->>'brand_id'; cid text:=q->>'campaign_id';
  u text:=current_setting('amc.user_id',true); r text:=q->>'role'; subject text:=q->>'subject'; op text:=q->>'mode';
- items jsonb; notes jsonb; replay jsonb; v jsonb; prior jsonb; seq integer; eligible boolean; allowed boolean; event jsonb;
+ sources jsonb; items jsonb; notes jsonb; replay jsonb; v jsonb; prior jsonb; seq integer; eligible boolean; allowed boolean; event jsonb;
 BEGIN
  IF amc_acl.valid_knowledge_append('campaign_role_desk',doc,proof) IS NOT TRUE
  OR amc_acl.knowledge_read(t,'internal') IS NOT TRUE OR q->>'actor' IS DISTINCT FROM u
@@ -55,7 +55,17 @@ BEGIN
    WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_desk_feedback' AND k.result->>'campaign_id'=cid
    AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'=k.result->>'entity'
               AND x->'value'->>'id'=k.result->>'entity_id');
-   RETURN jsonb_build_object('items',items,'feedback',notes,'sequence',seq,'replay',replay);
+   -- Internal lookup for quote permission, limited to RFQs already visible to this actor.
+   -- Do not join or expose lead/contact records to the campaign role.
+   IF r IN ('marketing_operator','business_owner','sales_recipient') THEN
+     SELECT jsonb_object_agg(k.result->>'entity_id',k.id) INTO sources FROM public.knowledge_commands k
+     WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
+       AND k.operation='campaign_sandbox_v2' AND k.result->>'campaign_id'=cid AND k.result->>'kind'='rfq'
+       AND k.result->>'origin'='landing' AND k.result->'value'->>'revision'='1'
+       AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads'
+                  AND x->'value'->>'id'=k.result->>'entity_id');
+   END IF;
+   RETURN jsonb_build_object('items',items,'feedback',notes,'sequence',seq,'replay',replay,'sources',coalesce(sources,'{}'::jsonb));
  END IF;
  v=q->'row'; event=v->'result';
  SELECT x->'value' INTO prior FROM jsonb_array_elements(items) x
@@ -83,4 +93,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/2';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/3';

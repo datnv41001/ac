@@ -19,7 +19,7 @@ from test_studio_postgres import agency_draft
 pool, workforce = pool_fixture, workforce_fixture
 
 
-def two_inquiries(api, owner, reviewer, buyer, base, plan, doc, request):
+def make_inquiries(api, owner, reviewer, plan, doc, request):
     assert owner["id"] != reviewer["id"]
     production = doc + "/studio/production"
     package = accepted(api.post(production, headers=owner["headers"],
@@ -50,6 +50,11 @@ def two_inquiries(api, owner, reviewer, buyer, base, plan, doc, request):
     assert first["entity_id"] != second["entity_id"] and first["id"] != second["id"]
     assert first["value"]["session_id"] != second["value"]["session_id"]
     assert first["value"]["landing_source"] == second["value"]["landing_source"]
+    return first, second
+
+
+def two_inquiries(api, owner, reviewer, buyer, base, plan, doc, request):
+    first, second = make_inquiries(api, owner, reviewer, plan, doc, request)
     walk(api, owner, reviewer, buyer, base, plan, first, second)
     return first["id"], second["id"]
 
@@ -204,6 +209,11 @@ def walk(api, owner, reviewer, buyer, base, plan, first, second):
     assert get(one)["reason"] == "no_quote_permission" and link_ids() == [second["entity_id"]]
     assert accepted(post(finish, reviewer, **decision)) == approved
     assert get(one)["state"] == "suspended"
+    # No campaign assignment exists yet. The consent gate must also protect pure sandbox routing.
+    assert api.post(campaign + "/sandbox/commands", headers=owner["headers"], json={
+        "kind": "sales", "step": "assign", "plan_id": plan["id"], "rfq_id": first["entity_id"],
+        "assignee_id": owner["id"], "expected_revision": 1, "request_id": uuid4().hex,
+        "occurred_at": datetime.now(timezone.utc).isoformat()}).status_code == 409
     accepted(post(finish, owner, **decide(approved, "revoke")))
     assert post(start, owner, **propose(first, a)).status_code == 409
 
@@ -235,8 +245,11 @@ def walk(api, owner, reviewer, buyer, base, plan, first, second):
     for bad in (dict(lead_id=other_form["lead_id"]), dict(form_id=other_form["form_id"])):
         assert post(start, owner, **propose(first, a, **bad)).status_code == 404
     assert api.get(links + "?lead_id=" + other_form["lead_id"], headers=owner["headers"]).status_code == 404
-    assert get(inbox, viewer)["items"] == saved
-
+    for old, now in zip(saved, get(inbox, viewer)["items"], strict=True):
+        expected = old
+        if old["value"]["id"] == first["entity_id"]:
+            expected = {**old, "quote_blocked": True, "identity_review": {"decision": "keep_separate", "reason": "no_quote_permission"}}
+        assert now == expected
 
     # A real routing change supersedes an unreviewed proposal. A cancellation stops even an approved link.
     next_admin = reader(api, owner, "admin")

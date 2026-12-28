@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS161 · V2-W02 ngày 28/12/2026.** [Bàn giao RFQ](V2-W02.md) có giao diện đối chiếu hai người, hạn tùy chọn, kiểm tra người nhận và xử lý khi rút đồng ý báo giá. Kết quả lab riêng cho quy trình này. Catalog V2 vẫn là đặc tả.
+
 **MS160 · WF-02 ngày 28/12/2026.** [Quyền ảnh mẫu](WF-02.md) kiểm theo tài liệu khi biên tập, duyệt và tải tệp. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) đủ liên kết cho 24 quy trình trong lab. Sáu quy trình V2 còn tiêu chí riêng. Chưa nghiệm thu vận hành thật.
 
 **MS159 · WF-01 ngày 28/12/2026.** Đã kiểm hai RFQ landing khác mã về cùng một lead qua [đối chiếu nội bộ](WF-01.md) trên SQLite và PostgreSQL. Mỗi liên kết có thể ngừng riêng. Đổi giá cần ký lại. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) còn WF-02 một phần. Các mốc bên dưới ghi nhận theo ngày.

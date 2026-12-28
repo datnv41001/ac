@@ -108,6 +108,12 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         conflict("The campaign coordinator must record withdrawal before Sales assignment")
     if not can_route and row["assignee_id"] != store.actor:
         conflict("Sales decisions require the assigned staff member or a campaign approver")
+    if cmd.response_due_at is not None:
+        if cmd.step not in {"assign", "reassign"} or row["state"] == "consulting":
+            conflict("Only a commercial Sales assignment sets the response deadline")
+        if cmd.response_due_at <= aware(store.now()):
+            conflict("Choose a future response deadline")
+        row["response_due_at"] = stamp(cmd.response_due_at)
     if cmd.step in ("refer","assign","reassign"):
         if (cmd.step=="refer" or row["state"]=="consulting") and (not recipient or row["contact_purpose"]!="quote_request"):
             conflict("Route a consented consultation through the campaign desk")

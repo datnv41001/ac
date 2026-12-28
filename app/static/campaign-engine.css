@@ -45,3 +45,21 @@
   #campaign-role-desk .desk-queue { grid-template-columns:minmax(0,1fr); }
   #campaign-role-desk .desk-queue button { grid-area:auto; margin-top:.35rem; }
 }
+
+#campaign-role-desk .rfq-link {
+  margin:.85rem 0; border:1px solid var(--accent); border-radius:10px;
+  background:var(--layer); color:var(--ink); overflow-wrap:anywhere; min-width:0;
+}
+#campaign-role-desk .rfq-link summary { padding:.8rem 1rem; cursor:pointer; font-weight:650; }
+#campaign-role-desk .rfq-link > div { padding:.2rem 1rem 1rem; min-width:0; }
+#campaign-role-desk .rfq-link form { display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; }
+#campaign-role-desk .rfq-link .rfq-actions { display:flex; flex-wrap:wrap; gap:.5rem; margin-top:.7rem; }
+#campaign-role-desk .rfq-link [role=status]:empty { display:none; }
+#campaign-role-desk .rfq-link [role=status], #campaign-role-desk .rfq-stop {
+  padding:.7rem; color:var(--warn); background:var(--warn-bg); border-radius:6px;
+}
+#campaign-role-desk .rfq-link[data-state=suspended] { border-color:var(--warn); }
+#campaign-role-desk .rfq-link button { min-height:44px; white-space:normal; }
+@media (max-width:630px){
+  #campaign-role-desk .rfq-link button { width:100%; }
+}

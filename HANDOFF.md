@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS161 · Bàn giao RFQ và xác nhận tiếp nhận · 28/12/2026
+
+Xem [V2-W02](docs/V2-W02.md). Khi nâng cấp lab, chạy publisher được duyệt trước khi mở ứng dụng để cập nhật hàm PostgreSQL `campaign-role-desk/3`. Kiểm trạng thái mới sau khi rút đồng ý hoặc đổi người, không dựa vào biên nhận cũ. Chọn việc tiếp theo theo mục 0 của sổ.
+
 ## MS160 · Quyền ảnh Brand Kit · 28/12/2026
 
 Xem [WF-02](docs/WF-02.md) và `tests/test_brand_kit.py`. Khi quyền thay đổi, giữ phần chữ, gỡ ảnh cũ và duyệt lại. 24/24 quy trình V1 có liên kết đầu ra và kiểm tra kế tiếp trong lab. Tiếp quản theo mục 0 của sổ, tách riêng [bàn giao Sales V2-W02](docs/COMPANY-V2.md).
