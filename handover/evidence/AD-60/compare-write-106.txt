@@ -1,2 +1,0 @@
-lines: provisional 38, real 38
-differing lines: 0

@@ -1,3 +1,0 @@
-> migrations/apply.py --publish-registry catalog/video-storyboard-v1.json
-> migrations/apply.py --publish-registry catalog/video-storyboard-v2.json
-Migrations and releases are current.

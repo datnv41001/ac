@@ -1,1 +1,0 @@
-Keep the lock age of the lab tool from reading below zero on a fresh lock

@@ -20,3 +20,8 @@ htmlcov/
 .worker-secrets/
 
 .dev-mailbox/
+
+# Historical machine snapshot and locally packaged server builds
+/handover/
+/amc-server-*.zip
+/dist/

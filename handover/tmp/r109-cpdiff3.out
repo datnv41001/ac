@@ -1,2 +1,0 @@
-header: ['0x1ea7', '0xfd'] | typed: ['0x1ea7', '0xfd']
-common prefix equal; lengths 52 52 | header startswith typed: True

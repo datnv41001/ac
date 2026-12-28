@@ -1,2 +1,0 @@
-seed 10: 1 of 70 checks RED: the journal: the row of run 132 on top (5 cells), then run 131, no
-RED seed 10: 1 of 70 checks went red

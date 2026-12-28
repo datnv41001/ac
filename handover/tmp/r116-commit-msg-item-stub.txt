@@ -1,3 +1,0 @@
-AD-59 part one (stub of the rehearsal): assumed prices, invoices with lines, tax rates as tenant data
-
-Stub of the rehearsal.

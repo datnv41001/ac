@@ -1,1 +1,0 @@
-{"file": "app/knowledge_store.py", "after": "def get(self, table, key):", "old": "obj = self.db.scalar(self.query(table).where(table.id == key))", "new": "obj = self.db.get(table, key)"}

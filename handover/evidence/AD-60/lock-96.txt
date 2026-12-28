@@ -1,3 +1,0 @@
-item=AD-60
-started=2026-12-14T16:22:46
-token=<masked>

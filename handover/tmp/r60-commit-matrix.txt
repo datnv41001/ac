@@ -1,1 +1,0 @@
-Record run 60 in the negative test matrix: row 7 on the registry-bound path and the reverse direction of row 2

@@ -1,1 +1,0 @@
-line 5 | RUNNING | heading: Trạng thái lịch: ĐANG CHẠY.
