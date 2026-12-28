@@ -53,7 +53,7 @@ jobs:
             tests/test_campaign_brief_pair.py::test_same_title_swapped_manifest_cannot_credit_a_sibling \
             'tests/test_lead_desk.py::test_a_replay_gives_the_same_answer_and_a_stale_lead_is_refused[sqlite]'
 
-      - name: Verify RFQ, company catalog, campaign routing and dashboard on PostgreSQL
+      - name: Verify RFQ, catalog, WF-11 review, campaign routing and dashboard on PostgreSQL
         shell: bash
         run: |
           set -euo pipefail
@@ -77,7 +77,8 @@ jobs:
           export DATABASE_URL="postgresql+psycopg://amc_runtime:$AMC_RUNTIME_PASSWORD@127.0.0.1:$port/amc_test_ci"
           export AMC_TEST_PG=1 PYTHONPATH=.
           python migrations/apply.py
-          python -m pytest -q -rs tests/test_rfq_desk_authority.py tests/test_campaign_brief_pair.py tests/test_company_catalog.py
+          python -m pytest -q -rs tests/test_rfq_desk_authority.py tests/test_campaign_brief_pair.py tests/test_company_catalog.py \
+            'tests/test_page_proposals.py::test_url_bound_correction_needs_independent_review_of_the_same_page[postgres]'
           python - <<'PY'
           import os, sys
           sys.path.insert(0, "tests")

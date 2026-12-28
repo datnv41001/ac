@@ -19,6 +19,7 @@ from .catalog_identity import master_subject
 from .knowledge_authority import invalid
 from .knowledge_contracts import Input
 from .knowledge_models import KnowledgeRevision as Row
+from .page_urls import PageURLs
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/catalog", tags=["marketing catalog"])
 FIELDS = ("name", "price", "currency", "unit", "availability")
@@ -46,6 +47,7 @@ STATES = {"instock": "available", "limitedavailability": "available", "onlineonl
 class PageCheck(Input):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=False)
     html: Annotated[str, Field(min_length=1, max_length=600_000)]
+    page_url: Annotated[str, Field(min_length=1, max_length=2048)] | None = None
 
 
 def clean(value):
@@ -76,7 +78,8 @@ class Element:
 class Page(HTMLParser):
     """The text a visitor sees, chunk by chunk, with the element that holds it, and the raw JSON-LD blocks."""
 
-    def __init__(self, html):
+    def __init__(self, html, urls=None):
+        self.urls = urls
         super().__init__()
         self.chunks, self.blocks = [], []
         self.elements = [Element(None, "", {}, 0)]
@@ -95,11 +98,21 @@ class Page(HTMLParser):
     def handle_starttag(self, tag, attrs):
         while self.current.tag and self.current.tag in CLOSES.get(tag, "").split():
             self.leave()
+        if self.urls and tag == "base":
+            for name, value in attrs:
+                if name == "href":
+                    self.urls.set_base(value)
         if tag in VOID:
             return
+        if self.urls and tag == "a":
+            names = [name for name, _ in attrs]
+            if any(names.count(key) > 1 for key in ("href", "data-sku", "style")):
+                invalid("A product link must have unambiguous attributes")
         attrs = dict(attrs)
         self.current = Element(self.current, tag, attrs, len(self.chunks))
         self.elements.append(self.current)
+        if self.urls and tag == "a" and not self.current.hidden and "href" in attrs:
+            self.urls.links.append((self.current, attrs["href"]))
         if self.current.depth > 250:
             invalid("The page is nested too deeply to compare")
         self.linked = tag == "script" and (attrs.get("type") or "").strip().lower().startswith("application/ld+json")
@@ -124,7 +137,7 @@ class Page(HTMLParser):
         return clean(" ".join(chunk[:300] for chunk, _ in self.chunks[element.first:element.last]))
 
 
-def structured(blocks, moment):
+def structured(blocks, moment, urls=None):
     """Facts and relations per SKU of the JSON-LD blocks at a given moment, and what cannot be compared at all."""
     facts, relations, problems, nodes, ids, alias = {}, defaultdict(set), [], [], {}, {}
     stack, steps = [], 0
@@ -178,10 +191,14 @@ def structured(blocks, moment):
             continue
         fact_of(sku)["named"] |= bool(clean(node.get("sku")))
         fact_of(sku)["names"] |= set(map(clean, many(node.get("name")))) - {""}
+        if urls:
+            urls.declare(sku, node, many)
         offers = full(node.get("offers"))
         for offer, around in [(o, []) for o in offers] + [(inner, [o]) for o in offers for inner in full(o.get("offers"))]:
             own = clean(offer.get("sku")) or sku  # many shops give each offer the SKU of a variant
             fact = fact_of(own)
+            if urls:
+                urls.declare(own, offer, many)
             if own != sku:
                 fact["named"] = True
                 fact["names"] |= {clean(offer.get("name"))} - {""}
@@ -194,12 +211,21 @@ def structured(blocks, moment):
             for source in [offer, *full(offer.get("priceSpecification"))]:
                 whole = source is offer
                 terms = price_terms.read(source, around if whole else [*around, offer], moment, many, whole)
-                basis = next(iter(full(source.get("referenceQuantity"))), {})
-                size = clean(basis.get("value")) or "1"
-                unit = measure(size if re.fullmatch(r"\d{1,9}(\.\d{1,6})?", size) else "1", clean(basis.get("unitCode")) or clean(basis.get("unitText")))
+                bases = full(source.get("referenceQuantity"))
+                basis = bases[0] if bases else {}
+                size = clean(basis.get("value", "1"))
+                word = clean(basis.get("unitCode")) or clean(basis.get("unitText"))
+                raw_basis = source.get("referenceQuantity")
+                single = len(bases) == 1 and (not isinstance(raw_basis, list) or len(raw_basis) == 1)
+                valid = ("referenceQuantity" not in source or single and word) and re.fullmatch(r"[0-9]{1,9}(\.[0-9]{1,6})?", size) and Decimal(size) > 0
+                unit = measure(size, word) if valid else ""
                 for raw in (raw for name in ("price", "lowPrice", "highPrice") for raw in many(source.get(name))):
                     many([*terms.dates])  # every price repeats the dates of its offer in the answer
-                    if re.fullmatch(r"[0-9]{1,15}(\.[0-9]{1,8})?", clean(raw)) and not re.fullmatch(r"[1-9][0-9]{0,2}\.[0-9]{3}", clean(raw)):
+                    if not valid:
+                        if terms.kind != "ignored":
+                            offered.append((terms, None))
+                            fact["unreadable"].add("referenceQuantity: " + (size if len(bases) == 1 and size else "?"))
+                    elif re.fullmatch(r"[0-9]{1,15}(\.[0-9]{1,8})?", clean(raw)) and not re.fullmatch(r"[1-9][0-9]{0,2}\.[0-9]{3}", clean(raw)):
                         offered.append((terms, (number(clean(raw)), (clean(source.get("priceCurrency")) or clean(offer.get("priceCurrency"))).upper(), unit)))
                     elif terms.kind != "ignored":
                         offered.append((terms, None))
@@ -268,7 +294,7 @@ def visible(page, texts, elements, sku):
     return {"names": names - {""}, "headed": bool(heads), "prices": prices, "stock": {STOCK[w.casefold()] for w in STOCKED.findall(text)}}
 
 
-def compare(sku, seen, fact):
+def compare(sku, seen, fact, *, infer_dollars=True):
     """One row per field: the values of both sides, and a mismatch unless both sides say the same."""
     shown, declared = {}, {}
     folded = {name.casefold() for name in seen["names"]}
@@ -276,7 +302,8 @@ def compare(sku, seen, fact):
     shown["name"] = matched or (sorted(seen["names"], key=lambda name: (len(name), name))[:1] if seen["headed"] else [])
     declared["name"] = fact["names"]
     shown["availability"], declared["availability"] = seen["stock"], fact["stock"]
-    dollars = [p for p in fact["prices"] if p[1] in DOLLARS]
+    # A URL-bound check must not infer currency from the very Offer being corrected.
+    dollars = [p for p in fact["prices"] if p[1] in DOLLARS] if infer_dollars else []
     prices = {(amount, name, unit) for amount, currency, unit in price_terms.apart(seen["prices"], fact["prices"], fact["beside"], DOLLARS)
               for name in currency == "$" and ({p[1] for p in dollars if p[0] == amount} or {p[1] for p in dollars}) or {currency}}
     shown["price"], declared["price"] = ({p[0] for p in side} for side in (prices, fact["prices"]))
@@ -287,6 +314,12 @@ def compare(sku, seen, fact):
                  if prices and fact["prices"] else set() for side in (prices, fact["prices"])]
         swapped = pairs[0] != pairs[1] and {v for _, v in pairs[0]} == {v for _, v in pairs[1]}
         shown[field], declared[field] = ({f"{v} ({amount})" if swapped else v for amount, v in side} for side in pairs)
+    # Equal amounts in several currencies can exchange units without changing either set above.
+    # A bare Offer.price may also repeat the richer UnitPriceSpecification for the same price.
+    if all(shown[k] == declared[k] for k in ("price", "currency", "unit")):
+        groups = [{(a, c, u) for a, c, u in side if u} for side in (prices, fact["prices"])]
+        if groups[0] != groups[1]:
+            shown["unit"], declared["unit"] = ({f"{u} ({a} {c})" for a, c, u in side} for side in groups)
     shown, declared = ({f: sorted(side[f], key=Decimal if f == "price" else None) for f in FIELDS} for side in (shown, declared))
     problems = [row(sku, "price", "unreadable", [], sorted(fact["unreadable"]))] if fact["unreadable"] else []
     for field in FIELDS:
@@ -296,12 +329,14 @@ def compare(sku, seen, fact):
     return shown, declared, problems
 
 
-def masters(s, skus):
+def masters(s, skus, pins=None, at=None):
     """The kind of each SKU in its newest approved catalog revision and, for a variant, the code of its product."""
     subjects, found = {master_subject("product", sku): sku for sku in skus if re.fullmatch(r"[A-Z0-9][A-Z0-9._-]{0,39}", sku)}, {}
     for entry in s.db.scalars(s.query(Row).where(Row.subject.in_(subjects)).order_by(Row.revision.desc())).all():
-        if subjects[entry.subject] not in found and s.summary(entry)["state"] == "approved":
+        if subjects[entry.subject] not in found and s.summary(entry, at)["state"] == "approved":
             product = s.db.scalar(s.query(Row).where(Row.id == entry.data["product"])) if entry.kind == "variant" else None
+            if pins is not None:
+                pins[subjects[entry.subject]] = s.summary(entry, at) | {"product": product.id if product else None}
             found[subjects[entry.subject]] = {"kind": entry.kind, "of": product.data.get("catalog_code") if product else None}
     return found
 
@@ -326,9 +361,14 @@ def related(sku, pairs, master, facts):
 
 @router.post("/page-check")
 def page_check(body: PageCheck, s=Depends(reader)):
-    page = Page(body.html)
-    moment = s.now()
-    facts, relations, mismatches = structured(page.blocks, moment)
+    return compare_page(body, s, s.now())
+
+
+def compare_page(body, s, moment, *, pins=None, revise=None):
+    urls = PageURLs(body.page_url) if body.page_url is not None else None
+    page = Page(body.html, urls)
+    blocks = revise(page.blocks) if revise else page.blocks
+    facts, relations, mismatches = structured(blocks, moment, urls)
     # A registered SKU shown on the page counts even when the structured data forgets it.
     codes = {c for chunk, _ in page.chunks for c in re.findall(r"(?<![\w.-])[A-Z0-9](?:[A-Z0-9._-]{0,38}[A-Z0-9_])?(?![\w-]|\.\w)", chunk)}
     subjects = s.db.scalars(s.query(Row).with_only_columns(Row.subject).where(Row.subject.like("cm-sku-%")).distinct())
@@ -336,7 +376,7 @@ def page_check(body: PageCheck, s=Depends(reader)):
     known = named | {subject.removeprefix("cm-sku-") for subject in subjects} & codes
     if len(known) > 200:
         invalid("Compare at most 200 SKUs at a time")
-    catalog = masters(s, known)
+    catalog = masters(s, known, pins, moment)
     known = named | set(catalog)
     parents = {sku: {p for _, p in relations.get(sku, ())} | {catalog.get(sku, {}).get("of")} - {None} for sku in known}
     owners, shown = territories(page, known, parents)
@@ -361,7 +401,7 @@ def page_check(body: PageCheck, s=Depends(reader)):
         mismatches += remarks(sku, "mismatches")
         advice += remarks(sku, "advice")
         if sku in shown or len(known) == 1 or not fact["named"] and sku in elements:
-            item["page"], item["structured_data"], problems = compare(sku, visible(page, texts[sku], elements[sku], sku), fact)
+            item["page"], item["structured_data"], problems = compare(sku, visible(page, texts[sku], elements[sku], sku), fact, infer_dollars=urls is None)
             item["compared"] = ["sku"] * (sku in shown) + [f for f in FIELDS if item["page"][f] and item["structured_data"][f]]
             mismatches += problems
         if sku not in shown and (fact["named"] or any(fact.values()) and not item["compared"]):
@@ -370,7 +410,9 @@ def page_check(body: PageCheck, s=Depends(reader)):
         mismatches += rows
         for kind, parent in sorted(relations.get(sku, ())):
             families[parent]["unresolved" if (kind, parent) in problems else kind + "s"].append(sku)
-    return {"page_sha256": hashlib.sha256(body.html.encode()).hexdigest(), "products": products, "mismatches": mismatches,
+    page_sha256 = hashlib.sha256(body.html.encode()).hexdigest()
+    evidence = urls.report(products, mismatches, advice, row, page_sha256, page.chunks) if urls else {}
+    return {**evidence, "page_sha256": page_sha256, "products": products, "mismatches": mismatches,
             "advice": advice, "price_dates": price_terms.DATE_RULE,
             "verdict": "mismatch" if mismatches else "match" if any(item["compared"] for item in products) else "nothing_to_compare",
             "families": [{"sku": sku, **families[sku]} for sku in sorted(families)]}

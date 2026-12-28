@@ -305,3 +305,45 @@ def test_only_staff_of_the_brand_read_the_check(api, shop):
     crossed = root.replace(client_id, other.split("/clients/")[1].split("/")[0])
     assert check(api, (owner, crossed), html).status_code == 404
     assert check(api, (owner, root.replace(root.split("/brands/")[1].split("/")[0], str(uuid4()))), html).status_code == 404
+
+
+def unit_price(amount, currency, code, quantity=1, **terms):
+    return {"@type": "UnitPriceSpecification", "price": amount, "priceCurrency": currency,
+            "referenceQuantity": {"@type": "QuantitativeValue", "value": quantity, "unitCode": code}, **terms}
+
+
+def mirror_prices(api, shop, shown, *specs):
+    data = {"@type": "Product", "sku": "MIRROR", "name": "Gương tròn",
+            "offers": {"@type": "Offer", "priceSpecification": list(specs)}}
+    return accepted(check(api, shop, page(data, body="<h1>Gương tròn</h1><p>MIRROR</p>" + shown)))
+
+
+def test_equal_amounts_keep_their_currency_and_unit_together(api, shop):
+    shown = "<p>10 USD / hộp</p><p>10 EUR / kg</p>"
+    usd, eur = unit_price(10, "USD", "BX"), unit_price("10.00", "EUR", "KGM")
+    # Specification order is immaterial. Former and member offers do not replace the two selling prices.
+    extras = (unit_price(14, "EUR", "KGM", priceType="RegularPrice"),
+              unit_price(8, "USD", "BX", validForMemberTier={"@type": "MemberProgramTier", "name": "Gold"}))
+    annotated = shown + "<p>Giá niêm yết 14 EUR / kg</p><p>Thành viên 8 USD / hộp</p>"
+    good = mirror_prices(api, shop, annotated, eur, *extras, usd)
+    assert (good["verdict"], found(good)) == ("match", [])
+    item, = good["products"]
+    assert item["page"]["price"] == item["structured_data"]["price"] == ["10"]
+    assert item["reference_prices"] == [{"type": "RegularPrice", "amount": "14", "currency": "EUR"}]
+    assert item["member_prices"] == [{"type": "member", "amount": "8", "currency": "USD"}]
+    # The sets of amounts, currencies and units are identical. Only the pairing changed.
+    swapped = mirror_prices(api, shop, annotated, unit_price(10, "EUR", "BX"), *extras, unit_price(10, "USD", "KGM"))
+    assert swapped["verdict"] == "mismatch"
+    mismatch, = found(swapped)
+    assert mismatch[:3] == ("MIRROR", "unit", "differs")
+    assert mismatch[3] and mismatch[4] and mismatch[3] != mismatch[4]
+
+
+@pytest.mark.parametrize("quantity", ["invalid", 0])
+def test_invalid_reference_quantity_cannot_be_read_as_one(api, shop, quantity):
+    shown = "<p>10 USD / hộp</p>"
+    good = mirror_prices(api, shop, shown, unit_price(10, "USD", "BX"))
+    assert (good["verdict"], found(good)) == ("match", [])
+    bad = mirror_prices(api, shop, shown, unit_price(10, "USD", "BX", quantity))
+    assert bad["verdict"] == "mismatch"
+    assert any(row[:3] == ("MIRROR", "price", "unreadable") for row in found(bad))

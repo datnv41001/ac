@@ -105,10 +105,14 @@ READ_LINKS = {
         "community_desk::permitted_comments_are_classified_and_a_complaint_gets_an_owner_who_accepts_it",
         "", "Người viết nháp, không phải mô hình; bản đã duyệt do người tự đăng, hệ thống không gửi."),
     "WF-11": link(
-        "", "page_structured_data::a_matching_page_is_compared_per_sku_with_variants_apart_from_components "
+        "page_proposals::url_bound_correction_needs_independent_review_of_the_same_page "
+        "page_proposals::review_can_fix_a_unit_but_cannot_change_visible_content",
+        "page_proposals::variant_urls_are_compared_to_visible_links_and_never_fetched "
+        "page_proposals::an_expired_price_or_withdrawn_master_blocks_approval "
+        "page_structured_data::equal_amounts_keep_their_currency_and_unit_together "
+        "page_structured_data::a_matching_page_is_compared_per_sku_with_variants_apart_from_components "
         "page_structured_data::every_mismatch_is_listed_with_both_values page_structured_data::a_component_is_never_taken_for_a_variant_nor_the_reverse",
-        "Có danh sách chỗ lệch của trang; chưa có đề xuất sửa gắn URL đi qua duyệt.",
-        "Tự đọc website và ghi vào CMS."),
+        "", "Đọc website thật, xác minh nguồn giá bán, xử lý bảng giá phức tạp và ghi vào CMS."),
     "WF-12": link(
         "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked "
         "ad_accounts::work_booked_before_the_list_never_runs_silently_and_the_preview_shows_the_account",

@@ -351,8 +351,12 @@ READ_LINKS = {
             "tests/test_page_structured_data.py::test_units_and_currencies_belong_to_their_price",
             "tests/test_page_structured_data.py::test_only_an_approved_master_decides_and_a_restricted_one_stays_unknown",
             "tests/test_page_structured_data.py::test_only_staff_of_the_brand_read_the_check",
+            "tests/test_page_structured_data.py::test_equal_amounts_keep_their_currency_and_unit_together",
+            "tests/test_page_proposals.py::test_variant_urls_are_compared_to_visible_links_and_never_fetched",
+            "tests/test_page_proposals.py::test_url_bound_correction_needs_independent_review_of_the_same_page",
+            "tests/test_page_proposals.py::test_an_expired_price_or_withdrawn_master_blocks_approval",
         ],
-        "reason": "Đọc lại ở lượt 143: Phép thử đi qua API: tạo và duyệt sản phẩm, biến thể trong catalog, gửi HTML của trang rồi đọc kết quả theo từng SKU. Trang khớp cho kết quả «match»; 13 thay đổi gài vào JSON-LD (tên, giá, tiền tệ, đơn vị, tình trạng hàng, thiếu SKU, sai SKU, giá viết sai dạng) đều được liệt kê kèm giá trị hai bên. Hai khối JSON-LD tự mâu thuẫn, hai giá bị tráo đơn vị hoặc tiền tệ, và trang không có gì để so đều không được coi là khớp. Biến thể và thành phần nằm ở hai danh sách: một SKU vừa là biến thể của sản phẩm vừa là thành phần của bộ khác vẫn đúng ở cả hai nơi; khai nhầm loại bị chỉ rõ theo catalog đã duyệt, bản nháp chưa có hiệu lực. nhánh PostgreSQL chờ người điều phối chạy. Nhánh PostgreSQL chạy đạt trên lab ở lượt 143.",
+        "reason": "MS158 kiểm thêm liên kết hiển thị, tiền tệ và đơn vị cùng giá, duyệt đề xuất sửa theo URL và chặn nguồn hết hiệu lực. Lượt 143 tạo và duyệt sản phẩm, biến thể trong catalog, gửi HTML của trang rồi đọc kết quả theo từng SKU. Trang khớp cho kết quả «match»; 13 thay đổi gài vào JSON-LD (tên, giá, tiền tệ, đơn vị, tình trạng hàng, thiếu SKU, sai SKU, giá viết sai dạng) đều được liệt kê kèm giá trị hai bên. Hai khối JSON-LD tự mâu thuẫn, hai giá bị tráo đơn vị hoặc tiền tệ, và trang không có gì để so đều không được coi là khớp. Biến thể và thành phần nằm ở hai danh sách: một SKU vừa là biến thể của sản phẩm vừa là thành phần của bộ khác vẫn đúng ở cả hai nơi; khai nhầm loại bị chỉ rõ theo catalog đã duyệt, bản nháp chưa có hiệu lực. nhánh PostgreSQL chờ người điều phối chạy. Nhánh PostgreSQL chạy đạt trên lab ở lượt 143.",
     },
     "MKT-12": {
         "level": "có",

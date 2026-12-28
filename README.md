@@ -27,7 +27,7 @@ Nét liền mô tả các bước có thể kiểm tra riêng trong lab. Nét đ
 | [Bổ sung Sales và RevOps](catalog/company/sales_revops.json) | 6 | 5 | 6 |
 | **Tổng V2.0** | **55** | **42** | **30** |
 
-Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 21/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab. WF-01, WF-02 và WF-11 còn thiếu bằng chứng. Sáu quy trình mới có đặc tả và giới hạn riêng.
+Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 22/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab, gồm [duyệt sửa JSON-LD theo URL và SKU](docs/WF-11.md). WF-01 và WF-02 còn thiếu bằng chứng. Sáu quy trình mới có đặc tả và giới hạn riêng.
 
 ## Chạy thử trên máy mới
 

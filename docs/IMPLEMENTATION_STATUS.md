@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS158 · WF-11 ngày 28/12/2026.** [Đề xuất thay đổi có URL và mã SKU](WF-11.md) được kiểm trên trang HTML mẫu rồi đưa qua duyệt độc lập. Không cấp quyền xuất bản, không chứng nhận giá thương mại. Còn WF-01 và WF-02 thiếu bằng chứng trong [ma trận V1](AMC-WORKFLOW-MATRIX.md).
+
 **MS156 · 28/12/2026.** [Bản đồ V2](COMPANY-V2.md) thêm sáu module, năm vai trò, sáu quy trình Sales và RevOps ở mức đặc tả. API đọc yêu cầu đăng nhập. Kiểm hợp đồng RFQ xác nhận quyết định tách danh tính chưa xác minh. [Bản thử máy chủ](SERVER.md) dùng Docker cục bộ. Giữ nguyên tiêu chí nghiệm thu V1 và các cổng phát hành.
 
 **MS155 · WF-06 ngày 28/12/2026.** Người phụ trách đối chiếu mã Brief và Lượt từ [Đội ngũ AI tới kế hoạch](../HANDOFF.md). Kiểm hai người cùng khách hàng, hai manifest và hai lượt chạy khi đảo thứ tự, phát lại và gửi nhầm. PostgreSQL kiểm xếp việc, SQLite kiểm hiển thị và khi liên kết bị sai. Không xác nhận kết quả sản xuất, gửi cho khách hay xuất bản.

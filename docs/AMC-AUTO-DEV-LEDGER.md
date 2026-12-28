@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS157 · 73f3486805 · 2031 đạt, 1131 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ, thêm ca đồng hồ trùng trên SQLite. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS157 f73ca63e5612 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS158 a488caf7703d APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -224,11 +224,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-[Phiếu MS156](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu danh mục, gói thử và CI. **MS157 bổ sung** · Bộ hồi quy phát hiện nhật ký công cụ SQLite có thể trả sai thứ tự khi trùng thời gian. Người kiểm tra cần đúng thứ tự biên nhận giữa hai trang. Thêm ca đóng băng thời gian, mã ngẫu nhiên ngược thứ tự. Chỉ sửa khóa phụ sắp xếp khi đọc trên SQLite. Giữ PostgreSQL, phân quyền, từ chối và định danh, không đổi schema hoặc adapter. Xác minh runtime, ghi lại toàn bộ lỗi và kiểm lại sàn.
+[Phiếu MS156](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu danh mục, gói thử và CI. [Phiếu MS157](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms157) lưu sửa CI và thứ tự biên nhận.
 
-**MS157 · AD-13 · 96d3ab54** · CI #453 trượt 29 px khi tên chiến dịch xuống dòng tại 320. Điều phối chỉ sửa CSS, giữ toàn bộ chữ và ngưỡng 2 px. Kiểm chiều rộng, hai theme, PG và sàn theo §5, lùi bằng revert. Không đổi quyền, chi phí hoặc dữ liệu. evidence/AD-13/MS157.
-
-**MS157** · 73f3486805 tích hợp. Rà chéo ux149, qa149 và clock149. Không cắt chữ. Bốn vị trí giữ nguyên ở 320 px trong lab. Khóa phụ nhật ký SQLite chỉ để xếp kết quả trên một bản DB. Với phân trang offset, dữ liệu mới xen giữa có thể dịch vị trí.
+**MS158 · AD-13 · 0db591e6** · WF-11. Marketing cần đề xuất sửa JSON-LD theo SKU và URL từ HTML mẫu. Quản trị viên khác kiểm lại nguồn, giá, điều kiện và danh mục trước khi quyết định. Bổ sung kiểm URL và cặp tiền tệ, đơn vị khi trùng giá. Chứng minh sai khác trước, khớp sau, chặn đổi nguồn, tự duyệt và duyệt lại. Giữ hợp đồng cũ khi thiếu URL. Điều phối ghi mã và tích hợp. clock149 rà URL, qa149 kiểm giá, ux149 kiểm phân quyền. SQLite, PG, toàn bộ sàn, ma trận, runtime và CI. Chỉ lab, không tải trang, lưu HTML, gọi model, phát hành hay ghi CMS. Rủi ro thiếu căn cứ và nhầm bản duyệt. Biên nhận tại evidence/AD-13/MS158. Số bỏ qua mặc định tăng tương ứng ca mới tham số hóa cho PG. Kiểm riêng các ca đó khi bật PG. Lùi bằng revert, giữ lịch sử.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

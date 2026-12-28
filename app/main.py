@@ -77,6 +77,7 @@ from .storyboard_distribution import router as storyboard_distribution_router
 from .business_workspace import router as workspace_router
 from .marketing_catalog import router as catalog_router
 from .page_structured_data import router as page_structured_data_router
+from .page_proposals import router as page_proposals_router
 from .company_objectives import router as objective_router
 from .support_desk import router as support_router
 from .support_flags import router as support_flags_router
@@ -142,6 +143,7 @@ app.include_router(claim_desk_router)
 app.include_router(workspace_router)
 app.include_router(catalog_router)
 app.include_router(page_structured_data_router)
+app.include_router(page_proposals_router)
 app.include_router(objective_router)
 app.include_router(campaign_planner_router, dependencies=[Depends(edge_guard.start_limit)])
 app.include_router(campaign_operations_router)

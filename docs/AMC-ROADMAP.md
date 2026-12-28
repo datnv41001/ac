@@ -196,6 +196,10 @@ Mỗi dòng là đề xuất mở rộng có điều kiện kiểm tra. Người
 
 **Đối chiếu thiết kế ngày 27/12/2026.** Tách nhận việc khỏi giai đoạn khách hàng và việc tạo cơ hội. [HubSpot lifecycle](https://knowledge.hubspot.com/records/use-lifecycle-stages) · [Dynamics 365 qualification](https://learn.microsoft.com/en-us/dynamics365/sales/qualify-lead-convert-opportunity-sales). Dùng lại lý do từ chối của chính hồ sơ. Xem xét hàng chờ bước tiếp theo khi có quy tắc thời hạn. [Odoo 19 CRM](https://www.odoo.com/documentation/19.0/applications/sales/crm/pipeline/lost_opportunities.html) · [Dynamics 365 work list](https://learn.microsoft.com/en-us/dynamics365/sales/prioritize-sales-pipeline-through-work-list). Hai điều kiện thiết kế tiếp theo là hạn của báo giá và khả năng giải thích số dự báo theo người và kỳ. [Odoo 19 Sales](https://www.odoo.com/documentation/19.0/applications/sales/sales/sales_quotations/deadline.html) · [Dynamics 365 forecast](https://learn.microsoft.com/en-us/dynamics365/sales/view-forecasts). Đây là suy luận thiết kế cho AMC. Không nhập mã, mua dịch vụ hay xác nhận hiệu quả kinh doanh từ tài liệu của hãng.
 
+### Đối chiếu trang trước khi chuyển thông tin sản phẩm · MS158 · 28/12/2026
+
+Marketing dùng [WF-11](WF-11.md) để kiểm URL của biến thể và đề xuất sửa dữ liệu có cấu trúc. Người duyệt khác kiểm lại trang và danh mục. Kết quả dừng ở biên nhận nội bộ. Để nối sang RFQ cần chứng minh cùng bản trang và nguồn giá được phép. Sales vẫn phải kiểm điều kiện giao dịch tại thời điểm báo giá.
+
 ### Điều kiện bàn giao nội dung theo kênh · MS150 · 27/12/2026
 
 WF-07 nối khâu sửa mô tả tìm kiếm với chữ ký độc lập và bản khách nhận. Kiểm cả yêu cầu báo giá theo hộp và đặt lịch theo máy. Điều kiện mô tả được duyệt phải đi cùng tuyên bố để tránh cho Sales và khách hàng hai cách hiểu. Kiểm tra trường riêng giúp phát hiện trường hợp thông tin trên trang đúng nhưng mô tả thiếu điều kiện. Chưa xác nhận nội dung hiển thị trên kết quả tìm kiếm, lịch đăng thật hoặc ảnh hưởng chuyển đổi. Lấy ưu tiên từ [sổ điều hành](AMC-AUTO-DEV-LEDGER.md).
