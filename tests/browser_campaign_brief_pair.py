@@ -8,7 +8,7 @@ import pytest
 from playwright.sync_api import expect, sync_playwright
 
 from browser_c3_content_gate import client, local_api  # noqa: F401
-from browser_visual_checks import contrast, no_motion
+from browser_visual_checks import AUDIT, contrast, no_motion
 from campaign_planner_fixtures import CASES
 from test_campaign_brief_pair import commission_pair, sqlite_pair, workforce as workforce
 
@@ -58,6 +58,25 @@ def test_same_title_briefs_are_distinguishable_and_focus_the_right_request(api, 
                     assert not no_motion(page)
                     views.append(dict(surface=surface, width=width, theme=theme, minimum_ratio=audit["minimum_ratio"]))
                     page.screenshot(path=folder / f"{surface}-{width}-{theme}.png", animations="disabled")
+                    if surface == "production" and width == 820 and theme == "light":
+                        # Sample inside the theme change task. Waiting for a frame can hide mismatched ink and paper.
+                        instant = element.evaluate("""card => {
+                            const inspect = """ + AUDIT + """;
+                            const mode = document.getElementById("theme-mode"), previous = mode.value;
+                            function choose(value) {
+                                mode.value = value;
+                                mode.dispatchEvent(new Event("change", {bubbles:true}));
+                            }
+                            try {
+                                choose("dark");
+                                return {theme:document.documentElement.dataset.theme, ...inspect(card)};
+                            } finally {
+                                choose(previous);
+                            }
+                        }""")
+                        assert instant["theme"] == "dark" and not instant["unresolved"]
+                        assert any(row["tag"] == "summary" for row in instant["checked"])
+                        assert all(row["pass"] for row in instant["checked"]), instant["checked"]
 
             elapsed = []
             for width, height in ((1440, 900), (820, 1180), (390, 844)):

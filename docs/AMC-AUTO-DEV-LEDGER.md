@@ -230,6 +230,8 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 **MS158** · e9338a4d88 tích hợp. Cùng số tiền vẫn kiểm đúng tiền tệ và đơn vị. Nếu hai người quyết định đồng thời, chỉ một biên nhận có hiệu lực. Thử phản biện bằng hai SKU trỏ cùng đích hoặc rút sản phẩm trước khi duyệt. Giới hạn ở mẫu HTML tĩnh, Offer đơn giản, còn thiếu đối soát nguồn giá và trang thực. Xem D.
 
+**MS158 · bổ sung CI #455 · a6dc9d8e** · Tái hiện chữ đổi trước nền, 1,109 ở 820 px. Điều phối sửa CSS giảm chuyển động. Chụp hai giao diện tại 1440, 820, 390, kiểm tương phản ngay khi chuyển chủ đề, kiểm lại SQLite, PG, sàn và gói. Giữ ngưỡng. Lùi bằng revert. Cùng phạm vi và ngân sách.
+
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
 Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
