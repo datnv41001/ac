@@ -313,6 +313,8 @@
   .command-hero { padding: 15px; }
   .hero-progress { margin-block: 10px; }
   .hero-progress p { max-width: 100%; font-size:.9rem; }
+  /* A one-line campaign name can become two lines on narrow screens. */
+  .hero-head #progress-heading { min-block-size: 2lh; }
   .hero-head select { width: 100%; }
   .command-columns > .command-card { padding: 12px 15px; }
   .command-totals { grid-template-columns: repeat(2,minmax(0,1fr)); }

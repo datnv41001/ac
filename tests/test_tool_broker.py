@@ -388,3 +388,35 @@ def test_a_workflow_contract_still_takes_no_tool():
         with pytest.raises(ValueError, match="Unsupported execution contract"):
             validate_manifest(manifest)
         contract["tools"] = []
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_sqlite_call_pages_preserve_append_order_with_equal_timestamps(api, agency, monkeypatch):
+    from datetime import timezone
+    from app import knowledge_store
+
+    owner = agency[0]
+    desk, campaign, _ = desk_of(api, agency)
+    editor = reader(api, owner, "editor")
+    invocation = accepted(desk.open(editor, WRITER, desk.listed(editor, WRITER, ["campaign_brief"])))
+    agent = Agent(api, invocation)
+    instant = datetime.now(timezone.utc)
+    # The journal's private row IDs are random and independent of the public receipts.
+    ids = iter(sorted((str(uuid4()) for _ in range(3)), reverse=True))
+    monkeypatch.setattr(knowledge_store.Store, "now", lambda self: instant)
+    monkeypatch.setattr(knowledge_store, "new_id", lambda: next(ids))
+    first = agent.call("campaign_brief", campaign_id=campaign)["result"]["_meta"]["amc.tools/receipt"]
+    refused(agent.call("campaign_brief", campaign_id=str(uuid4())), "only for campaign " + campaign)
+    last = agent.call("campaign_brief", campaign_id=campaign)["result"]["_meta"]["amc.tools/receipt"]
+
+    def page(offset):
+        return accepted(api.get(desk.root + "/ai-tools/calls", headers=owner["headers"],
+                                params={"limit": 2, "offset": offset}))
+
+    recent, older = page(0), page(2)
+    assert recent["more"] and not older["more"]
+    rows = recent["calls"] + older["calls"]
+    assert len(rows) == 3 and len({r["at"] for r in rows}) == 1
+    assert [r["outcome"] for r in rows] == ["returned", "refused", "returned"]
+    assert rows[1]["reason"] == "other_campaign"
+    assert [rows[0]["id"], rows[-1]["id"]] == [last, first]

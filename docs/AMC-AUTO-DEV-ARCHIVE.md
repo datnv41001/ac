@@ -2314,3 +2314,19 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 3. Đỏ rồi xanh, kiểm trình duyệt, ma trận và §5, lưu evidence/AD-13/MS155. Dừng khi khác SHA, sai tài khoản, thiếu quyền hoặc cần dữ liệu thật. Khi cần lùi, revert nhóm thay đổi sau duyệt, giữ lịch sử runtime và bằng chứng.
 
 **Kết quả MS155** · 2c314ee7c7 · Chặn nộp chéo, không gán việc bằng tên. Đối chiếu đơn vị công việc, quyền, thứ tự và biên nhận. Không xuất bản. WF-11 tiếp theo nếu không có lỗi CI cần ưu tiên.
+
+## Phiếu MS156
+
+[Phiếu MS155](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms155) lưu WF-06. **MS156 · AD-13 Sales, đóng gói và CI · 28/12/2026**. 15 trường AD-13 ở trên, nền 0de29d2b022b0d960952fb661aa31e662687997b. Chủ dự án yêu cầu bổ sung kiến trúc V2.0, gọn GitHub và giảm thời gian Actions. So prompt đính kèm, khớp bản trong kho. Giữ 49/37/24 theo §§7–9.
+
+1. Đầu mối tích hợp giữ khóa, clock149 đề xuất danh mục, ux149 rà Docker và qa149 rà Actions. Ba tác tử chỉ soạn nháp ngoài repo. Sửa kiểm RFQ còn lại #450. Bổ sung đặc tả Sales/RevOps có ID, quyền mặc định đóng, kiểm tham chiếu và API đọc sau đăng nhập. Không coi khai báo là tác vụ đã vận hành.
+2. README có sơ đồ và cách kiểm tra. Gỡ handover khỏi index sau xác minh sao lưu, không xóa bản trên máy hay viết lại lịch sử. Gói Compose cho máy mới chỉ dùng loopback. Không đụng DB cũ, không tự bật worker, production hoặc mua dịch vụ. Giữ bộ đầy đủ cho PR, tag và chạy thủ công. Main có kiểm tra nhanh.
+3. Đỏ rồi xanh. Theo §5, kiểm lệnh nhanh, đóng gói, cấu hình, nhánh, danh mục, PG, runtime, ảnh hưởng CI và dữ liệu. Ghi evidence/AD-13/MS156. Lùi bằng revert sau duyệt, không đưa snapshot cũ vào Git mới. Chỉ đẩy fast-forward sau khi kiểm lại quyền và nền từ xa. Dừng nếu đổi chủ hoặc có dữ liệu thật.
+
+**Kết quả MS156** · b294053130 · Tích hợp 6 module, 5 vai trò và 6 luồng ở mức đặc tả. Có API đọc và tra V2-W02 từ checkout. Giữ khóa cũ, không cấp quyền ngoài. [Hướng dẫn máy chủ](SERVER.md) và [CI](DEVELOPMENT.md#ci). Trước tiếp quản kiểm main bằng SHA chốt sổ cùng Actions tương ứng.
+
+**MS156 bổ sung sau CI #451** · Cùng khóa AD-13, nền fa152b55. Server-kit khởi động đạt. SQLite nhanh và PG đạt, giao diện 320 px dịch chuyển ở đăng nhập. Điều phối sửa bố cục và kiểm chờ app.js, ba nhóm chỉ rà tĩnh, giữ ngưỡng CLS 0,1, khóa nhập liệu và điều kiện đăng ký. Giữ §5, không đổi quyền, đo lại trình duyệt và gói. Lùi bằng revert sau duyệt. Bổ sung chuẩn hóa Git archive LF và UTC sau khi so SHA Linux với Windows. Bằng chứng tại evidence/AD-13/MS156/ui451.
+
+**Kiểm bổ sung MS156** · 6c1db21cf8 · Giữ chỗ biểu mẫu khi chờ JavaScript, không mở sớm quyền nhập. Cùng commit fa152b55, bản đóng gói chuẩn hóa đã khớp SHA-256 ZIP Linux. Xem lưu trữ D.
+
+**Bổ sung #452** · AD-13, 8879a309 → b88107a2c3. Chờ trang và xác nhận tiêu điểm email trước Tab. Đạt ba lần trong lab. Xem evidence/AD-13/MS156/ui452.

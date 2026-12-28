@@ -20,7 +20,7 @@ from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import Field, ValidationError, model_validator
-from sqlalchemy import func, select
+from sqlalchemy import func, literal_column, select
 from sqlalchemy.orm import Session
 
 from . import brand_memory, discovery_brief
@@ -210,7 +210,11 @@ def tool_lists(tenant_id: str, campaign_id: str, user: Annotated[User, Depends(c
 def calls(tenant_id: str, campaign_id: str, user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
           limit: Annotated[int, Field(ge=1, le=100)] = 30, offset: Annotated[int, Field(ge=0, le=100_000)] = 0):
     store = campaign_store(db, user, tenant_id, campaign_id, write=False)
-    rows = store.db.scalars(_rows(store, campaign_id, CALL).order_by(Record.effective_at.desc(), Record.id.desc()).offset(offset).limit(limit + 1)).all()
+    # SQLite can record successive calls in the same clock tick. The append-only
+    # table's rowid breaks that tie locally. Never expose it as a receipt or cursor.
+    tie = Record.id if store.postgres else literal_column("knowledge_commands.rowid")
+    query = _rows(store, campaign_id, CALL).order_by(Record.effective_at.desc(), tie.desc())
+    rows = store.db.scalars(query.offset(offset).limit(limit + 1)).all()
     return {"calls": [row.result for row in rows[:limit]], "more": len(rows) > limit}
 
 
