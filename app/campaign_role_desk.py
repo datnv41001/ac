@@ -7,7 +7,8 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_permission
+from . import rfq_advice, rfq_permission
+from .claim_desk import no_cache
 from .campaign_operations import OP
 from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
 from .campaign_planner import campaign_store
@@ -281,6 +282,17 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
     return result
 
 
+@router.get("/sales_recipient/rfqs/{rfq_id}/advice", dependencies=[Depends(no_cache)])
+def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
+                 user: User = Depends(current_user), db: Session = Depends(get_db)):
+    desk = Desk(db, user, tenant_id, campaign_id, "sales_recipient", write=False)
+    state = desk.inspect()
+    for item in state["items"]:
+        if item["entity"] == "leads" and item["value"]["id"] == rfq_id and item["value"]["assignee_id"] == user.id:
+            return rfq_advice.advice(desk, user, item["value"], state["sources"])
+    missing()
+
+
 def permitted(role,cmd):
     if isinstance(cmd,Feedback):
         return role in {"reviewer","business_owner"}
@@ -304,6 +316,8 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     payload = body.model_dump(mode="json")
     if isinstance(body, Sales) and body.response_due_at is None:
         payload.pop("response_due_at")  # Keep historical request fingerprints stable.
+    if isinstance(body, (Sales, Consultation)) and body.advice_digest is None:
+        payload.pop("advice_digest")
     fingerprint=digest(canonical([role, payload]))
     state=desk.inspect(key)
     if isinstance(body,Feedback):
@@ -332,6 +346,7 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         plan={"id":body.plan_id}
         if isinstance(body,(Sales,Consultation)):
             rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
+            rfq_advice.verify(desk, user, body, prior, state, event)
             _,_,value=crm.observation(body,state_slice,plan,desk.store,recipient=desk.eligible,coordinator=role in ROUTING)
         else:
             _,_,value=appointments.appointment(body,state_slice,plan,desk.store,recipient=desk.eligible)

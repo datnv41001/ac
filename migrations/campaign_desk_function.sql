@@ -50,6 +50,111 @@ BEGIN
  SELECT jsonb_build_object('digest',k.request_digest,'result',k.result) INTO replay FROM public.knowledge_commands k
  WHERE (k.tenant_id,k.client_id,k.brand_id,k.actor,k.key)=(t,c,b,u,q->>'key')
  AND k.operation IN ('campaign_sandbox_v2','campaign_desk_feedback') AND k.result->>'campaign_id'=cid;
+ -- Issue only a scoped reference and public claim identifiers. The caller checks current
+ -- consent independently and reruns the public offer selector before a commercial decision.
+ IF op='advice' THEN
+  IF r IS DISTINCT FROM 'sales_recipient' OR NOT EXISTS(
+    SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads'
+      AND x#>>'{value,id}'=q->>'rfq_id' AND x#>>'{value,assignee_id}'=u AND x#>'{value,landing_source}' IS NOT NULL
+  ) THEN RETURN NULL; END IF;
+  PERFORM 1 FROM public.campaigns WHERE (tenant_id,brand_id,id)=(t,b,cid) FOR SHARE;
+  -- Match company_objectives.lock_subject before reading the latest decision.
+  PERFORM pg_advisory_xact_lock_shared(hashtextextended('objective:'||t||':'||c||':'||obj.subject,3))
+  FROM public.business_company_objectives obj
+  JOIN public.knowledge_snapshots snap ON snap.canonical::jsonb#>>'{pins,company_objective,0}'=obj.id
+  WHERE (obj.tenant_id,obj.client_id,obj.sequence)=(t,c,0)
+    AND (snap.tenant_id,snap.client_id,snap.brand_id,snap.campaign_id)=(t,c,b,cid)
+    AND EXISTS (SELECT FROM public.knowledge_commands k CROSS JOIN LATERAL jsonb_each(k.result::jsonb->'manifests') ref
+                WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_plan'
+                  AND k.result->>'campaign_id'=cid AND ref.value->>'id'=snap.id
+                  AND k.result->>'id'=(SELECT x#>>'{value,plan_id}' FROM jsonb_array_elements(items) x
+                                      WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'));
+  WITH head AS (
+    -- Choose the most recently approved revision BEFORE comparing the RFQ or its sources.
+    SELECT a.result::jsonb AS approval FROM public.knowledge_commands a
+    WHERE (a.tenant_id,a.client_id,a.brand_id)=(t,c,b) AND a.operation='campaign_plan_approve'
+      AND a.visibility='restricted' AND a.result->>'campaign_id'=cid
+    ORDER BY (a.result->>'revision')::integer DESC LIMIT 1
+  ), current_plan AS (
+    SELECT k.result::jsonb AS plan FROM head JOIN public.knowledge_commands k
+      ON k.result->>'id'=approval->>'id' AND k.result->>'digest'=approval->>'digest'
+      AND k.result->>'revision'=approval->>'revision'
+    WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_plan'
+      AND k.visibility='restricted' AND k.result->>'campaign_id'=cid
+      AND k.result::jsonb->'scope'=jsonb_build_object('tenant_id',t,'client_id',c,'brand_id',b,'campaign_id',cid)
+  ), manifests AS (
+    SELECT s.id, s.canonical::jsonb AS doc, s.brief_id
+    FROM current_plan CROSS JOIN LATERAL jsonb_each(plan->'manifests') ref
+    JOIN public.knowledge_snapshots s ON s.id=ref.value->>'id' AND s.digest=ref.value->>'digest'
+      AND s.brief_id=ref.value->>'brief_id'
+    WHERE (s.tenant_id,s.client_id,s.brand_id,s.campaign_id)=(t,c,b,cid)
+      AND s.canonical::jsonb#>>'{options,workflow}'=ref.value->>'workflow'
+      AND encode(sha256(convert_to(s.canonical,'UTF8')),'hex')=s.digest
+  ), checked AS (
+    SELECT m.id FROM manifests m
+    WHERE m.doc->'scope'=jsonb_build_object('tenant_id',t,'client_id',c,'brand_id',b)
+      AND m.doc#>>'{target,campaign_id}'=cid AND m.doc#>>'{target,brief_id}'=m.brief_id
+      AND m.doc#>>'{target,submitted}'='true'
+      AND EXISTS (
+        SELECT FROM public.workforce_briefs wf
+        JOIN public.memberships member ON (member.tenant_id,member.user_id)=(t,wf.recipient_id)
+        WHERE (wf.tenant_id,wf.client_id,wf.brand_id,wf.campaign_id,wf.id)=(t,c,b,cid,m.brief_id)
+          AND ((wf.origin='internal' AND member.role IN ('owner','admin','editor')
+                AND EXISTS (SELECT FROM public.tenants org WHERE org.id=t AND org.mode='inhouse'))
+            OR (wf.origin<>'internal' AND member.role='client_viewer' AND member.client_id=c
+                AND EXISTS (SELECT FROM public.portal_grants g
+                  WHERE (g.tenant_id,g.user_id,g.client_id)=(t,wf.recipient_id,c)
+                    AND (g.brand_id IS NULL OR g.brand_id=b) AND (g.campaign_id IS NULL OR g.campaign_id=cid)
+                  FOR SHARE)))
+        FOR SHARE OF wf,member
+      )
+      AND amc_acl.knowledge_target_epoch(t,c,b,cid,m.brief_id)=ARRAY[
+        (m.doc#>>'{target,campaign_generation}')::bigint,(m.doc#>>'{target,brief_generation}')::bigint]
+      AND m.doc#>>'{pins,company,0}'=(SELECT w.id FROM public.business_workspace_records w
+        WHERE (w.tenant_id,w.client_id,w.kind,w.scope)=(t,c,'company','company') ORDER BY w.revision DESC LIMIT 1)
+      AND m.doc#>>'{pins,brand,0}'=(SELECT w.id FROM public.business_workspace_records w
+        WHERE (w.tenant_id,w.client_id,w.kind,w.scope)=(t,c,'brand',b) ORDER BY w.revision DESC LIMIT 1)
+      AND EXISTS (
+        SELECT FROM public.business_company_objectives root
+        WHERE (root.tenant_id,root.client_id,root.sequence)=(t,c,0)
+          AND root.id=m.doc#>>'{pins,company_objective,0}' AND root.digest=m.doc#>>'{pins,company_objective,1}'
+          AND (SELECT o.state FROM public.business_company_objectives o
+               WHERE (o.tenant_id,o.client_id,o.revision_id)=(t,c,root.id)
+               ORDER BY o.sequence DESC LIMIT 1)='approved'
+          AND NOT EXISTS (SELECT FROM public.business_company_objectives newer
+                          WHERE (newer.tenant_id,newer.client_id,newer.subject)=(t,c,root.subject)
+                            AND newer.revision>root.revision AND newer.state='approved')
+      )
+      AND m.doc#>'{pins,dependencies}'=(
+        -- Equality rejects missing, mismatched, expired and withdrawn pinned revisions.
+        -- Dependency rows cover the restricted source, binding and reviewer qualification too.
+        SELECT jsonb_object_agg(kr.id,kr.digest)
+        FROM public.knowledge_dependencies d
+        JOIN public.knowledge_revisions kr ON kr.id=d.revision_id
+        WHERE (d.tenant_id,d.client_id,d.brand_id,d.snapshot_id)=(t,c,b,m.id)
+          AND (kr.tenant_id,kr.client_id,kr.brand_id)=(t,c,b)
+          AND (SELECT e.state FROM public.knowledge_events e
+               WHERE (e.tenant_id,e.client_id,e.brand_id,e.revision_id)=(t,c,b,kr.id)
+               ORDER BY e.sequence DESC LIMIT 1)='approved'
+          AND coalesce((kr.data->>'valid_from')::timestamptz,'-infinity'::timestamptz)<=clock_timestamp()
+          AND coalesce((kr.data->>'valid_until')::timestamptz,'infinity'::timestamptz)>clock_timestamp()
+      )
+  )
+  SELECT jsonb_build_object('plan_id',plan->>'id','plan_digest',plan->>'digest',
+    'intake_contract_digest',plan#>>'{intake_contract,digest}',
+    'product_id',plan->>'product_id','selling_unit',plan->>'selling_unit',
+    'claims',(SELECT jsonb_agg(DISTINCT kr.id)
+              FROM checked JOIN public.knowledge_dependencies d ON d.snapshot_id=checked.id
+              JOIN public.knowledge_revisions kr ON kr.id=d.revision_id
+              WHERE (d.tenant_id,d.client_id,d.brand_id)=(t,c,b) AND (kr.tenant_id,kr.client_id,kr.brand_id)=(t,c,b)
+                AND kr.kind='claim' AND kr.visibility='public'))
+  INTO v FROM current_plan
+  WHERE jsonb_typeof(plan->'manifests')='object' AND plan->'manifests'<>'{}'::jsonb
+    AND (SELECT count(*) FROM checked)=(SELECT count(*) FROM jsonb_each(plan->'manifests'))
+    AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'
+      AND x#>>'{value,plan_id}'=plan->>'id' AND x#>>'{value,landing_source,plan_digest}'=plan->>'digest');
+  RETURN v;
+ END IF;
  IF op='inspect' THEN
    SELECT coalesce(jsonb_agg(k.result ORDER BY k.effective_at,k.id),'[]'::jsonb) INTO notes FROM public.knowledge_commands k
    WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_desk_feedback' AND k.result->>'campaign_id'=cid
@@ -93,4 +198,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/3';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/4';

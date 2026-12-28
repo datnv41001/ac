@@ -232,3 +232,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS161 · Quyền phản hồi theo từng phiếu
 
 [V2-W02](V2-W02.md) thử hai phiếu từ cùng khách truy cập giả lập, đổi người phụ trách, đặt hạn, từ chối và nhận lại biên nhận. Việc rút đồng ý báo giá có hiệu lực cho phiếu tương ứng, kể cả sau chuyển hồ sơ. V2-W03 cần kiểm nhu cầu còn thiếu, căn cứ tư vấn và xử lý khi nguồn mất hiệu lực. Lịch SLA, xác minh danh tính thật và tích hợp CRM vẫn mở.
+
+## MS162 · Tư vấn có điều kiện
+
+[V2-W03](V2-W03.md) trả câu hỏi theo phiếu, giữ nháp khi kiểm lại và chặn báo giá, lên đơn khi nguồn hết hiệu lực. Bước [V2-W04](COMPANY-V2.md) cần tách cơ hội khỏi báo giá có phiên bản, kiểm giá và tồn, duyệt lại khi điều kiện đổi, ghi lý do thắng thua và thử gửi lại không tạo đơn trùng.

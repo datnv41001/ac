@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS161 · c05179a143 · 2051 đạt, 1152 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ. Ca mới PG bỏ qua mặc định đạt khi bật PG. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS161 eac4e3a07bc2 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS162 3206f1b96ca7 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -232,9 +232,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS160](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms160) lưu quyền ảnh khi đang soạn.
 
-**MS161 · AD-13 · V2-W02** · Nền datnv41001/ac main 75a89ffaf020ee612990d25ede3ff3175c6d9f55. Theo mục 0, V2 §8–9 và COMPANY-V2, Marketing bàn giao đúng RFQ cho Sales. Dùng landing thử và biểu mẫu đồng ý báo giá theo biên nhận MS159. Quản trị viên đối chiếu độc lập ngay trên phiếu, điều phối đặt hạn khi giao, người nhận có quyền phản hồi kèm lý do. Không ghép theo thiết bị. Chặn nhận và báo giá sau rút đồng ý cả hộp thư và sandbox. Bảo toàn gửi lại, đổi phụ trách, cô lập khách, vai trò và nhật ký. Chỉ nâng hàm lựa chọn trong lab PG, không bảng mới. Không gửi thật, chi phí ngoài, mô hình hay dữ liệu khách. Điều phối tích hợp, clock149 rà truy cập, qa149 soạn kiểm API, ux149 thử UI. Đỏ trước sửa, SQLite, PG, Chromium 3 cỡ 2 màu, runtime, ma trận, toàn sàn, CI và gói. Ca riêng PG cho phép bỏ qua mặc định khi đạt trên PG. Dừng nếu lộ dữ liệu hoặc mất quyền. Lùi bằng dừng ghi, phục hồi mã và hàm trên bản sao, giữ dấu rút. Bằng chứng evidence/AD-13/MS161. Phí phiên chưa đo.
+[Phiếu MS161](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms161) lưu bàn giao Marketing sang Sales.
 
-**MS161** · c05179a143 tích hợp. Rà chéo chặn người cũ dùng quyền quản trị nhận thay qua Sandbox. Kiểm lại tab Sales, loại phiếu mất quyền khỏi hàng chờ. Hạn tùy chọn, chưa có lịch SLA hoặc xác minh chủ số. Xem A–D.
+**MS162 · AD-13 · V2-W03** · Nền datnv41001/ac main 1a8cfcd786d4cd6940c2749fc2c981e4d65b6023. Theo mục 0, V2 §8–9 và COMPANY-V2, Sales phụ trách phiếu landing thử cần câu hỏi còn thiếu và phương án có điều kiện theo nguồn được duyệt. Không gán ngân sách hoặc người quyết định. Kiểm lại đồng ý, phân công và nguồn trước lệnh mới. Chặn cam kết mất nguồn, cho từ chối và bảo toàn biên nhận. Không lộ liên hệ, tài liệu hạn chế hay nhầm phiếu. Chỉ nâng hàm lựa chọn trong lab PG, không bảng mới. Không gửi thật, chi phí ngoài, mô hình hay dữ liệu khách. Điều phối tích hợp, clock149 rà truy cập, qa149 soạn kiểm API, ux149 thử UI. Đỏ trước sửa, SQLite, PG, Chromium 3 cỡ 2 màu, runtime, ma trận, toàn sàn, CI và gói. Ca riêng PG cho phép bỏ qua mặc định khi đạt trên PG. Dừng nếu lộ dữ liệu hoặc mất quyền. Lùi bằng dừng ghi, phục hồi mã và hàm trên bản sao, giữ dấu rút. Bằng chứng evidence/AD-13/MS162. Phí phiên chưa đo.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

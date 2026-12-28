@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS162 · V2-W03 ngày 28/12/2026.** [Tư vấn Sales](V2-W03.md) trên phiếu trang đích giả lập. Kiểm lại nguồn, phân công, đồng ý và bậc giá trước khi ghi cam kết. Chưa lưu ngân sách hay người duyệt của khách. Chưa phát hành báo giá thật.
+
 **MS161 · V2-W02 ngày 28/12/2026.** [Bàn giao RFQ](V2-W02.md) có giao diện đối chiếu hai người, hạn tùy chọn, kiểm tra người nhận và xử lý khi rút đồng ý báo giá. Kết quả lab riêng cho quy trình này. Catalog V2 vẫn là đặc tả.
 
 **MS160 · WF-02 ngày 28/12/2026.** [Quyền ảnh mẫu](WF-02.md) kiểm theo tài liệu khi biên tập, duyệt và tải tệp. [Ma trận V1](AMC-WORKFLOW-MATRIX.md) đủ liên kết cho 24 quy trình trong lab. Sáu quy trình V2 còn tiêu chí riêng. Chưa nghiệm thu vận hành thật.

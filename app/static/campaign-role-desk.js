@@ -30,7 +30,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     // A workspace refresh can keep the membership but lose a campaign grant.
     if(same && cid && manualRefresh)load();
   }
-  async function post(form,path,payload) {
+  async function post(form,path,payload,advice=null) {
     const generation=epoch;
     const button=form.querySelector('button');button.disabled=true;
     try {await api(path,'POST',payload);if(generation===epoch)await load();}
@@ -49,6 +49,10 @@ function createCampaignRoleDesk(api,mayLeave) {
           const item=fresh.items.find(x=>x.entity==='leads' && x.value.id===payload.rfq_id);
           if((!item || item.quote_blocked) && await allowRedraw(form)){
             await load();return;
+          }
+          if(advice){
+            await advice.refresh();
+            if(generation!==epoch || !form.isConnected)return;
           }
         }catch{
           if(generation!==epoch)return;
@@ -229,6 +233,107 @@ function createCampaignRoleDesk(api,mayLeave) {
     };
   }
 
+  // Only a current, assigned landing inquiry may carry a commercial recommendation.
+  // The read panel is a sibling of the action form: checking a source never redraws a draft.
+  function salesAdvice(card,value,step){
+    const generation=epoch, path=root()+'/sales_recipient/rfqs/'+encodeURIComponent(value.id)+'/advice';
+    const current=()=>generation===epoch && active==='sales_recipient' && card.isConnected;
+    const box=node(card,'details');box.className='rfq-advice';
+    card.insertBefore(box,step.form);
+    node(box,'summary','Gợi ý tư vấn');
+    const area=node(box,'div'), status=node(area,'p'), content=node(area,'div');
+    status.setAttribute('role','status');
+    const retry=node(area,'button','Kiểm tra lại nguồn');retry.type='button';
+    const commercial=[...step.options].find(option=>['quote','order'].includes(option.value));
+    let digest=null, ticket=0, placeholder;
+    if(commercial){
+      // Keep rejection available without silently changing a quote into a rejection.
+      placeholder=new Option('Mở gợi ý để kiểm tra nguồn','',true,true);
+      placeholder.disabled=true;step.prepend(placeholder);step.value='';step.required=true;
+      commercial.disabled=true;
+    }
+
+    function state(kind,message){
+      digest=null;content.replaceChildren();status.textContent=message;
+      box.dataset.state=kind;
+      if(commercial){
+        commercial.disabled=kind!=='ready';
+        if(commercial.disabled && step.value===commercial.value)step.value='';
+        placeholder.textContent=kind==='ready'?'Chọn thao tác':'Mở gợi ý để kiểm tra nguồn';
+      }
+      if(kind==='blocked' || kind==='stale'){
+        // Leave unsaved notes intact. A stale revision requires a new inbox read.
+        for(const option of step.options)option.disabled=kind==='stale' || option.value!=='reject';
+        if(kind==='stale')step.disabled=true;
+        else if(step.value!=='reject'){
+          if(!placeholder){
+            placeholder=new Option('Chọn từ chối hoặc đọc lại','',true,true);
+            placeholder.disabled=true;step.prepend(placeholder);
+          }
+          step.value='';step.required=true;
+        }
+      }
+    }
+
+    async function refresh(){
+      if(!current() || ['stale','blocked'].includes(box.dataset.state))return;
+      const request=++ticket;
+      state('loading','Đang kiểm tra nguồn và quyền xử lý…');
+      try{
+        const data=await api(path);
+        if(request!==ticket || !current())return;
+        if(data.rfq_id!==value.id || data.revision!==value.revision){
+          state('stale','Phiếu đã đổi. Đọc lại bàn giao trước khi tiếp tục.');
+          retry.hidden=true;return;
+        }
+        if(data.state==='blocked'){
+          state('blocked','Đã dừng xử lý báo giá. Chỉ có thể từ chối phiếu này.');
+          card.dataset.quoteBlocked='true';
+          card.querySelector('.rfq-due')?.remove();
+          retry.hidden=true;return;
+        }
+        if(data.state==='ready' && data.digest && data.offer?.text && data.offer.source_digest &&
+           data.offer.plan_digest===value.landing_source.plan_digest){
+          state('ready','Chỉ dùng nội bộ. Kiểm tra điều kiện trước khi tư vấn.');
+          digest=data.digest;
+        }else if(data.state==='source_unavailable'){
+          state('source_unavailable','Không còn nguồn hợp lệ. Không cam kết giá hoặc điều kiện bán.');
+        }else{
+          state('error','Chưa xác minh được nguồn. Hãy kiểm tra lại.');return;
+        }
+        if(data.questions?.length){
+          node(content,'strong','Câu hỏi cần xác minh');
+          const list=node(content,'ul');list.className='rfq-questions';
+          for(const item of data.questions)node(list,'li',item.text);
+        }
+        if(digest){
+          node(content,'strong','Phương án có điều kiện');
+          node(content,'p',data.offer.text).className='rfq-offer';
+          node(content,'small','Nguồn '+data.offer.source_digest.slice(0,12)+' · Kế hoạch '+data.offer.plan_digest.slice(0,12));
+        }
+      }catch(error){
+        if(request!==ticket || !current())return;
+        if([401,403,404].includes(error.status)){
+          card.remove();notice.textContent='Phiếu không còn trong quyền xử lý. Đọc lại bàn giao.';
+        }else state('error','Chưa kiểm tra được nguồn. Thử lại khi có kết nối.');
+      }
+    }
+
+    retry.onclick=refresh;
+    box.ontoggle=()=>{if(box.open)refresh();};
+    return {
+      refresh,
+      prepare(payload){
+        if(!current() || step.disabled || !step.value)return false;
+        if(step.selectedOptions[0]?.disabled){step.focus();return false;}
+        if(step.value==='reject')return true;
+        if(commercial && !digest)return false;
+        if(digest)payload.advice_digest=digest;
+        return true;
+      }
+    };
+  }
+
   function renderCase(x,wait) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     node(card,'h4',(x.entity==='leads'?'Yêu cầu báo giá':'Lịch dịch vụ')+' · '+value.id);
@@ -292,6 +397,8 @@ function createCampaignRoleDesk(api,mayLeave) {
     const options=actions(x.entity,value).filter(step=>!x.quote_blocked || ['review_feedback','reject','cancel'].includes(step));
     if(!options.length)return card;
     const form=node(card,'form'),step=field(form,'Thao tác',null,options.map(s=>[s,labels[s]])),fields=node(form,'div');
+    const advice=active==='sales_recipient' && x.entity==='leads' && value.landing_source && !x.quote_blocked &&
+      ['consulting','accepted','quoted'].includes(value.state)?salesAdvice(card,value,step):null;
     let extra,reason,changes,due;
     function update() {
       fields.replaceChildren();extra=null;reason=null;changes={};due=null;
@@ -309,6 +416,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
       if(step.value==='consultation'){
         reason=field(fields,'Nội dung tư vấn','text');
+        node(fields,'small','Chỉ ghi nhu cầu đã xác minh. Không nhập thông tin liên hệ, ngân sách hay tên người quyết định.');
         changes.quantity=field(fields,'Số lượng khách bổ sung','number');
         changes.quantity.step='any';
         changes.location=field(fields,'Địa điểm khách bổ sung','text');
@@ -333,10 +441,11 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(reason)payload[kind==='sales'?'reason':'feedback']=reason.value;
         if(due?.value)payload.response_due_at=new Date(due.value).toISOString();
       }
+      if(advice && !advice.prepare(payload))return;
       const logical=JSON.stringify(payload);
       if(logical!==previous){key=crypto.randomUUID();previous=logical;form.dataset.at=new Date().toISOString();}
       if(kind!=='review_feedback')payload.occurred_at=form.dataset.at;
-      post(form,root()+'/'+active+'/decisions',{...payload,request_id:key});
+      post(form,root()+'/'+active+'/decisions',{...payload,request_id:key},advice);
     });
     return card;
   }

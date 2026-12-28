@@ -474,6 +474,10 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     rows = entries(store, campaign_id)
     key = "sandbox:" + digest(canonical([campaign_id, body.request_id]))
     payload = body.model_dump(mode="json")
+    if isinstance(body, Sales):
+        if body.advice_digest is not None:
+            conflict("Use the assigned Sales desk for consultation advice")
+        payload.pop("advice_digest")
     if isinstance(body, Sales) and body.response_due_at is None:
         payload.pop("response_due_at")
     if isinstance(body,Schedule) and body.target is None:
@@ -518,6 +522,17 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
                 conflict("Use the current campaign handoff to record this decision")
             rfq_permission.check(store, user, campaign_id, body, state["leads"].get(body.rfq_id, {}),
                                  rfq_permission.originals(rows, {body.rfq_id}))
+            if isinstance(body, Sales) and body.step in {"quote", "order"}:
+                source = state["leads"].get(body.rfq_id, {}).get("landing_source")
+                if source:
+                    from . import c3_projection, rfq_advice
+                    current = active_plan(store, campaign_id)
+                    if current["id"] != body.plan_id or current["digest"] != source["plan_digest"]:
+                        conflict("Campaign evidence changed before the Sales decision")
+                    ref = current["manifests"].get("landing") or current["manifests"]["strategy"]
+                    _, manifest = c3_projection.unpack(store, ref["id"])
+                    if not rfq_advice.available(store, manifest["options"]["claims"], state["leads"][body.rfq_id]):
+                        conflict("Missing or incompatible commercial terms for this request")
         kind, ident, value = observation(body, state, plan, store)
     elif isinstance(body, Optimization):
         kind, ident, value = optimization_questions.command(body, state, plan, store) or optimize_command(body, state, store, plan)

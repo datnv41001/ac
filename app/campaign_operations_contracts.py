@@ -11,6 +11,7 @@ Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
 Money = Annotated[int, Field(strict=True, ge=0, le=9_000_000_000_000)]
 Positive = Annotated[int, Field(strict=True, ge=1, le=2_147_483_647)]
 Note = Annotated[str, Field(min_length=1, max_length=480), Stored]
+AdviceDigest = Annotated[str, Field(pattern=r"^[a-f0-9]{64}$")]
 Seconds = Annotated[int, Field(strict=True, ge=0, le=604800)]
 
 
@@ -176,6 +177,7 @@ class CompleteRFQ(Command):
 class Sales(Observation):
     kind: Literal["sales"]
     rfq_id: Id
+    advice_digest: AdviceDigest | None = None
     expected_revision: Positive
     step: Literal["refer", "assign", "reassign", "accept", "reject", "quote", "order", "confirm", "refund", "cancel", "correct"]
     assignee_id: Id | None = None
@@ -189,6 +191,7 @@ class Consultation(Observation):
 
     kind: Literal["consultation"]
     rfq_id: Id
+    advice_digest: AdviceDigest | None = None
     expected_revision: Positive
     note: Note
     quantity: Amount | None = None

@@ -190,6 +190,8 @@ def test_contact_review_is_scoped_to_one_rfq_and_hidden_from_sales(api, workforc
             expect(assigned).to_contain_text(note)
             expect(assigned).to_contain_text("Hạn phản hồi Sales")
             capture(sales, "sales-reloaded", card_selector)
+            assigned.locator("details.rfq-advice summary").click()
+            expect(assigned.locator("details.rfq-advice")).to_have_attribute("data-state", "ready")
             manager.get_by_role("button", name="Đọc lại bàn giao", exact=True).click()
             expect(route).to_contain_text(note)
 

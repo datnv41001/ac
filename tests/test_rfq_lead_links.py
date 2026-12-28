@@ -19,7 +19,7 @@ from test_studio_postgres import agency_draft
 pool, workforce = pool_fixture, workforce_fixture
 
 
-def make_inquiries(api, owner, reviewer, plan, doc, request):
+def make_inquiries(api, owner, reviewer, plan, doc, request, *, quantity=8, expected_state="qualified"):
     assert owner["id"] != reviewer["id"]
     production = doc + "/studio/production"
     package = accepted(api.post(production, headers=owner["headers"],
@@ -28,7 +28,7 @@ def make_inquiries(api, owner, reviewer, plan, doc, request):
     accepted(api.post(path + "/approve", headers=reviewer["headers"], json={
         "expected_digest": package["digest"], "note": "Đã kiểm tra biểu mẫu báo giá và mục đích liên hệ."}))
     contract = package["master"]["intake_contract"]
-    selected = {"box_count": 8, "quantity": 8, "destination": "north", "need_date": "2"}
+    selected = {"box_count": quantity, "quantity": quantity, "destination": "north", "need_date": "2"}
     answers = {field["id"]: selected[field["id"]] for field in contract["fields"]}
 
     def submit():
@@ -38,7 +38,7 @@ def make_inquiries(api, owner, reviewer, plan, doc, request):
         event = accepted(api.post(path + "/submissions", headers=owner["headers"], json=form))
         assert accepted(api.post(path + "/submissions", headers=owner["headers"], json=form)) == event
         value = event["value"]
-        assert event["kind"] == "rfq" and value["state"] == "qualified"
+        assert event["kind"] == "rfq" and value["state"] == expected_state
         assert value["session_id"] == visit["entity_id"] and value["id"] == event["entity_id"]
         assert value["landing_source"] == visit["value"]["landing_source"]
         assert value["landing_digest"] == package["digest"] and value["landing_source"]["plan_digest"] == plan["digest"]
