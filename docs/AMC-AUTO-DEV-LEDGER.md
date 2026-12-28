@@ -13,11 +13,11 @@
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-13 · IN_PROGRESS. V1 có 22 đủ liên kết, WF-01 và WF-02 một phần. [Sales và RevOps](COMPANY-V2.md) mở rộng ở mức thiết kế, chưa nghiệm thu. |
 | Việc kế | AD-13 · So SHA và Actions mới nhất trên datnv41001/ac. Sửa CI nếu lỗi. Khi xanh, tiếp WF-01 đối chiếu định danh có căn cứ từ RFQ sang lead. Giữ tách khi thiếu bằng chứng. |
-| Lượt trước | MS158 · e9338a4d88 · [Duyệt đề xuất sửa giá và liên kết theo SKU](WF-11.md). Xem A–D. Phiên chủ dự án. |
+| Lượt trước | MS158 · WF-11 e9338a4d88 và giảm chuyển động 9aa441ec02. Xem A–D. Phiên chủ dự án. |
 | Phụ thuộc | WF-01 đọc app/lead_desk.py, tests/test_lead_desk.py, tests/test_rfq_desk_authority.py và docs/AMC-WORKFLOW-MATRIX.md. Chỉ dữ liệu mẫu, kiểm đúng khách, đồng ý từng mục đích, tách lại khi nhận diện sai. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
-| Sàn test | MS158 · e9338a4d88 · 2047 đạt, 1148 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ, 17 ca PG mới bỏ qua mặc định đều đạt khi bật PG. Xem D. |
+| Sàn test | MS158 · 9aa441ec02 · 2047 đạt, 1148 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ, 17 ca PG mới bỏ qua mặc định đều đạt khi bật PG. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
 | Fingerprint runtime | CPython 3.12.16. MS158 a488caf7703d APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
@@ -232,6 +232,8 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 **MS158 · bổ sung CI #455 · a6dc9d8e** · Tái hiện chữ đổi trước nền, 1,109 ở 820 px. Điều phối sửa CSS giảm chuyển động. Chụp hai giao diện tại 1440, 820, 390, kiểm tương phản ngay khi chuyển chủ đề, kiểm lại SQLite, PG, sàn và gói. Giữ ngưỡng. Lùi bằng revert. Cùng phạm vi và ngân sách.
 
+**MS158** · 9aa441ec02 đã sửa #455 trong lab. Giữ nguyên WF-11 và fingerprint. Kiểm trạng thái CI của HEAD sau khi đẩy.
+
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
 Ưu tiên bậc 4, milestone M2. Phụ thuộc AD-34 (đã xong) và AD-46 (còn cổng đo trên bộ holdout). Rủi ro: đường chạy có mô hình dựng brief theo quy ước fixture nên brief holdout bị đổi nội dung; hoặc phép đo lỗi công cụ mà bị đọc thành lỗi của model.
@@ -365,7 +367,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 
 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
 |---|---|---|---|
-| MS158 · [CI #454](https://github.com/datnv41001/ac/actions/runs/52234164018) | MS157 đạt. Chưa xác nhận WF-11 trên trang thật. | Điều phối | Giữ biên nhận nội bộ, kiểm lại CI theo SHA. |
+| MS158 · [CI #455](https://github.com/datnv41001/ac/actions/runs/52244887317) | ZIP đạt. Lỗi chuyển chủ đề ở 820 px. | Điều phối | Đã sửa, kiểm SHA mới trên Linux. |
 | MS154 · R71-01 | Phục hồi thật BLOCKED. Không phát hiện toàn bộ tệp cùng lùi mốc | Chủ Knowledge, DBA và PO | Cần nguồn và mốc độc lập, khóa ghi, cách ly, kiểm sau mất máy, đối soát thật và phê duyệt riêng. |
 | MS150 · WF-07 | Đề xuất có thể dài hơn đoạn hiển thị, có thể bị viết lại bên ngoài | Marketing và Sales | So điều kiện với nguồn trước khi tư vấn. Chỉ kiểm được bản giao và HTML thử. |
 | MS149 · P06 | Mốc nghiệp vụ có thể nhập muộn, số lần kiểm quyền tăng theo người nhận | RevOps và nền tảng | Kiểm tải lớn trước triển khai. Không tự gắn hạn hay suy quyền từ khả năng nhận việc. |
@@ -400,7 +402,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 | Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đã xử lý: lượt định kỳ 11:43 làm việc tới nơi, ghi ở cột Lượt 1 của lưu trữ phần F |
 | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded` | Không dùng được để đếm tiến triển | Vòng tự động | Đã xử lý: bộ đếm riêng ở mục 0 |
 | Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự án (XD-01, XD-02) | Mở |
-| MS158 · datnv41001, GitHub 0db591e6 trước WF-11. | Bản sao cùng ổ, còn lịch sử cũ. | Chủ dự án | Mở |
+| MS158 · datnv41001, GitHub a6dc9d8e trước sửa #455. | Bản sao cùng ổ, còn lịch sử cũ. | Chủ dự án | Mở |
 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
 | Tài liệu dự án dẫn tới hai tệp nghiên cứu không có trong checkout | Reviewer không tra được nguồn | Vòng tự động | AD-29 |
