@@ -272,3 +272,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS171 · Phân tích RevOps
 
 [V2-R05](V2-R05.md) tổng hợp lý do theo lần đóng đầu tiên và đối chiếu các khoản có hoặc thiếu nguồn với sổ tháng. Còn chi phí phục vụ, đối soát thực và kiểm chứng bằng dữ liệu được cấp quyền.
+
+## MS172 · Năng lực quý của đội Sales
+
+[V2-M01](V2-M01.md) kiểm tra năng lực từng đội và vùng bằng giả định gắn với bản phân bổ. Còn kế hoạch nhân sự theo thời gian và xác minh pháp nhân.

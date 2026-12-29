@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS172 · V2-M01 ngày 29/12/2026.** [Trưởng Sales đối chiếu năng lực](V2-M01.md) với chỉ tiêu từng đội và địa bàn trong lab. Giả định đi cùng bản được duyệt. Chưa đối chiếu nhân sự thực tế hoặc định danh pháp nhân.
+
 **MS171 · V2-R05 ngày 29/12/2026.** [Phân tích RevOps](V2-R05.md) trong lab dùng nhóm lý do Sales chọn khi đóng cơ hội. Báo cáo tài chính tách bút toán theo hoạt động hoặc liên kết thiếu. Chưa đối soát tiền thật hoặc đo tác động tăng thêm.
 
 **MS170 · V2-R04 ngày 29/12/2026.** [Theo dõi sau bán](V2-R04.md) trong lab tách việc đang mở, cần giao lại và đã xử lý theo đơn. Mốc mở do máy chủ ghi. Chưa có chính sách thời hạn, mở lại hoặc đồng bộ đơn thực.

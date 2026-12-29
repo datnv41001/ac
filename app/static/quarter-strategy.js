@@ -314,7 +314,7 @@ function createQuarterStrategy(api, mayLeave) {
         }else if(saved){
           info.textContent='Đã ghi nhận. Chọn Đọc lại phân bổ để xem kết quả.';
         }else if(e.status===422){
-          info.textContent='Kiểm tra đội, khu vực, doanh nghiệp và chỉ tiêu. Không ghi thông tin liên hệ.';
+          info.textContent='Kiểm tra đội, khu vực, doanh nghiệp, chỉ tiêu và giả định năng lực. Không ghi thông tin liên hệ.';
         }else{
           info.textContent=write?'Chưa rõ kết quả. Thử lại với cùng nội dung để kiểm tra.':
             'Chưa đọc được phân bổ. Kiểm tra kết nối rồi thử lại.';
@@ -323,6 +323,128 @@ function createQuarterStrategy(api, mayLeave) {
         busy=reload.disabled=body.inert=false;
         if(current() && restore && box.open && document.activeElement===document.body)summary.focus();
       }
+    }
+
+    const territoryKey=(team,region)=>JSON.stringify([team,region].map(
+      name=>name.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi').replaceAll('ß','ss').replaceAll('ς','σ')));
+    const horizon='Ước tính đủ 3 tháng với nhân sự riêng cho từng đội và khu vực. Đây là giả định lập kế hoạch, chưa phải doanh thu thực tế.';
+    function comparison(capacity,shortfall,surplus){
+      if(capacity==null)return 'Chưa ước tính năng lực';
+      const gap=shortfall>0?'Thiếu '+vnd(shortfall):surplus>0?'Dư '+vnd(surplus):'Vừa đủ chỉ tiêu';
+      return 'Ước tính '+vnd(capacity)+' · '+gap;
+    }
+    function reviewCapacity(section,review){
+      if(!review)return;
+      const box=add(section,'div',null,'capacity-review');
+      add(box,'strong','Năng lực bán hàng theo địa bàn');
+      add(box,'p',review.shortfall_vnd==null?
+        'Chưa tính được tổng thiếu. Còn '+review.missing_count+' địa bàn chưa có giả định.':
+        'Tổng thiếu '+vnd(review.shortfall_vnd)+' · Không bù trừ giữa các địa bàn.','capacity-total');
+      add(box,'small',horizon);
+      const rows=add(box,'div',null,'capacity-grid');
+      for(const area of review.territories){
+        const item=add(rows,'div',null,'capacity-area');
+        add(item,'strong',area.team+' · '+area.region);
+        add(item,'p','Chỉ tiêu '+vnd(area.assigned_vnd));
+        const a=area.assumptions;
+        if(a)add(item,'small',number(a.staff)+' người × '+number(a.monthly_opportunities)+' cơ hội đủ điều kiện/người/tháng × 3 tháng × '+
+          number(a.win_percent)+'% thắng × '+vnd(a.average_vnd)+'/đơn');
+        const result=add(item,'p',comparison(area.capacity_vnd,area.shortfall_vnd,area.surplus_vnd),'capacity-result');
+        result.classList.toggle('capacity-short',area.shortfall_vnd>0);
+      }
+      if(review.territories.some(t=>t.shortfall_vnd>0)){
+        add(box,'p','Kiểm tra nguồn cơ hội và nhân sự tại nơi thiếu trước khi chốt chỉ tiêu.');
+      }
+    }
+
+    function capacityEditor(form,prior){
+      const editor=add(form,'details',null,'sales-assumptions');
+      const heading=add(editor,'summary','Ước tính năng lực bán hàng (tùy chọn)');
+      add(editor,'p',horizon);
+      add(editor,'p','Mỗi cặp đội và khu vực dùng chung một bộ giả định. Không tính một người ở nhiều nơi. Để trống cả bốn ô nếu chưa có căn cứ.');
+      add(editor,'small','Dùng số nguyên. Tối đa 10.000 người và 10.000 cơ hội mỗi người mỗi tháng. Nhân số người, số cơ hội, 3 tháng, tỷ lệ thắng và giá trị đơn rồi làm tròn xuống đến đồng.');
+      const host=add(editor,'div',null,'capacity-fields');
+      const active=new Map(), saved=new Map();
+      // Use the server's allocation labels, even if the submitted assumption used a spelling variant.
+      for(const a of prior?.capacity_review?.territories||[]){
+        if(a.assumptions)saved.set(territoryKey(a.team,a.region),a.assumptions);
+      }
+      const limit=9000000000000000;
+      const fields=[
+        ['staff','Số người bán',0,10000],
+        ['monthly_opportunities','Cơ hội đủ điều kiện/người/tháng',0,10000],
+        ['win_percent','Tỷ lệ thắng dự kiến (%)',0,100],
+        ['average_vnd','Giá trị đơn trung bình (VND)',1,limit]
+      ];
+      function create(key){
+        const group=add(host,'fieldset',null,'capacity-inputs');
+        const legend=add(group,'legend'), values=saved.get(key);
+        const controls=fields.map(([name,label,min,max])=>{
+          const input=field(group,label,'number',values?.[name],false);
+          input.defaultValue=input.value;
+          input.min=min;input.max=max;input.step='1';
+          return [name,input];
+        });
+        const result=add(group,'p',null,'capacity-result');result.setAttribute('role','status');
+        return {group,legend,controls,result};
+      }
+      return lines=>{
+        const areas=new Map(), capacity=[];
+        for(const line of lines){
+          const team=line.team.value.trim(), region=line.region.value.trim();
+          if(!team || !region)continue;
+          const key=territoryKey(team,region);
+          if(!areas.has(key))areas.set(key,{team,region,target:0});
+          const area=areas.get(key), amount=line.amount.valueAsNumber;
+          area.target+=Number.isSafeInteger(amount) && amount>0?amount:NaN;
+        }
+        // Preserve a draft if a spelling edit is undone. Never transfer it to a new territory.
+        for(const [key,row] of active){
+          if(areas.has(key))continue;
+          // The unsaved guard forgets detached controls, even if the old territory is restored.
+          if(row.controls.some(([,i])=>i.value!==i.defaultValue || i.validity.badInput))form.dataset.studioDirty='true';
+          if(row.controls.some(([,input])=>input.value))saved.set(key,Object.fromEntries(row.controls.map(([k,i])=>[k,i.value])));
+          else saved.delete(key);
+          row.group.remove();active.delete(key);
+        }
+        editor.hidden=!areas.size;
+        let error='', total=0n, position=0;
+        for(const [key,{team,region,target}] of areas){
+          if(!active.has(key))active.set(key,create(key));
+          const {group,legend,controls,result}=active.get(key);
+          if(host.children[position]!==group)host.insertBefore(group,host.children[position]);
+          position++;
+          const name=team+' · '+region;
+          const caption=name+(Number.isSafeInteger(target)?' · Chỉ tiêu '+vnd(target):'');
+          if(legend.textContent!==caption)legend.textContent=caption;
+          const started=controls.some(([,i])=>i.value!=='' || i.validity.badInput);
+          let text='Chưa ước tính năng lực', short=false;
+          if(started){
+            if(controls.some(([,i])=>!i.validity.valid || !/^\d+$/.test(i.value) || !Number.isSafeInteger(i.valueAsNumber))){
+              text='Nhập đủ 4 số nguyên hợp lệ. Tỷ lệ thắng từ 0 đến 100%, giá trị đơn từ 1 VND.';
+              error ||= name+' · '+text;
+            }else{
+              const a=Object.fromEntries(controls.map(([k,i])=>[k,i.valueAsNumber]));
+              capacity.push({team,region,...a});
+              // Round once, after multiplication. Intermediate products may exceed Number precision.
+              const estimate=3n*BigInt(a.staff)*BigInt(a.monthly_opportunities)*BigInt(a.win_percent)*BigInt(a.average_vnd)/100n;
+              total+=estimate;
+              if(total>BigInt(limit)){
+                text='Tổng ước tính vượt '+vnd(limit)+'. Kiểm tra lại các giả định.';
+                error ||= text;
+              }else if(Number.isSafeInteger(target)){
+                const n=Number(estimate);
+                text=comparison(n,target-n,n-target);short=n<target;
+              }else text='Nhập đủ chỉ tiêu để đối chiếu.';
+            }
+          }
+          if(result.textContent!==text)result.textContent=text;
+          result.classList.toggle('capacity-short',short);
+        }
+        const title='Ước tính năng lực bán hàng (tùy chọn) · '+capacity.length+'/'+areas.size+' địa bàn';
+        if(heading.textContent!==title)heading.textContent=title;
+        return {capacity,error};
+      };
     }
 
     function draw(data){
@@ -379,6 +501,7 @@ function createQuarterStrategy(api, mayLeave) {
           const source=profile?.accounts.find(a=>a.observation_id===line.observation_id);
           if(source && line.account)add(entry,'small','Căn cứ · '+source.locator+' · '+line.observation_id.slice(0,8));
         }
+        reviewCapacity(section,row.capacity_review);
         if(pending){
           for(const old of prior.values())add(section,'p','Bỏ khỏi bản mới · '+old.account+' · '+vnd(old.amount_vnd));
           if(!grantId && row.can_approve){
@@ -417,6 +540,7 @@ function createQuarterStrategy(api, mayLeave) {
       const selected=()=>data.profiles[profile.selectedIndex];
       const rows=add(form,'div',null,'sales-lines'), lines=[];
       const more=add(form,'button','Thêm chỉ tiêu','secondary');more.type='button';
+      const estimates=capacityEditor(form,prior);
       const balance=add(form,'p',null,'sales-balance');balance.setAttribute('role','status');
       const save=add(form,'button','Lưu phân bổ để duyệt');save.type='submit';
       function choices(line,id){
@@ -439,10 +563,11 @@ function createQuarterStrategy(api, mayLeave) {
           sum+=n;
         }
         const over=sum>data.target_vnd, duplicate=accounts.size<lines.filter(line=>line.account.value).length;
-        save.disabled=invalid || over || duplicate;
+        const {error}=estimates(lines);
+        save.disabled=invalid || over || duplicate || !!error;
         balance.classList.toggle('engine-error',save.disabled);
         balance.textContent=invalid?'Chỉ nhập số tiền nguyên dương.':over?'Vượt mục tiêu doanh thu. Giảm chỉ tiêu trước khi lưu.':
-          duplicate?'Mỗi doanh nghiệp chỉ nhận một chỉ tiêu.':'Dự kiến giao '+vnd(sum)+' · Còn lại '+vnd(data.target_vnd-sum);
+          duplicate?'Mỗi doanh nghiệp chỉ nhận một chỉ tiêu.':error || 'Dự kiến giao '+vnd(sum)+' · Còn lại '+vnd(data.target_vnd-sum);
       }
       function append(row){
         const item=add(rows,'fieldset',null,'sales-line');
@@ -483,6 +608,9 @@ function createQuarterStrategy(api, mayLeave) {
           profile_digest:p.digest,basis_digest:p.basis_digest,allocations:lines.map(line=>({
             team:line.team.value.trim(),region:line.region.value.trim(),observation_id:line.account.value,amount_vnd:line.amount.valueAsNumber
           }))};
+        const {capacity,error}=estimates(lines);
+        if(error){totals();return;}
+        if(capacity.length)payload.capacity=capacity;
         if(grantId)payload.grant_id=grantId;
         const next=JSON.stringify(payload);
         if(next!==signature){key=crypto.randomUUID();signature=next;}

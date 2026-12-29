@@ -132,7 +132,10 @@ def submit(store, strategy_id, body, save):
         missing()
     if body.grant_id != current:
         conflict("Quyền lập kế hoạch đã thay đổi. Tải lại chiến lược quý.")
-    fingerprint = digest(canonical([PROPOSAL, strategy_id, body.model_dump(mode="json")]))
+    payload = body.model_dump(mode="json")
+    if body.capacity is None:
+        payload.pop("capacity")  # Preserve fingerprints for delegated proposals issued before MS172.
+    fingerprint = digest(canonical([PROPOSAL, strategy_id, payload]))
     params = dict(strategy_id=strategy_id, grant_id=current, key=body.key, request_digest=fingerprint)
     if store.postgres:
         old = procedure(store, "retry", **params)

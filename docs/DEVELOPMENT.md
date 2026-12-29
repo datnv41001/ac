@@ -38,6 +38,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 12. Thử [V2-R03](V2-R03.md) với 3, 5 và 11 hộp. Kiểm tra số lượng gốc, điều kiện giá, nguồn tồn kho, cấp lại quyền và xung đột báo giá.
 13. Thử [V2-R04](V2-R04.md) với hai đơn, giao lại phiếu khi người cũ mất quyền, kiểm tra thời điểm mở, tìm kiếm, quyền theo biểu mẫu và phiên bản sau hoàn.
 14. Thử [V2-R05](V2-R05.md) với nhóm lý do khi đóng cơ hội, gửi lại, thay quyền và xem khoản hoàn ở tháng kế. Kiểm hàm bàn giao /8.
+15. Thử [V2-M01](V2-M01.md) khi một địa bàn thiếu, một nơi dư. Kiểm bản có 0 người, bản thiếu giả định, lệnh cũ và quyền duyệt.
 
 ## CI
 

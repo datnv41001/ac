@@ -37,3 +37,15 @@
 #quarter-strategy .sales-planner li{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:center}
 #quarter-strategy .sales-person{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-block:.7rem}
 #quarter-strategy .sales-person code{user-select:all;white-space:normal;color:var(--ink);overflow-wrap:anywhere}
+
+#quarter-strategy :is(.capacity-review,.sales-assumptions){border-block-start:1px solid var(--border);margin-top:.7rem;min-width:0}
+#quarter-strategy .capacity-review{display:grid;grid-template-columns:minmax(0,1fr);gap:.4rem;padding-top:.7rem}
+#quarter-strategy .capacity-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:.7rem}
+#quarter-strategy .capacity-area{display:grid;gap:.3rem;align-content:start;padding:.75rem;background:var(--paper);color:var(--ink);border-radius:var(--radius)}
+#quarter-strategy :is(.capacity-review,.sales-assumptions) small{display:block;color:var(--ink)}
+#quarter-strategy .sales-assumptions :is(p,small){margin-bottom:.5rem}
+#quarter-strategy .capacity-fields{display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr)}
+#quarter-strategy .capacity-inputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end}
+#quarter-strategy .capacity-inputs legend{max-width:100%;font-weight:650;overflow-wrap:anywhere}
+#quarter-strategy .capacity-result{grid-column:1/-1;font-weight:600;font-variant-numeric:tabular-nums}
+#quarter-strategy .capacity-short{padding:.45rem .6rem;border-radius:.35rem;color:var(--warn);background:var(--warn-bg)}

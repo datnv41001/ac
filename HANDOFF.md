@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS172 · Năng lực theo địa bàn · 29/12/2026
+
+Xem [V2-M01](docs/V2-M01.md). Kiểm giả định cùng bản đề xuất, tách số chưa giao khỏi năng lực thiếu. Dùng hai tài khoản và kiểm lại khi nguồn hoặc phân công thay đổi. Cập nhật API và giao diện cùng nhau. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS171 · RevOps và phản hồi theo nhóm · 29/12/2026
 
 Xem [V2-R05](docs/V2-R05.md). Dừng API cũ và chạy migration lên `campaign-role-desk/8` trước khi mở lại. Kiểm số thắng thua khi có hủy hoặc nuôi dưỡng, kiểm nguồn thiếu khi tổng ròng bằng 0. Thử thu hồi quyền. Mục 0 của sổ chọn việc tiếp theo.

@@ -62,11 +62,9 @@ def account_name(excerpt):
             return name
 
 
-class Allocation(Input):
+class Territory(Input):
     team: Annotated[Name, Field(max_length=64)]
     region: Annotated[Name, Field(max_length=64)]
-    observation_id: Ref
-    amount_vnd: Annotated[Money, Field(gt=0)]
 
     @field_validator("team", "region")
     @classmethod
@@ -74,6 +72,54 @@ class Allocation(Input):
         if not label_ok(value):
             raise ValueError("Dùng tên đội và vùng, không nhập thông tin liên hệ.")
         return value
+
+
+class Allocation(Territory):
+    observation_id: Ref
+    amount_vnd: Annotated[Money, Field(gt=0)]
+
+
+class Capacity(Territory):
+    """Dedicated staff over a full quarter. Never infer these values from the allocation."""
+    staff: Annotated[StrictInt, Field(ge=0, le=10_000)]
+    monthly_opportunities: Annotated[StrictInt, Field(ge=0, le=10_000)]
+    win_percent: Annotated[StrictInt, Field(ge=0, le=100)]
+    average_vnd: Annotated[Money, Field(gt=0)]
+
+
+def territory_key(line):
+    return normalized(line["team"]), normalized(line["region"])
+
+
+def capacity_review(row):
+    """Compare signed assumptions with assigned revenue once per team/region, never net across pairs."""
+    areas = {}
+    for line in row["allocations"]:
+        key = territory_key(line)
+        if key not in areas:
+            areas[key] = dict(team=line["team"], region=line["region"], assigned_vnd=0, assumptions=None,
+                              capacity_vnd=None, shortfall_vnd=None, surplus_vnd=None)
+        areas[key]["assigned_vnd"] += line["amount_vnd"]
+
+    total = 0
+    for item in row.get("capacity") or ():
+        area = areas.get(territory_key(item))
+        if area is None:
+            conflict("Chỉ ước tính cho đội và địa bàn đã được giao chỉ tiêu.")
+        if area["assumptions"] is not None:
+            conflict("Mỗi cặp đội và địa bàn chỉ dùng một bộ giả định năng lực.")
+        # Keep full precision through the percentage multiplication, then floor once per pair.
+        estimate = item["staff"] * item["monthly_opportunities"] * 3 * item["win_percent"] * item["average_vnd"] // 100
+        total += estimate
+        if total > 9_000_000_000_000_000:
+            conflict("Tổng năng lực ước tính vượt giới hạn tiền tệ. Kiểm tra lại giả định.")
+        gap = area["assigned_vnd"] - estimate
+        inputs = {k: item[k] for k in ("staff", "monthly_opportunities", "win_percent", "average_vnd")}
+        area.update(assumptions=inputs, capacity_vnd=estimate, shortfall_vnd=max(0, gap), surplus_vnd=max(0, -gap))
+
+    missing_count = sum(area["assumptions"] is None for area in areas.values())
+    return dict(territories=list(areas.values()), missing_count=missing_count,
+                shortfall_vnd=None if missing_count else sum(area["shortfall_vnd"] for area in areas.values()))
 
 
 class Proposal(Input):
@@ -85,6 +131,7 @@ class Proposal(Input):
     profile_digest: strategy.Digest
     basis_digest: strategy.Digest
     allocations: list[Allocation] = Field(min_length=1, max_length=30)
+    capacity: list[Capacity] | None = Field(default=None, min_length=1, max_length=30)
 
 
 class Approval(Input):
@@ -171,8 +218,10 @@ def eligible_amount(store, row):
 
 def totals(allocations, field):
     result = Counter()
+    labels = {}
     for allocation in allocations:
-        result[allocation[field]] += allocation["amount_vnd"]
+        label = labels.setdefault(normalized(allocation[field]), allocation[field])
+        result[label] += allocation["amount_vnd"]
     return dict(result)
 
 
@@ -203,6 +252,11 @@ def read(strategy_id: Ref, store=Depends(planner.board_reader)):
         view = dict(row, status=status, allocations=lines, can_approve=store.approver and status == "proposed" and record.actor != store.actor,
                     proposed_at=stamp(record.effective_at), approved_at=stamp(accepted.effective_at) if accepted else None,
                     by_team=totals(lines, "team"), by_region=totals(lines, "region"))
+        if status == "blocked":
+            view.pop("capacity", None)
+            view["capacity_review"] = None
+        else:
+            view["capacity_review"] = capacity_review(row)
         if not store.approver:
             view.pop("grant_id", None)
         history.append(view)
@@ -227,6 +281,7 @@ def validate(store, strategy_id, row):
     assigned = sum(a["amount_vnd"] for a in row["allocations"])
     if assigned > target:
         conflict("Tổng phân bổ vượt mục tiêu doanh thu quý.")
+    capacity_review(row)  # Validate against the same live allocations on proposal and independent approval.
     return dict(target_vnd=target, assigned_vnd=assigned, unallocated_vnd=target - assigned)
 
 

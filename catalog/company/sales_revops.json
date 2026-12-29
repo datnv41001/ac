@@ -77,9 +77,11 @@
         "tests/test_icp_profile.py::test_profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides",
         "tests/test_quarter_strategy.py::test_a_campaign_plan_serves_the_approved_strategy_and_falls_with_it",
         "tests/test_sales_targets.py::test_quarter_targets_keep_approved_history_until_independent_switch",
-        "tests/test_sales_planner.py::test_handoff_keeps_signed_targets_but_disables_pending_work_and_independent_review_still_applies"
+        "tests/test_sales_planner.py::test_handoff_keeps_signed_targets_but_disables_pending_work_and_independent_review_still_applies",
+        "tests/test_sales_capacity.py::test_territory_surplus_never_hides_another_shortfall_or_unallocated_revenue",
+        "tests/test_sales_capacity.py::test_scoped_assumptions_follow_live_grants_and_withdrawn_evidence"
       ],
-      "gap": "Lab có chỉ tiêu theo tài khoản, đội và vùng, giao quyền theo thương hiệu. Còn năng lực nhân sự và định danh pháp nhân."
+      "gap": "Trong lab, năng lực quý theo đội và vùng dùng giả định cùng bản chỉ tiêu. Còn xác minh nhân sự, biến động trong quý và định danh pháp nhân."
     },
     {
       "id": "V2-M02",
