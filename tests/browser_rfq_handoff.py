@@ -113,8 +113,10 @@ def test_contact_review_is_scoped_to_one_rfq_and_hidden_from_sales(api, workforc
             other_panel.locator("summary").click()
             other_panel.get_by_label("Họ tên mẫu").fill("Nguyễn Lan")
             other_panel.get_by_label("Số điện thoại").fill(other_phone)
-            other_panel.get_by_role("checkbox").check()
-            other_panel.get_by_role("button", name="Ghi biểu mẫu thử").click()
+            other_panel.get_by_label("Đã đối chiếu đồng ý nhận báo giá").check()
+            with manager.expect_response(lambda r: r.url.endswith(leads + "/forms") and r.request.method == "POST") as posted:
+                other_panel.get_by_role("button", name="Ghi biểu mẫu thử").click()
+            assert [c["purpose"] for c in posted.value.request.post_data_json["consents"]] == ["quote_request"]
             expect(other_panel.get_by_role("button", name="Đề xuất liên kết")).to_be_visible()
             assert get(links + other)["candidate"]["lead_id"] != a["lead_id"]
             other_panel.locator("summary").click()

@@ -42,8 +42,13 @@ BEGIN
  ), visible AS (
   SELECT e->>'entity' AS entity,e->>'entity_id' AS id,CASE WHEN r='reviewer' THEN jsonb_build_object(
     'id', e->'entity_id','plan_id', e->'plan_id','state',e->'value'->'state','revision',e->'value'->'revision')
+    WHEN r IN ('marketing_operator','sales_recipient') AND q->>'aftercare' IS DISTINCT FROM '1'
+      THEN (e->'value')-'support'-'support_grant'-'nurture_receipt'
     ELSE e->'value' END AS value FROM newest
-  WHERE r IN ('marketing_operator','business_owner','reviewer') OR (e->'value'->>'assignee_id'=u AND
+  -- Older API processes lack the field projection for service tickets.
+  WHERE (r='service_assignee' AND q->>'aftercare'='1' AND e->>'entity'='leads'
+         AND e#>>'{value,support,assignee_id}'=u AND e#>>'{value,support_grant}'=grant_id)
+     OR r IN ('marketing_operator','business_owner','reviewer') OR (e->'value'->>'assignee_id'=u AND
      (r='sales_recipient' AND e->>'entity'='leads' OR r='service_assignee' AND e->>'entity'='appointments'))
  ) SELECT coalesce(jsonb_agg(jsonb_build_object('entity',entity,'value',value) ORDER BY entity,id),'[]'::jsonb) INTO items FROM visible;
  SELECT coalesce(max((k.result->>'sequence')::int),0)+1 INTO seq FROM public.knowledge_commands k
@@ -163,11 +168,12 @@ BEGIN
  IF op='inspect' THEN
    SELECT coalesce(jsonb_agg(k.result ORDER BY k.effective_at,k.id),'[]'::jsonb) INTO notes FROM public.knowledge_commands k
    WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_desk_feedback' AND k.result->>'campaign_id'=cid
+   AND (r<>'service_assignee' OR k.result->>'entity'='appointments')
    AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'=k.result->>'entity'
               AND x->'value'->>'id'=k.result->>'entity_id');
    -- Internal lookup for quote permission, limited to RFQs already visible to this actor.
    -- Do not join or expose lead/contact records to the campaign role.
-   IF r IN ('marketing_operator','business_owner','sales_recipient') THEN
+   IF r IN ('marketing_operator','business_owner','sales_recipient','service_assignee') THEN
      SELECT jsonb_object_agg(k.result->>'entity_id',k.id) INTO sources FROM public.knowledge_commands k
      WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
        AND k.operation='campaign_sandbox_v2' AND k.result->>'campaign_id'=cid AND k.result->>'kind'='rfq'
@@ -185,6 +191,20 @@ BEGIN
      THEN NOT (prior ? 'landing_source' AND event->>'step' IN ('quote','order'))
        AND (r IN ('marketing_operator','business_owner') AND event->>'step' IN ('refer','assign','reassign','cancel')
         OR r='sales_recipient' AND event->>'step' IN ('accept','reject','quote','order'))
+   WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='aftercare'
+     THEN q->>'aftercare'='1' AND prior ? 'landing_source'
+       AND (r='marketing_operator' AND event->>'step'='nurture' AND prior->>'state'='rejected'
+              AND NOT prior ? 'nurture_receipt' AND event#>>'{value,nurture_receipt}'=event->>'id'
+         OR prior->>'state'='confirmed' AND prior#>>'{opportunity,status}'='won'
+              AND event#>>'{value,support,order_id}'=prior#>>'{opportunity,order_id}'
+              AND (r='business_owner' AND event->>'step'='open' AND NOT prior ? 'support'
+                   AND event#>>'{value,support,id}'=event->>'id' AND event#>>'{value,support,status}'='open'
+                OR r='business_owner' AND event->>'step'='transfer' AND prior#>>'{support,status}'='open'
+                   AND (event#>'{value,support}')-'assignee_id'=(prior->'support')-'assignee_id'
+                OR r='service_assignee' AND event->>'step'='resolve' AND prior#>>'{support,assignee_id}'=u
+                   AND prior->>'support_grant'=grant_id
+                   AND prior#>>'{support,status}'='open'
+                   AND event#>'{value,support}'=(prior->'support'||'{"status":"resolved"}'::jsonb)))
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='quotation'
      THEN prior ? 'landing_source' AND prior->>'state' IN ('accepted','quoted')
        AND ((r='sales_recipient' AND prior->>'assignee_id'=u AND event->>'step' IN ('draft','win','lose'))
@@ -209,4 +229,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/5';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/6';

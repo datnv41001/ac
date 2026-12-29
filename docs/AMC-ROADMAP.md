@@ -240,3 +240,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS163 · Từ cơ hội đến đơn nội bộ
 
 [V2-W04](V2-W04.md) giữ lịch sử giá, yêu cầu người khác duyệt bản hiện hành, ghi lý do thắng thua và ngăn nhân đơn khi gửi lại. Tiếp theo là V2-W05, dùng sự kiện đóng cơ hội để trả lại Marketing hoặc chuyển yêu cầu gắn đơn cho bộ phận chăm sóc. Kiểm quyền tiếp thị riêng với quyền hỗ trợ.
+
+## MS164 · Sau bán và phản hồi
+
+[V2-W05](V2-W05.md) tách quyền theo biểu mẫu, liên kết phiếu hỗ trợ với đơn đã xác nhận và cập nhật giá trị ròng sau hoàn. Mức kiểm chứng trong lab.

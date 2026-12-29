@@ -160,12 +160,14 @@
       ],
       "app": [
         "app/support_desk.py",
-        "app/contact_sequences.py"
+        "app/contact_sequences.py",
+        "app/rfq_aftercare.py"
       ],
       "tests": [
-        "tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved"
+        "tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved",
+        "tests/test_rfq_aftercare.py::test_aftercare_sqlite"
       ],
-      "gap": "Chưa có hồ sơ sau bán gắn đơn, khiếu nại, gia hạn và giá trị vòng đời. Không dùng thuê bao AMC thay đơn người mua."
+      "gap": "Lab có một phiếu hỗ trợ theo đơn đã xác nhận. Còn khiếu nại, gia hạn và giá trị vòng đời. Không dùng thuê bao AMC thay đơn người mua."
     },
     {
       "id": "V2-M06",

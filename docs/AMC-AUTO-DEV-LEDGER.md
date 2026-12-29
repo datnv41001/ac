@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS163 · 21c90a236e · 2055 đạt, 1154 bỏ qua, 0 lỗi, 43 subtest. Giữ từng ca cũ. Ca mới PG bỏ qua mặc định đạt khi bật PG. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS163 4a0524c9c3d4 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS164 66b5e3477f56 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -236,9 +236,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS162](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms162) lưu tư vấn Sales.
 
-**MS163 · AD-13 · V2-W04** · Nền datnv41001/ac main 1f383724a4f2ca814e54bfe6ab0e496e09c74282. Theo mục 0, V2 §8–9 và COMPANY-V2, Sales lập bản báo giá từ RFQ trang đích đã nhận. Quản lý kinh doanh duyệt độc lập, sửa giá phải duyệt lại. Chỉ nháp khi thiếu giá hoặc tồn. Chốt lý do thắng thua. Kiểm lại nguồn, đồng ý, phân công, không trùng đơn khi thử lại, không ghi doanh thu tự động. Chặn lệnh cũ trên phiếu trang đích. Chỉ nâng hàm lựa chọn trong lab PG, không bảng mới. Không gửi thật, chi phí ngoài, mô hình hay dữ liệu khách. Điều phối tích hợp, clock149 rà truy cập, qa149 soạn kiểm API, ux149 thử UI. Đỏ trước sửa, SQLite, PG, Chromium 3 cỡ 2 màu, runtime, ma trận, toàn sàn, CI và gói. Ca riêng PG cho phép bỏ qua mặc định khi đạt trên PG. Dừng nếu lộ dữ liệu hoặc mất quyền. Lùi bằng dừng ghi, phục hồi mã và hàm trên bản sao, giữ dấu rút. Bằng chứng evidence/AD-13/MS163. Phí phiên chưa đo.
+[Phiếu MS163](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms163) lưu báo giá.
 
-**MS163** · 21c90a236e tích hợp. Rà chéo khóa cả chỉnh doanh thu, xử lý hủy sau chốt, thu hồi quyền, điều kiện nguồn và trình bày chênh lệch giá. Chưa gửi báo giá thật. Xem A–D.
+**MS164 · AD-13 · V2-W05** · Nền datnv41001/ac main 6825063a1f9f7f5fbb7cdc26ede98e90e013d955. Theo §8–9 và COMPANY-V2. Marketing nhận lý do trả lại. Chỉ xếp nuôi dưỡng khi còn quyền ưu đãi. Chủ kinh doanh giao hỗ trợ theo đơn xác nhận và quyền riêng. Hoàn một phần giảm giá trị ròng. Điều phối sửa API, PG, sổ và tích hợp. salesqa soạn kiểm API, deskui soạn UI và kiểm Chromium, policy rà quyền. Dùng nhật ký, vai trò và khóa hiện hành. Chỉ lab giả lập, không liên hệ thật, không mô hình hay phí ngoài. Tái hiện thiếu, SQLite, PG, giao diện 3 cỡ 2 màu, toàn sàn, runtime, ma trận và CI. Ca mới PG bỏ qua mặc định nếu đạt riêng. Dừng khi lộ dữ liệu hoặc mất quyền. Lùi bằng dừng ghi, phục hồi mã và hàm đồng bộ, giữ lần rút. Bằng chứng evidence/AD-13/MS164. Phí phiên chưa đo.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

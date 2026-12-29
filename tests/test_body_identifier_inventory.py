@@ -53,9 +53,11 @@ PINNED = {
         "appointment_id",
         "assignee_id",
         "entity_id",
+        "order_id",
         "plan_id",
         "request_id",
         "rfq_id",
+        "ticket_id",
     ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/claim-sheets": (
         "deliverable_id",

@@ -129,7 +129,7 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         conflict("Assignee is only set by the assignment command")
     if cmd.step in {"reject", "cancel", "correct", "refund", "accept","reassign"} and not cmd.reason:
         conflict("Record the Sales feedback or correction reason")
-    if cmd.reason and row.get("opportunity"):
+    if cmd.reason and (row.get("opportunity") or (row.get("landing_source") and cmd.step == "reject")):
         from .redaction import mask
         if not cmd.reason.strip() or mask(cmd.reason) != cmd.reason:
             conflict("Ghi lý do xử lý cơ hội, bỏ thông tin liên hệ.")

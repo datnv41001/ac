@@ -12,14 +12,14 @@ def originals(rows, ids):
             and row.result["entity_id"] in ids and row.result["value"]["revision"] == 1}
 
 
-def stopped(store, user, campaign_id, receipts, *, lock=False):
-    """Use only the internal consent ledger. Never project contact data into a campaign inbox."""
+def purposes(store, user, campaign_id, receipts, *, lock=False):
+    """The grant belongs to the original form, not a lead, brand or phone number."""
     if not receipts:
-        return set()
+        return {}
     desk = Desk(store.db, user, **store.scope, write=False)
     if lock and store.postgres:
-        # Campaign writes already hold the brand lock. Withdrawal may be on another
-        # brand of this client, so take the same client lock as Lead Desk before reading.
+        # Take the Lead Desk client lock after the campaign brand lock. A withdrawal
+        # can have been written from another brand of this client.
         scope = store.scope
         store.db.execute(text("SELECT pg_advisory_xact_lock(hashtextextended(:held,145))"),
                          {"held": f"leads:{scope['tenant_id']}:{scope['client_id']}"})
@@ -30,15 +30,21 @@ def stopped(store, user, campaign_id, receipts, *, lock=False):
     forms = desk.query(Record).where(
         Record.operation == FORM, Record.brand_id == store.scope["brand_id"], request.in_(keys)
     ).with_only_columns(form_id, request, data["consents"])
-    matched = {fid: (keys[key], grants) for fid, key, grants in store.db.execute(forms)}
+    matched = {fid: (keys[key], {g["purpose"] for g in grants}) for fid, key, grants in store.db.execute(forms)}
     if not matched:
-        return set()
+        return {}
     withdrawals = desk.query(Record).where(
-        Record.operation == WITHDRAW, data["purpose"].as_string() == "quote_request", form_id.in_(matched)
-    ).with_only_columns(form_id)
-    withdrawn = set(store.db.scalars(withdrawals))
-    return {rid for fid, (rid, grants) in matched.items()
-            if fid in withdrawn or not any(g["purpose"] == "quote_request" for g in grants)}
+        Record.operation == WITHDRAW, form_id.in_(matched)
+    ).with_only_columns(form_id, data["purpose"].as_string())
+    for fid, purpose in store.db.execute(withdrawals):
+        matched[fid][1].discard(purpose)
+    return dict(matched.values())
+
+
+def stopped(store, user, campaign_id, receipts, *, lock=False):
+    # Only the original landing quote has its own grant without a linked form.
+    matched = purposes(store, user, campaign_id, receipts, lock=lock)
+    return {rid for rid, rights in matched.items() if "quote_request" not in rights}
 
 
 def check(store, user, campaign_id, body, value, receipts):

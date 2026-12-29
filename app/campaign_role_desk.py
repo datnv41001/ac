@@ -7,7 +7,7 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_advice, rfq_permission, rfq_quotes
+from . import rfq_advice, rfq_aftercare, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
 from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
@@ -42,7 +42,7 @@ class Feedback(Command):
     note: Note
 
 
-Decision = Annotated[rfq_quotes.Quotation | Sales | Consultation | AppointmentDecision | Feedback,Field(discriminator="kind")]
+Decision = Annotated[rfq_aftercare.Aftercare | rfq_quotes.Quotation | Sales | Consultation | AppointmentDecision | Feedback,Field(discriminator="kind")]
 
 
 def sqlite_membership_epochs(connection):
@@ -163,7 +163,7 @@ class Desk:
         self.db,self.actor,self.cid,self.role=db,user.id,cid,role
 
     def procedure(self,mode,**params):
-        q={**self.store.scope,"campaign_id":self.cid,"role":self.role,"actor":self.actor,"mode":mode,**params}
+        q={**self.store.scope,"campaign_id":self.cid,"role":self.role,"actor":self.actor,"mode":mode,"aftercare":1,**params}
         signed=signed_document(self.db,self.actor,"campaign_role_desk",q)
         return self.db.scalar(text("SELECT amc_acl.campaign_desk(:doc,:proof)"),signed)
 
@@ -199,13 +199,17 @@ class Desk:
         for (entity,_),value in sorted(current.items()):
             if self.role=="reviewer":
                 value={k:value[k] for k in ("id","revision","plan_id","state")}
+            elif self.role == "service_assignee" and entity == "leads":
+                if (value.get("support") or {}).get("assignee_id") != self.actor or not rfq_aftercare.assigned(self, value):
+                    continue
             elif self.role not in ROUTING and (value.get("assignee_id")!=self.actor or
                     entity!={"sales_recipient":"leads","service_assignee":"appointments"}.get(self.role)):
                 continue
             items.append({"entity":entity,"value":value})
         replay=next(({"digest":r.request_digest,"result":r.result} for r in rows if r.actor==self.actor and r.key==key),None)
         allowed={(x["entity"],x["value"]["id"]) for x in items}
-        notes=[r.result for r in rows if r.operation==FEEDBACK and (r.result["entity"],r.result["entity_id"]) in allowed]
+        notes=[r.result for r in rows if r.operation==FEEDBACK and (r.result["entity"],r.result["entity_id"]) in allowed
+               and not (self.role == "service_assignee" and r.result["entity"] == "leads")]
         visible = {rid for kind, rid in allowed if kind == "leads" and self.role != "reviewer"}
         return {"sources": rfq_permission.originals(rows, visible), "items":items,"feedback":sorted(notes,key=lambda r:(r["recorded_at"],r["id"])),"replay":replay,
                 "sequence":(journal[-1]["sequence"] if journal else 0)+1}
@@ -275,27 +279,44 @@ def sales_queue(items, observed_at, eligible):
 
 def visible_decision(role, record):
     value = record.get("value", {})
-    if role == "marketing_operator" and "opportunity" in value:
-        return {**record, "value": {k: v for k, v in value.items() if k != "opportunity"}}
-    return record
+    if record.get("entity") != "leads" or not value:
+        return record
+    if role == "service_assignee":
+        fields = ("id", "plan_id", "revision", "state", "support")
+        return {**record, "value": {k: value[k] for k in fields}}
+    hidden = {"nurture_receipt", "support_grant"}
+    if role != "business_owner":
+        hidden.add("support")
+    if role == "marketing_operator":
+        hidden.add("opportunity")
+        if value.get("opportunity"):
+            hidden.update({"gross_vnd", "refunded_vnd"})
+        if value.get("landing_source") and value["state"] == "rejected":
+            value = {**value, "feedback": [{**f, "text": rfq_aftercare.returned(value)} if f["step"] == "reject" else f
+                                           for f in value["feedback"]]}
+    return {**record, "value": {k: v for k, v in value.items() if k not in hidden}}
 
 
-@router.get("/{role}/inbox")
+@router.get("/{role}/inbox", dependencies=[Depends(no_cache)])
 def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user),db:Session=Depends(get_db)):
     desk=Desk(db,user,tenant_id,campaign_id,role,write=False)
     state=desk.inspect()
     result = {"campaign_id": campaign_id, "role": role, "items": state["items"], "feedback": state["feedback"]}
+    grants = rfq_permission.purposes(desk.store, user, campaign_id, state["sources"])
+    if role != "reviewer":
+        result["items"] = [visible_decision(role, item) for item in state["items"]
+                           if item["entity"] != "leads" or rfq_aftercare.project(
+                               desk, item, grants.get(item["value"]["id"], ()))]
     if role in ROUTING or role == "sales_recipient":
-        stopped = rfq_permission.stopped(desk.store, user, campaign_id, state["sources"])
-        for item in state["items"]:
+        stopped = {rid for rid, rights in grants.items() if "quote_request" not in rights}
+        for item in result["items"]:
             if item["entity"] == "leads":
                 value = item["value"]
                 item["identity_review"] = rfq_identity_review(value)
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
-        result["items"] = [visible_decision(role, item) for item in state["items"]]
-        result["sales_queue"] = sales_queue(state["items"], desk.store.now(), desk.eligible)
+        result["sales_queue"] = sales_queue(result["items"], desk.store.now(), desk.eligible)
     return result
 
 
@@ -311,6 +332,8 @@ def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
 
 
 def permitted(role,cmd):
+    if isinstance(cmd, rfq_aftercare.Aftercare):
+        return role == rfq_aftercare.ROLES[cmd.step]
     if isinstance(cmd, rfq_quotes.Quotation):
         return role == ("business_owner" if cmd.step == "approve" else "sales_recipient")
     if isinstance(cmd,Feedback):
@@ -326,7 +349,7 @@ def permitted(role,cmd):
     return role=="service_assignee" and cmd.step in {"complete","no_show","cancel"}
 
 
-@router.post("/{role}/decisions")
+@router.post("/{role}/decisions", dependencies=[Depends(no_cache)])
 def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depends(current_user),db:Session=Depends(get_db)):
     if not permitted(role,body):
         missing()
@@ -341,16 +364,24 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     state=desk.inspect(key)
     if isinstance(body,Feedback):
         entity,ident=body.entity,body.entity_id
-    elif isinstance(body, (Sales, Consultation, rfq_quotes.Quotation)):
+    elif isinstance(body, (Sales, Consultation, rfq_quotes.Quotation, rfq_aftercare.Aftercare)):
         entity,ident="leads",body.rfq_id
     else:
         entity,ident="appointments",body.appointment_id
     prior=next((x["value"] for x in state["items"] if x["entity"]==entity and x["value"]["id"]==ident),None)
     if not prior or prior["plan_id"]!=body.plan_id:
         missing()
+    if isinstance(body, rfq_aftercare.Aftercare):
+        rfq_aftercare.check(desk, user, body, prior, state["sources"])
     if old:=state["replay"]:
         if old["digest"]!=fingerprint:
             conflict("Request already used for another business decision")
+        if isinstance(body, rfq_aftercare.Aftercare) and body.step in {"open", "transfer"}:
+            saved = old["result"]["value"]
+            if (saved["support_grant"] != prior.get("support_grant") or
+                    saved["support"]["assignee_id"] != prior["support"]["assignee_id"] or
+                    not rfq_aftercare.assigned(desk, prior)):
+                conflict("Phân công hỗ trợ đã thay đổi. Đọc lại phiếu.")
         return visible_decision(role, old["result"])
     if prior["revision"]!=body.expected_revision:
         conflict("The business case revision changed; reload the inbox")
@@ -363,7 +394,9 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         op=OP
         state_slice={entity:{ident:prior}}
         plan={"id":body.plan_id}
-        if isinstance(body, rfq_quotes.Quotation):
+        if isinstance(body, rfq_aftercare.Aftercare):
+            value = rfq_aftercare.decide(desk, body, prior, event)
+        elif isinstance(body, rfq_quotes.Quotation):
             rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
             value = rfq_quotes.decide(desk, body, prior, event)
         elif isinstance(body, (Sales, Consultation)):
