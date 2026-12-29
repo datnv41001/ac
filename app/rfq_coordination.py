@@ -1,4 +1,5 @@
 """Current next steps for visible RFQs. No ownership changes or commercial decisions on read."""
+from . import rfq_qualification
 from .knowledge_store import aware, parse_time, stamp
 
 ROUTING = {"received": "refer", "qualified": "assign", "awaiting_assignment": "assign"}
@@ -46,6 +47,13 @@ def next_step(value, role, eligible):
     return ("review_quote" if draft else "draft_quote"), subject
 
 
+def missing_codes(value):
+    # Legacy or damaged lists must not copy arbitrary text into the action summary.
+    fields = value.get("missing")
+    allowed = ("quantity", "location", "required_date", "commercial_moq")
+    return [key for key in allowed if key in fields] if isinstance(fields, list) else []
+
+
 def snapshot(items, role, observed_at, eligible):
     """Use only consent-checked, role-filtered items. Never duplicate answers, feedback or terms."""
     now = aware(observed_at)
@@ -57,8 +65,9 @@ def snapshot(items, role, observed_at, eligible):
         if value.get("contact_purpose") != "quote_request":
             continue
         # Legacy landing events can lack an intake entirely. Never infer consent from attribution.
-        if value.get("landing_source") or "intake" in value:
-            consent = (value.get("intake") or {}).get("consent")
+        if "landing_source" in value or "intake" in value:
+            intake = value.get("intake")
+            consent = intake.get("consent") if isinstance(intake, dict) else None
             if consent != {"purpose": "quote_request", "granted": True} or consent["granted"] is not True:
                 continue
         action, subject = next_step(value, role, eligible)
@@ -67,7 +76,8 @@ def snapshot(items, role, observed_at, eligible):
         status, due = deadline(value, now)
         entries.append({
             "rfq_id": value["id"], "plan_id": value["plan_id"], "revision": value["revision"],
-            "assignee_id": subject, "missing": list(value["missing"]), "next_step": action,
+            "assignee_id": subject, "missing": missing_codes(value), "next_step": action,
+            "qualification": rfq_qualification.assess(value, action, eligible),
             "deadline": status, "response_due_at": due,
         })
     return {"observed_at": stamp(now), "entries": entries}

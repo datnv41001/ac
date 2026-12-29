@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS173 · Phân loại RFQ khi bàn giao · 29/12/2026
+
+Xem [V2-M02](docs/V2-M02.md). Kiểm hai phiếu cùng lượt truy cập. Phân công chưa đủ để tính SQL. Kiểm lại bằng chứng khi đổi quyền và xác nhận chỉ phiếu bị rút đồng ý dừng phân loại. Cập nhật đồng bộ API và giao diện. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS172 · Năng lực theo địa bàn · 29/12/2026
 
 Xem [V2-M01](docs/V2-M01.md). Kiểm giả định cùng bản đề xuất, tách số chưa giao khỏi năng lực thiếu. Dùng hai tài khoản và kiểm lại khi nguồn hoặc phân công thay đổi. Cập nhật API và giao diện cùng nhau. Mục 0 của sổ chọn việc tiếp theo.

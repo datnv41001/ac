@@ -276,3 +276,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS172 · Năng lực quý của đội Sales
 
 [V2-M01](V2-M01.md) kiểm tra năng lực từng đội và vùng bằng giả định gắn với bản phân bổ. Còn kế hoạch nhân sự theo thời gian và xác minh pháp nhân.
+
+## MS173 · Bàn giao Lead, MQL và SQL
+
+[V2-M02](V2-M02.md) phân loại theo điều kiện báo giá và xác nhận có căn cứ của người nhận. Phạm vi là từng RFQ đang mở trong lab. Còn chủ dữ liệu CRM, lịch làm việc theo đội và kiểm chứng tiêu chí với người vận hành.

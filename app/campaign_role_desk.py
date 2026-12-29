@@ -227,11 +227,12 @@ class Desk:
 
 def rfq_identity_review(value):
     """Campaign attribution and permission to answer are not buyer identity proofs."""
-    consent = (value.get("intake") or {}).get("consent")
+    intake = value.get("intake")
+    consent = intake.get("consent") if isinstance(intake, dict) else None
     if value["state"] in {"cancelled", "rejected"}:
         reason = "inactive_request"
     elif value.get("contact_purpose") != "quote_request" or (
-            "intake" in value and consent != {"purpose": "quote_request", "granted": True}):
+            "intake" in value and (consent != {"purpose": "quote_request", "granted": True} or consent["granted"] is not True)):
         reason = "no_quote_permission"
     else:
         # Neither the manual nor landing contract provides a verified contact yet.

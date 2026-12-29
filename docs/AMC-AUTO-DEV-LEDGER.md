@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS172 · a97de0b670 · 2116 đạt, 1184 bỏ qua, 0 lỗi, 43 subtest. Năm ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS172 7cd5194a5561 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS173 9a1c9863c669 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -226,23 +226,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS156–MS164](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu đóng gói, CI, WF-11, WF-01, WF-02 và V2-W02 đến V2-W05.
 
-[Phiếu MS165](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát.
+[Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS166](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms166) lưu phân bổ.
-
-[Phiếu MS167](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms167) lưu quyền Sales.
-
-[Phiếu MS168](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms168) lưu điều phối.
-
-[Phiếu MS169](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms169) lưu tư vấn.
-
-[Phiếu MS170](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms170) lưu sau bán.
-
-[Phiếu MS171](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms171) lưu RevOps.
-
-**MS172 · AD-13 · V2-M01** · Nền datnv41001/ac main d4cc71b2932f11f56c760d36966f4439145ed806. §8.1–2. Trưởng Sales và người duyệt so năng lực quý với chỉ tiêu đội từng vùng. Giữ số thiếu riêng, phân biệt chưa biết với 0. Dùng V2-W01 và V2-R01, giữ quyền, nguồn, biên nhận cũ. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà quyền. Lab, không gửi, model, nhân sự thật hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn và CI. Dừng khi sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS172.
-
-**MS172** · a97de0b670 tích hợp. Xem A–D.
+**MS173 · AD-13 · V2-M02** · Nền datnv41001/ac main 89361b5f2c1e5582e1cef629ff1a556077d9668f. §8.3, 8.5 và 9. Hai phòng phân biệt RFQ thiếu dữ liệu, MQL và SQL trong hộp thư V2-R02. Dừng khi rút đồng ý, kiểm người nhận và lý do, không đưa ghi chú vào phân loại. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà quyền. Chỉ lab. Không gọi model, liên hệ, ghi CRM hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng nếu sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS173.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

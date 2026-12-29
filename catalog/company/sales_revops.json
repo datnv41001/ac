@@ -101,15 +101,18 @@
         "app/lead_desk.py",
         "app/business_intake.py",
         "app/campaign_role_desk.py",
-        "app/rfq_coordination.py"
+        "app/rfq_coordination.py",
+        "app/rfq_qualification.py"
       ],
       "tests": [
         "tests/test_lead_desk.py::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
         "tests/test_campaign_role_desk.py::test_current_sales_queue_survives_reassignment_revocation_and_replay",
         "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance",
-        "tests/test_rfq_coordination.py::test_manual_coordination_tracks_deadline_ownership_and_grant_loss"
+        "tests/test_rfq_coordination.py::test_manual_coordination_tracks_deadline_ownership_and_grant_loss",
+        "tests/test_rfq_qualification.py::test_current_acceptance_proof_survives_replay_but_not_loss_of_sales_access",
+        "tests/test_rfq_qualification.py::test_landing_qualification_stays_specific_to_one_consented_rfq_sqlite"
       ],
-      "gap": "Lead agency và RFQ chưa liên thông với CRM ngoài. Thiếu tiêu chí MQL/SQL theo phân khúc và lịch SLA cấu hình."
+      "gap": "Lab phân loại Lead, MQL và SQL theo từng yêu cầu đang mở, kiểm lại tư cách người nhận. Còn chủ dữ liệu CRM, lịch SLA theo ngày làm việc và nghiệm thu tiêu chí."
     },
     {
       "id": "V2-M03",

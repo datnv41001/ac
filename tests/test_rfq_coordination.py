@@ -30,7 +30,7 @@ def rows(api, desk, actor, role=SALES):
     for row in snapshot["entries"]:
         rid = row["rfq_id"]
         assert rid not in result
-        assert set(row) == {"rfq_id", "plan_id", "revision", "assignee_id", "missing", "deadline", "response_due_at", "next_step"}
+        assert set(row) == {"rfq_id", "plan_id", "revision", "assignee_id", "missing", "deadline", "response_due_at", "next_step", "qualification"}
         lead = visible[rid]
         assert (row["plan_id"], row["revision"], row["missing"]) == (lead["plan_id"], lead["revision"], lead["missing"])
         if lead["state"] != "assigned":
