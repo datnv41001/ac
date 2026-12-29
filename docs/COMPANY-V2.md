@@ -43,7 +43,7 @@ flowchart TD
 | Mã và phạm vi Master | Thành phần có thể dùng lại | Bằng chứng liên quan và phần cần xây |
 |---|---|---|
 | V2-M01 · §8.1–8.2 · Kế hoạch và tài khoản mục tiêu | MKT-01, MKT-02, MKT-05 | [ICP và rút nguồn](../tests/test_icp_profile.py), [chiến lược quý](../tests/test_quarter_strategy.py). [Chỉ tiêu theo đội và địa bàn](V2-W01.md) có đường thử với doanh nghiệp có nguồn. Còn năng lực đội và định danh pháp nhân. |
-| V2-M02 · §8.3, §8.5, §9 · Tiếp nhận và đánh giá nhu cầu | AGY-01, AGY-02, MKT-13 | [Ghép lead có kiểm soát](../tests/test_lead_desk.py), [định tuyến RFQ](../app/campaign_role_desk.py). [Hạn phản hồi từng lần giao](V2-W02.md) là tùy chọn. Cần quy định chủ dữ liệu CRM, tiêu chí MQL/SQL và lịch SLA cấu hình. |
+| V2-M02 · §8.3, §8.5, §9 · Tiếp nhận và đánh giá nhu cầu | AGY-01, AGY-02, MKT-13 | [Ghép lead có kiểm soát](../tests/test_lead_desk.py), [định tuyến RFQ](../app/campaign_role_desk.py). [Hạn phản hồi](V2-W02.md) là tùy chọn. [Điều phối](V2-R02.md) hiển thị việc cần làm theo quyền. Cần quy định chủ dữ liệu CRM, tiêu chí MQL/SQL và lịch SLA cấu hình. |
 | V2-M03 · §8.4, §8.6 · Tiếp cận và tư vấn | MKT-04, MKT-13 | [Dừng liên hệ khi rút đồng ý](../tests/test_contact_sequences.py), [so sánh có căn cứ](../tests/test_gtm_battlecard.py). Cần kịch bản theo cơ hội, sản phẩm thay thế và giới hạn tần suất đa kênh. |
 | V2-M04 · §8.7 · Cơ hội và báo giá người mua | AGY-03, MKT-13 | [Báo giá dịch vụ agency](../tests/test_quotes.py) cung cấp cách quản lý phiên bản. Cần báo giá riêng cho người mua với giá, tồn, giao hàng, hạn mức, chiết khấu và thẩm quyền ký đã xác minh. |
 | V2-M05 · §8.8 · Chăm sóc sau bán | SAA-09, AGY-06, MKT-13 | [Theo dõi sự cố](../tests/test_support_desk.py). [Hỗ trợ theo đơn](V2-W05.md) có đường thử với một phiếu mỗi đơn. Còn khiếu nại, gia hạn, mua lại và giá trị vòng đời. Thuê bao AMC thuộc sổ riêng. |
@@ -56,7 +56,7 @@ Năm vai trò logic hỗ trợ người ra quyết định. Mỗi vai trò kế 
 | Vai trò | Đầu ra và người quyết định |
 |---|---|
 | V2-R01 · [Lập kế hoạch Sales](V2-R01.md) | Trưởng Sales được phân công theo thương hiệu lập đề xuất theo tài khoản có nguồn. Quản trị viên khác duyệt. Còn đánh giá năng lực đội. |
-| V2-R02 · Điều phối cơ hội | Nhân viên Sales nhận phiếu có hạn, người phụ trách và dữ liệu còn thiếu. |
+| V2-R02 · [Điều phối cơ hội](V2-R02.md) | Sales lọc theo hạn và dữ liệu thiếu. Điều phối viên thấy phiếu cần giao hoặc cần kiểm tra quyền. |
 | V2-R03 · Tư vấn bán hàng | Nhân viên tư vấn kiểm câu hỏi và phương án có nguồn. Quản lý có quyền duyệt điều khoản thương mại. |
 | V2-R04 · Theo dõi sau bán | Bộ phận chăm sóc nhận phiếu hỗ trợ gắn đơn và việc còn mở. |
 | V2-R05 · Phân tích RevOps | Marketing và trưởng Sales nhận đối soát, lý do và đề xuất điều chỉnh. |

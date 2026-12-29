@@ -125,3 +125,17 @@
   .desk-report form label { flex:1 1 5rem; }
   .desk-report form button { width:100%; }
 }
+
+#campaign-role-desk .desk-coordination { grid-column:1/-1; font-weight:600; overflow-wrap:anywhere; }
+#campaign-role-desk .rfq-coordination {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; margin-block:.8rem;
+  padding:.75rem 1rem; border-radius:8px; color:var(--ink); background:var(--layer); overflow-wrap:anywhere;
+}
+#campaign-role-desk .rfq-coordination :is(h5,p) { margin:0; color:var(--ink); }
+#campaign-role-desk .rfq-coordination h5 { font-size:1rem; line-height:1.45; }
+#campaign-role-desk .rfq-coordination :is(.rfq-due,.rfq-gap) { padding:.45rem .65rem; border-radius:6px; }
+#campaign-role-desk .rfq-coordination .rfq-due { background:var(--paper); font-variant-numeric:tabular-nums; }
+#campaign-role-desk .rfq-coordination .rfq-gap { color:var(--warn); background:var(--warn-bg); }
+#campaign-role-desk .rfq-coordination:is([data-deadline=overdue],[data-deadline=invalid]) .rfq-due {
+  color:var(--danger); background:var(--danger-bg); font-weight:600;
+}

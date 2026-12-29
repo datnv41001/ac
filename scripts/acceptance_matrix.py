@@ -141,6 +141,12 @@ READ_LINKS = {
         "tests": [
             "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_sqlite",
             "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_postgres",
+            "tests/test_rfq_coordination.py::test_manual_coordination_tracks_deadline_ownership_and_grant_loss",
+            "tests/test_rfq_coordination.py::test_manual_intake_requires_permission_and_complete_details_before_routing",
+            "tests/test_rfq_coordination.py::test_coordinate_landing_opportunities_sqlite",
+            "tests/test_rfq_coordination.py::test_coordinate_landing_opportunities_postgres",
+            "tests/test_rfq_coordination.py::test_legacy_landing_without_explicit_consent_never_recommends_a_commercial_step",
+            "tests/test_rfq_coordination.py::test_only_open_assignments_use_the_response_deadline_and_ambiguous_times_are_invalid",
             "tests/test_rfq_consultation.py::test_current_consultation_and_source_loss_sqlite",
             "tests/test_rfq_consultation.py::test_current_consultation_and_source_loss_postgres",
             "tests/test_rfq_quotes.py::test_versioned_landing_quotes_sqlite",
@@ -159,7 +165,7 @@ READ_LINKS = {
             "tests/test_business_intake.py::test_consultation_referral_requires_buyer_permission_and_campaign_grant",
             "tests/test_business_intake.py::test_sales_followup_rechecks_moq_before_transition",
         ],
-        "reason": "Hai lượt gửi khác mã giữ hai RFQ. Mỗi biểu mẫu có mã biên nhận riêng và hai người kiểm. Cùng liên hệ có thể về một lead. Rút quyền một phiếu chỉ dừng liên kết đó. Kiểm nguồn và bậc giá theo lượng đặt. Thiếu tồn chỉ cho nháp. Đổi giá phải duyệt lại, chỉ bản được duyệt mới nhất được chốt một lần. Tách nhận ưu đãi khỏi hỗ trợ theo đơn. Giao lại giữ nguyên phiếu. Bằng chứng trong lab, chưa xác minh chủ số hoặc email.",
+        "reason": "Hai lượt gửi khác mã giữ hai RFQ. Mỗi biểu mẫu có mã biên nhận riêng và hai người kiểm. Cùng liên hệ có thể về một lead. Rút quyền một phiếu chỉ dừng liên kết đó. Kiểm nguồn và bậc giá theo lượng đặt. Thiếu tồn chỉ cho nháp. Đổi giá phải duyệt lại, chỉ bản được duyệt mới nhất được chốt một lần. Tách nhận ưu đãi khỏi hỗ trợ theo đơn. Giao lại giữ nguyên phiếu. V2-R02 thử hạn phản hồi theo giờ máy chủ, dữ liệu thiếu, giao lại và dừng gợi ý khi rút đồng ý. Bằng chứng trong lab, chưa xác minh chủ số hoặc email.",
     },
     "AGY-02": {
         "level": "có",

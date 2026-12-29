@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS167 · 2bd5c7de6b · 2088 đạt, 1170 bỏ qua, 0 lỗi, 43 subtest. Sáu ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS167 0939d6514a38 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS168 24cbff29e730 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -244,9 +244,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS166](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms166) lưu phân bổ.
 
-**MS167 · AD-13 · V2-R01** · Nền datnv41001/ac main 1fe027fc6553e808a5735e3867352c8996804162. §8.1. Chủ giao một trưởng Sales theo thương hiệu. Chỉ đọc kế hoạch cần dùng và đề xuất. Duyệt độc lập, thu hồi, thay người, giữ bản đã duyệt. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy soạn hàm PG. Chỉ lab, không CRM, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium ba cỡ hai màu, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi sai quyền, SHA hay khóa. Dừng API trước nâng, lưu cả DB khi lùi. evidence/AD-13/MS167.
+[Phiếu MS167](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms167) lưu quyền Sales.
 
-**MS167** · 2bd5c7de6b tích hợp. Xem A–D.
+**MS168 · AD-13 · V2-R02** · Nền datnv41001/ac main 7df39eb050ac389e3af2633ed0d31b11d13c2da7. §8–9. Hộp thư hiện người, hạn, trường thiếu và bước tiếp theo theo quyền. Bỏ phiếu dừng, không lộ thương mại. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy rà luật. Chỉ lab, không CRM, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS168.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

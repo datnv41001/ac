@@ -256,3 +256,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS167 · Quyền lập kế hoạch Sales
 
 [V2-R01](V2-R01.md) cho phép chỉ định người lập theo thương hiệu. Khi đổi người, đề xuất cũ dừng chờ duyệt. Bản đã duyệt vẫn cần nguồn hợp lệ. Còn điều phối bàn giao giữa hai phòng và đánh giá năng lực đội.
+
+## MS168 · Điều phối cơ hội
+
+[V2-R02](V2-R02.md) giúp Marketing tìm yêu cầu cần phân công và Sales thấy dữ liệu thiếu, hạn phản hồi cùng bước xử lý. Người tư vấn không tự nhận việc bán. Còn lịch theo ngày làm việc và đồng bộ CRM ngoài.

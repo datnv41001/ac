@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS168 · V2-R02 ngày 29/12/2026.** [Điều phối cơ hội](V2-R02.md) trong lab. Hộp thư hiển thị hạn, người nhận, dữ liệu thiếu và bước tiếp theo theo quyền. Đọc lại để cập nhật. Chưa có lịch ngày nghỉ hoặc đồng bộ CRM ngoài.
+
 **MS167 · V2-R01 ngày 29/12/2026.** [Giao quyền lập chỉ tiêu](V2-R01.md) trong lab cho một thành viên nội bộ mỗi thương hiệu. Phiên đang mở phải đọc lại để cập nhật quyền. Chưa tự động phân bổ theo năng lực đội.
 
 **MS166 · V2-W01 ngày 29/12/2026.** [Phân bổ chỉ tiêu](V2-W01.md) trong lab. Chỉ tiêu doanh thu được đối chiếu với hồ sơ đã duyệt trước khi giao theo đội và vùng. Còn năng lực nhân sự và định danh pháp nhân.

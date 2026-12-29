@@ -1,4 +1,5 @@
 """Campaign-scoped business handoffs share the sales and appointment state machines and signed journal."""
+from functools import cache
 from typing import Annotated, Literal, get_args
 
 from fastapi import APIRouter, Depends
@@ -7,7 +8,7 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_advice, rfq_aftercare, rfq_permission, rfq_quotes
+from . import rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
 from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
@@ -316,7 +317,10 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
-        result["sales_queue"] = sales_queue(result["items"], desk.store.now(), desk.eligible)
+        observed = desk.store.now()
+        eligible = cache(desk.eligible)  # Request-local only. Re-read grants on every refresh.
+        result["sales_queue"] = sales_queue(result["items"], observed, eligible)
+        result["coordination"] = rfq_coordination.snapshot(result["items"], role, observed, eligible)
     return result
 
 

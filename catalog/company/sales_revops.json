@@ -98,12 +98,14 @@
       "app": [
         "app/lead_desk.py",
         "app/business_intake.py",
-        "app/campaign_role_desk.py"
+        "app/campaign_role_desk.py",
+        "app/rfq_coordination.py"
       ],
       "tests": [
         "tests/test_lead_desk.py::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
         "tests/test_campaign_role_desk.py::test_current_sales_queue_survives_reassignment_revocation_and_replay",
-        "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance"
+        "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance",
+        "tests/test_rfq_coordination.py::test_manual_coordination_tracks_deadline_ownership_and_grant_loss"
       ],
       "gap": "Lead agency và RFQ chưa liên thông với CRM ngoài. Thiếu tiêu chí MQL/SQL theo phân khúc và lịch SLA cấu hình."
     },
@@ -224,7 +226,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Phiếu giao việc có hạn, người nhận và trường thiếu.",
-      "gap": "Chưa có đồng bộ CRM và luật chuyển giai đoạn được duyệt."
+      "gap": "Đã thử hạn phản hồi và bước tiếp theo theo quyền. Còn lịch làm việc, luật chuyển giai đoạn theo doanh nghiệp và đồng bộ CRM."
     },
     {
       "id": "V2-R03",

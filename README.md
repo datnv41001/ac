@@ -3,7 +3,7 @@
 [![Kiểm thử](https://github.com/datnv41001/ac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/datnv41001/ac/actions/workflows/ci.yml)
 [Chạy thử](docs/SERVER.md) · [Bản đồ nghiệp vụ](docs/COMPANY-V2.md) · [Lập trình](docs/DEVELOPMENT.md) · [Bàn giao cho AI](HANDOFF.md)
 
-Ứng dụng cho đội nội bộ và agency theo dõi một nhu cầu từ chiến dịch đến lúc Sales phản hồi. Marketing chuẩn bị nội dung có nguồn và người duyệt. Sales nhận hoặc trả lại yêu cầu báo giá (RFQ). [Trưởng Sales được phân công](docs/V2-R01.md) [phân bổ chỉ tiêu quý](docs/V2-W01.md) theo doanh nghiệp có nguồn, đội và vùng. RevOps đối soát kết quả theo tháng.
+Ứng dụng cho đội nội bộ và agency theo dõi một nhu cầu từ chiến dịch đến lúc Sales phản hồi. Marketing chuẩn bị nội dung có nguồn và người duyệt. Sales [kiểm tra hạn, dữ liệu thiếu và người phụ trách](docs/V2-R02.md) trước khi nhận hoặc trả lại yêu cầu báo giá (RFQ). [Trưởng Sales được phân công](docs/V2-R01.md) [phân bổ chỉ tiêu quý](docs/V2-W01.md) theo doanh nghiệp có nguồn, đội và vùng. RevOps đối soát kết quả theo tháng.
 
 ```mermaid
 flowchart LR
@@ -12,10 +12,11 @@ flowchart LR
   M["Marketing<br/>Brief và nội dung"] --> Q{"QA duyệt?"}
   Q -->|Sửa| M
   Q -->|Đạt| L["Lead và RFQ"]
-  L --> S{"Sales nhận?"}
-  S -->|Thiếu thông tin| L
-  S -->|Nhận| T["Xác minh nhu cầu"]
-  T -.-> O["Cơ hội và báo giá"]
+  L --> T{"Đủ thông tin?"}
+  T -->|Thiếu| V["Sales tư vấn và bổ sung"] --> T
+  T -->|Đủ| D["Điều phối giao người và hạn"] --> S{"Sales nhận?"}
+  S -->|Từ chối| M
+  S -->|Nhận| O["Cơ hội và báo giá"]
   O -.-> C["Đơn hàng và sau bán"]
   C -.-> R["RevOps đối soát"]
   R -.-> M
