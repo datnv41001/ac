@@ -43,6 +43,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         return;
       }
       if(e.status===409 && ['sales','consultation','quotation'].includes(payload.kind)){
+        if(payload.kind==='quotation')form.closest('article')?.dispatchEvent(new Event('quote-conflict'));
         // Another session may have withdrawn permission while this decision was open.
         try{
           const fresh=await api(root()+'/'+active+'/inbox');
@@ -262,6 +263,9 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(['reviewer','business_owner'].includes(active))result=[...result,'review_feedback'];
     return result;
   }
+  const quoteTime=iso=>new Date(iso).toLocaleString('vi-VN',{
+    timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'
+  })+' (giờ Việt Nam)';
   const localTime=iso=>new Date(iso).toLocaleString('vi-VN',{
     timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'
   })+' (giờ Việt Nam)';
@@ -434,6 +438,104 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
     }
 
+    function questions(items){
+      if(!items?.length)return;
+      const groups=node(content,'div');groups.className='rfq-questions';
+      for(const required of [true,false]){
+        const rows=items.filter(item=>item.required===required);
+        if(!rows.length)continue;
+        const group=node(groups,'section');group.className=required?'rfq-required':'rfq-optional';
+        node(group,'h5',required?'Cần xác minh trước khi chuyển bước':'Hỏi thêm nếu phù hợp');
+        const list=node(group,'ul');
+        for(const row of rows)node(list,'li',row.text);
+        if(!required)node(group,'small','Không ghi ngân sách hoặc danh tính người quyết định vào ghi chú.');
+      }
+    }
+
+    const modes={adjust_quantity:'Xác minh mức đặt tối thiểu',clarify:'Làm rõ nhu cầu',
+      review_terms:'Rà soát điều kiện bán',check_quote:'Đối chiếu bản báo giá'};
+    function validDraft(data){
+      const {offer,draft}=data, source=value.landing_source;
+      const pin=x=>typeof x==='string' && /^[a-f0-9]{64}$/.test(x);
+      if(!pin(data.digest) || !offer?.text || !pin(offer.source_digest) || !pin(offer.plan_digest) ||
+         offer.source_digest!==source.package_digest || offer.plan_digest!==source.plan_digest ||
+         !draft || !Object.hasOwn(modes,draft.mode) || !draft.script || !Array.isArray(draft.checks) ||
+         !pin(draft.price_claim_digest) || draft.requested_quantity!==value.quantity)return false;
+      const adjusting=value.missing?.includes('commercial_moq');
+      const mode=adjusting?'adjust_quantity':value.missing?.length?'clarify':
+        value.state==='quoted' || value.opportunity?.versions?.length?'check_quote':'review_terms';
+      if(draft.mode!==mode || draft.candidate_quantity!==(adjusting?value.minimum_order_quantities?.[0]:null))return false;
+      const fact=draft.fact;
+      if(fact!=null && (!pin(fact.claim_digest) || typeof fact.wording!=='string' ||
+         !Array.isArray(fact.qualifiers) || fact.qualifiers.some(q=>typeof q!=='string')))return false;
+      const estimate=draft.estimate;
+      if(estimate==null)return true;
+      // Only a complete, accepted request without a versioned quotation can carry a reference total.
+      const stock=estimate.stock_basis;
+      if(estimate.stock_verified!==!!stock || (stock && (!pin(stock.claim_digest) || !Array.isArray(stock.qualifiers) ||
+         !Number.isFinite(Date.parse(stock.observed_at)) || (stock.valid_until!=null && !Number.isFinite(Date.parse(stock.valid_until))))))return false;
+      return value.state==='accepted' && mode==='review_terms' &&
+        Number.isSafeInteger(estimate.amount_vnd) && estimate.amount_vnd>0 && Array.isArray(estimate.conditions) &&
+        (estimate.valid_until==null || Number.isFinite(Date.parse(estimate.valid_until))) && typeof estimate.stock_verified==='boolean';
+    }
+    function solution({offer,draft}){
+      const group=node(content,'section');group.className='rfq-solution';group.dataset.mode=draft.mode;
+      node(group,'h5',modes[draft.mode]);
+      if(draft.requested_quantity!=null){
+        const amount=n=>n+' '+draft.unit_label;
+        const candidate=draft.candidate_quantity==null?'':' · Cần xác nhận '+amount(draft.candidate_quantity);
+        node(group,'strong','Theo phiếu đã lưu · '+amount(draft.requested_quantity)+candidate);
+      }
+      node(group,'p',offer.text).className='rfq-offer';
+      if(draft.fact){
+        const fact=node(group,'div');fact.className='rfq-fact';
+        node(fact,'strong','Mô tả đã duyệt · '+draft.fact.claim_digest.slice(0,12));
+        node(fact,'p',draft.fact.wording);
+        for(const qualifier of draft.fact.qualifiers)node(fact,'p',qualifier);
+      }
+      const script=node(group,'div');script.className='rfq-script';
+      node(script,'strong','Gợi ý cách trao đổi');
+      node(script,'p',draft.script);
+      const estimate=draft.estimate;
+      if(estimate){
+        const price=node(group,'div');price.className='rfq-estimate';
+        node(price,'strong',estimate.amount_vnd.toLocaleString('vi-VN')+' VND');
+        node(price,'p','Tham khảo nội bộ, đã gồm thuế. Chưa phải báo giá.');
+        for(const term of estimate.conditions)node(price,'p',term);
+        if(estimate.valid_until)node(price,'p','Hiệu lực nguồn giá đến '+quoteTime(estimate.valid_until));
+        if(estimate.stock_basis){
+          const stock=estimate.stock_basis;
+          node(price,'p','Ghi nhận tồn kho lúc '+quoteTime(stock.observed_at)+' · '+stock.claim_digest.slice(0,12));
+          for(const note of stock.qualifiers)node(price,'p',note);
+          if(stock.valid_until)node(price,'p','Hiệu lực nguồn tồn kho đến '+quoteTime(stock.valid_until));
+        }
+        node(price,'p',estimate.stock_verified?'Đã kiểm tra nguồn tồn kho. Chưa giữ hàng.':'Chưa xác minh tồn kho.');
+      }
+      if(draft.checks.length){
+        node(group,'strong','Việc cần kiểm tra');
+        const checks=node(group,'ul');
+        for(const check of draft.checks)node(checks,'li',check);
+      }
+      node(group,'small','Nguồn '+offer.source_digest.slice(0,12)+' · Kế hoạch '+offer.plan_digest.slice(0,12)+
+        ' · Căn cứ giá '+draft.price_claim_digest.slice(0,12));
+    }
+
+    card.addEventListener('quote-conflict',()=>{
+      if(!current() || ['blocked','stale'].includes(box.dataset.state))return;
+      ticket++;
+      state('error','Báo giá hoặc nguồn có thể đã đổi. Kiểm tra lại trước khi dùng nháp.');
+    });
+
+    // Retain only the last verified digest or absence of evidence. Never reuse the previous wording or price.
+    let previous;
+    function comparison(next){
+      const prior=previous;
+      previous=next;
+      if(!prior)return '';
+      if(prior===next)return 'Đã kiểm tra lại, nội dung không đổi. ';
+      return next==='source_unavailable'?'Đã ẩn phương án cũ. ':'Nội dung hoặc quyền đã đổi. Xem lại trước khi sử dụng. ';
+    }
+
     async function refresh(){
       if(!current() || ['stale','blocked'].includes(box.dataset.state))return;
       const request=++ticket;
@@ -452,29 +554,29 @@ function createCampaignRoleDesk(api,mayLeave) {
           card.dispatchEvent(new Event('rfq-stop'));
           retry.hidden=true;return;
         }
-        if(data.state==='ready' && data.digest && data.offer?.text && data.offer.source_digest &&
-           data.offer.plan_digest===value.landing_source.plan_digest){
-          state('ready','Chỉ dùng nội bộ. Kiểm tra điều kiện trước khi tư vấn.');
+        if(data.state==='ready' && validDraft(data)){
+          state('ready',comparison(data.digest)+'Chỉ dùng nội bộ. Chỉ ghi điều khách đã xác nhận.');
           digest=data.digest;
         }else if(data.state==='source_unavailable'){
-          state('source_unavailable','Không còn nguồn hợp lệ. Không cam kết giá hoặc điều kiện bán.');
+          state('source_unavailable',comparison(data.state)+'Không còn nguồn hợp lệ. Chỉ làm rõ nhu cầu.');
         }else{
           state('error','Chưa xác minh được nguồn. Hãy kiểm tra lại.');return;
         }
-        if(data.questions?.length){
-          node(content,'strong','Câu hỏi cần xác minh');
-          const list=node(content,'ul');list.className='rfq-questions';
-          for(const item of data.questions)node(list,'li',item.text);
-        }
-        if(digest){
-          node(content,'strong','Phương án có điều kiện');
-          node(content,'p',data.offer.text).className='rfq-offer';
-          node(content,'small','Nguồn '+data.offer.source_digest.slice(0,12)+' · Kế hoạch '+data.offer.plan_digest.slice(0,12));
-        }
+        questions(data.questions);
+        if(digest)solution(data);
       }catch(error){
         if(request!==ticket || !current())return;
         if([401,403,404].includes(error.status)){
+          card.dispatchEvent(new Event('rfq-lost'));
           card.remove();notice.textContent='Phiếu không còn trong quyền xử lý. Đọc lại bàn giao.';
+          // A missing card can also mean the entire campaign grant has ended.
+          let access;
+          if(error.status===404){
+            try{access=await api(root()+'/access');}catch{access=null;}
+          }
+          if(generation===epoch && !access?.roles?.includes('sales_recipient')){
+            clear();notice.textContent='Không xác minh được quyền Sales. Chọn lại chiến dịch.';
+          }
         }else state('error','Chưa kiểm tra được nguồn. Thử lại khi có kết nối.');
       }
     }
@@ -487,8 +589,14 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(!current() || step.disabled || !step.value)return false;
         if(step.selectedOptions[0]?.disabled){step.focus();return false;}
         if(step.value==='reject')return true;
+        // A verification in flight or a failed recheck must not turn a bound decision into an unbound one.
+        if(['loading','error'].includes(box.dataset.state)){
+          status.textContent=box.dataset.state==='loading'?'Chờ kiểm tra nguồn xong rồi ghi nhận.':'Kiểm tra lại nguồn trước khi ghi nhận.';
+          (box.open?retry:box.querySelector('summary')).focus();
+          return false;
+        }
         if(commercial && !digest)return false;
-        if(digest)payload.advice_digest=digest;
+        if(digest && payload.kind==='consultation')payload.advice_digest=digest;
         return true;
       }
     };
@@ -499,9 +607,6 @@ function createCampaignRoleDesk(api,mayLeave) {
     const deal=value.opportunity, status=deal?.status||'open', versions=deal?.versions||[], latest=versions.at(-1);
     const titles={open:'Đang mở',draft:'Bản nháp',approved:'Đã duyệt nội bộ',won:'Đã chốt',lost:'Đã mất cơ hội',cancelled:'Đã hủy'};
     const money=n=>Number.isSafeInteger(n)?n.toLocaleString('vi-VN')+' VND':'Chưa xác định';
-    const quoteTime=iso=>new Date(iso).toLocaleString('vi-VN',{
-      timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'
-    })+' (giờ Việt Nam)';
     const box=node(card,'details');box.className='rfq-quote';
     box.dataset.state=status;box.dataset.rfq=value.id;
     node(box,'summary','Cơ hội và báo giá · '+titles[status]);
@@ -849,7 +954,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(!options.length)return card;
     const form=node(card,'form'),step=field(form,'Thao tác',null,options.map(s=>[s,labels[s]])),fields=node(form,'div');
     const advice=active==='sales_recipient' && x.entity==='leads' && value.landing_source && !x.quote_blocked &&
-      ['consulting','accepted','quoted'].includes(value.state)?salesAdvice(card,value,step):null;
+      ['consulting','assigned','accepted','quoted'].includes(value.state)?salesAdvice(card,value,step):null;
     let extra,reason,changes,due;
     function update() {
       fields.replaceChildren();extra=null;reason=null;changes={};due=null;
@@ -977,12 +1082,20 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
       }
       row.card.addEventListener('rfq-stop',stop);
+      row.card.addEventListener('rfq-lost',()=>{
+        // A previous assignee must not retain this card in counters, filter results or detached feedback.
+        rows.splice(rows.indexOf(row),1);
+        for(let i=notes.length-1;i>=0;i--){
+          const {entry,line}=notes[i];
+          if(entry.entity==='leads' && entry.entity_id===row.item.value.id){line.remove();notes.splice(i,1);}
+        }
+        stop();
+      },{once:true});
       row.card.addEventListener('rfq-evidence',e=>{if(e.detail==='stale')stop();});
     }
     const notes=state.feedback.map(f=>({entry:f,line:node(cases,'p',f.entity_id+' · Nhận xét lần '+f.reviewed_revision+' · '+f.note)}));
-    const total=rows.length;
-    const overview=total?total+' hồ sơ trong phạm vi phụ trách.':'Chưa có hồ sơ được giao.';
-    notice.textContent=overview;
+    const overview=()=>rows.length?rows.length+' hồ sơ trong phạm vi phụ trách.':'Chưa có hồ sơ được giao.';
+    notice.textContent=overview();
     if(!routing && !(active==='sales_recipient' && hasSteps))return;
     if(!rows.some(r=>r.item.entity==='leads'))return;
     const options=[['all','Tất cả hồ sơ'],['assigned','Chờ Sales tiếp nhận']];
@@ -1008,7 +1121,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(match)visible.add(item.value.id);
       }
       for(const {entry,line} of notes)line.hidden=!all && (entry.entity!=='leads' || !visible.has(entry.entity_id));
-      notice.textContent=all?overview:visible.size?visible.size+' yêu cầu báo giá phù hợp.':'Không có yêu cầu báo giá phù hợp.';
+      notice.textContent=all?overview():visible.size?visible.size+' yêu cầu báo giá phù hợp.':'Không có yêu cầu báo giá phù hợp.';
     });
   }
   async function load() {

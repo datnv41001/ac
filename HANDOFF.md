@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS169 · Tư vấn có nguồn · 29/12/2026
+
+Xem [V2-R03](docs/V2-R03.md). Cập nhật API và giao diện cùng nhau, đọc lại nháp cũ. Thử nhu cầu dưới mức tối thiểu, đổi quyền, rút nguồn và rút đồng ý. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS168 · Điều phối cơ hội · 29/12/2026
 
 Xem [V2-R02](docs/V2-R02.md). Giữ quyền riêng cho điều phối, người bán và người duyệt. Lọc phiếu quá hạn, thay người và rút đồng ý. Xác nhận phiếu đã nhận không còn được tính quá hạn. Mục 0 của sổ chọn việc tiếp theo.

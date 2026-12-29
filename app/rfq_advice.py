@@ -4,9 +4,8 @@ import json
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from . import knowledge_models as m, rfq_permission
+from . import knowledge_models as m, rfq_permission, rfq_solution
 from .company_objectives import check_company_reference
-from .knowledge_authority import check_assertion
 from .knowledge_contracts import Target
 from .knowledge_store import canonical, conflict, digest, in_window
 from .redaction import mask
@@ -23,33 +22,11 @@ QUESTIONS = {
 }
 
 
-def available(store, claims, value):
-    """Recheck public prices, including competing offers approved since planning."""
-    priced = False
-    try:
-        now = store.now()
-        for rid in claims or ():
-            row = store.get(m.KnowledgeRevision, rid)
-            assertion = row.data["assertion"]
-            check_assertion(store, assertion, now)
-            if assertion["category"] == "price":
-                if (assertion["placement"].get("variant") or assertion["placement"]["product"]) != value["product_id"] or assertion["price"]["unit"] != value["unit"]:
-                    return False
-                priced = True
-                if value.get("quantity") and "commercial_moq" not in value["missing"]:
-                    check_assertion(store, {**assertion, "quantity": value["quantity"]}, now)
-    except HTTPException as exc:
-        if exc.status_code not in (404, 409, 422):
-            raise
-        return False
-    return priced
-
-
 def bound_plan(desk, value):
     """Bind a single visible RFQ to the current approved plan and its evidence."""
     rid = value["id"]
     src = value["landing_source"]
-    intake = value.get("intake", {})
+    intake = value.get("intake") or {}
     plan = desk.procedure("advice", rfq_id=rid) if desk.store.postgres else sqlite_plan(desk.store, desk.cid)
     if not plan:
         return None
@@ -67,37 +44,42 @@ def advice(desk, user, value, sources, *, writing=False):
     rid = value["id"]
     result = dict(rfq_id=rid, revision=value["revision"], state="blocked", questions=[], offer=None)
     src = value.get("landing_source")
-    intake = value.get("intake", {})
+    intake = value.get("intake") or {}
+    consent = intake.get("consent")
+    allowed = (isinstance(consent, dict) and consent == {"granted": True, "purpose": "quote_request"}
+               and consent["granted"] is True)
     if (value["state"] not in {"consulting", "assigned", "accepted", "quoted"}
             or value["assignee_id"] != user.id or value.get("contact_purpose") != "quote_request"
-            or (src and (rid not in sources or intake.get("consent") != {"granted": True, "purpose": "quote_request"}
+            or (src and (rid not in sources or not allowed
                          or (not writing and rfq_permission.stopped(desk.store, user, desk.cid, {rid: sources[rid]}))))):
+        return result
+    grant = desk.active_grant(user.id, "sales_recipient")
+    if not grant:
         return result
     # A new command already checked consent under the client lock. Never trust the browser's copy.
     keys = [*value["missing"], "budget", "decision_maker"]
-    result.update(state="source_unavailable", questions=[{"key": k, "text": QUESTIONS[k]} for k in keys if k in QUESTIONS])
+    result.update(state="source_unavailable", questions=[{"key": k, "text": QUESTIONS[k], "required": k in value["missing"]} for k in keys if k in QUESTIONS])
     if not src:
         return result
     plan = bound_plan(desk, value)
-    if not plan or not available(desk.store, plan["claims"], value):
+    if not plan:
         return result
 
     unit = next((f["unit_label"] for f in intake["fields"] if f["maps_to"] == "quantity"
                  and f.get("unit") == value["unit"] and f.get("unit_label")), value["unit"])
-    minimum = value.get("minimum_order_quantities", [])
-    if len(minimum) > 1:
+    draft = rfq_solution.draft(desk.store, plan, value, unit)
+    if not draft:
         return result
-    if "commercial_moq" in value["missing"]:
-        text = (f"Khách cần {value['quantity']} {unit}. Nếu khách đồng ý tăng lên tối thiểu {minimum[0]} {unit}, "
-                "ghi số lượng mới để điều phối xét lại. Nếu giữ nguyên, xin kiểm tra phương án khác.")
+    if draft["candidate_quantity"]:
+        text = (f"Khách cần {value['quantity']} {unit}. Chỉ xem xét mức {draft['candidate_quantity']} {unit} "
+                "khi khách đồng ý thay đổi.")
     elif value["missing"]:
         text = "Xác nhận các thông tin còn thiếu trước khi chuyển lại cho điều phối xét báo giá."
     else:
-        text = (f"Nếu khách xác nhận {value['quantity']} {unit}, kiểm tra điều kiện bán và khả năng giao "
-                "theo địa điểm, ngày khách yêu cầu trước khi trình phương án.")
-    result.update(state="ready", offer={"text": text + " Chưa cam kết giá, tồn kho hay ngày giao.",
-                                       "source_digest": src["package_digest"], "plan_digest": plan["plan_digest"]})
-    result["digest"] = digest(canonical(["rfq-advice/1", desk.store.scope, desk.cid, user.id, result]))
+        text = f"Kiểm tra điều kiện bán theo nhu cầu {value['quantity']} {unit}."
+    result.update(state="ready", draft=draft, offer={"text": text + " Chưa cam kết giá, tồn kho hay ngày giao.",
+                                                    "source_digest": src["package_digest"], "plan_digest": plan["plan_digest"]})
+    result["digest"] = digest(canonical(["rfq-advice/2", desk.store.scope, desk.cid, user.id, grant, result]))
     return result
 
 

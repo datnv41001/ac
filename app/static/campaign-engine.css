@@ -66,8 +66,20 @@
 
 #campaign-role-desk .rfq-advice[data-state=ready] [role=status] { color:var(--ink); background:transparent; padding:0; }
 #campaign-role-desk .rfq-advice small { display:block; margin-bottom:.7rem; }
-#campaign-role-desk .rfq-questions { padding-inline-start:1.4rem; }
-#campaign-role-desk .rfq-questions li { margin-block:.35rem; }
+#campaign-role-desk .rfq-advice :is(.rfq-questions,.rfq-solution) {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem; margin-bottom:.8rem;
+}
+#campaign-role-desk .rfq-advice h5 { margin:0; font-size:1rem; line-height:1.45; color:var(--ink); }
+#campaign-role-desk .rfq-advice ul { padding-inline-start:1.35rem; margin:.15rem 0 0; }
+#campaign-role-desk .rfq-advice li { margin-block:.25rem; }
+#campaign-role-desk .rfq-advice .rfq-required { border-inline-start:3px solid var(--accent); padding-inline-start:.7rem; }
+#campaign-role-desk .rfq-advice .rfq-solution { padding-top:.85rem; border-top:1px solid var(--border); }
+#campaign-role-desk .rfq-solution p { margin:0; color:var(--ink); }
+#campaign-role-desk .rfq-solution :is(.rfq-estimate,.rfq-script,.rfq-fact) {
+  display:grid; gap:.3rem; padding:.75rem; border-radius:8px; color:var(--ink); background:var(--paper);
+}
+#campaign-role-desk .rfq-solution .rfq-estimate { background:var(--tint); font-variant-numeric:tabular-nums; }
+#campaign-role-desk .rfq-solution .rfq-estimate strong { font-size:1.1rem; }
 
 #campaign-role-desk .rfq-quote form {
   margin-block:.8rem 0; padding-top:.75rem; border-top:1px solid var(--border);

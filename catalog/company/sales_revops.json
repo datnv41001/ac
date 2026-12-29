@@ -123,13 +123,16 @@
       ],
       "app": [
         "app/contact_sequences.py",
-        "app/campaign_gtm.py"
+        "app/campaign_gtm.py",
+        "app/rfq_advice.py",
+        "app/rfq_solution.py"
       ],
       "tests": [
         "tests/test_contact_sequences.py::test_a_later_step_runs_on_its_day_and_leaves_out_who_left_while_it_waited",
-        "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences"
+        "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences",
+        "tests/test_rfq_solution.py::test_rfq_solution_sqlite"
       ],
-      "gap": "Chưa có kịch bản theo cơ hội, đối chiếu sản phẩm thay thế và lịch tiếp cận đa kênh theo quyền."
+      "gap": "Có nháp theo nhu cầu trong lab. Còn đối chiếu sản phẩm thay thế và lịch tiếp cận đa kênh theo quyền."
     },
     {
       "id": "V2-M04",
@@ -239,7 +242,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Câu hỏi và bản nháp giải pháp có nguồn để nhân viên kiểm.",
-      "gap": "Chưa có công cụ xác minh ERP hoặc quyền cam kết."
+      "gap": "Có nháp theo số lượng và căn cứ giá, tồn kho. Còn xác minh ERP và nghiệm thu với tư vấn viên."
     },
     {
       "id": "V2-R04",
