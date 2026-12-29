@@ -76,7 +76,9 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(before!==epoch)return false;
     if(!ok){
       const filter=controls.querySelector('[data-desk-filter]');
-      if(filter && filter.value!=='all'){
+      const lookup=controls.querySelector('[data-support-search]');
+      if(filter && (filter.value!=='all' || lookup?.value)){
+        if(lookup)lookup.value='';
         // The draft guard cannot focus a field while its card is hidden.
         const draft=[...cases.querySelectorAll('article[hidden] form input,article[hidden] form select')]
           .find(el=>!except?.contains(el) && (el.options ? el.selectedIndex>0 : el.type==='checkbox'?el.checked!==el.defaultChecked:el.value!==el.defaultValue));
@@ -714,12 +716,31 @@ function createCampaignRoleDesk(api,mayLeave) {
   }
 
   // Only render server-scoped purposes for this RFQ. Quote consent never implies either one.
-  function aftercare(card,{value,aftercare:care}){
+  const supportTopics={delivery:'Giao hàng',warranty:'Bảo hành',usage:'Hướng dẫn sử dụng'};
+  function supportStep(card,task){
+    const steps={
+      resolve:'Kiểm tra yêu cầu. Chỉ xác nhận sau khi đã hỗ trợ.',
+      monitor:'Theo dõi kết quả hoặc chuyển người hỗ trợ nếu cần.',
+      reassign:'Kiểm tra quyền và giao lại phiếu cho người đang có quyền.',
+      done:'Đã xử lý. Không còn việc cần xác nhận.'
+    };
+    const box=node(card,'section');box.className='support-step';box.dataset.step=task.next_step;
+    node(box,'h5',supportTopics[task.topic]+' · '+(task.status==='open'?'Đang mở':'Đã xử lý'));
+    if(active==='business_owner')node(box,'p','Đơn nội bộ · '+task.order_id);
+    node(box,'p','Mã phiếu · '+task.ticket_id);
+    const opened=task.opened_at?'Mở lúc '+quoteTime(task.opened_at):'Chưa rõ thời điểm mở phiếu';
+    const wait=task.status==='open' && task.elapsed_seconds!=null?' · Đã chờ '+waitLabel(task.elapsed_seconds).toLocaleLowerCase('vi'):'';
+    node(box,'p',opened+wait);
+    node(box,'p',steps[task.next_step]);
+  }
+
+  function aftercare(card,{value,aftercare:care},task){
     if(!care)return;
     const service=active==='service_assignee', owner=active==='business_owner';
     const returned=value.state==='rejected' && (owner || active==='marketing_operator');
     const ticket=value.support, order=ticket?.order_id || value.opportunity?.order_id;
     if(!returned && (!order || !(owner || service || active==='sales_recipient')))return;
+    if(task)supportStep(card,task);
     const box=node(card,'details');box.className='rfq-aftercare';box.dataset.rfq=value.id;
     const summary=node(box,'summary'), body=node(box,'div');
     const status=(key,label)=>{
@@ -739,13 +760,12 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(active==='marketing_operator')action('nurture','Ghi nhận nuôi dưỡng',()=>({}));
       return;
     }
-    const topics={delivery:'Giao hàng',warranty:'Bảo hành',usage:'Hướng dẫn sử dụng'};
     node(body,'small','Đơn nội bộ '+order);
     if(!service && Number.isSafeInteger(care.net_vnd)){
       node(body,'strong','Giá trị đơn sau hoàn · '+care.net_vnd.toLocaleString('vi-VN')+' VND');
     }
     if(ticket){
-      node(body,'strong',topics[ticket.topic]||'Hỗ trợ theo đơn');
+      node(body,'strong',supportTopics[ticket.topic]||'Hỗ trợ theo đơn');
       node(body,'small','Mã phiếu '+ticket.id);
       if(owner)node(body,'small','Người hỗ trợ · '+ticket.assignee_id);
     }
@@ -796,7 +816,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(transfer){
         action('transfer','Giao lại phiếu',()=>({order_id:order,ticket_id:ticket.id,assignee_id:recipient.value.trim()}),form);
       }else{
-        const topic=field(form,'Nội dung cần hỗ trợ',null,[['','Chọn nội dung'],...Object.entries(topics)]);
+        const topic=field(form,'Nội dung cần hỗ trợ',null,[['','Chọn nội dung'],...Object.entries(supportTopics)]);
         topic.required=true;
         action('open','Giao phiếu hỗ trợ',()=>({order_id:order,assignee_id:recipient.value.trim(),topic:topic.value}),form);
       }
@@ -875,11 +895,11 @@ function createCampaignRoleDesk(api,mayLeave) {
       node(box,'p','Hạn phản hồi Sales · '+(status[entry.deadline]||'Chưa rõ')+when).className='rfq-due';
     }
   }
-  function renderCase(x,wait,guide) {
+  function renderCase(x,wait,guide,task) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     if(x.entity==='leads' && active==='service_assignee'){
-      node(card,'h4','Phiếu chăm sóc sau bán · '+value.support.order_id);
-      aftercare(card,x);
+      node(card,'h4','Đơn nội bộ · '+value.support.order_id);
+      aftercare(card,x,task);
       return card;
     }
     node(card,'h4',(x.entity==='leads'?'Yêu cầu báo giá':'Lịch dịch vụ')+' · '+value.id);
@@ -949,10 +969,15 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(value.confirmed_for)node(card,'p','Lịch xác nhận · '+new Date(value.confirmed_for).toLocaleString('vi-VN'));
     if(x.entity==='leads' && value.landing_source && ['sales_recipient','business_owner'].includes(active) &&
        (value.opportunity || ['accepted','quoted'].includes(value.state)))quotation(card,value,x.quote_blocked);
-    if(x.entity==='leads')aftercare(card,x);
+    if(x.entity==='leads')aftercare(card,x,task);
     const options=actions(x.entity,value).filter(step=>!x.quote_blocked || ['review_feedback','reject','cancel'].includes(step));
     if(!options.length)return card;
-    const form=node(card,'form'),step=field(form,'Thao tác',null,options.map(s=>[s,labels[s]])),fields=node(form,'div');
+    // A service transfer and an order cancellation can share one card. Never preselect cancellation.
+    const order=x.entity==='leads' && value.state==='confirmed' && value.opportunity?.order_id && options.includes('cancel');
+    const choices=options.map(s=>[s,order && s==='cancel'?'Hủy đơn hàng':labels[s]]);
+    if(order)choices.unshift(['','Chọn thao tác với đơn hàng']);
+    const form=node(card,'form'),step=field(form,'Thao tác',null,choices),fields=node(form,'div');
+    if(order)step.required=true;
     const advice=active==='sales_recipient' && x.entity==='leads' && value.landing_source && !x.quote_blocked &&
       ['consulting','assigned','accepted','quoted'].includes(value.state)?salesAdvice(card,value,step):null;
     let extra,reason,changes,due;
@@ -1005,9 +1030,37 @@ function createCampaignRoleDesk(api,mayLeave) {
     });
     return card;
   }
+  function supportIndex(state,service){
+    // Match the whole snapshot before showing totals or allowing a ticket decision.
+    const queue=state.support_queue, jobs=new Map();
+    if(!service && active!=='business_owner')return jobs;
+    const rows=state.items.filter(i=>i.entity==='leads' && i.value.support && i.value.state==='confirmed' &&
+      i.aftercare?.service_allowed===true);
+    if(!queue && !rows.length)return jobs;
+    if(!Array.isArray(queue?.entries) || queue.entries.length!==rows.length ||
+       (state.sales_queue && queue.observed_at!==state.sales_queue.observed_at))return null;
+    const byId=new Map(rows.map(i=>[i.value.id,i]));
+    let open=0, reassign=0;
+    for(const job of queue.entries){
+      const item=byId.get(job?.rfq_id);
+      if(!item || jobs.has(job.rfq_id))return null;
+      const v=item.value, ticket=v.support;
+      const step=ticket.status==='resolved'?'done':service?'resolve':item.aftercare.assignee_active?'monitor':'reassign';
+      if(job.plan_id!==v.plan_id || job.revision!==v.revision || job.ticket_id!==ticket.id ||
+         job.order_id!==ticket.order_id || job.topic!==ticket.topic || job.status!==ticket.status ||
+         job.next_step!==step || (!service && ticket.order_id!==v.opportunity?.order_id))return null;
+      jobs.set(job.rfq_id,{...job,rank:jobs.size});
+      if(ticket.status==='open')open++;
+      if(step==='reassign')reassign++;
+    }
+    return queue.open_count===open && queue.reassign_count===reassign &&
+      queue.resolved_count===jobs.size-open?jobs:null;
+  }
   function showInbox(state) {
     const queue=state.sales_queue, pending=new Map();
-    const serviceTickets=active==='service_assignee'?state.items.filter(i=>i.entity==='leads' && i.value.support):[];
+    const service=active==='service_assignee';
+    const support=service || active==='business_owner'?state.support_queue:null;
+    const tickets=supportIndex(state,service);
     if(queue || active==='service_assignee'){
       const summary=node(controls,'div');summary.className='desk-queue';
       if(queue){
@@ -1016,8 +1069,13 @@ function createCampaignRoleDesk(api,mayLeave) {
         node(summary,'strong',pending.size+' phiếu chờ Sales nhận'+(blocked?' · '+blocked+' cần kiểm tra quyền':''));
         node(summary,'span','Tính đến '+localTime(queue.observed_at));
       }else{
-        const total=serviceTickets.filter(i=>i.value.support.status==='open').length;
-        node(summary,'strong',total+' phiếu hỗ trợ chờ xử lý');
+        node(summary,'strong','Hỗ trợ theo đơn');
+        if(support)node(summary,'span','Tính đến '+quoteTime(support.observed_at));
+      }
+      if(support && tickets && (service || tickets.size)){
+        const again=support.reassign_count?' ('+support.reassign_count+' cần giao lại)':'';
+        const totals=support.open_count+' đang mở'+again+' · '+support.resolved_count+' đã xử lý';
+        node(summary,'span',(service?'':'Hỗ trợ theo đơn · ')+totals).className='desk-support';
       }
       const refresh=node(summary,'button','Đọc lại bàn giao');refresh.type='button';
       refresh.addEventListener('click',async ()=>{
@@ -1028,6 +1086,10 @@ function createCampaignRoleDesk(api,mayLeave) {
           (controls.querySelector('.desk-queue button')||campaign).focus();
         }
       });
+    }
+    if(!tickets){
+      notice.textContent='Danh sách hỗ trợ chưa khớp với phiếu. Chọn Đọc lại bàn giao để kiểm tra.';
+      return;
     }
     const routing=['marketing_operator','business_owner'].includes(active);
     const snapshot=state.coordination;
@@ -1040,9 +1102,12 @@ function createCampaignRoleDesk(api,mayLeave) {
       const step=guides.get(v.id);
       const guide=item.entity==='leads' && !item.quote_blocked && step?.revision===v.revision && step?.plan_id===v.plan_id
         ?step:null;
-      return {item,wait,guide};
+      // Ticket authority is separate from quote consent. Never apply an action to another order or revision.
+      const task=item.entity==='leads'?tickets.get(v.id):null;
+      return {item,wait,guide,task};
     });
-    rows.sort((a,b)=>(a.wait?.rank??pending.size)-(b.wait?.rank??pending.size));
+    const rank=row=>row.wait?.rank??pending.size+(row.task?.rank??tickets.size);
+    rows.sort((a,b)=>rank(a)-rank(b));
     const matches={
       overdue:row=>row.guide?.deadline==='overdue',
       unset:row=>row.guide?.deadline==='unset',
@@ -1066,7 +1131,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     updateCounts();
     for(const row of rows){
-      row.card=renderCase(row.item,row.wait,row.guide);
+      row.card=renderCase(row.item,row.wait,row.guide,row.task);
       function stop(){
         row.guide=null;
         row.card.querySelector('.rfq-coordination')?.remove();
@@ -1096,33 +1161,58 @@ function createCampaignRoleDesk(api,mayLeave) {
     const notes=state.feedback.map(f=>({entry:f,line:node(cases,'p',f.entity_id+' · Nhận xét lần '+f.reviewed_revision+' · '+f.note)}));
     const overview=()=>rows.length?rows.length+' hồ sơ trong phạm vi phụ trách.':'Chưa có hồ sơ được giao.';
     notice.textContent=overview();
-    if(!routing && !(active==='sales_recipient' && hasSteps))return;
+    const hasTickets=rows.some(row=>row.task);
+    if(!routing && !(active==='sales_recipient' && hasSteps) && !(service && hasTickets))return;
     if(!rows.some(r=>r.item.entity==='leads'))return;
-    const options=[['all','Tất cả hồ sơ'],['assigned','Chờ Sales tiếp nhận']];
+    const options=[['all','Tất cả hồ sơ']];
+    if(!service)options.push(['assigned','Chờ Sales tiếp nhận']);
     if(routing)options.push(['access','Cần kiểm tra quyền nhận']);
     if(hasSteps){
       options.push(['overdue','Quá hạn phản hồi'],['missing','Cần bổ sung hoặc xác minh'],['unset','Chưa đặt hạn phản hồi']);
       if(routing)options.push(['routing','Cần điều phối hoặc kiểm tra quyền']);
     }
+    const ticketFilters={
+      support_open:task=>task.status==='open',
+      support_reassign:task=>task.next_step==='reassign',
+      support_done:task=>task.status==='resolved'
+    };
+    if(hasTickets){
+      options.push(['support_open','Phiếu hỗ trợ đang mở']);
+      if(!service)options.push(['support_reassign','Phiếu hỗ trợ cần giao lại']);
+      options.push(['support_done','Phiếu hỗ trợ đã xử lý']);
+    }
     // Keep End on the last lifecycle state for keyboard users.
-    options.push(['accepted','Đã nhận, chưa báo giá'],['rejected','Yêu cầu đã từ chối']);
-    const filter=field(controls,routing?'Lọc hồ sơ bàn giao':'Lọc cơ hội Sales',null,options);
+    if(!service)options.push(['accepted','Đã nhận, chưa báo giá'],['rejected','Yêu cầu đã từ chối']);
+    const label=service?'Lọc phiếu hỗ trợ':routing?'Lọc hồ sơ bàn giao':'Lọc cơ hội Sales';
+    const filter=field(controls,label,null,options);
     filter.dataset.deskFilter='';
-    filter.addEventListener('change',()=>{
+    let lookup;
+    if(hasTickets){
+      lookup=field(controls,'Tìm mã đơn hoặc mã phiếu hỗ trợ','search');
+      lookup.dataset.supportSearch='';lookup.required=false;lookup.autocomplete='off';lookup.spellcheck=false;
+      lookup.placeholder='Nhập một phần hoặc toàn bộ mã';
+      lookup.addEventListener('input',apply);
+    }
+    filter.addEventListener('change',apply);
+    function apply(){
       // Filter by current state. A previously accepted request can since have been rejected.
       // Keep the live cards so changing this view never drops an unfinished form.
-      const all=filter.value==='all', visible=new Set();
+      const query=lookup?.value.trim().toLowerCase()||'', ticketFilter=ticketFilters[filter.value];
+      const all=filter.value==='all' && !query, visible=new Set();
       for(const row of rows){
-        const {item,card,wait}=row;
-        const match=matches[filter.value]?matches[filter.value](row):
-          filter.value==='assigned'?!!wait:filter.value==='access'?wait?.recipient_has_access===false:
+        const {item,card,wait,task}=row;
+        const stage=filter.value==='all'?true:ticketFilter?task && ticketFilter(task):
+          matches[filter.value]?matches[filter.value](row):filter.value==='assigned'?!!wait:
+          filter.value==='access'?wait?.recipient_has_access===false:
           item.entity==='leads' && item.value.state===filter.value;
+        const match=stage && (!query || task && [task.order_id,task.ticket_id].some(id=>id.toLowerCase().includes(query)));
         card.hidden=!all && !match;
         if(match)visible.add(item.value.id);
       }
       for(const {entry,line} of notes)line.hidden=!all && (entry.entity!=='leads' || !visible.has(entry.entity_id));
-      notice.textContent=all?overview():visible.size?visible.size+' yêu cầu báo giá phù hợp.':'Không có yêu cầu báo giá phù hợp.';
-    });
+      const kind=query || ticketFilter?'phiếu hỗ trợ':'yêu cầu báo giá';
+      notice.textContent=all?overview():(visible.size||'Không có')+' '+kind+' phù hợp.';
+    }
   }
   async function load() {
     clear();if(!cid)return;

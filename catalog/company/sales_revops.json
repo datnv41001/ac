@@ -174,9 +174,10 @@
       ],
       "tests": [
         "tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved",
-        "tests/test_rfq_aftercare.py::test_aftercare_sqlite"
+        "tests/test_rfq_aftercare.py::test_aftercare_sqlite",
+        "tests/test_rfq_support_queue.py::test_support_queue_sqlite"
       ],
-      "gap": "Lab có một phiếu hỗ trợ theo đơn đã xác nhận. Còn khiếu nại, gia hạn và giá trị vòng đời. Không dùng thuê bao AMC thay đơn người mua."
+      "gap": "Lab có hàng đợi theo đơn, ưu tiên giao lại và tuổi phiếu. Còn khiếu nại, gia hạn và giá trị vòng đời. Không dùng thuê bao AMC thay đơn người mua."
     },
     {
       "id": "V2-M06",
@@ -254,7 +255,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Phiếu hỗ trợ theo đơn và việc cần xử lý.",
-      "gap": "Thiếu quyền sử dụng dữ liệu đơn thực và chính sách gia hạn."
+      "gap": "Đã thử theo dõi và giao lại phiếu trong lab. Còn quyền dữ liệu đơn thực, thời hạn và gia hạn."
     },
     {
       "id": "V2-R05",

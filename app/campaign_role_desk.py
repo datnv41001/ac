@@ -308,6 +308,9 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
         result["items"] = [visible_decision(role, item) for item in state["items"]
                            if item["entity"] != "leads" or rfq_aftercare.project(
                                desk, item, grants.get(item["value"]["id"], ()))]
+    observed = desk.store.now()
+    if role in {"business_owner", "service_assignee"}:
+        result["support_queue"] = rfq_aftercare.support_queue(result["items"], role, observed)
     if role in ROUTING or role == "sales_recipient":
         stopped = {rid for rid, rights in grants.items() if "quote_request" not in rights}
         for item in result["items"]:
@@ -317,7 +320,6 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
-        observed = desk.store.now()
         eligible = cache(desk.eligible)  # Request-local only. Re-read grants on every refresh.
         result["sales_queue"] = sales_queue(result["items"], observed, eligible)
         result["coordination"] = rfq_coordination.snapshot(result["items"], role, observed, eligible)

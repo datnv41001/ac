@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS169 · 2dd9475f8e · 2098 đạt, 1175 bỏ qua, 0 lỗi, 43 subtest. Hai ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS169 bc67d79e1f22 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS170 018127ab40b1 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -224,21 +224,7 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Bổ sung phiếu MS146](AMC-AUTO-DEV-ARCHIVE.md#bổ-sung-lịch-sử-ad-13--ms146-trước-ms148) giữ nguyên. Lần này kế thừa 15 trường ở trên và thay thông số theo phiên chủ dự án.
 
-[Phiếu MS156](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu danh mục, gói thử và CI. [Phiếu MS157](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms157) lưu sửa CI và thứ tự biên nhận.
-
-[Phiếu MS158](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms158) lưu WF-11 và sửa CI #455.
-
-[Phiếu MS159](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms159) lưu đối chiếu RFQ và biểu mẫu.
-
-[Phiếu MS160](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms160) lưu quyền ảnh khi đang soạn.
-
-[Phiếu MS161](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms161) lưu bàn giao Marketing sang Sales.
-
-[Phiếu MS162](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms162) lưu tư vấn Sales.
-
-[Phiếu MS163](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms163) lưu báo giá.
-
-[Phiếu MS164](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms164) lưu hỗ trợ.
+[Phiếu MS156–MS164](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms156) lưu đóng gói, CI, WF-11, WF-01, WF-02 và V2-W02 đến V2-W05.
 
 [Phiếu MS165](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát.
 
@@ -248,9 +234,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS168](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms168) lưu điều phối.
 
-**MS169 · AD-13 · V2-R03** · Nền datnv41001/ac main 6afa28dc3a02307f5a6e49635189f184fd9be10b. §8–9. Câu hỏi theo nhu cầu và nháp nội bộ có nguồn. Thử bậc giá, đổi quyền và rút đồng ý. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy rà nguồn. Chỉ lab, không CRM, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS169.
+[Phiếu MS169](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms169) lưu tư vấn.
 
-**MS169** · 2dd9475f8e tích hợp. Xem A–D.
+**MS170 · AD-13 · V2-R04** · Nền datnv41001/ac main 10b99f552d18a4533a3773a422ec092bd016ab75. §8–9. Theo dõi hỗ trợ theo đơn. Ngăn nhầm đơn, sai quyền và đặt lại giờ mở khi chuyển người. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy rà quyền. Chỉ lab, không gửi, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn và CI. Nhánh PG bỏ qua mặc định cần đạt riêng. Dừng khi sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS170.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

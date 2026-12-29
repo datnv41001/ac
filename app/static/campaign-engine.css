@@ -151,3 +151,15 @@
 #campaign-role-desk .rfq-coordination:is([data-deadline=overdue],[data-deadline=invalid]) .rfq-due {
   color:var(--danger); background:var(--danger-bg); font-weight:600;
 }
+
+#campaign-role-desk .desk-support { grid-column:1/-1; font-weight:600; overflow-wrap:anywhere; }
+#campaign-role-desk [data-support-search] { min-width:0; width:100%; min-height:44px; }
+#campaign-role-desk .support-step {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.3rem; margin-block:.75rem; padding:.8rem 1rem;
+  background:var(--layer); color:var(--ink); border-radius:8px; border-inline-start:4px solid var(--accent);
+  overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
+}
+#campaign-role-desk .support-step :is(h5,p) { margin:0; color:inherit; }
+#campaign-role-desk .support-step h5 { font-size:1rem; line-height:1.45; }
+#campaign-role-desk .support-step[data-step=reassign] { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
+#campaign-role-desk .support-step[data-step=done] { background:var(--paper); border-color:var(--border); }

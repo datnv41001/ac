@@ -60,6 +60,13 @@ def project(desk, item, rights):
         item["aftercare"] = {"return_reason": reason, "nurture_allowed": allowed,
                              "nurture_active": allowed and bool(row.get("nurture_receipt"))}
     elif role in {"business_owner", "sales_recipient", "service_assignee"} and confirmed_order(row):
+        ticket = row.get("support")
+        # Validate against the confirmed sale before hiding commercial fields from service staff.
+        if ticket is not None and (ticket.get("order_id") != confirmed_order(row)
+                                   or not ticket.get("id") or not ticket.get("assignee_id")
+                                   or ticket.get("topic") not in {"usage", "warranty", "delivery"}
+                                   or ticket.get("status") not in {"open", "resolved"}):
+            return role != "service_assignee"
         allowed = "service_follow_up" in rights
         if role == "service_assignee" and (not allowed or not assigned(desk, row)):
             return False
@@ -71,6 +78,51 @@ def project(desk, item, rights):
     elif role == "service_assignee":
         return False
     return True
+
+
+def opening_time(ticket, observed):
+    # Legacy tickets have no opening timestamp. Refunds and transfers also update last_event_at.
+    raw = ticket.get("opened_at")
+    if isinstance(raw, str):
+        try:
+            opened = parse_time(raw)
+            if opened.tzinfo and opened <= observed:
+                return aware(opened)
+        except (OverflowError, ValueError):
+            pass
+    return None
+
+
+def support_queue(items, role, observed):
+    """Project the already authorized inbox. Never use an old receipt to recover hidden rows."""
+    observed = aware(observed)
+    entries = []
+    for item in items:
+        if item["entity"] != "leads":
+            continue
+        care, row = item.get("aftercare") or {}, item["value"]
+        ticket = row.get("support")
+        if row["state"] != "confirmed" or care.get("service_allowed") is not True or not ticket:
+            continue
+        if ticket["status"] == "resolved":
+            step = "done"
+        elif role == "service_assignee":
+            step = "resolve"
+        else:
+            step = "monitor" if care["assignee_active"] else "reassign"
+        opened = opening_time(ticket, observed)
+        entries.append({
+            "plan_id": row["plan_id"], "rfq_id": row["id"], "revision": row["revision"],
+            "order_id": ticket["order_id"], "ticket_id": ticket["id"], "topic": ticket["topic"],
+            "status": ticket["status"], "next_step": step, "opened_at": stamp(opened) if opened else None,
+            "elapsed_seconds": int((observed - opened).total_seconds()) if opened and step != "done" else None,
+        })
+    # A stranded assignment takes priority, even if another open request is older.
+    entries.sort(key=lambda e: (e["status"] == "resolved", e["next_step"] != "reassign",
+                                e["opened_at"] is None, e["opened_at"] or "", e["ticket_id"]))
+    resolved = sum(e["status"] == "resolved" for e in entries)
+    return {"observed_at": stamp(observed), "entries": entries, "open_count": len(entries) - resolved,
+            "reassign_count": sum(e["next_step"] == "reassign" for e in entries), "resolved_count": resolved}
 
 
 def check(desk, user, cmd, row, sources):
@@ -108,7 +160,7 @@ def decide(desk, cmd, row, event):
         if row.get("support"):
             conflict("Đơn này đã có yêu cầu hỗ trợ.")
         value["support"] = dict(id=event["id"], order_id=cmd.order_id, assignee_id=cmd.assignee_id,
-                                topic=cmd.topic, status="open")
+                                topic=cmd.topic, status="open", opened_at=event["recorded_at"])
     else:
         if row["support"]["status"] != "open":
             conflict("Yêu cầu đã được xử lý.")

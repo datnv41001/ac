@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS170 · Theo dõi hỗ trợ theo đơn · 29/12/2026
+
+Xem [V2-R04](docs/V2-R04.md). Cập nhật API và giao diện cùng nhau. Thử hai đơn của cùng khách, đổi người, hủy đơn và rút quyền từng biểu mẫu. Không suy tuổi phiếu cũ từ sự kiện mới. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS169 · Tư vấn có nguồn · 29/12/2026
 
 Xem [V2-R03](docs/V2-R03.md). Cập nhật API và giao diện cùng nhau, đọc lại nháp cũ. Thử nhu cầu dưới mức tối thiểu, đổi quyền, rút nguồn và rút đồng ý. Mục 0 của sổ chọn việc tiếp theo.

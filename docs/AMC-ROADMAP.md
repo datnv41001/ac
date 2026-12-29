@@ -264,3 +264,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS169 · Tư vấn bán hàng có nguồn
 
 [V2-R03](V2-R03.md) tách thông tin còn thiếu khỏi câu hỏi tùy chọn. Mô tả đi cùng điều kiện sử dụng. Số tham khảo chỉ có trước khi lập báo giá và phải kiểm lại căn cứ. Còn xác minh ERP, sản phẩm thay thế và nghiệm thu thực tế.
+
+## MS170 · Theo dõi sau bán
+
+[V2-R04](V2-R04.md) ưu tiên phiếu cần giao lại, giữ mốc mở và tách việc theo từng đơn. Mức kiểm chứng trong lab. Còn chính sách thời hạn, khiếu nại và nghiệm thu thực tế.
