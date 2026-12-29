@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS174 · Tư vấn khi khách cần ít hơn mức tối thiểu · 29/12/2026
+
+Xem [V2-M03](docs/V2-M03.md). Thử lượng 3 hộp, mẫu gốc từ 5 hộp, biến thể từ 2 hộp. Rút riêng nguồn biến thể rồi kiểm tra từ chối bản tư vấn cũ và giữ nguyên phiếu. Giữ API và UI đồng bộ. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS173 · Phân loại RFQ khi bàn giao · 29/12/2026
 
 Xem [V2-M02](docs/V2-M02.md). Kiểm hai phiếu cùng lượt truy cập. Phân công chưa đủ để tính SQL. Kiểm lại bằng chứng khi đổi quyền và xác nhận chỉ phiếu bị rút đồng ý dừng phân loại. Cập nhật đồng bộ API và giao diện. Mục 0 của sổ chọn việc tiếp theo.

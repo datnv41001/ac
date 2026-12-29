@@ -130,14 +130,17 @@
         "app/contact_sequences.py",
         "app/campaign_gtm.py",
         "app/rfq_advice.py",
-        "app/rfq_solution.py"
+        "app/rfq_solution.py",
+        "app/rfq_alternatives.py"
       ],
       "tests": [
         "tests/test_contact_sequences.py::test_a_later_step_runs_on_its_day_and_leaves_out_who_left_while_it_waited",
         "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences",
-        "tests/test_rfq_solution.py::test_rfq_solution_sqlite"
+        "tests/test_rfq_solution.py::test_rfq_solution_sqlite",
+        "tests/test_rfq_alternatives.py::test_sourced_variant_tracks_requested_quantity_and_withdrawal_sqlite",
+        "tests/test_rfq_alternatives.py::test_other_scope_and_ineligible_evidence_are_excluded_before_limiting_candidates"
       ],
-      "gap": "Có nháp theo nhu cầu trong lab. Còn đối chiếu sản phẩm thay thế và lịch tiếp cận đa kênh theo quyền."
+      "gap": "Lab kiểm biến thể cùng sản phẩm theo lượng đặt và nguồn đang duyệt. Còn quan hệ thay thế khác sản phẩm và tần suất tiếp cận đa kênh."
     },
     {
       "id": "V2-M04",

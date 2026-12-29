@@ -508,6 +508,28 @@ function createCampaignRoleDesk(api,mayLeave) {
 
     const modes={adjust_quantity:'Xác minh mức đặt tối thiểu',clarify:'Làm rõ nhu cầu',
       review_terms:'Rà soát điều kiện bán',check_quote:'Đối chiếu bản báo giá'};
+    function validAlternatives(data,pin){
+      if(!Object.hasOwn(data,'alternatives'))return true;
+      const {draft,alternatives}=data;
+      if(draft.mode!=='adjust_quantity' || !Array.isArray(alternatives) ||
+         !alternatives.length || alternatives.length>3)return false;
+      const text=s=>typeof s==='string' && !!s.trim();
+      const lines=list=>Array.isArray(list) && list.every(text);
+      const amount=n=>typeof n==='string' && /^\d+(?:\.\d+)?$/.test(n) && Number.isFinite(Number(n)) && Number(n)>0;
+      const pins=new Set([draft.price_claim_digest,draft.fact?.claim_digest]);
+      for(const row of alternatives){
+        if(!text(row?.name) || !text(row.sku) || !text(row.unit_label) || row.unit_label!==draft.unit_label ||
+           !amount(row.quantity) || row.quantity!==draft.requested_quantity ||
+           !amount(row.minimum_quantity) || Number(row.minimum_quantity)>Number(row.quantity) ||
+           !pin(row.price_claim_digest) || pins.has(row.price_claim_digest) || !lines(row.conditions) ||
+           !text(row.valid_until) || !/T.*(?:Z|[+-]\d\d:\d\d)$/.test(row.valid_until) || !Number.isFinite(Date.parse(row.valid_until)) ||
+           !pin(row.fact?.claim_digest) || !text(row.fact.wording) || !lines(row.fact.qualifiers))return false;
+        pins.add(row.price_claim_digest);
+        if(pins.has(row.fact.claim_digest))return false;
+        pins.add(row.fact.claim_digest);
+      }
+      return true;
+    }
     function validDraft(data){
       const {offer,draft}=data, source=value.landing_source;
       const pin=x=>typeof x==='string' && /^[a-f0-9]{64}$/.test(x);
@@ -519,6 +541,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       const mode=adjusting?'adjust_quantity':value.missing?.length?'clarify':
         value.state==='quoted' || value.opportunity?.versions?.length?'check_quote':'review_terms';
       if(draft.mode!==mode || draft.candidate_quantity!==(adjusting?value.minimum_order_quantities?.[0]:null))return false;
+      if(!validAlternatives(data,pin))return false;
       const fact=draft.fact;
       if(fact!=null && (!pin(fact.claim_digest) || typeof fact.wording!=='string' ||
          !Array.isArray(fact.qualifiers) || fact.qualifiers.some(q=>typeof q!=='string')))return false;
@@ -532,7 +555,33 @@ function createCampaignRoleDesk(api,mayLeave) {
         Number.isSafeInteger(estimate.amount_vnd) && estimate.amount_vnd>0 && Array.isArray(estimate.conditions) &&
         (estimate.valid_until==null || Number.isFinite(Date.parse(estimate.valid_until))) && typeof estimate.stock_verified==='boolean';
     }
-    function solution({offer,draft}){
+    function showAlternatives(draft,rows){
+      if(draft.mode!=='adjust_quantity')return;
+      if(!rows){
+        node(content,'p','Chưa có biến thể khác đủ căn cứ để đề xuất cho số lượng này.').className='rfq-no-alternative';
+        return;
+      }
+      const section=node(content,'section');section.className='rfq-alternatives';
+      node(section,'h5','Nếu khách muốn giữ '+draft.requested_quantity+' '+draft.unit_label);
+      node(section,'p','Số lượng này phù hợp với bậc giá của các biến thể cùng sản phẩm dưới đây. Hỏi khách về đặc điểm cần giữ trước khi đề xuất.');
+      const list=node(section,'div');list.className='rfq-variant-list';
+      for(const row of rows){
+        const item=node(list,'div');item.className='rfq-variant';
+        node(item,'h6',row.name+' · SKU '+row.sku);
+        node(item,'strong','Mức tối thiểu áp dụng '+row.minimum_quantity+' '+row.unit_label+' · Nhu cầu '+row.quantity+' '+row.unit_label);
+        node(item,'p',row.fact.wording);
+        for(const note of row.fact.qualifiers)node(item,'p',note);
+        if(row.conditions.length){
+          node(item,'strong','Điều kiện áp dụng');
+          const terms=node(item,'ul');
+          for(const line of row.conditions)node(terms,'li',line);
+        }
+        node(item,'p','Căn cứ hết hiệu lực sớm nhất lúc '+quoteTime(row.valid_until));
+        node(item,'small','Căn cứ mô tả '+row.fact.claim_digest.slice(0,12)+' · Căn cứ giá '+row.price_claim_digest.slice(0,12));
+      }
+      node(section,'p','Giữ nguyên phiếu hiện tại. Nếu khách xác nhận đổi biến thể, lập yêu cầu báo giá riêng rồi kiểm tra lại giá, tồn kho và lịch giao. Chưa có cam kết cung ứng.');
+    }
+    function solution({offer,draft,alternatives}){
       const group=node(content,'section');group.className='rfq-solution';group.dataset.mode=draft.mode;
       node(group,'h5',modes[draft.mode]);
       if(draft.requested_quantity!=null){
@@ -572,6 +621,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
       node(group,'small','Nguồn '+offer.source_digest.slice(0,12)+' · Kế hoạch '+offer.plan_digest.slice(0,12)+
         ' · Căn cứ giá '+draft.price_claim_digest.slice(0,12));
+      showAlternatives(draft,alternatives);
     }
 
     card.addEventListener('quote-conflict',()=>{

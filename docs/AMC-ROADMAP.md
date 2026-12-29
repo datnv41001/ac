@@ -280,3 +280,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS173 · Bàn giao Lead, MQL và SQL
 
 [V2-M02](V2-M02.md) phân loại theo điều kiện báo giá và xác nhận có căn cứ của người nhận. Phạm vi là từng RFQ đang mở trong lab. Còn chủ dữ liệu CRM, lịch làm việc theo đội và kiểm chứng tiêu chí với người vận hành.
+
+## MS174 · Tư vấn biến thể theo số lượng
+
+[V2-M03](V2-M03.md) đối chiếu mô tả và điều kiện bán tại số lượng khách yêu cầu. Còn quan hệ thay thế giữa sản phẩm khác nhau, kiểm định kỹ thuật và kiểm soát tần suất đa kênh.

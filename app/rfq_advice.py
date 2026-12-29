@@ -4,7 +4,7 @@ import json
 from fastapi import HTTPException
 from sqlalchemy import select
 
-from . import knowledge_models as m, rfq_permission, rfq_solution
+from . import knowledge_models as m, rfq_alternatives, rfq_permission, rfq_solution
 from .company_objectives import check_company_reference
 from .knowledge_contracts import Target
 from .knowledge_store import canonical, conflict, digest, in_window
@@ -79,6 +79,10 @@ def advice(desk, user, value, sources, *, writing=False):
         text = f"Kiểm tra điều kiện bán theo nhu cầu {value['quantity']} {unit}."
     result.update(state="ready", draft=draft, offer={"text": text + " Chưa cam kết giá, tồn kho hay ngày giao.",
                                                     "source_digest": src["package_digest"], "plan_digest": plan["plan_digest"]})
+    if draft["mode"] == "adjust_quantity":
+        choices = rfq_alternatives.alternatives(desk.store, plan, draft)
+        if choices:
+            result["alternatives"] = choices
     result["digest"] = digest(canonical(["rfq-advice/2", desk.store.scope, desk.cid, user.id, grant, result]))
     return result
 

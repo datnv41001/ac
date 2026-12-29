@@ -40,6 +40,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 14. Thử [V2-R05](V2-R05.md) với nhóm lý do khi đóng cơ hội, gửi lại, thay quyền và xem khoản hoàn ở tháng kế. Kiểm hàm bàn giao /8.
 15. Thử [V2-M01](V2-M01.md) khi một địa bàn thiếu, một nơi dư. Kiểm bản có 0 người, bản thiếu giả định, lệnh cũ và quyền duyệt.
 16. Thử [V2-M02](V2-M02.md) khi thiếu mức đặt tối thiểu, sau tư vấn, tiếp nhận, mất quyền và rút đồng ý. So sánh nhiều vai trò.
+17. Thử [V2-M03](V2-M03.md) với biến thể có điều kiện. Rút nguồn hoặc quyền, kiểm tra nháp cũ và phiếu khác.
 
 ## CI
 

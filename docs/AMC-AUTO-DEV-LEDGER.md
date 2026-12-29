@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS173 · dc6ada01af · 2125 đạt, 1188 bỏ qua, 0 lỗi, 43 subtest. Bốn ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS173 9a1c9863c669 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS174 8868ff845070 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,9 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-**MS173 · AD-13 · V2-M02** · Nền datnv41001/ac main 89361b5f2c1e5582e1cef629ff1a556077d9668f. §8.3, 8.5 và 9. Hai phòng phân biệt RFQ thiếu dữ liệu, MQL và SQL trong hộp thư V2-R02. Dừng khi rút đồng ý, kiểm người nhận và lý do, không đưa ghi chú vào phân loại. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà quyền. Chỉ lab. Không gọi model, liên hệ, ghi CRM hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng nếu sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS173.
+[Phiếu MS173](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) lưu phân loại RFQ.
 
-**MS173** · dc6ada01af tích hợp. Xem A–D.
+**MS174 · AD-13 · V2-M03** · Nền datnv41001/ac main f97917ec0057d0e6b196a48821e93068c6f3f3cb. §8.4, 8.6. Khi số lượng dưới mức tối thiểu, kiểm biến thể cùng sản phẩm, thị trường và điều kiện áp dụng theo nguồn còn duyệt. Không đổi phiếu. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà quyền và kiểm quy tắc. Chỉ lab. Không gọi model, liên hệ, ghi CRM hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng nếu sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS174.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

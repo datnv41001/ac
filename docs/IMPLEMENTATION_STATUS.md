@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS174 · V2-M03 ngày 29/12/2026.** [Gợi ý biến thể](V2-M03.md) theo lượng khách cần trong lab. Chưa xác nhận tương đương kỹ thuật, thay thế khác sản phẩm hoặc liên hệ đa kênh.
+
 **MS173 · V2-M02 ngày 29/12/2026.** [Điều kiện bàn giao](V2-M02.md) phân loại từng RFQ đang mở theo dữ liệu và xác nhận của Sales. Chưa có đồng bộ CRM thật, lịch SLA theo ngày làm việc hoặc đo tỷ lệ chuyển đổi lịch sử.
 
 **MS172 · V2-M01 ngày 29/12/2026.** [Trưởng Sales đối chiếu năng lực](V2-M01.md) với chỉ tiêu từng đội và địa bàn trong lab. Giả định đi cùng bản được duyệt. Chưa đối chiếu nhân sự thực tế hoặc định danh pháp nhân.

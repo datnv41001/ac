@@ -189,3 +189,20 @@
 #campaign-role-desk .rfq-qualification:is([data-stage=lead],[data-stage=review]) { border-color:var(--warn); }
 #campaign-role-desk .rfq-qualification[data-stage=sql] { background:var(--tint); }
 #campaign-role-desk .rfq-qualification :is(strong,p) { color:inherit; }
+
+#campaign-role-desk .rfq-alternatives {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.65rem;
+  margin-block:.8rem; padding-top:.85rem; border-top:1px solid var(--border);
+}
+#campaign-role-desk .rfq-variant-list {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr)); gap:.65rem;
+}
+#campaign-role-desk .rfq-variant {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; align-content:start;
+  padding:.8rem; border-radius:8px; border-inline-start:3px solid var(--accent);
+  background:var(--paper); color:var(--ink); overflow-wrap:anywhere;
+}
+#campaign-role-desk .rfq-alternatives :is(h6,p,small) { margin:0; color:var(--ink); }
+#campaign-role-desk .rfq-variant h6 { font-size:1rem; line-height:1.45; }
+#campaign-role-desk .rfq-variant small { padding-top:.45rem; border-top:1px solid var(--border); }
+#campaign-role-desk .rfq-no-alternative { margin-block:0 .8rem; color:var(--ink); }
