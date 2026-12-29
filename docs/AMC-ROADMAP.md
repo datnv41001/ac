@@ -284,3 +284,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS174 · Tư vấn biến thể theo số lượng
 
 [V2-M03](V2-M03.md) đối chiếu mô tả và điều kiện bán tại số lượng khách yêu cầu. Còn quan hệ thay thế giữa sản phẩm khác nhau, kiểm định kỹ thuật và kiểm soát tần suất đa kênh.
+
+## MS175 · Kiểm tra báo giá và điều kiện thanh toán
+
+[V2-M04](V2-M04.md) ghim chính sách theo giá và lần cấp quyền của Sales. Còn hạn mức chiết khấu, công nợ, năng lực giao, quyền ký và nghiệm thu.

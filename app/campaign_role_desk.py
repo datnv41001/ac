@@ -321,6 +321,9 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
+                elif (role in {"sales_recipient", "business_owner"} and value.get("landing_source")
+                      and (value.get("opportunity") or {}).get("status") in {"draft", "approved"}):
+                    item["quote_review"] = rfq_quotes.review(desk, value)
         eligible = cache(desk.eligible)  # Request-local only. Re-read grants on every refresh.
         result["sales_queue"] = sales_queue(result["items"], observed, eligible)
         result["coordination"] = rfq_coordination.snapshot(result["items"], role, observed, eligible)

@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS175 · Điều kiện thanh toán và quyền duyệt · 29/12/2026
+
+Xem [V2-M04](docs/V2-M04.md). Kiểm tra chính sách của đúng giá, xung đột sau duyệt và cấp lại quyền. Bản cũ giữ biên nhận nhưng cần lập lại trước khi duyệt hoặc chốt. Cập nhật API và giao diện cùng lúc. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS174 · Tư vấn khi khách cần ít hơn mức tối thiểu · 29/12/2026
 
 Xem [V2-M03](docs/V2-M03.md). Thử lượng 3 hộp, mẫu gốc từ 5 hộp, biến thể từ 2 hộp. Rút riêng nguồn biến thể rồi kiểm tra từ chối bản tư vấn cũ và giữ nguyên phiếu. Giữ API và UI đồng bộ. Mục 0 của sổ chọn việc tiếp theo.

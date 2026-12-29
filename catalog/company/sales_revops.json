@@ -155,13 +155,19 @@
       ],
       "app": [
         "app/quotes.py",
-        "app/campaign_operations_crm.py"
+        "app/campaign_operations_crm.py",
+        "app/rfq_quotes.py",
+        "app/quote_payment.py",
+        "app/campaign_role_desk.py"
       ],
       "tests": [
         "tests/test_quotes.py::test_a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order",
-        "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity"
+        "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity",
+        "tests/test_rfq_quotes.py::test_versioned_landing_quotes_postgres",
+        "tests/test_quote_payment.py::test_quotation_uses_only_live_payment_from_the_priced_offer_sqlite",
+        "tests/test_quote_payment.py::test_seller_and_reviewer_grants_cannot_be_reused_after_reappointment"
       ],
-      "gap": "Báo giá dịch vụ agency chỉ là mẫu quản lý phiên bản. Trạng thái quote mô phỏng chưa xác nhận giá, tồn, chiết khấu hay hợp đồng người mua."
+      "gap": "Lab kiểm phiên bản, giá, khai báo tồn, chính sách thanh toán và quyền của hai người. Còn hạn mức chiết khấu, công nợ, lịch giao, chữ ký và giao dịch thật."
     },
     {
       "id": "V2-M05",

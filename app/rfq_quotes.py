@@ -4,7 +4,7 @@ from typing import Literal
 
 from fastapi import HTTPException
 
-from . import knowledge_models as m, rfq_advice
+from . import knowledge_models as m, quote_payment, rfq_advice
 from .commercial_scope import commercial_basis, same_placement
 from .knowledge_authority import check_assertion
 from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, OutcomeFactor, Positive
@@ -28,13 +28,74 @@ def open_opportunity():
     return {"id": new_id(), "status": "open", "versions": [], "reason": None}
 
 
+def seller_grant(desk, seller):
+    grant = desk.active_grant(seller, "sales_recipient")
+    if grant:
+        return digest(canonical(["rfq-seller/1", desk.store.scope, desk.cid, seller, grant]))
+
+
+def signature(desk, value, proposal):
+    return digest(canonical(["rfq-quote/2", desk.store.scope, desk.cid, value["id"], value["opportunity"]["id"], proposal]))
+
+
+def consented(value):
+    consent = (value.get("intake") or {}).get("consent")
+    return (value.get("sales_accepted") is True and value.get("contact_purpose") == "quote_request"
+            and consent == {"purpose": "quote_request", "granted": True} and consent["granted"] is True)
+
+
+def review(desk, value):
+    """Read-only capabilities. Also run under the write lock before approval and win."""
+    def result(reason, *, approve=False, win=False):
+        return dict(can_approve=approve, can_win=win, reason=reason)
+
+    deal = value.get("opportunity") or {}
+    versions = deal.get("versions") or []
+    seller = value.get("assignee_id")
+    draft = deal.get("status") == "draft"
+    if (not versions or not seller or value.get("ordered") or value.get("missing")
+            or value.get("state") != ("accepted" if draft else "quoted") or deal.get("status") not in {"draft", "approved"}
+            or not consented(value)):
+        return result("redraft")
+    latest = versions[-1]
+    # A pre-upgrade version remains readable, but cannot acquire today's policy or grant retroactively.
+    proposal = {k: v for k, v in latest.items() if k not in {"digest", "approval"}}
+    if (not latest.get("seller_grant_digest") or latest.get("digest") != signature(desk, value, proposal)
+            or latest["quantity"] != value["quantity"] or latest["unit"] != value["unit"]
+            or latest["package_digest"] != value["landing_digest"]
+            or latest["plan_digest"] != value["landing_source"]["plan_digest"]):
+        return result("redraft")
+    if latest["author_id"] != seller or seller_grant(desk, seller) != latest["seller_grant_digest"]:
+        return result("authority_changed")
+    approval = latest.get("approval")
+    if draft:
+        if approval:
+            return result("redraft")
+    elif (not approval or approval["actor"] == seller or not approval.get("grant")
+          or desk.active_grant(approval["actor"], "business_owner") != approval["grant"]):
+        return result("authority_changed")
+    if not latest["terms"]["ready"] or not latest["amount_vnd"]:
+        return result("missing_terms")
+    # The signed PG selector permits a manager to inspect a draft only.
+    # After approval only the assigned Sales user can act on the result.
+    if not draft and desk.role == "business_owner":
+        return result("ready")
+    current = terms(desk.store, rfq_advice.bound_plan(desk, value), value)
+    if not current["ready"] or current != latest["terms"]:
+        return result("redraft")
+    if draft:
+        if desk.actor == seller or desk.role != "business_owner":
+            return result("independent_review")
+        return result("ready", approve=True)
+    return result("ready", win=desk.role == "sales_recipient" and desk.actor == seller)
+
+
 def decide(desk, body, prior, event):
     """Called inside the same transaction as the original consent and revision check."""
     seller = prior.get("assignee_id")
     step = body.step
-    if (not prior.get("landing_source") or not prior.get("sales_accepted") or prior["missing"] or prior["ordered"]
-            or prior["state"] not in {"accepted", "quoted"} or prior["contact_purpose"] != "quote_request"
-            or prior.get("intake", {}).get("consent") != {"purpose": "quote_request", "granted": True}):
+    if (not prior.get("landing_source") or prior["missing"] or prior["ordered"]
+            or prior["state"] not in {"accepted", "quoted"} or not consented(prior)):
         conflict("Cần phiếu trang đích đã được Sales nhận và còn quyền báo giá.")
     if body.occurred_at < parse_time(prior["last_event_at"]) or body.occurred_at > aware(desk.store.now()):
         conflict("Thời điểm xử lý cơ hội không hợp lệ.")
@@ -58,17 +119,18 @@ def decide(desk, body, prior, event):
     versions = opportunity["versions"]
     latest = versions[-1] if versions else None
     state = dict(prior, opportunity=opportunity, revision=prior["revision"] + 1, last_event_at=stamp(body.occurred_at))
-    if step != "lose":
-        current = terms(desk.store, rfq_advice.bound_plan(desk, prior), prior)
     if step == "draft":
+        pin = seller_grant(desk, seller)
+        if not pin:
+            conflict("Quyền lập báo giá đã thay đổi.")
+        current = terms(desk.store, rfq_advice.bound_plan(desk, prior), prior)
         proposal = {
-            "number": len(versions) + 1, "author_id": desk.actor, "created_at": event["recorded_at"],
+            "number": len(versions) + 1, "author_id": desk.actor, "seller_grant_digest": pin, "created_at": event["recorded_at"],
             "quantity": prior["quantity"], "unit": prior["unit"], "terms": current,
             "amount_vnd": body.amount_vnd if body.amount_vnd is not None else current["amount_vnd"],
             "plan_digest": prior["landing_source"]["plan_digest"], "package_digest": prior["landing_digest"],
         }
-        signature = digest(canonical(["rfq-quote/1", desk.store.scope, desk.cid, prior["id"], opportunity["id"], proposal]))
-        version = {**proposal, "digest": signature, "approval": None}
+        version = {**proposal, "digest": signature(desk, state, proposal), "approval": None}
         opportunity.update(status="draft", versions=[*versions, version])
         state["state"] = "accepted"  # Keep the historical quoted flag for funnel reporting.
         return state
@@ -76,8 +138,8 @@ def decide(desk, body, prior, event):
     if step != "lose":
         if not latest or body.quote_digest != latest["digest"]:
             conflict("Chọn đúng bản báo giá mới nhất.")
-        if not current["ready"] or current != latest["terms"] or not latest["amount_vnd"]:
-            conflict("Giá hoặc tồn chưa xác minh hoặc đã đổi. Lập bản mới và duyệt lại.")
+        if not review(desk, prior)["can_" + step]:
+            conflict("Kiểm tra lại quyền, giá, tồn kho và điều kiện thanh toán. Cần bản hợp lệ được duyệt độc lập.")
     if step == "approve":
         if opportunity["status"] != "draft" or latest["approval"] or latest["author_id"] == desk.actor:
             conflict("Cần bản nháp mới nhất và người duyệt độc lập.")
@@ -90,9 +152,6 @@ def decide(desk, body, prior, event):
         return state
 
     if step == "win":
-        if (opportunity["status"] != "approved" or prior["state"] != "quoted" or not latest["approval"]
-                or desk.active_grant(latest["approval"]["actor"], "business_owner") != latest["approval"]["grant"]):
-            conflict("Cần phê duyệt hiện hành trên đúng phiên bản trước khi ghi đơn.")
         opportunity.update(status="won", order_id=event["id"], order_amount_vnd=latest["amount_vnd"])
         state.update(state="ordered", ordered=True)
     else:
@@ -108,7 +167,7 @@ def terms(store, plan, value):
     """Use a freshly verified advice plan after assignment, scope and consent checks.
     Availability describes the approved declaration now. It never reserves units or promises delivery.
     """
-    empty = dict(ready=False, missing=["price", "stock"], amount_vnd=None, price=None, stock=None)
+    empty = dict(ready=False, missing=["price", "stock", "payment"], amount_vnd=None, price=None, stock=None, payment=None)
     src = value.get("landing_source") or {}
     if (not plan or not plan.get("claims") or not value.get("quantity") or value.get("missing")
             or (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"])
@@ -153,7 +212,7 @@ def terms(store, plan, value):
         ends = [r.data["valid_until"] for r in (claim, basis) if r.data.get("valid_until")]
         return basis, dict(claim_digest=claim.digest, qualifiers=notes, valid_until=min(ends, key=parse_time, default=None))
 
-    price = amount_vnd = stock = None
+    price = amount_vnd = stock = payment = None
     offer = resolve("price", "offer")
     if offer:
         source, meta = offer
@@ -164,6 +223,8 @@ def terms(store, plan, value):
             if total.denominator == 1 and 0 < total <= 9_000_000_000_000:
                 price, amount_vnd = {**p, **meta}, int(total)
 
+    if price:
+        payment = quote_payment.resolve(store, offer[0], price, rows, quantity, now)
     observed = resolve("availability", "availability")
     if observed:
         source, meta = observed
@@ -172,10 +233,7 @@ def terms(store, plan, value):
         linked = offer[0].data.get("availability") if offer else None
         # RFQs do not establish buyer class, payment terms or service level.
         if (data["status"] == "available" and parse_time(data["observed_at"]) <= now
-                and linked in (None, source.id) and set(basis) <= {"unit", "minimum", "maximum"}
-                and basis.get("unit", value["unit"]) == value["unit"]
-                and ("minimum" not in basis or quantity >= Fraction(basis["minimum"]))
-                and ("maximum" not in basis or quantity <= Fraction(basis["maximum"]))):
+                and linked in (None, source.id) and quote_payment.covers(basis, value["unit"], quantity)):
             stock = dict(**meta, status=data["status"], observed_at=data["observed_at"], applicability=basis)
-    missing = [name for name, item in (("price", price), ("stock", stock)) if item is None]
-    return dict(ready=not missing, missing=missing, amount_vnd=amount_vnd, price=price, stock=stock)
+    missing = [name for name, item in (("price", price), ("stock", stock), ("payment", payment)) if item is None]
+    return dict(ready=not missing, missing=missing, amount_vnd=amount_vnd, price=price, stock=stock, payment=payment)

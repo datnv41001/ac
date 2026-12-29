@@ -206,3 +206,15 @@
 #campaign-role-desk .rfq-variant h6 { font-size:1rem; line-height:1.45; }
 #campaign-role-desk .rfq-variant small { padding-top:.45rem; border-top:1px solid var(--border); }
 #campaign-role-desk .rfq-no-alternative { margin-block:0 .8rem; color:var(--ink); }
+
+#campaign-role-desk .rfq-quote :is(.rfq-payment,.rfq-review) {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.4rem; overflow-wrap:anywhere;
+  padding:.75rem .9rem; margin-block:.75rem; border-radius:8px; color:var(--ink); background:var(--paper);
+}
+#campaign-role-desk .rfq-quote :is(.rfq-payment,.rfq-review) :is(h5,p,small) { margin:0; color:inherit; }
+#campaign-role-desk .rfq-payment h5 { font-size:1rem; line-height:1.45; }
+#campaign-role-desk .rfq-payment small { font-variant-numeric:tabular-nums; }
+#campaign-role-desk .rfq-quote .rfq-review { border-inline-start:4px solid var(--accent); }
+#campaign-role-desk .rfq-review:not([data-reason=ready],[data-reason=independent_review]) {
+  border-color:var(--warn); background:var(--warn-bg); color:var(--warn);
+}
