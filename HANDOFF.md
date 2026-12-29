@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS165 · Đối soát theo tháng · 29/12/2026
+
+Xem [V2-W06](docs/V2-W06.md). Dừng API cũ trước migration `campaign-role-desk/7`. Kiểm tra quyền hai phòng và thời điểm ghi nhận các điều chỉnh. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS164 · Trả phiếu và hỗ trợ theo đơn · 29/12/2026
 
 Xem [V2-W05](docs/V2-W05.md). Ngừng API cũ trước migration `campaign-role-desk/6`. Kiểm hai mục đích trên biểu mẫu gốc và quyền người được giao. Mục 0 của sổ chọn việc tiếp theo.

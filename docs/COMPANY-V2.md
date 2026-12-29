@@ -47,7 +47,7 @@ flowchart TD
 | V2-M03 · §8.4, §8.6 · Tiếp cận và tư vấn | MKT-04, MKT-13 | [Dừng liên hệ khi rút đồng ý](../tests/test_contact_sequences.py), [so sánh có căn cứ](../tests/test_gtm_battlecard.py). Cần kịch bản theo cơ hội, sản phẩm thay thế và giới hạn tần suất đa kênh. |
 | V2-M04 · §8.7 · Cơ hội và báo giá người mua | AGY-03, MKT-13 | [Báo giá dịch vụ agency](../tests/test_quotes.py) cung cấp cách quản lý phiên bản. Cần báo giá riêng cho người mua với giá, tồn, giao hàng, hạn mức, chiết khấu và thẩm quyền ký đã xác minh. |
 | V2-M05 · §8.8 · Chăm sóc sau bán | SAA-09, AGY-06, MKT-13 | [Theo dõi sự cố](../tests/test_support_desk.py). [Hỗ trợ theo đơn](V2-W05.md) có đường thử với một phiếu mỗi đơn. Còn khiếu nại, gia hạn, mua lại và giá trị vòng đời. Thuê bao AMC thuộc sổ riêng. |
-| V2-M06 · §8.9, §9 · RevOps | MKT-17, AGY-07 | [Điều chỉnh hoàn tiền theo kỳ](../tests/test_period_report.py), [giao dịch mô phỏng](../tests/test_campaign_operations.py). Cần cơ hội thắng thua, chi phí tạo doanh thu có nguồn và dự báo đã chốt đầu kỳ. |
+| V2-M06 · §8.9, §9 · RevOps | MKT-17, AGY-07 | [Điều chỉnh hoàn tiền theo kỳ](../tests/test_period_report.py), [giao dịch mô phỏng](../tests/test_campaign_operations.py). [Đối soát tháng](V2-W06.md) có kết quả cơ hội và chi phí hoạt động mô phỏng. Còn chi phí phục vụ và dự báo được duyệt. |
 
 ## Vai trò, người nhận và điều kiện nghiệm thu
 
@@ -70,7 +70,7 @@ Cột bước giữ số thứ tự trong §9. Đây là các tiêu chí để t
 | V2-W03 · 8–9 · [Xác minh và tư vấn](V2-W03.md) | V2-M02, V2-M03 · V2-R02, V2-R03 | Người tư vấn nhận câu hỏi còn thiếu và phương án có điều kiện. Rút đồng ý chặn tiếp cận. Mất nguồn chặn cam kết. |
 | V2-W04 · 10 · [Cơ hội và báo giá](V2-W04.md) | V2-M04 · V2-R02, V2-R03 | Quản lý thương mại nhận báo giá phiên bản và lý do thắng thua. Thiếu giá hoặc tồn chỉ cho nháp. Đổi giá cần duyệt lại. Thử lại không sinh đơn trùng. |
 | V2-W05 · 11 · [Trả nuôi dưỡng và hỗ trợ](V2-W05.md) | V2-M03, V2-M05 · V2-R02, V2-R04 | Marketing nhận lý do trả lại, bộ phận chăm sóc nhận yêu cầu gắn đơn. Từ chối tiếp thị vẫn cho phép hỗ trợ theo đúng quyền. |
-| V2-W06 · 12–15 · Đối soát và phản hồi | V2-M01, V2-M06 · V2-R05, V2-R01 | Marketing và trưởng Sales nhận báo cáo theo kỳ. Đếm mỗi cơ hội đóng một lần, để trống tỷ lệ thắng nếu chưa có cơ hội đóng. Theo dõi nguồn thiếu và hoàn tiền riêng. So dự báo với kỳ trước. |
+| V2-W06 · 12–15 · [Đối soát và phản hồi](V2-W06.md) | V2-M01, V2-M06 · V2-R05, V2-R01 | Marketing và trưởng Sales nhận báo cáo theo kỳ. Đếm mỗi cơ hội đóng một lần, để trống tỷ lệ thắng nếu chưa có cơ hội đóng. Theo dõi nguồn thiếu và hoàn tiền riêng. So dự báo với kỳ trước. |
 
 ## Kiểm soát bàn giao
 

@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS165 · V2-W06 ngày 29/12/2026.** [Đối soát](V2-W06.md) trong lab. Hai phòng xem số cơ hội đóng. Quản trị viên xem biến động tiền, nguồn và chênh lệch với mốc dựng lại đầu tháng. Chưa có dự báo được duyệt.
+
 **MS164 · V2-W05 ngày 29/12/2026.** [Sau bán và phản hồi](V2-W05.md) trong lab. Quyền trên từng phiếu, giá trị đơn sau hoàn, giao lại khi thay người xử lý. Chưa gửi tin hay xử lý khiếu nại thật.
 
 **MS163 · V2-W04 ngày 28/12/2026.** [Cơ hội và báo giá](V2-W04.md) trên phiếu trang đích giả lập. Giá đề xuất tách khỏi giá nguồn. Quản lý duyệt đúng phiên bản. Chốt đơn và ghi lý do trong nhật ký, chưa giữ hàng hoặc ghi nhận doanh thu.

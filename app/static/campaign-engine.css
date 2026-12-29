@@ -84,3 +84,44 @@
 #campaign-role-desk .rfq-link label:has(input[type=checkbox]) {
   display:flex; align-items:center; gap:.65rem; cursor:pointer; min-height:44px;
 }
+
+#campaign-role-desk .desk-report {
+  margin-block:.75rem; padding-inline:clamp(.75rem,2vw,1.2rem); border:1px solid var(--border);
+  border-radius:var(--radius); color:var(--ink); min-width:0; overflow-wrap:anywhere;
+}
+.desk-report > summary { color:var(--accent); padding-block:.85rem; }
+.desk-report form { display:flex; align-items:end; gap:.75rem; flex-wrap:wrap; margin:0; }
+.desk-report form label { display:grid; gap:.25rem; margin:0; min-width:0; }
+.desk-report form :is(button,select) { margin:0; width:auto; }
+.desk-report [role=status] { font-size:.85rem; margin:.75rem 0; }
+.desk-report[data-state=error] [role=status] { color:var(--danger); }
+.desk-report .report-content { display:grid; grid-template-columns:minmax(0,1fr); gap:1rem; padding-bottom:1rem; }
+.desk-report .report-content:empty { display:none; }
+.desk-report dl { margin:0; font-size:.9rem; }
+.desk-report dt { color:var(--muted); }
+.desk-report dd { margin:0; font-weight:650; font-variant-numeric:tabular-nums; }
+.desk-report dd small { display:block; color:var(--muted); font-weight:500; font-size:.82rem; }
+.desk-report :is(.report-totals,.report-split) {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem;
+}
+.desk-report .report-totals > div { padding:.8rem 1rem; border-radius:8px; background:var(--layer); }
+.desk-report .report-totals > div:first-child { background:var(--tint); }
+.desk-report .report-totals dd { font-size:clamp(1.12rem,1.6vw,1.4rem); margin-top:.2rem; }
+.desk-report .report-totals small { margin-top:.2rem; }
+.desk-report .report-columns {
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); gap:1.1rem;
+}
+.desk-report .report-columns dl > div {
+  display:flex; flex-wrap:wrap; justify-content:space-between; gap:.25rem .7rem;
+  padding-block:.4rem; border-top:1px solid var(--border);
+}
+.desk-report section { min-width:0; }
+.desk-report section h4 { margin:0 0 .6rem; font-size:1rem; }
+.desk-report section p { margin:.5rem 0 0; }
+.desk-report section ul { margin:0; padding-inline-start:1.2rem; font-size:.92rem; }
+.desk-report section li+li { margin-top:.45rem; }
+.desk-report .report-next { padding:.85rem 1rem; border-inline-start:4px solid var(--accent); background:var(--layer); }
+@media(max-width:630px){
+  .desk-report form label { flex:1 1 5rem; }
+  .desk-report form button { width:100%; }
+}

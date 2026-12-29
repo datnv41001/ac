@@ -184,13 +184,15 @@
       "app": [
         "app/period_report.py",
         "app/campaign_role_desk.py",
-        "app/campaign_operations_crm.py"
+        "app/campaign_operations_crm.py",
+        "app/revops.py"
       ],
       "tests": [
         "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
-        "tests/test_campaign_role_desk.py::test_sales_reasons_are_scoped_ordered_and_replay_safe"
+        "tests/test_campaign_role_desk.py::test_sales_reasons_are_scoped_ordered_and_replay_safe",
+        "tests/test_revops.py::test_revops_sqlite"
       ],
-      "gap": "Chưa có dự báo chốt đầu kỳ, phân tích thắng thua theo cơ hội và chi phí doanh thu đã xác minh. Tách chi phí phục vụ, truyền thông và thuê bao."
+      "gap": "Lab đếm lần đóng đầu tiên và tính chi phí hoạt động đã chạy. Còn dự báo chốt đầu kỳ được duyệt, chi phí phục vụ và đối soát bên ngoài."
     }
   ],
   "roles": [

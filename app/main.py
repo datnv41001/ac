@@ -49,6 +49,7 @@ from .icp_profile import router as icp_profile_router
 from .quarter_strategy import router as quarter_strategy_router
 from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
+from .revops import router as revops_router
 from .weekly_handover import router as weekly_handover_router
 from .weekly_report import check_approval as check_weekly_report, router as weekly_report_router
 from .optimization_questions import router as optimization_questions_router
@@ -155,6 +156,7 @@ app.include_router(change_points_router)
 app.include_router(handoff_outcome_router)
 app.include_router(run_again_router)
 app.include_router(period_report_router)
+app.include_router(revops_router)
 app.include_router(owner_overview_router)
 app.include_router(weekly_handover_router)
 app.include_router(weekly_report_router)

@@ -244,3 +244,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS164 · Sau bán và phản hồi
 
 [V2-W05](V2-W05.md) tách quyền theo biểu mẫu, liên kết phiếu hỗ trợ với đơn đã xác nhận và cập nhật giá trị ròng sau hoàn. Mức kiểm chứng trong lab.
+
+## MS165 · Đối soát và phản hồi
+
+[V2-W06](V2-W06.md) đếm lần đóng đầu tiên và đối soát doanh thu từng tháng trong lab. Còn dự báo đã phê duyệt, chi phí phục vụ và quyết định đổi kế hoạch có người duyệt.

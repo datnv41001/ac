@@ -31,6 +31,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 6. Thử [V2-W04](V2-W04.md) bằng hai tài khoản. Sửa giá đã duyệt, xác nhận cần duyệt lại rồi kiểm tra đơn và lý do trên phiếu sau khi tải lại. Trong lab, dùng `tests/test_rfq_quotes.py` và `tests/browser_rfq_quotes.py`.
 
 7. Thử [V2-W05](V2-W05.md) trên hai biểu mẫu. Rút quyền ưu đãi, giữ hỗ trợ và giao lại phiếu sau khi đổi quyền nhân viên.
+8. Mở [V2-W06](V2-W06.md) với quyền quản trị và vai trò được giao. Kiểm tra tháng trống, một khoản hoàn khác kỳ và bút toán ghi muộn.
 
 ## CI
 

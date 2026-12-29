@@ -56,6 +56,7 @@ button.secondary:hover{background:var(--layer)}
 button:disabled,.knowledge button:disabled{cursor:not-allowed;opacity:.65}
 summary{cursor:pointer;color:var(--ink);padding:9px 0;font-weight:650}
 .skip-link{position:fixed;z-index:20;left:10px;top:10px;padding:10px 14px;background:var(--paper);transform:translateY(-170%)}
+.skip-link:not(:focus){clip-path:inset(50%)}
 .skip-link:focus{transform:none}
 .shell{display:grid;grid-template-columns:224px minmax(0,1fr);min-height:100vh;align-items:start}
 .sidebar{display:flex;flex-direction:column;gap:0;width:100%;height:100vh;height:100dvh;position:sticky;top:0;overflow:auto;

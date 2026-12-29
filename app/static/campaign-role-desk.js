@@ -19,7 +19,8 @@ function createCampaignRoleDesk(api,mayLeave) {
     else {el.type=type;el.required=true;}
     return el;
   }
-  const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid)+'/business-desk';
+  const campaignPath=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid);
+  const root=()=>campaignPath()+'/business-desk';
   function clear() {epoch++;salesOptions=[];serviceOptions=null;controls.replaceChildren();cases.replaceChildren();notice.textContent='';}
   function scope(t,r,rows,user,manualRefresh) {
     const same=t===tenant && r===membership && user===actor && rows.some(x=>x.id===cid);
@@ -92,6 +93,148 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(!btn.disabled && form.reportValidity() && await allowRedraw(form) && form.isConnected)onSubmit();
     });
   }
+  // Monthly reports are read on demand. A campaign role alone never requests financial data.
+  function monthlyReport(financial) {
+    const generation=epoch, selected=cid;
+    const path=financial?campaignPath()+'/revops':root()+'/'+active+'/revops';
+    const box=node(controls,'details');box.className='desk-report';
+    box.id=financial?'desk-revops':'desk-outcomes';
+    node(box,'summary',financial?'Đối soát doanh thu theo tháng':'Kết quả cơ hội');
+    const form=node(box,'form');form.dataset.unsaved='never';
+    const year=field(form,'Năm đối soát',null,[]);
+    const month=field(form,'Tháng đối soát',null,[]);
+    const button=node(form,'button','Xem báo cáo');button.type='submit';
+    const message=node(box,'p');message.setAttribute('role','status');
+    const content=node(box,'div');content.className='report-content';
+    let revision=0, latest='';
+    year.disabled=month.disabled=true;
+
+    function chooseMonth(){
+      for(const option of month.options)option.disabled=year.value+'-'+option.value>latest;
+      if(month.selectedOptions[0]?.disabled)month.value=latest.slice(-2);
+    }
+    function updateCalendar(data){
+      // Reopening last month's report after midnight must offer the new month without changing the selection.
+      const parts=new Intl.DateTimeFormat('en',{timeZone:'Asia/Ho_Chi_Minh',year:'numeric',month:'2-digit'})
+        .formatToParts(new Date(data.as_of));
+      const date=Object.fromEntries(parts.map(p=>[p.type,p.value]));
+      latest=date.year+'-'+date.month;
+      if(year.options[0]?.value!==date.year){
+        year.replaceChildren();
+        for(let y=Number(date.year);y>=2000;y--)year.add(new Option(y,y));
+      }
+      if(!month.options.length){
+        for(let m=1;m<=12;m++){
+          const key=String(m).padStart(2,'0');
+          month.add(new Option(key,key));
+        }
+      }
+      year.value=data.month.slice(0,4);month.value=data.month.slice(-2);
+      year.disabled=month.disabled=false;
+      chooseMonth();
+    }
+    function clearReport(){
+      revision++;
+      content.replaceChildren();
+      delete box.dataset.month;
+      box.dataset.state='idle';
+      message.textContent='';
+    }
+    form.onchange=()=>{
+      clearReport();chooseMonth();
+      message.textContent='Chọn “Xem báo cáo” để đọc kỳ đã chọn.';
+    };
+    form.onsubmit=e=>{e.preventDefault();read();};
+    box.ontoggle=()=>{if(box.open)read();else clearReport();};
+
+    async function read(){
+      clearReport();
+      const current=revision, period=latest?year.value+'-'+month.value:'';
+      const valid=()=>generation===epoch && revision===current && box.open && box.isConnected;
+      box.dataset.state='loading';
+      message.textContent='Đang đọc báo cáo…';
+      try{
+        const data=await api(path+(period?'?month='+encodeURIComponent(period):''));
+        if(!valid())return;
+        if(data.campaign_id!==selected || (period && data.month!==period))throw new Error();
+        updateCalendar(data);
+        draw(data);
+        message.textContent=(data.status==='running'?'Kỳ đang diễn ra':'Kỳ đã kết thúc')+' · Dữ liệu mô phỏng đến '+localTime(data.as_of);
+        box.dataset.month=data.month;box.dataset.state='ready';
+      }catch(e){
+        if(!valid())return;
+        clearReport();box.dataset.state='error';
+        if([401,403,404].includes(e.status)){
+          await load();
+          if(epoch===generation+1)notice.textContent='Không còn quyền xem báo cáo. '+notice.textContent;
+          return;
+        }
+        message.textContent=e.status===422?'Chọn tháng không muộn hơn tháng hiện tại.':
+          'Chưa đọc được báo cáo. Kiểm tra kết nối rồi chọn “Xem báo cáo” để thử lại.';
+      }
+    }
+
+    function draw(data){
+      const money=n=>Number.isSafeInteger(n)?n.toLocaleString('vi-VN')+' VND':'—';
+      const rate=data.win_rate==null?'—':(100*data.win_rate).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%';
+      const grid=node(content,'dl');grid.className='report-totals';
+      function metric(parent,key,title,value){
+        const row=node(parent,'div');row.dataset.metric=key;
+        node(row,'dt',title);node(node(row,'dd'),'span',value);return row;
+      }
+      if(financial)metric(grid,'net_vnd','Doanh thu ròng',money(data.figures.net_vnd));
+      metric(grid,'closed','Cơ hội đã đóng',data.closed);
+      const share=metric(grid,'win_rate','Tỷ lệ thắng',rate);
+      node(share.querySelector('dd'),'small',data.closed?data.won+' thắng · '+data.lost+' thua':'Chưa có cơ hội đóng');
+      if(financial){
+        const columns=node(content,'div');columns.className='report-columns';
+        function group(title){
+          const section=node(columns,'section');
+          node(section,'h4',title);
+          return node(section,'dl');
+        }
+        const cash=group('Giao dịch trong tháng');
+        for(const [key,label] of [['sales_vnd','Đơn đã xác nhận'],['corrections_vnd','Điều chỉnh'],
+          ['refunds_vnd','Hoàn tiền'],['cancellations_vnd','Hủy đơn']]){
+          metric(cash,key,label,money(data.figures[key]));
+        }
+        node(cash.parentElement,'p',data.figures.net_vnd==null?'Chưa ghi nhận giao dịch trong tháng.':
+          'Hoàn tiền và hủy đơn được trừ vào tháng phát sinh. Số chứng từ ghi muộn · '+data.recorded_late);
+        const forecast=data.forecast, prior=forecast.previous_month.split('-').reverse().join('/');
+        const compare=group('Dự báo và thực tế');
+        for(const [key,label] of [['forecast_vnd','Dự báo đầu kỳ'],['variance_vnd','Thực tế trừ dự báo'],
+          ['previous_forecast_vnd','Dự báo '+prior],['previous_actual_vnd','Thực tế '+prior]]){
+          metric(compare,key,label,money(forecast[key]));
+        }
+        node(compare.parentElement,'p','Dự báo đầu kỳ được tính lại từ doanh thu ròng tháng trước, chỉ dùng chứng từ đã ghi trước khi sang tháng.');
+        const sources=node(content,'section');
+        node(sources,'h4','Nguồn doanh thu và chi phí');
+        const split=node(sources,'dl');split.className='report-split';
+        metric(split,'attributed_vnd','Doanh thu ròng có nguồn',money(data.attributed_vnd));
+        metric(split,'unattributed_vnd','Ròng chưa rõ nguồn',money(data.unattributed_vnd));
+        metric(split,'unattributed_entries','Số giao dịch chưa rõ nguồn',data.unattributed_entries);
+        metric(split,'cost_vnd','Chi phí hoạt động mô phỏng',money(data.cost_vnd));
+        if(data.sources.length){
+          const details=node(sources,'details');
+          node(details,'summary','Theo từng hoạt động · '+data.sources.length);
+          const list=node(details,'ul');
+          for(const entry of data.sources){
+            const li=node(list,'li');
+            node(li,'strong','Hoạt động '+entry.action_id);
+            node(li,'p','Doanh thu ròng '+money(entry.net_vnd)+' · Chi phí '+money(entry.cost_vnd));
+          }
+        }
+        node(sources,'p','Chi phí chỉ tính hoạt động đã chạy, chưa gồm nhân công. Nguồn ghi nhận chưa chứng minh tác động của Marketing. Dấu “—” nghĩa là chưa đủ dữ liệu.');
+      }
+      if(data.recommendations.length){
+        const next=node(content,'section');next.className='report-next';
+        node(next,'h4','Đề xuất điều chỉnh');
+        const list=node(next,'ul');
+        for(const suggestion of data.recommendations)node(list,'li',suggestion);
+      }
+    }
+  }
+
   function manager(grants) {
     const group=node(controls,'details');node(group,'summary','Phân quyền theo chiến dịch');
     const form=node(group,'form'),subject=field(form,'Mã thành viên nội bộ','text');
@@ -794,7 +937,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     try {
       const access=await api(path+'/access');if(generation!==epoch)return;
       const grantList=access.may_manage?await api(path+'/grants'):[];if(generation!==epoch)return;
-      if(access.may_manage)manager(grantList);
+      if(access.may_manage){manager(grantList);monthlyReport(true);}
       salesOptions=grantList.filter(g=>g.role==='sales_recipient' && g.effective);
       serviceOptions=access.may_manage?grantList.filter(g=>g.role==='service_assignee' && g.effective):null;
       if(!access.roles.length){notice.textContent='Tài khoản chưa được giao vai trò trong chiến dịch này.';return;}
@@ -806,6 +949,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(await allowRedraw()){active=next;load();}
       });
       const state=await api(path+'/'+active+'/inbox');if(generation!==epoch)return;
+      if(!access.may_manage && ['marketing_operator','business_owner'].includes(active))monthlyReport(false);
       showInbox(state);
     }catch(e){if(generation===epoch)notice.textContent=e.message;}
   }

@@ -33,6 +33,24 @@ BEGIN
  IF op='eligible' THEN RETURN to_jsonb(coalesce(eligible,false)); END IF;
  IF eligible IS NOT TRUE THEN RETURN NULL; END IF;
  IF op='active_grant' THEN RETURN to_jsonb(grant_id); END IF;
+ -- Outcome counts need the first close, even after a cancellation or support update.
+ -- The desk receives only a status and occurrence time, never a quote, identifier or amount.
+ IF op='outcomes' THEN
+   IF r NOT IN ('marketing_operator','business_owner') THEN RETURN NULL; END IF;
+   WITH first_close AS (
+     SELECT DISTINCT ON (k.result#>>'{value,opportunity,id}')
+            k.result#>>'{value,opportunity,status}' AS disposition, k.result#>>'{value,last_event_at}' AS occurred
+     FROM public.knowledge_commands k
+     WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
+       AND k.operation IN ('campaign_sandbox_v1','campaign_sandbox_v2') AND k.result->>'campaign_id'=cid
+       AND k.result->>'entity'='leads' AND coalesce(k.result#>>'{value,opportunity,id}','')<>''
+       AND k.result#>>'{value,opportunity,status}' IN ('won','lost')
+     ORDER BY k.result#>>'{value,opportunity,id}',(k.result->>'sequence')::integer
+   )
+   SELECT coalesce(jsonb_agg(jsonb_build_object('status',disposition,'at',occurred)),'[]'::jsonb) INTO items
+   FROM first_close;
+   RETURN items;
+ END IF;
  WITH newest AS (
   SELECT DISTINCT ON (k.result->>'entity', k.result->>'entity_id') k.result::jsonb AS e FROM public.knowledge_commands k
   WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
@@ -229,4 +247,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/6';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/7';
