@@ -248,3 +248,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS165 · Đối soát và phản hồi
 
 [V2-W06](V2-W06.md) đếm lần đóng đầu tiên và đối soát doanh thu từng tháng trong lab. Còn dự báo đã phê duyệt, chi phí phục vụ và quyết định đổi kế hoạch có người duyệt.
+
+## MS166 · Phân bổ chỉ tiêu doanh thu
+
+[V2-W01](V2-W01.md) dùng chiến lược quý và hồ sơ khách hàng đã duyệt. Trưởng Sales giao theo tài khoản, người khác kiểm phần chưa giao và thay đổi địa bàn. Còn năng lực đội và phân quyền riêng cho trưởng Sales.

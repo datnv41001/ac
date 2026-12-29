@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS166 · V2-W01 ngày 29/12/2026.** [Phân bổ chỉ tiêu](V2-W01.md) trong lab. Chỉ tiêu doanh thu được đối chiếu với hồ sơ đã duyệt trước khi giao theo đội và vùng. Còn năng lực nhân sự và định danh pháp nhân.
+
 **MS165 · V2-W06 ngày 29/12/2026.** [Đối soát](V2-W06.md) trong lab. Hai phòng xem số cơ hội đóng. Quản trị viên xem biến động tiền, nguồn và chênh lệch với mốc dựng lại đầu tháng. Chưa có dự báo được duyệt.
 
 **MS164 · V2-W05 ngày 29/12/2026.** [Sau bán và phản hồi](V2-W05.md) trong lab. Quyền trên từng phiếu, giá trị đơn sau hoàn, giao lại khi thay người xử lý. Chưa gửi tin hay xử lý khiếu nại thật.

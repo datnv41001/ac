@@ -127,6 +127,232 @@ function createQuarterStrategy(api, mayLeave) {
     const list=add(parent,'dl',null,'engine-facts');
     for(const [term,value] of rows){add(list,'dt',term);add(list,'dd',value);}
   }
+  // Each approved strategy owns its target sheet. Refreshing it must not replace a separate quarterly draft.
+  function salesTargets(parent,strategy){
+    const path=root(brands.find(item=>item.id===chosen))+'/'+encodeURIComponent(strategy.id)+'/sales-targets';
+    const mine=turn, box=add(parent,'details',null,'sales-targets');
+    const summary=add(box,'summary','Phân bổ mục tiêu Sales');
+    const header=add(box,'div',null,'sales-head');
+    const info=add(header,'p');info.setAttribute('role','status');
+    const reload=add(header,'button','Đọc lại phân bổ','secondary');reload.type='button';
+    const body=add(box,'div',null,'sales-body');
+    let busy=false;
+    const current=()=>turn===mine && box.isConnected;
+    const vnd=n=>number(n)+' VND';
+    box.ontoggle=async()=>{
+      if(!box.open || busy)return;
+      if(!body.querySelector('form') || await mayLeave({within:box}))refresh();
+    };
+    reload.onclick=async()=>{if(await mayLeave({within:box}))refresh();};
+
+    async function refresh(write,payload){
+      if(!current() || busy)return;
+      const restore=box.contains(document.activeElement);
+      busy=reload.disabled=body.inert=true;
+      info.textContent=write?'Đang ghi nhận…':'Đang đọc chỉ tiêu…';
+      let conflict=false, saved=false;
+      try{
+        if(write){
+          try{
+            await api(write,'POST',payload);
+            saved=true;
+          }catch(e){
+            if(e.status!==409)throw e;
+            conflict=true;
+          }
+          if(!current())return;
+        }
+        // Never keep the old company names on screen after a source or role change.
+        body.replaceChildren();
+        delete box.dataset.revision;
+        const data=await api(path);
+        if(!current())return;
+        draw(data);
+        box.dataset.revision=data.revision;
+        info.textContent=conflict?'Chưa lưu. Kiểm tra lại nguồn, quyền và phiên bản vừa cập nhật.':
+          (saved?'Đã ghi nhận. ':'')+title(data.quarter)+' · Bản chiến lược '+strategy.revision;
+      }catch(e){
+        if(!current())return;
+        if([401,403,404].includes(e.status)){
+          body.replaceChildren();delete box.dataset.revision;
+          info.textContent='Không còn quyền xem phân bổ này. Tải lại chiến lược quý.';
+        }else if(saved){
+          info.textContent='Đã ghi nhận. Chọn Đọc lại phân bổ để xem kết quả.';
+        }else if(e.status===422){
+          info.textContent='Kiểm tra đội, khu vực, doanh nghiệp và chỉ tiêu. Không ghi thông tin liên hệ.';
+        }else{
+          info.textContent=write?'Chưa rõ kết quả. Thử lại với cùng nội dung để kiểm tra.':
+            'Chưa đọc được phân bổ. Kiểm tra kết nối rồi thử lại.';
+        }
+      }finally{
+        busy=reload.disabled=body.inert=false;
+        if(current() && restore && box.open && document.activeElement===document.body)summary.focus();
+      }
+    }
+
+    function draw(data){
+      const newest=data.history[0], effective=data.current;
+      const blocked=data.blocked || !data.profiles.length;
+      box.dataset.state=blocked?'blocked':'ready';
+      if(data.target_vnd!=null)add(body,'strong','Mục tiêu doanh thu · '+vnd(data.target_vnd),'sales-goal');
+      if(data.more_profiles && !data.blocked)add(body,'small','Danh sách gồm hồ sơ đủ điều kiện trong 100 sản phẩm đầu và các hồ sơ đã phân bổ.');
+      if(data.blocked)add(body,'p',data.blocked,'engine-error');
+      else if(!data.profiles.length){
+        add(body,'p','Chưa có doanh nghiệp đủ căn cứ. Kiểm tra nguồn trong chân dung khách hàng đã duyệt. '+
+          'Phần xác định người mua cần dẫn quan sát có trích đoạn theo mẫu “Doanh nghiệp: Công ty Mẫu”.','engine-error');
+      }
+      function show(host,row,cls,label){
+        const section=add(host,'section',null,cls);section.dataset.revision=row.revision;
+        add(section,'h5',label+' · Bản '+row.revision);
+        if(data.blocked || row.status==='blocked'){
+          add(section,'p','Bản này không còn đủ căn cứ. Đã ẩn thông tin doanh nghiệp.');
+          return;
+        }
+        const pending=row.status==='proposed';
+        add(section,'p',(pending?'Dự kiến giao ':'Đã phân bổ ')+vnd(row.assigned_vnd)+' · Chưa giao '+vnd(row.unallocated_vnd));
+        const profile=data.profiles.find(p=>p.id===row.profile_id);
+        if(profile)add(section,'small',profile.name+' · '+profile.product);
+        if(row.status==='approved'){
+          const groups=add(section,'div',null,'sales-splits');
+          for(const [title,totals] of [['Theo đội',row.by_team],['Theo khu vực',row.by_region]]){
+            if(!totals)continue;
+            const group=add(groups,'div');
+            add(group,'strong',title);
+            const counts=add(group,'dl');
+            for(const [label,n] of Object.entries(totals)){
+              const item=add(counts,'div');
+              add(item,'dt',label);
+              add(item,'dd',vnd(n));
+            }
+          }
+        }
+        const prior=new Map((pending && effective ? effective.allocations : []).map(a=>[a.observation_id,a]));
+        const list=add(section,'ul');
+        for(const line of row.allocations){
+          const entry=add(list,'li');
+          add(entry,'strong',line.account||'Chưa xác minh doanh nghiệp');
+          add(entry,'span',line.team+' · '+line.region+' · '+vnd(line.amount_vnd));
+          if(pending && effective){
+            const old=prior.get(line.observation_id);
+            if(!old)add(entry,'small','Thêm từ nguồn mới');
+            else if(old.team!==line.team || old.region!==line.region || old.amount_vnd!==line.amount_vnd){
+              add(entry,'small','Trước đó · '+old.team+' · '+old.region+' · '+vnd(old.amount_vnd),'sales-change');
+            }
+            prior.delete(line.observation_id);
+          }
+          const source=profile?.accounts.find(a=>a.observation_id===line.observation_id);
+          if(source && line.account)add(entry,'small','Căn cứ · '+source.locator+' · '+line.observation_id.slice(0,8));
+        }
+        if(pending){
+          for(const old of prior.values())add(section,'p','Bỏ khỏi bản mới · '+old.account+' · '+vnd(old.amount_vnd));
+          if(row.can_approve){
+            const button=add(section,'button','Duyệt phân bổ bản '+row.revision);
+            const payload={key:crypto.randomUUID(),expected_revision:row.revision,expected_digest:row.digest};
+            button.type='button';
+            button.onclick=async()=>{if(await mayLeave({within:box}))refresh(path+'/approval',payload);};
+          }else add(section,'small','Cần quản trị viên khác duyệt đúng bản này.');
+        }
+      }
+      if(effective)show(body,effective,'sales-current','Đang áp dụng');
+      else if(!blocked)add(body,'p','Chưa có phân bổ được duyệt.');
+      if(newest?.status==='proposed')show(body,newest,'sales-proposed','Chờ duyệt');
+      if(!blocked){
+        const prior=newest?.status==='proposed'?newest:effective;
+        edit(data,prior);
+      }
+      const older=data.history.filter(row=>row.revision!==effective?.revision && row.status!=='proposed');
+      if(older.length){
+        const history=add(body,'details',null,'sales-history');
+        add(history,'summary','Lịch sử phân bổ · '+older.length+' bản');
+        for(const row of older)show(history,row,'sales-previous',row.status==='blocked'?'Tạm dừng':'Đã thay thế');
+      }
+    }
+
+    function edit(data,prior){
+      const group=add(body,'details',null,'sales-edit');group.open=!prior;
+      add(group,'summary',prior?'Lập bản phân bổ mới':'Giao chỉ tiêu theo doanh nghiệp');
+      const form=add(group,'form');
+      add(form,'small','Mỗi bản thay toàn bộ danh sách sau khi được duyệt. Chỉ dùng dữ liệu thử, không ghi thông tin liên hệ.');
+      const profile=add(add(form,'label','Chân dung khách hàng đã duyệt'),'select');
+      for(const p of data.profiles)profile.add(new Option(p.name+' · '+p.product,p.id));
+      if(prior)profile.value=prior.profile_id;
+      if(profile.selectedIndex<0)profile.selectedIndex=0;
+      const selected=()=>data.profiles[profile.selectedIndex];
+      const rows=add(form,'div',null,'sales-lines'), lines=[];
+      const more=add(form,'button','Thêm chỉ tiêu','secondary');more.type='button';
+      const balance=add(form,'p',null,'sales-balance');balance.setAttribute('role','status');
+      const save=add(form,'button','Lưu phân bổ để duyệt');save.type='submit';
+      function choices(line,id){
+        line.account.replaceChildren(new Option('Chọn doanh nghiệp',''));
+        for(const a of selected().accounts)line.account.add(new Option(a.account+' · '+a.locator,a.observation_id));
+        line.account.value=id||'';
+        if(line.account.selectedIndex<0)line.account.selectedIndex=0;
+      }
+      function totals(){
+        let sum=0, invalid=false;
+        const accounts=new Set();
+        for(const line of lines){
+          if(line.account.value){
+            const id=selected().accounts[line.account.selectedIndex-1].account.normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('vi');
+            accounts.add(id);
+          }
+          const n=line.amount.valueAsNumber;
+          if(!line.amount.value)continue;
+          if(!Number.isSafeInteger(n) || n<=0){invalid=true;break;}
+          sum+=n;
+        }
+        const over=sum>data.target_vnd, duplicate=accounts.size<lines.filter(line=>line.account.value).length;
+        save.disabled=invalid || over || duplicate;
+        balance.classList.toggle('engine-error',save.disabled);
+        balance.textContent=invalid?'Chỉ nhập số tiền nguyên dương.':over?'Vượt mục tiêu doanh thu. Giảm chỉ tiêu trước khi lưu.':
+          duplicate?'Mỗi doanh nghiệp chỉ nhận một chỉ tiêu.':'Dự kiến giao '+vnd(sum)+' · Còn lại '+vnd(data.target_vnd-sum);
+      }
+      function append(row){
+        const item=add(rows,'fieldset',null,'sales-line');
+        const legend=add(item,'legend');
+        const team=field(item,'Đội Sales','text',row?.team), region=field(item,'Khu vực','text',row?.region);
+        team.maxLength=region.maxLength=64;
+        const account=add(add(item,'label','Doanh nghiệp'),'select');account.required=true;
+        const amount=field(item,'Chỉ tiêu (VND)','number',row?.amount_vnd);
+        amount.min='1';amount.max=data.target_vnd;amount.step='1';
+        const remove=add(item,'button','Bỏ dòng','secondary');remove.type='button';
+        const line={item,legend,team,region,account,amount,remove};
+        lines.push(line);choices(line,row?.observation_id);
+        remove.onclick=()=>{
+          const i=lines.indexOf(line);lines.splice(i,1);item.remove();
+          form.dataset.studioDirty='true';
+          update();lines[Math.min(i,lines.length-1)].team.focus();
+        };
+      }
+      function update(){
+        lines.forEach((line,i)=>{
+          line.legend.textContent='Chỉ tiêu '+(i+1);
+          line.remove.hidden=lines.length===1;
+          line.remove.setAttribute('aria-label','Bỏ dòng '+(i+1));
+        });
+        more.hidden=lines.length>=30;totals();
+      }
+      for(const row of prior?.allocations||[null])append(row);
+      update();
+      more.onclick=()=>{append();update();lines.at(-1).team.focus();};
+      profile.onchange=()=>{for(const line of lines)choices(line);totals();};
+      form.oninput=e=>{if(e.target!==profile)totals();};
+      let signature, key;
+      form.onsubmit=e=>{
+        e.preventDefault();
+        if(busy || save.disabled || !form.reportValidity())return;
+        const p=selected();
+        const payload={expected_revision:data.revision,strategy_digest:strategy.digest,profile_id:p.id,
+          profile_digest:p.digest,basis_digest:p.basis_digest,allocations:lines.map(line=>({
+            team:line.team.value.trim(),region:line.region.value.trim(),observation_id:line.account.value,amount_vnd:line.amount.valueAsNumber
+          }))};
+        const next=JSON.stringify(payload);
+        if(next!==signature){key=crypto.randomUUID();signature=next;}
+        refresh(path,{...payload,key});
+      };
+    }
+  }
+
   function card(parent,row,seen,newest) {
     const box=add(parent,'article',null,'engine-preview');
     add(box,'h4',title(row.quarter)+' · bản '+row.revision);
@@ -154,6 +380,7 @@ function createQuarterStrategy(api, mayLeave) {
           ()=>({expected_revision:row.revision,expected_digest:row.digest})));
       }
     }
+    if(row.approval && seen.can_approve)salesTargets(box,row);
     if(newest && seen.can_write)editor(box,seen,row);
   }
   async function load() {

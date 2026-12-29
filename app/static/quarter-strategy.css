@@ -6,3 +6,28 @@
 #quarter-strategy button{min-height:44px}
 #quarter-notice{min-height:1.5em}
 #quarter-board{min-width:0;overflow-wrap:anywhere}
+#quarter-strategy .sales-targets{margin-block:.85rem;padding-inline:clamp(.6rem,1.8vw,1rem);background:var(--paper);color:var(--ink);border:1px solid var(--border);border-radius:var(--radius);min-width:0;overflow-wrap:anywhere}
+#quarter-strategy .sales-targets summary{cursor:pointer;font-weight:650;min-height:44px;padding-block:.7rem}
+#quarter-strategy .sales-head{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:space-between;border-block-start:1px solid var(--border);padding-block:.5rem}
+#quarter-strategy .sales-targets :is(p,h5){margin:0}
+#quarter-strategy .sales-targets :is(h5,.sales-goal){color:var(--ink);font-size:1rem}
+#quarter-strategy :is(.sales-body,.sales-lines){display:grid;gap:.7rem;grid-template-columns:minmax(0,1fr);margin-bottom:.7rem}
+#quarter-strategy .sales-body section{padding:.75rem;border:1px solid var(--border);border-radius:var(--radius);background:var(--layer)}
+#quarter-strategy .sales-body .sales-current{border-inline-start:4px solid var(--accent)}
+#quarter-strategy .sales-body ul{list-style:none;margin:0;padding:0}
+#quarter-strategy .sales-body li{display:grid;gap:.1rem;border-block-start:1px solid var(--border);margin-top:.55rem;padding-top:.55rem}
+#quarter-strategy .sales-body :is(button,label,select,input,form){min-width:0;max-width:100%}
+#quarter-strategy .sales-body :is(input,select){width:100%;min-height:44px}
+#quarter-strategy .sales-body button{margin:0;justify-self:start}
+#quarter-strategy .sales-body .sales-proposed button{margin-top:.8rem}
+#quarter-strategy :is(.sales-edit,.sales-history){border-block-start:1px solid var(--border)}
+#quarter-strategy .sales-history section+section{margin-top:.55rem}
+#quarter-strategy .sales-balance:not(.engine-error){padding:.75rem;background:var(--tint);color:var(--ink);border-radius:var(--radius);font-weight:600}
+#quarter-strategy .sales-line{grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));align-items:end}
+#quarter-strategy .sales-line legend{font-weight:650}
+#quarter-strategy .sales-line button{grid-column:1/-1}
+#quarter-strategy .sales-splits{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.65rem;margin-top:.6rem}
+#quarter-strategy .sales-splits dl{display:grid;gap:.2rem;margin:.2rem 0 0}
+#quarter-strategy .sales-splits dl div{display:flex;flex-wrap:wrap;gap:.2rem .65rem;justify-content:space-between}
+#quarter-strategy .sales-splits dd{margin:0;font-variant-numeric:tabular-nums}
+#quarter-strategy .sales-change{font-weight:600;color:var(--ink)}

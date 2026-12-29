@@ -42,7 +42,7 @@ flowchart TD
 
 | Mã và phạm vi Master | Thành phần có thể dùng lại | Bằng chứng liên quan và phần cần xây |
 |---|---|---|
-| V2-M01 · §8.1–8.2 · Kế hoạch và tài khoản mục tiêu | MKT-01, MKT-02, MKT-05 | [ICP và rút nguồn](../tests/test_icp_profile.py), [chiến lược quý](../tests/test_quarter_strategy.py). Cần chỉ tiêu doanh thu theo vùng, đội, năng lực và hồ sơ từng doanh nghiệp có căn cứ. |
+| V2-M01 · §8.1–8.2 · Kế hoạch và tài khoản mục tiêu | MKT-01, MKT-02, MKT-05 | [ICP và rút nguồn](../tests/test_icp_profile.py), [chiến lược quý](../tests/test_quarter_strategy.py). [Chỉ tiêu theo đội và địa bàn](V2-W01.md) có đường thử với doanh nghiệp có nguồn. Còn năng lực đội và định danh pháp nhân. |
 | V2-M02 · §8.3, §8.5, §9 · Tiếp nhận và đánh giá nhu cầu | AGY-01, AGY-02, MKT-13 | [Ghép lead có kiểm soát](../tests/test_lead_desk.py), [định tuyến RFQ](../app/campaign_role_desk.py). [Hạn phản hồi từng lần giao](V2-W02.md) là tùy chọn. Cần quy định chủ dữ liệu CRM, tiêu chí MQL/SQL và lịch SLA cấu hình. |
 | V2-M03 · §8.4, §8.6 · Tiếp cận và tư vấn | MKT-04, MKT-13 | [Dừng liên hệ khi rút đồng ý](../tests/test_contact_sequences.py), [so sánh có căn cứ](../tests/test_gtm_battlecard.py). Cần kịch bản theo cơ hội, sản phẩm thay thế và giới hạn tần suất đa kênh. |
 | V2-M04 · §8.7 · Cơ hội và báo giá người mua | AGY-03, MKT-13 | [Báo giá dịch vụ agency](../tests/test_quotes.py) cung cấp cách quản lý phiên bản. Cần báo giá riêng cho người mua với giá, tồn, giao hàng, hạn mức, chiết khấu và thẩm quyền ký đã xác minh. |
@@ -65,7 +65,7 @@ Cột bước giữ số thứ tự trong §9. Đây là các tiêu chí để t
 
 | Quy trình và bước §9 | Mô-đun và vai trò | Đầu ra, người nhận và ca đối chứng |
 |---|---|---|
-| V2-W01 · 1–2 · Mục tiêu chung | V2-M01 · V2-R01, V2-R05 | Trưởng Sales nhận chỉ tiêu và danh sách tài khoản. Tổng đã giao cộng phần chưa phân bổ phải khớp mục tiêu. Đổi vùng giữ lịch sử. |
+| V2-W01 · 1–2 · [Mục tiêu chung](V2-W01.md) | V2-M01 · V2-R01, V2-R05 | Trưởng Sales nhận chỉ tiêu và danh sách tài khoản. Tổng đã giao cộng phần chưa phân bổ phải khớp mục tiêu. Đổi vùng giữ lịch sử. |
 | [V2-W02 · 3–7 · Bàn giao RFQ](V2-W02.md) | V2-M02 · V2-R02 | Sales được cấp quyền nhận phiếu. Phải phân biệt hai người dùng cùng máy, ngăn người cũ nhận sau khi đổi và không tạo phiếu mới khi gửi lại. |
 | V2-W03 · 8–9 · [Xác minh và tư vấn](V2-W03.md) | V2-M02, V2-M03 · V2-R02, V2-R03 | Người tư vấn nhận câu hỏi còn thiếu và phương án có điều kiện. Rút đồng ý chặn tiếp cận. Mất nguồn chặn cam kết. |
 | V2-W04 · 10 · [Cơ hội và báo giá](V2-W04.md) | V2-M04 · V2-R02, V2-R03 | Quản lý thương mại nhận báo giá phiên bản và lý do thắng thua. Thiếu giá hoặc tồn chỉ cho nháp. Đổi giá cần duyệt lại. Thử lại không sinh đơn trùng. |

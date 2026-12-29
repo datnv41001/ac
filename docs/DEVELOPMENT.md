@@ -32,6 +32,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 7. Thử [V2-W05](V2-W05.md) trên hai biểu mẫu. Rút quyền ưu đãi, giữ hỗ trợ và giao lại phiếu sau khi đổi quyền nhân viên.
 8. Mở [V2-W06](V2-W06.md) với quyền quản trị và vai trò được giao. Kiểm tra tháng trống, một khoản hoàn khác kỳ và bút toán ghi muộn.
+9. Mở [V2-W01](V2-W01.md), duyệt phân bổ bằng tài khoản thứ hai. Đổi vùng, thử duyệt sai phiên bản và rút nguồn khi đang mở biểu mẫu.
 
 ## CI
 

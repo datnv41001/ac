@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS165 · 38d3d05a8e · 2074 đạt, 1158 bỏ qua, 0 lỗi, 43 subtest. Hai ca mới PG đạt riêng. Giữ kết quả cũ. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS165 fb8dd19d30fc APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS166 ebcf8be2bfcf APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -240,9 +240,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS164](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms164) lưu hỗ trợ.
 
-**MS165 · AD-13 · V2-W06** · Nền datnv41001/ac main e63e9bd11ab34b6d2802e38655d90e2f580a4394. Theo §8.9, §9 và COMPANY-V2. Marketing và Sales cần kết quả cơ hội, chủ doanh nghiệp đối chiếu tiền, chi phí và dự báo theo tháng. Đếm lần đóng đầu, chia 0 trả trống, hoàn đúng kỳ, không gán tiền thiếu nguồn, loại giao dịch nhập muộn khỏi dự báo. Điều phối tích hợp API và PG, salesqa kiểm API, deskui kiểm UI, policy rà quyền. Lab giả lập chỉ đọc nghiệp vụ, không phí ngoài hay mô hình. Tái hiện thiếu, SQLite, PG, Chromium 3 cỡ 2 màu, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi mất quyền hoặc lộ dữ liệu. Lùi bằng ngừng API, phục hồi mã và hàm trên bản sao. Bằng chứng evidence/AD-13/MS165. Phí phiên chưa đo.
+[Phiếu MS165](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát.
 
-**MS165** · 38d3d05a8e tích hợp. Rà chéo bổ sung đếm bút toán thiếu nguồn và kiểm chuyển năm. Xem A–D.
+**MS166 · AD-13 · V2-W01** · Nền datnv41001/ac main a30f5ed8e7e4b366da6e9619ebf2ed27e1aa9f14. §8.1–8.2, §9. Trưởng Sales cần mục tiêu quý VND và ICP đã duyệt, phân bổ theo tài khoản có nguồn, đội, vùng. Khớp phần chưa giao, giữ lịch sử, chặn tự duyệt, lặp sai và mất nguồn. Điều phối tích hợp API và nhật ký, salesqa kiểm API, deskui soạn UI và kiểm trình duyệt, policy rà quyền. Lab giả lập, không liên hệ, chi tiền, chạy model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium ba cỡ hai màu, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi mất khóa, sai SHA hay lộ dữ liệu. Lùi bằng revert, giữ lịch sử. evidence/AD-13/MS166.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

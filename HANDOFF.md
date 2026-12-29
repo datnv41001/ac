@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS166 · Chỉ tiêu doanh thu quý · 29/12/2026
+
+Xem [V2-W01](docs/V2-W01.md). Dùng hai quản trị viên độc lập. Kiểm tra KPI doanh thu, căn cứ tài khoản và bản còn hiệu lực khi đổi vùng. Giữ nguyên nhật ký. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS165 · Đối soát theo tháng · 29/12/2026
 
 Xem [V2-W06](docs/V2-W06.md). Dừng API cũ trước migration `campaign-role-desk/7`. Kiểm tra quyền hai phòng và thời điểm ghi nhận các điều chỉnh. Mục 0 của sổ chọn việc tiếp theo.
