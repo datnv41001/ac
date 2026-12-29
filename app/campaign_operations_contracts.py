@@ -174,6 +174,9 @@ class CompleteRFQ(Command):
     details: CommercialDetails | None = None
 
 
+OutcomeFactor = Literal["price", "timing", "fit", "supply", "other"]
+
+
 class Sales(Observation):
     kind: Literal["sales"]
     rfq_id: Id
@@ -184,6 +187,7 @@ class Sales(Observation):
     amount_vnd: Money | None = None
     reason: Note | None = None
     response_due_at: Moment | None = None
+    outcome_factor: OutcomeFactor | None = None
 
 
 class Consultation(Observation):

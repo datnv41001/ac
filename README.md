@@ -18,7 +18,7 @@ flowchart LR
   S -->|Từ chối| M
   S -->|Nhận| O["Cơ hội và báo giá"]
   O -.-> C["Đơn hàng và hàng đợi hỗ trợ"]
-  C -.-> R["RevOps đối soát"]
+  C -.-> R["RevOps đối soát nguồn và phản hồi"]
   R -.-> M
 ```
 
@@ -30,7 +30,7 @@ Nét liền mô tả các bước có thể kiểm tra riêng trong lab. Nét đ
 | [Bổ sung Sales và RevOps](catalog/company/sales_revops.json) | 6 | 5 | 6 |
 | **Tổng V2.0** | **55** | **42** | **30** |
 
-Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 24/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab, gồm [duyệt sửa JSON-LD theo URL và SKU](docs/WF-11.md). [WF-01](docs/WF-01.md) đối chiếu từng yêu cầu báo giá với lead. [WF-02](docs/WF-02.md) kiểm rút quyền ảnh mẫu trong Studio. Trong lab, Sales [nhận phiếu đã đối chiếu](docs/V2-W02.md), [xem câu hỏi và kiểm nguồn tư vấn](docs/V2-W03.md). Rút quyền báo giá dừng xử lý giá trên phiếu đó. [Báo giá từng phiên bản](docs/V2-W04.md) cần nguồn giá, tồn kho và phê duyệt độc lập trước khi chốt đơn thử. [Marketing nhận phản hồi, dịch vụ nhận phiếu theo đơn](docs/V2-W05.md). Quyền nhận ưu đãi và quyền hỗ trợ tách riêng. [Theo dõi sau bán](docs/V2-R04.md) giúp tìm theo mã đơn và giao lại phiếu còn mở. [Đối soát theo tháng](docs/V2-W06.md) tách kết quả cơ hội của hai phòng khỏi số tiền dành cho quản trị viên.
+Sau đăng nhập, `GET /api/catalog/company` trả danh mục thiết kế. [Ma trận kiểm thử V1](docs/AMC-WORKFLOW-MATRIX.md) có 24/24 quy trình đã kiểm cả đầu ra và bước kiểm kế tiếp trong lab, gồm [duyệt sửa JSON-LD theo URL và SKU](docs/WF-11.md). [WF-01](docs/WF-01.md) đối chiếu từng yêu cầu báo giá với lead. [WF-02](docs/WF-02.md) kiểm rút quyền ảnh mẫu trong Studio. Trong lab, Sales [nhận phiếu đã đối chiếu](docs/V2-W02.md), [xem câu hỏi và kiểm nguồn tư vấn](docs/V2-W03.md). Rút quyền báo giá dừng xử lý giá trên phiếu đó. [Báo giá từng phiên bản](docs/V2-W04.md) cần nguồn giá, tồn kho và phê duyệt độc lập trước khi chốt đơn thử. [Marketing nhận phản hồi, dịch vụ nhận phiếu theo đơn](docs/V2-W05.md). Quyền nhận ưu đãi và quyền hỗ trợ tách riêng. [Theo dõi sau bán](docs/V2-R04.md) giúp tìm theo mã đơn và giao lại phiếu còn mở. [Đối soát tháng](docs/V2-W06.md) tách quyền xem tiền. [Phản hồi RevOps](docs/V2-R05.md) giúp Marketing xem nhóm lý do thắng thua và quản trị viên kiểm tra từng nguồn doanh thu.
 
 ## Chạy thử trên máy mới
 

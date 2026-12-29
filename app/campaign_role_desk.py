@@ -362,6 +362,8 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     desk=Desk(db,user,tenant_id,campaign_id,role,write=True)
     key="desk:"+digest(canonical([campaign_id,body.request_id]))
     payload = body.model_dump(mode="json")
+    if isinstance(body, (Sales, rfq_quotes.Quotation)) and body.outcome_factor is None:
+        payload.pop("outcome_factor")  # Preserve fingerprints of unclassified and historical decisions.
     if isinstance(body, Sales) and body.response_due_at is None:
         payload.pop("response_due_at")  # Keep historical request fingerprints stable.
     if isinstance(body, (Sales, Consultation)) and body.advice_digest is None:

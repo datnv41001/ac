@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS171 · RevOps và phản hồi theo nhóm · 29/12/2026
+
+Xem [V2-R05](docs/V2-R05.md). Dừng API cũ và chạy migration lên `campaign-role-desk/8` trước khi mở lại. Kiểm số thắng thua khi có hủy hoặc nuôi dưỡng, kiểm nguồn thiếu khi tổng ròng bằng 0. Thử thu hồi quyền. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS170 · Theo dõi hỗ trợ theo đơn · 29/12/2026
 
 Xem [V2-R04](docs/V2-R04.md). Cập nhật API và giao diện cùng nhau. Thử hai đơn của cùng khách, đổi người, hủy đơn và rút quyền từng biểu mẫu. Không suy tuổi phiếu cũ từ sự kiện mới. Mục 0 của sổ chọn việc tiếp theo.

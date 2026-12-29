@@ -59,7 +59,7 @@ def run(container=None, physical_copy=False):
                 before = previous(query)
                 assert before["status"] == 200 and before["data"]["receipts"]
             old_marker, rows = history(active)
-            assert old_marker != "campaign-role-desk/7" and rows
+            assert old_marker != "campaign-role-desk/8" and rows
             assert not planning(active)
             if physical_copy:
                 admin.execute(sql.SQL("CREATE DATABASE {} TEMPLATE {}").format(sql.Identifier(restored), sql.Identifier(test)))
@@ -69,7 +69,7 @@ def run(container=None, physical_copy=False):
             for _ in range(2):
                 subprocess.run(PUBLISH, cwd=ROOT, env=active, check=True)
                 assert planning(active)
-                assert history(active) == ("campaign-role-desk/7", rows)
+                assert history(active) == ("campaign-role-desk/8", rows)
             with host(ROOT, active) as (_, current):
                 after = current(query)
                 assert after["status"] == 200 and after["data"]["receipts"] == before["data"]["receipts"]
@@ -81,7 +81,7 @@ def run(container=None, physical_copy=False):
                 replay = previous(query)
                 assert replay["status"] == 200 and replay["data"]["receipts"] == before["data"]["receipts"]
             method = "physical database copy" if physical_copy else "pg_dump/pg_restore"
-            print(f"PASS consultation cutover: #55 v26, repeated desk/7 publisher, sales-planning/1, {len(rows)} journal rows, old API on {method}")
+            print(f"PASS consultation cutover: #55 v26, repeated desk/8 publisher, sales-planning/1, {len(rows)} journal rows, old API on {method}")
         finally:
             for name in reversed(inserted):
                 admin.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))

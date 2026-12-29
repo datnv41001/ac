@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS170 · bd1d60a9fb · 2103 đạt, 1177 bỏ qua, 0 lỗi, 43 subtest. Hai ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS170 018127ab40b1 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS171 2a418f9290bb APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -236,9 +236,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS169](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms169) lưu tư vấn.
 
-**MS170 · AD-13 · V2-R04** · Nền datnv41001/ac main 10b99f552d18a4533a3773a422ec092bd016ab75. §8–9. Theo dõi hỗ trợ theo đơn. Ngăn nhầm đơn, sai quyền và đặt lại giờ mở khi chuyển người. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy rà quyền. Chỉ lab, không gửi, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn và CI. Nhánh PG bỏ qua mặc định cần đạt riêng. Dừng khi sai quyền, SHA hay khóa. Lùi mã, giữ nhật ký. evidence/AD-13/MS170.
+[Phiếu MS170](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms170) lưu sau bán.
 
-**MS170** · bd1d60a9fb tích hợp. Xem A–D.
+**MS171 · AD-13 · V2-R05** · Nền datnv41001/ac main 9ef496d31e2df829d39646c8e30b066e418100ef. §8–9. Đối soát doanh thu theo nguồn và phản hồi cho Marketing. Không đưa ghi chú, định danh hoặc tiền vào thống kê nhóm. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy rà quyền. Lab, không gửi, model hay phát hành. Tái hiện thiếu, SQLite, PG /7 lên /8, Chromium, runtime, ma trận, sàn và CI. Nhánh PG bỏ qua mặc định cần đạt riêng. Dừng khi sai quyền, SHA hay khóa. Lùi mã và hàm, giữ nhật ký. evidence/AD-13/MS171.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

@@ -101,6 +101,8 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         row["missing"] = missing_fields(row)
         row["state"] = "received" if row["missing"] else "qualified"
         return "leads", cmd.rfq_id, row
+    if cmd.outcome_factor is not None and (cmd.step != "reject" or not row.get("opportunity")):
+        conflict("Chỉ phân loại lý do từ chối khi đã có cơ hội.")
     if row["state"] not in FROM[cmd.step] or cmd.occurred_at < parse_time(row["last_event_at"]):
         conflict("Invalid or out-of-order Sales transition")
     can_route=store.approver if coordinator is None else coordinator
@@ -140,6 +142,8 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         row["opportunity"] = open_opportunity()
     if deal := row.get("opportunity"):
         if cmd.step in {"reject", "cancel"}:
+            if cmd.outcome_factor is not None:
+                deal = {**deal, "outcome_factor": cmd.outcome_factor}
             if deal["status"] == "won":
                 deal = {**deal, "won_reason": deal["reason"], "won_at": deal["closed_at"], "won_by": deal["closed_by"]}
             row["opportunity"] = {**deal, "status": "lost" if cmd.step == "reject" else "cancelled",

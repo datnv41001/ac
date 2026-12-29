@@ -47,7 +47,7 @@ flowchart TD
 | V2-M03 · §8.4, §8.6 · Tiếp cận và tư vấn | MKT-04, MKT-13 | [Dừng liên hệ khi rút đồng ý](../tests/test_contact_sequences.py), [so sánh có căn cứ](../tests/test_gtm_battlecard.py). [Nháp theo nhu cầu](V2-R03.md) được kiểm trong lab. Còn sản phẩm thay thế và giới hạn tần suất đa kênh. |
 | V2-M04 · §8.7 · Cơ hội và báo giá người mua | AGY-03, MKT-13 | [Báo giá dịch vụ agency](../tests/test_quotes.py) cung cấp cách quản lý phiên bản. Cần báo giá riêng cho người mua với giá, tồn, giao hàng, hạn mức, chiết khấu và thẩm quyền ký đã xác minh. |
 | V2-M05 · §8.8 · Chăm sóc sau bán | SAA-09, AGY-06, MKT-13 | [Theo dõi sự cố](../tests/test_support_desk.py). [Hỗ trợ theo đơn](V2-W05.md) có [hàng đợi](V2-R04.md) với một phiếu mỗi đơn trong lab. Còn khiếu nại, gia hạn, mua lại và giá trị vòng đời. Thuê bao AMC thuộc sổ riêng. |
-| V2-M06 · §8.9, §9 · RevOps | MKT-17, AGY-07 | [Điều chỉnh hoàn tiền theo kỳ](../tests/test_period_report.py), [giao dịch mô phỏng](../tests/test_campaign_operations.py). [Đối soát tháng](V2-W06.md) có kết quả cơ hội và chi phí hoạt động mô phỏng. Còn chi phí phục vụ và dự báo được duyệt. |
+| V2-M06 · §8.9, §9 · RevOps | MKT-17, AGY-07 | [Điều chỉnh hoàn tiền theo kỳ](../tests/test_period_report.py), [giao dịch mô phỏng](../tests/test_campaign_operations.py). [Đối soát tháng](V2-W06.md) có [phản hồi theo nhóm và đối chiếu bút toán](V2-R05.md) trong lab. Còn chi phí phục vụ và dự báo được duyệt. |
 
 ## Vai trò, người nhận và điều kiện nghiệm thu
 
@@ -59,7 +59,7 @@ Năm vai trò logic hỗ trợ người ra quyết định. Mỗi vai trò kế 
 | V2-R02 · [Điều phối cơ hội](V2-R02.md) | Sales lọc theo hạn và dữ liệu thiếu. Điều phối viên thấy phiếu cần giao hoặc cần kiểm tra quyền. |
 | V2-R03 · [Tư vấn bán hàng](V2-R03.md) | Sales kiểm nhu cầu, phương án theo bậc số lượng và căn cứ giá. Người khác duyệt báo giá. |
 | V2-R04 · [Theo dõi sau bán](V2-R04.md) | Người phụ trách giao lại phiếu mất phân công. Dịch vụ theo dõi từng đơn và xác nhận khi xử lý xong. |
-| V2-R05 · Phân tích RevOps | Marketing và trưởng Sales nhận đối soát, lý do và đề xuất điều chỉnh. |
+| V2-R05 · [Phân tích RevOps](V2-R05.md) | Hai phòng nhận số thắng thua theo nhóm lý do. Chỉ chủ workspace và quản trị viên xem bảng đối soát tiền theo nguồn. |
 
 Cột bước giữ số thứ tự trong §9. Đây là các tiêu chí để thử khi phát triển và nghiệm thu từng quy trình.
 

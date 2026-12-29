@@ -96,6 +96,53 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(!btn.disabled && form.reportValidity() && await allowRedraw(form) && form.isConnected)onSubmit();
     });
   }
+  const factors={price:'Giá',timing:'Thời điểm',fit:'Mức độ phù hợp',supply:'Khả năng cung ứng',other:'Khác'};
+  function feedbackFactor(form){
+    return field(form,'Nhóm phản hồi cho Marketing',null,[['','Không phân loại (tùy chọn)'],...Object.entries(factors)]);
+  }
+
+  function showFeedback(content,feedback){
+    if(!feedback?.length)return;
+    const section=node(content,'section');section.className='report-feedback';
+    node(section,'h4','Phản hồi cho Marketing');
+    node(section,'p','Mỗi cơ hội được tính một lần vào tháng đóng đầu tiên. Nhóm do Sales chọn giúp định hướng kiểm tra, chưa chứng minh nguyên nhân.');
+    const list=node(section,'div');list.className='report-columns';
+    for(const row of feedback){
+      const item=node(list,'div');item.dataset.factor=row.code;
+      node(item,'strong',factors[row.code]||'Chưa phân loại');
+      node(item,'span',row.won+' thắng · '+row.lost+' thua');
+      node(item,'p',row.next_check);
+    }
+  }
+
+  function reconcile(sources,rows,money){
+    if(!rows?.length)return;
+    const issues={
+      missing_session:['Thiếu phiên truy cập','Kiểm tra liên kết giữa yêu cầu và phiên truy cập.'],
+      missing_action:['Thiếu hoạt động nguồn','Kiểm tra mã hoạt động ghi nhận trong phiên truy cập.'],
+      plan_mismatch:['Khác kế hoạch','Đối chiếu kế hoạch của yêu cầu với kế hoạch của hoạt động.'],
+      not_executed:['Hoạt động chưa chạy','Kiểm tra nhật ký thực hiện hoạt động.'],
+      invalid_timeline:['Mốc thời gian không hợp lệ','Kiểm tra thứ tự chạy hoạt động, truy cập và gửi yêu cầu.']
+    };
+    const details=node(sources,'details');details.className='report-reconciliation';
+    const count=rows.reduce((total,row)=>total+row.entry_count,0);
+    node(details,'summary','Đối chiếu theo nguồn · '+count+' giao dịch');
+    node(details,'p','Số ròng bằng tiền xác nhận cộng điều chỉnh, trừ hoàn tiền và hủy đơn. Chỉ liệt kê nhóm có giao dịch trong tháng.');
+    for(const row of rows){
+      const group=node(details,'div');group.dataset.gap=row.gap||'attributed';
+      const issue=issues[row.gap];
+      node(group,'strong',issue?issue[0]:'Hoạt động '+row.action_id);
+      node(group,'span',row.entry_count+' giao dịch');
+      if(issue)node(group,'p',issue[1]);
+      const totals=node(group,'dl');totals.className='report-split';
+      for(const [key,label] of [['sales_vnd','Đơn đã xác nhận'],['corrections_vnd','Điều chỉnh'],
+        ['refunds_vnd','Hoàn tiền'],['cancellations_vnd','Hủy đơn'],['net_vnd','Doanh thu ròng']]){
+        const cell=node(totals,'div');cell.dataset.amount=key;
+        node(cell,'dt',label);node(cell,'dd',money(row.figures[key]));
+      }
+    }
+  }
+
   // Monthly reports are read on demand. A campaign role alone never requests financial data.
   function monthlyReport(financial) {
     const generation=epoch, selected=cid;
@@ -162,7 +209,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(data.campaign_id!==selected || (period && data.month!==period))throw new Error();
         updateCalendar(data);
         draw(data);
-        message.textContent=(data.status==='running'?'Kỳ đang diễn ra':'Kỳ đã kết thúc')+' · Dữ liệu mô phỏng đến '+localTime(data.as_of);
+        message.textContent=(data.status==='running'?'Kỳ đang diễn ra':'Kỳ đã kết thúc')+' · Dữ liệu mô phỏng đến '+quoteTime(data.as_of);
         box.dataset.month=data.month;box.dataset.state='ready';
       }catch(e){
         if(!valid())return;
@@ -227,8 +274,10 @@ function createCampaignRoleDesk(api,mayLeave) {
             node(li,'p','Doanh thu ròng '+money(entry.net_vnd)+' · Chi phí '+money(entry.cost_vnd));
           }
         }
+        reconcile(sources,data.reconciliation,money);
         node(sources,'p','Chi phí chỉ tính hoạt động đã chạy, chưa gồm nhân công. Nguồn ghi nhận chưa chứng minh tác động của Marketing. Dấu “—” nghĩa là chưa đủ dữ liệu.');
       }
+      showFeedback(content,data.feedback);
       if(data.recommendations.length){
         const next=node(content,'section');next.className='report-next';
         node(next,'h4','Đề xuất điều chỉnh');
@@ -667,7 +716,7 @@ function createCampaignRoleDesk(api,mayLeave) {
 
     function action(step,label){
       const form=node(body,'form');form.dataset.step=step;
-      let fieldValue;
+      let fieldValue,factor;
       if(step==='draft'){
         fieldValue=field(form,'Tổng đề xuất (VND)','number');
         fieldValue.required=false;fieldValue.min='1';fieldValue.max='9000000000000';fieldValue.step='1';
@@ -676,6 +725,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         fieldValue=field(form,step==='win'?'Lý do chốt đơn':'Lý do mất cơ hội','text');
         fieldValue.maxLength=480;fieldValue.pattern='.*[^ ]+.*';
         node(form,'small','Không nhập thông tin liên hệ.');
+        factor=feedbackFactor(form);
       }
       let previous, request;
       submit(form,label,async()=>{
@@ -684,6 +734,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(step==='draft' && fieldValue.value)payload.amount_vnd=fieldValue.valueAsNumber;
         if(step==='approve' || step==='win')payload.quote_digest=latest.digest;
         if(step==='win' || step==='lose')payload.reason=fieldValue.value.trim();
+        if(factor?.value)payload.outcome_factor=factor.value;
         const logical=JSON.stringify(payload);
         if(previous!==logical){
           previous=logical;
@@ -691,6 +742,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
         busy=true;info.textContent='Đang ghi…';
         for(const input of body.querySelectorAll('input'))input.readOnly=true;
+        for(const select of body.querySelectorAll('select'))select.disabled=true;
         try{
           await post(form,path,request);
           if(generation+1===epoch && document.activeElement===document.body){
@@ -700,6 +752,9 @@ function createCampaignRoleDesk(api,mayLeave) {
         }finally{
           busy=false;
           for(const input of body.querySelectorAll('input'))input.readOnly=false;
+          for(const select of body.querySelectorAll('select')){
+            select.disabled=select.form.querySelector('button').disabled;
+          }
         }
       });
     }
@@ -980,9 +1035,9 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(order)step.required=true;
     const advice=active==='sales_recipient' && x.entity==='leads' && value.landing_source && !x.quote_blocked &&
       ['consulting','assigned','accepted','quoted'].includes(value.state)?salesAdvice(card,value,step):null;
-    let extra,reason,changes,due;
+    let extra,reason,changes,due,factor;
     function update() {
-      fields.replaceChildren();extra=null;reason=null;changes={};due=null;
+      fields.replaceChildren();extra=null;reason=null;changes={};due=null;factor=null;
       if(['refer','assign','reassign'].includes(step.value))extra=field(fields,'Mã người nhận có quyền trong chiến dịch','text');
       if(x.entity==='leads' && value.state!=='consulting' && ['assign','reassign'].includes(step.value)){
         const available=salesOptions.filter(g=>g.subject!==value.assignee_id);
@@ -1006,10 +1061,13 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
       if(['confirm','reschedule'].includes(step.value))extra=field(fields,'Thời gian hẹn','datetime-local');
       if(['review_feedback','cancel','complete','no_show','reassign','reschedule','accept','reject'].includes(step.value))reason=field(fields,'Nhận xét và lý do','text');
+      if(active==='sales_recipient' && x.entity==='leads' && step.value==='reject' && value.opportunity){
+        factor=feedbackFactor(fields);
+      }
     }
     step.addEventListener('change',update);update();
     let previous='',key='';
-    submit(form,'Ghi nhận',()=>{
+    submit(form,'Ghi nhận',async()=>{
       const kind=['review_feedback','consultation'].includes(step.value)?step.value:x.entity==='leads'?'sales':'appointment_decision';
       const payload={kind,plan_id:value.plan_id,expected_revision:value.revision};
       if(kind==='review_feedback')Object.assign(payload,{entity:x.entity,entity_id:value.id,note:reason.value});
@@ -1021,12 +1079,19 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(extra) {if(extra.type==='datetime-local')payload.confirmed_for=new Date(extra.value).toISOString();else payload.assignee_id=extra.value.trim();}
         if(reason)payload[kind==='sales'?'reason':'feedback']=reason.value;
         if(due?.value)payload.response_due_at=new Date(due.value).toISOString();
+        if(factor?.value)payload.outcome_factor=factor.value;
       }
       if(advice && !advice.prepare(payload))return;
       const logical=JSON.stringify(payload);
       if(logical!==previous){key=crypto.randomUUID();previous=logical;form.dataset.at=new Date().toISOString();}
       if(kind!=='review_feedback')payload.occurred_at=form.dataset.at;
-      post(form,root()+'/'+active+'/decisions',{...payload,request_id:key},advice);
+      // Keep the selected factor and its reason together until the server settles this attempt.
+      if(factor)form.inert=true;
+      try{
+        await post(form,root()+'/'+active+'/decisions',{...payload,request_id:key},advice);
+      }finally{
+        form.inert=false;
+      }
     });
     return card;
   }

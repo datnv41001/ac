@@ -7,7 +7,7 @@ from fastapi import HTTPException
 from . import knowledge_models as m, rfq_advice
 from .commercial_scope import commercial_basis, same_placement
 from .knowledge_authority import check_assertion
-from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, Positive
+from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, OutcomeFactor, Positive
 from .knowledge_store import aware, canonical, conflict, digest, parse_time, stamp
 from .redaction import mask
 from .models import new_id
@@ -21,6 +21,7 @@ class Quotation(Observation):
     amount_vnd: Money | None = None
     quote_digest: AdviceDigest | None = None
     reason: Note | None = None
+    outcome_factor: OutcomeFactor | None = None
 
 
 def open_opportunity():
@@ -49,7 +50,7 @@ def decide(desk, body, prior, event):
     if step in {"win", "lose"}:
         if not body.reason or not body.reason.strip() or mask(body.reason) != body.reason:
             raise HTTPException(422, "Ghi lý do thắng hoặc thua, bỏ thông tin liên hệ.")
-    elif body.reason is not None:
+    elif body.reason is not None or body.outcome_factor is not None:
         conflict("Chỉ ghi lý do kết quả khi đóng cơ hội.")
 
     # Pre-upgrade accepted RFQs acquire their identifier on the first new event.
@@ -97,6 +98,8 @@ def decide(desk, body, prior, event):
     else:
         opportunity.update(status="lost")
         state.update(state="rejected")
+    if body.outcome_factor is not None:
+        opportunity["outcome_factor"] = body.outcome_factor
     opportunity.update(reason=body.reason.strip(), closed_by=desk.actor, closed_at=event["recorded_at"])
     return state
 

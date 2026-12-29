@@ -200,9 +200,11 @@
       "tests": [
         "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
         "tests/test_campaign_role_desk.py::test_sales_reasons_are_scoped_ordered_and_replay_safe",
-        "tests/test_revops.py::test_revops_sqlite"
+        "tests/test_revops.py::test_revops_sqlite",
+        "tests/test_revops_reconciliation.py::test_first_close_feedback_and_privacy_sqlite",
+        "tests/test_revops_reconciliation.py::test_media_costs_and_money_movements_reconcile_without_hiding_zero_net_gaps"
       ],
-      "gap": "Lab đếm lần đóng đầu tiên và tính chi phí hoạt động đã chạy. Còn dự báo chốt đầu kỳ được duyệt, chi phí phục vụ và đối soát bên ngoài."
+      "gap": "Lab tách nhóm lý do khi đóng và đối chiếu bút toán theo nguồn. Còn dự báo chốt đầu kỳ được duyệt, chi phí phục vụ và đối soát bên ngoài."
     }
   ],
   "roles": [
@@ -268,7 +270,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Đối soát nguồn doanh thu và lý do phản hồi cho Marketing.",
-      "gap": "Thiếu dữ liệu cơ hội, chi phí và đối chứng dự báo."
+      "gap": "Đã thử nhóm nguyên nhân và liên kết thiếu trong lab. Còn dữ liệu được cấp phép và đối chứng dự báo."
     }
   ],
   "workflows": [

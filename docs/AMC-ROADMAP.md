@@ -268,3 +268,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS170 · Theo dõi sau bán
 
 [V2-R04](V2-R04.md) ưu tiên phiếu cần giao lại, giữ mốc mở và tách việc theo từng đơn. Mức kiểm chứng trong lab. Còn chính sách thời hạn, khiếu nại và nghiệm thu thực tế.
+
+## MS171 · Phân tích RevOps
+
+[V2-R05](V2-R05.md) tổng hợp lý do theo lần đóng đầu tiên và đối chiếu các khoản có hoặc thiếu nguồn với sổ tháng. Còn chi phí phục vụ, đối soát thực và kiểm chứng bằng dữ liệu được cấp quyền.

@@ -475,6 +475,9 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     key = "sandbox:" + digest(canonical([campaign_id, body.request_id]))
     payload = body.model_dump(mode="json")
     if isinstance(body, Sales):
+        if body.outcome_factor is not None:
+            conflict("Chọn nhóm phản hồi khi đóng cơ hội tại bàn Sales.")
+        payload.pop("outcome_factor")  # Keep previously issued command receipts replayable.
         if body.advice_digest is not None:
             conflict("Use the assigned Sales desk for consultation advice")
         payload.pop("advice_digest")

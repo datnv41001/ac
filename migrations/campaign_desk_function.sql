@@ -34,12 +34,13 @@ BEGIN
  IF eligible IS NOT TRUE THEN RETURN NULL; END IF;
  IF op='active_grant' THEN RETURN to_jsonb(grant_id); END IF;
  -- Outcome counts need the first close, even after a cancellation or support update.
- -- The desk receives only a status and occurrence time, never a quote, identifier or amount.
+ -- The desk receives only status, occurrence time and an allowlisted category. Never return free text.
  IF op='outcomes' THEN
    IF r NOT IN ('marketing_operator','business_owner') THEN RETURN NULL; END IF;
    WITH first_close AS (
      SELECT DISTINCT ON (k.result#>>'{value,opportunity,id}')
-            k.result#>>'{value,opportunity,status}' AS disposition, k.result#>>'{value,last_event_at}' AS occurred
+            k.result#>>'{value,opportunity,status}' AS disposition, k.result#>>'{value,last_event_at}' AS occurred,
+            k.result#>>'{value,opportunity,outcome_factor}' AS factor
      FROM public.knowledge_commands k
      WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.visibility='restricted'
        AND k.operation IN ('campaign_sandbox_v1','campaign_sandbox_v2') AND k.result->>'campaign_id'=cid
@@ -47,7 +48,8 @@ BEGIN
        AND k.result#>>'{value,opportunity,status}' IN ('won','lost')
      ORDER BY k.result#>>'{value,opportunity,id}',(k.result->>'sequence')::integer
    )
-   SELECT coalesce(jsonb_agg(jsonb_build_object('status',disposition,'at',occurred)),'[]'::jsonb) INTO items
+   SELECT coalesce(jsonb_agg(jsonb_build_object('status',disposition,'at',occurred,
+       'factor',CASE WHEN factor IN ('price','timing','fit','supply','other') THEN factor END)),'[]'::jsonb) INTO items
    FROM first_close;
    RETURN items;
  END IF;
@@ -247,4 +249,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/7';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/8';

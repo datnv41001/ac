@@ -59,7 +59,7 @@ def check_outcomes(api, owner, operator, sales, alternate, base, plan, first, se
         for actor, role in ((operator, ROUTE), (owner, OWNER)):
             view = accepted(summary(actor, role))
             assert set(view) == {"month", "status", "as_of", "won", "lost", "closed", "win_rate",
-                                 "recommendations", "campaign_id", "synthetic"}
+                                 "recommendations", "campaign_id", "synthetic", "feedback"}
             assert all(view[key] == expected[key] for key in view if key not in {"as_of", "recommendations"})
             assert all(text not in str(view) for text in ("VND", "2.150.000", "2,150,000", "2150000", first["entity_id"]))
 

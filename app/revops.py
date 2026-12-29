@@ -1,5 +1,5 @@
 """Monthly campaign outcomes and money, read from one scoped sandbox journal."""
-from collections import Counter
+from collections import Counter, defaultdict
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -19,13 +19,37 @@ router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}",
                    tags=["Campaign RevOps"], dependencies=[Depends(no_cache)])
 
 
+CHECKS = {
+    "price": "So sánh mức giá, bậc số lượng và điều kiện đã giới thiệu với báo giá.",
+    "timing": "Đối chiếu thời điểm tiếp cận với ngày khách cần hàng.",
+    "fit": "Rà lại nhóm khách mục tiêu và nhu cầu mà nội dung đã nêu.",
+    "supply": "Kiểm tra căn cứ tồn kho và khả năng giao trước khi cập nhật nội dung.",
+    "other": "Nhờ Sales tổng hợp điểm cần xem lại, bỏ thông tin cá nhân.",
+    "unclassified": "Thống nhất cách chọn nhóm khi đóng cơ hội. Không suy lý do từ ghi chú.",
+}
+
+
+def feedback_counts(closes, month):
+    # Never parse or return sales prose. Historical and unsupported values share one neutral bucket.
+    counts = Counter()
+    for row in closes:
+        if periods.month_of(parse_time(row["at"])) != month:
+            continue
+        code = row.get("factor")
+        if not isinstance(code, str) or code not in CHECKS:
+            code = "unclassified"
+        counts[code, row["status"]] += 1
+    return [dict(code=code, won=counts[code, "won"], lost=counts[code, "lost"], next_check=check)
+            for code, check in CHECKS.items() if counts[code, "won"] or counts[code, "lost"]]
+
+
 def first_closes(versions):
     """Take the first terminal revision per opportunity BEFORE filtering by month."""
     seen = set()
-    for deal_id, status, at in versions:
+    for deal_id, status, at, *factor in versions:
         if deal_id and status in {"won", "lost"} and deal_id not in seen:
             seen.add(deal_id)
-            yield {"status": status, "at": at}
+            yield {"status": status, "at": at, "factor": factor[0] if factor else None}
 
 
 def desk_closes(desk):
@@ -44,7 +68,8 @@ def desk_closes(desk):
     query = scope_rows(desk.store, desk.cid).where(
         KnowledgeCommand.operation.in_(("campaign_sandbox_v1", operations.OP)),
         event["entity"].as_string() == "leads",
-    ).with_only_columns(deal["id"].as_string(), deal["status"].as_string(), value["last_event_at"].as_string())
+    ).with_only_columns(deal["id"].as_string(), deal["status"].as_string(), value["last_event_at"].as_string(),
+                          deal["outcome_factor"].as_string())
     return first_closes(desk.db.execute(query.order_by(event["sequence"].as_integer())))
 
 
@@ -54,8 +79,9 @@ def outcomes(campaign_id, month, now, closes):
         month = current
     if month > current:
         raise HTTPException(422, "Chọn tháng hiện tại hoặc một tháng trước đó.")
-    counts = Counter(row["status"] for row in closes if periods.month_of(parse_time(row["at"])) == month)
-    won, lost = counts["won"], counts["lost"]
+    feedback = feedback_counts(closes, month)
+    won = sum(group["won"] for group in feedback)
+    lost = sum(group["lost"] for group in feedback)
     closed = won + lost
     if not closed:
         suggestions = ["Chưa có cơ hội đóng. Sales kiểm tra các phiếu đang chờ và thời hạn phản hồi."]
@@ -64,7 +90,7 @@ def outcomes(campaign_id, month, now, closes):
     else:
         suggestions = ["Sales đối chiếu các cơ hội thắng với đơn đã xác nhận trước khi điều chỉnh mục tiêu."]
     return dict(synthetic=True, campaign_id=campaign_id, month=month, as_of=now.isoformat(),
-                status="running" if month == current else "ended", won=won, lost=lost, closed=closed,
+                status="running" if month == current else "ended", won=won, lost=lost, closed=closed, feedback=feedback,
                 win_rate=won / closed if closed else None, recommendations=suggestions)
 
 
@@ -83,44 +109,89 @@ def benchmark(book, number, actual):
                 forecast_vnd=forecast, variance_vnd=actual - forecast if actual is not None and forecast is not None else None)
 
 
-def source_action(lead, state):
-    """A landing asset or visitor match alone gives no media credit."""
+def recorded_time(raw):
+    if isinstance(raw, str):
+        try:
+            moment = parse_time(raw)
+            if moment.tzinfo:
+                return aware(moment)
+        except (ValueError, OverflowError):
+            pass
+    return None
+
+
+def attribution(lead, state):
+    """Return one verified action or the first missing link. Never infer a source from a visitor."""
     session = state["sessions"].get(lead.get("session_id"))
-    if not session or not session.get("action_id") or session["plan_id"] != lead["plan_id"]:
-        return None
-    action = state["actions"].get(session["action_id"])
-    if (not action or action["state"] != "executed" or action["plan_id"] != lead["plan_id"]
-            or not action.get("executed_at") or not session.get("occurred_at") or not lead.get("occurred_at")):
-        return None
-    if parse_time(action["executed_at"]) <= parse_time(session["occurred_at"]) <= parse_time(lead["occurred_at"]):
-        return session["action_id"]
+    if not session:
+        return None, "missing_session"
+    plan = lead.get("plan_id")
+    if not plan or session.get("plan_id") != plan:
+        return None, "plan_mismatch"
+    key = session.get("action_id")
+    action = state["actions"].get(key)
+    if not key or not action:
+        return None, "missing_action"
+    if action.get("plan_id") != plan:
+        return None, "plan_mismatch"
+    if action.get("state") != "executed":
+        return None, "not_executed"
+    executed = recorded_time(action.get("executed_at"))
+    visited = recorded_time(session.get("occurred_at"))
+    requested = recorded_time(lead.get("occurred_at"))
+    if not executed or not visited or not requested or not executed <= visited <= requested:
+        return None, "invalid_timeline"
+    return key, None
 
 
-def by_source(state, month, entries):
+def source_action(lead, state):
+    return attribution(lead, state)[0]
+
+
+def partition(state, entries):
+    groups = defaultdict(list)
+    for entry in entries:
+        lead = state["leads"].get(entry["rfq_id"], {})
+        groups[attribution(lead, state)].append(entry)
+    return groups
+
+
+def source_totals(state, month, groups):
     """One executed cost per action, independent of the number of orders it led to."""
     costs = {key: action["cost_vnd"] for key, action in state["actions"].items()
-             if action["state"] == "executed" and action.get("executed_at")
-             and periods.month_of(parse_time(action["executed_at"])) == month}
-    credit = Counter()
+             if action["state"] == "executed" and (at := recorded_time(action.get("executed_at")))
+             and periods.month_of(at) == month}
+    credit = {}
     unknown = unknown_count = 0
-    for entry in entries:
-        key = source_action(state["leads"][entry["rfq_id"]], state)
-        if key is None:
-            unknown_count += 1
-            unknown += entry["amount_vnd"]
+    for (key, gap), entries in groups.items():
+        total = sum(e["amount_vnd"] for e in entries)
+        if gap:
+            unknown_count += len(entries)
+            unknown += total
         else:
-            credit[key] += entry["amount_vnd"]
+            credit[key] = total
     return dict(cost_vnd=sum(costs.values()) if costs else None,
-                attributed_vnd=sum(credit.values()) if entries else None, unattributed_vnd=unknown if entries else None,
+                attributed_vnd=sum(credit.values()) if groups else None, unattributed_vnd=unknown if groups else None,
                 unattributed_entries=unknown_count,
                 sources=[dict(action_id=key, cost_vnd=costs.get(key), net_vnd=credit.get(key))
                          for key in sorted(costs.keys() | credit.keys())])
 
 
+def by_source(state, month, entries):
+    return source_totals(state, month, partition(state, entries))
+
+
+def breakdown(groups):
+    # Reuse the receipt ledger's sign convention for corrections, refunds and cancellations.
+    return [dict(action_id=key, gap=gap, entry_count=len(rows), figures=periods._figures(rows))
+            for (key, gap), rows in sorted(groups.items(), key=lambda item: (item[0][0] is None, item[0][0] or item[0][1]))]
+
+
 def reconcile(campaign_id, month, now, rows):
     versions = (event["value"] for event in sorted((r.result for r in rows if r.result["entity"] == "leads"),
                                                   key=lambda event: event["sequence"]) if event["value"].get("opportunity"))
-    closes = first_closes((v["opportunity"]["id"], v["opportunity"]["status"], v["last_event_at"]) for v in versions)
+    closes = first_closes((v["opportunity"]["id"], v["opportunity"]["status"], v["last_event_at"],
+                           v["opportunity"].get("outcome_factor")) for v in versions)
     result = outcomes(campaign_id, month, now, closes)
     month = result["month"]
     number = periods._number(month)
@@ -128,7 +199,10 @@ def reconcile(campaign_id, month, now, rows):
     period = periods._period(number, book, periods._number(periods.month_of(now)))
     figures = period["figures"]
     forecast = benchmark(book, number, figures["net_vnd"])
-    amounts = by_source(operations.state_of(rows), month, period["entries"])
+    state = operations.state_of(rows)
+    groups = partition(state, period["entries"])
+    amounts = source_totals(state, month, groups)
+    amounts["reconciliation"] = breakdown(groups)
     notes = result["recommendations"]
     if amounts["unattributed_entries"]:
         notes.append("Marketing kiểm tra liên kết giữa phiên truy cập và hoạt động đã chạy trước khi phân bổ ngân sách.")

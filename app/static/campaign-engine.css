@@ -163,3 +163,15 @@
 #campaign-role-desk .support-step h5 { font-size:1rem; line-height:1.45; }
 #campaign-role-desk .support-step[data-step=reassign] { background:var(--warn-bg); color:var(--warn); border-color:var(--warn); }
 #campaign-role-desk .support-step[data-step=done] { background:var(--paper); border-color:var(--border); }
+
+.desk-report :is(.report-feedback .report-columns,.report-reconciliation dl) { margin-top:.75rem; }
+.desk-report :is(.report-feedback [data-factor],.report-reconciliation [data-gap]) {
+  min-width:0; padding:.8rem 1rem; border-radius:8px; background:var(--layer); color:var(--ink);
+}
+.desk-report :is(.report-feedback [data-factor],.report-reconciliation [data-gap]) > span {
+  display:block; margin-top:.2rem; font-variant-numeric:tabular-nums;
+}
+.desk-report .report-reconciliation > summary { padding-block:.8rem; cursor:pointer; }
+.desk-report .report-reconciliation [data-gap] { margin-block:.7rem; }
+.desk-report .report-reconciliation [data-gap]:not([data-gap=attributed]) { border-inline-start:4px solid var(--warn); }
+.desk-report .report-reconciliation [data-amount=net_vnd] dt { color:var(--ink); font-weight:650; }
