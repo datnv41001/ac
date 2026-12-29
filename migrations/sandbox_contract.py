@@ -42,3 +42,10 @@ SELECT coalesce(has_function_privilege('amc_runtime',to_regprocedure('amc_acl.ca
  AND EXISTS(SELECT FROM pg_trigger WHERE tgrelid='public.knowledge_commands'::regclass AND tgname='campaign_rfq_intake'
      AND tgenabled IN ('A','O') AND tgfoid=to_regprocedure('amc_acl.approved_rfq_intake()'))
 """
+
+SALES_PLANNING = """
+SELECT coalesce(has_function_privilege('amc_runtime',to_regprocedure('amc_acl.sales_planning(text,text)'),'EXECUTE'),false)
+ AND obj_description(to_regprocedure('amc_acl.sales_planning(text,text)'), 'pg_proc')='sales-planning/1'
+ AND EXISTS (SELECT FROM pg_proc p WHERE p.oid=to_regprocedure('amc_acl.sales_planning(text,text)')
+             AND p.prosecdef AND NOT has_function_privilege('public',p.oid,'EXECUTE'))
+"""

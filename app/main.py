@@ -47,6 +47,7 @@ from .change_points import require_answers, router as change_points_router
 from .market_observations import router as market_observations_router
 from .icp_profile import router as icp_profile_router
 from .quarter_strategy import router as quarter_strategy_router
+from .sales_planner import router as sales_planner_router
 from .sales_targets import router as sales_targets_router
 from .owner_overview import router as owner_overview_router
 from .period_report import router as period_report_router
@@ -169,6 +170,7 @@ app.include_router(evaluation_desk_router)
 app.include_router(market_observations_router)
 app.include_router(icp_profile_router)
 app.include_router(quarter_strategy_router)
+app.include_router(sales_planner_router)
 app.include_router(sales_targets_router)
 app.include_router(case_split_router)
 app.include_router(skill_packages_router)

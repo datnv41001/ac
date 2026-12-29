@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS167 · Quyền lập kế hoạch Sales · 29/12/2026
+
+Xem [V2-R01](docs/V2-R01.md). Dừng API cũ, sao lưu và chạy migration trước khi khởi động. Thử giao, đổi và thu hồi quyền theo thương hiệu bằng hai phiên lab. Xác nhận bản đã duyệt còn căn cứ và đề xuất cũ bị khóa. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS166 · Chỉ tiêu doanh thu quý · 29/12/2026
 
 Xem [V2-W01](docs/V2-W01.md). Dùng hai quản trị viên độc lập. Kiểm tra KPI doanh thu, căn cứ tài khoản và bản còn hiệu lực khi đổi vùng. Giữ nguyên nhật ký. Mục 0 của sổ chọn việc tiếp theo.

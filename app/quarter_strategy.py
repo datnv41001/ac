@@ -10,6 +10,7 @@ from fastapi import APIRouter, Depends, HTTPException
 from pydantic import AfterValidator, Field, field_validator, model_validator
 
 from .business_knowledge import reader, writer
+from .claim_desk import no_cache
 from .campaign_schedule import plan_day
 from .knowledge_authority import eligible, invalid
 from .knowledge_contracts import Input, Key, Measure, Money, Name, Note, Ref
@@ -17,6 +18,7 @@ from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_models import KnowledgeEvent, KnowledgeRevision
 from .knowledge_store import canonical, conflict, digest, missing, stamp
 from .models import new_id
+from .sales_planner import active_grant
 from .task_stop import plan_last_day
 from .text_hygiene import comparable
 
@@ -179,7 +181,7 @@ def approved_strategy(store, strategy_id, expected_digest):
     return row
 
 
-@router.get("")
+@router.get("", dependencies=[Depends(no_cache)])
 def read(store=Depends(reader)):
     decided = store.query(KnowledgeEvent).where(KnowledgeEvent.state == "approved").with_only_columns(KnowledgeEvent.revision_id)
     audiences = store.db.scalars(store.query(KnowledgeRevision).where(
@@ -188,7 +190,8 @@ def read(store=Depends(reader)):
         .order_by(KnowledgeRevision.created_at.desc(), KnowledgeRevision.id)).all()
     at = store.now()
     rows = [row | {"audience_holds": row["status"] == "superseded" or audience_holds(store, row, at)} for row in strategies(store)]
-    return {"strategies": rows, "can_approve": store.approver, "can_write": store.role != "viewer", "today": plan_day(at).isoformat(),
+    return {"strategies": rows, "sales_grant_id": None if store.approver else active_grant(store),
+            "can_approve": store.approver, "can_write": store.role != "viewer", "today": plan_day(at).isoformat(),
             "audiences": [{"id": row.id, "name": row.data["name"]} for row in audiences if store.summary(row, at)["state"] == "approved"]}
 
 

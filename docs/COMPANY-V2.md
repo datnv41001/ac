@@ -55,7 +55,7 @@ Năm vai trò logic hỗ trợ người ra quyết định. Mỗi vai trò kế 
 
 | Vai trò | Đầu ra và người quyết định |
 |---|---|
-| V2-R01 · Lập kế hoạch Sales | Trưởng Sales nhận đề xuất phân bổ chỉ tiêu và tài khoản theo nguồn. |
+| V2-R01 · [Lập kế hoạch Sales](V2-R01.md) | Trưởng Sales được phân công theo thương hiệu lập đề xuất theo tài khoản có nguồn. Quản trị viên khác duyệt. Còn đánh giá năng lực đội. |
 | V2-R02 · Điều phối cơ hội | Nhân viên Sales nhận phiếu có hạn, người phụ trách và dữ liệu còn thiếu. |
 | V2-R03 · Tư vấn bán hàng | Nhân viên tư vấn kiểm câu hỏi và phương án có nguồn. Quản lý có quyền duyệt điều khoản thương mại. |
 | V2-R04 · Theo dõi sau bán | Bộ phận chăm sóc nhận phiếu hỗ trợ gắn đơn và việc còn mở. |

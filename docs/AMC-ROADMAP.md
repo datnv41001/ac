@@ -251,4 +251,8 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 
 ## MS166 · Phân bổ chỉ tiêu doanh thu
 
-[V2-W01](V2-W01.md) dùng chiến lược quý và hồ sơ khách hàng đã duyệt. Trưởng Sales giao theo tài khoản, người khác kiểm phần chưa giao và thay đổi địa bàn. Còn năng lực đội và phân quyền riêng cho trưởng Sales.
+[V2-W01](V2-W01.md) dùng chiến lược quý và hồ sơ khách hàng đã duyệt. Trưởng Sales giao theo tài khoản, người khác kiểm phần chưa giao và thay đổi địa bàn. Còn năng lực đội. Quyền lập kế hoạch được bổ sung ở MS167.
+
+## MS167 · Quyền lập kế hoạch Sales
+
+[V2-R01](V2-R01.md) cho phép chỉ định người lập theo thương hiệu. Khi đổi người, đề xuất cũ dừng chờ duyệt. Bản đã duyệt vẫn cần nguồn hợp lệ. Còn điều phối bàn giao giữa hai phòng và đánh giá năng lực đội.

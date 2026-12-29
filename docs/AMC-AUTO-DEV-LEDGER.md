@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS166 · c78de515e4 · 2082 đạt, 1164 bỏ qua, 0 lỗi, 43 subtest. Sáu ca PG mới đạt riêng. Giữ kết quả cũ. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS166 ebcf8be2bfcf APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS167 0939d6514a38 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -242,9 +242,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát.
 
-**MS166 · AD-13 · V2-W01** · Nền datnv41001/ac main a30f5ed8e7e4b366da6e9619ebf2ed27e1aa9f14. §8.1–8.2, §9. Trưởng Sales cần mục tiêu quý VND và ICP đã duyệt, phân bổ theo tài khoản có nguồn, đội, vùng. Khớp phần chưa giao, giữ lịch sử, chặn tự duyệt, lặp sai và mất nguồn. Điều phối tích hợp API và nhật ký, salesqa kiểm API, deskui soạn UI và kiểm trình duyệt, policy rà quyền. Lab giả lập, không liên hệ, chi tiền, chạy model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium ba cỡ hai màu, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi mất khóa, sai SHA hay lộ dữ liệu. Lùi bằng revert, giữ lịch sử. evidence/AD-13/MS166.
+[Phiếu MS166](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms166) lưu phân bổ.
 
-**MS166** · c78de515e4 tích hợp. Rà chéo sửa giới hạn chọn hồ sơ và kiểm nguồn hết hạn. Xem A–D.
+**MS167 · AD-13 · V2-R01** · Nền datnv41001/ac main 1fe027fc6553e808a5735e3867352c8996804162. §8.1. Chủ giao một trưởng Sales theo thương hiệu. Chỉ đọc kế hoạch cần dùng và đề xuất. Duyệt độc lập, thu hồi, thay người, giữ bản đã duyệt. Điều phối tích hợp, salesqa kiểm API, deskui soạn UI, policy soạn hàm PG. Chỉ lab, không CRM, model hay phát hành. Tái hiện thiếu, SQLite, PG, Chromium ba cỡ hai màu, runtime, ma trận, sàn và CI. Ca PG mới bỏ qua mặc định nếu đạt riêng. Dừng khi sai quyền, SHA hay khóa. Dừng API trước nâng, lưu cả DB khi lùi. evidence/AD-13/MS167.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

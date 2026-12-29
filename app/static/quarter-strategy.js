@@ -40,7 +40,8 @@ function createQuarterStrategy(api, mayLeave) {
     return input;
   }
   const root=brand=>'/api/tenants/'+encodeURIComponent(tenant)+'/clients/'+encodeURIComponent(brand.client_id)+'/brands/'+encodeURIComponent(brand.id)+'/quarter-strategies';
-  function clear() {turn++;board.replaceChildren();notice.textContent='';board.removeAttribute('aria-busy');}
+  const managedSheets=new Map();
+  function clear() {turn++;managedSheets.clear();board.replaceChildren();notice.textContent='';board.removeAttribute('aria-busy');}
 
   // One id per intent: the same content sent again after a lost answer is recognised by the server.
   function sender(button,path,build) {
@@ -127,8 +128,139 @@ function createQuarterStrategy(api, mayLeave) {
     const list=add(parent,'dl',null,'engine-facts');
     for(const [term,value] of rows){add(list,'dt',term);add(list,'dd',value);}
   }
+  // A brand can change planners while every quarterly strategy stays the same.
+  // Reopen the sheets against the new authority, leaving unrelated strategy drafts alone.
+  function resetSheets(){
+    for(const [host,row] of managedSheets){
+      host.replaceChildren();
+      salesTargets(host,row);
+    }
+  }
+  function lostSales(){
+    for(const box of board.querySelectorAll('.sales-targets,.sales-planner'))box.remove();
+    managedSheets.clear();
+    notice.textContent='Quyền Sales đã thay đổi. Tải lại chiến lược quý để kiểm tra quyền hiện tại.';
+  }
+  function memberCode(){
+    const row=add(board,'div',null,'sales-person');
+    add(row,'span','Mã thành viên của bạn');
+    const code=add(row,'code',actor);
+    const select=add(row,'button','Chọn mã để sao chép','secondary');select.type='button';
+    select.onclick=()=>window.getSelection()?.selectAllChildren(code);
+  }
+  function salesPlanner(brand){
+    const path=root(brand)+'/sales-planner';
+    const mine=turn, box=add(board,'details',null,'sales-planner');
+    const summary=add(box,'summary','Phân công trưởng Sales');
+    const head=add(box,'div',null,'sales-head');
+    const note=add(head,'p');note.setAttribute('role','status');
+    const reload=add(head,'button','Đọc lại quyền','secondary');reload.type='button';
+    const body=add(box,'div',null,'sales-body');
+    const current=()=>mine===turn && box.isConnected;
+    let busy=false, authority=null;
+    async function mayReset(){
+      for(const sheet of board.querySelectorAll('.sales-targets')){
+        if(!await mayLeave({within:sheet}))return false;
+      }
+      return current();
+    }
+    box.ontoggle=()=>{if(box.open && !body.children.length)read();};
+    reload.onclick=async()=>{if(!busy && await mayLeave({within:box}) && await mayReset())read();};
+
+    async function read(payload){
+      if(!current() || busy)return;
+      busy=reload.disabled=body.inert=true;
+      note.textContent=payload?'Đang cập nhật quyền…':'Đang kiểm tra phân công…';
+      let saved=false, conflict=false;
+      try{
+        if(payload){
+          try{
+            await api(path,'POST',payload);
+            saved=true;
+          }catch(e){
+            if(e.status!==409)throw e;
+            conflict=true;
+          }
+          if(!current())return;
+          resetSheets();
+        }
+        body.replaceChildren();
+        delete box.dataset.revision;
+        const data=await api(path);
+        if(!current())return;
+        // A second manager may have reassigned the role or a membership may have lapsed.
+        const state=[data.revision,data.subject,data.effective].join('/');
+        if(!payload && authority!==null && authority!==state)resetSheets();
+        authority=state;
+        draw(data);
+        box.dataset.revision=data.revision;
+        note.textContent=conflict?'Chưa thay đổi quyền. Kiểm tra lại phân công và thành viên hiện tại.':
+          (saved?'Đã cập nhật quyền. ':'')+brand.name+' · Lần thay đổi '+data.revision;
+      }catch(e){
+        if(!current())return;
+        if([401,403,404].includes(e.status)){lostSales();return;}
+        if(saved)note.textContent='Đã cập nhật quyền. Chọn Đọc lại quyền để kiểm tra.';
+        else if(e.status===422)note.textContent='Kiểm tra mã thành viên trước khi phân công.';
+        else note.textContent=payload?'Chưa rõ kết quả. Đọc lại quyền trước khi thay đổi tiếp.':
+          'Chưa đọc được phân công. Kiểm tra kết nối rồi thử lại.';
+      }finally{
+        busy=reload.disabled=body.inert=false;
+        if(current() && box.open && document.activeElement===document.body)summary.focus();
+      }
+    }
+    function draw(data){
+      const title=m=>(m.role==='viewer'?'Người xem':'Biên tập viên')+' · '+m.id;
+      const member=data.members.find(m=>m.id===data.subject);
+      add(body,'strong',!data.subject?'Chưa giao quyền lập chỉ tiêu':
+        (data.effective?'Đang phụ trách · ':'Quyền hết hiệu lực · ')+(member?title(member):data.subject),'sales-holder');
+      add(body,'p','Mỗi thương hiệu có một trưởng Sales. Người này được xem doanh nghiệp theo nguồn và đề xuất chỉ tiêu. Quản trị viên duyệt riêng.');
+      if(data.subject)add(body,'p','Bàn giao hoặc thu hồi sẽ dừng các đề xuất chưa duyệt của người này. Chỉ tiêu đã duyệt vẫn có hiệu lực nếu nguồn còn hợp lệ.');
+      let last, key;
+      async function change(subject){
+        if(busy || !await mayReset())return;
+        if(!body.contains(identity) || !current())return;
+        if(last!==subject){last=subject;key=crypto.randomUUID();}
+        read({key,expected_revision:data.revision,subject});
+      }
+      const eligible=data.members.filter(m=>!data.effective || m.id!==data.subject);
+      const identity=add(body,'div');
+      if(eligible.length){
+        const form=add(identity,'form');
+        const select=add(add(form,'label','Người nhận quyền'),'select');select.required=true;
+        select.add(new Option('Chọn thành viên nội bộ',''));
+        for(const member of eligible)select.add(new Option(title(member),member.id));
+        const check='Đối chiếu với mã thành viên trong mục Chiến lược quý của người nhận.';
+        const hint=add(form,'small',check);hint.setAttribute('role','status');
+        const apply=add(form,'button',data.effective?'Bàn giao quyền':'Giao quyền');apply.type='submit';apply.disabled=true;
+        select.onchange=()=>{
+          apply.disabled=!select.value;
+          hint.textContent=select.value?'Mã người nhận · '+select.value:check;
+        };
+        form.onsubmit=e=>{e.preventDefault();if(select.value)change(select.value);};
+      }else add(identity,'p','Chưa có người xem hoặc biên tập viên khác đủ điều kiện nhận quyền.');
+      if(data.subject){
+        const stop=add(body,'details',null,'sales-revoke');
+        add(stop,'summary','Thu hồi quyền');
+        add(stop,'p','Dừng quyền lập chỉ tiêu của '+data.subject+' tại '+brand.name+' ngay khi xác nhận.');
+        const button=add(stop,'button','Xác nhận thu hồi','secondary');button.type='button';
+        button.onclick=()=>change(null);
+      }
+      if(data.history.length){
+        const history=add(body,'details',null,'sales-grants');
+        add(history,'summary','Lịch sử phân công · '+data.history.length+' lần');
+        const list=add(history,'ul');
+        const format=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
+        for(const item of data.history){
+          const line=add(list,'li');
+          add(line,'strong','Lần '+item.revision+' · '+(item.subject?'Giao cho '+item.subject:'Thu hồi'));
+          add(line,'small',format.format(new Date(item.at))+' · Giờ Việt Nam');
+        }
+      }
+    }
+  }
+
   // Each approved strategy owns its target sheet. Refreshing it must not replace a separate quarterly draft.
-  function salesTargets(parent,strategy){
+  function salesTargets(parent,strategy,grantId=null){
     const path=root(brands.find(item=>item.id===chosen))+'/'+encodeURIComponent(strategy.id)+'/sales-targets';
     const mine=turn, box=add(parent,'details',null,'sales-targets');
     const summary=add(box,'summary','Phân bổ mục tiêu Sales');
@@ -167,6 +299,8 @@ function createQuarterStrategy(api, mayLeave) {
         delete box.dataset.revision;
         const data=await api(path);
         if(!current())return;
+        // A new grant to the same person must never authenticate an old form.
+        if(grantId && data.grant_id!==grantId){lostSales();return;}
         draw(data);
         box.dataset.revision=data.revision;
         info.textContent=conflict?'Chưa lưu. Kiểm tra lại nguồn, quyền và phiên bản vừa cập nhật.':
@@ -174,6 +308,7 @@ function createQuarterStrategy(api, mayLeave) {
       }catch(e){
         if(!current())return;
         if([401,403,404].includes(e.status)){
+          if(grantId){lostSales();return;}
           body.replaceChildren();delete box.dataset.revision;
           info.textContent='Không còn quyền xem phân bổ này. Tải lại chiến lược quý.';
         }else if(saved){
@@ -194,6 +329,7 @@ function createQuarterStrategy(api, mayLeave) {
       const newest=data.history[0], effective=data.current;
       const blocked=data.blocked || !data.profiles.length;
       box.dataset.state=blocked?'blocked':'ready';
+      if(grantId)add(body,'p','Bạn được giao lập chỉ tiêu cho thương hiệu này. Đề xuất cần quản trị viên duyệt.','sales-holder');
       if(data.target_vnd!=null)add(body,'strong','Mục tiêu doanh thu · '+vnd(data.target_vnd),'sales-goal');
       if(data.more_profiles && !data.blocked)add(body,'small','Danh sách gồm hồ sơ đủ điều kiện trong 100 sản phẩm đầu và các hồ sơ đã phân bổ.');
       if(data.blocked)add(body,'p',data.blocked,'engine-error');
@@ -205,7 +341,7 @@ function createQuarterStrategy(api, mayLeave) {
         const section=add(host,'section',null,cls);section.dataset.revision=row.revision;
         add(section,'h5',label+' · Bản '+row.revision);
         if(data.blocked || row.status==='blocked'){
-          add(section,'p','Bản này không còn đủ căn cứ. Đã ẩn thông tin doanh nghiệp.');
+          add(section,'p','Nguồn hoặc quyền lập chỉ tiêu đã thay đổi. Đã ẩn thông tin doanh nghiệp.');
           return;
         }
         const pending=row.status==='proposed';
@@ -245,12 +381,12 @@ function createQuarterStrategy(api, mayLeave) {
         }
         if(pending){
           for(const old of prior.values())add(section,'p','Bỏ khỏi bản mới · '+old.account+' · '+vnd(old.amount_vnd));
-          if(row.can_approve){
+          if(!grantId && row.can_approve){
             const button=add(section,'button','Duyệt phân bổ bản '+row.revision);
             const payload={key:crypto.randomUUID(),expected_revision:row.revision,expected_digest:row.digest};
             button.type='button';
             button.onclick=async()=>{if(await mayLeave({within:box}))refresh(path+'/approval',payload);};
-          }else add(section,'small','Cần quản trị viên khác duyệt đúng bản này.');
+          }else if(!grantId)add(section,'small','Cần quản trị viên khác duyệt đúng bản này.');
         }
       }
       if(effective)show(body,effective,'sales-current','Đang áp dụng');
@@ -260,6 +396,7 @@ function createQuarterStrategy(api, mayLeave) {
         const prior=newest?.status==='proposed'?newest:effective;
         edit(data,prior);
       }
+      if(grantId)return;
       const older=data.history.filter(row=>row.revision!==effective?.revision && row.status!=='proposed');
       if(older.length){
         const history=add(body,'details',null,'sales-history');
@@ -346,6 +483,7 @@ function createQuarterStrategy(api, mayLeave) {
           profile_digest:p.digest,basis_digest:p.basis_digest,allocations:lines.map(line=>({
             team:line.team.value.trim(),region:line.region.value.trim(),observation_id:line.account.value,amount_vnd:line.amount.valueAsNumber
           }))};
+        if(grantId)payload.grant_id=grantId;
         const next=JSON.stringify(payload);
         if(next!==signature){key=crypto.randomUUID();signature=next;}
         refresh(path,{...payload,key});
@@ -380,7 +518,13 @@ function createQuarterStrategy(api, mayLeave) {
           ()=>({expected_revision:row.revision,expected_digest:row.digest})));
       }
     }
-    if(row.approval && seen.can_approve)salesTargets(box,row);
+    if(row.approval && seen.can_approve){
+      const host=add(box,'div');
+      managedSheets.set(host,row);
+      salesTargets(host,row);
+    }else if(row.status==='approved' && seen.sales_grant_id){
+      salesTargets(box,row,seen.sales_grant_id);
+    }
     if(newest && seen.can_write)editor(box,seen,row);
   }
   async function load() {
@@ -392,6 +536,8 @@ function createQuarterStrategy(api, mayLeave) {
       const seen=await api(root(brand));
       if(mine!==turn)return false;
       notice.textContent='';board.removeAttribute('aria-busy');
+      if(seen.can_approve)salesPlanner(brand);
+      else if(actor && ['viewer','editor'].includes(role))memberCode();
       const current=seen.strategies.filter(row=>row.status!=='superseded'), old=seen.strategies.filter(row=>row.status==='superseded'), first=new Set();
       if(!current.length)add(board,'p','Thương hiệu này chưa có chiến lược quý nào.');
       for(const row of current){card(board,row,seen,!first.has(row.quarter));first.add(row.quarter);}
@@ -413,15 +559,15 @@ function createQuarterStrategy(api, mayLeave) {
   }
   picker.addEventListener('change',()=>open(picker.value));
   again.addEventListener('click',()=>open(chosen));
-  function scope(nextTenant,nextRole,campaignRows,brandRows,user) {
+  function scope(nextTenant,nextRole,campaignRows,brandRows,user,manualRefresh=false) {
     const kept=nextTenant===tenant && nextRole===role && user===actor && brandRows.some(row=>row.id===chosen);
     if(!kept){clear();chosen='';planners.clear();}
     tenant=nextTenant;role=nextRole;actor=user;campaigns=campaignRows;brands=brandRows;
     panel.hidden=!tenant || role==='client_viewer' || !brands.length;
     picker.replaceChildren(new Option('Chọn thương hiệu',''),...brands.map(row=>new Option(row.name,row.id)));picker.value=chosen;
     if(panel.hidden)return;
-    // A refresh reads again, unless somebody has a form open here.
-    if(kept){if(!board.querySelector('details[open]>form'))load();}
+    // An explicit workspace reload already checked unsaved edits. Recheck the grant even with an open form.
+    if(kept){if(manualRefresh || !board.querySelector('details[open]>form'))load();}
     else if(brands.length===1){chosen=picker.value=brands[0].id;load();}
   }
 

@@ -259,8 +259,12 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/quarter-strategies": (
         "audience",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/quarter-strategies/sales-planner": (
+        "subject",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/quarter-strategies/{strategy_id}/sales-targets": (
         "allocations.observation_id",
+        "grant_id",
         "profile_id",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (

@@ -164,6 +164,9 @@ def prepare_database(bind, *, verify_identity=True):
             raise RuntimeError("Apply the compatible campaign sandbox journal writer fence")
         if not conn.scalar(text(ROLE_DESK)):
             raise RuntimeError("Run the migration publisher to install the scoped campaign handoff desk")
+        from migrations.sandbox_contract import SALES_PLANNING
+        if not conn.scalar(text(SALES_PLANNING)):
+            raise RuntimeError("Run the migration publisher to install scoped sales planning")
         if not conn.scalar(text("""
             SELECT EXISTS (SELECT FROM pg_attribute WHERE attrelid='public.workforce_briefs'::regclass
                             AND attname='origin' AND NOT attisdropped)

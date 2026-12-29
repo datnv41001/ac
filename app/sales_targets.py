@@ -8,13 +8,16 @@ import unicodedata
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, StrictInt, field_validator
+from sqlalchemy import select
 
 from . import icp_profile, quarter_strategy as strategy
-from .business_knowledge import reader, writer
+from . import sales_planner as planner
+from .business_knowledge import writer
 from .campaign_schedule import plan_day
 from .claim_desk import no_cache
 from .knowledge_contracts import Input, Key, Money, Name, Ref
-from .knowledge_models import KnowledgeCommand
+from .knowledge_authority import eligible
+from .knowledge_models import KnowledgeCommand, KnowledgeRevision
 from .knowledge_store import canonical, conflict, digest, missing, stamp
 from .text_hygiene import comparable, hidden
 
@@ -76,6 +79,7 @@ class Allocation(Input):
 class Proposal(Input):
     key: Key
     expected_revision: Revision
+    grant_id: Ref | None = None
     strategy_digest: strategy.Digest
     profile_id: Ref
     profile_digest: strategy.Digest
@@ -135,16 +139,27 @@ def evidence(profile, row):
 
 
 def records(store, strategy_id):
-    query = store.query(KnowledgeCommand).where(
-        KnowledgeCommand.operation.in_((PROPOSE, APPROVE)), KnowledgeCommand.visibility == "restricted",
-        KnowledgeCommand.result["strategy_id"].as_string() == strategy_id)
-    rows = list(store.db.scalars(query.order_by(KnowledgeCommand.result["revision"].as_integer().desc())))
-    return [r for r in rows if r.operation == PROPOSE], {r.result["digest"]: r for r in rows if r.operation == APPROVE}
+    if store.postgres and not store.approver:
+        rows = planner.delegated_records(store, strategy_id)
+    else:
+        # SQLite has no row policies. Only use this scoped projection after checking the grant.
+        query = select(KnowledgeCommand).filter_by(**store.scope, visibility="restricted").where(
+            KnowledgeCommand.operation.in_((PROPOSE, planner.PROPOSAL, APPROVE)),
+            KnowledgeCommand.result["strategy_id"].as_string() == strategy_id)
+        rows = list(store.db.scalars(query.order_by(KnowledgeCommand.result["revision"].as_integer().desc())))
+    return [r for r in rows if "allocations" in r.result], {r.result["digest"]: r for r in rows if "allocations" not in r.result}
 
 
 def eligible_amount(store, row):
     if row["status"] != "approved" or not strategy.audience_holds(store, row, store.now()):
         return None, "Cần chiến lược quý đang được duyệt và nhóm khách hàng còn hiệu lực."
+    if not store.approver and row.get("audience"):
+        try:
+            eligible(store, store.get(KnowledgeRevision, row["audience"]["id"]), store.now(), {})
+        except HTTPException as exc:
+            if exc.status_code not in (404, 409, 422):
+                raise
+            return None, "Cần quản trị viên kiểm tra lại căn cứ của nhóm khách hàng."
     kpi = row["primary_kpi"]
     target = target_amount(kpi)
     if target is None:
@@ -162,8 +177,9 @@ def totals(allocations, field):
 
 
 @router.get("")
-def read(strategy_id: Ref, store=Depends(reader)):
-    if not store.approver:
+def read(strategy_id: Ref, store=Depends(planner.board_reader)):
+    grant = planner.active_grant(store)
+    if not store.approver and not grant:
         missing()
     strategy_row = next((r for r in strategy.strategies(store) if r["id"] == strategy_id), None)
     if strategy_row is None:
@@ -179,17 +195,21 @@ def read(strategy_id: Ref, store=Depends(reader)):
         names = evidence(profiles.get(row["profile_id"]), row)
         accepted = approvals.get(row["digest"])
         status = "approved" if live is record else "proposed" if record is proposals[0] else "superseded"
-        if not names:
-            status = "blocked"
+        if not names or (not accepted and row.get("grant_id") and row["grant_id"] != grant):
+            status, names = "blocked", {}
+        if not store.approver and status not in ("proposed", "approved"):
+            continue
         lines = [dict(a, account=names.get(a["observation_id"])) for a in row["allocations"]]
-        view = dict(row, status=status, allocations=lines, can_approve=status == "proposed" and record.actor != store.actor,
+        view = dict(row, status=status, allocations=lines, can_approve=store.approver and status == "proposed" and record.actor != store.actor,
                     proposed_at=stamp(record.effective_at), approved_at=stamp(accepted.effective_at) if accepted else None,
                     by_team=totals(lines, "team"), by_region=totals(lines, "region"))
+        if not store.approver:
+            view.pop("grant_id", None)
         history.append(view)
         if status == "approved":
             current = view
-    return dict(more_profiles=more, quarter=strategy_row["quarter"], target_vnd=target, blocked=blocked, profiles=list(profiles.values()),
-                revision=history[0]["revision"] if history else 0, current=current, history=history)
+    return dict(grant_id=None if store.approver else grant, more_profiles=more, quarter=strategy_row["quarter"], target_vnd=target, blocked=blocked, profiles=list(profiles.values()),
+                revision=proposals[0].result["revision"] if proposals else 0, current=current, history=history)
 
 
 def validate(store, strategy_id, row):
@@ -216,20 +236,23 @@ def receipt(row):
 
 
 @router.post("", status_code=201)
-def propose(strategy_id: Ref, body: Proposal, store=Depends(writer)):
-    if not store.approver:
-        missing()
+def propose(strategy_id: Ref, body: Proposal, store=Depends(planner.proposal_store)):
+    if store.approver and body.grant_id is not None:
+        conflict("Hãy tải lại quyền lập kế hoạch trước khi gửi.")
 
     def save(at):
         proposals, _ = records(store, strategy_id)
         if body.expected_revision != (proposals[0].result["revision"] if proposals else 0):
             conflict("Bản phân bổ đã đổi. Hãy tải lại.")
-        row = body.model_dump(mode="json", exclude={"key", "expected_revision"})
+        row = body.model_dump(mode="json", exclude={"key", "expected_revision"}, exclude_none=True)
         row.update(strategy_id=strategy_id, revision=body.expected_revision + 1)
         row.update(validate(store, strategy_id, row))
         return dict(row, digest=digest(canonical(row))), "restricted", None
 
-    return receipt(store.command(PROPOSE, body, save, target=strategy_id))
+    if not store.approver:
+        return receipt(planner.submit(store, strategy_id, body, save))
+    # Preserve MS166 fingerprints for administrative requests made before delegation existed.
+    return receipt(store.command(PROPOSE, body, save, target=strategy_id, fingerprint_input=body.model_dump(mode="json", exclude_none=True)))
 
 
 @router.post("/approval")
@@ -245,6 +268,8 @@ def approve(strategy_id: Ref, body: Approval, store=Depends(writer)):
         row = latest.result
         if receipt(row) != dict(revision=body.expected_revision, digest=body.expected_digest) or row["digest"] in approvals:
             conflict("Chỉ duyệt đúng bản đề xuất mới nhất đang chờ.")
+        if row.get("grant_id") and row["grant_id"] != planner.active_grant(store):
+            conflict("Phân công đã thay đổi. Cần lập đề xuất mới.")
         if latest.actor == store.actor:
             conflict("Cần một quản trị viên khác duyệt bản phân bổ.")
         validate(store, strategy_id, row)

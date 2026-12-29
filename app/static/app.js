@@ -465,7 +465,7 @@
       : '';
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
-    quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
+    quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId,manualRefresh);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);

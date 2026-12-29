@@ -70,14 +70,16 @@
       "app": [
         "app/icp_profile.py",
         "app/quarter_strategy.py",
-        "app/sales_targets.py"
+        "app/sales_targets.py",
+        "app/sales_planner.py"
       ],
       "tests": [
         "tests/test_icp_profile.py::test_profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides",
         "tests/test_quarter_strategy.py::test_a_campaign_plan_serves_the_approved_strategy_and_falls_with_it",
-        "tests/test_sales_targets.py::test_quarter_targets_keep_approved_history_until_independent_switch"
+        "tests/test_sales_targets.py::test_quarter_targets_keep_approved_history_until_independent_switch",
+        "tests/test_sales_planner.py::test_handoff_keeps_signed_targets_but_disables_pending_work_and_independent_review_still_applies"
       ],
-      "gap": "Lab có chỉ tiêu theo tài khoản, đội và vùng. Còn năng lực nhân sự, định danh pháp nhân và quyền riêng cho trưởng Sales."
+      "gap": "Lab có chỉ tiêu theo tài khoản, đội và vùng, giao quyền theo thương hiệu. Còn năng lực nhân sự và định danh pháp nhân."
     },
     {
       "id": "V2-M02",
@@ -209,7 +211,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Đề xuất phân bổ chỉ tiêu và danh sách tài khoản cho trưởng Sales.",
-      "gap": "Thiếu dữ liệu vùng và năng lực đội."
+      "gap": "Có người lập chỉ tiêu theo thương hiệu trong lab. Còn đánh giá năng lực đội và tự động đề xuất."
     },
     {
       "id": "V2-R02",

@@ -3,7 +3,7 @@
 [![Kiểm thử](https://github.com/datnv41001/ac/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/datnv41001/ac/actions/workflows/ci.yml)
 [Chạy thử](docs/SERVER.md) · [Bản đồ nghiệp vụ](docs/COMPANY-V2.md) · [Lập trình](docs/DEVELOPMENT.md) · [Bàn giao cho AI](HANDOFF.md)
 
-Ứng dụng cho đội nội bộ và agency theo dõi một nhu cầu từ chiến dịch đến lúc Sales phản hồi. Marketing chuẩn bị nội dung có nguồn và người duyệt. Sales nhận hoặc trả lại yêu cầu báo giá (RFQ). [Trưởng Sales phân bổ chỉ tiêu quý](docs/V2-W01.md) theo doanh nghiệp có nguồn, đội và vùng. RevOps đối soát kết quả theo tháng.
+Ứng dụng cho đội nội bộ và agency theo dõi một nhu cầu từ chiến dịch đến lúc Sales phản hồi. Marketing chuẩn bị nội dung có nguồn và người duyệt. Sales nhận hoặc trả lại yêu cầu báo giá (RFQ). [Trưởng Sales được phân công](docs/V2-R01.md) [phân bổ chỉ tiêu quý](docs/V2-W01.md) theo doanh nghiệp có nguồn, đội và vùng. RevOps đối soát kết quả theo tháng.
 
 ```mermaid
 flowchart LR

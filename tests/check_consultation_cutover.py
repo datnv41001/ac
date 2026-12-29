@@ -34,6 +34,11 @@ def run(container=None, physical_copy=False):
             return {**env, "DATABASE_URL":runtime.set(database=name).render_as_string(hide_password=False),
                     "AMC_MIGRATION_DSN":make_conninfo(admin_dsn, dbname=name)}
 
+        def planning(settings):
+            from migrations.sandbox_contract import SALES_PLANNING
+            with psycopg.connect(settings["AMC_MIGRATION_DSN"]) as db:
+                return bool(db.execute(SALES_PLANNING).fetchone()[0])
+
         def history(settings):
             with psycopg.connect(settings["AMC_MIGRATION_DSN"]) as db:
                 marker = db.execute("SELECT obj_description('amc_acl.campaign_desk(text,text)'::regprocedure,'pg_proc')").fetchone()[0]
@@ -55,6 +60,7 @@ def run(container=None, physical_copy=False):
                 assert before["status"] == 200 and before["data"]["receipts"]
             old_marker, rows = history(active)
             assert old_marker != "campaign-role-desk/7" and rows
+            assert not planning(active)
             if physical_copy:
                 admin.execute(sql.SQL("CREATE DATABASE {} TEMPLATE {}").format(sql.Identifier(restored), sql.Identifier(test)))
                 inserted.append(restored)
@@ -62,18 +68,20 @@ def run(container=None, physical_copy=False):
                 archive_tool("pg_dump", test, backup, active, container)
             for _ in range(2):
                 subprocess.run(PUBLISH, cwd=ROOT, env=active, check=True)
+                assert planning(active)
                 assert history(active) == ("campaign-role-desk/7", rows)
             with host(ROOT, active) as (_, current):
                 after = current(query)
                 assert after["status"] == 200 and after["data"]["receipts"] == before["data"]["receipts"]
             if not physical_copy:
                 archive_tool("pg_restore", restored, backup, config(restored), container)
+            assert not planning(config(restored))
             assert history(config(restored)) == (old_marker, rows)
             with host(old, config(restored)) as (_, previous):
                 replay = previous(query)
                 assert replay["status"] == 200 and replay["data"]["receipts"] == before["data"]["receipts"]
             method = "physical database copy" if physical_copy else "pg_dump/pg_restore"
-            print(f"PASS consultation cutover: #55 v26, repeated desk/7 publisher, {len(rows)} journal rows, old API on {method}")
+            print(f"PASS consultation cutover: #55 v26, repeated desk/7 publisher, sales-planning/1, {len(rows)} journal rows, old API on {method}")
         finally:
             for name in reversed(inserted):
                 admin.execute(sql.SQL("DROP DATABASE {}").format(sql.Identifier(name)))
