@@ -1,5 +1,6 @@
 """Immutable, independently approved monthly forecasts for the campaign finance desk."""
 import hashlib
+from heapq import nsmallest
 import json
 from typing import Annotated, Literal, get_args
 
@@ -143,7 +144,39 @@ def _check_movement(entry, month, receipts):
     return occurred, recorded
 
 
-def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
+def _accumulate_order(totals, cancelled, row, late):
+    # Keep the first in-month receipt as the anchor, even if it was a positive correction.
+    key = row["rfq_id"]
+    if key in cancelled:
+        conflict("Đơn đã hủy vẫn còn bút toán tiếp theo.")
+    if row["kind"] == "cancellation":
+        cancelled.add(key)
+    if key not in totals:
+        if (row["sale_month"] == row["month"]) != (row["kind"] == "sale"):
+            conflict("Không xác định được tháng bán của đơn.")
+        totals[key] = dict(rfq_id=key, receipt_id=row["receipt_id"], sale_month=row["sale_month"],
+                           net_vnd=0, entry_count=0, late_count=0)
+    elif row["kind"] == "sale" or row["sale_month"] != totals[key]["sale_month"]:
+        conflict("Tháng bán của đơn không nhất quán.")
+    order = totals[key]
+    order["entry_count"] += 1
+    order["late_count"] += int(late)
+    order["net_vnd"] += row["amount_vnd"]
+    if row["sale_month"] == row["month"] and (order["net_vnd"] < 0 or (key in cancelled and order["net_vnd"])):
+        conflict("Biến động không khớp giá trị đơn trong tháng bán.")
+
+
+def _reductions(totals):
+    """Top three for the desk. Counts and signed totals include orders beyond the display limit."""
+    negative = [row for row in totals.values() if row["net_vnd"] < 0]
+    leaders = nsmallest(3, negative, key=lambda row: (row["net_vnd"], row["rfq_id"]))
+    lowest = leaders[0]["net_vnd"] if leaders else None
+    return dict(order_count=len(negative), net_vnd=sum(row["net_vnd"] for row in negative),
+                largest_count=sum(row["net_vnd"] == lowest for row in negative),
+                orders=leaders)
+
+
+def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, reductions=False):
     """One signed ledger in posting order. A later page must describe the same movements."""
     rows = [entry for entry in book if entry["month"] == month]
     decision = history_row(month, statement, None)
@@ -157,6 +190,8 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
     end = periods._start(periods._number(month) + 1)
     balance, late_count = -amount, 0
     page, receipts = [], set()
+    if reductions:
+        totals, cancelled = {}, set()
     for index, entry in enumerate(rows):
         _, recorded = _check_movement(entry, month, receipts)
         line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
@@ -165,6 +200,8 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
         balance += entry["amount_vnd"]
         late = recorded >= end
         late_count += int(late)
+        if reductions:
+            _accumulate_order(totals, cancelled, entry, late)
         if offset <= index < offset + limit:
             page.append(dict(line, late=late, running_variance_vnd=balance))
 
@@ -173,6 +210,8 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
         conflict("Bút toán đã thay đổi. Mở lại báo cáo để đối chiếu.")
     if offset >= len(rows):
         raise HTTPException(422, "Vị trí vượt quá số bút toán trong tháng.")
+    if reductions:
+        summary["reductions"] = _reductions(totals)
     following = offset + len(page)
     return dict(summary, net_vnd=balance + amount, variance_vnd=balance, entry_count=len(rows), late_count=late_count,
                 offset=offset, next_offset=following if following < len(rows) else None, snapshot=tag, entries=page)

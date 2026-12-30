@@ -316,3 +316,7 @@ Chủ workspace và quản trị viên mở từng chênh lệch để xem [các
 ## MS182 · Một đơn qua nhiều kỳ
 
 RevOps kiểm [đơn hàng](V2-M06-FORECAST.md) từ tháng bán đến biến động mới nhất. Còn cần giúp quản lý tìm đơn có tác động lớn nhất đến các khoản giảm doanh thu trong tháng mà không mở từng chứng từ.
+
+## MS183 · Tìm khoản giảm lớn
+
+Từ chênh lệch của kỳ có dự báo đã duyệt, quản lý xem được [ba đơn giảm ròng nhiều nhất](V2-M06-FORECAST.md). Còn cần phân biệt phần giảm do hoàn, hủy và sửa giá ở cấp toàn tháng, kể cả khi khoản bán trong kỳ bù được phần giảm.

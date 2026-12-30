@@ -71,3 +71,7 @@ Trong lịch sử dự báo, dùng chính số chênh lệch làm nút khi đủ
 ## MS182 · Chi tiết theo yêu cầu
 
 Mở nguồn từ số chính và dấu mũi tên trên mỗi thẻ. Giữ cảnh báo thiếu dữ liệu khi duyệt bằng bàn phím. Trong bút toán, mỗi lần mở một đơn. Chỉ hiện tháng có biến động, ròng, lũy kế và ngoại lệ. Mở tháng để kiểm các thành phần. Dùng điều khiển gốc và trạng thái mở rõ ràng theo [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
+
+## MS183 · Ưu tiên khoản giảm lớn
+
+Chỉ hiện tóm tắt khi có đơn giảm ròng. Mở tối đa ba dòng rồi đối chiếu ngay tại chỗ. Giữ đủ mã đơn cho công nghệ hỗ trợ. Trên màn hình chủ, các việc liền nhau cùng chiến dịch dùng chung tiêu đề. Tách các mục thanh toán và giữ nguyên thứ tự ưu tiên.

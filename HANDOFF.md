@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS183 · Đơn giảm ròng nhiều nhất · 30/12/2026
+
+Từ [chênh lệch tháng](docs/V2-M06-FORECAST.md) mở **Giảm ròng lớn nhất**. Kiểm các đơn đồng hạng, khoản hoàn bù với tiền bán, đơn ở trang sau và quyền tài chính. Màn hình chủ nhóm việc liên tiếp cùng chiến dịch. Không thay đổi schema. Tiếp quản theo mục 0 của sổ.
+
 ## MS182 · Doanh thu theo đơn · 30/12/2026
 
 Từ [bút toán](docs/V2-M06-FORECAST.md) mở **Đối chiếu đơn**. Kiểm số ròng của từng kỳ và lũy kế gồm cả điều chỉnh tháng hiện tại. Kiểm nguồn từ số liệu trên màn hình chủ. Không thay đổi quyền, bảng dữ liệu hay giao dịch. Xem mục 0 của sổ để tiếp quản.

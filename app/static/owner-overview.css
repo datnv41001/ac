@@ -89,6 +89,14 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 }
 .owner-now section:last-child .owner-count { color:var(--warn); }
 #owner-overview .owner-empty-sources summary .owner-gap { display:inline; font-size:inherit; }
+.owner-group {
+  border-inline-start:2px solid var(--border);
+  padding-inline-start:var(--amc-space-2); margin-block:var(--amc-space-2);
+}
+.owner-group h4 {
+  font-size:.875rem; line-height:1.45; font-weight:600; color:var(--muted);
+  margin:0 0 var(--amc-space-1); overflow-wrap:anywhere;
+}
 .owner-list li { padding-block:0; }
 .owner-list a > b { color:var(--muted); font-size:.8125rem; }
 .owner-list li[data-yours=true] b {
@@ -105,6 +113,8 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 .owner-list a > * { grid-column:1; }
 .owner-list a > span { font-size:.9375rem; font-weight:520; line-height:1.45; }
 .owner-list li[data-yours=true] a > span { color:var(--accent); font-weight:600; }
+.owner-group a.owner-link::after { grid-row:1; }
+.owner-group li[data-yours=false] a.owner-link::after { grid-row:1 / span 2; }
 .owner-list a::after {
   content:''; grid-column:2; grid-row:1 / span 3; place-self:center; color:var(--accent);
   width:.45rem; height:.45rem; border:solid currentColor; border-width:2px 2px 0 0; transform:rotate(45deg);

@@ -1,0 +1,141 @@
+"""Closed-month reductions aggregate every signed movement of each order in one campaign."""
+from datetime import datetime
+
+from agency_fixtures import create
+from app.knowledge_store import Store
+from campaign_planner_fixtures import CASES
+from knowledge_fixtures import accepted
+from test_claim_desk import reader
+from test_forecast_trace import PATH, approve, trace
+from test_order_trace import move, order, start
+from test_owner_overview import Walk
+from test_revops import advance_month, report
+from test_sales_journey_reliability import grant
+
+
+def adjust(walk, at, rfq, revision, step, **kw):
+    return walk.send("sales", walk.owner, rfq_id=rfq, expected_revision=revision, step=step,
+                     occurred_at=at.isoformat(), reason="Ghi chú nội bộ của đơn.", **kw)["id"]
+
+
+def ranked(walk, actor, **params):
+    response = walk.api.get(walk.root + PATH, headers=actor["headers"], params=params | {"reductions": "true"})
+    assert "no-store" in response.headers["cache-control"]
+    data = accepted(response)
+    reductions = data.pop("reductions")
+    assert set(reductions) == {"order_count", "net_vnd", "largest_count", "orders"}
+    return data, reductions
+
+
+def test_order_reductions_require_finance_scope_and_closed_approved_month(api, agency, monkeypatch):
+    walk, sale, opened, receipt = start(api, agency, monkeypatch)
+    now = advance_month(monkeypatch, opened)
+    month = opened.strftime("%Y-%m")
+    owner, root = walk.owner, walk.root
+    query = dict(month=month, reductions="true")
+    editor = reader(api, owner, "editor")
+    operator = reader(api, owner, "viewer")
+    grant(api, root + "/business-desk", owner, operator, "business_owner")
+    assert api.get(root + PATH, params=query).status_code == 401
+    for actor in (editor, operator, walk.customer, walk.stranger):
+        denied = api.get(root + PATH, headers=actor["headers"], params=query)
+        assert denied.status_code in (403, 404)
+        assert all(marker not in denied.text for marker in (receipt, "prior", "net_vnd", "50000"))
+    wrong = root.replace(owner["tenant"], editor["tenant"])
+    assert api.get(wrong + PATH, headers=editor["headers"], params=query).status_code == 404
+    campaigns = walk.base + "/campaigns"
+    sibling = create(api, campaigns, owner, dict(brand_id=walk.brand, name="Other campaign",
+                     brief="Separate order book", objective="Verify campaign isolation"))
+    for cid in (walk.scope["campaigns"] | walk.other["campaigns"] | {sibling["id"]}) - {walk.cid}:
+        denied = api.get(campaigns + "/" + cid + PATH, headers=owner["headers"], params=query)
+        assert denied.status_code == 409 and receipt not in denied.text
+
+    def status(params):
+        return api.get(root + PATH, headers=owner["headers"], params=params).status_code
+
+    assert status(query | {"month": sale}) == 409
+    assert status(query | {"month": now.strftime("%Y-%m")}) == 422
+    assert status(query | {"month": "2027-13"}) == 422
+    assert status({"reductions": "true"}) == status(query | {"reductions": "maybe"}) == 422
+    assert status(query | {"snapshot": "a" * 63}) == 422
+    parent = trace(api, root, owner, month)
+    assert trace(api, root, owner, month, reductions="false") == parent
+    actual, reductions = ranked(walk, owner, month=month)
+    assert actual == parent
+    assert ranked(walk, walk.approver, month=month) == (parent, reductions)
+    assert reductions == dict(order_count=1, net_vnd=-50_000, largest_count=1, orders=[
+        dict(rfq_id="prior", receipt_id=receipt, sale_month=sale, net_vnd=-50_000, entry_count=1, late_count=0)])
+
+
+def test_order_reductions_rank_whole_month_net_with_ties_and_cancellation(api, agency, monkeypatch):
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    walk.plan()
+    initial = report(api, walk.root, walk.owner)
+    at = datetime.fromisoformat(initial["as_of"])
+    monkeypatch.setattr(Store, "now", lambda self: at)
+    orders = {"zeta": 800_000, "alpha": 600_000, "older": 300_000, "tiny": 20_000, "today": 0, "zero": 0}
+    for name, amount in orders.items():
+        walk.request(name, at.isoformat())
+        if amount:
+            walk.serve(name, at.isoformat(), amount)
+    month = approve(api, walk.root, walk.owner, walk.approver, 1_000_000)["month"]
+    opened = advance_month(monkeypatch, at)
+    # The biggest individual refund is more than offset by a sale in the same month.
+    walk.serve("today", opened.isoformat(), 3_000_000)
+    adjust(walk, opened, "today", 6, "refund", amount_vnd=1_300_000)
+    walk.serve("zero", opened.isoformat(), 30_000)
+    adjust(walk, opened, "zero", 6, "cancel")
+    adjust(walk, opened, "tiny", 6, "refund", amount_vnd=10_001)
+    older = adjust(walk, opened, "older", 6, "refund", amount_vnd=40_000)
+    for i in range(4):
+        adjust(walk, opened, "older", 7 + i, "refund", amount_vnd=40_000)
+    # A positive first receipt is still the drill-through anchor. ID breaks the tie.
+    zeta = adjust(walk, opened, "zeta", 6, "correct", amount_vnd=900_000)
+    adjust(walk, opened, "zeta", 7, "refund", amount_vnd=700_000)
+    alpha = adjust(walk, opened, "alpha", 6, "refund", amount_vnd=100_000)
+    advance_month(monkeypatch, opened)
+    adjust(walk, opened, "alpha", 7, "cancel")
+    parent = trace(api, walk.root, walk.owner, month)
+    assert parent["entry_count"] == 14 and parent["net_vnd"] == 289_999
+    assert parent["next_offset"] == 10 and all(row["receipt_id"] != alpha for row in parent["entries"])
+    actual, reductions = ranked(walk, walk.owner, month=month)
+    assert actual == parent
+    sale = initial["month"]
+    assert reductions == dict(order_count=4, net_vnd=-1_410_001, largest_count=2, orders=[
+        dict(rfq_id="alpha", receipt_id=alpha, sale_month=sale, net_vnd=-600_000, entry_count=2, late_count=1),
+        dict(rfq_id="zeta", receipt_id=zeta, sale_month=sale, net_vnd=-600_000, entry_count=2, late_count=0),
+        dict(rfq_id="older", receipt_id=older, sale_month=sale, net_vnd=-200_000, entry_count=5, late_count=0)])
+    assert all(marker not in str(reductions) for marker in ("Ghi chú nội bộ", walk.owner["id"], "today", "zero", "tiny"))
+    query = dict(month=month, snapshot=parent["snapshot"])
+    second = trace(api, walk.root, walk.owner, **query, offset=10)
+    assert ranked(walk, walk.approver, **query, offset=10) == (second, reductions)
+    for row in reductions["orders"]:
+        ledger = order(walk, walk.approver, query | {"receipt_id": row["receipt_id"]})
+        assert ledger["rfq_id"] == row["rfq_id"]
+        period, = [m for m in ledger["months"] if m["month"] == month]
+        assert all(period[k] == row[k] for k in ("net_vnd", "entry_count", "late_count"))
+
+
+def test_order_reductions_reject_stale_snapshot_and_keep_empty_results(api, agency, monkeypatch):
+    walk, _, opened, _ = start(api, agency, monkeypatch)
+    current = advance_month(monkeypatch, opened)
+    month = opened.strftime("%Y-%m")
+    before, reductions = ranked(walk, walk.owner, month=month)
+    assert reductions["net_vnd"] == -50_000
+    move(walk, 7, "correct", opened, amount_vnd=370_000)
+    move(walk, 8, "refund", opened, amount_vnd=20_000)
+    query = dict(month=month, snapshot=before["snapshot"], reductions="true")
+    stale = api.get(walk.root + PATH, headers=walk.owner["headers"], params=query)
+    assert stale.status_code == 409 and "reductions" not in stale.json()
+    after, updated = ranked(walk, walk.approver, month=month)
+    assert before["snapshot"] != after["snapshot"]
+    assert before["net_vnd"] == after["net_vnd"] == updated["net_vnd"] == -50_000
+    assert updated["orders"][0]["entry_count"] == 3 and updated["orders"][0]["late_count"] == 2
+
+    # Current refunds are now fully offset by corrections, although its forecast still has a shortfall.
+    move(walk, 9, "correct", opened, amount_vnd=420_000)
+    neutral, empty = ranked(walk, walk.owner, month=month)
+    assert neutral["net_vnd"] == 0 and neutral["variance_vnd"] == -120_000
+    assert empty == dict(order_count=0, net_vnd=0, largest_count=0, orders=[])
+    move(walk, 10, "refund", current, amount_vnd=1_000)
+    assert ranked(walk, walk.owner, month=month, snapshot=neutral["snapshot"]) == (neutral, empty)

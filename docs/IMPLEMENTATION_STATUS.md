@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS183 · V2-M06 ngày 30/12/2026.** [Mức giảm theo đơn](V2-M06-FORECAST.md) trong lab. Xếp theo tổng có dấu của đơn trong tháng. Hiện mức giảm lớn nhất và số đơn đồng mức. Mở đơn từ bảng tóm tắt kể cả khi chứng từ ở trang sau. Màn hình chủ nhóm các việc liền nhau theo chiến dịch.
+
 **MS182 · V2-M06 ngày 30/12/2026.** [Đối chiếu đơn](V2-M06-FORECAST.md) qua nhiều tháng ở lab. Bắt đầu từ chứng từ trong bảng chênh lệch. Trên màn hình chủ chọn số để xem nguồn. Chưa đối soát tiền thực nhận.
 
 **MS181 · V2-M06 ngày 30/12/2026.** [Truy nguyên từng bút toán](V2-M06-FORECAST.md) trong lab. Đối chiếu tháng phát sinh, tháng bán, khoản ghi muộn và chênh lệch lũy kế. Màn hình chủ thu gọn chiến dịch thiếu dữ liệu và mở nguồn từ cả dòng. Chưa đối chiếu ngân hàng.

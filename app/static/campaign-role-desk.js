@@ -686,12 +686,98 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(orderView?.trigger.parentElement.contains(e.target))closeOrder(true);
           else close.click();
         };
-        const figures=node(panel,'dl'), entries=node(panel,'ol');
+        const figures=node(panel,'dl'), reductions=node(panel,'div'), entries=node(panel,'ol');
         const status=node(panel,'p');status.setAttribute('role','status');status.tabIndex=-1;
         const next=node(panel,'button');next.className='secondary';next.type='button';
         const signed=n=>(n>0?'+':'')+money(n);
-        const seen=new Set(), posted=[];
-        let last=null;
+        const seen=new Set(), grouped=new Map();
+        let last=null, ranking=null;
+        const byReduction=(a,b)=>a.net_vnd-b.net_vnd || (a.rfq_id===b.rfq_id?0:a.rfq_id<b.rfq_id?-1:1);
+
+        // The first page ranks the entire month. An order's anchor can be on a later page.
+        function verifiedReductions(page){
+          if(!ranking || !Array.isArray(ranking.orders))return false;
+          const {order_count:count,largest_count:ties,net_vnd:total,orders}=ranking;
+          if(![count,ties,total].every(Number.isSafeInteger) || count<0 || count>page.entry_count ||
+            orders.length!==Math.min(count,3) || ties>count || total>item.net_vnd ||
+            (count?ties<1 || total>=0:ties!==0 || total!==0))return false;
+          const ids=new Set(), receipts=new Set();
+          let slots=page.entry_count-seen.size, late=page.late_count-page.lateSeen, sum=0, pendingNet=0;
+          for(const [index,row] of orders.entries()){
+            if(!ref(row?.rfq_id) || ids.has(row.rfq_id) || receipts.has(row.receipt_id) ||
+              !ref(row.receipt_id) || !/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(row.receipt_id) ||
+              typeof row.sale_month!=='string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(row.sale_month) || row.sale_month>=item.month ||
+              ![row.net_vnd,row.entry_count,row.late_count].every(Number.isSafeInteger) || row.net_vnd>=0 ||
+              row.entry_count<1 || row.entry_count>page.entry_count || row.late_count<0 || row.late_count>row.entry_count ||
+              (index && byReduction(orders[index-1],row)>=0) || (index<ties)!==(row.net_vnd===orders[0].net_vnd))return false;
+            ids.add(row.rfq_id);receipts.add(row.receipt_id);sum+=row.net_vnd;
+            const known=grouped.get(row.rfq_id) || [];
+            if(known.length?known[0].receipt_id!==row.receipt_id || known.some(r=>r.sale_month!==row.sale_month):
+              seen.has(row.receipt_id))return false;
+            const pending=row.entry_count-known.length, delayed=row.late_count-known.filter(r=>r.late).length;
+            const difference=row.net_vnd-known.reduce((n,r)=>n+r.amount_vnd,0);
+            if(delayed<0 || delayed>pending || (pending===0 && difference) || (pending===1 && !difference) ||
+              (pending && known.at(-1)?.kind==='cancellation'))return false;
+            slots-=pending;late-=delayed;pendingNet+=difference;
+          }
+          if(late<0 || late>slots)return false;
+          const unlisted=[...grouped].filter(([id,rows])=>!ids.has(id) && rows[0].sale_month<item.month);
+          if(count>orders.length+unlisted.length+slots)return false;
+          const extra=count-orders.length, tied=Math.max(0,ties-orders.length);
+          if(extra){
+            const rest=total-sum-tied*orders[0].net_vnd;
+            const floor=orders.at(-1).net_vnd+(ties>=orders.length?1:0);
+            if(rest>-(extra-tied) || rest<(extra-tied)*floor)return false;
+          }else if(sum!==total)return false;
+          if(slots)return true;
+
+          // All remaining receipts belong to ranked orders. Unlisted order totals are already final.
+          if(page.balance+pendingNet!==item.variance_vnd)return false;
+          const negative=[...orders];
+          for(const [rfq_id,rows] of unlisted){
+            const net_vnd=rows.reduce((n,r)=>n+r.amount_vnd,0);
+            if(net_vnd<0)negative.push({rfq_id,net_vnd});
+          }
+          negative.sort(byReduction);
+          return negative.length===count && negative.reduce((n,r)=>n+r.net_vnd,0)===total &&
+            negative.filter(r=>r.net_vnd===negative[0].net_vnd).length===ties &&
+            orders.every((r,i)=>byReduction(r,negative[i])===0);
+        }
+
+        function showReductions(){
+          const {orders,order_count:count,largest_count:ties}=ranking;
+          if(!count)return;
+          const list=node(reductions,'details');list.className='trace-reductions';
+          const label=node(list,'summary');
+          node(label,'strong','Giảm ròng lớn nhất'+(ties>1?' · '+ties+' đơn đồng mức':''));
+          node(label,'bdi',signed(orders[0].net_vnd));
+          if(count>1)node(list,'small','Tổng '+count+' đơn · '+signed(ranking.net_vnd)+
+            (count>orders.length?' · Hiện '+orders.length+'/'+count:''));
+          const short=id=>id.length>20?id.slice(0,8)+'…'+id.slice(-6):id;
+          for(const row of orders){
+            const line=node(list,'div');line.className='reduction-row';
+            const button=node(line,'button');button.className='reduction-trigger';button.type='button';
+            button.dataset.rfqId=row.rfq_id;
+            button.setAttribute('aria-expanded','false');
+            const amount=signed(row.net_vnd);
+            button.setAttribute('aria-label','Đối chiếu đơn '+row.rfq_id+' · '+amount);
+            const id=row.rfq_id;
+            const unique=orders.every(other=>other===row || short(other.rfq_id)!==short(id));
+            node(button,'span','Đơn '+(unique?short(id):id)).title=id;
+            node(button,'bdi',amount);
+            if(orders.length>1){
+              // Relative to the largest decline, not the campaign net (which may be zero).
+              const bar=document.createElementNS('http://www.w3.org/2000/svg','svg');
+              bar.setAttribute('aria-hidden','true');
+              const fill=document.createElementNS(bar.namespaceURI,'rect');
+              fill.setAttribute('width',row.net_vnd/orders[0].net_vnd*100+'%');
+              fill.setAttribute('height','100%');
+              bar.append(fill);button.append(bar);
+            }
+            button.onclick=()=>orderView?.trigger===button?closeOrder(true):readOrder(list,button,row);
+          }
+          list.ontoggle=()=>{if(!list.open && orderView && list.contains(orderView.trigger))closeOrder();};
+        }
 
         // The order can start before the visible forecast window. Only months with receipts are returned.
         function verifiedOrder(result,entry){
@@ -717,8 +803,14 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(!selectedMonth || !Number.isSafeInteger(count) || result.entry_count!==count ||
             result.late_count!==late || result.net_vnd!==balance)return false;
           // Check the selected month against all visible receipts, allowing a partially loaded journal.
-          const rows=posted.filter(r=>r.rfq_id===entry.rfq_id);
-          const remaining=last.entry_count-posted.length, pendingLate=last.late_count-last.lateSeen;
+          const ranked=ranking.orders.find(row=>row.rfq_id===entry.rfq_id);
+          if(ranked){
+            if(selectedMonth.net_vnd!==ranked.net_vnd || selectedMonth.entry_count!==ranked.entry_count ||
+              selectedMonth.late_count!==ranked.late_count)return false;
+          }else if(selectedMonth.net_vnd<0 && (ranking.order_count===ranking.orders.length ||
+            byReduction({rfq_id:entry.rfq_id,net_vnd:selectedMonth.net_vnd},ranking.orders.at(-1))<0))return false;
+          const rows=grouped.get(entry.rfq_id) || [];
+          const remaining=last.entry_count-seen.size, pendingLate=last.late_count-last.lateSeen;
           const missing=selectedMonth.entry_count-rows.length;
           const missingLate=selectedMonth.late_count-rows.filter(r=>r.late).length;
           if(missingLate<0 || missingLate>pendingLate || missingLate>missing ||
@@ -757,7 +849,8 @@ function createCampaignRoleDesk(api,mayLeave) {
 
         async function readOrder(detail,button,entry){
           closeOrder();
-          const view=node(detail,'section');view.className='order-trace';view.id='forecast-order';
+          const view=document.createElement('section');view.className='order-trace';view.id='forecast-order';
+          button.after(view);
           button.setAttribute('aria-controls',view.id);button.setAttribute('aria-expanded','true');
           const request=new AbortController(), timer=setTimeout(()=>request.abort(),15000);
           orderView={trigger:button,view,request,entry};
@@ -772,7 +865,9 @@ function createCampaignRoleDesk(api,mayLeave) {
             if(!verifiedOrder(result,entry))return stale();
             const focus=document.activeElement===state;
             orderView.result=result;
-            state.remove();showOrder(view,result,focus);
+            state.remove();
+            if(button.classList.contains('reduction-trigger'))node(view,'small','Đơn '+entry.rfq_id);
+            showOrder(view,result,focus);
           }catch(error){
             if(!live())return;
             if([401,403,404].includes(error.status))return denied();
@@ -802,7 +897,6 @@ function createCampaignRoleDesk(api,mayLeave) {
             node(detail,'small','Đơn tháng '+forecastMonth(entry.sale_month)+' · '+entry.rfq_id);
             const receipt=node(detail,'small','Chứng từ '+entry.receipt_id);
             receipt.id='trace-receipt-'+entry.receipt_id;
-            posted.push(entry);
             const button=node(detail,'button','Đối chiếu đơn');button.type='button';button.className='order-trigger secondary';
             button.setAttribute('aria-expanded','false');
             button.setAttribute('aria-describedby',receipt.id);
@@ -815,9 +909,9 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
 
         function stale(){
-          const restore=entries.contains(document.activeElement);
+          const restore=entries.contains(document.activeElement) || reductions.contains(document.activeElement);
           traceRequest?.abort();traceRequest=null;closeOrder();
-          figures.replaceChildren();entries.replaceChildren();next.hidden=true;
+          figures.replaceChildren();reductions.replaceChildren();entries.replaceChildren();next.hidden=true;
           panel.dataset.state='error';
           status.textContent='Không thể đối chiếu bút toán. Chọn “Xem báo cáo” để cập nhật.';
           if(restore)status.focus();
@@ -831,11 +925,18 @@ function createCampaignRoleDesk(api,mayLeave) {
           // Keep focus in the panel without pulling it back if the user moves while waiting.
           if(fromButton)status.focus({preventScroll:true});
           try{
-            const cursor=last?'&offset='+last.next_offset+'&snapshot='+last.snapshot:'';
+            const cursor=last?'&offset='+last.next_offset+'&snapshot='+last.snapshot:'&reductions=true';
             const page=await api(path+'/forecast/trace?month='+item.month+cursor,'GET',null,false,request.signal);
             if(!live())return;
             const checked=tracePage(page,item,last,seen);
-            if(!checked)return stale();
+            if(!checked || (last && page.reductions!==undefined))return stale();
+            if(!last)ranking=page.reductions;
+            for(const row of page.entries){
+              if(!grouped.has(row.rfq_id))grouped.set(row.rfq_id,[]);
+              grouped.get(row.rfq_id).push(row);
+            }
+            if(!verifiedReductions(checked))return stale();
+            if(!last)showReductions();
             panel.dataset.state='ready';append(page);last=checked;
             if(orderView?.result && !verifiedOrder(orderView.result,orderView.entry))return stale();
           }catch(error){

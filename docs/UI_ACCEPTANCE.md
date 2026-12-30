@@ -74,3 +74,9 @@ Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_
 - Chọn số trên thẻ chủ doanh nghiệp bằng chuột, Enter và Space. Nghe được cả cảnh báo thiếu dữ liệu. Khi tải lại không giữ số cũ.
 - Mở đơn có 11 khoản hoàn trong một kỳ, kiểm tổng trước và sau **Xem thêm**, tháng tạm tính và ảnh sáng tối tại 320, 390, 820, 1440 px. Thử mất mạng, đổi chứng từ, sai tổng, đóng khi đang đợi, Esc và tiêu điểm.
 - Bằng chứng lab ngoài Git ở AD-13/MS182, `web/order/metrics.json` và `screens/owner`. Chưa có đánh giá của người dùng thật.
+
+## MS183 · Kiểm thứ hạng và ngữ cảnh
+
+- Kiểm đồng hạng, đơn ở trang sau, tải thêm, chọn bằng bàn phím hoặc chạm, đổi dữ liệu giữa hai lượt mở và bảng trống khi không có số âm.
+- Trên màn hình chủ kiểm nhóm cùng chiến dịch và hai chiến dịch trùng tên, nút thanh toán, thứ tự focus, đổi phạm vi và cảnh báo.
+- Bằng chứng lab ở AD-13/MS183, `web/reductions/metrics.json` và `screens/owner`, gồm màn hình 320, 390, 820, 1440 px sáng và tối. Còn kiểm trên thiết bị thật và nghiệm thu người dùng.

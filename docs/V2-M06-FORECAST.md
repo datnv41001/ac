@@ -140,3 +140,32 @@ Máy chủ đọc sổ một lần, xác minh dấu của **tháng đã chọn**
 Không đổi schema. Lùi về MS181 với giao diện cùng phiên bản, giữ sổ và xét duyệt. Đọc lại sổ chiến dịch mỗi lần mở vẫn có chi phí. Chưa đo tải lớn.
 
 [Kiểm tra phạm vi](../tests/test_order_trace.py) · [Kiểm tra số](../tests/test_order_math.py) · [Chromium](../tests/browser_trace.py). Tham khảo [Shopify Sales reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) để tách kỳ phát sinh khoản giảm và doanh thu khỏi dòng tiền.
+
+## Đơn làm giảm doanh thu nhiều nhất trong tháng
+
+Chủ workspace hoặc quản trị viên vào **Chiến dịch → Đối soát doanh thu theo tháng → Xem báo cáo → Lịch sử dự báo**. Chọn chênh lệch của một tháng đã kết thúc có dự báo được duyệt và có bút toán. Khi có đơn giảm ròng, mở **Giảm ròng lớn nhất** rồi chọn đơn để kiểm tra các kỳ. Esc quay về đơn đã chọn.
+
+Máy chủ cộng tất cả bút toán có dấu của từng đơn trong tháng theo giờ Việt Nam. Chỉ đơn có tổng âm mới được xếp hạng. Tổng âm nhất đứng đầu. Các đơn bằng nhau xếp theo mã đơn ASCII tăng dần. Tóm tắt cho biết số đơn cùng giảm mạnh nhất kể cả khi vượt ba dòng hiển thị.
+
+| Ví dụ mô phỏng | Biến động của đơn trong tháng | Ròng (đồng) | Kết quả |
+|---|---|---:|---|
+| alpha | Hoàn 100.000 rồi hủy phần còn lại 500.000 | −600.000 | Đồng mức lớn nhất |
+| zeta | Tăng giá 100.000 rồi hoàn 700.000 | −600.000 | Đồng mức lớn nhất |
+| older | Hoàn 40.000 năm lần | −200.000 | Hiện thứ ba |
+| tiny | Hoàn 10.001 | −10.001 | Tính vào tổng |
+| today | Bán 3.000.000 rồi hoàn 1.300.000 | +1.700.000 | Không xếp hạng |
+| zero | Bán 30.000 rồi hủy hết | 0 | Không xếp hạng |
+
+Tổng của bốn đơn âm là −1.410.001 đồng. Cả chiến dịch vẫn có số ròng dương 289.999 đồng. Chênh lệch so với dự báo một triệu đồng là −710.001 đồng. Ba số trả lời ba câu hỏi riêng. Không suy ra lý do kinh doanh hay quy trách nhiệm từ mức giảm.
+
+### API xếp hạng
+
+Thêm `reductions=true` vào `GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/forecast/trace?month=YYYY-MM`. Nếu bỏ tham số hoặc đặt `false`, kết quả giữ nguyên hợp đồng MS182. Khi bật, đối tượng `reductions` gồm
+
+- `order_count` và `net_vnd` tính trên **mọi** đơn có ròng âm trong tháng. `largest_count` đếm các đơn bằng mức âm nhất.
+- `orders` có tối đa ba dòng. Mỗi dòng gồm `rfq_id`, `sale_month`, `net_vnd`, `entry_count`, `late_count` và `receipt_id` của bút toán đầu tiên trong tháng của đơn. Chứng từ đó có thể là điều chỉnh tăng hoặc nằm ngoài trang đang mở. Dùng nó cùng tháng và `snapshot` để mở đối chiếu đơn.
+- Khi không có đơn giảm, ba số bằng 0 và danh sách rỗng. Giao diện ẩn mục này, kể cả khi hụt dự báo.
+
+Tính từ cùng lượt đọc của bảng bút toán. Không tăng số lần gọi API khi mở tháng. Phân trang không giới hạn phạm vi xếp hạng. Thay đổi dữ liệu tháng khiến dấu cũ bị từ chối 409. Không đổi quyền, không ghi giao dịch và không lưu cache. Vẫn đọc toàn bộ sổ chiến dịch, dùng thêm bộ nhớ theo số đơn trong tháng. Lùi về MS182 cùng giao diện tương ứng, giữ nguyên dữ liệu.
+
+[API và phân quyền](../tests/test_order_reductions.py) · [Tính toán](../tests/test_reduction_math.py) · [Giao diện](../tests/browser_trace.py). Tham khảo [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) về thời điểm ghi giảm và [Microsoft Learn](https://learn.microsoft.com/en-us/dax/topn-function-dax) về đồng hạng. Quy tắc giới hạn ba dòng và đếm riêng là quyết định của AMC.

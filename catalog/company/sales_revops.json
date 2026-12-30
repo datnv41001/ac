@@ -238,9 +238,12 @@
         "tests/test_forecast_trace.py::test_trace_rejects_stale_pages_even_if_late_entries_offset",
         "tests/test_order_trace.py::test_order_trace_requires_finance_and_campaign_scope",
         "tests/test_order_trace.py::test_order_trace_rolls_signed_movements_across_vietnam_months",
-        "tests/test_order_trace.py::test_order_trace_rejects_wrong_month_and_stale_anchor_even_at_equal_net"
+        "tests/test_order_trace.py::test_order_trace_rejects_wrong_month_and_stale_anchor_even_at_equal_net",
+        "tests/test_order_reductions.py::test_order_reductions_require_finance_scope_and_closed_approved_month",
+        "tests/test_order_reductions.py::test_order_reductions_rank_whole_month_net_with_ties_and_cancellation",
+        "tests/test_order_reductions.py::test_order_reductions_reject_stale_snapshot_and_keep_empty_results"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán và số ròng từng đơn qua các kỳ. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán và số ròng từng đơn qua các kỳ. Xếp ba đơn giảm mạnh nhất mỗi tháng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [

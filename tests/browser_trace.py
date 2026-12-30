@@ -130,6 +130,93 @@ def refuse_invalid_order(page, panel, trigger, many, lines, order_path, data, ch
         panel.get_by_role("button", name="Đóng").tap()
 
 
+def inspect_ranking(page, browser, panel, section, toggle, trigger, lines, first_id, order_path, out, add_refund):
+    out.mkdir(exist_ok=True)
+    leaders = panel.locator(".trace-reductions")
+    summary = leaders.locator(":scope > summary")
+    buttons = leaders.locator(".reduction-trigger")
+    unseen = leaders.locator(f'.reduction-trigger[data-rfq-id="{first_id}"]')
+
+    def open_rank():
+        toggle.press("Enter")
+        expect(section).to_have_attribute("data-state", "ready")
+        trigger.press("Enter")
+        expect(panel).to_have_attribute("data-state", "ready")
+        expect(lines).to_have_count(10)
+        expect(buttons).to_have_count(2)
+        expect(buttons.first).to_be_hidden()
+        expect(summary.locator("bdi")).to_be_visible()
+        summary.press("Space")
+        expect(summary.locator("bdi")).to_be_hidden()
+        expect(unseen).to_be_visible()
+
+    open_rank()
+    expect(summary).to_contain_text("2 đơn đồng mức")
+    expect(buttons.locator("bdi")).to_have_text(["-110.000 VND", "-110.000 VND"])
+    expect(leaders).to_contain_text("-220.000 VND")
+    expect(panel.locator("ol")).not_to_contain_text(first_id)
+    # Reopening an order from an outdated ranking must clear both it and the receipts.
+    add_refund(9, 210_000)
+    unseen.press("Enter")
+    expect(panel).to_have_attribute("data-state", "error")
+    expect(leaders).to_have_count(0)
+    expect(lines).to_have_count(0)
+    expect(panel.get_by_role("status")).to_be_focused()
+    toggle.press("Enter")
+    expect(section).to_have_attribute("data-state", "idle")
+    started = monotonic()
+    open_rank()
+    elapsed = round((monotonic() - started) * 1000)
+    expect(buttons.first).to_have_attribute("data-rfq-id", first_id)
+    expect(summary.locator("bdi")).to_have_text("-320.000 VND")
+    # Capture the resting state after checking the keyboard interaction.
+    expect(summary).to_be_focused()
+    summary.blur()
+    expect(buttons.locator("bdi")).to_have_text(["-320.000 VND", "-110.000 VND"])
+    expect(leaders).to_contain_text("Tổng 2 đơn · -430.000 VND")
+    bars = buttons.locator("svg[aria-hidden=true] rect")
+    expect(bars).to_have_count(2)
+    assert [bar.get_attribute("width") for bar in bars.all()] == ["100%", "34.375%"]
+    views = []
+    for width, height in ((1440, 900), (820, 1180), (390, 844), (320, 740)):
+        page.set_viewport_size({"width": width, "height": height})
+        for theme in ("light", "dark"):
+            label = f"reductions-{width}-{theme}"
+            page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+            expect(page.locator("html")).to_have_attribute("data-theme", theme)
+            leaders.evaluate("e => e.scrollIntoView({block:'center'})")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            for region in (section, panel, leaders):
+                assert region.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            assert all(el.bounding_box()["height"] >= 44 for el in [summary, *buttons.all()])
+            audit = contrast(page, TARGET + " .trace-reductions", label)
+            assert not audit["failed"] and not audit["unresolved"], audit
+            assert not no_motion(page)
+            views.append(dict(width=width, height=height, theme=theme, checked=audit["checked"],
+                              minimum_ratio=audit["minimum_ratio"]))
+            assert all(bar.bounding_box()["height"] == 4 for bar in bars.all())
+            leaders.screenshot(path=out / (label + ".png"), animations="disabled")
+
+    with page.expect_response(lambda r: order_path in r.url) as opened:
+        unseen.tap()
+    assert opened.value.ok and opened.value.json()["rfq_id"] == first_id
+    order = leaders.locator(".order-trace")
+    expect(order.locator("h5")).to_be_focused()
+    expect(order).to_contain_text("1.580.000 VND")
+    expect(order).to_contain_text("2 ghi muộn")
+    panel.get_by_role("button", name="Xem thêm").tap()
+    expect(lines).to_have_count(13)
+    expect(order).to_have_attribute("data-state", "ready")
+    expect(lines.last.locator("summary")).to_contain_text("-430.000 VND")
+    order.locator("h5").press("Escape")
+    expect(unseen).to_be_focused()
+    expect(order).to_have_count(0)
+    (out / "metrics.json").write_text(json.dumps({
+        "browser": browser.version, "synthetic": True, "database": "SQLite",
+        "views": views, "timings": {"load_ms": elapsed},
+    }, indent=2), encoding="utf8")
+
+
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
 def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workforce, monkeypatch, tmp_path):
     out = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "trace"
@@ -164,6 +251,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
             for i in range(11):
                 settle(api, owner, base, plan, second, "refund", 7 + i, amount_vnd=10_000,
                        reason="Điều chỉnh đơn.", occurred_at=at)
+            month_at = at
             current, at = advance(100_000)
             settle(api, owner, base, plan, second, "refund", 18, amount_vnd=10_000,
                    reason="Hoàn thêm.", occurred_at=at)
@@ -202,7 +290,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 assert not requests
 
                 started = monotonic()
-                with page.expect_response(lambda r: r.url.endswith(trace + selected)) as opened:
+                with page.expect_response(lambda r: r.url.endswith(trace + selected + "&reductions=true")) as opened:
                     trigger(selected).press("Enter")
                 expect(panel).to_have_attribute("data-state", "ready")
                 loaded_ms = round((monotonic() - started) * 1000)
@@ -212,6 +300,8 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(panel.locator("h4")).to_be_focused()
                 expect(panel.locator("dd")).to_have_text(["2.000.000 VND", "1.900.000 VND", "-100.000 VND"])
                 expect(lines).to_have_count(2)
+                expect(panel.locator(".trace-reductions > summary")).to_contain_text("-250.000 VND")
+                expect(panel.locator(".reduction-trigger")).to_be_hidden()
                 expect(lines.locator("bdi")).to_have_text(["+2.150.000 VND", "-250.000 VND"])
                 expect(lines.first).to_contain_text("Lệch lũy kế +150.000 VND")
                 expect(lines.last).to_contain_text("Lệch lũy kế -100.000 VND")
@@ -249,6 +339,19 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(panel).to_have_count(0)
                 expect(trigger(selected)).to_be_focused()
                 expect(trigger(selected)).to_have_attribute("aria-expanded", "false")
+                # A different RFQ cannot be assigned all the money when only one unseen slot remains.
+                def impossible_rank(route):
+                    response = route.fetch()
+                    body = response.json()
+                    leader, = body["reductions"]["orders"]
+                    leader.update(entry_count=1, rfq_id="other", receipt_id="00000000-1111-4444-aaaa-000000000001")
+                    route.fulfill(response=response, json=body)
+
+                page.route("**" + trace + many + "&reductions=true", impossible_rank, times=1)
+                trigger(many).press("Enter")
+                expect(panel).to_have_attribute("data-state", "error")
+                expect(panel.locator(".trace-reductions")).to_have_count(0)
+                panel.get_by_role("button", name="Đóng").press("Enter")
                 trigger(many).tap()
                 expect(lines).to_have_count(10)
                 order, more, check = inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines)
@@ -280,10 +383,15 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 panel.get_by_role("button", name="Đóng").tap()
                 page.set_viewport_size({"width": 1440, "height": 900})
                 a, b = payload["entries"]
-                for changed in ({"campaign_id": "wrong"}, {"month": first_month}, {"variance_vnd": 0},
+                ranking = payload["reductions"]
+                leader, = ranking["orders"]
+                for changed in ({"reductions": None}, {"reductions": dict(ranking, largest_count=0)},
+                                {"reductions": dict(ranking, orders=[dict(leader, receipt_id=a["receipt_id"])])},
+                                {"reductions": dict(ranking, net_vnd=-10, orders=[dict(leader, net_vnd=-10)])},
+                                {"campaign_id": "wrong"}, {"month": first_month}, {"variance_vnd": 0},
                                 {"entries": [a, dict(b, running_variance_vnd=0)]},
                                 {"entries": [a, dict(b, receipt_id=a["receipt_id"])]}):
-                    page.route("**" + trace + selected,
+                    page.route("**" + trace + selected + "&reductions=true",
                                lambda route: route.fulfill(json=dict(payload, **changed)), times=1)
                     trigger(selected).press("Enter")
                     expect(panel).to_have_attribute("data-state", "error")
@@ -298,10 +406,11 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 panel.get_by_role("button", name="Thử lại").press("Enter")
                 expect(lines).to_have_count(1)
                 expect(lines.first).to_contain_text("Lệch lũy kế 0 VND")
+                expect(panel.locator(".trace-reductions")).to_have_count(0)
                 expect(lines.first.locator("summary")).to_be_focused()
                 held = []
-                page.route("**" + trace + selected, lambda route: held.append(route), times=1)
-                with page.expect_request(lambda req: req.url.endswith(trace + selected)):
+                page.route("**" + trace + selected + "&reductions=true", lambda route: held.append(route), times=1)
+                with page.expect_request(lambda req: req.url.endswith(trace + selected + "&reductions=true")):
                     trigger(selected).press("Enter")
                 expect(panel).to_have_attribute("data-state", "loading")
                 late = held[0].fetch()
@@ -310,6 +419,14 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 held[0].fulfill(response=late)
                 expect(section).to_have_attribute("data-state", "idle")
                 expect(panel).to_have_count(0)
+                # A late refund ties the 11 refunds of another order, outside page one.
+                def add_refund(revision, amount):
+                    settle(api, owner, base, plan, first, "refund", revision, amount_vnd=amount,
+                           reason="Đối chiếu kỳ trước.", occurred_at=month_at)
+
+                add_refund(8, 110_000)
+                inspect_ranking(page, browser, panel, section, toggle, trigger(many), lines,
+                                first["entity_id"], order_path, out.parent / "reductions", add_refund)
                 assert len(requests) >= 10 and all(r.method == "GET" for r in requests)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({

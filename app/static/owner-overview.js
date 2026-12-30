@@ -41,13 +41,42 @@ function createOwnerOverview(api) {
   }
 
   // The full row navigates to the source. Approval still happens on the destination screen.
-  function action(row,item,text,status) {
+  function action(row,item,text,status,grouped) {
     const a=link(row,item.source);
     const purpose=status==='Chờ bạn'?'Mở để quyết':'Mở để xem';
     a.setAttribute('aria-label',[status,text,item.campaign,purpose].filter(Boolean).join(' · '));
     if(status)node(a,'b',status);
     node(a,'span',text);
-    if(item.campaign)node(a,'small',item.campaign);
+    if(item.campaign && !grouped)node(a,'small',item.campaign);
+  }
+
+  // Never reorder actions or join names across campaigns. Each link still announces its own scope.
+  function actionList(parent,items,decision) {
+    const labels=decision?decisions:risks;
+    let list;
+    for(let i=0;i<items.length;){
+      const first=items[i], {campaign,brand}=first.source;
+      let end=i+1;
+      while(campaign && brand && first.campaign && end<items.length &&
+        items[end].source.campaign===campaign && items[end].source.brand===brand &&
+        items[end].campaign===first.campaign)end++;
+      const grouped=end>i+1;
+      if(grouped){
+        const group=node(parent,'div',null,'owner-group');
+        node(group,'h4',first.campaign);
+        list=node(group,'ul',null,'owner-list');
+      }else if(!list)list=node(parent,'ul',null,'owner-list');
+      for(;i<end;i++){
+        const item=items[i], row=node(list,'li');
+        let status;
+        if(decision){
+          row.dataset.yours=String(item.yours);
+          status=item.yours?'Chờ bạn':item.kind==='external_action'?'Chỉ xem':'Chờ người khác';
+        }
+        action(row,item,labels[item.kind]?.(item)||item.kind,status,grouped);
+      }
+      if(grouped)list=null;
+    }
   }
 
   function build() {
@@ -160,27 +189,19 @@ function createOwnerOverview(api) {
     if(total)waitingCount.textContent=count(yours)+' chờ bạn';
     if(data.risks.length)riskCount.textContent=count(data.risks.length)+' cảnh báo';
     if(!total)node(view.decisions,'p','Không có việc nào chờ quyết định.');
-    const waiting=node(view.decisions,'ul',null,'owner-list');
-    let other;
-    if(items.some(d=>!d.yours)){
+    actionList(view.decisions,items.filter(d=>d.yours),true);
+    const other=items.filter(d=>!d.yours);
+    if(other.length){
       const more=node(view.decisions,'details',null,'owner-other');
-      node(more,'summary','Chờ người khác hoặc bị chặn · '+count(items.filter(d=>!d.yours).length));
-      other=node(more,'ul',null,'owner-list');
-    }
-    for(const d of items) {
-      const row=node(d.yours?waiting:other,'li'), text=decisions[d.kind]?.(d)||d.kind;row.dataset.yours=String(d.yours);
-      action(row,d,text,d.yours?'Chờ bạn':d.kind==='external_action'?'Chỉ xem':'Chờ người khác');
+      node(more,'summary','Chờ người khác hoặc bị chặn · '+count(other.length));
+      actionList(more,other,true);
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
     node(scope,'p','Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá. Xem riêng trong từng khách hàng hoặc chiến dịch.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
-    const found=node(view.risks,'ul',null,'owner-list');
-    for(const r of data.risks) {
-      const row=node(found,'li'), text=risks[r.kind]?.(r)||r.kind;
-      action(row,r,text);
-    }
+    actionList(view.risks,data.risks,false);
   }
 
   async function load() {

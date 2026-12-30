@@ -20,7 +20,7 @@ MEASURE = """() => {const shown=e=>e.getClientRects().length>0, root=document.qu
   const ratio=e=>{const a=light(getComputedStyle(e).color),b=light(bg(e));return (Math.max(a,b)+.05)/(Math.min(a,b)+.05);};
   return {wide:document.documentElement.scrollWidth-document.documentElement.clientWidth,
     low:[...root.querySelectorAll('a,button,select,summary')].filter(shown).filter(e=>e.getBoundingClientRect().height<43.5).map(e=>e.textContent),
-    pale:[...root.querySelectorAll('h2,h3,p,small,strong,span,b,a,li,summary')].filter(e=>shown(e)&&e.textContent.trim()).filter(e=>ratio(e)<4.5).map(e=>e.textContent)};}"""
+    pale:[...root.querySelectorAll('h2,h3,h4,p,small,strong,span,b,a,li,summary')].filter(e=>shown(e)&&e.textContent.trim()).filter(e=>ratio(e)<4.5).map(e=>e.textContent)};}"""
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
@@ -78,6 +78,23 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(page.locator("#owner-risks")).to_contain_text("Sắp hết trần chi: đã dùng 85% của 10.000 đ")
             expect(page.locator("#owner-risks")).to_contain_text("lâu nhất 2 ngày")
             expect(page.locator("#owner-decisions")).to_contain_text("chưa gồm việc duyệt hồ sơ doanh nghiệp")  # what the list leaves out is said
+            # Consecutive tasks share a visible campaign heading. Billing stays outside that group.
+            campaign = next(c["name"] for c in walk.get("/campaigns") if c["id"] == walk.cid)
+            for target, size in (("#owner-decisions", 2), ("#owner-risks", 3)):
+                group = page.locator(target + " > .owner-group")
+                expect(group.locator("h4")).to_have_text(campaign)
+                expect(group.locator("small")).to_have_count(0)
+                links = group.get_by_role("link")
+                expect(links).to_have_count(size)
+                for dest in links.all():
+                    assert campaign in dest.get_attribute("aria-label")
+                    assert walk.cid in dest.get_attribute("href")
+                links.first.focus()
+                page.keyboard.press("Tab")
+                expect(links.nth(1)).to_be_focused()
+                billing = page.locator(target + ' > .owner-list a[href="#/billing"]')
+                expect(billing).to_have_count(1)
+                assert campaign not in billing.get_attribute("aria-label")
             # Each destination has one keyboard stop and one full-row hit area.
             for row in page.locator(".owner-list li:visible").all():
                 dest = row.get_by_role("link")
@@ -94,6 +111,10 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(action).to_be_hidden()
             page.locator("#owner-decisions .owner-other summary").press("Enter")
             expect(action).to_be_visible()
+            grouped = page.locator("#owner-decisions .owner-other .owner-group a")
+            for link in grouped.all():
+                assert campaign in link.get_attribute("aria-label")
+                assert link.bounding_box()["height"] >= 44
             expect(action).to_contain_text("Chờ người khác")  # the owner scheduled it
 
             # A name with markup stays text; each campaign without a record says so.
@@ -133,6 +154,7 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
             expect(page.locator(".owner-shared")).to_have_count(0)
             expect(missing).to_have_count(0)
+            expect(page.locator(".owner-group")).to_have_count(0)
             held.pop().continue_()
             for name in ("money", "work", "customers", "revenue"):
                 expect(tile(page, name).locator("strong")).to_have_text("Chưa có số liệu")
@@ -146,6 +168,8 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             page.get_by_label("Xem số của", exact=True).select_option(label=other)
             expect(tile(page, "money").locator("strong")).to_have_text("Chưa có số liệu")
             expect(page.locator("#owner-decisions")).not_to_contain_text("«display»")
+            expect(page.locator(".owner-group")).to_have_count(0)
+            expect(page.locator(".owner-now")).not_to_contain_text(campaign)
 
             # Four equal counts may refer to different campaigns. Show separate gaps in that case.
             def different_coverage(route):
@@ -155,6 +179,9 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                 paid = next(c for c in rows if c["spent_vnd"] is not None)
                 other_row = next(c for c in rows if c["spent_vnd"] is None)
                 other_row["spent_vnd"], paid["spent_vnd"] = paid["spent_vnd"], None
+                # Equal display names must never merge different campaigns or reorder the first and last.
+                risk = data["risks"][1]
+                risk["source"] = dict(risk["source"], campaign=other_row["id"])
                 route.fulfill(response=response, json=data)
 
             page.route("**/owner-overview*", different_coverage)
@@ -162,6 +189,10 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
             expect(page.locator(".owner-shared")).to_have_count(0)
             expect(page.locator(".owner-brief .owner-gap:visible")).to_have_count(4)
+            expect(page.locator("#owner-risks .owner-group")).to_have_count(0)
+            expect(page.locator("#owner-risks .owner-list small")).to_have_text([campaign] * 3)
+            names = page.locator("#owner-risks .owner-list a")
+            assert [walk.cid in names.nth(i).get_attribute("href") for i in range(3)] == [True, False, True]
             # A cap is valuable even without a month's spend.
             money = tile(page, "money")
             money.locator(":scope > details > summary").click()
@@ -222,6 +253,10 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                 for theme in ("light", "dark"):
                     view = enter(walk.owner, "#/owner", width, theme)
                     expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
+                    headings = view.locator(".owner-group h4:visible")
+                    expect(headings).to_have_text([campaign, campaign])
+                    expect(view.locator(".owner-now a:visible")).to_have_count(7)
+                    assert view.evaluate(MEASURE) == {"wide": 0, "low": [], "pale": []}
                     if folder := os.getenv("OWNER_SHOTS"):
                         view.screenshot(path=f"{folder}/dashboard-{width}-{theme}.png", full_page=True)
                     # The amount is the disclosure. All four figures keep their notes in the closed view.
