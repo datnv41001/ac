@@ -99,7 +99,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     el('scope-trigger').hidden=true; el('refresh').hidden=true; el('scope-label').textContent='Không gian làm việc';
     el('toolbar-brand').replaceChildren(); el('toolbar-brand-choice').hidden=true;
     document.querySelectorAll('.screen-off').forEach(p=>p.classList.remove('screen-off'));
-    document.title='AMC | AI Marketing Company';
+    document.title='AMC | AI Marketing & Sales Company';
     el('workspace-location').hidden=true;
     el('workspace-location').textContent='';
     for(const link of document.querySelectorAll('a[data-route]')){

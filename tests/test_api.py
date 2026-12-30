@@ -178,4 +178,4 @@ def test_role_and_workflow_spec_catalogs_are_not_claimed_implemented(client):
     r = client.get("/api/catalog/roles", headers=headers(owner))
     assert r.status_code == 200 and len(r.json()) == 37
     page = client.get("/")
-    assert page.status_code == 200 and "AI Marketing Company" in page.text
+    assert page.status_code == 200 and "<title>AMC | AI Marketing &amp; Sales Company</title>" in page.text

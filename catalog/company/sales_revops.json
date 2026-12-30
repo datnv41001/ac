@@ -213,7 +213,8 @@
         "app/campaign_role_desk.py",
         "app/campaign_operations_crm.py",
         "app/revops.py",
-        "app/revops_costs.py"
+        "app/revops_costs.py",
+        "app/revops_forecast.py"
       ],
       "tests": [
         "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
@@ -223,9 +224,12 @@
         "tests/test_revops_reconciliation.py::test_media_costs_and_money_movements_reconcile_without_hiding_zero_net_gaps",
         "tests/test_revops_service_costs.py::test_service_costs_sqlite",
         "tests/test_revops_service_costs.py::test_service_costs_postgres",
-        "tests/test_revops_service_costs.py::test_late_approval_stays_in_the_first_resolution_month"
+        "tests/test_revops_service_costs.py::test_late_approval_stays_in_the_first_resolution_month",
+        "tests/test_revops_forecast.py::test_forecast_revision_scope_and_independent_approval",
+        "tests/test_revops_forecast.py::test_forecast_closes_at_vietnam_midnight_even_for_pending_reviews",
+        "tests/test_revops_forecast.py::test_forecast_variance_uses_refund_month_and_keeps_naive_benchmark"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ theo đơn từ chứng từ duyệt độc lập. Còn dự báo được duyệt và đối soát bên ngoài."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ theo đơn và so doanh thu ròng với dự báo duyệt độc lập trước đầu tháng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [
@@ -291,7 +295,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Đối soát nguồn doanh thu và lý do phản hồi cho Marketing.",
-      "gap": "Đã thử nhóm nguyên nhân và liên kết thiếu trong lab. Còn dữ liệu được cấp phép và đối chứng dự báo."
+      "gap": "Đã thử nhóm nguyên nhân, liên kết thiếu và đối chiếu dự báo trong lab. Còn kiểm chứng dự báo với dữ liệu thực được cấp phép."
     }
   ],
   "workflows": [
@@ -447,7 +451,7 @@
       "trigger": "Chốt kỳ hoặc có điều chỉnh muộn",
       "receiver": "Marketing và trưởng Sales",
       "output": "Nguồn, chi phí, tỷ lệ thắng, dự báo và đề xuất điều chỉnh",
-      "acceptance": "Đếm mỗi cơ hội đóng một lần. Mẫu số bằng 0 để trống. Hoàn tiền ghi đúng kỳ, thiếu nguồn không quy doanh thu. So dự báo với kỳ trước."
+      "acceptance": "Đếm mỗi cơ hội đóng một lần. Mẫu số bằng 0 để trống. Hoàn tiền ghi đúng kỳ, thiếu nguồn không quy doanh thu. So doanh thu ròng với dự báo duyệt trước kỳ và với mốc riêng từ tháng trước."
     }
   ],
   "baseline_modules": [

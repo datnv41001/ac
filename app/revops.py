@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from . import campaign_operations as operations, period_report as periods, revops_costs as costs
+from . import campaign_operations as operations, period_report as periods, revops_costs as costs, revops_forecast as forecasts
 from .campaign_planner import campaign_store
 from .campaign_role_desk import Desk, Role, ROUTING, scope_rows
 from .claim_desk import no_cache
@@ -209,9 +209,9 @@ def reconcile(campaign_id, month, now, rows):
     if figures["refunds_vnd"] or figures["cancellations_vnd"]:
         notes.append("Đối chiếu hoàn tiền và hủy đơn với kỳ bán gốc trước khi đánh giá hiệu quả.")
     if forecast["forecast_vnd"] != forecast["previous_actual_vnd"]:
-        notes.append("Kỳ trước có điều chỉnh nhập muộn. Giữ mốc dự báo đầu kỳ và đối chiếu phần chênh lệch.")
+        notes.append("Kỳ trước có điều chỉnh nhập muộn. Đối chiếu với mốc tham chiếu từ tháng trước.")
     if result["status"] == "ended" and (forecast["variance_vnd"] or 0) < 0:
-        notes.append("Doanh thu ròng dưới mốc đầu kỳ. Rà soát đơn chờ xác nhận và nguồn khách trước khi đổi kế hoạch.")
+        notes.append("Doanh thu ròng dưới mốc tham chiếu từ tháng trước. Rà soát đơn chờ xác nhận và nguồn khách trước khi đổi kế hoạch.")
     return dict(result, currency="VND", recorded_late=period["recorded_late"], figures=figures, forecast=forecast, **amounts)
 
 
@@ -224,6 +224,7 @@ def financial_report(tenant_id: str, campaign_id: str, user: Annotated[User, Dep
     rows = operations.entries(store, campaign_id)
     report = reconcile(campaign_id, month, aware(store.now()), rows)
     key = report["month"]
+    report["opening_forecast"] = forecasts.opening(forecasts.current(store, campaign_id, key), report["figures"]["net_vnd"])
     report["service_cost"] = costs.summary(costs.items(store, campaign_id, rows, key, parse_time(report["as_of"])), key)
     return report
 
@@ -255,3 +256,15 @@ def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | 
     store = campaign_store(db, user, tenant_id, campaign_id, write=True)
     costs.require_finance(store)
     return costs.record(store, campaign_id, operations.entries(store, campaign_id), body)
+
+
+@router.get("/revops/forecast")
+def forecast_preview(tenant_id: str, campaign_id: str, user: Annotated[User, Depends(current_user)],
+                     db: Annotated[Session, Depends(get_db)]):
+    return forecasts.preview(campaign_store(db, user, tenant_id, campaign_id, write=False), campaign_id)
+
+
+@router.post("/revops/forecast")
+def forecast_decision(tenant_id: str, campaign_id: str, body: forecasts.Propose | forecasts.Review,
+                      user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+    return forecasts.record(campaign_store(db, user, tenant_id, campaign_id, write=True), campaign_id, body)

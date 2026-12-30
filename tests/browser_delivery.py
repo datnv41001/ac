@@ -17,6 +17,7 @@ from playwright.sync_api import expect, sync_playwright
 
 def register_and_login(page,address):
     password = uuid4().hex
+    page.locator("#jump-register").click()
     form = page.locator("#register-form")
     form.locator('[name="email"]').fill(address)
     form.locator('[name="password"]').fill(password)

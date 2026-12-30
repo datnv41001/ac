@@ -1,4 +1,4 @@
-"""The owner of the business reads one screen and follows a figure to its source (AD-27): three widths, light and dark, by keyboard."""
+"""The owner of the business reads one screen and follows a figure to its source (AD-27): four widths, light and dark, by keyboard."""
 import os
 from uuid import uuid4
 
@@ -77,6 +77,9 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(page.locator("#owner-risks")).to_contain_text("lâu nhất 2 ngày")
             expect(page.locator("#owner-decisions")).to_contain_text("chưa gồm việc duyệt hồ sơ doanh nghiệp")  # what the list leaves out is said
             action = page.locator("#owner-decisions li").filter(has_text="«display»")
+            expect(action).to_be_hidden()
+            page.locator("#owner-decisions .owner-other summary").press("Enter")
+            expect(action).to_be_visible()
             expect(action).to_contain_text("Chờ người khác")  # the owner scheduled it
 
             # A name with markup stays text; each campaign without a record says so.
@@ -141,19 +144,23 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                 if box.startswith("["):
                     theirs.locator(box + " summary").click()
                 row = theirs.locator(box + " li").filter(has=theirs.locator(f"a[aria-label*='{name}'][href*='{walk.cid}'], a[aria-label*='{name}'][href='#/billing']"))
+                if box == "#owner-decisions" and not row.first.is_visible():
+                    theirs.locator("#owner-decisions .owner-other summary").press("Enter")
                 row.first.get_by_role("link").click()
                 expect(theirs.locator(place)).to_be_visible()
                 expect(theirs.locator(place)).to_contain_text(shown)
                 theirs.go_back()
                 expect(tile(theirs, "money").locator("strong")).to_have_text("8.500 đ")
-                theirs.locator("#owner-decisions li").first.wait_for()
+                theirs.locator("#owner-decisions li").first.wait_for(state="attached")
             expect(theirs.locator("#owner-decisions li").filter(has_text="ra bên ngoài").first).to_contain_text("Chỉ xem")
             assert theirs.errors == []
 
-            for width in (1440, 820, 390):
+            for width in (1440, 820, 390, 320):
                 for theme in ("light", "dark"):
                     view = enter(walk.owner, "#/owner", width, theme)
                     expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
+                    if folder := os.getenv("OWNER_SHOTS"):
+                        view.screenshot(path=f"{folder}/dashboard-{width}-{theme}.png", full_page=True)
                     tile(view, "money").locator("summary").click()
                     found = view.evaluate(MEASURE)
                     assert found == {"wide": 0, "low": [], "pale": []}, (width, theme, found)

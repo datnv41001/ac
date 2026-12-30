@@ -43,7 +43,7 @@ function createOwnerOverview(api) {
     section.replaceChildren();
     const head=node(section,'header',null,'owner-head'), words=node(head,'div');
     node(words,'h2','Doanh nghiệp của bạn').id='owner-title';
-    node(words,'p','Tiền trên màn này là tiền mô phỏng trong phòng thử, không phải tiền thật.');
+    node(words,'p','Số liệu thử nghiệm · tiền mô phỏng (VND)');
     if(!reads()){node(section,'p','Chỉ chủ doanh nghiệp và quản trị viên xem được màn này.');view=null;return;}
     const pick=(label,change)=>{const s=node(node(head,'label',label),'select');s.setAttribute('aria-label',label);s.onchange=()=>change(s.value);return s;};
     const months=pick('Tháng',value=>{month=value;load();});
@@ -52,27 +52,50 @@ function createOwnerOverview(api) {
     customers.value=client;
     const status=node(section,'p','','owner-status');status.setAttribute('role','status');
     const grid=node(section,'div',null,'owner-tiles');
-    const boxes=tiles.map(tile=>{
+    const boxes=['revenue','customers','money','work'].map(key=>{
+      const tile=tiles.find(t=>t.key===key);
       const box=node(grid,'section',null,'panel owner-tile');box.dataset.figure=tile.key;
       node(box,'h3',tile.title);
-      const value=node(box,'strong'), line=node(box,'p',null,'owner-line');
-      node(box,'small',tile.hint);
-      const gap=node(box,'small',null,'owner-gap'), from=node(box,'details');
-      node(from,'summary','Số này từ đâu');
-      return {tile,value,line,gap,rows:node(from,'ul')};
+      const value=node(box,'strong'), brief=node(box,'div',null,'owner-brief');
+      const line=node(brief,'p',null,'owner-line'), gap=node(brief,'small',null,'owner-gap');
+      const from=node(box,'details');
+      node(from,'summary','Nguồn số liệu').setAttribute('aria-label','Nguồn số liệu · '+tile.title);
+      node(from,'p',tile.hint);
+      const explanation=node(from,'p');
+      return {tile,value,line,gap,explanation,rows:node(from,'ul')};
     });
-    const now=node(section,'div',null,'owner-now'), list=(title,id)=>{const box=node(now,'section',null,'panel');node(box,'h3',title);const body=node(box,'div');body.id=id;return body;};
-    view={months,status,boxes,decisions:list('Đang chờ quyết định','owner-decisions'),risks:list('Rủi ro lúc này','owner-risks')};
+    const now=node(section,'div',null,'owner-now'), counters={};
+    function list(title,id){
+      const box=node(now,'section',null,'panel');
+      const heading=node(box,'h3',title);
+      counters[id]=node(heading,'span','','owner-count');
+      const body=node(box,'div');body.id=id;return body;
+    }
+    view={months,status,boxes,counters,decisions:list('Đang chờ quyết định','owner-decisions'),risks:list('Rủi ro lúc này','owner-risks')};
     figures(null);lists(null);
   }
 
+  function brief(key,values,changed) {
+    switch(key){
+      case 'revenue': return changed?count(changed)+' chiến dịch điều chỉnh ở kỳ sau':'Sau hoàn tiền và hủy đơn';
+      case 'customers': return values.customers==null?'Báo giá và đặt lịch':count(values.customers)+' đơn và lượt phục vụ';
+      case 'money': return values.remaining_vnd==null?'Chưa có trần chi được duyệt':
+        (values.remaining_vnd<0?'Vượt trần ':'Còn ')+vnd(Math.abs(values.remaining_vnd))+' cả kế hoạch';
+      case 'work': return [values.finished==null?'':count(values.finished)+' xong',values.late==null?'':count(values.late)+' trễ'].filter(Boolean).join(' · ');
+    }
+  }
+
   function figures(data) {
-    for(const {tile,value,line,gap,rows} of view.boxes) {
+    const changed=data?.campaigns.filter(c=>c.later_changes).length;
+    const flat=data && Object.fromEntries(Object.entries(data.totals).map(([name,t])=>[name,t.value]));
+    for(const {tile,value,line,gap,explanation,rows} of view.boxes) {
+      explanation.textContent='';
       rows.replaceChildren();
       if(!data){value.textContent='Đang tải…';value.dataset.empty='true';line.textContent=gap.textContent='';continue;}
-      const total=data.totals[tile.figure], flat=Object.fromEntries(Object.entries(data.totals).map(([name,t])=>[name,t.value]));
+      const total=data.totals[tile.figure];
       value.textContent=total.value==null?NONE:tile.show(total.value);value.dataset.empty=String(total.value==null);
-      line.textContent=tile.line({...flat,changed:data.campaigns.filter(c=>c.later_changes).length});
+      line.textContent=data.campaigns.length?brief(tile.key,flat,changed):'';
+      if(tile.key==='money' || tile.key==='customers')explanation.textContent=tile.line(flat);
       gap.textContent=!data.campaigns.length?'Chưa có chiến dịch nào.':total.missing?count(total.missing)+' trên '+count(data.campaigns.length)+' chiến dịch chưa có số liệu':'';
       for(const c of data.campaigns) {
         const row=node(rows,'li');
@@ -86,17 +109,29 @@ function createOwnerOverview(api) {
 
   function lists(data) {
     view.decisions.replaceChildren();view.risks.replaceChildren();
+    const waitingCount=view.counters['owner-decisions'], riskCount=view.counters['owner-risks'];
+    waitingCount.textContent=riskCount.textContent='';
     if(!data){node(view.decisions,'p','Đang tải…');node(view.risks,'p','Đang tải…');return;}
     const {items,total,yours}=data.decisions;
-    node(view.decisions,'p',!total?'Không có việc nào chờ quyết định.':count(yours)+' việc chờ bạn, '+count(total-yours)+' việc chưa cần bạn quyết: phải có người duyệt khác, hoặc AMC đang chặn.');
+    if(total)waitingCount.textContent=count(yours)+' chờ bạn';
+    if(data.risks.length)riskCount.textContent=count(data.risks.length)+' cảnh báo';
+    if(!total)node(view.decisions,'p','Không có việc nào chờ quyết định.');
     const waiting=node(view.decisions,'ul',null,'owner-list');
+    let other;
+    if(items.some(d=>!d.yours)){
+      const more=node(view.decisions,'details',null,'owner-other');
+      node(more,'summary','Chờ người khác hoặc bị chặn · '+count(items.filter(d=>!d.yours).length));
+      other=node(more,'ul',null,'owner-list');
+    }
     for(const d of items) {
-      const row=node(waiting,'li'), text=decisions[d.kind]?.(d)||d.kind;row.dataset.yours=String(d.yours);
+      const row=node(d.yours?waiting:other,'li'), text=decisions[d.kind]?.(d)||d.kind;row.dataset.yours=String(d.yours);
       node(row,'b',d.yours?'Chờ bạn':d.kind==='external_action'?'Chỉ xem':'Chờ người khác');node(row,'span',text);if(d.campaign)node(row,'small',d.campaign);
       link(row,d.source,d.yours?'Mở để quyết':'Mở để xem',text);
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
-    node(view.decisions,'p','Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá; các việc đó nằm ở chỗ riêng của từng khách hàng hoặc chiến dịch.');
+    const scope=node(view.decisions,'details',null,'owner-scope');
+    node(scope,'summary','Phạm vi danh sách');
+    node(scope,'p','Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá. Xem riêng trong từng khách hàng hoặc chiến dịch.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     const found=node(view.risks,'ul',null,'owner-list');
     for(const r of data.risks) {
@@ -110,7 +145,7 @@ function createOwnerOverview(api) {
     const ticket=++epoch, shown=view, query=new URLSearchParams();
     if(month)query.set('month',month);
     if(client)query.set('client_id',client);
-    figures(null);section.setAttribute('aria-busy','true');shown.status.textContent='Đang tải số liệu…';
+    figures(null);lists(null);section.setAttribute('aria-busy','true');shown.status.textContent='Đang tải số liệu…';
     try {
       const data=await api('/api/tenants/'+encodeURIComponent(tenant)+'/owner-overview'+(query.size?'?'+query:''));
       if(ticket!==epoch || shown!==view)return;
@@ -119,13 +154,16 @@ function createOwnerOverview(api) {
       view.months.replaceChildren(...names.map(name=>new Option(spoken(name),name)));
       view.months.value=month=data.month;
       figures(data);lists(data);
-      view.status.textContent=(data.status==='running'?'Tháng này chưa hết, số còn thay đổi.':'Tháng đã hết: số ghi nhận của '+spoken(data.month)+'.')+
-        ' Rủi ro và việc chờ quyết là của lúc này.'+(data.campaigns_left_out?' Còn '+count(data.campaigns_left_out)+' chiến dịch chưa được tính ở cả số liệu, rủi ro và việc chờ quyết; hãy chọn từng khách hàng.':'');
+      view.status.textContent=(data.status==='running'?'Số tháng này tạm tính.':'Số liệu '+spoken(data.month)+'.')+
+        ' Quyết định và rủi ro theo hiện tại.';
+      if(data.campaigns_left_out)node(view.status,'span','Còn '+count(data.campaigns_left_out)+
+        ' chiến dịch chưa tính trong cả ba phần. Chọn từng khách hàng để kiểm tra.','owner-gap');
     } catch(error) {
       if(ticket!==epoch || shown!==view)return;
       for(const {value} of view.boxes)value.textContent='Chưa tải được';
       view.decisions.replaceChildren();view.risks.replaceChildren();
-      view.status.textContent='Chưa tải được số liệu: '+error.message+' ';
+      for(const counter of Object.values(view.counters))counter.textContent='';
+      view.status.textContent='Chưa tải được số liệu. '+error.message+' ';
       const again=node(view.status,'button','Tải lại');again.type='button';again.onclick=()=>{lists(null);load();};
     } finally {if(ticket===epoch)section.removeAttribute('aria-busy');}
   }

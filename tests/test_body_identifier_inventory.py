@@ -93,6 +93,11 @@ PINNED = {
         "plan_id",
     ),
     # tests/test_rfq_lead_links.py checks cross-client, brand, inquiry and unrecognised references.
+    # Cross-campaign and stale proposal checks in test_revops_forecast.
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/forecast": (
+        "key",
+        "proposal_id",
+    ),
     # Cross-order and stale reference checks in test_revops_service_costs.
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/service-costs": (
         "key",

@@ -272,6 +272,7 @@
     state.userId = result.user_id || result.id;
     state.token = result.access_token;
     state.email = email;
+    $('login-form').elements.password.value = '';
     $('verify-form').reset();
     $('verify-form').classList.toggle('hidden', Boolean(result.email_verified));
     $('verify-address').textContent = email;
@@ -316,9 +317,31 @@
     await enter(result.access_token,result.tenants.find(m=>m.tenant_id===linked)||result.tenants[0],email);
     if(linked && !result.tenants.some(m=>m.tenant_id===linked)) msg('Bạn không có quyền mở liên kết của workspace này.',true);
   };
-  process($('register-form'), async data => {
+  function showEntry(register) {
+    $('login-form').hidden = $('jump-register').parentElement.hidden = register;
+    $('register-form').hidden = $('jump-login').parentElement.hidden = !register;
+    const inactive = register ? $('login-form') : $('register-form');
+    inactive.elements.password.value = '';
+  }
+  function entrySubmit(form, handler) {
+    process(form, async data => {
+      if (form.hidden || form.hasAttribute('aria-busy')) return;
+      form.setAttribute('aria-busy', 'true');
+      const controls = form.querySelectorAll('input, button');
+      for (const control of controls) control.disabled = true;
+      $('jump-login').disabled = $('jump-register').disabled = true;
+      try { await handler(data); }
+      finally {
+        form.removeAttribute('aria-busy');
+        for (const control of controls) control.disabled = false;
+        $('jump-login').disabled = $('jump-register').disabled = false;
+      }
+    });
+  }
+  entrySubmit($('register-form'), async data => {
     await api('/api/auth/register', 'POST', data);
     $('register-form').reset();
+    showEntry(false);
     const login = $('login-form');
     login.elements.email.value = data.email;
     login.elements.password.value = '';
@@ -402,7 +425,7 @@
       $('workspace-form').reset(); $('new-workspace').open = false; workspaceRequest = null;
     } finally { button.disabled = false; }
   });
-  process($('login-form'), async data => {
+  entrySubmit($('login-form'), async data => {
     const generation = ++accountGeneration;
     const login = async () => {
       checkAccount(generation);
@@ -426,6 +449,14 @@
   // Before these handlers exist, a native submission must never put credentials in the URL.
   for (const id of ['register-form', 'login-form', 'verify-form', 'device-reauth']) {
     for (const control of $(id).elements) control.disabled = false;
+  }
+  for (const mode of ['login', 'register']) {
+    const button = $('jump-' + mode);
+    button.onclick = () => {
+      showEntry(mode === 'register');
+      $(mode + '-form').elements.email.focus();
+    };
+    button.disabled = false;
   }
   $('auth-starting').remove();
   $('workspace-select').addEventListener('change', async event => {

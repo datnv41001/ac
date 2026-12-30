@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS177 · c3cdb4ce67 · 2155 đạt, 1194 bỏ qua, 0 lỗi, 43 subtest. Ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS177 17fac09d9a79 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS178 ab7d0f5291da APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS176](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) lưu hồ sơ đến sau bán.
+[Phiếu MS173–MS177](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) lưu đến chi phí.
 
-**MS177 · AD-13 · V2-M06** · Nền datnv41001/ac main 0ce7eeb4835a47786bd8a6cace04316991c31c92. §8.9, §9. Chi phí phục vụ theo đơn đã xử lý, duyệt độc lập, đúng kỳ. Điều phối tích hợp, salesqa kiểm API, deskui thử UI, policy rà nghiệp vụ và biên. Chỉ lab. Không gọi model, ghi tiền thật. Kiểm thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng khi sai quyền, SHA hoặc khóa. Lùi sau dừng ghi, giữ nhật ký. evidence/AD-13/MS177.
-
-**MS177** · c3cdb4ce67 tích hợp. Xem A–D.
+**MS178 · AD-13 · V2-M06** · Nền datnv41001/ac main 3e3d937b2d24026f000d0364b9ba92b06f4f9dbd. §8.9, §9. Duyệt dự báo đầu kỳ, áp dụng chuẩn giao diện chủ dự án. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà biên. Lab. Không model, ghi tiền thật. Kiểm thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng khi sai quyền, SHA hoặc khóa. Lùi sau dừng ghi, giữ nhật ký. evidence/AD-13/MS178.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

@@ -1,0 +1,50 @@
+# AMC · Quy chuẩn trải nghiệm và nhận diện
+
+Áp dụng cho web app **AI Marketing & Sales Company** từ MS178. Đọc cùng [hệ thống hiện hành](AMC-DESIGN-SYSTEM.md), [nghiệm thu](UI_ACCEPTANCE.md) và [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md) trước mỗi thay đổi giao diện. Mục 0 của [sổ điều hành](AMC-AUTO-DEV-LEDGER.md) vẫn chọn việc tiếp theo.
+
+## Phạm vi và quyết định
+
+- **Đã xác nhận** · Chủ dự án yêu cầu một sản phẩm chuyên nghiệp, có bản sắc, thay bộ xanh đậm, bạc hà và tím. Giữ hệ thống quyền, luồng xác minh và quy trình phê duyệt. Dữ liệu lab phải được nhận biết rõ.
+- **Đã áp dụng** · Tên đầy đủ gồm Marketing và Sales, giữ chữ AMC và hình ba nét nghiêng. Chữ đen than, nền trắng ngà, đỏ son cho hành động và bước đang chọn. Dùng nhãn rõ ràng cho trạng thái. Đồ họa ba lớp mang dấu AMC trên trang tài khoản diễn đạt việc phối hợp, không biểu diễn kết quả kinh doanh.
+- **Giả định cần kiểm chứng** · Nhân viên agency và đội nội bộ thường lập kế hoạch trên máy tính, quản lý có thể xét nhanh trên điện thoại. Cách phân cấp và màu cụ thể là lựa chọn của đội thiết kế, chưa thử với người dùng thật.
+- **Còn mở** · Đo nhận biết thương hiệu khi che logo, độ dễ hiểu cho người mới, kiểm thử công nghệ hỗ trợ, thiết bị thật và các màn hình ngoài mẫu. Không tự đổi bảng màu ở lượt kế tiếp. Thay đổi chung phải nêu lý do và tác động, cập nhật chuẩn và bằng chứng.
+
+## Thứ tự ưu tiên
+
+1. **Chính xác** · Tên chiến dịch, kỳ, nguồn và đơn vị đặt gần số. Không có dữ liệu dùng dấu gạch dài kèm giải thích. Giá trị 0 phải đọc được.
+2. **Đáng tin cậy** · Ghi rõ ai được làm, bước không thể đảo ngược và cách kiểm lại. Không báo thành công trước phản hồi máy chủ.
+3. **Dễ theo dõi** · Một nhiệm vụ chính trên mỗi cụm. Màn hình làm việc ưu tiên số liệu và hành động, thông tin phụ mở khi cần. Người mới được chỉ đường, người dùng thường xuyên có thể dùng bàn phím.
+4. **Nhất quán** · Ba nét nghiêng, đường tiến trình có nhãn, số thẳng hàng và khoảng cách cùng hệ. Không dùng hình trang trí thay dữ liệu, không dùng hiệu ứng sáng chói, huy hiệu tràn lan hay chuyển động vô cớ.
+
+## Tối giản cho người điều hành
+
+- Ưu tiên tự động hóa. Mỗi lần mở màn hình phải đọc được ngay kết quả chính, ngoại lệ và việc cần quyết định. Đưa doanh thu ròng, kỳ, chi phí và chênh lệch vào đúng phạm vi quyền. Chỉ hiển thị con số có nguồn. Không mở rộng quyền vì mục đích trình bày.
+- Các con số dẫn đến nguồn. Đặt lý do, phép tính, chi tiết kỹ thuật, nhật ký và gợi ý phụ sau thao tác mở rõ tên. Không hiện cả đăng ký và đăng nhập cùng lúc. Tránh dòng mô tả lặp tiêu đề hoặc nút. Thu gọn khối trống khi không làm nhảy vị trí thao tác.
+- Không cất cảnh báo, hạn duyệt, dữ liệu còn thiếu, nhãn mô phỏng hay hệ quả không thể hoàn tác. Không che công việc đang chờ trong phần giải thích. Người duyệt có thể kiểm tra số, nguồn và phạm vi trước khi xác nhận.
+
+## Quy ước triển khai
+
+Dùng [design-system.css](../app/static/design-system.css) cho bảng màu gốc, [workspace-focus.css](../app/static/workspace-focus.css) cho bố cục và kích thước dùng chung. [campaign-engine.css](../app/static/campaign-engine.css) chỉ định kiểu theo nghiệp vụ. Không tạo bảng màu song song trong từng module. Không đổi stylesheet của sản phẩm xuất cho khách. Tiếp tục dùng HTML, CSS, JavaScript hiện có, SVG nội bộ và API có xác thực.
+
+| Vai trò | Sáng | Tối |
+|---|---|---|
+| Nền và giấy | `--canvas #f8f8f6`, `--paper #fff` | `#151513`, `#201f1d` |
+| Chữ và chữ phụ | `--ink #1e1d1a`, `--muted #57554f` | `#f9f8f5`, `#c7c3bb` |
+| Nút chính | `--accent #c53610` trên nút, chữ trắng | `#ff9b73`, chữ `#301308` |
+| Nhấn bước | `--signal #ff9468` trên `--hero #252421` | Cam san hô trên `#282622` |
+| Trường, focus | `--input-border #87847c`, `--focus #c53610` | `#a19f97`, `#ffb499` |
+| Phản hồi | `--danger` lỗi, `--warn` cần kiểm tra, `--chart-done` hoàn tất | Dùng biến theo theme, luôn có chữ |
+
+- **Chữ** · Inter, Segoe UI, system-ui, sans-serif tại máy. Nền 16 px, chiều cao dòng 1,5. Tiêu đề theo độ rộng, số VND dùng định dạng Việt Nam, cho phép xuống dòng. Không thêm font từ mạng.
+- **Nhịp** · `--amc-space-1/2/3/4/6` theo 4, 8, 12, 16 và 24 px khi cỡ gốc 16 px. Bo `--amc-radius` 12 px trong cụm, `--radius` 16 px ở khối. Viền 1 px, tránh bóng dày. Giữ lớp màn che 11, ngăn kéo cao hơn, popover gốc ở lớp trên của trình duyệt. Không đặt lớp che focus.
+- **Hành động** · Dùng button, form, label, details, summary và select gốc. Nút chính nền đặc, nút phụ viền. `--amc-control` theo vùng chạm 44 px. Focus nhìn thấy, dùng `--amc-focus` 3 px ở biểu mẫu mới. `--amc-motion` 140 ms cho phản hồi nhỏ, về 0 khi giảm chuyển động.
+- **Bố cục** · Cụm tài khoản một cột dưới 48 rem. Lưới nghiệp vụ thu theo nội dung, thanh điều hướng đổi thành ngăn kéo trên màn hình nhỏ. Không che tràn ngang để lách kiểm thử. Bảng cần hai chiều phải có vùng cuộn có nhãn và sử dụng được bằng bàn phím.
+- **Giọng văn** · Viết tiếng Việt, động từ cụ thể như “Đọc lại dự báo”. Khi sai, chỉ ra trường và cách sửa. Không hứa kết quả, tự đoán quyền hoặc đưa dữ liệu khách vào minh họa.
+
+## Hành trình và an toàn
+
+Mỗi màn hình chỉ hiển thị dữ liệu được cấp quyền. Tách chế độ chờ, rỗng, có dữ liệu, lỗi và mất quyền. Kiểm hover, focus, đã chọn, vô hiệu, lỗi trường, phản hồi chậm và thử lại khi có liên quan. Đổi phạm vi phải xóa dữ liệu cũ và bỏ phản hồi đến muộn. Khi có bộ lọc, cho biết đang lọc gì và cách bỏ lọc. Giữ ngữ cảnh khi quay lại nếu không làm lộ dữ liệu.
+
+Biểu mẫu phải có nhãn, hỗ trợ bàn phím và báo lỗi gần trường. Cảnh báo trước khi bỏ thay đổi, khóa lúc gửi, thử lại cùng mã khi chưa rõ kết quả. Không lưu mật khẩu hoặc dữ liệu tài chính ở nơi trình duyệt dùng chung. Máy chủ quyết định quyền và thời hạn. Không bật theo dõi bên thứ ba.
+
+Trước bàn giao, mở bản chạy thật bằng dữ liệu được phép, thử đường thành công và thất bại, xem ảnh sáng tối, thử bàn phím và thu phóng. So với [ma trận](UI_ACCEPTANCE.md). Ghi cả lỗi, phần chưa kiểm và rủi ro. Nếu luồng chính hỏng, gửi trùng, mất dữ liệu, sai số, lộ quyền hoặc kẹt điều hướng, chặn phát hành kể cả khi điểm hình thức cao.

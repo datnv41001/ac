@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS178 · Dự báo doanh thu đầu kỳ · 30/12/2026
+
+Xem [V2-M06](docs/V2-M06-FORECAST.md). Dùng hai tài khoản có quyền tài chính để lập và duyệt dự báo tháng tới trước 00 giờ ngày đầu tháng theo giờ Việt Nam. Kiểm lại số tiền sau khi chuyển kỳ và hoàn tiền. Giữ nhật ký hạn chế quyền truy cập khi nâng cấp hoặc lùi bản. Không thay đổi bảng hay hàm PostgreSQL từ MS177. Xem mục 0 của sổ để tiếp quản.
+
 ## MS177 · Chi phí phục vụ theo đơn · 30/12/2026
 
 Xem [V2-M06](docs/V2-M06.md). Không đổi schema từ MS176. Kiểm phiếu đã xử lý trước nâng cấp, từ chối tự duyệt, chống trùng mã chứng từ trong thương hiệu và duyệt muộn. Chỉ dùng chứng từ mô phỏng. Xem mục 0 của sổ để tiếp quản.

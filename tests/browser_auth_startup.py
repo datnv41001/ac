@@ -53,7 +53,7 @@ def test_slow_auth_handler_does_not_move_the_forms_on_compact_screens(client):  
             expect(page.locator("#auth-starting")).to_be_visible()
             expect(page.locator("#login-form button")).to_be_disabled()
             page.wait_for_function("document.readyState === 'interactive' && document.styleSheets.length > 0")
-            position = """() => ['.auth-grid', '#register-form button', '#login-form button'].map(
+            position = """() => ['.auth-grid', '#login-form button', '#jump-register'].map(
                 selector => document.querySelector(selector).getBoundingClientRect().top)"""
             page.evaluate("document.fonts.ready.then(() => new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve))))")
             before = page.evaluate(position)
@@ -62,7 +62,8 @@ def test_slow_auth_handler_does_not_move_the_forms_on_compact_screens(client):  
             pending[0].continue_()
             expect(page.locator("#auth-starting")).to_have_count(0)
             expect(page.locator("#login-form button")).to_be_enabled()
-            expect(page.locator("#register-form button")).to_be_visible()
+            expect(page.locator("#register-form")).to_be_hidden()
+            expect(page.locator("#jump-register")).to_be_visible()
             after = page.evaluate(position)
             assert all(abs(x - y) <= 1 for x, y in zip(before, after)), (before, after)
             expect(page.locator("#login-form button")).to_be_visible()

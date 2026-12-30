@@ -296,3 +296,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS177 · Chi phí phục vụ theo đơn
 
 [V2-M06](V2-M06.md) đối chiếu phiếu đã xử lý với chứng từ nội bộ được duyệt. Không suy ra lợi nhuận. Còn đối soát ngoài hệ thống và dự báo được duyệt.
+
+## MS178 · Dự báo doanh thu đầu kỳ
+
+[V2-M06](V2-M06-FORECAST.md) lưu số dự kiến do quản trị viên đề xuất và người khác có quyền tài chính duyệt trước đầu tháng. Đối chiếu với doanh thu ròng theo tháng phát sinh giao dịch. Còn xác minh căn cứ từ dữ liệu được cấp phép và đối soát giao dịch ngoài hệ thống.
