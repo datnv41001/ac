@@ -55,3 +55,9 @@ Trước bàn giao, mở bản chạy thật bằng dữ liệu được phép, 
 - Cắt câu lặp, giữ cảnh báo tài chính, quyền của khách, đồng ý và giới hạn mô phỏng. Thông tin tra cứu dài có tiêu đề mở bằng bàn phím. Không tự động giấu nút, biểu mẫu, thông báo lỗi hoặc công việc cần quyết định.
 - Nút **Đến mục trong trang** dành cho nhân viên ở Chiến dịch, Hồ sơ doanh nghiệp và Phạm vi công việc. Chỉ lấy các mục đang hiển thị, theo thứ tự trang. Chuyển tiêu điểm đến tiêu đề hoặc dòng mở báo cáo, không tự mở, tải dữ liệu, đổi chiến dịch hoặc gửi lệnh. Kiểm bằng bàn phím, cảm ứng và khi đổi quyền.
 - [Lịch sử dự báo](V2-M06-FORECAST.md) thu gọn mặc định. Chỉ truy vấn khi người có quyền mở mục, bỏ dữ liệu và hủy lượt đọc cũ khi đổi kỳ. Xác minh chiến dịch, tháng liên tiếp, phiên bản, trạng thái và chênh lệch. Bảng có chú thích, tiêu đề cột và hàng. Màn hình hẹp xếp mỗi kỳ thành cụm có nhãn. Căn cứ và thời điểm được mở riêng. Số thiếu, số 0 và số âm có cách đọc riêng.
+
+## MS180 · Đọc nhanh và tìm trong trang
+
+- **Chủ doanh nghiệp**. Gộp cảnh báo khi cùng một nhóm chiến dịch thiếu cả bốn chỉ số. Nếu hai nhóm có số lượng bằng nhau nhưng thành viên khác nhau, giữ cảnh báo riêng. Để nguồn và phạm vi ở từng chỉ số. Hiển thị hai cột từ 320 px trên điện thoại.
+- **Đến mục trong trang**. Khi có hơn bốn mục, cho tìm theo cụm từ không phân biệt dấu và chữ hoa. Chỉ tìm trong các mục đang được phép xem. Nhấn Enter khi có một kết quả, Esc để đóng. Không lưu hay gửi cụm tìm kiếm.
+- **Đối soát doanh thu**. Đặt tổng chênh lệch ròng, tổng sai lệch tuyệt đối và tháng lệch nhất trên bảng khi người dùng mở lịch sử. Giữ dấu tiền và vạch 0 để đọc được cả khi không phân biệt màu. Không gắn thanh so sánh cho tháng tạm tính hoặc thiếu số liệu. Không làm nổi bật một tháng khi tất cả khớp. [Quy tắc tính](V2-M06-FORECAST.md).

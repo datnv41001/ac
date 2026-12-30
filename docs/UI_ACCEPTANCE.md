@@ -52,3 +52,13 @@ Tổng 73,6/90, chuẩn hóa **81,8/100**. Mục tiêu nội bộ 95. Đây là 
 Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_history.py` theo hướng dẫn lab ở trên. Dùng dữ liệu tổng hợp. Bằng chứng ngoài Git ở AD-13/MS179. Tệp screens/metrics.json liệt kê toàn bộ mục đã mở, không đo tốc độ thực địa. Xem thêm forecast-history/metrics.json để đối chiếu thời gian thử lại và số đo tương phản. Hướng dẫn [chú thích bảng của W3C](https://www.w3.org/WAI/tutorials/tables/caption-summary/).
 
 Đã sửa tình trạng tiêu đề dài, một trạng thái vẫn chiếm cả thanh tỷ lệ, điều khiển tải lại nằm riêng và lời hướng dẫn lặp. Các bài tự động chỉ xác nhận khung nhìn của một tài khoản mẫu ở mỗi mục và các hành trình kiểm riêng. Chưa thử mọi nhánh tác vụ, mọi quyền, trình đọc màn hình hay thiết bị thật. Giữ điểm tự đánh giá MS178 làm mốc tham chiếu. Cần đo với người dùng trước khi thay đổi điểm.
+
+## MS180 · Sai lệch và thao tác điều hành
+
+| Phạm vi | Điều kiện kiểm tra |
+|---|---|
+| [Sai lệch](../tests/browser_variance.py) | Thử hai tháng có chênh lệch trái dấu bằng nhau, một tháng khớp, một tháng đang mở. Hiện tổng tuyệt đối khác 0. Không hiển thị tổng khi phản hồi mâu thuẫn. Chụp 320, 390, 820 và 1440 px sáng tối. |
+| [Điều hướng](../tests/browser_amc_screens.py) và [báo cáo](../tests/browser_forecast_history.py) | Gõ `doi thu` và `doi soat`, kiểm kết quả, tiêu điểm, Esc, chuột và cảm ứng. Giữ giới hạn tài chính. |
+| [Chủ doanh nghiệp](../tests/browser_owner_overview.py) | Đối chiếu nhóm thiếu cùng chiến dịch và khác chiến dịch. Mở nguồn từng chỉ số, đổi kỳ, kiểm khi mất kết nối. |
+
+Đối chiếu [WCAG 2.2, 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html). Bằng chứng lab tại AD-13/MS180. Xem `web/variance/metrics.json` để biết thời gian đọc và tương phản mẫu. Còn cần người dùng thật đánh giá khả năng tìm và hiểu sai lệch.

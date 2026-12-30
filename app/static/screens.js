@@ -54,6 +54,42 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     if(jumpMenu.matches(':popover-open')) jumpMenu.hidePopover();
     jumpMenu.replaceChildren();
   }
+  function filterJumps(title,buttons) {
+    // Work only on the currently rendered labels, never on hidden or server-side data.
+    const fold=text=>text.toLowerCase().normalize('NFD').replace(/\p{M}/gu,'').replaceAll('đ','d');
+    const options=buttons.map(button=>({button,name:fold(button.textContent)}));
+    const search=document.createElement('input'), result=document.createElement('p');
+    search.type='search';
+    search.placeholder='Tìm mục trong trang';
+    search.setAttribute('aria-label',search.placeholder);
+    search.autocomplete='off';
+    search.maxLength=80;
+    search.enterKeyHint='go';
+    result.setAttribute('role','status');
+    title.after(search,result);
+    search.oninput=()=>{
+      const phrase=fold(search.value.trim()).replace(/\s+/g,' ');
+      let found=0;
+      for(const {button,name} of options) {
+        button.hidden=!name.includes(phrase);
+        if(!button.hidden)found++;
+      }
+      result.textContent=!found?'Không tìm thấy mục.':search.value.trim()?found+' mục':'';
+    };
+    search.onkeydown=event=>{
+      if(event.isComposing)return;
+      if(event.key==='Escape'){
+        event.preventDefault();
+        clearJumps();
+        jumpTrigger.focus();
+      } else if(event.key==='Enter' || event.key==='ArrowDown'){
+        event.preventDefault();
+        const matches=buttons.filter(button=>!button.hidden);
+        if(event.key==='Enter' && matches.length===1)matches[0].click();
+        else matches[0]?.focus();
+      }
+    };
+  }
   jumpMenu.addEventListener('beforetoggle', event=>{
     if(event.newState!=='open') return;
     jumpMenu.replaceChildren();
@@ -82,7 +118,9 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
       };
       jumpMenu.append(button);
     }
-    if(jumpMenu.childElementCount===1) title.textContent='Chưa có mục nào để chuyển đến.';
+    const buttons=[...jumpMenu.querySelectorAll('button')];
+    if(!buttons.length)title.textContent='Chưa có mục nào để chuyển đến.';
+    if(buttons.length>4)filterJumps(title,buttons);
   });
   jumpMenu.addEventListener('toggle',event=>{
     if(event.newState==='closed') jumpMenu.replaceChildren();

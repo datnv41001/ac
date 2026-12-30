@@ -304,3 +304,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS179 · Lịch sử dự báo
 
 [V2-M06](V2-M06-FORECAST.md) đối chiếu bản cuối từng tháng với doanh thu ròng của đúng chiến dịch trong tối đa sáu tháng. Chênh lệch chỉ tính cho kỳ có giao dịch và dự báo đã duyệt. Còn xác minh căn cứ và đánh giá độ chính xác trên dữ liệu thực được cấp phép.
+
+## MS180 · Sai lệch dự báo theo tháng
+
+[RevOps](V2-M06-FORECAST.md) so các tháng đã kết thúc theo chiến dịch. Trên cùng bảng, quản lý thấy số tháng đủ dữ liệu, chênh lệch ròng, tổng sai lệch tuyệt đối và tháng lệch nhất. Mở kiểm tra lý do theo chứng từ là phần việc tiếp theo. Không suy diễn tác động của Marketing từ chênh lệch doanh thu.

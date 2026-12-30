@@ -20,6 +20,9 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 .owner-head p,.owner-status { margin:var(--amc-space-1) 0; color:var(--muted); font-size:.875rem; }
 .owner-status { margin-block:var(--owner-gap); min-height:1.5em; }
 #owner-overview .owner-gap { display:block; color:var(--warn); }
+#owner-overview .owner-shared { display:inline-block; margin-inline-end:var(--owner-gap); }
+.owner-shared::before { content:" · "; white-space:pre; }
+#owner-overview details .owner-gap { margin-block-end:var(--amc-space-2); }
 .owner-tiles,.owner-now { display:grid; gap:var(--owner-gap); grid-template-columns:repeat(4,minmax(0,1fr)); align-items:start; }
 #owner-overview .panel {
   min-width:0; margin:0; padding:var(--owner-inset); box-shadow:none;
@@ -36,7 +39,7 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 }
 .owner-tile strong[data-empty=true] { color:var(--muted); font-weight:550; letter-spacing:0; font-size:1rem; }
 /* Leave space for partial coverage, including while changing the month. */
-.owner-brief { margin-block:var(--amc-space-1); font-size:.84rem; line-height:1.45; min-height:4.35em; }
+.owner-brief { margin-block:var(--amc-space-1); font-size:.84rem; line-height:1.45; min-height:2.9em; }
 .owner-brief small { font-size:inherit; }
 #owner-overview .owner-line { margin:0; color:var(--ink); }
 #owner-overview .owner-tile { padding-bottom:var(--amc-space-1); }
@@ -94,12 +97,14 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
   #owner-overview { --owner-gap:var(--amc-space-2); --owner-inset:var(--amc-space-3); }
   .owner-head > div { flex-basis:100%; }
   .owner-head label,.owner-head label:first-of-type { flex:1 1 9rem; }
+  #owner-overview .owner-shared { display:block; margin:0; }
+  .owner-shared::before { content:none; }
   .owner-tile h3 { font-size:.875rem; }
   .owner-tile strong { font-size:1.125rem; }
   .owner-list li { grid-template-columns:minmax(0,1fr); }
   .owner-list a { grid-column:1; grid-row:auto; justify-self:start; }
 }
-@media(max-width:359px){
+@media(max-width:319px){
   .owner-tiles { grid-template-columns:minmax(0,1fr); }
   .owner-brief { min-height:0; }
 }

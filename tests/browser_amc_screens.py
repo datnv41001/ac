@@ -140,6 +140,30 @@ def visit_all(browser, origin, owner, out, metrics, device, width, height, theme
                 choices = page.locator("#section-menu button")
                 expect(choices.first).to_be_visible()
                 assert choices.count() >= 1
+                if route == "campaigns":
+                    search = page.locator("#section-menu").get_by_role("searchbox", name="Tìm mục trong trang")
+                    expect(search).to_be_visible()
+                    if not mobile:
+                        expect(search).to_be_focused()
+                    expect(search).to_have_value("")
+                    search.fill("không có tên mục này")
+                    expect(page.locator("#section-menu button:visible")).to_have_count(0)
+                    expect(page.locator("#section-menu [role=status]")).to_have_text("Không tìm thấy mục.")
+                    search.press("Escape")
+                    expect(page.locator("#section-menu")).to_be_hidden()
+                    expect(jump).to_be_focused()
+                    jump.tap() if mobile else jump.press("Enter")
+                    expect(search).to_have_value("")
+                    search.fill(" DOI  THU ")
+                    result = page.locator("#section-menu button:visible")
+                    expect(result).to_have_count(1)
+                    expect(result).to_have_text("Giá đối thủ")
+                    assert not page.evaluate("location.href.includes('DOI')")
+                    result.tap() if mobile else search.press("Enter")
+                    expect(page.locator("#rival-title")).to_be_focused()
+                    expect(page.locator("#section-menu")).to_be_hidden()
+                    jump.tap() if mobile else jump.press("Enter")
+                    expect(search).to_have_value("")
                 if mobile:
                     choices.first.tap()
                 else:

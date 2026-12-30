@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS180 · Sai lệch dự báo · 30/12/2026
+
+[Đối chiếu tháng đã kết thúc](docs/V2-M06-FORECAST.md). Kiểm tổng chênh lệch và tổng trị tuyệt đối khi hai tháng bù trừ, giao dịch đến muộn và phạm vi quyền. Mặc định API lịch sử vẫn giữ hợp đồng MS179. Không đổi schema. Đọc mục 0 của sổ trước khi tiếp quản.
+
 ## MS179 · Lịch sử dự báo · 30/12/2026
 
 Xem [V2-M06](docs/V2-M06-FORECAST.md). Chọn tháng kết thúc, kiểm bản cuối từng tháng và đối chiếu khoản hoàn với tháng phát sinh. Kiểm bằng cả tài khoản quản trị và vai trò bàn giao không có quyền tài chính. Không đổi bảng hoặc hàm PostgreSQL từ MS178. Xem mục 0 của sổ để tiếp quản.

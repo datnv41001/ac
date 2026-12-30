@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS180 · V2-M06 ngày 30/12/2026.** [Sai lệch dự báo](V2-M06-FORECAST.md) trong lab. Kiểm riêng kỳ tạm tính, tháng thiếu giao dịch, bù trừ và khoản hoàn. Tìm nhanh theo cụm từ trong trang. Chưa thử ở production.
+
 **MS179 · V2-M06 ngày 30/12/2026.** [Lịch sử dự báo](V2-M06-FORECAST.md) hiển thị tối đa sáu kỳ của chiến dịch. Chỉ tính chênh lệch khi có dự báo duyệt đúng hạn và có giao dịch. Còn đối chiếu giao dịch bên ngoài và đánh giá với dữ liệu được cấp phép.
 
 **MS178 · V2-M06 ngày 30/12/2026.** [Dự báo đầu kỳ](V2-M06-FORECAST.md) trong lab cần người duyệt độc lập. Báo cáo tài chính tính riêng chênh lệch với dự báo đã duyệt và với mốc tham chiếu từ tháng trước. Chưa kiểm chứng căn cứ bằng hợp đồng hoặc giao dịch thật.

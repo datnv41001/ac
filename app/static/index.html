@@ -279,21 +279,21 @@
         <section id="owner-overview" data-screen="owner" aria-label="Doanh nghiệp của bạn" hidden></section>
         <section id="icp-profile" data-screen="knowledge" class="knowledge" aria-labelledby="icp-title" hidden>
           <header class="knowledge-heading"><h2 id="icp-title">Chân dung khách hàng mục tiêu</h2><button id="icp-reload" type="button" class="secondary">Tải lại</button></header>
-          <p class="work-intro">Mỗi sản phẩm có một chân dung khách hàng. Chiến lược chỉ dùng thông tin đã duyệt và còn nguồn.</p>
+          <p class="work-intro">Mỗi sản phẩm một chân dung. Chiến lược chỉ dùng dữ liệu đã duyệt và còn nguồn.</p>
           <label>Sản phẩm đang xem<select id="icp-product"></select></label>
           <p id="icp-status" role="status" aria-live="polite" tabindex="-1"></p>
           <div id="icp-board"></div>
         </section>
         <section id="knowledge-watch" data-screen="knowledge" class="knowledge" aria-labelledby="knowledge-watch-title" hidden>
           <header class="knowledge-heading"><h2 id="knowledge-watch-title">Nguồn cần xem lại</h2><button id="knowledge-watch-reload" type="button" class="secondary">Tải lại</button></header>
-          <p class="work-intro">Mở giá, nguồn hoặc quy định đã duyệt để xem công việc liên quan. Bạn chỉ có thể xem ở đây.</p>
+          <p class="work-intro">Chỉ xem các việc liên quan đến giá, nguồn hoặc quy định đã duyệt.</p>
           <p class="work-intro">Tài liệu viết tay không gắn nguồn cần được kiểm tra riêng.</p>
           <p id="knowledge-watch-status" role="status" aria-live="polite"></p>
           <div id="knowledge-watch-board"></div>
         </section>
         <section id="figures" data-screen="knowledge" class="knowledge" aria-labelledby="figures-title" hidden>
           <header class="knowledge-heading"><h2 id="figures-title">Số liệu đã nhập</h2><button id="figures-reload" type="button" class="secondary">Tải lại</button></header>
-          <p class="work-intro">Nhập CSV quảng cáo, web, tìm kiếm hoặc câu trả lời AI cho thương hiệu đang chọn. Mỗi tệp được giữ nguyên và chỉ tính một lần.</p>
+          <p class="work-intro">Nhập CSV quảng cáo, web, tìm kiếm hoặc câu trả lời AI cho thương hiệu này. Tệp giữ nguyên, chỉ tính một lần.</p>
           <p id="figures-status" role="status" aria-live="polite"></p>
           <div id="figures-board"></div>
         </section>
@@ -485,7 +485,7 @@
         <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Tạo khách hàng, thương hiệu và chiến dịch trong Thiết lập nghiệp vụ.</div></div>
         <section id="quarter-strategy" data-screen="campaigns" class="engine-card" aria-labelledby="quarter-title" hidden>
           <h3 id="quarter-title">Chiến lược quý</h3>
-          <p class="work-intro">Chọn ưu tiên, lý do, ba mức ngân sách và một KPI chính cho mỗi quý. Chỉ gắn kế hoạch với chiến lược đã duyệt.</p>
+          <p class="work-intro">Chỉ gắn kế hoạch với chiến lược đã duyệt.</p>
           <label>Thương hiệu của chiến lược<select id="quarter-brand"></select></label>
           <button id="quarter-reload" type="button" class="secondary">Tải lại</button>
           <p id="quarter-notice" role="status" aria-live="polite" tabindex="-1"></p>
@@ -500,7 +500,7 @@
         </section>
         <section id="rival-prices" data-screen="campaigns" aria-labelledby="rival-title" hidden>
           <h3 id="rival-title">Giá đối thủ</h3>
-          <p class="work-intro">So giá trên thẻ bán hàng với báo giá đối thủ theo cùng đơn vị và cách tính thuế.</p>
+          <p class="work-intro">So giá cùng đơn vị và cách tính thuế.</p>
           <label>Chiến dịch cần so giá<select id="rival-campaign"></select></label>
           <button type="button" id="rival-again">Đọc lại</button>
           <p id="rival-status" role="status" aria-live="polite"></p>
@@ -509,13 +509,13 @@
         <section id="weekly-report" data-screen="campaigns" class="panel" aria-label="Báo cáo tuần cho khách" hidden></section>
         <section id="optimization-questions" data-screen="campaigns" class="engine-card" aria-labelledby="questions-title" hidden>
           <h3 id="questions-title">Giữ, đổi, dừng hay thử nghiệm</h3>
-          <p class="work-intro">Chọn chiến dịch ở trên và đặt câu hỏi trước khi có số liệu. Đến hẹn, nếu chưa đủ điều kiện, xem lý do tại HOLD.</p>
+          <p class="work-intro">Đặt câu hỏi trước khi có số liệu. Đến hạn, xem lý do tạm dừng tại HOLD.</p>
           <p id="questions-notice" role="status" aria-live="polite" tabindex="-1"></p>
           <div id="questions-board"></div>
         </section>
         <section id="brand-memory" data-screen="campaigns" class="engine-card" aria-labelledby="memory-title" hidden>
           <h3 id="memory-title">Điều đã học về thương hiệu</h3>
-          <p class="work-intro">Quyết định, điểm cần sửa và sở thích từ các lần làm trước chỉ để tham khảo. Hệ thống không tự áp dụng.</p>
+          <p class="work-intro">Chỉ để tham khảo. Hệ thống không tự áp dụng.</p>
           <label>Chiến dịch sắp làm<select id="memory-campaign"></select></label>
           <p id="memory-notice" role="status" aria-live="polite" tabindex="-1"></p>
           <div id="memory-board"></div>
@@ -528,7 +528,7 @@
           <div id="desk-cases"></div>
         </section>
         <section id="campaign-lab" data-screen="campaigns" class="panel" aria-labelledby="lab-title" hidden>
-          <div class="section-head"><div><h3 id="lab-title">Mô phỏng chiến dịch RFQ</h3><p class="work-intro">Mô phỏng từ tiếp cận người mua đến đối soát doanh thu. Mọi tác vụ dùng dữ liệu tổng hợp.</p></div></div>
+          <div class="section-head"><div><h3 id="lab-title">Mô phỏng chiến dịch RFQ</h3><p class="work-intro">Toàn bộ quy trình dùng dữ liệu tổng hợp.</p></div></div>
           <form id="lab-form"><label>Chiến dịch làm việc<select id="lab-campaign" required></select></label><button type="submit">Chạy kịch bản B2B</button></form>
           <p id="lab-status" role="status" aria-live="polite"></p>
           <div id="lab-results"></div>

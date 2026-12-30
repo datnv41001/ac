@@ -593,6 +593,13 @@ body:is([data-access=staff],[data-access=portal]) #workspace-sidebar :is(button,
   #command-center { min-block-size:calc(100svh + 4rem); align-content:start; }
 }
 
+#section-menu input[type=search] {
+  width:100%; max-width:none; margin:0 0 var(--amc-space-2);
+  min-height:var(--amc-control); background:var(--paper); color:var(--ink);
+  border:1px solid var(--amc-line); font-size:1rem;
+}
+#section-menu input::placeholder { color:var(--muted); opacity:1; }
+#section-menu [role=status] { margin:0; font-size:.875rem; color:var(--muted); }
 #section-menu button {
   display:block; width:100%; min-height:var(--amc-control); text-align:left;
   padding:var(--amc-space-2); margin:0; color:var(--ink); background:transparent;

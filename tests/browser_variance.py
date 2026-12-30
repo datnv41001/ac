@@ -1,0 +1,167 @@
+"""V2-M06. Distinguish offsetting monthly errors, an exact forecast and missing comparisons."""
+from datetime import datetime
+import json
+import os
+from pathlib import Path
+from time import monotonic
+
+import pytest
+from playwright.sync_api import expect, sync_playwright
+
+from browser_c3_content_gate import client, local_api  # noqa: F401
+from browser_visual_checks import contrast, no_motion
+from test_channel_editions import workforce as workforce_fixture
+from test_claim_desk import reader
+from test_revops import advance_month
+from test_revops_forecast import preview, propose, review, save
+from test_rfq_aftercare import settle, win
+from test_rfq_quotes import OWNER, sqlite_quotes
+
+workforce = workforce_fixture
+TARGET = "#desk-revops .forecast-history"
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, monkeypatch, tmp_path):
+    out = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "variance"
+    out.mkdir(parents=True, exist_ok=True)
+    errors, views = [], []
+
+    def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
+        root = base + "/campaigns/" + plan["campaign_id"]
+        report = root + "/revops"
+        history = report + "/forecast/history?analysis=true&month="
+        admin = reader(api, owner, "admin")
+        for inquiry in (first, second):
+            win(api, owner, sales, base, plan, inquiry)
+
+        with monkeypatch.context() as clock, local_api() as origin, sync_playwright() as pw:
+            def approve_and_advance(amount):
+                save(api, root, owner, propose(preview(api, root, owner), amount), "pending")
+                save(api, root, admin, review(preview(api, root, admin)), "approved")
+                approved = preview(api, root, admin)
+                at = advance_month(clock, datetime.fromisoformat(approved["approved_at"]))
+                return approved["month"], at.isoformat()
+
+            exact, at = approve_and_advance(2_150_000)
+            settle(api, owner, base, plan, first, "confirm", 6, amount_vnd=2_150_000, occurred_at=at)
+            short, at = approve_and_advance(0)
+            settle(api, owner, base, plan, first, "refund", 7, amount_vnd=250_000,
+                   reason="Hoàn một phần.", occurred_at=at)
+            high, at = approve_and_advance(1_900_000)
+            settle(api, owner, base, plan, second, "confirm", 6, amount_vnd=2_150_000, occurred_at=at)
+            current, at = approve_and_advance(100_000)
+            settle(api, owner, base, plan, second, "refund", 7, amount_vnd=300_000,
+                   reason="Hoàn hàng kỳ này.", occurred_at=at)
+
+            browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+            try:
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce", has_touch=True)
+                page.on("pageerror", lambda error: errors.append(str(error)))
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
+                form = page.locator("#login-form")
+                form.get_by_label("Email").fill(owner["email"])
+                form.get_by_label("Mật khẩu").fill(owner["password"])
+                form.get_by_label("Mật khẩu").press("Enter")
+                with page.expect_response(lambda r: r.url.endswith(root + "/business-desk/" + OWNER + "/inbox")):
+                    page.locator("#desk-campaign").select_option(plan["campaign_id"])
+                box = page.locator("#desk-revops")
+                section = page.locator(TARGET)
+                toggle = section.locator(":scope > summary")
+                summary = section.locator(".variance-summary")
+                rows = section.locator("tbody tr")
+
+                def select(month):
+                    year, number = month.split("-")
+                    box.get_by_label("Năm đối soát").select_option(year)
+                    box.get_by_label("Tháng đối soát").select_option(number)
+                    expect(summary).to_have_count(0)
+                    box.get_by_role("button", name="Xem báo cáo", exact=True).press("Enter")
+                    expect(box).to_have_attribute("data-month", month)
+                    toggle.press("Enter")
+                    expect(section).to_have_attribute("data-state", "ready")
+
+                box.locator(":scope > summary").press("Enter")
+                expect(box).to_have_attribute("data-month", current)
+                expect(summary).to_have_count(0)
+                started = monotonic()
+                with page.expect_response(lambda r: r.url.endswith(history + current)) as loaded:
+                    toggle.press("Enter")
+                assert loaded.value.ok and loaded.value.request.method == "GET"
+                expect(section).to_have_attribute("data-state", "ready")
+                loaded_ms = round((monotonic() - started) * 1000)
+                expect(summary).to_be_visible()
+                expect(summary).to_contain_text("3/5 tháng đã kết thúc")
+                expect(summary).to_contain_text("1 vượt · 1 hụt · 1 khớp")
+                expect(summary.locator("bdi")).to_have_text(["0 VND", "500.000 VND", "+250.000 VND"])
+                expect(summary).to_contain_text("Lệch nhiều nhất · " + "/".join(high.split("-")[::-1]))
+                # The open month has a larger absolute deviation but must not set the scale.
+                expect(rows.first).to_contain_text("Tạm tính")
+                expect(rows.first).to_contain_text("-400.000 VND")
+                expect(rows.first.locator("svg")).to_have_count(0)
+                expect(rows.locator("svg[aria-hidden=true]")).to_have_count(3)
+                for month, left, width in [(high, 50, 50), (short, 0, 50), (exact, 50, 0)]:
+                    mark = section.locator(f'tr[data-month="{month}"] svg rect')
+                    expect(mark).to_have_attribute("x", str(left))
+                    expect(mark).to_have_attribute("width", str(width))
+
+                for width, height in ((1440, 900), (820, 1180), (390, 844), (320, 740)):
+                    size = {"width": width, "height": height}
+                    page.set_viewport_size(size)
+                    for theme in ("light", "dark"):
+                        label = f"variance-{width}-{theme}"
+                        page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+                        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                        section.evaluate("e => e.scrollIntoView({block:'center'})")
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        assert section.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                        assert summary.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                        audit = contrast(page, TARGET, label)
+                        assert not audit["failed"] and not audit["unresolved"], audit
+                        assert not no_motion(page)
+                        views.append(dict(width=width, height=height, theme=theme, checked=audit["checked"],
+                                          minimum_ratio=audit["minimum_ratio"]))
+                        full = max(height, section.evaluate("e => e.offsetHeight + 40"))
+                        page.set_viewport_size(dict(size, height=full))
+                        section.screenshot(path=out / (label + ".png"), animations="disabled")
+                        page.set_viewport_size(size)
+
+                # Replay corrupt aggregates on the same campaign. No rows or amounts may remain.
+                toggle.tap()
+                expect(section).to_have_attribute("data-state", "idle")
+                expect(summary).to_have_count(0)
+                for changed in ({"absolute_error_vnd": 0}, {"largest_month": short}, {"closed_count": 6}):
+                    def corrupt(route):
+                        response = route.fetch()
+                        body = response.json()
+                        body["analysis"].update(changed)
+                        route.fulfill(response=response, json=body)
+                    page.route("**" + history + current, corrupt, times=1)
+                    toggle.press("Enter")
+                    expect(section).to_have_attribute("data-state", "error")
+                    expect(section.get_by_role("status")).to_contain_text("Không thể xác minh sai lệch")
+                    expect(rows).to_have_count(0)
+                    expect(summary).to_have_count(0)
+                    toggle.press("Enter")
+                    expect(section).to_have_attribute("data-state", "idle")
+                select(short)
+                expect(summary.locator("bdi")).to_have_text(["-250.000 VND", "250.000 VND", "-250.000 VND"])
+                expect(summary).to_contain_text("2/6 tháng đã kết thúc")
+                select(exact)
+                expect(summary.locator("bdi")).to_have_text(["0 VND", "0 VND"])
+                expect(summary).not_to_contain_text("Lệch nhiều nhất")
+                expect(rows.locator("svg")).to_have_count(0)
+                select("2000-01")
+                expect(summary).to_have_count(0)
+                expect(section.locator(".variance-empty")).to_contain_text("Chưa có tháng")
+                expect(rows).to_have_count(1)
+                expect(rows.locator("svg")).to_have_count(0)
+                assert not errors, errors
+                (out / "metrics.json").write_text(json.dumps({
+                    "browser": browser.version, "synthetic": True, "database": "SQLite",
+                    "views": views, "timings": {"load_ms": loaded_ms},
+                }, indent=2), encoding="utf8")
+            finally:
+                browser.close()
+
+    sqlite_quotes(api, workforce, monkeypatch, inspect)

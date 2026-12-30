@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS179 · 30ca3b158e · 2171 đạt, 1200 bỏ qua, 0 lỗi, 43 subtest. Ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS179 dd9482fde32c APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS180 74b9adbc504a APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS178](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) đến dự báo.
+[Phiếu MS173–MS179](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS179 · AD-13 · V2-M06** · Nền datnv41001/ac main 2671e8ed77832f3bfc98146101cb8977548d7e92. §8.9, §9. Lịch sử 6 tháng cho quản lý, gọn UI. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà màn hình. Lab. Không model hay tiền thật. Kiểm thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng khi sai quyền, SHA hoặc khóa. Lùi sau dừng ghi, giữ nhật ký. evidence/AD-13/MS179.
-
-**MS179** · 30ca3b158e tích hợp. Xem A–D.
+**MS180 · AD-13 · V2-M06** · Nền datnv41001/ac main 7957e5155b45ff8a235e97af08125829975a5b79. §8.9, §9. Quản lý cần thấy mức hụt và tháng lệch nhất. Điều phối API, variance_qa kiểm số, analysis_ui làm bảng, simplify gọn khung. Thử 0, hoàn, thiếu, ranh tháng, quyền. Thêm 2 ca PG bỏ qua ở SQLite. Lab, không model. Kiểm sàn, PG, UI, runtime, CI. Dừng nếu sai SHA, quyền hay khóa. Lùi API cũ, giữ nhật ký. evidence/AD-13/MS180.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

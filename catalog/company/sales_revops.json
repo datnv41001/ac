@@ -230,9 +230,11 @@
         "tests/test_revops_forecast.py::test_forecast_variance_uses_refund_month_and_keeps_naive_benchmark",
         "tests/test_forecast_history.py::test_forecast_history_is_financial_and_campaign_scoped",
         "tests/test_forecast_history.py::test_forecast_history_rolls_at_vietnam_midnight_and_uses_latest_revision",
-        "tests/test_forecast_history.py::test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts"
+        "tests/test_forecast_history.py::test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts",
+        "tests/test_forecast_variance.py::test_variance_is_opt_in_and_finance_only",
+        "tests/test_forecast_variance.py::test_variance_closes_at_local_midnight_and_recomputes_overlapping_windows"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Tính riêng sai lệch của tháng đã kết thúc đủ dữ liệu. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [

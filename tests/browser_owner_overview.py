@@ -69,6 +69,8 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
             expect(tile(page, "money")).to_contain_text("Trần 10.000 đ, đã dùng 8.500 đ, còn 1.500 đ")
             expect(tile(page, "money")).to_contain_text("4 trên 5 chiến dịch chưa có số liệu")
+            expect(page.locator(".owner-shared")).to_have_text("4 trên 5 chiến dịch thiếu cả 4 chỉ số chính.")
+            expect(page.locator(".owner-tile .owner-gap:visible")).to_have_count(0)
             expect(tile(page, "work")).to_contain_text("đang làm")
             expect(tile(page, "customers").locator("strong")).to_have_text("2 yêu cầu")
             expect(tile(page, "revenue").locator("strong")).to_have_text("500.000 đ")
@@ -90,6 +92,7 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(row).to_contain_text("Chưa có số liệu")
             assert page.locator("#owner-overview img").count() == 0
 
+            expect(tile(page, "revenue").locator("details .owner-gap")).to_be_visible()
             # An earlier month has no record: no zero is shown. While it loads, what stands below the figures does not move.
             held = []
             page.route("**/owner-overview*", lambda route: held.append(route))
@@ -98,6 +101,7 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             page.get_by_label("Tháng", exact=True).select_option(index=5)
             expect(tile(page, "money").locator("strong")).to_have_text("Đang tải…")
             assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
+            expect(page.locator(".owner-shared")).to_have_count(0)
             held.pop().continue_()
             for name in ("money", "work", "customers", "revenue"):
                 expect(tile(page, name).locator("strong")).to_have_text("Chưa có số liệu")
@@ -109,6 +113,25 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             page.get_by_label("Xem số của", exact=True).select_option(label=other)
             expect(tile(page, "money").locator("strong")).to_have_text("Chưa có số liệu")
             expect(page.locator("#owner-decisions")).not_to_contain_text("«display»")
+
+            # Four equal counts may refer to different campaigns. Show separate gaps in that case.
+            def different_coverage(route):
+                response = route.fetch()
+                data = response.json()
+                rows = data["campaigns"]
+                paid = next(c for c in rows if c["spent_vnd"] is not None)
+                other_row = next(c for c in rows if c["spent_vnd"] is None)
+                other_row["spent_vnd"], paid["spent_vnd"] = paid["spent_vnd"], None
+                route.fulfill(response=response, json=data)
+
+            page.route("**/owner-overview*", different_coverage)
+            page.get_by_label("Xem số của", exact=True).select_option(label="Tất cả khách hàng")
+            expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
+            expect(page.locator(".owner-shared")).to_have_count(0)
+            expect(page.locator(".owner-brief .owner-gap:visible")).to_have_count(4)
+            page.unroute("**/owner-overview*")
+            page.get_by_label("Xem số của", exact=True).select_option(label=other)
+            expect(tile(page, "money").locator("strong")).to_have_text("Chưa có số liệu")
 
             # A failed read says so, shows no figure and can be tried again.
             page.route("**/owner-overview*", lambda route: route.abort())

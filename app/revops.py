@@ -260,13 +260,18 @@ def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | 
 
 @router.get("/revops/forecast/history")
 def forecast_history(tenant_id: str, campaign_id: str, month: periods.Month,
-                     user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+                     user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                     analysis: bool = False):
     store = campaign_store(db, user, tenant_id, campaign_id, write=False)
     if not store.approver:
         missing()
-    if month > periods.month_of(store.now()):
+    current = periods.month_of(store.now())
+    if month > current:
         raise HTTPException(422, "Chọn tháng hiện tại hoặc một tháng trước đó.")
-    return forecasts.history(store, campaign_id, month, periods.ledger(operations.entries(store, campaign_id)))
+    result = forecasts.history(store, campaign_id, month, periods.ledger(operations.entries(store, campaign_id)))
+    if analysis:
+        result["analysis"] = forecasts.analyze_variance(result["months"], current)
+    return result
 
 
 @router.get("/revops/forecast")

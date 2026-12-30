@@ -56,7 +56,7 @@ def test_forecast_history_for_selected_period_and_late_read(api, workforce, monk
         admin = reader(api, owner, "admin")
         win(api, owner, sales, base, plan, first)
         target = "#desk-revops .forecast-history"
-        history = path + "/history?month="
+        history = path + "/history?analysis=true&month="
 
         def enter(page, actor, role):
             form = page.locator("#login-form")
@@ -133,7 +133,11 @@ def test_forecast_history_for_selected_period_and_late_read(api, workforce, monk
                 menu = page.locator("#section-menu")
                 shortcut = menu.get_by_role("button", name="Đối soát doanh thu theo tháng", exact=True)
                 expect(shortcut).to_be_visible()
-                shortcut.press("Enter")
+                search = menu.get_by_role("searchbox")
+                search.fill("doi soat")
+                expect(shortcut).to_be_visible()
+                expect(menu.locator("button:visible")).to_have_count(1)
+                search.press("Enter")
                 expect(report_box.locator(":scope > summary")).to_be_focused()
                 expect(report_box).not_to_have_attribute("open", "")
                 with page.expect_response(lambda r: r.url.endswith(report)):

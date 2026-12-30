@@ -546,11 +546,11 @@ function createCampaignRoleDesk(api,mayLeave) {
         return result?.campaign_id===selected && result.month===end && Array.isArray(result.months) && result.months.length===count &&
           result.months.every((row,index)=>{
             const period=new Date(Date.UTC(y,m-1-index,1)).toISOString().slice(0,7);
-            if(row?.month!==period || !Object.hasOwn(states,row.status) || !Number.isSafeInteger(row.revision) ||
+            if(row?.month!==period || typeof row.status!=='string' || !Object.hasOwn(states,row.status) || !Number.isSafeInteger(row.revision) ||
               !(row.net_vnd===null || Number.isSafeInteger(row.net_vnd)))return false;
             if(row.status==='missing')return row.revision===0 && row.amount_vnd===null && row.basis===null &&
               row.proposed_at===null && row.approved_at===null && row.variance_vnd===null;
-            if(row.revision<1 || !forecastAmount(row.amount_vnd) || !Object.hasOwn(forecastBases,row.basis) ||
+            if(row.revision<1 || !forecastAmount(row.amount_vnd) || typeof row.basis!=='string' || !Object.hasOwn(forecastBases,row.basis) ||
               !forecastTime(row.proposed_at))return false;
             if(row.status!=='approved')return row.approved_at===null && row.variance_vnd===null;
             return forecastTime(row.approved_at) && (row.net_vnd===null?row.variance_vnd===null:
@@ -558,7 +558,71 @@ function createCampaignRoleDesk(api,mayLeave) {
           });
       }
 
-      function show(rows){
+      // The history request can cross midnight. Match the report's period and recompute
+      // from the returned rows before showing a total, including the most recent tie.
+      function verifiedAnalysis({analysis,months}){
+        if(!analysis || !['running','ended'].includes(data.status))return false;
+        const closed=months.slice(data.status==='running'?1:0);
+        const compared=closed.filter(row=>row.variance_vnd!==null);
+        const values=compared.map(row=>row.variance_vnd);
+        const above=values.filter(v=>v>0).length, below=values.filter(v=>v<0).length;
+        const absolute=values.reduce((sum,v)=>sum+Math.abs(v),0);
+        const peak=Math.max(0,...values.map(Math.abs));
+        const largest=peak?compared.find(row=>Math.abs(row.variance_vnd)===peak).month:null;
+        return Number.isSafeInteger(absolute) && analysis.closed_count===closed.length &&
+          analysis.compared_count===values.length && analysis.above_count===above && analysis.below_count===below &&
+          analysis.on_target_count===values.length-above-below && analysis.largest_month===largest &&
+          analysis.net_variance_vnd===(values.length?values.reduce((sum,v)=>sum+v,0):null) &&
+          analysis.absolute_error_vnd===(values.length?absolute:null);
+      }
+
+      function summarize(rows,a){
+        if(!a.compared_count){
+          node(body,'p',a.closed_count?'Chưa có tháng đã kết thúc đủ dữ liệu để so sánh.':
+            'Chưa có tháng nào kết thúc.').className='variance-empty';
+          return 0;
+        }
+        const list=node(body,'dl');list.className='variance-summary';
+        list.setAttribute('aria-label','Sai lệch dự báo các tháng đã kết thúc');
+        function figure(label,value,hint){
+          const pair=node(list,'div');
+          node(pair,'dt',label);
+          const amount=node(pair,'dd');
+          node(amount,'bdi',value);
+          if(hint)node(amount,'small',hint);
+        }
+        const signed=n=>(n>0?'+':'')+money(n);
+        figure('Chênh lệch ròng',signed(a.net_variance_vnd),
+          'So '+a.compared_count+'/'+a.closed_count+' tháng đã kết thúc');
+        figure('Tổng sai lệch tuyệt đối',money(a.absolute_error_vnd),
+          a.above_count+' vượt · '+a.below_count+' hụt · '+a.on_target_count+' khớp');
+        if(!a.largest_month)return 0;
+        const largest=rows.find(row=>row.month===a.largest_month);
+        figure('Lệch nhiều nhất · '+forecastMonth(largest.month),signed(largest.variance_vnd));
+        return Math.abs(largest.variance_vnd);
+      }
+
+      // The signed amount remains the accessible value. The common scale excludes the running month.
+      function bar(cell,variance,peak){
+        const graphic=document.createElementNS('http://www.w3.org/2000/svg','svg');
+        graphic.setAttribute('aria-hidden','true');
+        graphic.setAttribute('viewBox','0 0 100 10');
+        graphic.setAttribute('preserveAspectRatio','none');
+        const width=Math.abs(variance)/peak*50;
+        const mark=document.createElementNS(graphic.namespaceURI,'rect');
+        mark.setAttribute('x',variance<0?50-width:50);
+        mark.setAttribute('width',width);
+        mark.setAttribute('y',2);
+        mark.setAttribute('height',6);
+        mark.setAttribute('rx',1);
+        const zero=document.createElementNS(graphic.namespaceURI,'path');
+        zero.setAttribute('d','M50 0V10');
+        graphic.append(mark,zero);
+        cell.append(graphic);
+      }
+
+      function show(rows,analysis){
+        const peak=summarize(rows,analysis);
         const table=node(body,'table');
         const first=forecastMonth(rows.at(-1).month), last=forecastMonth(end);
         node(table,'caption','Dự báo đầu kỳ · '+(first===last?last:first+' – '+last)+' · VND');
@@ -586,6 +650,9 @@ function createCampaignRoleDesk(api,mayLeave) {
             const cell=node(row,'td');cell.dataset.value=key;
             node(cell,'span',label).setAttribute('aria-hidden','true');
             node(cell,'bdi',(key==='variance_vnd' && item[key]>0?'+':'')+money(item[key]));
+            if(key==='variance_vnd' && peak && item[key]!==null && !(item.month===end && data.status==='running')){
+              bar(cell,item[key],peak);
+            }
           }
         }
         node(body,'p','Bản cuối mỗi tháng · Chênh lệch = doanh thu ròng − dự báo đã duyệt. “—” là chưa đủ dữ liệu.');
@@ -599,7 +666,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         body.replaceChildren();section.dataset.state='loading';
         note.textContent='Đang đọc lịch sử dự báo…';
         try{
-          const result=await api(path+'/forecast/history?month='+encodeURIComponent(end),'GET',null,false,request.signal);
+          const result=await api(path+'/forecast/history?analysis=true&month='+encodeURIComponent(end),'GET',null,false,request.signal);
           if(!valid() || request!==historyRequest)return;
           if(!verified(result)){
             section.dataset.state='error';
@@ -611,7 +678,12 @@ function createCampaignRoleDesk(api,mayLeave) {
             note.textContent='Doanh thu đã thay đổi. Chọn “Xem báo cáo” để cập nhật trước khi đối soát.';
             return;
           }
-          show(result.months);
+          if(!verifiedAnalysis(result)){
+            section.dataset.state='error';
+            note.textContent='Không thể xác minh sai lệch. Chọn “Xem báo cáo” để cập nhật.';
+            return;
+          }
+          show(result.months,result.analysis);
           note.textContent='';section.dataset.state='ready';
         }catch(e){
           if(!valid() || request!==historyRequest)return;

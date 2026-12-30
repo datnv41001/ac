@@ -54,7 +54,11 @@
       trigger.setAttribute('aria-controls',menu.id);trigger.setAttribute('aria-expanded','false');
       menu.addEventListener('toggle',event=>{
         trigger.setAttribute('aria-expanded',String(event.newState==='open'));
-        if(event.newState==='open') menu.querySelector('select:not([disabled]),button:not([disabled])')?.focus();
+        if(event.newState==='open'){
+          // Keyboard users can type immediately. A tap should not open the software keyboard.
+          const search=trigger.matches(':focus-visible') && menu.querySelector('input[type=search]');
+          (search || menu.querySelector('select:not([disabled]),button:not([disabled])'))?.focus();
+        }
       });
     }
     document.addEventListener('keydown', event => {

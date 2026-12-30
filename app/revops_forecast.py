@@ -118,6 +118,19 @@ def history_row(month, row, actual):
     return item
 
 
+def analyze_variance(rows, current_month):
+    """Compare finished calendar months only. No receipts and zero receipts differ."""
+    closed = [row for row in rows if row["month"] < current_month]
+    comparable = [row for row in closed if row["status"] == "approved" and row["net_vnd"] is not None]
+    errors = [row["variance_vnd"] for row in comparable]
+    # Break ties by month, including across years. Exact forecasts have no outlier.
+    peak, month = max(((abs(row["variance_vnd"]), row["month"]) for row in comparable), default=(0, None))
+    return dict(closed_count=len(closed), compared_count=len(errors),
+                above_count=sum(error > 0 for error in errors), below_count=sum(error < 0 for error in errors),
+                on_target_count=errors.count(0), net_variance_vnd=sum(errors) if errors else None,
+                absolute_error_vnd=sum(map(abs, errors)) if errors else None, largest_month=month if peak else None)
+
+
 def history(store, campaign_id, end, book):
     months = history_months(end)
     result = KnowledgeCommand.result

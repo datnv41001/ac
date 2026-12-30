@@ -85,7 +85,17 @@ function createOwnerOverview(api) {
     }
   }
 
-  function figures(data) {
+  // Only identical campaign sets can share one warning. Equal totals can hide different gaps.
+  function sharedGap(data) {
+    const rows=data.campaigns;
+    if(!rows.length)return 'Chưa có chiến dịch nào.';
+    const missing=data.totals.revenue_vnd.missing;
+    if(!missing || !tiles.every(t=>data.totals[t.figure].missing===missing))return '';
+    if(!rows.every(c=>tiles.every(t=>(c[t.figure]==null)===(c.revenue_vnd==null))))return '';
+    return count(missing)+' trên '+count(rows.length)+' chiến dịch thiếu cả 4 chỉ số chính.';
+  }
+
+  function figures(data,shared='') {
     const changed=data?.campaigns.filter(c=>c.later_changes).length;
     const flat=data && Object.fromEntries(Object.entries(data.totals).map(([name,t])=>[name,t.value]));
     for(const {tile,value,line,gap,explanation,rows} of view.boxes) {
@@ -97,6 +107,8 @@ function createOwnerOverview(api) {
       line.textContent=data.campaigns.length?brief(tile.key,flat,changed):'';
       if(tile.key==='money' || tile.key==='customers')explanation.textContent=tile.line(flat);
       gap.textContent=!data.campaigns.length?'Chưa có chiến dịch nào.':total.missing?count(total.missing)+' trên '+count(data.campaigns.length)+' chiến dịch chưa có số liệu':'';
+      // Keep the exact coverage with the source when the shared warning is visible.
+      if(shared)rows.before(gap);else line.after(gap);
       for(const c of data.campaigns) {
         const row=node(rows,'li');
         link(row,c.sources[tile.key],c.name,tile.title);
@@ -153,9 +165,11 @@ function createOwnerOverview(api) {
       const names=Array.from({length:24},(_,n)=>new Date(Date.UTC(last.getUTCFullYear(),last.getUTCMonth()-n,1)).toISOString().slice(0,7));
       view.months.replaceChildren(...names.map(name=>new Option(spoken(name),name)));
       view.months.value=month=data.month;
-      figures(data);lists(data);
+      const shared=sharedGap(data);
+      figures(data,shared);lists(data);
       view.status.textContent=(data.status==='running'?'Số tháng này tạm tính.':'Số liệu '+spoken(data.month)+'.')+
         ' Quyết định và rủi ro theo hiện tại.';
+      if(shared)node(view.status,'span',shared,'owner-gap owner-shared');
       if(data.campaigns_left_out)node(view.status,'span','Còn '+count(data.campaigns_left_out)+
         ' chiến dịch chưa tính trong cả ba phần. Chọn từng khách hàng để kiểm tra.','owner-gap');
     } catch(error) {

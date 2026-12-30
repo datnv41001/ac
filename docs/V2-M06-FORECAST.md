@@ -57,3 +57,32 @@ Phản hồi có `campaign_id`, `month` và `months`. Bỏ kết quả khác chi
 **Kiểm tra** · [API trên SQLite và PostgreSQL](../tests/test_forecast_history.py) kiểm phạm vi chiến dịch, chuyển năm, tháng nhuận và bút toán. [Chromium](../tests/browser_forecast_history.py) kiểm đổi tháng, mở căn cứ, lỗi và phản hồi đến muộn.
 
 **Căn cứ thiết kế** · [HubSpot](https://knowledge.hubspot.com/forecast/use-the-forecast-tool) mô tả cách tra cứu dự báo theo kỳ. [W3C WAI](https://www.w3.org/WAI/tutorials/tables/) hướng dẫn liên kết tiêu đề hàng, cột với ô dữ liệu. [SQLAlchemy](https://docs.sqlalchemy.org/en/20/tutorial/data_select.html#using-window-functions) minh họa hàm cửa sổ. [Mã AMC](../app/revops_forecast.py) lọc theo chiến dịch và kỳ, dùng `row_number()` để chọn phiên bản cao nhất mỗi tháng. Khoảng sáu tháng và hạn duyệt theo giờ Việt Nam là lựa chọn của AMC.
+
+## Sai lệch các tháng đã kết thúc
+
+Trong **Chiến dịch**, chọn **Đến mục trong trang**, tìm `doi soat`, chọn **Đối soát doanh thu theo tháng** rồi mở báo cáo và lịch sử. Trên đầu bảng có số tháng được so với số tháng đã kết thúc. Tháng hiện tại theo UTC+7 chỉ hiện tạm tính trong bảng.
+
+| Ví dụ theo tháng | Dự báo đã duyệt | Ròng | Ròng trừ dự báo |
+|---|---:|---:|---:|
+| Tháng 1 | 120.000 | −50.000 | −170.000 |
+| Tháng 2 | 0 | 170.000 | +170.000 |
+| Tháng 3 đang chạy | 400.000 | 0 | Tạm tính −400.000 |
+
+Hai tháng đầu có **chênh lệch ròng 0 đồng** nhưng **tổng sai lệch tuyệt đối 340.000 đồng**. Khi độ lệch bằng nhau, chọn tháng gần nhất, ở đây là tháng 2. Vạch giữa mỗi thanh là 0, hụt bên trái, vượt bên phải, độ dài so với tháng lệch nhất. Dấu và số tiền vẫn đọc được khi không phân biệt màu. Tổng tuyệt đối tăng theo số tháng, cần đọc cùng số tháng đủ dữ liệu.
+
+### Hợp đồng đọc từ MS180
+
+Thêm `analysis=true` vào API lịch sử để nhận thêm `analysis` trên cùng kết quả. Bỏ tham số hoặc truyền `false` để giữ nguyên định dạng MS179. Không gọi thêm API hoặc ghi sổ. Quyền tài chính và giới hạn chiến dịch giữ nguyên.
+
+| Trường | Ý nghĩa |
+|---|---|
+| `closed_count` | Số tháng đã kết thúc trong cửa sổ, gồm cả tháng thiếu dữ liệu |
+| `compared_count` | Số tháng đã kết thúc, có dự báo được duyệt và ít nhất một bút toán. Số 0 và số âm hợp lệ |
+| `above_count`, `below_count`, `on_target_count` | Số tháng vượt, hụt, khớp. Tổng bằng số tháng so sánh |
+| `net_variance_vnd` | Tổng chênh lệch có dấu |
+| `absolute_error_vnd` | Tổng trị tuyệt đối từng chênh lệch |
+| `largest_month` | Tháng có sai lệch tuyệt đối lớn nhất, hoặc `null` nếu tất cả đều khớp hay chưa so được |
+
+Nếu chưa so được tháng nào thì hai tổng đều là `null`. Mỗi lần đọc tính lại từ cùng các dòng lịch sử. Điều chỉnh ghi muộn có thể thay đổi cả tổng và thứ tự. Nếu đang đọc qua nửa đêm chuyển tháng và các kỳ không còn khớp, mở lại báo cáo. Trình duyệt kiểm lại kết quả trước khi hiển thị. Thiếu dữ liệu, không đúng kỳ hay sai phạm vi không được thay bằng 0.
+
+Kiểm [API và phép tính](../tests/test_forecast_variance.py), [trình duyệt](../tests/browser_variance.py). Tham khảo [Forecasting: Principles and Practice, ấn bản 3](https://otexts.com/fpp3/toolbox.html) về sai số và hạn chế của tỷ lệ phần trăm khi có mẫu số bằng 0. AMC dùng tổng bằng đồng theo chiến dịch, không chia trung bình hoặc chấm điểm nhân viên. Mã cũ vẫn đọc được lịch sử khi lùi về MS179. Triển khai đồng bộ trình duyệt và API.
