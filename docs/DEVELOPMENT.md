@@ -47,12 +47,13 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 21. Thử [dự báo tháng tới](V2-M06-FORECAST.md) trước và đúng nửa đêm theo giờ Việt Nam. Kiểm tự duyệt, từ chối rồi lập lại, gửi lại lệnh sau khi đổi kỳ, hoàn tiền và quyền xem báo cáo. Đối chiếu cả dự báo 0 đồng lẫn tháng thiếu dự báo.
 22. Mở [lịch sử dự báo](V2-M06-FORECAST.md) qua đầu năm, kiểm bản cuối, kỳ thiếu, số ròng 0 và tháng chỉ có hoàn tiền. Chạy nhóm API trên cả SQLite và PostgreSQL lab.
 23. Kiểm `tests/test_forecast_variance.py` trên cả hai cơ sở dữ liệu và `tests/browser_variance.py` trên Chromium. Đối chiếu số 0, tháng thiếu, hai tháng bù trừ và giờ sang tháng ở Việt Nam.
+24. Kiểm `tests/test_forecast_trace.py`, `tests/test_trace_math.py` và `tests/browser_trace.py`. Xác nhận tổng cuối trang, bút toán ghi muộn qua kỳ, quyền và mã phiên bản khi hai khoản bù trừ nhau.
 
 ## CI
 
 | Sự kiện | Phạm vi |
 |---|---|
-| Đẩy mã lên `main` | `quick` kiểm [WF-01](WF-01.md) và [WF-02](WF-02.md) trên SQLite, Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. `navigation-history` chạy độc lập trên SQLite và Chromium, kiểm đăng nhập, điều hướng, dự báo, lịch sử và sai lệch. `quick` kiểm thêm ba ca lịch sử và hai ca sai lệch trên PostgreSQL. Giới hạn `quick` là 18 phút, hai job còn lại 15 phút mỗi job, chưa tính chờ runner. |
+| Đẩy mã lên `main` | `quick` kiểm [WF-01](WF-01.md) và [WF-02](WF-02.md) trên SQLite, Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. `navigation-history` chạy độc lập trên SQLite và Chromium, kiểm đăng nhập, điều hướng, dự báo, lịch sử và sai lệch. `quick` kiểm thêm ba ca lịch sử, hai ca sai lệch và ba ca truy nguyên trên PostgreSQL. `navigation-history` kiểm thêm bút toán trên SQLite và Chromium. Giới hạn `quick` là 18 phút, hai job còn lại 15 phút mỗi job, chưa tính chờ runner. |
 | Chỉ cập nhật sổ, lưu trữ, lịch sử sổ hoặc HANDOFF trên `main` | Bỏ qua workflow Verify bootstrap. |
 | Pull request | Chạy bộ đầy đủ trên mã đề xuất và bản ghép thử. Kiểm gói trên bản ghép. |
 | Tag hoặc [Run workflow](https://github.com/datnv41001/ac/actions/workflows/ci.yml) | Kiểm gói và bộ đầy đủ trên phiên bản chọn. Dùng trước quyết định phát hành sau khi xác minh hạn mức và quyền. |

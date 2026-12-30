@@ -78,6 +78,18 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(page.locator("#owner-risks")).to_contain_text("Sắp hết trần chi: đã dùng 85% của 10.000 đ")
             expect(page.locator("#owner-risks")).to_contain_text("lâu nhất 2 ngày")
             expect(page.locator("#owner-decisions")).to_contain_text("chưa gồm việc duyệt hồ sơ doanh nghiệp")  # what the list leaves out is said
+            # Each destination has one keyboard stop and one full-row hit area.
+            for row in page.locator(".owner-list li:visible").all():
+                dest = row.get_by_role("link")
+                expect(dest).to_have_count(1)
+                assert dest.bounding_box()["width"] >= row.bounding_box()["width"] - 1
+                assert dest.bounding_box()["height"] >= 44
+                label = dest.get_attribute("aria-label")
+                text = dest.locator("span").inner_text()
+                assert text in label
+                assert "Mở để quyết" not in dest.inner_text() and "Mở để xem" not in dest.inner_text()
+                if dest.locator("small").count():
+                    assert dest.locator("small").inner_text() in label
             action = page.locator("#owner-decisions li").filter(has_text="«display»")
             expect(action).to_be_hidden()
             page.locator("#owner-decisions .owner-other summary").press("Enter")
@@ -85,9 +97,16 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(action).to_contain_text("Chờ người khác")  # the owner scheduled it
 
             # A name with markup stays text; each campaign without a record says so.
-            tile(page, "revenue").locator("summary").focus()
+            source = tile(page, "revenue").locator(":scope > details > summary")
+            source.focus()
             page.keyboard.press("Enter")
             row = tile(page, "revenue").locator("li").filter(has_text="Đợt Tết")
+            expect(row).to_be_hidden()
+            expect(tile(page, "revenue").locator("li:visible")).to_have_count(1)
+            missing = tile(page, "revenue").locator(".owner-empty-sources")
+            expect(missing.locator("summary")).to_contain_text("4 trên 5 chiến dịch chưa có số liệu")
+            missing.locator("summary").press("Enter")
+            expect(row).to_be_visible()
             expect(row).to_contain_text(MARKUP)
             expect(row).to_contain_text("Chưa có số liệu")
             assert page.locator("#owner-overview img").count() == 0
@@ -96,16 +115,19 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             # An earlier month has no record: no zero is shown. While it loads, what stands below the figures does not move.
             held = []
             page.route("**/owner-overview*", lambda route: held.append(route))
-            tile(page, "revenue").locator("summary").click()
+            source.click()
             top = page.locator("#owner-decisions").bounding_box()["y"]
             page.get_by_label("Tháng", exact=True).select_option(index=5)
             expect(tile(page, "money").locator("strong")).to_have_text("Đang tải…")
             assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
             expect(page.locator(".owner-shared")).to_have_count(0)
+            expect(missing).to_have_count(0)
             held.pop().continue_()
             for name in ("money", "work", "customers", "revenue"):
                 expect(tile(page, name).locator("strong")).to_have_text("Chưa có số liệu")
             assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
+            expect(missing).to_have_count(1)
+            expect(missing).not_to_have_attribute("open", "")
             page.unroute("**/owner-overview*")
             page.get_by_label("Tháng", exact=True).select_option(index=0)
             expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
@@ -129,6 +151,13 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             expect(tile(page, "money").locator("strong")).to_have_text("8.500 đ")
             expect(page.locator(".owner-shared")).to_have_count(0)
             expect(page.locator(".owner-brief .owner-gap:visible")).to_have_count(4)
+            # A cap is valuable even without a month's spend.
+            money = tile(page, "money")
+            money.locator(":scope > details > summary").click()
+            capped = money.locator("li").filter(has_text="Trần 10.000 đ")
+            expect(capped).to_be_visible()
+            expect(capped).to_contain_text("Chưa có số liệu")
+            money.locator(":scope > details > summary").click()
             page.unroute("**/owner-overview*")
             page.get_by_label("Xem số của", exact=True).select_option(label=other)
             expect(tile(page, "money").locator("strong")).to_have_text("Chưa có số liệu")
@@ -165,7 +194,7 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                     ("#owner-decisions", "yêu cầu hoàn tiền", "#billing-desk", "Trả nhầm"),
                     ("#owner-decisions", "ra bên ngoài", "#actions-list", "proposed")):
                 if box.startswith("["):
-                    theirs.locator(box + " summary").click()
+                    theirs.locator(box + " > details > summary").click()
                 row = theirs.locator(box + " li").filter(has=theirs.locator(f"a[aria-label*='{name}'][href*='{walk.cid}'], a[aria-label*='{name}'][href='#/billing']"))
                 if box == "#owner-decisions" and not row.first.is_visible():
                     theirs.locator("#owner-decisions .owner-other summary").press("Enter")
@@ -184,7 +213,8 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                     expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
                     if folder := os.getenv("OWNER_SHOTS"):
                         view.screenshot(path=f"{folder}/dashboard-{width}-{theme}.png", full_page=True)
-                    tile(view, "money").locator("summary").click()
+                    tile(view, "money").locator(":scope > details > summary").click()
+                    expect(tile(view, "money").locator(".owner-empty-sources summary")).to_be_visible()
                     found = view.evaluate(MEASURE)
                     assert found == {"wide": 0, "low": [], "pale": []}, (width, theme, found)
                     if folder := os.getenv("OWNER_SHOTS"):

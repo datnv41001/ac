@@ -62,3 +62,9 @@ Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_
 | [Chủ doanh nghiệp](../tests/browser_owner_overview.py) | Đối chiếu nhóm thiếu cùng chiến dịch và khác chiến dịch. Mở nguồn từng chỉ số, đổi kỳ, kiểm khi mất kết nối. |
 
 Đối chiếu [WCAG 2.2, 1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html). Bằng chứng lab tại AD-13/MS180. Xem `web/variance/metrics.json` để biết thời gian đọc và tương phản mẫu. Còn cần người dùng thật đánh giá khả năng tìm và hiểu sai lệch.
+
+## MS181 · Kiểm tra bút toán và màn hình chủ
+
+- [Truy nguyên](../tests/browser_trace.py) qua chuột, cảm ứng và bàn phím ở 320, 390, 820 và 1440 px sáng tối. Không tải chi tiết khi chỉ mở lịch sử. Kiểm tổng lũy kế cuối cùng, hai trang, phản hồi 409, chứng từ trùng, dữ liệu đến muộn, mất mạng và thử lại. Esc trả về số đã chọn.
+- [Chủ doanh nghiệp](../tests/browser_owner_overview.py) kiểm cả dòng dẫn đến nguồn, nhãn cho người dùng bàn phím, ẩn bớt dòng thiếu và giữ hạn mức kể cả khi chưa có chi tiêu. Quyết định chỉ thực hiện ở màn hình đích.
+- Bằng chứng thử nghiệm ngoài Git tại AD-13/MS181. Đối chiếu `web/trace/metrics.json` và `screens/owner`. Chưa xác nhận trên thiết bị thật, sổ lớn hoặc bằng thử nghiệm với kế toán.

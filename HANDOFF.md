@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS181 · Truy nguyên sai lệch · 30/12/2026
+
+Mở [bút toán](docs/V2-M06-FORECAST.md) từ chênh lệch của một tháng đã kết thúc. Kiểm dấu, ghi muộn, tổng ở trang cuối và phản hồi khi sổ thay đổi. Quyền tài chính và bảng dữ liệu giữ nguyên. Tiếp quản theo mục 0 của sổ.
+
 ## MS180 · Sai lệch dự báo · 30/12/2026
 
 [Đối chiếu tháng đã kết thúc](docs/V2-M06-FORECAST.md). Kiểm tổng chênh lệch và tổng trị tuyệt đối khi hai tháng bù trừ, giao dịch đến muộn và phạm vi quyền. Mặc định API lịch sử vẫn giữ hợp đồng MS179. Không đổi schema. Đọc mục 0 của sổ trước khi tiếp quản.

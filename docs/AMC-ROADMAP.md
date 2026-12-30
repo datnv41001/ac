@@ -308,3 +308,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS180 · Sai lệch dự báo theo tháng
 
 [RevOps](V2-M06-FORECAST.md) so các tháng đã kết thúc theo chiến dịch. Trên cùng bảng, quản lý thấy số tháng đủ dữ liệu, chênh lệch ròng, tổng sai lệch tuyệt đối và tháng lệch nhất. Mở kiểm tra lý do theo chứng từ là phần việc tiếp theo. Không suy diễn tác động của Marketing từ chênh lệch doanh thu.
+
+## MS181 · Từ tháng đến chứng từ
+
+Chủ workspace và quản trị viên mở từng chênh lệch để xem [các khoản có dấu](V2-M06-FORECAST.md). Mỗi khoản có mã đơn và chứng từ, mỗi trang cùng phiên bản sổ. Bước kế tiếp là xem diễn biến một đơn qua nhiều tháng. Chưa có bằng chứng về giao dịch ngoài hệ thống.

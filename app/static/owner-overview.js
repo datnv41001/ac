@@ -37,6 +37,17 @@ function createOwnerOverview(api) {
     const a=node(parent,'a',text,'owner-link');
     a.href='#/'+source.screen+(query.size?'?'+query:'');
     if(about)a.setAttribute('aria-label',text+': '+about);
+    return a;
+  }
+
+  // The full row navigates to the source. Approval still happens on the destination screen.
+  function action(row,item,text,status) {
+    const a=link(row,item.source);
+    const purpose=status==='Chờ bạn'?'Mở để quyết':'Mở để xem';
+    a.setAttribute('aria-label',[status,text,item.campaign,purpose].filter(Boolean).join(' · '));
+    if(status)node(a,'b',status);
+    node(a,'span',text);
+    if(item.campaign)node(a,'small',item.campaign);
   }
 
   function build() {
@@ -62,7 +73,7 @@ function createOwnerOverview(api) {
       node(from,'summary','Nguồn số liệu').setAttribute('aria-label','Nguồn số liệu · '+tile.title);
       node(from,'p',tile.hint);
       const explanation=node(from,'p');
-      return {tile,value,line,gap,explanation,rows:node(from,'ul')};
+      return {tile,value,line,gap,explanation,rows:node(from,'ul'),rest:node(from,'div')};
     });
     const now=node(section,'div',null,'owner-now'), counters={};
     function list(title,id){
@@ -95,22 +106,37 @@ function createOwnerOverview(api) {
     return count(missing)+' trên '+count(rows.length)+' chiến dịch thiếu cả 4 chỉ số chính.';
   }
 
+  // A zero, a budget cap or a later adjustment still tells the owner something.
+  const extraFields={
+    revenue:['later_changes'], money:['cap_vnd','used_vnd','remaining_vnd'],
+    work:['finished','late'], customers:['customers'],
+  };
   function figures(data,shared='') {
     const changed=data?.campaigns.filter(c=>c.later_changes).length;
     const flat=data && Object.fromEntries(Object.entries(data.totals).map(([name,t])=>[name,t.value]));
-    for(const {tile,value,line,gap,explanation,rows} of view.boxes) {
+    for(const {tile,value,line,gap,explanation,rows,rest} of view.boxes) {
       explanation.textContent='';
+      line.after(gap);
       rows.replaceChildren();
+      rest.replaceChildren();
       if(!data){value.textContent='Đang tải…';value.dataset.empty='true';line.textContent=gap.textContent='';continue;}
       const total=data.totals[tile.figure];
       value.textContent=total.value==null?NONE:tile.show(total.value);value.dataset.empty=String(total.value==null);
       line.textContent=data.campaigns.length?brief(tile.key,flat,changed):'';
       if(tile.key==='money' || tile.key==='customers')explanation.textContent=tile.line(flat);
       gap.textContent=!data.campaigns.length?'Chưa có chiến dịch nào.':total.missing?count(total.missing)+' trên '+count(data.campaigns.length)+' chiến dịch chưa có số liệu':'';
-      // Keep the exact coverage with the source when the shared warning is visible.
-      if(shared)rows.before(gap);else line.after(gap);
+      if(shared)rows.before(gap);
+      const blank=new Set(data.campaigns.filter(c=>c[tile.figure]==null && extraFields[tile.key].every(key=>c[key]==null)));
+      let other;
+      if(blank.size>1){
+        const more=node(rest,'details',null,'owner-empty-sources');
+        const label=node(more,'summary');
+        if(shared && blank.size===total.missing)label.append(gap);
+        else label.textContent='Xem '+count(blank.size)+' chiến dịch chưa có số liệu';
+        other=node(more,'ul');
+      }
       for(const c of data.campaigns) {
-        const row=node(rows,'li');
+        const row=node(other && blank.has(c)?other:rows,'li');
         link(row,c.sources[tile.key],c.name,tile.title);
         node(row,'span',c[tile.figure]==null?NONE:tile.show(c[tile.figure]));
         const more=tile.line({...c,changed:c.later_changes?1:0});if(more && tile.key!=='revenue')node(row,'small',more);
@@ -137,8 +163,7 @@ function createOwnerOverview(api) {
     }
     for(const d of items) {
       const row=node(d.yours?waiting:other,'li'), text=decisions[d.kind]?.(d)||d.kind;row.dataset.yours=String(d.yours);
-      node(row,'b',d.yours?'Chờ bạn':d.kind==='external_action'?'Chỉ xem':'Chờ người khác');node(row,'span',text);if(d.campaign)node(row,'small',d.campaign);
-      link(row,d.source,d.yours?'Mở để quyết':'Mở để xem',text);
+      action(row,d,text,d.yours?'Chờ bạn':d.kind==='external_action'?'Chỉ xem':'Chờ người khác');
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
     const scope=node(view.decisions,'details',null,'owner-scope');
@@ -148,7 +173,7 @@ function createOwnerOverview(api) {
     const found=node(view.risks,'ul',null,'owner-list');
     for(const r of data.risks) {
       const row=node(found,'li'), text=risks[r.kind]?.(r)||r.kind;
-      node(row,'span',text);if(r.campaign)node(row,'small',r.campaign);link(row,r.source,'Mở để xem',text);
+      action(row,r,text);
     }
   }
 

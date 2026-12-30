@@ -2,7 +2,7 @@
 from collections import Counter, defaultdict
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy.orm import Session
 
 from . import campaign_operations as operations, period_report as periods, revops_costs as costs, revops_forecast as forecasts
@@ -10,6 +10,7 @@ from .campaign_planner import campaign_store
 from .campaign_role_desk import Desk, Role, ROUTING, scope_rows
 from .claim_desk import no_cache
 from .database import get_db
+from .input_rules import Offset
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import aware, missing, parse_time
 from .models import User
@@ -256,6 +257,24 @@ def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | 
     store = campaign_store(db, user, tenant_id, campaign_id, write=True)
     costs.require_finance(store)
     return costs.record(store, campaign_id, operations.entries(store, campaign_id), body)
+
+
+@router.get("/revops/forecast/trace")
+def forecast_trace(tenant_id: str, campaign_id: str, month: periods.Month,
+                   user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                   offset: Offset = 0, limit: Annotated[int, Query(ge=1, le=25)] = 10,
+                   snapshot: Annotated[str | None, Query(pattern=r"^[0-9a-f]{64}$")] = None):
+    store = campaign_store(db, user, tenant_id, campaign_id, write=False)
+    if not store.approver:
+        missing()
+    if month >= periods.month_of(store.now()):
+        raise HTTPException(422, "Chọn tháng đã kết thúc.")
+    if offset and not snapshot:
+        raise HTTPException(422, "Trang tiếp theo cần mã đối chiếu của trang trước.")
+    statement = forecasts.current(store, campaign_id, month)
+    book = periods.ledger(operations.entries(store, campaign_id))
+    return forecasts.trace_page(campaign_id, month, statement or None, book,
+                                offset=offset, limit=limit, snapshot=snapshot)
 
 
 @router.get("/revops/forecast/history")

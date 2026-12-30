@@ -86,3 +86,29 @@ Thêm `analysis=true` vào API lịch sử để nhận thêm `analysis` trên c
 Nếu chưa so được tháng nào thì hai tổng đều là `null`. Mỗi lần đọc tính lại từ cùng các dòng lịch sử. Điều chỉnh ghi muộn có thể thay đổi cả tổng và thứ tự. Nếu đang đọc qua nửa đêm chuyển tháng và các kỳ không còn khớp, mở lại báo cáo. Trình duyệt kiểm lại kết quả trước khi hiển thị. Thiếu dữ liệu, không đúng kỳ hay sai phạm vi không được thay bằng 0.
 
 Kiểm [API và phép tính](../tests/test_forecast_variance.py), [trình duyệt](../tests/browser_variance.py). Tham khảo [Forecasting: Principles and Practice, ấn bản 3](https://otexts.com/fpp3/toolbox.html) về sai số và hạn chế của tỷ lệ phần trăm khi có mẫu số bằng 0. AMC dùng tổng bằng đồng theo chiến dịch, không chia trung bình hoặc chấm điểm nhân viên. Mã cũ vẫn đọc được lịch sử khi lùi về MS179. Triển khai đồng bộ trình duyệt và API.
+
+## Từ chênh lệch đến bút toán
+
+Trong **Lịch sử dự báo**, chọn số ở cột **Chênh lệch**. Chỉ các tháng đã kết thúc có dự báo được duyệt và ít nhất một giao dịch mới mở được. Số 0 vẫn mở được. Mỗi lần chỉ mở một tháng. Chọn từng dòng để xem thời điểm phát sinh, thời điểm ghi sổ, tháng bán gốc, mã đơn và mã chứng từ. Dùng **Xem thêm** để đọc tiếp, **Đóng** hoặc Esc để quay lại số đã chọn.
+
+Ví dụ, dự báo tháng 2 là 2.000.000 đồng. Đơn bán trong tháng mang về 2.150.000 đồng. Khoản hoàn 250.000 đồng cho đơn tháng 1 phát sinh trong tháng 2, ghi vào tháng 3.
+
+| Thứ tự ghi | Phát sinh trong tháng 2 | Chênh lệch lũy kế |
+|---|---:|---:|
+| Mức đầu kỳ | — | −2.000.000 |
+| Xác nhận đơn | +2.150.000 | +150.000 |
+| Hoàn tiền, ghi muộn | −250.000 | −100.000 |
+
+Doanh thu ròng tháng 2 là 1.900.000 đồng. Lần hoàn này không sửa lại số tháng 1. Dòng cuối phải bằng chênh lệch trên bảng. Với điều chỉnh, chỉ cộng phần thay đổi. Khi hủy, trừ phần giá trị ròng còn lại. Sổ giữ thứ tự ghi kể cả khi thời điểm phát sinh trùng nhau. Đây là đối chiếu số tiền, không chứng minh nguyên nhân kinh doanh.
+
+### Đọc qua API từ MS181
+
+`GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/forecast/trace?month=YYYY-MM`. Chỉ chủ workspace hoặc quản trị viên có phạm vi phù hợp. Không ghi dữ liệu, không trả ghi chú tự do, danh tính người duyệt hay khóa gửi lệnh. Các API lịch sử cũ giữ nguyên.
+
+- Kết quả gồm chiến dịch, tháng, phiên bản dự báo, mức đã duyệt, ròng, chênh lệch, số bút toán và số ghi muộn. Mỗi phần tử `entries` có `receipt_id`, `rfq_id`, `kind`, `amount_vnd`, `sale_month`, `occurred_at`, `recorded_at`, `late` và `running_variance_vnd`.
+- Xét tháng theo UTC+7. `late` đúng nếu ghi từ đầu tháng sau. Loại bút toán gồm `sale`, `refund`, `correction` và `cancellation`. Tổng tiền có dấu của mọi trang bằng `net_vnd`. Lấy số đó trừ `amount_vnd` của dự báo để có `variance_vnd`.
+- `limit` từ 1 đến 25, mặc định 10. Vị trí bắt đầu `offset` theo giới hạn chung từ 0 đến 100.000. Chưa hỗ trợ mở trang bắt đầu sau mốc này. Gửi lại `snapshot` cùng `offset` bằng `next_offset` khi còn trang. Dừng ở `null`. Mỗi lượt đọc kiểm quyền độc lập. Dấu phiên bản bao gồm thứ tự và nội dung các dòng trong tháng, kể cả hai khoản bù nhau. Dấu này không cấp quyền hay xác thực bên thứ ba.
+- Thiếu căn cứ hoặc phiên bản thay đổi trả 409. Bỏ các trang đã đọc và mở lại báo cáo. Tháng tương lai, tháng chưa kết thúc, định dạng sai, vị trí vượt phạm vi hoặc trang tiếp thiếu dấu trả 422.
+- Máy chủ vẫn đọc nhật ký một chiến dịch để lập số ròng. Phân trang giới hạn lượng dữ liệu gửi cho trình duyệt. Chưa đo với sổ quy mô lớn. Khi lùi về MS180 dùng giao diện cùng phiên bản, giữ nguyên chứng từ.
+
+[API](../tests/test_forecast_trace.py) · [Phép tính](../tests/test_trace_math.py) · [Giao diện](../tests/browser_trace.py). Tham khảo cách [Stripe phân loại biến động](https://docs.stripe.com/reports/balance-transaction-types) và [Kubernetes giữ phiên bản khi phân trang](https://kubernetes.io/docs/reference/using-api/api-concepts/). AMC yêu cầu đọc lại khi phiên bản đổi, không kết nối các dịch vụ này.

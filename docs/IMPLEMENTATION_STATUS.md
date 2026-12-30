@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS181 · V2-M06 ngày 30/12/2026.** [Truy nguyên từng bút toán](V2-M06-FORECAST.md) trong lab. Đối chiếu tháng phát sinh, tháng bán, khoản ghi muộn và chênh lệch lũy kế. Màn hình chủ thu gọn chiến dịch thiếu dữ liệu và mở nguồn từ cả dòng. Chưa đối chiếu ngân hàng.
+
 **MS180 · V2-M06 ngày 30/12/2026.** [Sai lệch dự báo](V2-M06-FORECAST.md) trong lab. Kiểm riêng kỳ tạm tính, tháng thiếu giao dịch, bù trừ và khoản hoàn. Tìm nhanh theo cụm từ trong trang. Chưa thử ở production.
 
 **MS179 · V2-M06 ngày 30/12/2026.** [Lịch sử dự báo](V2-M06-FORECAST.md) hiển thị tối đa sáu kỳ của chiến dịch. Chỉ tính chênh lệch khi có dự báo duyệt đúng hạn và có giao dịch. Còn đối chiếu giao dịch bên ngoài và đánh giá với dữ liệu được cấp phép.

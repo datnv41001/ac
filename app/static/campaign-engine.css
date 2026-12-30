@@ -416,6 +416,44 @@
   }
 }
 
+/* One journal at a time. The underlined amount remains the keyboard target. */
+#desk-revops .trace-trigger {
+  font: inherit; margin: 0 0 0 auto; padding: 0; min-width: var(--amc-control);
+  max-width: 100%; text-align: right; white-space: normal; overflow-wrap: anywhere;
+  border: 0; background: transparent; color: var(--ink);
+  text-decoration: underline; text-underline-offset: .24em; text-decoration-color: var(--accent);
+}
+#desk-revops .trace-trigger:is(:hover,[aria-expanded=true]) { color: var(--accent); }
+#desk-revops .forecast-trace {
+  margin-top: var(--amc-space-3); border-top: 2px solid var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+#desk-revops .trace-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: var(--amc-space-2); flex-wrap: wrap; padding-block: var(--amc-space-2);
+}
+#desk-revops .trace-head :is(button,h4) { margin: 0; width: auto; }
+.forecast-trace :is(summary,h4) { scroll-margin-block: var(--amc-space-6); }
+.forecast-trace dl {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  padding: var(--amc-space-3); gap: var(--amc-space-2); background: var(--layer);
+}
+#desk-revops .forecast-trace ol { margin: 0; padding: 0; list-style: none; }
+#desk-revops .forecast-trace li { margin: 0; padding: 0; border-bottom: 1px solid var(--border); }
+#desk-revops .forecast-trace summary { font-size: .9375rem; }
+.forecast-trace summary bdi { float: right; margin-inline-start: var(--amc-space-2); }
+.forecast-trace summary small { font-weight: 400; clear: both; }
+.forecast-trace details[open] { padding-bottom: var(--amc-space-2); }
+.forecast-trace[data-state=error] [role=status] { color: var(--danger); }
+@container history (max-width: 36rem) {
+  .forecast-history td[data-value=variance_vnd] { align-items: center; }
+  .forecast-trace dl { grid-template-columns: minmax(0,1fr); }
+  .forecast-trace dl > div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--amc-space-1); }
+}
+@container history (max-width: 22rem) {
+  .forecast-trace summary bdi { display: block; margin: 0; float: none; }
+}
+
 /* Compare one campaign across accounting months. Narrow tables retain their heading cells. */
 #desk-revops .forecast-history {
   container: history / inline-size;

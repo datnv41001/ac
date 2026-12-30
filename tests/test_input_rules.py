@@ -149,7 +149,8 @@ def workplace(api, label):
     return owner, {"tenant_id": owner["tenant"], "client_id": client["id"], "brand_id": brand["id"], "campaign_id": campaign["id"]}
 
 
-def test_a_giant_offset_is_refused_on_every_route(api):
+def test_a_giant_offset_is_refused_on_every_route(api, agency, monkeypatch):
+    from test_forecast_trace import PATH as trace_path, offset_window
     from test_figure_snapshots import bring
 
     owner, ids = workplace(api, "Coffee")
@@ -171,7 +172,15 @@ def test_a_giant_offset_is_refused_on_every_route(api):
                 assert response.status_code == 422 and [parameter["in"], name] in [error["loc"] for error in response.json()["detail"]], (path, response.text)
             if "offset" in name:
                 seen.add((path.rsplit("/", 1)[1], name))
-                accepted = api.request(method, filled(path, **ids), params=needed | {name: 40}, headers=owner["headers"])
+                if path.endswith(trace_path):
+                    # Continuations need an actual closed month, enough entries and the first page's snapshot.
+                    with monkeypatch.context() as clock:
+                        root, manager, query = offset_window(api, agency, clock)
+                        accepted = api.request(method, root + trace_path, params=query | {name: 40}, headers=manager["headers"])
+                        assert accepted.status_code == 200 and accepted.json()["offset"] == 40
+                        assert accepted.json()["entries"][0]["running_variance_vnd"] == 190_000
+                else:
+                    accepted = api.request(method, filled(path, **ids), params=needed | {name: 40}, headers=owner["headers"])
                 assert accepted.status_code == 200, (path, accepted.text)
     assert seen >= {("choices", "offset"), ("clarifications", "offset"), ("claim-desk", "claim_offset"), ("claim-desk", "source_offset"), ("qualifications", "offset")}
 

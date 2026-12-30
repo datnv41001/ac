@@ -1,5 +1,9 @@
 """Immutable, independently approved monthly forecasts for the campaign finance desk."""
+import hashlib
+import json
 from typing import Annotated, Literal, get_args
+
+from fastapi import HTTPException
 
 from pydantic import Field
 from sqlalchemy import func, select
@@ -116,6 +120,57 @@ def history_row(month, row, actual):
         item.update(status="expired" if status == "pending" else status,
                     amount_vnd=row["amount_vnd"], basis=row["basis"])
     return item
+
+
+def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
+    """One signed ledger in posting order. A later page must describe the same movements."""
+    rows = [entry for entry in book if entry["month"] == month]
+    decision = history_row(month, statement, None)
+    if not rows or decision["status"] != "approved":
+        conflict("Cần dự báo được duyệt và bút toán phát sinh trong tháng.")
+
+    amount = decision["amount_vnd"]
+    summary = dict(campaign_id=campaign_id, month=month, revision=decision["revision"], amount_vnd=amount)
+    # Bind the window to the whole ordered month, including changes that offset one another.
+    version = hashlib.sha256(json.dumps(summary, sort_keys=True).encode())
+    end = periods._start(periods._number(month) + 1)
+    balance, late_count = -amount, 0
+    page, receipts = [], set()
+    for index, entry in enumerate(rows):
+        try:
+            receipt = entry["receipt_id"]
+            value = entry["amount_vnd"]
+            occurred, recorded = parse_time(entry["occurred_at"]), parse_time(entry["recorded_at"])
+            kind = entry["kind"]
+            if (not isinstance(receipt, str) or not receipt or receipt in receipts
+                    or not isinstance(entry["rfq_id"], str) or not entry["rfq_id"]
+                    or type(value) is not int or not value
+                    or kind not in periods.FIELDS or (kind == "sale" and value < 0)
+                    or (kind in periods.TAKEN and value > 0) or not occurred.tzinfo or not recorded.tzinfo
+                    or recorded < occurred or periods.month_of(occurred) != month
+                    or not entry["sale_month"] or entry["sale_month"] > month
+                    or (kind == "sale" and entry["sale_month"] != month)):
+                conflict("Không thể đối chiếu bút toán của tháng.")
+            line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
+                                                "occurred_at", "recorded_at")}
+        except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
+            conflict("Không thể đối chiếu bút toán của tháng.")
+        receipts.add(receipt)
+        version.update(json.dumps(line, sort_keys=True).encode())
+        balance += value
+        late = recorded >= end
+        late_count += int(late)
+        if offset <= index < offset + limit:
+            page.append(dict(line, late=late, running_variance_vnd=balance))
+
+    tag = version.hexdigest()
+    if snapshot is not None and snapshot != tag:
+        conflict("Bút toán đã thay đổi. Mở lại báo cáo để đối chiếu.")
+    if offset >= len(rows):
+        raise HTTPException(422, "Vị trí vượt quá số bút toán trong tháng.")
+    following = offset + len(page)
+    return dict(summary, net_vnd=balance + amount, variance_vnd=balance, entry_count=len(rows), late_count=late_count,
+                offset=offset, next_offset=following if following < len(rows) else None, snapshot=tag, entries=page)
 
 
 def analyze_variance(rows, current_month):

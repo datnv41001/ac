@@ -350,7 +350,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     const button=node(form,'button','Xem báo cáo');button.type='submit';
     const message=node(box,'p');message.setAttribute('role','status');
     const content=node(box,'div');content.className='report-content';
-    let revision=0, latest='', writing=false, historyRequest=null;
+    let revision=0, latest='', writing=false, historyRequest=null, traceRequest=null;
     year.disabled=month.disabled=true;
 
     function chooseMonth(){
@@ -380,6 +380,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     function clearReport(){
       revision++;
       historyRequest?.abort();historyRequest=null;
+      traceRequest?.abort();traceRequest=null;
       content.replaceChildren();
       delete box.dataset.month;
       box.dataset.state='idle';
@@ -621,9 +622,126 @@ function createCampaignRoleDesk(api,mayLeave) {
         cell.append(graphic);
       }
 
+      const kinds={sale:'Xác nhận đơn',correction:'Điều chỉnh',refund:'Hoàn tiền',cancellation:'Hủy đơn'};
+      const ref=id=>typeof id==='string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(id);
+      const localMonth=iso=>forecastTime(iso) && /(Z|[+-]\d\d:\d\d)$/.test(iso) &&
+        new Date(Date.parse(iso)+7*3600000).toISOString().slice(0,7);
+
+      // Check every page against the visible decision. Never join two revisions of a ledger.
+      function tracePage(page,item,last,seen){
+        const count=page?.entry_count, rows=page?.entries;
+        if(!page || page.campaign_id!==selected || page.month!==item.month || page.revision!==item.revision ||
+          page.amount_vnd!==item.amount_vnd || page.net_vnd!==item.net_vnd || page.variance_vnd!==item.variance_vnd ||
+          !Number.isSafeInteger(count) || count<1 || page.offset!==seen.size ||
+          !Number.isSafeInteger(page.late_count) || page.late_count<0 || page.late_count>count ||
+          typeof page.snapshot!=='string' || !/^[0-9a-f]{64}$/.test(page.snapshot) ||
+          (last && (last.snapshot!==page.snapshot || last.entry_count!==count || last.late_count!==page.late_count)) ||
+          !Array.isArray(rows) || rows.length!==Math.min(10,count-seen.size))return false;
+        let balance=last?.balance??-item.amount_vnd;
+        let late=last?.lateSeen??0;
+        for(const entry of rows){
+          const amount=entry?.amount_vnd, recorded=localMonth(entry?.recorded_at);
+          if(!ref(entry?.receipt_id) || seen.has(entry.receipt_id) || !ref(entry.rfq_id) ||
+            typeof entry.kind!=='string' || !Object.hasOwn(kinds,entry.kind) || !amount || !Number.isSafeInteger(amount) ||
+            (entry.kind!=='correction' && (entry.kind==='sale')!==(amount>0)) ||
+            typeof entry.sale_month!=='string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(entry.sale_month) ||
+            entry.sale_month>item.month || (entry.kind==='sale' && entry.sale_month!==item.month) ||
+            localMonth(entry.occurred_at)!==item.month || !recorded || entry.late!==(recorded>item.month))return false;
+          balance+=amount;
+          if(!Number.isSafeInteger(balance) || entry.running_variance_vnd!==balance)return false;
+          seen.add(entry.receipt_id);
+          if(entry.late)late++;
+        }
+        if(late>page.late_count || (seen.size<count?page.next_offset!==seen.size:
+          page.next_offset!==null || balance!==item.variance_vnd || late!==page.late_count))return false;
+        return {snapshot:page.snapshot,entry_count:count,late_count:page.late_count,next_offset:page.next_offset,
+          balance,lateSeen:late};
+      }
+
+      function openTrace(item,trigger,host){
+        const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
+        traceRequest?.abort();traceRequest=null;
+        previous?.setAttribute('aria-expanded','false');
+        host.replaceChildren();
+        if(previous===trigger)return;
+        trigger.setAttribute('aria-expanded','true');
+        const panel=node(host,'section');panel.className='forecast-trace';
+        const head=node(panel,'div');head.className='trace-head';
+        const heading=node(head,'h4','Bút toán · '+forecastMonth(item.month));heading.tabIndex=-1;
+        const close=node(head,'button','Đóng');close.className='secondary';close.type='button';
+        close.onclick=()=>{openTrace(item,trigger,host);trigger.focus();};
+        panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close.click();}};
+        const figures=node(panel,'dl'), entries=node(panel,'ol');
+        const status=node(panel,'p');status.setAttribute('role','status');status.tabIndex=-1;
+        const next=node(panel,'button');next.className='secondary';next.type='button';
+        const signed=n=>(n>0?'+':'')+money(n);
+        const seen=new Set();
+        let last=null;
+
+        function append(page){
+          if(!last){
+            for(const [name,value] of [['Dự báo',money(item.amount_vnd)],['Ròng',money(item.net_vnd)],
+              ['Chênh lệch',signed(item.variance_vnd)]]){
+              const pair=node(figures,'div');
+              node(pair,'dt',name);node(pair,'dd',value);
+            }
+          }
+          for(const entry of page.entries){
+            const detail=node(node(entries,'li'),'details'), summary=node(detail,'summary');
+            node(summary,'strong',kinds[entry.kind]+(entry.late?' · Ghi muộn':''));
+            node(summary,'bdi',signed(entry.amount_vnd));
+            node(summary,'small','Lệch lũy kế '+signed(entry.running_variance_vnd));
+            node(detail,'small','Phát sinh '+quoteTime(entry.occurred_at));
+            node(detail,'small','Ghi sổ '+quoteTime(entry.recorded_at));
+            node(detail,'small','Đơn tháng '+forecastMonth(entry.sale_month)+' · '+entry.rfq_id);
+            node(detail,'small','Chứng từ '+entry.receipt_id);
+          }
+          status.textContent=seen.size+'/'+page.entry_count+' bút toán'+(page.late_count?' · '+page.late_count+' ghi muộn':'');
+          next.textContent='Xem thêm';next.hidden=page.next_offset===null;
+          if(document.activeElement===status)entries.children[page.offset].querySelector('summary').focus();
+        }
+
+        function stale(){
+          figures.replaceChildren();entries.replaceChildren();next.hidden=true;
+          panel.dataset.state='error';
+          status.textContent='Không thể đối chiếu bút toán. Chọn “Xem báo cáo” để cập nhật.';
+        }
+
+        async function readPage(fromButton=false){
+          const request=new AbortController(), timer=setTimeout(()=>request.abort(),15000);
+          traceRequest=request;
+          const live=()=>valid() && panel.isConnected && request===traceRequest;
+          panel.dataset.state='loading';next.hidden=true;status.textContent='Đang đọc bút toán…';
+          // Keep focus in the panel without pulling it back if the user moves while waiting.
+          if(fromButton)status.focus({preventScroll:true});
+          try{
+            const cursor=last?'&offset='+last.next_offset+'&snapshot='+last.snapshot:'';
+            const page=await api(path+'/forecast/trace?month='+item.month+cursor,'GET',null,false,request.signal);
+            if(!live())return;
+            const checked=tracePage(page,item,last,seen);
+            if(!checked)return stale();
+            panel.dataset.state='ready';append(page);last=checked;
+          }catch(error){
+            if(!live())return;
+            if([401,403,404].includes(error.status))return denied();
+            if([409,422].includes(error.status))return stale();
+            panel.dataset.state='error';
+            status.textContent='Chưa tải được bút toán. Kiểm tra kết nối rồi thử lại.';
+            next.textContent='Thử lại';next.hidden=false;
+            if(document.activeElement===status)next.focus();
+          }finally{
+            clearTimeout(timer);
+            if(request===traceRequest)traceRequest=null;
+          }
+        }
+        next.onclick=()=>readPage(true);
+        heading.focus();readPage();
+      }
+
       function show(rows,analysis){
         const peak=summarize(rows,analysis);
-        const table=node(body,'table');
+        const table=node(body,'table'), host=node(body,'div');
+        host.id='forecast-trace';
         const first=forecastMonth(rows.at(-1).month), last=forecastMonth(end);
         node(table,'caption','Dự báo đầu kỳ · '+(first===last?last:first+' – '+last)+' · VND');
         const heading=node(node(table,'thead'),'tr');
@@ -649,13 +767,24 @@ function createCampaignRoleDesk(api,mayLeave) {
           for(const [key,label] of amounts){
             const cell=node(row,'td');cell.dataset.value=key;
             node(cell,'span',label).setAttribute('aria-hidden','true');
-            node(cell,'bdi',(key==='variance_vnd' && item[key]>0?'+':'')+money(item[key]));
-            if(key==='variance_vnd' && peak && item[key]!==null && !(item.month===end && data.status==='running')){
+            const comparable=key==='variance_vnd' && item[key]!==null && !(item.month===end && data.status==='running');
+            const value=comparable?node(cell,'button'):cell;
+            const display=(key==='variance_vnd' && item[key]>0?'+':'')+money(item[key]);
+            node(value,'bdi',display);
+            if(comparable){
+              value.className='trace-trigger';value.type='button';
+              value.title='Xem bút toán '+forecastMonth(item.month);
+              value.setAttribute('aria-label',value.title+' · '+display);
+              value.setAttribute('aria-controls',host.id);
+              value.setAttribute('aria-expanded','false');
+              value.onclick=()=>openTrace(item,value,host);
+            }
+            if(comparable && peak){
               bar(cell,item[key],peak);
             }
           }
         }
-        node(body,'p','Bản cuối mỗi tháng · Chênh lệch = doanh thu ròng − dự báo đã duyệt. “—” là chưa đủ dữ liệu.');
+        node(body,'p','Chênh lệch = doanh thu ròng − dự báo đã duyệt. Chọn số gạch chân để xem bút toán.');
       }
 
       async function fetchRows(){
@@ -703,6 +832,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(current!==revision || !section.isConnected)return;
         if(section.open)return fetchRows();
         historyRequest?.abort();historyRequest=null;
+        traceRequest?.abort();traceRequest=null;
         section.dataset.state='idle';note.textContent='';body.replaceChildren();
       };
     }
