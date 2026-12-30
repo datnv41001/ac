@@ -5,7 +5,7 @@ from typing import Annotated
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.orm import Session
 
-from . import campaign_operations as operations, period_report as periods
+from . import campaign_operations as operations, period_report as periods, revops_costs as costs
 from .campaign_planner import campaign_store
 from .campaign_role_desk import Desk, Role, ROUTING, scope_rows
 from .claim_desk import no_cache
@@ -222,7 +222,10 @@ def financial_report(tenant_id: str, campaign_id: str, user: Annotated[User, Dep
     if not store.approver:
         missing()
     rows = operations.entries(store, campaign_id)
-    return reconcile(campaign_id, month, aware(store.now()), rows)
+    report = reconcile(campaign_id, month, aware(store.now()), rows)
+    key = report["month"]
+    report["service_cost"] = costs.summary(costs.items(store, campaign_id, rows, key, parse_time(report["as_of"])), key)
+    return report
 
 
 @router.get("/business-desk/{role}/revops")
@@ -231,3 +234,24 @@ def team_report(tenant_id: str, campaign_id: str, role: Role, user: Annotated[Us
     desk = Desk(db, user, tenant_id, campaign_id, role, write=False)
     closes = desk_closes(desk)
     return outcomes(campaign_id, month, aware(desk.store.now()), closes)
+
+
+@router.get("/revops/service-costs")
+def service_costs(tenant_id: str, campaign_id: str, user: Annotated[User, Depends(current_user)],
+                  db: Annotated[Session, Depends(get_db)], month: periods.Month = None):
+    store = campaign_store(db, user, tenant_id, campaign_id, write=False)
+    costs.require_finance(store)
+    now = aware(store.now())
+    current = periods.month_of(now)
+    month = month or current
+    if month > current:
+        raise HTTPException(422, "Chọn tháng hiện tại hoặc một tháng trước đó.")
+    return dict(month=month, items=costs.items(store, campaign_id, operations.entries(store, campaign_id), month, now))
+
+
+@router.post("/revops/service-costs")
+def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | costs.Review,
+                        user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+    store = campaign_store(db, user, tenant_id, campaign_id, write=True)
+    costs.require_finance(store)
+    return costs.record(store, campaign_id, operations.entries(store, campaign_id), body)

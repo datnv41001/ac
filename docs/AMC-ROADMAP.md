@@ -292,3 +292,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS176 · Khiếu nại theo đơn
 
 [V2-M05](V2-M05.md) giữ nguyên phiếu khi giao lại và yêu cầu quản lý độc lập xét kết quả. Chưa mở lại, tích hợp đơn thực, tự hoàn tiền hoặc đo hài lòng.
+
+## MS177 · Chi phí phục vụ theo đơn
+
+[V2-M06](V2-M06.md) đối chiếu phiếu đã xử lý với chứng từ nội bộ được duyệt. Không suy ra lợi nhuận. Còn đối soát ngoài hệ thống và dự báo được duyệt.

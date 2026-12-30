@@ -227,3 +227,18 @@
 #campaign-role-desk .rfq-complaint h5 { margin:0; color:inherit; font-size:1rem; line-height:1.45; }
 #campaign-role-desk .rfq-complaint :is(p,small) { color:inherit; }
 #campaign-role-desk .support-step:is([data-step=review],[data-step=await_review]) { background:var(--tint); }
+
+.desk-report .report-service-costs { padding-top:.8rem; border-top:1px solid var(--border); }
+.desk-report .report-service-costs summary { cursor:pointer; padding:.8rem 0; color:var(--accent); }
+.desk-report .service-orders {
+  display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); align-items:start;
+}
+.desk-report .service-order {
+  display:grid; gap:.5rem; grid-template-columns:minmax(0,1fr); border-radius:8px;
+  padding:.9rem; background:var(--layer); color:var(--ink); font-variant-numeric:tabular-nums;
+}
+.desk-report .service-order h5 { margin:0; font-size:1rem; line-height:1.45; color:inherit; }
+.desk-report .service-order :is(p,small) { margin:0; color:inherit; }
+.desk-report .service-order[data-status=approved] { border-inline-start:4px solid var(--accent); }
+.desk-report .service-order form { display:grid; grid-template-columns:minmax(0,1fr); }
+.desk-report .service-order :is(input,button) { width:100%; min-height:44px; margin:0; white-space:normal; }

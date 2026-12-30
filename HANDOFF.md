@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS177 · Chi phí phục vụ theo đơn · 30/12/2026
+
+Xem [V2-M06](docs/V2-M06.md). Không đổi schema từ MS176. Kiểm phiếu đã xử lý trước nâng cấp, từ chối tự duyệt, chống trùng mã chứng từ trong thương hiệu và duyệt muộn. Chỉ dùng chứng từ mô phỏng. Xem mục 0 của sổ để tiếp quản.
+
 ## MS176 · Theo dõi khiếu nại theo đơn · 30/12/2026
 
 Xem [V2-M05](docs/V2-M05.md). Nâng hàm PostgreSQL bàn giao từ /8 lên /9 sau khi dừng API cũ. Kiểm phiếu cũ, phân quyền, chuyển người, đồng ý từng đơn và xung đột khi hai quản lý cùng xử lý. Mục 0 của sổ chọn việc tiếp theo.

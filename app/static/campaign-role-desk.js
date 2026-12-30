@@ -152,14 +152,14 @@ function createCampaignRoleDesk(api,mayLeave) {
     const path=financial?campaignPath()+'/revops':root()+'/'+active+'/revops';
     const box=node(controls,'details');box.className='desk-report';
     box.id=financial?'desk-revops':'desk-outcomes';
-    node(box,'summary',financial?'Đối soát doanh thu theo tháng':'Kết quả cơ hội');
+    const heading=node(box,'summary',financial?'Đối soát doanh thu theo tháng':'Kết quả cơ hội');
     const form=node(box,'form');form.dataset.unsaved='never';
     const year=field(form,'Năm đối soát',null,[]);
     const month=field(form,'Tháng đối soát',null,[]);
     const button=node(form,'button','Xem báo cáo');button.type='submit';
     const message=node(box,'p');message.setAttribute('role','status');
     const content=node(box,'div');content.className='report-content';
-    let revision=0, latest='';
+    let revision=0, latest='', writing=false;
     year.disabled=month.disabled=true;
 
     function chooseMonth(){
@@ -193,14 +193,34 @@ function createCampaignRoleDesk(api,mayLeave) {
       box.dataset.state='idle';
       message.textContent='';
     }
-    form.onchange=()=>{
+    function protectClose(details,title){
+      title.onclick=async e=>{
+        if(!details.open || !details.querySelector('.service-order form'))return;
+        e.preventDefault();
+        if(!writing && await mayLeave({within:details}) && details.isConnected)details.open=false;
+      };
+    }
+    protectClose(box,heading);
+    form.onchange=async ()=>{
+      if(writing)return;
+      const previous=box.dataset.month;
+      if(previous && !await mayLeave({within:content})){
+        year.value=previous.slice(0,4);month.value=previous.slice(-2);chooseMonth();return;
+      }
       clearReport();chooseMonth();
       message.textContent='Chọn “Xem báo cáo” để đọc kỳ đã chọn.';
     };
-    form.onsubmit=e=>{e.preventDefault();read();};
+    form.onsubmit=async e=>{
+      e.preventDefault();
+      if(!writing && await mayLeave({within:content}) && box.isConnected)read();
+    };
     box.ontoggle=()=>{if(box.open)read();else clearReport();};
 
-    async function read(){
+    async function denied(){
+      await load();
+      if(epoch===generation+1)notice.textContent='Không còn quyền xem báo cáo. '+notice.textContent;
+    }
+    async function read(restore){
       clearReport();
       const current=revision, period=latest?year.value+'-'+month.value:'';
       const valid=()=>generation===epoch && revision===current && box.open && box.isConnected;
@@ -211,23 +231,19 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(!valid())return;
         if(data.campaign_id!==selected || (period && data.month!==period))throw new Error();
         updateCalendar(data);
-        draw(data);
+        draw(data,restore);
         message.textContent=(data.status==='running'?'Kỳ đang diễn ra':'Kỳ đã kết thúc')+' · Dữ liệu mô phỏng đến '+quoteTime(data.as_of);
         box.dataset.month=data.month;box.dataset.state='ready';
       }catch(e){
         if(!valid())return;
         clearReport();box.dataset.state='error';
-        if([401,403,404].includes(e.status)){
-          await load();
-          if(epoch===generation+1)notice.textContent='Không còn quyền xem báo cáo. '+notice.textContent;
-          return;
-        }
+        if([401,403,404].includes(e.status))return denied();
         message.textContent=e.status===422?'Chọn tháng không muộn hơn tháng hiện tại.':
           'Chưa đọc được báo cáo. Kiểm tra kết nối rồi chọn “Xem báo cáo” để thử lại.';
       }
     }
 
-    function draw(data){
+    function draw(data,restore){
       const money=n=>Number.isSafeInteger(n)?n.toLocaleString('vi-VN')+' VND':'—';
       const rate=data.win_rate==null?'—':(100*data.win_rate).toLocaleString('vi-VN',{maximumFractionDigits:2})+'%';
       const grid=node(content,'dl');grid.className='report-totals';
@@ -278,7 +294,8 @@ function createCampaignRoleDesk(api,mayLeave) {
           }
         }
         reconcile(sources,data.reconciliation,money);
-        node(sources,'p','Chi phí chỉ tính hoạt động đã chạy, chưa gồm nhân công. Nguồn ghi nhận chưa chứng minh tác động của Marketing. Dấu “—” nghĩa là chưa đủ dữ liệu.');
+        node(sources,'p','Chi phí hoạt động chỉ tính hoạt động đã chạy, chưa gồm nhân công. Nguồn ghi nhận chưa chứng minh tác động của Marketing. Dấu “—” nghĩa là chưa đủ dữ liệu.');
+        if(data.service_cost)serviceCosts(data,metric,money,restore);
       }
       showFeedback(content,data.feedback);
       if(data.recommendations.length){
@@ -286,6 +303,145 @@ function createCampaignRoleDesk(api,mayLeave) {
         node(next,'h4','Đề xuất điều chỉnh');
         const list=node(next,'ul');
         for(const suggestion of data.recommendations)node(list,'li',suggestion);
+      }
+    }
+
+    function serviceCosts(data,metric,money,restore){
+      const totals=data.service_cost, target=path+'/service-costs';
+      const referencePattern='(?!.*[0-9]{9})[A-Z](?:[A-Z0-9_]|-){2,47}';
+      const reference=new RegExp('^'+referencePattern+'$');
+      const id=s=>typeof s==='string' && /^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(s);
+      function validOrder(item){
+        if(!id(item?.order_id) || !id(item.ticket_id) || !Number.isFinite(Date.parse(item.resolved_at)) ||
+           !['missing','rejected','pending','approved'].includes(item.status) ||
+           typeof item.can_review!=='boolean' || typeof item.can_propose!=='boolean' ||
+           (item.can_review && item.status!=='pending') ||
+           (item.can_propose && !['missing','rejected'].includes(item.status)))return false;
+        if(item.status==='missing')return item.proposal_id===null && item.source_ref===null &&
+          item.amount_vnd===null && item.approved_at===null;
+        return id(item.proposal_id) && typeof item.source_ref==='string' && reference.test(item.source_ref) &&
+          Number.isSafeInteger(item.amount_vnd) && item.amount_vnd>=0 && item.amount_vnd<=1000000000 &&
+          (item.status==='approved'?Number.isFinite(Date.parse(item.approved_at)):item.approved_at===null);
+      }
+      const section=node(content,'section');section.className='report-service-costs';
+      node(section,'h4','Chi phí phục vụ theo đơn');
+      if(!totals.resolved_orders){
+        node(section,'p','Chưa có phiếu hỗ trợ xử lý xong trong tháng.');return;
+      }
+      const grid=node(section,'dl');grid.className='report-split';
+      metric(grid,'approved_vnd',totals.complete?'Tổng đã duyệt':'Phần đã duyệt',money(totals.approved_vnd));
+      metric(grid,'approved_orders','Đơn đã duyệt chi phí',totals.approved_orders+' / '+totals.resolved_orders);
+      metric(grid,'pending_orders','Chờ duyệt',totals.pending_orders);
+      metric(grid,'missing_orders','Cần đề xuất',totals.missing_orders);
+      node(section,'p','Tính theo tháng xử lý xong phiếu hỗ trợ, giờ Việt Nam. Chi phí này tách riêng với chi phí hoạt động và doanh thu.');
+      if(!totals.complete)node(section,'p','Chưa đủ số liệu cho toàn bộ đơn. Chỉ ghi 0 VND khi có chứng từ xác nhận.');
+      if(totals.late_approvals)node(section,'p','Số đơn được duyệt sau khi hết tháng · '+totals.late_approvals);
+      // Fetch full references on demand. Discard them on close, date change or lost access.
+      const details=node(section,'details'), title=node(details,'summary','Đối chiếu chi phí từng đơn');
+      protectClose(details,title);
+      const note=node(details,'p');note.setAttribute('role','status');
+      const list=node(details,'div');list.className='service-orders';
+      let request=0;
+      const live=()=>generation===epoch && details.isConnected && details.open && box.open;
+      details.ontoggle=async ()=>{
+        const current=++request;
+        list.replaceChildren();note.textContent='';
+        if(!live())return;
+        note.textContent='Đang đọc phiếu hỗ trợ…';
+        try{
+          const result=await api(target+'?month='+encodeURIComponent(data.month));
+          if(!live() || current!==request)return;
+          if(result.month!==data.month || !Array.isArray(result.items))throw new Error();
+          const items=result.items;
+          if(!items.every(validOrder))throw new Error();
+          for(const key of ['order_id','ticket_id','proposal_id','source_ref']){
+            const ids=items.map(i=>i[key]).filter(v=>v!==null);
+            if(new Set(ids).size!==ids.length)throw new Error();
+          }
+          const approved=items.filter(i=>i.status==='approved');
+          // A second manager may have reviewed a proposal after the monthly summary was opened.
+          if(items.length!==totals.resolved_orders || approved.length!==totals.approved_orders ||
+             items.filter(i=>i.status==='pending').length!==totals.pending_orders ||
+             (approved.length && approved.reduce((n,i)=>n+i.amount_vnd,0)!==totals.approved_vnd)){
+            if(!restore?.retried)return read({retried:true,notice:'Số liệu vừa thay đổi. Kiểm tra lại trước khi tiếp tục.'});
+            clearReport();box.dataset.state='error';message.textContent='Các số liệu chưa khớp. Chọn “Xem báo cáo” để kiểm tra lại.';return;
+          }
+          note.textContent=restore?.notice||'Chỉ ghi nhận chi phí mô phỏng. Duyệt không tạo lệnh chi tiền.';
+          for(const item of items)drawOrder(item);
+          if(restore){
+            const row=[...list.children].find(el=>el.dataset.order===restore.order);
+            if(document.activeElement===document.body)(row?.querySelector('h5')||title).focus();
+            restore=null;
+          }
+        }catch(e){
+          if(!live() || current!==request)return;
+          list.replaceChildren();
+          if([401,403,404].includes(e.status))return denied();
+          note.textContent='Chưa đọc được chi phí từng đơn. Đóng rồi mở lại mục này để thử lại.';
+        }
+      };
+      if(restore)details.open=true;
+
+      function drawOrder(item){
+        const labels={missing:'Cần đề xuất',pending:'Chờ duyệt',approved:'Đã duyệt',rejected:'Đã từ chối'};
+        const row=node(list,'section');row.className='service-order';
+        row.dataset.order=item.order_id;row.dataset.status=item.status;
+        node(row,'h5','Đơn '+item.order_id).tabIndex=-1;
+        node(row,'small','Phiếu '+item.ticket_id+' · Xử lý xong lúc '+quoteTime(item.resolved_at));
+        node(row,'strong',labels[item.status]);
+        if(item.status!=='missing'){
+          node(row,'p','Chứng từ '+item.source_ref+' · '+money(item.amount_vnd));
+          if(item.approved_at)node(row,'small','Duyệt lúc '+quoteTime(item.approved_at));
+        }
+        if(item.status==='pending' && !item.can_review){
+          node(row,'p','Cần một chủ không gian hoặc quản trị viên khác duyệt.');return;
+        }
+        if(['missing','rejected'].includes(item.status) && item.can_propose===true){
+          node(row,'p','Dùng mã chứng từ riêng trong thương hiệu, dài 3–48 ký tự, bắt đầu bằng chữ hoa A–Z. Chỉ dùng chữ hoa, số, dấu gạch ngang hoặc gạch dưới. Không nhập thông tin cá nhân hay 9 chữ số liên tiếp.');
+          const proposal=node(row,'form');
+          const ref=field(proposal,'Mã chứng từ','text');
+          ref.maxLength=48;ref.pattern=referencePattern;ref.autocomplete='off';ref.spellcheck=false;
+          const amount=field(proposal,'Chi phí phục vụ (VND)','number');
+          amount.min='0';amount.max='1000000000';amount.step='1';amount.inputMode='numeric';
+          command(proposal,'propose','Gửi đề xuất',()=>({source_ref:ref.value,amount_vnd:amount.valueAsNumber}));
+        }else if(item.status==='pending' && item.can_review===true && item.proposal_id){
+          node(row,'p','Đối chiếu chứng từ với đúng đơn và số tiền. Không thể sửa chi phí đã duyệt.');
+          const review=node(row,'form');
+          for(const [step,label] of [['approve','Duyệt chi phí'],['reject','Từ chối đề xuất']]){
+            command(review,step,label,()=>({proposal_id:item.proposal_id}));
+          }
+        }
+        function command(editor,step,label,values){
+          const button=node(editor,'button',label);button.type='submit';
+          if(step==='reject')button.className='secondary';
+          let prior, body;
+          editor.addEventListener('submit',async event=>{
+            event.preventDefault();
+            if(event.submitter!==button || writing || !live() || !editor.reportValidity())return;
+            if(!await mayLeave({within:content,except:editor}) || !live() || writing)return;
+            const input=values(), fingerprint=JSON.stringify(input);
+            if(prior!==fingerprint){
+              prior=fingerprint;
+              body={key:crypto.randomUUID(),step,order_id:item.order_id,ticket_id:item.ticket_id,...input};
+            }
+            writing=true;list.inert=true;form.inert=true;note.textContent='Đang ghi nhận…';
+            let notice='Đã ghi nhận. Kiểm tra trạng thái mới của đơn.';
+            try{
+              await api(target,'POST',body);
+            }catch(e){
+              if(!live())return;
+              if([401,403,404].includes(e.status))return denied();
+              if(e.status!==409){
+                note.textContent=e.status?e.message:'Chưa rõ kết quả. Thử lại với cùng nội dung để kiểm tra.';
+                return;
+              }
+              notice='Đề xuất không còn phù hợp hoặc mã chứng từ đã dùng. Kiểm tra lại trước khi tiếp tục.';
+            }finally{
+              writing=false;list.inert=false;form.inert=false;
+            }
+            if(live())read({order:item.order_id,notice});
+          });
+        }
       }
     }
   }

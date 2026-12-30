@@ -43,6 +43,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 17. Thử [V2-M03](V2-M03.md) với biến thể có điều kiện. Rút nguồn hoặc quyền, kiểm tra nháp cũ và phiếu khác.
 18. Thử [V2-M04](V2-M04.md) khi có xung đột thanh toán sau khi duyệt, khi cấp lại quyền và khi mở bản cũ.
 19. Thử [V2-M05](V2-M05.md) trên phiếu mở trước nâng cấp và phiếu mới. Kiểm phiên bản hàm bàn giao /9, quyền từng đơn, giao lại và xét độc lập.
+20. Thử [V2-M06](V2-M06.md) với hai quản trị viên, mã trùng, số 0, hủy đơn và phê duyệt muộn. Đối chiếu tháng đóng phiếu trước và sau nâng cấp.
 
 ## CI
 

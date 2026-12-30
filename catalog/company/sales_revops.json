@@ -212,16 +212,20 @@
         "app/period_report.py",
         "app/campaign_role_desk.py",
         "app/campaign_operations_crm.py",
-        "app/revops.py"
+        "app/revops.py",
+        "app/revops_costs.py"
       ],
       "tests": [
         "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
         "tests/test_campaign_role_desk.py::test_sales_reasons_are_scoped_ordered_and_replay_safe",
         "tests/test_revops.py::test_revops_sqlite",
         "tests/test_revops_reconciliation.py::test_first_close_feedback_and_privacy_sqlite",
-        "tests/test_revops_reconciliation.py::test_media_costs_and_money_movements_reconcile_without_hiding_zero_net_gaps"
+        "tests/test_revops_reconciliation.py::test_media_costs_and_money_movements_reconcile_without_hiding_zero_net_gaps",
+        "tests/test_revops_service_costs.py::test_service_costs_sqlite",
+        "tests/test_revops_service_costs.py::test_service_costs_postgres",
+        "tests/test_revops_service_costs.py::test_late_approval_stays_in_the_first_resolution_month"
       ],
-      "gap": "Lab tách nhóm lý do khi đóng và đối chiếu bút toán theo nguồn. Còn dự báo chốt đầu kỳ được duyệt, chi phí phục vụ và đối soát bên ngoài."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ theo đơn từ chứng từ duyệt độc lập. Còn dự báo được duyệt và đối soát bên ngoài."
     }
   ],
   "roles": [
