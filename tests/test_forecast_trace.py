@@ -22,6 +22,21 @@ def approve(api, root, owner, admin, amount):
     return preview(api, root, admin)
 
 
+def check_adjustments(api, root, actor, page, expected, *, reductions=None):
+    query = dict(month=page["month"], adjustments="true")
+    if page["offset"]:
+        query.update(offset=page["offset"], snapshot=page["snapshot"])
+    if reductions is not None:
+        query["reductions"] = "true"
+        page = dict(page, reductions=reductions)
+    response = api.get(root + PATH, headers=actor["headers"], params=query)
+    assert "no-store" in response.headers["cache-control"]
+    groups = {key: dict(entry_count=n, net_vnd=value) for key, (n, value) in expected.items()}
+    assert accepted(response) == dict(page, adjustments=groups)
+    assert sum(r["entry_count"] for r in groups.values()) == page["entry_count"]
+    assert sum(r["net_vnd"] for r in groups.values()) == page["net_vnd"]
+
+
 def trace(api, root, actor, month, **params):
     response = api.get(root + PATH, headers=actor["headers"], params=dict(month=month, **params))
     assert "no-store" in response.headers["cache-control"]
@@ -180,3 +195,8 @@ def test_trace_rejects_stale_pages_even_if_late_entries_offset(api, agency, monk
     assert all(row["sale_month"] == initial["month"] and row["rfq_id"] == "prior" for row in current["entries"])
     assert [(row["amount_vnd"], row["late"], row["running_variance_vnd"]) for row in current["entries"]] == [
         (-50_000, False, -50_000), (-50_000, False, -100_000), (20_000, True, -80_000), (-20_000, True, -100_000)]
+    stale_adjusted = api.get(root + PATH, headers=owner["headers"], params=params | {"adjustments": "true"})
+    assert stale_adjusted.status_code == 409 and "adjustments" not in stale_adjusted.json()
+    check_adjustments(api, root, admin, current, dict(
+        sale=(0, 0), refund=(2, -70_000), cancellation=(0, 0),
+        correction_up=(1, 20_000), correction_down=(1, -50_000)))

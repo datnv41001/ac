@@ -446,16 +446,24 @@
 .forecast-trace details[open] { padding-bottom: var(--amc-space-2); }
 .forecast-trace[data-state=error] [role=status] { color: var(--danger); }
 
-.trace-reductions {
+.trace-summaries:not(:empty) {
   margin-block: var(--amc-space-2); padding-inline: var(--amc-space-3);
   border: 1px solid var(--border); border-radius: var(--amc-radius);
 }
+.trace-summaries > details + details { border-top: 1px solid var(--border); }
+.adjustment-row {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
+  gap: var(--amc-space-1) var(--amc-space-2); padding-block: var(--amc-space-1);
+  font-size: .875rem; color: var(--muted); overflow-wrap: anywhere;
+}
+.adjustment-row bdi { color: var(--ink); font-weight: 600; }
+.adjustment-row[data-kind=sale] { border-bottom: 1px solid var(--border); }
 .trace-reductions > small { padding-block: var(--amc-space-2); }
 .trace-reductions[open] > summary bdi { display: none; }
-.trace-reductions > summary::marker { color: var(--accent); }
+:is(.trace-reductions,.trace-adjustments) > summary::marker { color: var(--accent); }
 .reduction-row + .reduction-row { border-top: 1px solid var(--border); }
-.trace-reductions > summary { display: flow-root list-item; }
-.trace-reductions > summary bdi { color: var(--ink); font-weight: 700; }
+:is(.trace-reductions,.trace-adjustments) > summary { display: flow-root list-item; }
+:is(.trace-reductions,.trace-adjustments) > summary bdi { color: var(--ink); font-weight: 700; }
 #desk-revops .reduction-trigger {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
   gap: var(--amc-space-2); width: 100%; padding: var(--amc-space-2) 0; margin: 0;

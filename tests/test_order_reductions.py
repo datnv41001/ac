@@ -6,7 +6,7 @@ from app.knowledge_store import Store
 from campaign_planner_fixtures import CASES
 from knowledge_fixtures import accepted
 from test_claim_desk import reader
-from test_forecast_trace import PATH, approve, trace
+from test_forecast_trace import PATH, approve, check_adjustments, trace
 from test_order_trace import move, order, start
 from test_owner_overview import Walk
 from test_revops import advance_month, report
@@ -60,6 +60,16 @@ def test_order_reductions_require_finance_scope_and_closed_approved_month(api, a
     assert status(query | {"snapshot": "a" * 63}) == 422
     parent = trace(api, root, owner, month)
     assert trace(api, root, owner, month, reductions="false") == parent
+    assert trace(api, root, owner, month, adjustments="false") == parent
+    assert status(dict(month=month, adjustments="maybe")) == 422
+    for params in (dict(month=month, adjustments="true"), query | {"adjustments": "true"}):
+        for actor in (editor, operator, walk.customer, walk.stranger):
+            denied = api.get(root + PATH, headers=actor["headers"], params=params)
+            assert denied.status_code in (403, 404) and "adjustments" not in denied.json()
+        assert status(params | {"month": sale}) == 409
+        assert status(params | {"month": now.strftime("%Y-%m")}) == 422
+        denied = api.get(campaigns + "/" + sibling["id"] + PATH, headers=owner["headers"], params=params)
+        assert denied.status_code == 409 and "adjustments" not in denied.json()
     actual, reductions = ranked(walk, owner, month=month)
     assert actual == parent
     assert ranked(walk, walk.approver, month=month) == (parent, reductions)
@@ -109,6 +119,11 @@ def test_order_reductions_rank_whole_month_net_with_ties_and_cancellation(api, a
     query = dict(month=month, snapshot=parent["snapshot"])
     second = trace(api, walk.root, walk.owner, **query, offset=10)
     assert ranked(walk, walk.approver, **query, offset=10) == (second, reductions)
+    totals = dict(sale=(2, 3_030_000), refund=(9, -2_310_001), cancellation=(2, -530_000),
+                  correction_up=(1, 100_000), correction_down=(0, 0))
+    for part in (parent, second):
+        check_adjustments(api, walk.root, walk.owner, part, totals)
+        check_adjustments(api, walk.root, walk.approver, part, totals, reductions=reductions)
     for row in reductions["orders"]:
         ledger = order(walk, walk.approver, query | {"receipt_id": row["receipt_id"]})
         assert ledger["rfq_id"] == row["rfq_id"]
@@ -137,5 +152,8 @@ def test_order_reductions_reject_stale_snapshot_and_keep_empty_results(api, agen
     neutral, empty = ranked(walk, walk.owner, month=month)
     assert neutral["net_vnd"] == 0 and neutral["variance_vnd"] == -120_000
     assert empty == dict(order_count=0, net_vnd=0, largest_count=0, orders=[])
+    check_adjustments(api, walk.root, walk.owner, neutral, dict(
+        sale=(0, 0), refund=(2, -70_000), cancellation=(0, 0),
+        correction_up=(2, 70_000), correction_down=(0, 0)), reductions=empty)
     move(walk, 10, "refund", current, amount_vnd=1_000)
     assert ranked(walk, walk.owner, month=month, snapshot=neutral["snapshot"]) == (neutral, empty)

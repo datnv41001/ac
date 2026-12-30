@@ -65,3 +65,23 @@ def test_ranking_refuses_ambiguous_or_impossible_sale_month():
         with pytest.raises(HTTPException) as err:
             rank(book)
         assert err.value.status_code == 409
+        with pytest.raises(HTTPException) as err:
+            trace_page("A", MONTH, dict(approved(), revision=2), book, offset=0, limit=1, snapshot=None, adjustments=True)
+        assert err.value.status_code == 409
+
+
+def test_adjustments_keep_both_directions_when_they_cancel_out():
+    # One row per page. Neither a later posting nor another month should hide either sign.
+    rows = [line(str(i), "prior", sign * i, sign < 0) for i in range(1, 101) for sign in (1, -1)]
+    for i, row in enumerate(rows):
+        row["receipt_id"] = str(i)
+    rows.append(dict(line("other", "prior", -1), month="2026-12"))
+    result = trace_page("A", MONTH, dict(approved(), revision=2), rows,
+                        offset=0, limit=1, snapshot=None, adjustments=True)
+    assert result["net_vnd"] == 0 and result["next_offset"] == 1 and result["late_count"] == 100
+    assert "reductions" not in result
+    assert result["entry_count"] == 200
+    assert set(result["adjustments"]) == {"sale", "refund", "cancellation", "correction_up", "correction_down"}
+    for key, part in result["adjustments"].items():
+        sign = {"correction_up": 1, "correction_down": -1}.get(key, 0)
+        assert part == dict(entry_count=100 if sign else 0, net_vnd=sign * 5050)

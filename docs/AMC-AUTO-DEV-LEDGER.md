@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS183 · 7809f1e906 · 2194 đạt, 1211 bỏ qua, 0 lỗi, 43 subtest. Ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS183 f7928ca1a00c APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS184 b185b5d7e1dc APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS182](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS183](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS183 · AD-13 · V2-M06** · datnv41001/ac 554060aac12b1f5dec9874b57c88a8e41934fadd. §8.9, §9. RevOps xem đơn giảm ròng. Điều phối API, rankqa183 quyền, rankui183 bảng, trim183 UI. Thử bù, đồng hạng, đổi trang. SQLite bỏ qua 3 ca PG mới. Lab, không model. Sàn, PG, UI, runtime, CI. Sai SHA, quyền, khóa thì dừng. Lùi MS182. evidence/AD-13/MS183.
-
-**MS183** · 7809f1e906 tích hợp. Xem A–D.
+**MS184 · AD-13 · V2-M06** · datnv41001/ac a01b3044effb1311d125e21b9a4a69ffed8492b2. §8.9, §9. RevOps tách hoàn, hủy, sửa giá. Điều phối API, rankqa183 quyền, rankui183 UI, trim183 Chromium. Từ sổ kỳ, thử dấu, tổng, bù, đổi trang. Lab, không model. Sàn, PG, UI, runtime, CI. Sai SHA, quyền, khóa thì dừng. Lùi MS183. evidence/AD-13/MS184.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

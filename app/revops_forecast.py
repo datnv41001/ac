@@ -176,7 +176,7 @@ def _reductions(totals):
                 orders=leaders)
 
 
-def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, reductions=False):
+def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, reductions=False, adjustments=False):
     """One signed ledger in posting order. A later page must describe the same movements."""
     rows = [entry for entry in book if entry["month"] == month]
     decision = history_row(month, statement, None)
@@ -190,8 +190,12 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
     end = periods._start(periods._number(month) + 1)
     balance, late_count = -amount, 0
     page, receipts = [], set()
-    if reductions:
+    if reductions or adjustments:
         totals, cancelled = {}, set()
+    if adjustments:
+        # Keep increases and decreases separate even when the net correction is zero.
+        groups = {key: dict(entry_count=0, net_vnd=0)
+                  for key in ("sale", "refund", "cancellation", "correction_up", "correction_down")}
     for index, entry in enumerate(rows):
         _, recorded = _check_movement(entry, month, receipts)
         line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
@@ -200,8 +204,14 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
         balance += entry["amount_vnd"]
         late = recorded >= end
         late_count += int(late)
-        if reductions:
+        if reductions or adjustments:
             _accumulate_order(totals, cancelled, entry, late)
+        if adjustments:
+            kind = entry["kind"]
+            if kind == "correction":
+                kind = "correction_up" if entry["amount_vnd"] > 0 else "correction_down"
+            groups[kind]["entry_count"] += 1
+            groups[kind]["net_vnd"] += entry["amount_vnd"]
         if offset <= index < offset + limit:
             page.append(dict(line, late=late, running_variance_vnd=balance))
 
@@ -212,6 +222,8 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
         raise HTTPException(422, "Vị trí vượt quá số bút toán trong tháng.")
     if reductions:
         summary["reductions"] = _reductions(totals)
+    if adjustments:
+        summary["adjustments"] = groups
     following = offset + len(page)
     return dict(summary, net_vnd=balance + amount, variance_vnd=balance, entry_count=len(rows), late_count=late_count,
                 offset=offset, next_offset=following if following < len(rows) else None, snapshot=tag, entries=page)

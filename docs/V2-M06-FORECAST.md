@@ -169,3 +169,27 @@ Thêm `reductions=true` vào `GET /api/tenants/{tenant_id}/campaigns/{campaign_i
 Tính từ cùng lượt đọc của bảng bút toán. Không tăng số lần gọi API khi mở tháng. Phân trang không giới hạn phạm vi xếp hạng. Thay đổi dữ liệu tháng khiến dấu cũ bị từ chối 409. Không đổi quyền, không ghi giao dịch và không lưu cache. Vẫn đọc toàn bộ sổ chiến dịch, dùng thêm bộ nhớ theo số đơn trong tháng. Lùi về MS182 cùng giao diện tương ứng, giữ nguyên dữ liệu.
 
 [API và phân quyền](../tests/test_order_reductions.py) · [Tính toán](../tests/test_reduction_math.py) · [Giao diện](../tests/browser_trace.py). Tham khảo [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) về thời điểm ghi giảm và [Microsoft Learn](https://learn.microsoft.com/en-us/dax/topn-function-dax) về đồng hạng. Quy tắc giới hạn ba dòng và đếm riêng là quyết định của AMC.
+
+## Điều chỉnh doanh thu theo tháng
+
+Chủ workspace hoặc quản trị viên mở **Đối soát doanh thu theo tháng → Xem báo cáo → Lịch sử dự báo** rồi chọn chênh lệch của tháng đã kết thúc có dự báo được duyệt và có bút toán. Mở **Điều chỉnh ròng** để xem từng loại. Con số cạnh tên loại đếm bút toán. Một đơn có thể phát sinh nhiều lần và ở nhiều nhóm.
+
+| Cùng ví dụ 14 bút toán ở trên | Số lần | Tác động (đồng) |
+|---|---:|---:|
+| Bán hàng | 2 | +3.030.000 |
+| Hoàn tiền | 9 | −2.310.001 |
+| Hủy đơn | 2 | −530.000 |
+| Sửa giá giảm | 0 | 0 |
+| Sửa giá tăng | 1 | +100.000 |
+| **Điều chỉnh ròng, trừ dòng bán hàng** | **12** | **−2.740.001** |
+| **Doanh thu ròng** | **14** | **289.999** |
+
+Khoản hoàn 1.300.000 của đơn vẫn tăng ròng có trong tổng hoàn. Đơn hủy sau khi hoàn chỉ ghi giảm phần còn lại. Sửa giá ghi phần chênh so với giá trị trước. Mỗi khoản tính một lần theo thời điểm phát sinh ở Việt Nam, kể cả khi nhập muộn. Hai lần sửa giá ngược chiều có thể cộng thành 0 và vẫn xem được cả hai. Khi chỉ phát sinh bán hàng, mục điều chỉnh ẩn. Số ròng cả tháng trừ dự báo đầu kỳ mới cho ra chênh lệch dự báo.
+
+### Hợp đồng API
+
+Thêm `adjustments=true` vào cùng API xếp hạng. Dùng độc lập hoặc cùng `reductions=true`. Nếu bỏ hoặc đặt `false`, API giữ nguyên kết quả MS183. Đối tượng `adjustments` có đủ năm nhóm `sale`, `refund`, `cancellation`, `correction_down`, `correction_up`. Mỗi nhóm trả `entry_count` và `net_vnd` có dấu, đều bằng 0 nếu không phát sinh. Tổng số dòng và tổng giá trị năm nhóm phải khớp toàn tháng.
+
+Không có yêu cầu mạng bổ sung. Giao diện lấy các tổng ở trang đầu, kiểm dần từng trang và kiểm các khoản còn lại khi mở đơn. Đổi dấu phiên bản, số lượng hoặc số tiền không khớp sẽ yêu cầu tải lại. Mỗi lần vẫn đọc sổ một chiến dịch và kiểm các đơn của tháng. Chưa đo tải lớn. Có thể lùi ứng dụng và giao diện cùng lúc về MS183.
+
+[Kiểm quyền và hai trang](../tests/test_order_reductions.py) · [Ghi muộn](../tests/test_forecast_trace.py) · [Hai chiều](../tests/test_reduction_math.py) · [Chromium](../tests/browser_trace.py). Tham khảo cách phân loại khoản giảm của [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và cách đối chiếu theo kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/). Các nhóm trên dựa vào bút toán của AMC.

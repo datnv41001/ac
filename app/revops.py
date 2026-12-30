@@ -278,11 +278,12 @@ def forecast_trace(tenant_id: str, campaign_id: str, month: periods.Month,
                    user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
                    offset: Offset = 0, limit: Annotated[int, Query(ge=1, le=25)] = 10,
                    snapshot: Annotated[str | None, Query(pattern=r"^[0-9a-f]{64}$")] = None,
-                   reductions: bool = False):
+                   reductions: bool = False, adjustments: bool = False):
     statement, book, _ = _trace_source(db, user, tenant_id, campaign_id, month,
                                        invalid_page=bool(offset and not snapshot))
     return forecasts.trace_page(campaign_id, month, statement, book,
-                                offset=offset, limit=limit, snapshot=snapshot, reductions=reductions)
+                                offset=offset, limit=limit, snapshot=snapshot, reductions=reductions,
+                                adjustments=adjustments)
 
 
 @router.get("/revops/forecast/trace/order")

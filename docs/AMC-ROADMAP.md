@@ -320,3 +320,7 @@ RevOps kiểm [đơn hàng](V2-M06-FORECAST.md) từ tháng bán đến biến �
 ## MS183 · Tìm khoản giảm lớn
 
 Từ chênh lệch của kỳ có dự báo đã duyệt, quản lý xem được [ba đơn giảm ròng nhiều nhất](V2-M06-FORECAST.md). Còn cần phân biệt phần giảm do hoàn, hủy và sửa giá ở cấp toàn tháng, kể cả khi khoản bán trong kỳ bù được phần giảm.
+
+## MS184 · Tách khoản điều chỉnh
+
+[Điều chỉnh ròng](V2-M06-FORECAST.md) theo tháng đã chốt trong lab. Tách sửa giá hai chiều, giữ số lần và số tiền theo loại. Chưa đối soát ERP hay dòng tiền thực.

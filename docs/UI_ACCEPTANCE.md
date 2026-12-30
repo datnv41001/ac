@@ -80,3 +80,8 @@ Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_
 - Kiểm đồng hạng, đơn ở trang sau, tải thêm, chọn bằng bàn phím hoặc chạm, đổi dữ liệu giữa hai lượt mở và bảng trống khi không có số âm.
 - Trên màn hình chủ kiểm nhóm cùng chiến dịch và hai chiến dịch trùng tên, nút thanh toán, thứ tự focus, đổi phạm vi và cảnh báo.
 - Bằng chứng lab ở AD-13/MS183, `web/reductions/metrics.json` và `screens/owner`, gồm màn hình 320, 390, 820, 1440 px sáng và tối. Còn kiểm trên thiết bị thật và nghiệm thu người dùng.
+
+## MS184 · Kiểm điều chỉnh ròng
+
+- So hai tháng chỉ bán và sửa ngược chiều về 0. Kiểm 10/11 và 11/11 dòng có cùng tổng. Từ chối khi trang sau đổi loại dù tổng không đổi.
+- Kiểm dấu và tiền bằng bàn phím, chạm, 320/390/820/1440 px sáng tối. Xem AD-13/MS184/web/trace và [kiểm thử](../tests/browser_trace.py).

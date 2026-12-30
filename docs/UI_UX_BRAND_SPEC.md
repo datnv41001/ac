@@ -75,3 +75,7 @@ Mở nguồn từ số chính và dấu mũi tên trên mỗi thẻ. Giữ cản
 ## MS183 · Ưu tiên khoản giảm lớn
 
 Chỉ hiện tóm tắt khi có đơn giảm ròng. Mở tối đa ba dòng rồi đối chiếu ngay tại chỗ. Giữ đủ mã đơn cho công nghệ hỗ trợ. Trên màn hình chủ, các việc liền nhau cùng chiến dịch dùng chung tiêu đề. Tách các mục thanh toán và giữ nguyên thứ tự ưu tiên.
+
+## MS184 · Một dòng điều chỉnh ròng
+
+Trong bút toán tháng, mặc định chỉ hiện tổng điều chỉnh khi có phát sinh ngoài bán hàng. Mở bằng chạm, Space hoặc Enter. Tách tiền bán khỏi các dòng điều chỉnh bằng đường kẻ. Giữ dấu, số tiền và số lần, ẩn dòng không phát sinh.
