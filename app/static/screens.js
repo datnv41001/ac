@@ -47,7 +47,49 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     document.querySelectorAll('.tool-popover:popover-open').forEach(menu=>menu.hidePopover());
     if (el('menu-toggle').getAttribute('aria-expanded') === 'true') el('menu-close').click();
   }
+  // Jump only to rendered controls. A shortcut never changes the selected campaign
+  // or opens a report, and never makes a request on behalf of the user.
+  const jumpMenu=el('section-menu'), jumpTrigger=el('section-trigger');
+  function clearJumps() {
+    if(jumpMenu.matches(':popover-open')) jumpMenu.hidePopover();
+    jumpMenu.replaceChildren();
+  }
+  jumpMenu.addEventListener('beforetoggle', event=>{
+    if(event.newState!=='open') return;
+    jumpMenu.replaceChildren();
+    const title=document.createElement('h3');
+    title.textContent='Đến mục trong trang';
+    jumpMenu.append(title);
+    const targets=document.querySelectorAll(
+      '#workspace > section[data-screen] :is(h2,h3)[id], #desk-outcomes > summary, #desk-revops > summary, #desk-forecast > summary');
+    for(const target of targets){
+      const pane=target.closest('[data-screen]');
+      if(!pane || pane.dataset.screen!==screen || !target.getClientRects().length) continue;
+      if(target.tagName!=='SUMMARY' && target!==pane.querySelector('h2,h3')) continue;
+      const button=document.createElement('button');
+      button.type='button';
+      button.textContent=target.textContent.trim();
+      if(!button.textContent) continue;
+      button.onclick=()=>{
+        clearJumps();
+        if(!target.isConnected || !target.getClientRects().length || pane.dataset.screen!==screen){
+          jumpTrigger.focus();
+          return;
+        }
+        if(!target.hasAttribute('tabindex') && target.tagName!=='SUMMARY') target.tabIndex=-1;
+        target.focus({preventScroll:true});
+        target.scrollIntoView({block:'center',behavior:'instant'});
+      };
+      jumpMenu.append(button);
+    }
+    if(jumpMenu.childElementCount===1) title.textContent='Chưa có mục nào để chuyển đến.';
+  });
+  jumpMenu.addEventListener('toggle',event=>{
+    if(event.newState==='closed') jumpMenu.replaceChildren();
+  });
   function draw(view, focus=false) {
+    clearJumps();
+    jumpTrigger.hidden=role==='client_viewer' || !['campaigns','commercial','knowledge'].includes(view);
     screen = view;
     document.body.dataset.screen = view;
     const title=document.querySelector('a[data-route="'+view+'"]')?.getAttribute('aria-label');
@@ -94,6 +136,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     draw(target);
   }
   function reset() {
+    clearJumps();jumpTrigger.hidden=true;
     tenant=role=screen=''; revoked=false; onContext=null;
     delete document.body.dataset.screen; delete document.body.dataset.workspaceMode;
     el('scope-trigger').hidden=true; el('refresh').hidden=true; el('scope-label').textContent='Không gian làm việc';

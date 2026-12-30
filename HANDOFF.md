@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS179 · Lịch sử dự báo · 30/12/2026
+
+Xem [V2-M06](docs/V2-M06-FORECAST.md). Chọn tháng kết thúc, kiểm bản cuối từng tháng và đối chiếu khoản hoàn với tháng phát sinh. Kiểm bằng cả tài khoản quản trị và vai trò bàn giao không có quyền tài chính. Không đổi bảng hoặc hàm PostgreSQL từ MS178. Xem mục 0 của sổ để tiếp quản.
+
 ## MS178 · Dự báo doanh thu đầu kỳ · 30/12/2026
 
 Xem [V2-M06](docs/V2-M06-FORECAST.md). Dùng hai tài khoản có quyền tài chính để lập và duyệt dự báo tháng tới trước 00 giờ ngày đầu tháng theo giờ Việt Nam. Kiểm lại số tiền sau khi chuyển kỳ và hoàn tiền. Giữ nhật ký hạn chế quyền truy cập khi nâng cấp hoặc lùi bản. Không thay đổi bảng hay hàm PostgreSQL từ MS177. Xem mục 0 của sổ để tiếp quản.

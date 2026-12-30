@@ -2,6 +2,7 @@
 from typing import Annotated, Literal, get_args
 
 from pydantic import Field
+from sqlalchemy import func, select
 
 from . import period_report as periods
 from .campaign_operations_contracts import Id, Money
@@ -61,15 +62,76 @@ def opening(statement, actual):
                 variance_vnd=actual - amount if actual is not None else None)
 
 
-def current(store, campaign_id, month):
+def _statements(store, campaign_id):
     if not store.approver:
         missing()
     result = KnowledgeCommand.result
-    query = store.query(KnowledgeCommand).where(
+    return store.query(KnowledgeCommand).where(
         KnowledgeCommand.operation == OP, KnowledgeCommand.visibility == "restricted",
-        result["campaign_id"].as_string() == campaign_id, result["month"].as_string() == month)
+        result["campaign_id"].as_string() == campaign_id)
+
+
+def current(store, campaign_id, month):
+    result = KnowledgeCommand.result
+    query = _statements(store, campaign_id).where(result["month"].as_string() == month)
     row = store.db.scalar(query.order_by(result["revision"].as_integer().desc()).limit(1))
     return row.result if row else {}
+
+
+HISTORY_SIZE = 6
+
+
+def history_months(end):
+    last = periods._number(end)
+    first = max(periods._number("2000-01"), last - HISTORY_SIZE + 1)
+    return [periods.month_of(periods._start(n)) for n in range(last, first - 1, -1)]
+
+
+def history_row(month, row, actual):
+    """Project only public finance fields. A rejected or expired proposal never becomes a baseline."""
+    item = dict(month=month, net_vnd=actual, revision=0, proposed_at=None, **opening(None, actual))
+    if row is None:
+        return item
+    status = row.get("status")
+    try:
+        at = parse_time(row["proposed_at"])
+        valid = (row["month"] == month and at.tzinfo and next_period(at)[0] == month
+                 and type(row["revision"]) is int and row["revision"] > 0
+                 and type(row["amount_vnd"]) is int and 0 <= row["amount_vnd"] <= 9_000_000_000_000
+                 and row["basis"] in get_args(Basis) and row["proposer"] and row["proposal_id"])
+    except (KeyError, AttributeError, ValueError, TypeError, OverflowError):
+        valid = False
+    if not valid or status not in ("approved", "rejected", "pending"):
+        conflict("Không thể xác minh bản dự báo của kỳ đã chọn.")
+    item.update(revision=row["revision"], proposed_at=row["proposed_at"])
+    if status == "approved":
+        approved = opening(row, actual)
+        if approved["status"] != "approved":
+            conflict("Không thể xác minh phê duyệt đầu kỳ.")
+        item.update(approved)
+    else:
+        if status == "rejected" and (not row.get("reviewer") or row["reviewer"] == row["proposer"]):
+            conflict("Không thể xác minh quyết định từ chối.")
+        # Only elapsed cutoffs enter this view. Do not mutate an overdue pending receipt.
+        item.update(status="expired" if status == "pending" else status,
+                    amount_vnd=row["amount_vnd"], basis=row["basis"])
+    return item
+
+
+def history(store, campaign_id, end, book):
+    months = history_months(end)
+    result = KnowledgeCommand.result
+    key = result["month"].as_string()
+    position = func.row_number().over(partition_by=key, order_by=result["revision"].as_integer().desc())
+    ranked = (_statements(store, campaign_id).where(key.in_(months))
+              .with_only_columns(result, position.label("position")).subquery())
+    latest = {row["month"]: row for row in store.db.scalars(select(ranked.c.result).where(ranked.c.position == 1))}
+    totals = {}
+    for entry in book:
+        month = entry["month"]
+        if month in months:
+            totals[month] = totals.get(month, 0) + entry["amount_vnd"]
+    return dict(campaign_id=campaign_id, month=end, months=[history_row(m, latest.get(m), totals.get(m)) for m in months])
 
 
 def preview(store, campaign_id):

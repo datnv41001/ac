@@ -258,6 +258,17 @@ def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | 
     return costs.record(store, campaign_id, operations.entries(store, campaign_id), body)
 
 
+@router.get("/revops/forecast/history")
+def forecast_history(tenant_id: str, campaign_id: str, month: periods.Month,
+                     user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+    store = campaign_store(db, user, tenant_id, campaign_id, write=False)
+    if not store.approver:
+        missing()
+    if month > periods.month_of(store.now()):
+        raise HTTPException(422, "Chọn tháng hiện tại hoặc một tháng trước đó.")
+    return forecasts.history(store, campaign_id, month, periods.ledger(operations.entries(store, campaign_id)))
+
+
 @router.get("/revops/forecast")
 def forecast_preview(tenant_id: str, campaign_id: str, user: Annotated[User, Depends(current_user)],
                      db: Annotated[Session, Depends(get_db)]):

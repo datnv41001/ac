@@ -49,7 +49,7 @@
       rail.setAttribute('aria-expanded',String(!collapsed));
       rail.setAttribute('aria-label',collapsed?'Mở rộng thanh điều hướng':'Thu gọn thanh điều hướng');
     });
-    for(const id of ['account','scope']){
+    for(const id of ['account','scope','section']){
       const trigger=document.getElementById(id+'-trigger'), menu=document.getElementById(id+'-menu');
       trigger.setAttribute('aria-controls',menu.id);trigger.setAttribute('aria-expanded','false');
       menu.addEventListener('toggle',event=>{

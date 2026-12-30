@@ -300,3 +300,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS178 · Dự báo doanh thu đầu kỳ
 
 [V2-M06](V2-M06-FORECAST.md) lưu số dự kiến do quản trị viên đề xuất và người khác có quyền tài chính duyệt trước đầu tháng. Đối chiếu với doanh thu ròng theo tháng phát sinh giao dịch. Còn xác minh căn cứ từ dữ liệu được cấp phép và đối soát giao dịch ngoài hệ thống.
+
+## MS179 · Lịch sử dự báo
+
+[V2-M06](V2-M06-FORECAST.md) đối chiếu bản cuối từng tháng với doanh thu ròng của đúng chiến dịch trong tối đa sáu tháng. Chênh lệch chỉ tính cho kỳ có giao dịch và dự báo đã duyệt. Còn xác minh căn cứ và đánh giá độ chính xác trên dữ liệu thực được cấp phép.

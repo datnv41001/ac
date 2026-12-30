@@ -1,0 +1,169 @@
+"""Six calendar months of campaign forecast decisions and dated net receipts, SQLite and PostgreSQL."""
+from datetime import datetime, timedelta, timezone
+
+from agency_fixtures import create
+from app.knowledge_store import Store
+from campaign_planner_fixtures import CASES
+from knowledge_fixtures import accepted
+from test_campaign_role_desk import rfq_handoff
+from test_claim_desk import reader
+from test_owner_overview import Walk
+from test_revops import LOCAL, advance_month, report
+from test_revops_forecast import post, preview, propose, review, save
+from test_sales_journey_reliability import grant
+
+
+PATH = "/revops/forecast/history"
+
+
+def history(api, root, actor, month):
+    response = api.get(root + PATH, headers=actor["headers"], params={"month": month})
+    assert "no-store" in response.headers["cache-control"]
+    data = accepted(response)
+    assert set(data) == {"campaign_id", "month", "months"} and data["month"] == month
+    assert data["campaign_id"] == root.rsplit("/", 1)[1]
+    rows = data["months"]
+    assert rows[0]["month"] == month
+    for row in rows:
+        assert set(row) == {"month", "status", "amount_vnd", "basis", "proposed_at", "approved_at",
+                            "revision", "net_vnd", "variance_vnd"}
+    return rows
+
+
+def missing(month, net=None):
+    return dict(month=month, status="missing", amount_vnd=None, basis=None, proposed_at=None,
+                approved_at=None, revision=0, net_vnd=net, variance_vnd=None)
+
+
+def test_forecast_history_is_financial_and_campaign_scoped(api, agency, monkeypatch):
+    owner, desk, _, operator, sales, stranger, _ = rfq_handoff(api, agency)
+    _, _, ((customer, _), _) = agency
+    root = desk.removesuffix("/business-desk")
+    campaigns, cid = root.rsplit("/", 1)
+    brand = next(c["brand_id"] for c in accepted(api.get(campaigns, headers=owner["headers"])) if c["id"] == cid)
+    other = create(api, campaigns, owner, dict(brand_id=brand, name="Separate history",
+                   brief="Synthetic forecast history", objective="Verify campaign isolation"))
+    admin, editor, business = (reader(api, owner, role) for role in ("admin", "editor", "viewer"))
+    grant(api, desk, owner, business, "business_owner")
+    body = propose(preview(api, root, owner), 654_321, "contracts")
+    proposal = save(api, root, owner, body, "pending")
+    decision = save(api, root, admin, review(preview(api, root, admin)), "approved")
+    approved = preview(api, root, admin)
+    advance_month(monkeypatch, datetime.fromisoformat(approved["approved_at"]))
+    month = approved["month"]
+    rows = history(api, root, owner, month)
+    assert rows == history(api, root, admin, month) and len(rows) == 6
+    assert rows[0] == dict(month=month, status="approved", amount_vnd=654_321, basis="contracts",
+                           proposed_at=approved["proposed_at"], approved_at=approved["approved_at"],
+                           revision=2, net_vnd=None, variance_vnd=None)
+    assert all(marker not in str(rows) for marker in (
+        owner["id"], admin["id"], proposal["proposal_id"], decision["id"], owner["email"], body["key"]))
+    assert history(api, campaigns + "/" + other["id"], owner, month) == [missing(r["month"]) for r in rows]
+    params = {"month": month}
+    assert api.get(root + PATH, params=params).status_code == 401
+    for actor in (operator, sales, business, editor, stranger, customer):
+        denied = api.get(root + PATH, headers=actor["headers"], params=params)
+        assert denied.status_code in (403, 404) and "654321" not in denied.text
+    wrong_tenant = root.replace(owner["tenant"], operator["tenant"])
+    assert api.get(wrong_tenant + PATH, headers=operator["headers"], params=params).status_code == 404
+    for actor, role in ((operator, "marketing_operator"), (business, "business_owner")):
+        team = accepted(api.get(f"{desk}/{role}/revops", headers=actor["headers"], params=params))
+        assert all(field not in str(team) for field in ("forecast", "654321", "contracts", "net_vnd", "variance_vnd"))
+
+
+def test_forecast_history_rolls_at_vietnam_midnight_and_uses_latest_revision(api, agency, monkeypatch):
+    owner, base, ((_, scope), _) = agency
+    root = base + "/campaigns/" + next(iter(scope["campaigns"]))
+    admin = reader(api, owner, "admin")
+
+    def clock(at):
+        monkeypatch.setattr(Store, "now", lambda self: at.astimezone(timezone.utc))
+
+    def submit(amount, basis):
+        save(api, root, owner, propose(preview(api, root, owner), amount, basis), "pending")
+        return preview(api, root, admin)
+
+    def decide(pending, step):
+        save(api, root, admin, review(pending, step), "approved" if step == "approve" else "rejected")
+        return preview(api, root, admin)
+
+    new_year = datetime(2028, 1, 1, tzinfo=LOCAL)
+    tick = timedelta(microseconds=1)
+    clock(new_year - tick)
+    for params in ({}, {"month": "2028-01"}, {"month": "1999-12"}, {"month": "2027-13"}, {"month": "2027-1"}):
+        assert api.get(root + PATH, headers=owner["headers"], params=params).status_code == 422
+    assert history(api, root, owner, "2000-01") == [missing("2000-01")]
+    assert history(api, root, admin, "2000-03") == [missing("2000-03"), missing("2000-02"), missing("2000-01")]
+    rejected = decide(submit(10_000, "trend"), "reject")
+    assert all(r["status"] == "missing" for r in history(api, root, owner, "2027-12"))
+    clock(new_year)
+    january = dict(missing("2028-01"), status="rejected", amount_vnd=10_000, basis="trend",
+                   revision=2, proposed_at=rejected["proposed_at"])
+    assert history(api, root, owner, "2028-01")[0] == january
+
+    decide(submit(20_000, "contracts"), "reject")
+    clock(datetime(2028, 2, 1, tzinfo=LOCAL) - tick)
+    waiting = submit(30_000, "pipeline")
+    clock(datetime(2028, 2, 1, tzinfo=LOCAL))
+    assert post(api, root, admin, review(waiting)).status_code == 409
+    february = dict(missing("2028-02"), status="expired", amount_vnd=30_000, basis="pipeline",
+                    revision=3, proposed_at=waiting["proposed_at"])
+    assert history(api, root, owner, "2028-02")[:2] == [february, january]
+
+    march_start = datetime(2028, 3, 1, tzinfo=LOCAL)
+    clock(march_start - tick)
+    decide(submit(40_000, "pipeline"), "reject")
+    zero = decide(submit(0, "trend"), "approve")
+    clock(march_start)
+    march = dict(missing("2028-03"), status="approved", amount_vnd=0, basis="trend", revision=4,
+                 proposed_at=zero["proposed_at"], approved_at=zero["approved_at"])
+    expected = [march, february, january, missing("2027-12"), missing("2027-11"), missing("2027-10")]
+    assert history(api, root, admin, "2028-03") == expected
+    clock(datetime(2028, 7, 1, tzinfo=LOCAL))
+    assert history(api, root, admin, "2028-03") == expected
+    assert history(api, root, owner, "2028-07") == [
+        missing("2028-07"), missing("2028-06"), missing("2028-05"), missing("2028-04"), march, february]
+
+
+def test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts(api, agency, monkeypatch):
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    walk.plan()
+    root, owner, admin = walk.root, walk.owner, walk.approver
+    initial = report(api, root, owner)
+    at = initial["as_of"]
+    walk.request("order", at)
+    walk.serve("order", at, 350_000)
+    save(api, root, owner, propose(preview(api, root, owner), 120_000), "pending")
+    save(api, root, admin, review(preview(api, root, admin)), "approved")
+    approved = preview(api, root, owner)
+    month = approved["month"]
+    later = advance_month(monkeypatch, datetime.fromisoformat(at))
+    start = later.replace(day=1).astimezone(timezone.utc)
+    expected = dict(missing(month), status="approved", amount_vnd=120_000, basis="pipeline",
+                    proposed_at=approved["proposed_at"], approved_at=approved["approved_at"], revision=2)
+    assert history(api, root, admin, month)[:2] == [expected, missing(initial["month"], 350_000)]
+    walk.send("sales", owner, rfq_id="order", step="correct", expected_revision=6, amount_vnd=450_000,
+              reason="Sửa số tiền tháng trước.", occurred_at=(start - timedelta(seconds=1)).isoformat())
+    refund = dict(rfq_id="order", step="refund", expected_revision=7, amount_vnd=50_000,
+                  reason="Hoàn một phần.", occurred_at=start.isoformat(), key="one-history-refund")
+    receipt = walk.send("sales", owner, **refund)
+    assert walk.send("sales", owner, **refund) == receipt
+    prior = missing(initial["month"], 450_000)
+    assert history(api, root, admin, month)[:2] == [dict(expected, net_vnd=-50_000, variance_vnd=-170_000), prior]
+    assert report(api, root, owner, month)["forecast"]["forecast_vnd"] == 350_000
+
+    # A second correction in this month offsets the refund exactly. Zero is measured.
+    walk.send("sales", owner, rfq_id="order", step="correct", expected_revision=8, amount_vnd=500_000,
+              reason="Điều chỉnh kỳ này.", occurred_at=later.isoformat())
+    zero = dict(expected, net_vnd=0, variance_vnd=-120_000)
+    assert history(api, root, owner, month)[:2] == [zero, prior]
+    following = advance_month(monkeypatch, later)
+    walk.send("sales", owner, rfq_id="order", step="cancel", expected_revision=9,
+              reason="Hủy sau khi hoàn một phần.", occurred_at=following.isoformat())
+    end = following.strftime("%Y-%m")
+    rows = history(api, root, owner, end)
+    assert rows[:3] == [missing(end, -450_000), zero, prior]
+    for row in rows[:3]:
+        view = report(api, root, admin, row["month"])
+        assert row["net_vnd"] == view["figures"]["net_vnd"]
+        assert row["variance_vnd"] == view["opening_forecast"]["variance_vnd"]

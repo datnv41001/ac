@@ -48,3 +48,10 @@ Mỗi màn hình chỉ hiển thị dữ liệu được cấp quyền. Tách ch
 Biểu mẫu phải có nhãn, hỗ trợ bàn phím và báo lỗi gần trường. Cảnh báo trước khi bỏ thay đổi, khóa lúc gửi, thử lại cùng mã khi chưa rõ kết quả. Không lưu mật khẩu hoặc dữ liệu tài chính ở nơi trình duyệt dùng chung. Máy chủ quyết định quyền và thời hạn. Không bật theo dõi bên thứ ba.
 
 Trước bàn giao, mở bản chạy thật bằng dữ liệu được phép, thử đường thành công và thất bại, xem ảnh sáng tối, thử bàn phím và thu phóng. So với [ma trận](UI_ACCEPTANCE.md). Ghi cả lỗi, phần chưa kiểm và rủi ro. Nếu luồng chính hỏng, gửi trùng, mất dữ liệu, sai số, lộ quyền hoặc kẹt điều hướng, chặn phát hành kể cả khi điểm hình thức cao.
+
+## MS179 · Điều hướng và bảng số liệu
+
+- Giữ nền ngà, đen than và đỏ son đã chọn. Khung làm việc dùng chung tiêu đề, khoảng đệm và nhóm điều hướng. Đặt brief và bản giao cạnh phê duyệt. Nếu chỉ có một trạng thái, dùng số đếm và chú thích, bỏ thanh tỷ lệ phủ kín.
+- Cắt câu lặp, giữ cảnh báo tài chính, quyền của khách, đồng ý và giới hạn mô phỏng. Thông tin tra cứu dài có tiêu đề mở bằng bàn phím. Không tự động giấu nút, biểu mẫu, thông báo lỗi hoặc công việc cần quyết định.
+- Nút **Đến mục trong trang** dành cho nhân viên ở Chiến dịch, Hồ sơ doanh nghiệp và Phạm vi công việc. Chỉ lấy các mục đang hiển thị, theo thứ tự trang. Chuyển tiêu điểm đến tiêu đề hoặc dòng mở báo cáo, không tự mở, tải dữ liệu, đổi chiến dịch hoặc gửi lệnh. Kiểm bằng bàn phím, cảm ứng và khi đổi quyền.
+- [Lịch sử dự báo](V2-M06-FORECAST.md) thu gọn mặc định. Chỉ truy vấn khi người có quyền mở mục, bỏ dữ liệu và hủy lượt đọc cũ khi đổi kỳ. Xác minh chiến dịch, tháng liên tiếp, phiên bản, trạng thái và chênh lệch. Bảng có chú thích, tiêu đề cột và hàng. Màn hình hẹp xếp mỗi kỳ thành cụm có nhãn. Căn cứ và thời điểm được mở riêng. Số thiếu, số 0 và số âm có cách đọc riêng.

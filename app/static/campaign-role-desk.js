@@ -350,7 +350,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     const button=node(form,'button','Xem báo cáo');button.type='submit';
     const message=node(box,'p');message.setAttribute('role','status');
     const content=node(box,'div');content.className='report-content';
-    let revision=0, latest='', writing=false;
+    let revision=0, latest='', writing=false, historyRequest=null;
     year.disabled=month.disabled=true;
 
     function chooseMonth(){
@@ -379,6 +379,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     function clearReport(){
       revision++;
+      historyRequest?.abort();historyRequest=null;
       content.replaceChildren();
       delete box.dataset.month;
       box.dataset.state='idle';
@@ -451,6 +452,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       const share=metric(grid,'win_rate','Tỷ lệ thắng',rate);
       node(share.querySelector('dd'),'small',data.closed?data.won+' thắng · '+data.lost+' thua':'Chưa có cơ hội đóng');
       if(financial){
+        forecastHistory(data,money);
         const ledger=node(content,'details');
         node(ledger,'summary','Giao dịch, dự báo và mốc tham chiếu');
         const columns=node(ledger,'div');columns.className='report-columns';
@@ -526,6 +528,111 @@ function createCampaignRoleDesk(api,mayLeave) {
           for(const suggestion of more)node(list,'li',suggestion);
         }
       }
+    }
+
+    function forecastHistory(data,money){
+      const current=revision, end=data.month;
+      const section=node(content,'details');section.className='forecast-history';
+      const title=node(section,'summary','Lịch sử dự báo đến '+forecastMonth(end));
+      const note=node(section,'p');note.setAttribute('role','status');
+      const body=node(section,'div');
+      const states={approved:'Đã duyệt',rejected:'Từ chối',expired:'Quá hạn',missing:'Chưa đề xuất'};
+      const amounts=[['amount_vnd','Đề xuất'],['net_vnd','Doanh thu ròng'],['variance_vnd','Chênh lệch']];
+      const valid=()=>generation===epoch && current===revision && box.open && section.open && section.isConnected;
+
+      // Require consecutive campaign periods and keep an unapproved amount out of the variance.
+      function verified(result){
+        const [y,m]=end.split('-').map(Number), count=Math.min(6,(y-2000)*12+m);
+        return result?.campaign_id===selected && result.month===end && Array.isArray(result.months) && result.months.length===count &&
+          result.months.every((row,index)=>{
+            const period=new Date(Date.UTC(y,m-1-index,1)).toISOString().slice(0,7);
+            if(row?.month!==period || !Object.hasOwn(states,row.status) || !Number.isSafeInteger(row.revision) ||
+              !(row.net_vnd===null || Number.isSafeInteger(row.net_vnd)))return false;
+            if(row.status==='missing')return row.revision===0 && row.amount_vnd===null && row.basis===null &&
+              row.proposed_at===null && row.approved_at===null && row.variance_vnd===null;
+            if(row.revision<1 || !forecastAmount(row.amount_vnd) || !Object.hasOwn(forecastBases,row.basis) ||
+              !forecastTime(row.proposed_at))return false;
+            if(row.status!=='approved')return row.approved_at===null && row.variance_vnd===null;
+            return forecastTime(row.approved_at) && (row.net_vnd===null?row.variance_vnd===null:
+              Number.isSafeInteger(row.variance_vnd) && row.variance_vnd===row.net_vnd-row.amount_vnd);
+          });
+      }
+
+      function show(rows){
+        const table=node(body,'table');
+        const first=forecastMonth(rows.at(-1).month), last=forecastMonth(end);
+        node(table,'caption','Dự báo đầu kỳ · '+(first===last?last:first+' – '+last)+' · VND');
+        const heading=node(node(table,'thead'),'tr');
+        for(const label of ['Tháng','Quyết định',...amounts.map(pair=>pair[1])]){
+          node(heading,'th',label).scope='col';
+        }
+        const list=node(table,'tbody');
+        for(const item of rows){
+          const row=node(list,'tr');row.dataset.month=item.month;row.dataset.status=item.status;
+          const period=node(row,'th',forecastMonth(item.month));period.scope='row';
+          if(item.month===end && data.status==='running')node(period,'small','Tạm tính');
+          const decision=node(row,'td');
+          if(item.status==='missing')node(decision,'span',states.missing);
+          else{
+            const info=node(decision,'details');
+            const label=node(info,'summary',states[item.status]);
+            label.setAttribute('aria-label',states[item.status]+' · '+forecastMonth(item.month)+' · Xem căn cứ');
+            node(info,'strong',forecastBases[item.basis]);
+            node(info,'small','Lần cập nhật '+item.revision);
+            node(info,'small','Đề xuất lúc '+quoteTime(item.proposed_at));
+            if(item.approved_at)node(info,'small','Duyệt lúc '+quoteTime(item.approved_at));
+          }
+          for(const [key,label] of amounts){
+            const cell=node(row,'td');cell.dataset.value=key;
+            node(cell,'span',label).setAttribute('aria-hidden','true');
+            node(cell,'bdi',(key==='variance_vnd' && item[key]>0?'+':'')+money(item[key]));
+          }
+        }
+        node(body,'p','Bản cuối mỗi tháng · Chênh lệch = doanh thu ròng − dự báo đã duyệt. “—” là chưa đủ dữ liệu.');
+      }
+
+      async function fetchRows(){
+        if(!valid())return;
+        historyRequest?.abort();
+        const request=new AbortController(), timer=setTimeout(()=>request.abort(),15000);
+        historyRequest=request;
+        body.replaceChildren();section.dataset.state='loading';
+        note.textContent='Đang đọc lịch sử dự báo…';
+        try{
+          const result=await api(path+'/forecast/history?month='+encodeURIComponent(end),'GET',null,false,request.signal);
+          if(!valid() || request!==historyRequest)return;
+          if(!verified(result)){
+            section.dataset.state='error';
+            note.textContent='Không thể xác minh lịch sử. Mở lại báo cáo của đúng chiến dịch và kỳ.';
+            return;
+          }
+          if(result.months[0].net_vnd!==data.figures.net_vnd){
+            section.dataset.state='error';
+            note.textContent='Doanh thu đã thay đổi. Chọn “Xem báo cáo” để cập nhật trước khi đối soát.';
+            return;
+          }
+          show(result.months);
+          note.textContent='';section.dataset.state='ready';
+        }catch(e){
+          if(!valid() || request!==historyRequest)return;
+          if([401,403,404].includes(e.status))return denied();
+          body.replaceChildren();section.dataset.state='error';
+          note.textContent=e.status===409?'Không thể xác minh lịch sử. Kiểm tra bản dự báo của chiến dịch.':
+            'Chưa đọc được lịch sử dự báo. Kiểm tra kết nối rồi thử lại.';
+          const retry=node(body,'button','Thử lại');retry.type='button';retry.className='secondary';
+          retry.onclick=()=>{title.focus();fetchRows();};
+        }finally{
+          clearTimeout(timer);
+          if(request===historyRequest)historyRequest=null;
+        }
+      }
+
+      section.ontoggle=()=>{
+        if(current!==revision || !section.isConnected)return;
+        if(section.open)return fetchRows();
+        historyRequest?.abort();historyRequest=null;
+        section.dataset.state='idle';note.textContent='';body.replaceChildren();
+      };
     }
 
     function serviceCosts(data,metric,money,restore){

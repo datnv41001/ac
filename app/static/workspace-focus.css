@@ -158,8 +158,6 @@
 .chart-row strong,.metric strong { font-variant-numeric: tabular-nums; }
 .campaign-name { display: inline-flex; align-items: center; min-height: 44px; color: var(--accent); font-size: 1rem; font-weight: 650; text-underline-offset: .22em; }
 .campaign-entry .item-actions { align-items: center; gap: 10px; }
-.main .engine-header label { color: var(--hero-ink); }
-.main .engine-header select { color: #f6f8ff; background: #363431; border-color: #b6afa7; }
 .main .empty { font-style: normal; line-height: 1.55; }
 .workspace-distribution {
   margin: 0 0 1rem; padding: .9rem 1.1rem; color: var(--ink);
@@ -196,7 +194,7 @@
 .workspace-row-label { min-width:0; overflow-wrap:anywhere; }
 .workspace-row-label small { display:block; color:var(--muted); font-weight:400; margin-top:.12rem; }
 #campaign-engine .engine-header {
-  background: var(--hero);
+  background:var(--paper); color:var(--ink);
 }
 .engine-nav button[aria-current=location] { color: var(--accent); background: var(--tint); border-color: var(--accent); box-shadow: inset 0 -2px currentColor; }
 #engine-dashboard .funnel-bar { color: var(--chart-active); accent-color: var(--chart-active); }
@@ -430,35 +428,35 @@ body:has(#auth:not(.hidden)) {
 }
 
 /* The overview leads with campaign work. Workspace counters share the title row where space allows. */
-body[data-access=staff] #workspace-sidebar {
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar {
   background:var(--paper); color:var(--ink); border-inline-end:1px solid var(--border);
   padding-block:var(--amc-space-4); scrollbar-width:thin;
 }
-body[data-access=staff] #workspace-sidebar .logo { margin-bottom:var(--amc-space-4); gap:var(--amc-space-2); }
-body[data-access=staff] #workspace-sidebar .logo strong { color:var(--ink); letter-spacing:-.04em; }
-body[data-access=staff] #workspace-sidebar .logo small { color:var(--muted); font-size:.74rem; display:block; }
-body[data-access=staff] #workspace-sidebar .logo-mark { background:var(--accent); }
-body[data-access=staff] #workspace-sidebar .logo-mark i { background:var(--on-accent); }
-body[data-access=staff] #workspace-sidebar nav { gap:0; }
-body[data-access=staff] #workspace-sidebar .nav {
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .logo { margin-bottom:var(--amc-space-4); gap:var(--amc-space-2); }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .logo strong { color:var(--ink); letter-spacing:-.04em; }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .logo small { color:var(--muted); font-size:.74rem; display:block; }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .logo-mark { background:var(--accent); }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .logo-mark i { background:var(--on-accent); }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar nav { gap:0; }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav {
   position:relative; gap:var(--amc-space-2); color:var(--ink); font-size:.875rem; font-weight:500;
   line-height:1.35; padding-block:var(--amc-space-2); border-radius:calc(var(--amc-radius) - var(--amc-inset));
 }
-body[data-access=staff] #workspace-sidebar .nav .icon { color:var(--muted); width:1.125rem; height:1.125rem; }
-body[data-access=staff] #workspace-sidebar :is(.nav,.rail-toggle):hover { background:var(--layer); color:var(--ink); }
-body[data-access=staff] #workspace-sidebar .nav[aria-current] {
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav .icon { color:var(--muted); width:1.125rem; height:1.125rem; }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar :is(.nav,.rail-toggle):hover { background:var(--layer); color:var(--ink); }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav[aria-current] {
   background:var(--tint); color:var(--accent); font-weight:700; box-shadow:inset 3px 0 var(--accent);
 }
-body[data-access=staff] #workspace-sidebar .nav[aria-current] :is(.icon,span) { color:inherit; }
-body[data-access=staff] #workspace-sidebar .nav:is([data-route=campaigns],[data-route=commercial],[data-route=operations]) {
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav[aria-current] :is(.icon,span) { color:inherit; }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav:is([data-route=campaigns],[data-route=support],[data-route=commercial],[data-route=webhooks]) {
   margin-block-start:var(--amc-space-3);
 }
-body[data-access=staff] #workspace-sidebar .nav:is([data-route=campaigns],[data-route=commercial],[data-route=operations])::before {
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .nav:is([data-route=campaigns],[data-route=support],[data-route=commercial],[data-route=webhooks])::before {
   content:""; position:absolute; inset-inline:var(--amc-space-2); top:calc(-.5 * var(--amc-space-3));
   border-top:1px solid var(--border);
 }
-body[data-access=staff] #workspace-sidebar .rail-toggle { color:var(--muted); border-color:var(--border); }
-body[data-access=staff] #workspace-sidebar :is(button,a):focus-visible,
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar .rail-toggle { color:var(--muted); border-color:var(--border); }
+body:is([data-access=staff],[data-access=portal]) #workspace-sidebar :is(button,a):focus-visible,
 #command-center :is(button,a,select):focus-visible {
   outline:var(--amc-focus) solid var(--focus); outline-offset:2px;
 }
@@ -594,3 +592,112 @@ body[data-access=staff] #workspace-sidebar :is(button,a):focus-visible,
 @media (min-width:761px) and (orientation:portrait) {
   #command-center { min-block-size:calc(100svh + 4rem); align-content:start; }
 }
+
+#section-menu button {
+  display:block; width:100%; min-height:var(--amc-control); text-align:left;
+  padding:var(--amc-space-2); margin:0; color:var(--ink); background:transparent;
+  font-size:.9375rem; font-weight:500; overflow-wrap:anywhere;
+}
+#section-menu button:is(:hover,:focus-visible) { color:var(--accent); background:var(--tint); }
+:is(#workspace > section[data-screen] h2,#workspace > section[data-screen] h3)[tabindex="-1"]:focus-visible {
+  outline:var(--amc-focus) solid var(--focus); outline-offset:var(--amc-inset);
+}
+#workspace .section-head[data-screen] { margin-block:var(--amc-space-4); }
+#quarter-strategy:not([hidden]) {
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto;
+  align-items:end;
+  gap:var(--amc-space-2);
+}
+#quarter-strategy > :not(label,#quarter-reload) { grid-column:1 / -1; }
+#quarter-strategy > :is(label,#quarter-reload) { margin:0; }
+#quarter-strategy > label { min-width:0; }
+#quarter-strategy > h3 { margin-block:0; }
+#quarter-notice:empty { display:none; }
+@media(max-width:30rem) {
+  #quarter-strategy:not([hidden]) { grid-template-columns:minmax(0,1fr); }
+}
+
+/* Work screens share the overview's hierarchy. Keep permissions, status and role
+   visibility under the existing route-specific rules. */
+#workspace > [data-screen]:is(.panel,.knowledge,.engine-card),
+#workspace > :is(.delivery-layout,#workspace-forms) > .panel,
+#workspace > #workforce-panel > .panel {
+  min-width:0;
+  border-radius:var(--amc-radius);
+  box-shadow:none;
+}
+#workspace > [data-screen].panel:not(#campaign-role-desk),
+#workspace > :is(.delivery-layout,#workspace-forms) > .panel {
+  padding:clamp(var(--amc-space-3),2vw,var(--amc-space-6));
+}
+#workspace > :is(#support-desk,#support-ops,#commercial-desk,#rounds-desk,#lead-desk,
+                  #quote-desk,#contract-desk,#billing-desk,#influence-desk,#webhook-desk) {
+  gap:var(--amc-space-3);
+}
+#workspace > [data-screen] > h2,
+#workspace > [data-screen].section-head h2,
+#workspace > [data-screen] > :is(.contract-head,.support-ops-head,.management-head,.knowledge-heading) h2,
+#campaign-engine .engine-header h3 {
+  margin:0;
+  color:var(--ink);
+  font-size:clamp(1.25rem,2vw,1.625rem);
+  font-weight:650;
+  letter-spacing:-.025em;
+  line-height:1.25;
+  overflow-wrap:anywhere;
+}
+#workspace :is(.work-intro,.work-note > p,#support-ops-lead) {
+  max-width:72ch;
+  margin:0;
+  color:var(--muted);
+  font-size:.9375rem;
+  line-height:1.5;
+}
+#workspace > :is(.knowledge,.engine-card,#rival-prices) .work-intro {
+  margin-block:var(--amc-space-2);
+}
+#workspace .work-note { margin:0; padding:0; border:0; background:none; }
+#workspace .work-note > summary {
+  width:fit-content;
+  max-width:100%;
+  min-height:var(--amc-control);
+  padding-block:.65rem;
+  color:var(--accent);
+  font-size:.9375rem;
+  line-height:1.5;
+  font-weight:600;
+  cursor:pointer;
+}
+#workspace .work-note > summary:hover { text-decoration:underline; text-underline-offset:.2em; }
+#workspace .work-note > summary:focus-visible { outline:var(--amc-focus) solid var(--focus); outline-offset:2px; }
+#workspace .work-note > p { padding-inline-start:var(--amc-space-3); border-inline-start:2px solid var(--border); }
+#workspace-forms h4,.delivery-layout h3 {
+  margin:0 0 var(--amc-space-3);
+  font-size:1.125rem;
+  line-height:1.35;
+}
+#workspace :is(.management-metrics,#operations-values) dd { font-variant-numeric:tabular-nums; }
+#campaign-engine .engine-header { padding:var(--amc-space-4); border-radius:var(--amc-radius); }
+#campaign-engine .engine-header > div { min-width:0; overflow-wrap:anywhere; }
+#campaign-engine .engine-header label { max-width:100%; margin:0; color:var(--ink); }
+#campaign-engine .engine-header p { color:var(--muted); font-size:.9375rem; }
+#campaign-engine .engine-header select {
+  min-width:0;
+  max-width:100%;
+  color:var(--ink);
+  background-color:var(--paper);
+  border-color:var(--amc-line);
+}
+
+/* A single status needs a count, but no full-width proportional bar. */
+.workspace-distribution:not(:has(.distribution-track span + span)) {
+  display:flex; justify-content:space-between; flex-wrap:wrap; align-items:center;
+  padding:var(--amc-space-2) var(--amc-space-3);
+  gap:var(--amc-space-2);
+}
+.workspace-distribution .distribution-track:has(> span:only-child) { display:none; }
+#workspace > [data-screen]:is(#rounds-desk,#lead-desk,#handoff-runs,#handoff-desk,#weekly-report-reader,#change-points) {
+  margin-block-start:var(--amc-space-3);
+}
+#workspace > [data-screen] > :is(.work-intro,.work-note):first-of-type { margin-block-start:0; }

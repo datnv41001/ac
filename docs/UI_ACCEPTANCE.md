@@ -40,3 +40,15 @@ Từ thư mục mã, chạy `python -m pytest -q tests/browser_auth_startup.py t
 | Hệ thống thiết kế | 4 | 4 | Token chung, một số màn hình cũ chưa rà soát trực quan |
 
 Tổng 73,6/90, chuẩn hóa **81,8/100**. Mục tiêu nội bộ 95. Đây là tự đánh giá cho phạm vi nêu trên. Cần thử với chủ doanh nghiệp, đọc màn hình, thiết bị thật và đo hiện trường trước khi nâng mức. Bất kỳ lỗi chặn tác vụ, lộ dữ liệu hay sai quyền đều chặn phát hành.
+
+## MS179 · Phạm vi kiểm tra mở rộng
+
+| Hành trình | Kết quả trên ứng viên Chromium | Kiểm lại |
+|---|---|---|
+| Chủ Agency, 18 mục thanh bên | 36 ảnh đầu trang. 1440 px sáng, 390 px tối. Đúng URL, tiêu đề, mục hiện hành, giao diện và quyền hiển thị. Không tràn ngang. Không phát sinh lệnh ghi từ việc chuyển mục. Chiều cao liên kết từ 44 px, tương phản chữ mẫu thanh bên tối thiểu 4,73:1. | [browser_amc_screens](../tests/browser_amc_screens.py) |
+| Đi nhanh đến mục | Kiểm tiêu điểm, thu gọn menu, chọn bằng cảm ứng hoặc bàn phím. Kiểm báo cáo tài chính không có trong lối tắt của người chỉ nhận vai trò Marketing. | [browser_forecast_history](../tests/browser_forecast_history.py) |
+| Chủ và quản trị viên xem lịch sử | Bảng 6 tháng, kỳ bị từ chối và quá hạn, ròng âm, dự báo 0. Kiểm phản hồi 409, sai chiến dịch, mất kết nối, thử lại, chuyển kỳ khi đang đọc. 8 ảnh sáng tối ở 320, 390, 820 và 1440 px. Phóng chữ gấp đôi ở 390 px. | [API](../tests/test_forecast_history.py), [trường hợp biên](../tests/test_history_math.py) |
+
+Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_history.py` theo hướng dẫn lab ở trên. Dùng dữ liệu tổng hợp. Bằng chứng ngoài Git ở AD-13/MS179. Tệp screens/metrics.json liệt kê toàn bộ mục đã mở, không đo tốc độ thực địa. Xem thêm forecast-history/metrics.json để đối chiếu thời gian thử lại và số đo tương phản. Hướng dẫn [chú thích bảng của W3C](https://www.w3.org/WAI/tutorials/tables/caption-summary/).
+
+Đã sửa tình trạng tiêu đề dài, một trạng thái vẫn chiếm cả thanh tỷ lệ, điều khiển tải lại nằm riêng và lời hướng dẫn lặp. Các bài tự động chỉ xác nhận khung nhìn của một tài khoản mẫu ở mỗi mục và các hành trình kiểm riêng. Chưa thử mọi nhánh tác vụ, mọi quyền, trình đọc màn hình hay thiết bị thật. Giữ điểm tự đánh giá MS178 làm mốc tham chiếu. Cần đo với người dùng trước khi thay đổi điểm.

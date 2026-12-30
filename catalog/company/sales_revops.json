@@ -227,9 +227,12 @@
         "tests/test_revops_service_costs.py::test_late_approval_stays_in_the_first_resolution_month",
         "tests/test_revops_forecast.py::test_forecast_revision_scope_and_independent_approval",
         "tests/test_revops_forecast.py::test_forecast_closes_at_vietnam_midnight_even_for_pending_reviews",
-        "tests/test_revops_forecast.py::test_forecast_variance_uses_refund_month_and_keeps_naive_benchmark"
+        "tests/test_revops_forecast.py::test_forecast_variance_uses_refund_month_and_keeps_naive_benchmark",
+        "tests/test_forecast_history.py::test_forecast_history_is_financial_and_campaign_scoped",
+        "tests/test_forecast_history.py::test_forecast_history_rolls_at_vietnam_midnight_and_uses_latest_revision",
+        "tests/test_forecast_history.py::test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ theo đơn và so doanh thu ròng với dự báo duyệt độc lập trước đầu tháng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [
@@ -295,7 +298,7 @@
       "tools": [],
       "approval_default": "required_for_external_actions",
       "output": "Đối soát nguồn doanh thu và lý do phản hồi cho Marketing.",
-      "gap": "Đã thử nhóm nguyên nhân, liên kết thiếu và đối chiếu dự báo trong lab. Còn kiểm chứng dự báo với dữ liệu thực được cấp phép."
+      "gap": "Đã thử nhóm nguyên nhân, liên kết thiếu và đối chiếu lịch sử dự báo cho quản trị viên trong lab. Còn kiểm chứng dự báo với dữ liệu thực được cấp phép."
     }
   ],
   "workflows": [
@@ -451,7 +454,7 @@
       "trigger": "Chốt kỳ hoặc có điều chỉnh muộn",
       "receiver": "Marketing và trưởng Sales",
       "output": "Nguồn, chi phí, tỷ lệ thắng, dự báo và đề xuất điều chỉnh",
-      "acceptance": "Đếm mỗi cơ hội đóng một lần. Mẫu số bằng 0 để trống. Hoàn tiền ghi đúng kỳ, thiếu nguồn không quy doanh thu. So doanh thu ròng với dự báo duyệt trước kỳ và với mốc riêng từ tháng trước."
+      "acceptance": "Đếm mỗi cơ hội đóng một lần. Mẫu số bằng 0 để trống. Hoàn tiền ghi đúng kỳ, thiếu nguồn không quy doanh thu. So doanh thu ròng với dự báo duyệt trước kỳ và với mốc riêng từ tháng trước. Lịch sử giữ bản cuối mỗi tháng, không tính chênh lệch cho bản từ chối hay quá hạn."
     }
   ],
   "baseline_modules": [

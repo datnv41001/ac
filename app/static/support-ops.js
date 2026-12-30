@@ -37,8 +37,8 @@ function createSupportOps(api) {
   const isClient = () => role === 'client_viewer';
   const shortId = id => 'mã ' + String(id || '').slice(0, 8);
   const LEAD = {
-    staff: 'Đọc hướng dẫn trước khi mở phiếu. Nhân viên lập bài, gán và xử lý phiếu, trả lời công khai hoặc ghi chú nội bộ khách không thấy, và nâng cấp phiếu thành sự cố. Người chỉ đọc xem được mọi phần, kể cả cờ tính năng.',
-    client: 'Đọc hướng dẫn trước khi mở phiếu. Mở phiếu khi cần hỗ trợ, trả lời công khai và mở lại phiếu đã giải quyết mà vẫn còn lỗi. Khách chỉ thấy bài đã xuất bản dành cho khách và phiếu của mình.'
+    staff: 'Xem hướng dẫn trước khi mở phiếu. Khách thấy trả lời công khai, không thấy ghi chú nội bộ. Người chỉ đọc xem được cả cờ tính năng.',
+    client: 'Xem hướng dẫn trước khi mở phiếu. Bạn chỉ thấy bài dành cho khách và phiếu của mình. Nếu lỗi còn, hãy mở lại phiếu.'
   };
 
   function fieldInput(parent, label, kind, field, extra, required = true) {

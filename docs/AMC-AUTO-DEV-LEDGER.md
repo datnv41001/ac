@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS178 · 9da1d7a623 · 2165 đạt, 1197 bỏ qua, 0 lỗi, 43 subtest. Ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS178 ab7d0f5291da APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS179 dd9482fde32c APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS177](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) lưu đến chi phí.
+[Phiếu MS173–MS178](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173) đến dự báo.
 
-**MS178 · AD-13 · V2-M06** · Nền datnv41001/ac main 3e3d937b2d24026f000d0364b9ba92b06f4f9dbd. §8.9, §9. Duyệt dự báo đầu kỳ, áp dụng chuẩn giao diện chủ dự án. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà biên. Lab. Không model, ghi tiền thật. Kiểm thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng khi sai quyền, SHA hoặc khóa. Lùi sau dừng ghi, giữ nhật ký. evidence/AD-13/MS178.
-
-**MS178** · 9da1d7a623 tích hợp. Xem A–D.
+**MS179 · AD-13 · V2-M06** · Nền datnv41001/ac main 2671e8ed77832f3bfc98146101cb8977548d7e92. §8.9, §9. Lịch sử 6 tháng cho quản lý, gọn UI. Điều phối tích hợp, salesqa kiểm API, deskui làm UI, policy rà màn hình. Lab. Không model hay tiền thật. Kiểm thiếu, SQLite, PG, Chromium, runtime, ma trận, sàn, CI. Dừng khi sai quyền, SHA hoặc khóa. Lùi sau dừng ghi, giữ nhật ký. evidence/AD-13/MS179.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

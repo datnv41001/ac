@@ -521,7 +521,8 @@
         <div><a class="campaign-name" href="#/overview?${esc(query.toString())}">${esc(c.name)}</a><small>${esc(c.objective)}</small></div>
         <div class="item-actions"><span class="state-chip" data-tone="${workspaceTone(campaignStatus[c.status])}">${esc(campaignStatus[c.status] || c.status)}</span>
           <button class="small secondary ${state.readOnly ? 'hidden' : ''}" data-action="plan" data-id="${esc(c.id)}">Phân rã việc</button></div></div>`;
-    }).join('') : '<div class="empty">Chưa có chiến dịch.</div>';
+    }).join('') : (state.readOnly ? '<div class="empty">Chưa có chiến dịch.</div>' :
+      '<div class="empty">Chưa có chiến dịch. Tạo chiến dịch trong Thiết lập nghiệp vụ.</div>');
     $('actions-list').innerHTML = actions.length ? actions.map(a=>`<div class="item"><div><strong>${esc(a.action_kind)}</strong><small>${esc(a.state)} · ${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(a.state)}</span></div>`).join('') : '<div class="empty">Chưa có yêu cầu hành động.</div>';
     $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>{
       const stage=deliverableStage(a);
