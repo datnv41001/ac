@@ -8,6 +8,8 @@ BEGIN
  IF amc_acl.valid_knowledge_append('campaign_role_desk',doc,proof) IS NOT TRUE
  OR amc_acl.knowledge_read(t,'internal') IS NOT TRUE OR q->>'actor' IS DISTINCT FROM u
  OR r NOT IN ('marketing_operator','business_owner','service_assignee','sales_recipient','reviewer')
+ -- A running pre-upgrade API cannot project the new private complaint fields.
+ OR (op IN ('inspect','append') AND q->>'complaints' IS DISTINCT FROM '1')
  OR current_setting('transaction_isolation') <> 'read committed'
  OR NOT EXISTS(SELECT FROM public.campaigns p JOIN public.brands x ON x.id=p.brand_id AND x.tenant_id=t
    WHERE p.tenant_id=t AND p.id=cid AND x.id=b AND x.client_id=c)
@@ -219,9 +221,43 @@ BEGIN
               AND event#>>'{value,support,order_id}'=prior#>>'{opportunity,order_id}'
               AND (r='business_owner' AND event->>'step'='open' AND NOT prior ? 'support'
                    AND event#>>'{value,support,id}'=event->>'id' AND event#>>'{value,support,status}'='open'
+                   AND NOT (event#>'{value,support}') ? 'complaint'
                 OR r='business_owner' AND event->>'step'='transfer' AND prior#>>'{support,status}'='open'
+                   AND event#>'{value,complaint_reporter}' IS NOT DISTINCT FROM prior->'complaint_reporter'
+                   AND event#>'{value,complaint_review_grant}' IS NOT DISTINCT FROM prior->'complaint_review_grant'
                    AND (event#>'{value,support}')-'assignee_id'=(prior->'support')-'assignee_id'
+                -- An escalation changes only the ticket and records the original reporter.
+                OR r='service_assignee' AND event->>'step'='complain'
+                   AND prior#>>'{support,assignee_id}'=u AND prior->>'support_grant'=grant_id
+                   AND prior#>>'{support,status}'='open' AND NOT (prior->'support') ? 'complaint'
+                   AND event#>>'{value,support,complaint,category}' IN ('delivery','quality','billing','service')
+                   AND event->'value'=prior||jsonb_build_object(
+                       'revision',event#>'{value,revision}','last_event_at',event#>'{value,last_event_at}',
+                       'complaint_reporter',u,'support',(prior->'support')||jsonb_build_object(
+                         'complaint',jsonb_build_object('id',event->>'id','category',event#>>'{value,support,complaint,category}',
+                         'reported_at',event->>'recorded_at','outcome',NULL,'reviewed_at',NULL)))
+                OR r='business_owner' AND event->>'step'='review' AND prior#>>'{support,status}'='open'
+                   AND prior->>'complaint_reporter'<>u AND prior#>>'{support,assignee_id}'<>u
+                   AND prior#>>'{support,complaint,id}' IS NOT NULL
+                   AND prior#>'{support,complaint,outcome}'='null'::jsonb
+                   AND prior#>'{support,complaint,reviewed_at}'='null'::jsonb
+                   AND event#>>'{value,support,complaint,outcome}' IN ('remedied','explained','not_upheld')
+                   AND prior->>'support_grant'=(
+                     SELECT CASE WHEN (k.result->>'enabled')::boolean AND (k.result->>'membership_epoch')::bigint =
+                       coalesce((SELECT epoch FROM amc_acl.campaign_member_epochs WHERE tenant_id=t
+                                 AND user_id=prior#>>'{support,assignee_id}'),0) THEN k.result->>'id' END
+                     FROM public.knowledge_commands k
+                     WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_role_grant'
+                       AND k.visibility='restricted' AND k.result->>'campaign_id'=cid
+                       AND k.result->>'role'='service_assignee' AND k.result->>'subject'=prior#>>'{support,assignee_id}'
+                     ORDER BY (k.result->>'revision')::integer DESC LIMIT 1)
+                   AND event->'value'=prior||jsonb_build_object(
+                       'revision',event#>'{value,revision}','last_event_at',event#>'{value,last_event_at}',
+                       'complaint_review_grant',grant_id,'support',(prior->'support')||jsonb_build_object(
+                         'status','resolved','complaint',(prior#>'{support,complaint}')||jsonb_build_object(
+                         'outcome',event#>>'{value,support,complaint,outcome}','reviewed_at',event->>'recorded_at')))
                 OR r='service_assignee' AND event->>'step'='resolve' AND prior#>>'{support,assignee_id}'=u
+                   AND NOT (prior->'support') ? 'complaint'
                    AND prior->>'support_grant'=grant_id
                    AND prior#>>'{support,status}'='open'
                    AND event#>'{value,support}'=(prior->'support'||'{"status":"resolved"}'::jsonb)))
@@ -249,4 +285,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/8';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/9';

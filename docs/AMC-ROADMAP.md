@@ -288,3 +288,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS175 · Kiểm tra báo giá và điều kiện thanh toán
 
 [V2-M04](V2-M04.md) ghim chính sách theo giá và lần cấp quyền của Sales. Còn hạn mức chiết khấu, công nợ, năng lực giao, quyền ký và nghiệm thu.
+
+## MS176 · Khiếu nại theo đơn
+
+[V2-M05](V2-M05.md) giữ nguyên phiếu khi giao lại và yêu cầu quản lý độc lập xét kết quả. Chưa mở lại, tích hợp đơn thực, tự hoàn tiền hoặc đo hài lòng.

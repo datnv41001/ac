@@ -52,6 +52,8 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": (
         "appointment_id",
         "assignee_id",
+        # Matched only against this ticket. See test_rfq_complaints.check_scope for sibling and absent IDs.
+        "complaint_id",
         "entity_id",
         "order_id",
         "plan_id",

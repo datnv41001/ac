@@ -218,3 +218,12 @@
 #campaign-role-desk .rfq-review:not([data-reason=ready],[data-reason=independent_review]) {
   border-color:var(--warn); background:var(--warn-bg); color:var(--warn);
 }
+
+#campaign-role-desk .rfq-aftercare .rfq-complaint {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem; min-width:0;
+  background:var(--paper); color:var(--ink); border-inline-start:4px solid var(--accent);
+  border-radius:8px; padding:.8rem;
+}
+#campaign-role-desk .rfq-complaint h5 { margin:0; color:inherit; font-size:1rem; line-height:1.45; }
+#campaign-role-desk .rfq-complaint :is(p,small) { color:inherit; }
+#campaign-role-desk .support-step:is([data-step=review],[data-step=await_review]) { background:var(--tint); }

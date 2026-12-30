@@ -902,15 +902,20 @@ function createCampaignRoleDesk(api,mayLeave) {
 
   // Only render server-scoped purposes for this RFQ. Quote consent never implies either one.
   const supportTopics={delivery:'Giao hàng',warranty:'Bảo hành',usage:'Hướng dẫn sử dụng'};
+  const complaintGroups={delivery:'Giao hàng',quality:'Chất lượng',billing:'Thanh toán',service:'Dịch vụ'};
+  const complaintResults={remedied:'Đã khắc phục',explained:'Đã giải thích',not_upheld:'Không chấp nhận khiếu nại'};
   function supportStep(card,task){
     const steps={
       resolve:'Kiểm tra yêu cầu. Chỉ xác nhận sau khi đã hỗ trợ.',
       monitor:'Theo dõi kết quả hoặc chuyển người hỗ trợ nếu cần.',
+      review:'Cần người phụ trách kinh doanh độc lập xem xét khiếu nại.',
+      await_review:'Đã chuyển khiếu nại. Chờ người phụ trách kinh doanh xem xét.',
       reassign:'Kiểm tra quyền và giao lại phiếu cho người đang có quyền.',
       done:'Đã xử lý. Không còn việc cần xác nhận.'
     };
     const box=node(card,'section');box.className='support-step';box.dataset.step=task.next_step;
     node(box,'h5',supportTopics[task.topic]+' · '+(task.status==='open'?'Đang mở':'Đã xử lý'));
+    if(task.complaint)node(box,'p','Khiếu nại · '+complaintGroups[task.complaint.category]);
     if(active==='business_owner')node(box,'p','Đơn nội bộ · '+task.order_id);
     node(box,'p','Mã phiếu · '+task.ticket_id);
     const opened=task.opened_at?'Mở lúc '+quoteTime(task.opened_at):'Chưa rõ thời điểm mở phiếu';
@@ -965,14 +970,46 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     node(body,'p','Chỉ hỗ trợ theo đơn. Quyền này không cho phép tiếp thị.');
     if(ticket){
-      if(ticket.status==='resolved'){status('resolved','Đã xử lý');return;}
-      status('open','Chờ xử lý');
+      const issue=task?.complaint;
+      if(issue){
+        const report=node(body,'section');report.className='rfq-complaint';
+        node(report,'h5','Khiếu nại · '+complaintGroups[issue.category]);
+        node(report,'small','Mã khiếu nại '+issue.id);
+        node(report,'p','Ghi nhận lúc '+quoteTime(issue.reported_at));
+        if(issue.outcome){
+          node(report,'strong',complaintResults[issue.outcome]);
+          node(report,'p','Đã xem xét lúc '+quoteTime(issue.reviewed_at));
+        }
+        node(report,'small','Ghi nhận nội bộ. Không gửi thông báo, đổi đơn hay hoàn tiền.');
+      }
+      if(ticket.status==='resolved'){status('resolved',issue?'Đã xem xét khiếu nại':'Đã xử lý');return;}
+      if(issue)status('complaint','Khiếu nại chờ xem xét');
+      else status('open','Chờ xử lý');
       if(service && ticket.status==='open'){
-        action('resolve','Xác nhận đã xử lý',()=>({order_id:order,ticket_id:ticket.id}));
+        if(issue)return;
+        const done=node(body,'form');
+        action('resolve','Xác nhận đã xử lý',()=>({order_id:order,ticket_id:ticket.id}),done);
+        const form=node(body,'form');form.className='rfq-complaint';
+        node(form,'h5','Chuyển khiếu nại');
+        node(form,'p','Nếu có khiếu nại, hãy chọn nhóm để chuyển người phụ trách xem xét. Phiếu vẫn mở cho đến khi có kết quả.');
+        const category=field(form,'Nhóm khiếu nại',null,[['','Chọn nhóm'],...Object.entries(complaintGroups)]);
+        category.required=true;
+        category.addEventListener('change',()=>{done.querySelector('button').disabled=!!category.value;});
+        action('complain','Ghi nhận khiếu nại',()=>({order_id:order,ticket_id:ticket.id,category:category.value}),form);
       }else if(owner && ticket.status==='open'){
         if(care.assignee_active===false){
-          status('open','Cần giao lại');
+          status(issue?'complaint':'open','Cần giao lại');
           node(body,'p','Phân công cũ không còn hiệu lực. Nếu đã cấp lại quyền, bạn có thể chọn lại người đó.').className='rfq-stop';
+        }
+        if(issue && task.next_step==='review'){
+          if(care.can_review===true){
+            const form=node(body,'form');
+            const outcome=field(form,'Kết quả xem xét',null,[['','Chọn kết quả'],...Object.entries(complaintResults)]);
+            outcome.required=true;
+            node(form,'small','Đối chiếu đúng đơn và mã khiếu nại trước khi đóng phiếu hỗ trợ.');
+            action('review','Lưu kết quả và đóng phiếu',()=>({order_id:order,ticket_id:ticket.id,
+              complaint_id:issue.id,outcome:outcome.value}),form);
+          }else node(body,'p','Cần người phụ trách kinh doanh khác có quyền xem xét khiếu nại.').className='rfq-stop';
         }
         assign(true);
       }
@@ -1020,7 +1057,9 @@ function createCampaignRoleDesk(api,mayLeave) {
           request={kind:'aftercare',step,request_id:crypto.randomUUID(),occurred_at:new Date().toISOString(),
             plan_id:value.plan_id,rfq_id:value.id,expected_revision:value.revision,...args};
         }
-        for(const el of form.elements)el.disabled=true;
+        // Review and transfer share a revision. Keep the competing action idle until the readback.
+        const enabled=body.querySelectorAll('input:enabled,select:enabled,button:enabled');
+        for(const el of enabled)el.disabled=true;
         const pending='Đang ghi nhận…';
         message.textContent=pending;
         let conflict=false;
@@ -1030,7 +1069,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(generation!==epoch)return;
           // A stale revision or withdrawn permission must remove any stale case from view.
           if(![401,403,404,409].includes(e.status)){
-            for(const el of form.elements)el.disabled=false;
+            for(const el of enabled)el.disabled=false;
             message.textContent=e.status?e.message:'Chưa rõ kết quả. Thử lại với cùng nội dung để kiểm tra.';
             return;
           }
@@ -1290,11 +1329,24 @@ function createCampaignRoleDesk(api,mayLeave) {
       const item=byId.get(job?.rfq_id);
       if(!item || jobs.has(job.rfq_id))return null;
       const v=item.value, ticket=v.support;
-      const step=ticket.status==='resolved'?'done':service?'resolve':item.aftercare.assignee_active?'monitor':'reassign';
+      const issue=ticket.complaint, resolved=ticket.status==='resolved';
+      if(Object.hasOwn(ticket,'complaint')){
+        const instant=t=>typeof t==='string' && /T.*(?:Z|[+-]\d\d:\d\d)$/.test(t) && Number.isFinite(Date.parse(t));
+        if(!issue || Object.keys(issue).length!==5 || !instant(issue.reported_at) ||
+           (ticket.opened_at!=null && (!instant(ticket.opened_at) || Date.parse(ticket.opened_at)>Date.parse(issue.reported_at))))return null;
+        if(typeof issue.id!=='string' || !issue.id.trim() || typeof issue.category!=='string' || !Object.hasOwn(complaintGroups,issue.category) ||
+           !/^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$/.test(issue.id))return null;
+        if(resolved){
+          if(typeof issue.outcome!=='string' || !Object.hasOwn(complaintResults,issue.outcome) ||
+             !instant(issue.reviewed_at) || Date.parse(issue.reviewed_at)<Date.parse(issue.reported_at))return null;
+        }else if(issue.outcome!==null || issue.reviewed_at!==null)return null;
+      }
+      const step=resolved?'done':service?(issue?'await_review':'resolve'):
+        !item.aftercare.assignee_active?'reassign':issue?'review':'monitor';
       if(job.plan_id!==v.plan_id || job.revision!==v.revision || job.ticket_id!==ticket.id ||
          job.order_id!==ticket.order_id || job.topic!==ticket.topic || job.status!==ticket.status ||
          job.next_step!==step || (!service && ticket.order_id!==v.opportunity?.order_id))return null;
-      jobs.set(job.rfq_id,{...job,rank:jobs.size});
+      jobs.set(job.rfq_id,{...job,complaint:issue,rank:jobs.size});
       if(ticket.status==='open')open++;
       if(step==='reassign')reassign++;
     }
@@ -1320,7 +1372,9 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(support && tickets && (service || tickets.size)){
         const again=support.reassign_count?' ('+support.reassign_count+' cần giao lại)':'';
         const totals=support.open_count+' đang mở'+again+' · '+support.resolved_count+' đã xử lý';
-        node(summary,'span',(service?'':'Hỗ trợ theo đơn · ')+totals).className='desk-support';
+        const complaints=[...tickets.values()].filter(t=>t.complaint && t.status==='open').length;
+        const pendingIssues=complaints?' · '+complaints+' khiếu nại chờ xem xét':'';
+        node(summary,'span',(service?'':'Hỗ trợ theo đơn · ')+totals+pendingIssues).className='desk-support';
       }
       const refresh=node(summary,'button','Đọc lại bàn giao');refresh.type='button';
       refresh.addEventListener('click',async ()=>{
@@ -1457,12 +1511,13 @@ function createCampaignRoleDesk(api,mayLeave) {
     const ticketFilters={
       support_open:task=>task.status==='open',
       support_reassign:task=>task.next_step==='reassign',
+      support_complaint:task=>task.status==='open' && !!task.complaint,
       support_done:task=>task.status==='resolved'
     };
     if(hasTickets){
       options.push(['support_open','Phiếu hỗ trợ đang mở']);
       if(!service)options.push(['support_reassign','Phiếu hỗ trợ cần giao lại']);
-      options.push(['support_done','Phiếu hỗ trợ đã xử lý']);
+      options.push(['support_complaint','Khiếu nại chờ xem xét'],['support_done','Phiếu hỗ trợ đã xử lý']);
     }
     // Keep End on the last lifecycle state for keyboard users.
     if(!service)options.push(['accepted','Đã nhận, chưa báo giá'],['rejected','Yêu cầu đã từ chối']);
@@ -1473,7 +1528,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     if(hasTickets){
       lookup=field(controls,'Tìm mã đơn hoặc mã phiếu hỗ trợ','search');
       lookup.dataset.supportSearch='';lookup.required=false;lookup.autocomplete='off';lookup.spellcheck=false;
-      lookup.placeholder='Nhập một phần hoặc toàn bộ mã';
+      lookup.placeholder='Mã đơn, phiếu hỗ trợ hoặc khiếu nại';
       lookup.addEventListener('input',apply);
     }
     filter.addEventListener('change',apply);
@@ -1488,7 +1543,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           matches[filter.value]?matches[filter.value](row):filter.value==='assigned'?!!wait:
           filter.value==='access'?wait?.recipient_has_access===false:
           item.entity==='leads' && item.value.state===filter.value;
-        const match=stage && (!query || task && [task.order_id,task.ticket_id].some(id=>id.toLowerCase().includes(query)));
+        const match=stage && (!query || task && [task.order_id,task.ticket_id,task.complaint?.id].some(id=>id?.toLowerCase().includes(query)));
         card.hidden=!all && !match;
         if(match)visible.add(item.value.id);
       }

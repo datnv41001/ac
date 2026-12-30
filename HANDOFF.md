@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS176 · Theo dõi khiếu nại theo đơn · 30/12/2026
+
+Xem [V2-M05](docs/V2-M05.md). Nâng hàm PostgreSQL bàn giao từ /8 lên /9 sau khi dừng API cũ. Kiểm phiếu cũ, phân quyền, chuyển người, đồng ý từng đơn và xung đột khi hai quản lý cùng xử lý. Mục 0 của sổ chọn việc tiếp theo.
+
 ## MS175 · Điều kiện thanh toán và quyền duyệt · 29/12/2026
 
 Xem [V2-M04](docs/V2-M04.md). Kiểm tra chính sách của đúng giá, xung đột sau duyệt và cấp lại quyền. Bản cũ giữ biên nhận nhưng cần lập lại trước khi duyệt hoặc chốt. Cập nhật API và giao diện cùng lúc. Mục 0 của sổ chọn việc tiếp theo.

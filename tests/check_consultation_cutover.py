@@ -59,7 +59,7 @@ def run(container=None, physical_copy=False):
                 before = previous(query)
                 assert before["status"] == 200 and before["data"]["receipts"]
             old_marker, rows = history(active)
-            assert old_marker != "campaign-role-desk/8" and rows
+            assert old_marker != "campaign-role-desk/9" and rows
             assert not planning(active)
             if physical_copy:
                 admin.execute(sql.SQL("CREATE DATABASE {} TEMPLATE {}").format(sql.Identifier(restored), sql.Identifier(test)))
@@ -69,7 +69,7 @@ def run(container=None, physical_copy=False):
             for _ in range(2):
                 subprocess.run(PUBLISH, cwd=ROOT, env=active, check=True)
                 assert planning(active)
-                assert history(active) == ("campaign-role-desk/8", rows)
+                assert history(active) == ("campaign-role-desk/9", rows)
             with host(ROOT, active) as (_, current):
                 after = current(query)
                 assert after["status"] == 200 and after["data"]["receipts"] == before["data"]["receipts"]

@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS176 · V2-M05 ngày 30/12/2026.** [Khiếu nại trên phiếu hỗ trợ](V2-M05.md) gắn với đơn xác nhận trong lab. Quản lý độc lập ghi kết quả. Chưa có mở lại, nhiều khiếu nại cùng đơn hoặc xác nhận của khách ngoài hệ thống.
+
 **MS175 · V2-M04 ngày 29/12/2026.** [Điều kiện thanh toán](V2-M04.md) lấy theo giá đã duyệt trong lab, kiểm lại quyền Sales và người duyệt trên từng phiên bản. Còn chính sách chiết khấu, tín dụng, lịch giao và hợp đồng thật.
 
 **MS174 · V2-M03 ngày 29/12/2026.** [Gợi ý biến thể](V2-M03.md) theo lượng khách cần trong lab. Chưa xác nhận tương đương kỹ thuật, thay thế khác sản phẩm hoặc liên hệ đa kênh.

@@ -164,7 +164,7 @@ class Desk:
         self.db,self.actor,self.cid,self.role=db,user.id,cid,role
 
     def procedure(self,mode,**params):
-        q={**self.store.scope,"campaign_id":self.cid,"role":self.role,"actor":self.actor,"mode":mode,"aftercare":1,**params}
+        q={**self.store.scope,"campaign_id":self.cid,"role":self.role,"actor":self.actor,"mode":mode,"aftercare":1,"complaints":1,**params}
         signed=signed_document(self.db,self.actor,"campaign_role_desk",q)
         return self.db.scalar(text("SELECT amc_acl.campaign_desk(:doc,:proof)"),signed)
 
@@ -286,9 +286,15 @@ def visible_decision(role, record):
     if role == "service_assignee":
         fields = ("id", "plan_id", "revision", "state", "support")
         return {**record, "value": {k: value[k] for k in fields}}
-    hidden = {"nurture_receipt", "support_grant"}
+    hidden = {"nurture_receipt", "support_grant", "complaint_reporter", "complaint_review_grant"}
     if role != "business_owner":
         hidden.add("support")
+    elif "complaint" in (value.get("support") or {}):
+        # The manager still sees the order, never damaged or withdrawn complaint evidence.
+        if (not rfq_aftercare.valid_complaint(value["support"]) or not rfq_aftercare.confirmed_order(value)
+                or value["support"].get("order_id") != rfq_aftercare.confirmed_order(value)
+                or ("actor" not in record and not record.get("aftercare", {}).get("service_allowed"))):
+            hidden.add("support")
     if role == "marketing_operator":
         hidden.add("opportunity")
         if value.get("opportunity"):
@@ -372,6 +378,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
         payload.pop("response_due_at")  # Keep historical request fingerprints stable.
     if isinstance(body, (Sales, Consultation)) and body.advice_digest is None:
         payload.pop("advice_digest")
+    if isinstance(body, rfq_aftercare.Aftercare):
+        for key_name in ("complaint_id", "category", "outcome"):
+            if payload[key_name] is None:
+                payload.pop(key_name)  # Keep the exact pre-complaint command fingerprint.
     fingerprint=digest(canonical([role, payload]))
     state=desk.inspect(key)
     if isinstance(body,Feedback):
@@ -388,8 +398,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     if old:=state["replay"]:
         if old["digest"]!=fingerprint:
             conflict("Request already used for another business decision")
-        if isinstance(body, rfq_aftercare.Aftercare) and body.step in {"open", "transfer"}:
+        if isinstance(body, rfq_aftercare.Aftercare) and body.step in {"open", "transfer", "complain", "review"}:
             saved = old["result"]["value"]
+            if body.step == "review" and saved.get("complaint_review_grant") != desk.active_grant(desk.actor, "business_owner"):
+                conflict("Quyền xét khiếu nại đã thay đổi.")
             if (saved["support_grant"] != prior.get("support_grant") or
                     saved["support"]["assignee_id"] != prior["support"]["assignee_id"] or
                     not rfq_aftercare.assigned(desk, prior)):
