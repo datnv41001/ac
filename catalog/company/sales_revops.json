@@ -235,9 +235,12 @@
         "tests/test_forecast_variance.py::test_variance_closes_at_local_midnight_and_recomputes_overlapping_windows",
         "tests/test_forecast_trace.py::test_trace_is_finance_only_and_requires_a_closed_comparable_month",
         "tests/test_forecast_trace.py::test_trace_reconciles_signed_entries_and_zero_net_across_pages",
-        "tests/test_forecast_trace.py::test_trace_rejects_stale_pages_even_if_late_entries_offset"
+        "tests/test_forecast_trace.py::test_trace_rejects_stale_pages_even_if_late_entries_offset",
+        "tests/test_order_trace.py::test_order_trace_requires_finance_and_campaign_scope",
+        "tests/test_order_trace.py::test_order_trace_rolls_signed_movements_across_vietnam_months",
+        "tests/test_order_trace.py::test_order_trace_rejects_wrong_month_and_stale_anchor_even_at_equal_net"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán và số ròng từng đơn qua các kỳ. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [

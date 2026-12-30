@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS182 · V2-M06 ngày 30/12/2026.** [Đối chiếu đơn](V2-M06-FORECAST.md) qua nhiều tháng ở lab. Bắt đầu từ chứng từ trong bảng chênh lệch. Trên màn hình chủ chọn số để xem nguồn. Chưa đối soát tiền thực nhận.
+
 **MS181 · V2-M06 ngày 30/12/2026.** [Truy nguyên từng bút toán](V2-M06-FORECAST.md) trong lab. Đối chiếu tháng phát sinh, tháng bán, khoản ghi muộn và chênh lệch lũy kế. Màn hình chủ thu gọn chiến dịch thiếu dữ liệu và mở nguồn từ cả dòng. Chưa đối chiếu ngân hàng.
 
 **MS180 · V2-M06 ngày 30/12/2026.** [Sai lệch dự báo](V2-M06-FORECAST.md) trong lab. Kiểm riêng kỳ tạm tính, tháng thiếu giao dịch, bù trừ và khoản hoàn. Tìm nhanh theo cụm từ trong trang. Chưa thử ở production.

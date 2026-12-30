@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS181 · b3fa0c5a5f · 2182 đạt, 1205 bỏ qua, 0 lỗi, 43 subtest. Ca PG mới đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS181 e226547e0a4a APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS182 466b0b3e63cc APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS180](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS181](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS181 · AD-13 · V2-M06** · Nền datnv41001/ac 2f776720448b2eafc664724b1d89e64ede3e818a. §8.9, §9. Quản lý kiểm bút toán. Điều phối API, trace_qa kiểm số, trace_ui bảng, trim181 gọn UI. Thử hoàn, hủy, ghi muộn, quyền, đổi trang. SQLite bỏ qua 3 ca PG mới. Lab, không model. Sàn, PG, UI, runtime, CI. Dừng sai SHA, quyền, khóa. Lùi MS180 giữ sổ. evidence/AD-13/MS181.
-
-**MS181** · b3fa0c5a5f tích hợp. Xem A–D.
+**MS182 · AD-13 · V2-M06** · datnv41001/ac febbe78fd5d4a69251135276d11256f357a72329. §8.9, §9. RevOps chọn chứng từ, xem ròng qua kỳ. Điều phối API, orderqa182 kiểm quyền, orderui182 đơn, trim182 UI chủ. Kiểm hoàn, hủy, ghi muộn, đổi sổ. SQLite bỏ qua 3 ca PG mới. Lab, không model. Sàn, PG, UI, runtime, CI. Sai SHA, quyền, khóa thì dừng. Lùi MS181 giữ sổ. evidence/AD-13/MS182.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

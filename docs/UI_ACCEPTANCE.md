@@ -68,3 +68,9 @@ Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_
 - [Truy nguyên](../tests/browser_trace.py) qua chuột, cảm ứng và bàn phím ở 320, 390, 820 và 1440 px sáng tối. Không tải chi tiết khi chỉ mở lịch sử. Kiểm tổng lũy kế cuối cùng, hai trang, phản hồi 409, chứng từ trùng, dữ liệu đến muộn, mất mạng và thử lại. Esc trả về số đã chọn.
 - [Chủ doanh nghiệp](../tests/browser_owner_overview.py) kiểm cả dòng dẫn đến nguồn, nhãn cho người dùng bàn phím, ẩn bớt dòng thiếu và giữ hạn mức kể cả khi chưa có chi tiêu. Quyết định chỉ thực hiện ở màn hình đích.
 - Bằng chứng thử nghiệm ngoài Git tại AD-13/MS181. Đối chiếu `web/trace/metrics.json` và `screens/owner`. Chưa xác nhận trên thiết bị thật, sổ lớn hoặc bằng thử nghiệm với kế toán.
+
+## MS182 · Từ chứng từ đến lũy kế
+
+- Chọn số trên thẻ chủ doanh nghiệp bằng chuột, Enter và Space. Nghe được cả cảnh báo thiếu dữ liệu. Khi tải lại không giữ số cũ.
+- Mở đơn có 11 khoản hoàn trong một kỳ, kiểm tổng trước và sau **Xem thêm**, tháng tạm tính và ảnh sáng tối tại 320, 390, 820, 1440 px. Thử mất mạng, đổi chứng từ, sai tổng, đóng khi đang đợi, Esc và tiêu điểm.
+- Bằng chứng lab ngoài Git ở AD-13/MS182, `web/order/metrics.json` và `screens/owner`. Chưa có đánh giá của người dùng thật.

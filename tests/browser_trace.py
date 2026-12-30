@@ -21,15 +21,127 @@ workforce = workforce_fixture
 TARGET = "#desk-revops .forecast-trace"
 
 
+def inspect_single_order(page, panel, lines, line, orders, order_path, payload):
+    assert not orders
+    button = lines.last.locator(".order-trigger")
+    order = panel.locator(".order-trace")
+    months = order.locator(".order-month")
+    started = monotonic()
+    with page.expect_response(lambda r: order_path in r.url) as details:
+        button.press("Enter")
+    expect(order).to_have_attribute("data-state", "ready")
+    order_ms = round((monotonic() - started) * 1000)
+    assert details.value.ok and "no-store" in details.value.headers["cache-control"]
+    data = details.value.json()
+    assert data["snapshot"] == payload["snapshot"] and data["receipt_id"] == payload["entries"][1]["receipt_id"]
+    expect(button).to_have_attribute("aria-expanded", "true")
+    expect(order.locator("h5")).to_be_focused()
+    expect(order.locator("h5")).to_contain_text("1.900.000 VND")
+    expect(months).to_have_count(2)
+    expect(months.locator("summary bdi")).to_have_text(["+2.150.000 VND", "-250.000 VND"])
+    expect(months.last.locator("summary")).to_contain_text("1 ghi muộn")
+    months.last.locator("summary").press("Space")
+    expect(months.last.locator("dd")).to_have_text("-250.000 VND")
+    expect(months.last.locator("dd")).to_be_visible()
+    months.last.locator("summary").press("Escape")
+    expect(button).to_be_focused()
+    expect(order).to_have_count(0)
+    expect(button).to_have_attribute("aria-expanded", "false")
+
+    # A parent close while the response is in flight cannot repopulate the desk.
+    waiting = []
+    page.route("**" + order_path + "*", lambda route: waiting.append(route), times=1)
+    with page.expect_request(lambda req: order_path in req.url):
+        button.press("Enter")
+    expect(order).to_have_attribute("data-state", "loading")
+    result = waiting[0].fetch()
+    line.press("Enter")
+    expect(order).to_have_count(0)
+    waiting[0].fulfill(response=result)
+    line.press("Enter")
+    expect(order).to_have_count(0)
+    page.context.set_offline(True)
+    button.press("Enter")
+    expect(order).to_have_attribute("data-state", "error")
+    page.context.set_offline(False)
+    order.get_by_role("button", name="Thử lại").press("Enter")
+    expect(months).to_have_count(2)
+    button.press("Enter")
+    expect(order).to_have_count(0)
+    return data, order_ms
+
+
+def inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines):
+    order = panel.locator(".order-trace")
+    months = order.locator(".order-month")
+    # 11 refunds in the selected month. One more in the current month is provisional.
+    more = panel.get_by_role("button", name="Xem thêm")
+    lines.first.locator("summary").tap()
+    with page.expect_response(lambda r: order_path in r.url) as partial:
+        lines.first.locator(".order-trigger").tap()
+    expect(order).to_have_attribute("data-state", "ready")
+    check = partial.value.json()
+    expect(months).to_have_count(3)
+    expect(months.last.locator("summary")).to_contain_text("Tạm tính")
+    expect(months.nth(1).locator("summary")).to_contain_text("Đang xem")
+    expect(months.nth(1).locator("summary")).to_contain_text("-110.000 VND")
+    expect(months.last.locator("summary")).to_contain_text("Lũy kế 2.030.000 VND")
+    months.nth(1).locator("summary").tap()
+    order_views = []
+    for width, height in ((1440, 900), (820, 1180), (390, 844), (320, 740)):
+        for theme in ("light", "dark"):
+            label = f"order-{width}-{theme}"
+            page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+            expect(page.locator("html")).to_have_attribute("data-theme", theme)
+            page.set_viewport_size({"width": width, "height": height})
+            order.evaluate("e => e.scrollIntoView({block:'center'})")
+            assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+            for region in (section, panel, order):
+                assert region.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+            assert all(el.bounding_box()["height"] >= 44 for el in lines.first.locator("button, summary").all())
+            audit = contrast(page, TARGET + " .order-trace", label)
+            assert not audit["failed"] and not audit["unresolved"], audit
+            assert not no_motion(page)
+            order_views.append(dict(width=width, height=height, theme=theme, checked=audit["checked"],
+                                    minimum_ratio=audit["minimum_ratio"]))
+            order.screenshot(path=order_out / (label + ".png"), animations="disabled")
+    (order_out / "metrics.json").write_text(json.dumps({
+        "browser": browser.version, "synthetic": True, "database": "SQLite",
+        "views": order_views, "timings": {"load_ms": order_ms},
+    }, indent=2), encoding="utf8")
+    return order, more, check
+
+
+def refuse_invalid_order(page, panel, trigger, many, lines, order_path, data, check):
+    # Even an internally balanced response must fit the remaining journal slots.
+    bad_rows = [dict(row) for row in check["months"]]
+    bad_rows[1]["entry_count"] += 1
+    for changed in ({"receipt_id": data["receipt_id"]}, {"rfq_id": "other"}, {"snapshot": "a" * 64},
+                    {"entry_count": check["entry_count"] + 1, "months": bad_rows}, {"net_vnd": 0}, None):
+        trigger(many).tap()
+        expect(lines).to_have_count(10)
+        lines.first.locator("summary").press("Enter")
+        page.route("**" + order_path + "*", lambda route: route.fulfill(
+            status=409 if changed is None else 200, json={} if changed is None else dict(check, **changed)), times=1)
+        lines.first.locator(".order-trigger").press("Enter")
+        expect(panel).to_have_attribute("data-state", "error")
+        expect(lines).to_have_count(0)
+        expect(panel.get_by_role("status")).to_be_focused()
+        panel.get_by_role("button", name="Đóng").tap()
+
+
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
 def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workforce, monkeypatch, tmp_path):
     out = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "trace"
     out.mkdir(parents=True, exist_ok=True)
-    errors, views, requests = [], [], []
+    errors, views, requests, orders = [], [], [], []
+    order_out = out.parent / "order"
+    order_out.mkdir(exist_ok=True)
 
     def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
         root = base + "/campaigns/" + plan["campaign_id"]
         trace = root + "/revops/forecast/trace?month="
+        order_path = root + "/revops/forecast/trace/order?"
         admin = reader(api, owner, "admin")
         for inquiry in (first, second):
             win(api, owner, sales, base, plan, inquiry)
@@ -61,6 +173,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce", has_touch=True)
                 page.on("pageerror", lambda error: errors.append(str(error)))
                 page.on("request", lambda req: requests.append(req) if trace in req.url else None)
+                page.on("request", lambda req: orders.append(req) if order_path in req.url else None)
                 page.goto(origin + "/?workspace=" + owner["tenant"] + "#/campaigns")
                 form = page.locator("#login-form")
                 form.get_by_label("Email").fill(owner["email"])
@@ -131,13 +244,14 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                         panel.screenshot(path=out / (label + ".png"), animations="disabled")
                         page.set_viewport_size(size)
 
+                data, order_ms = inspect_single_order(page, panel, lines, line, orders, order_path, payload)
                 line.press("Escape")
                 expect(panel).to_have_count(0)
                 expect(trigger(selected)).to_be_focused()
                 expect(trigger(selected)).to_have_attribute("aria-expanded", "false")
                 trigger(many).tap()
                 expect(lines).to_have_count(10)
-                more = panel.get_by_role("button", name="Xem thêm")
+                order, more, check = inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines)
                 with page.expect_response(lambda r: trace + many + "&offset=10&snapshot=" in r.url) as second_page:
                     more.tap()
                 assert second_page.value.ok
@@ -145,6 +259,13 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(lines.last).to_contain_text("Lệch lũy kế -110.000 VND")
                 expect(lines.last.locator("summary")).to_be_focused()
                 expect(more).to_have_count(0)
+                expect(order).to_have_attribute("data-state", "ready")
+                assert all(r.method == "GET" for r in orders)
+                panel.get_by_role("button", name="Đóng").tap()
+
+                refuse_invalid_order(page, panel, trigger, many, lines, order_path, data, check)
+                trigger(many).tap()
+                expect(lines).to_have_count(10)
                 panel.get_by_role("button", name="Đóng").tap()
                 trigger(many).tap()
                 expect(lines).to_have_count(10)

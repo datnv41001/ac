@@ -312,3 +312,7 @@ Quyết định còn mở cho RevOps là mốc từ lúc đủ điều kiện, t
 ## MS181 · Từ tháng đến chứng từ
 
 Chủ workspace và quản trị viên mở từng chênh lệch để xem [các khoản có dấu](V2-M06-FORECAST.md). Mỗi khoản có mã đơn và chứng từ, mỗi trang cùng phiên bản sổ. Bước kế tiếp là xem diễn biến một đơn qua nhiều tháng. Chưa có bằng chứng về giao dịch ngoài hệ thống.
+
+## MS182 · Một đơn qua nhiều kỳ
+
+RevOps kiểm [đơn hàng](V2-M06-FORECAST.md) từ tháng bán đến biến động mới nhất. Còn cần giúp quản lý tìm đơn có tác động lớn nhất đến các khoản giảm doanh thu trong tháng mà không mở từng chứng từ.

@@ -98,7 +98,15 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
 
             # A name with markup stays text; each campaign without a record says so.
             source = tile(page, "revenue").locator(":scope > details > summary")
+            expect(source).to_have_accessible_name("Doanh thu ghi nhận 500.000 đ Nguồn số liệu")
+            expect(source).to_have_accessible_description(
+                "Sau hoàn tiền và hủy đơn · 4 trên 5 chiến dịch thiếu cả 4 chỉ số chính.")
             source.focus()
+            page.keyboard.press("Space")
+            expect(source).to_be_focused()
+            expect(tile(page, "revenue").locator("li:visible")).to_have_count(1)
+            page.keyboard.press("Space")
+            expect(tile(page, "revenue").locator("li:visible")).to_have_count(0)
             page.keyboard.press("Enter")
             row = tile(page, "revenue").locator("li").filter(has_text="Đợt Tết")
             expect(row).to_be_hidden()
@@ -119,6 +127,9 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             top = page.locator("#owner-decisions").bounding_box()["y"]
             page.get_by_label("Tháng", exact=True).select_option(index=5)
             expect(tile(page, "money").locator("strong")).to_have_text("Đang tải…")
+            expect(source).to_have_accessible_name("Doanh thu ghi nhận Đang tải… Nguồn số liệu")
+            expect(source).not_to_contain_text("500.000 đ")
+            expect(source).to_have_accessible_description("")
             assert abs(page.locator("#owner-decisions").bounding_box()["y"] - top) < 1
             expect(page.locator(".owner-shared")).to_have_count(0)
             expect(missing).to_have_count(0)
@@ -213,7 +224,16 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                     expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
                     if folder := os.getenv("OWNER_SHOTS"):
                         view.screenshot(path=f"{folder}/dashboard-{width}-{theme}.png", full_page=True)
-                    tile(view, "money").locator(":scope > details > summary").click()
+                    # The amount is the disclosure. All four figures keep their notes in the closed view.
+                    controls = view.locator(".owner-tile > details > summary")
+                    expect(controls).to_have_count(4)
+                    for control in controls.all():
+                        expect(control.locator("strong")).to_be_visible()
+                        expect(control.locator(".owner-line")).to_be_visible()
+                        assert control.bounding_box()["height"] >= 44
+                        assert control.locator(".owner-source-title").bounding_box()["height"] <= 1
+                    tile(view, "money").locator("strong").click()
+                    assert tile(view, "money").locator(".owner-source-title").bounding_box()["height"] > 12
                     expect(tile(view, "money").locator(".owner-empty-sources summary")).to_be_visible()
                     found = view.evaluate(MEASURE)
                     assert found == {"wide": 0, "low": [], "pale": []}, (width, theme, found)

@@ -66,14 +66,19 @@ function createOwnerOverview(api) {
     const boxes=['revenue','customers','money','work'].map(key=>{
       const tile=tiles.find(t=>t.key===key);
       const box=node(grid,'section',null,'panel owner-tile');box.dataset.figure=tile.key;
-      node(box,'h3',tile.title);
-      const value=node(box,'strong'), brief=node(box,'div',null,'owner-brief');
-      const line=node(brief,'p',null,'owner-line'), gap=node(brief,'small',null,'owner-gap');
-      const from=node(box,'details');
-      node(from,'summary','Nguồn số liệu').setAttribute('aria-label','Nguồn số liệu · '+tile.title);
+      const id='owner-'+key+'-';
+      node(box,'h3',tile.title).id=id+'title';
+      const from=node(box,'details'), summary=node(from,'summary');
+      const value=node(summary,'strong'), brief=node(summary,'span',null,'owner-brief');
+      value.id=id+'value';brief.id=id+'brief';
+      const line=node(brief,'span',null,'owner-line'), gap=node(brief,'small',null,'owner-gap');
+      node(summary,'span','Nguồn số liệu','owner-source-title').id=id+'source';
+      // The name follows the live figure and the description includes any coverage warning.
+      summary.setAttribute('aria-labelledby',[id+'title',value.id,id+'source'].join(' '));
+      summary.title='Nguồn số liệu · '+tile.title;
       node(from,'p',tile.hint);
       const explanation=node(from,'p');
-      return {tile,value,line,gap,explanation,rows:node(from,'ul'),rest:node(from,'div')};
+      return {tile,summary,briefNode:brief,value,line,gap,explanation,rows:node(from,'ul'),rest:node(from,'div')};
     });
     const now=node(section,'div',null,'owner-now'), counters={};
     function list(title,id){
@@ -114,7 +119,8 @@ function createOwnerOverview(api) {
   function figures(data,shared='') {
     const changed=data?.campaigns.filter(c=>c.later_changes).length;
     const flat=data && Object.fromEntries(Object.entries(data.totals).map(([name,t])=>[name,t.value]));
-    for(const {tile,value,line,gap,explanation,rows,rest} of view.boxes) {
+    for(const {tile,summary,briefNode,value,line,gap,explanation,rows,rest} of view.boxes) {
+      summary.setAttribute('aria-describedby',briefNode.id+(shared?' owner-coverage':''));
       explanation.textContent='';
       line.after(gap);
       rows.replaceChildren();
@@ -194,7 +200,7 @@ function createOwnerOverview(api) {
       figures(data,shared);lists(data);
       view.status.textContent=(data.status==='running'?'Số tháng này tạm tính.':'Số liệu '+spoken(data.month)+'.')+
         ' Quyết định và rủi ro theo hiện tại.';
-      if(shared)node(view.status,'span',shared,'owner-gap owner-shared');
+      if(shared)node(view.status,'span',shared,'owner-gap owner-shared').id='owner-coverage';
       if(data.campaigns_left_out)node(view.status,'span','Còn '+count(data.campaigns_left_out)+
         ' chiến dịch chưa tính trong cả ba phần. Chọn từng khách hàng để kiểm tra.','owner-gap');
     } catch(error) {

@@ -122,6 +122,27 @@ def history_row(month, row, actual):
     return item
 
 
+def _check_movement(entry, month, receipts):
+    try:
+        receipt = entry["receipt_id"]
+        value = entry["amount_vnd"]
+        occurred, recorded = parse_time(entry["occurred_at"]), parse_time(entry["recorded_at"])
+        kind = entry["kind"]
+        if (not isinstance(receipt, str) or not receipt or receipt in receipts
+                or not isinstance(entry["rfq_id"], str) or not entry["rfq_id"]
+                or type(value) is not int or not value
+                or kind not in periods.FIELDS or (kind == "sale" and value < 0)
+                or (kind in periods.TAKEN and value > 0) or not occurred.tzinfo or not recorded.tzinfo
+                or recorded < occurred or periods.month_of(occurred) != month
+                or not entry["sale_month"] or entry["sale_month"] > month
+                or (kind == "sale" and entry["sale_month"] != month)):
+            conflict("Không thể đối chiếu bút toán của tháng.")
+    except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
+        conflict("Không thể đối chiếu bút toán của tháng.")
+    receipts.add(receipt)
+    return occurred, recorded
+
+
 def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
     """One signed ledger in posting order. A later page must describe the same movements."""
     rows = [entry for entry in book if entry["month"] == month]
@@ -137,27 +158,11 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
     balance, late_count = -amount, 0
     page, receipts = [], set()
     for index, entry in enumerate(rows):
-        try:
-            receipt = entry["receipt_id"]
-            value = entry["amount_vnd"]
-            occurred, recorded = parse_time(entry["occurred_at"]), parse_time(entry["recorded_at"])
-            kind = entry["kind"]
-            if (not isinstance(receipt, str) or not receipt or receipt in receipts
-                    or not isinstance(entry["rfq_id"], str) or not entry["rfq_id"]
-                    or type(value) is not int or not value
-                    or kind not in periods.FIELDS or (kind == "sale" and value < 0)
-                    or (kind in periods.TAKEN and value > 0) or not occurred.tzinfo or not recorded.tzinfo
-                    or recorded < occurred or periods.month_of(occurred) != month
-                    or not entry["sale_month"] or entry["sale_month"] > month
-                    or (kind == "sale" and entry["sale_month"] != month)):
-                conflict("Không thể đối chiếu bút toán của tháng.")
-            line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
-                                                "occurred_at", "recorded_at")}
-        except (TypeError, ValueError, KeyError, AttributeError, OverflowError):
-            conflict("Không thể đối chiếu bút toán của tháng.")
-        receipts.add(receipt)
+        _, recorded = _check_movement(entry, month, receipts)
+        line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
+                                            "occurred_at", "recorded_at")}
         version.update(json.dumps(line, sort_keys=True).encode())
-        balance += value
+        balance += entry["amount_vnd"]
         late = recorded >= end
         late_count += int(late)
         if offset <= index < offset + limit:
@@ -171,6 +176,48 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot):
     following = offset + len(page)
     return dict(summary, net_vnd=balance + amount, variance_vnd=balance, entry_count=len(rows), late_count=late_count,
                 offset=offset, next_offset=following if following < len(rows) else None, snapshot=tag, entries=page)
+
+
+def order_trace(campaign_id, month, statement, book, *, current_month, receipt_id, snapshot):
+    """Resolve the order from the selected receipt on the same read as its parent trace."""
+    trace_page(campaign_id, month, statement, book, offset=0, limit=1, snapshot=snapshot)
+    source = next((row for row in book if row["month"] == month and row["receipt_id"] == receipt_id), None)
+    if source is None:
+        missing()
+
+    # The snapshot covers only the selected month. Later months reflect the latest journal.
+    order, sale_month = source["rfq_id"], source["sale_month"]
+    cutoff = periods._start(periods._number(current_month) + 1)
+    seen, groups = set(), {}
+    balance = 0
+    previous = None
+    cancelled = False
+    for row in book:
+        if row["rfq_id"] != order:
+            continue
+        period = row["month"]
+        occurred, recorded = _check_movement(row, period, seen)
+        balance += row["amount_vnd"]
+        cancelled_now = row["kind"] == "cancellation"
+        if (row["sale_month"] != sale_month or recorded >= cutoff
+                or (row["kind"] == "sale") != (previous is None)
+                or (previous is not None and occurred < previous)
+                or cancelled or balance < 0 or (cancelled_now and balance != 0)):
+            conflict("Không thể đối chiếu lịch sử đơn.")
+        previous, cancelled = occurred, cancelled_now
+        rows, late = groups.setdefault(period, ([], 0))
+        rows.append(row)
+        groups[period] = rows, late + int(periods.month_of(recorded) > period)
+
+    # Derive the same positive refund/cancellation magnitudes as the campaign report.
+    months, running = [], 0
+    for period, (rows, late) in groups.items():
+        figures = periods._figures(rows)
+        running += figures["net_vnd"]
+        months.append(dict(month=period, **figures, running_net_vnd=running, entry_count=len(rows), late_count=late))
+    return dict(campaign_id=campaign_id, month=month, snapshot=snapshot, receipt_id=receipt_id, rfq_id=order,
+                sale_month=sale_month, current_month=current_month, net_vnd=balance, entry_count=len(seen),
+                late_count=sum(item["late_count"] for item in months), months=months)
 
 
 def analyze_variance(rows, current_month):

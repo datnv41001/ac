@@ -445,6 +445,27 @@
 .forecast-trace summary small { font-weight: 400; clear: both; }
 .forecast-trace details[open] { padding-bottom: var(--amc-space-2); }
 .forecast-trace[data-state=error] [role=status] { color: var(--danger); }
+
+#desk-revops .order-trigger {
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--amc-space-2);
+  width: auto; max-width: 100%; white-space: normal; margin: var(--amc-space-2) 0 0;
+}
+.order-trigger::after {
+  content: ""; width: .45em; height: .45em; border: solid currentColor;
+  border-width: 0 2px 2px 0; transform: translateY(-.12em) rotate(45deg);
+}
+.order-trigger[aria-expanded=true]::after { transform: translateY(.12em) rotate(225deg); }
+.order-trace {
+  margin-top: var(--amc-space-2); padding: var(--amc-space-3);
+  background: var(--layer); border-inline-start: 3px solid var(--accent);
+}
+.order-trace h5 { margin: 0; font-size: 1rem; color: var(--ink); scroll-margin-block: var(--amc-space-6); }
+.order-trace[data-state=error] [role=status] { color: var(--danger); }
+.order-trace .order-month { margin-top: var(--amc-space-2); border-top: 1px solid var(--border); }
+.order-trace .order-month dl { padding: 0 0 var(--amc-space-2); grid-template-columns: minmax(0,1fr); }
+.order-trace .order-month dl > div {
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--amc-space-1);
+}
 @container history (max-width: 36rem) {
   .forecast-history td[data-value=variance_vnd] { align-items: center; }
   .forecast-trace dl { grid-template-columns: minmax(0,1fr); }

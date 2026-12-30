@@ -351,7 +351,17 @@ function createCampaignRoleDesk(api,mayLeave) {
     const message=node(box,'p');message.setAttribute('role','status');
     const content=node(box,'div');content.className='report-content';
     let revision=0, latest='', writing=false, historyRequest=null, traceRequest=null;
+    let orderView=null;
     year.disabled=month.disabled=true;
+
+    function closeOrder(restore=false){
+      if(!orderView)return;
+      const {trigger,view,request}=orderView;
+      orderView=null;request.abort();view.remove();
+      trigger.setAttribute('aria-expanded','false');
+      trigger.removeAttribute('aria-controls');
+      if(restore)trigger.focus();
+    }
 
     function chooseMonth(){
       for(const option of month.options)option.disabled=year.value+'-'+option.value>latest;
@@ -380,7 +390,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     function clearReport(){
       revision++;
       historyRequest?.abort();historyRequest=null;
-      traceRequest?.abort();traceRequest=null;
+      traceRequest?.abort();traceRequest=null;closeOrder();
       content.replaceChildren();
       delete box.dataset.month;
       box.dataset.state='idle';
@@ -660,7 +670,7 @@ function createCampaignRoleDesk(api,mayLeave) {
 
       function openTrace(item,trigger,host){
         const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
-        traceRequest?.abort();traceRequest=null;
+        traceRequest?.abort();traceRequest=null;closeOrder();
         previous?.setAttribute('aria-expanded','false');
         host.replaceChildren();
         if(previous===trigger)return;
@@ -670,13 +680,109 @@ function createCampaignRoleDesk(api,mayLeave) {
         const heading=node(head,'h4','Bút toán · '+forecastMonth(item.month));heading.tabIndex=-1;
         const close=node(head,'button','Đóng');close.className='secondary';close.type='button';
         close.onclick=()=>{openTrace(item,trigger,host);trigger.focus();};
-        panel.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();close.click();}};
+        panel.onkeydown=e=>{
+          if(e.key!=='Escape')return;
+          e.preventDefault();
+          if(orderView?.trigger.parentElement.contains(e.target))closeOrder(true);
+          else close.click();
+        };
         const figures=node(panel,'dl'), entries=node(panel,'ol');
         const status=node(panel,'p');status.setAttribute('role','status');status.tabIndex=-1;
         const next=node(panel,'button');next.className='secondary';next.type='button';
         const signed=n=>(n>0?'+':'')+money(n);
-        const seen=new Set();
+        const seen=new Set(), posted=[];
         let last=null;
+
+        // The order can start before the visible forecast window. Only months with receipts are returned.
+        function verifiedOrder(result,entry){
+          if(!result || result.campaign_id!==selected || result.month!==item.month || result.snapshot!==last.snapshot ||
+            result.receipt_id!==entry.receipt_id || result.rfq_id!==entry.rfq_id || result.sale_month!==entry.sale_month ||
+            result.current_month!==latest || !Array.isArray(result.months) || result.months[0]?.month!==entry.sale_month)return false;
+          let prior='', balance=0, count=0, late=0, selectedMonth;
+          for(const row of result.months){
+            if(typeof row?.month!=='string' || !/^\d{4}-(0[1-9]|1[0-2])$/.test(row.month) ||
+              row.month<=prior || row.month>latest)return false;
+            const {sales_vnd:sale,corrections_vnd:delta,refunds_vnd:refund,cancellations_vnd:cancel}=row;
+            if(![sale,delta,refund,cancel,row.net_vnd,row.entry_count,row.late_count].every(Number.isSafeInteger) ||
+              (prior?sale!==0:sale<=0) || refund<0 || cancel<0 || sale+delta-refund-cancel!==row.net_vnd ||
+              row.entry_count<1 || (row.entry_count===1 && !row.net_vnd) ||
+              row.entry_count<[sale,delta,refund,cancel].filter(Boolean).length ||
+              row.late_count<0 || row.late_count>row.entry_count || (row.month===latest && row.late_count))return false;
+            balance+=row.net_vnd;count+=row.entry_count;late+=row.late_count;
+            if(!Number.isSafeInteger(balance) || balance<0 || row.running_net_vnd!==balance ||
+              (cancel && (balance!==0 || row!==result.months.at(-1))))return false;
+            if(row.month===item.month)selectedMonth=row;
+            prior=row.month;
+          }
+          if(!selectedMonth || !Number.isSafeInteger(count) || result.entry_count!==count ||
+            result.late_count!==late || result.net_vnd!==balance)return false;
+          // Check the selected month against all visible receipts, allowing a partially loaded journal.
+          const rows=posted.filter(r=>r.rfq_id===entry.rfq_id);
+          const remaining=last.entry_count-posted.length, pendingLate=last.late_count-last.lateSeen;
+          const missing=selectedMonth.entry_count-rows.length;
+          const missingLate=selectedMonth.late_count-rows.filter(r=>r.late).length;
+          if(missingLate<0 || missingLate>pendingLate || missingLate>missing ||
+            missing-missingLate>remaining-pendingLate)return false;
+          const sum=kind=>rows.reduce((n,r)=>n+(r.kind===kind?r.amount_vnd:0),0);
+          // The first visible movement of this order already includes the sale if sold this month.
+          const refund=selectedMonth.refunds_vnd+sum('refund'), cancel=selectedMonth.cancellations_vnd+sum('cancellation');
+          const correction=selectedMonth.corrections_vnd-sum('correction');
+          if(selectedMonth.sales_vnd!==sum('sale') || refund<0 || cancel<0 ||
+            (sum('cancellation') && (missing || cancel)))return false;
+          const changed=[refund,cancel,correction].filter(Boolean).length;
+          return changed<=missing && !(missing===1 && !changed);
+        }
+
+        function showOrder(view,result,focus){
+          const title=node(view,'h5','Ròng đến '+forecastMonth(result.current_month)+' · '+money(result.net_vnd));
+          title.tabIndex=-1;
+          node(view,'small',result.entry_count+' bút toán'+(result.late_count?' · '+result.late_count+' ghi muộn':''));
+          for(const row of result.months){
+            const line=node(view,'details');line.className='order-month';line.dataset.month=row.month;
+            const label=node(line,'summary');
+            node(label,'strong',forecastMonth(row.month)+(row.month===latest?' · Tạm tính':row.month===item.month?' · Đang xem':''));
+            node(label,'bdi',signed(row.net_vnd));
+            node(label,'small','Lũy kế '+money(row.running_net_vnd)+(row.late_count?' · '+row.late_count+' ghi muộn':''));
+            const list=node(line,'dl');
+            for(const [kind,value] of [['sale',row.sales_vnd],['correction',row.corrections_vnd],
+              ['refund',-row.refunds_vnd],['cancellation',-row.cancellations_vnd]]){
+              if(!value && !(kind==='correction' && !row.sales_vnd && !row.refunds_vnd && !row.cancellations_vnd))continue;
+              const pair=node(list,'div');node(pair,'dt',kinds[kind]);node(pair,'dd',signed(value));
+            }
+            node(line,'small',row.entry_count+' bút toán');
+          }
+          view.dataset.state='ready';
+          if(focus)title.focus();
+        }
+
+        async function readOrder(detail,button,entry){
+          closeOrder();
+          const view=node(detail,'section');view.className='order-trace';view.id='forecast-order';
+          button.setAttribute('aria-controls',view.id);button.setAttribute('aria-expanded','true');
+          const request=new AbortController(), timer=setTimeout(()=>request.abort(),15000);
+          orderView={trigger:button,view,request,entry};
+          const live=()=>valid() && detail.open && view.isConnected && orderView?.request===request;
+          view.dataset.state='loading';
+          const state=node(view,'p','Đang đối chiếu đơn…');state.setAttribute('role','status');state.tabIndex=-1;
+          state.focus();
+          try{
+            const query=new URLSearchParams({month:item.month,snapshot:last.snapshot,receipt_id:entry.receipt_id});
+            const result=await api(path+'/forecast/trace/order?'+query,'GET',null,false,request.signal);
+            if(!live())return;
+            if(!verifiedOrder(result,entry))return stale();
+            const focus=document.activeElement===state;
+            orderView.result=result;
+            state.remove();showOrder(view,result,focus);
+          }catch(error){
+            if(!live())return;
+            if([401,403,404].includes(error.status))return denied();
+            if([409,422].includes(error.status))return stale();
+            view.dataset.state='error';state.textContent='Chưa tải được đơn. Kiểm tra kết nối rồi thử lại.';
+            const retry=node(view,'button','Thử lại');retry.type='button';retry.className='secondary';
+            retry.onclick=()=>readOrder(detail,button,entry);
+            if(document.activeElement===state)retry.focus();
+          }finally{clearTimeout(timer);}
+        }
 
         function append(page){
           if(!last){
@@ -694,7 +800,14 @@ function createCampaignRoleDesk(api,mayLeave) {
             node(detail,'small','Phát sinh '+quoteTime(entry.occurred_at));
             node(detail,'small','Ghi sổ '+quoteTime(entry.recorded_at));
             node(detail,'small','Đơn tháng '+forecastMonth(entry.sale_month)+' · '+entry.rfq_id);
-            node(detail,'small','Chứng từ '+entry.receipt_id);
+            const receipt=node(detail,'small','Chứng từ '+entry.receipt_id);
+            receipt.id='trace-receipt-'+entry.receipt_id;
+            posted.push(entry);
+            const button=node(detail,'button','Đối chiếu đơn');button.type='button';button.className='order-trigger secondary';
+            button.setAttribute('aria-expanded','false');
+            button.setAttribute('aria-describedby',receipt.id);
+            button.onclick=()=>orderView?.trigger===button?closeOrder(true):readOrder(detail,button,entry);
+            detail.ontoggle=()=>{if(!detail.open && orderView?.trigger===button)closeOrder();};
           }
           status.textContent=seen.size+'/'+page.entry_count+' bút toán'+(page.late_count?' · '+page.late_count+' ghi muộn':'');
           next.textContent='Xem thêm';next.hidden=page.next_offset===null;
@@ -702,9 +815,12 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
 
         function stale(){
+          const restore=entries.contains(document.activeElement);
+          traceRequest?.abort();traceRequest=null;closeOrder();
           figures.replaceChildren();entries.replaceChildren();next.hidden=true;
           panel.dataset.state='error';
           status.textContent='Không thể đối chiếu bút toán. Chọn “Xem báo cáo” để cập nhật.';
+          if(restore)status.focus();
         }
 
         async function readPage(fromButton=false){
@@ -721,6 +837,7 @@ function createCampaignRoleDesk(api,mayLeave) {
             const checked=tracePage(page,item,last,seen);
             if(!checked)return stale();
             panel.dataset.state='ready';append(page);last=checked;
+            if(orderView?.result && !verifiedOrder(orderView.result,orderView.entry))return stale();
           }catch(error){
             if(!live())return;
             if([401,403,404].includes(error.status))return denied();
@@ -832,7 +949,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(current!==revision || !section.isConnected)return;
         if(section.open)return fetchRows();
         historyRequest?.abort();historyRequest=null;
-        traceRequest?.abort();traceRequest=null;
+        traceRequest?.abort();traceRequest=null;closeOrder();
         section.dataset.state='idle';note.textContent='';body.replaceChildren();
       };
     }

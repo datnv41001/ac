@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS182 · Doanh thu theo đơn · 30/12/2026
+
+Từ [bút toán](docs/V2-M06-FORECAST.md) mở **Đối chiếu đơn**. Kiểm số ròng của từng kỳ và lũy kế gồm cả điều chỉnh tháng hiện tại. Kiểm nguồn từ số liệu trên màn hình chủ. Không thay đổi quyền, bảng dữ liệu hay giao dịch. Xem mục 0 của sổ để tiếp quản.
+
 ## MS181 · Truy nguyên sai lệch · 30/12/2026
 
 Mở [bút toán](docs/V2-M06-FORECAST.md) từ chênh lệch của một tháng đã kết thúc. Kiểm dấu, ghi muộn, tổng ở trang cuối và phản hồi khi sổ thay đổi. Quyền tài chính và bảng dữ liệu giữ nguyên. Tiếp quản theo mục 0 của sổ.

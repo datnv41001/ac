@@ -112,3 +112,31 @@ Doanh thu ròng tháng 2 là 1.900.000 đồng. Lần hoàn này không sửa l�
 - Máy chủ vẫn đọc nhật ký một chiến dịch để lập số ròng. Phân trang giới hạn lượng dữ liệu gửi cho trình duyệt. Chưa đo với sổ quy mô lớn. Khi lùi về MS180 dùng giao diện cùng phiên bản, giữ nguyên chứng từ.
 
 [API](../tests/test_forecast_trace.py) · [Phép tính](../tests/test_trace_math.py) · [Giao diện](../tests/browser_trace.py). Tham khảo cách [Stripe phân loại biến động](https://docs.stripe.com/reports/balance-transaction-types) và [Kubernetes giữ phiên bản khi phân trang](https://kubernetes.io/docs/reference/using-api/api-concepts/). AMC yêu cầu đọc lại khi phiên bản đổi, không kết nối các dịch vụ này.
+
+## Đối chiếu đơn qua nhiều tháng
+
+Trong **Lịch sử dự báo**, chọn **Chênh lệch**, mở bút toán rồi chọn **Đối chiếu đơn**. Đọc số ròng lũy kế của riêng đơn. Mở một tháng để xem tổng theo loại. Esc quay lại nút vừa chọn.
+
+Ví dụ đơn bán tháng 2 với giá 2.150.000 đồng. Có 11 lần hoàn 10.000 đồng tháng 3 và một lần hoàn tháng 4.
+
+| Kỳ phát sinh | Biến động của đơn | Lũy kế |
+|---|---:|---:|
+| Tháng 2 | +2.150.000 | 2.150.000 |
+| Tháng 3 đang xem | −110.000 | 2.040.000 |
+| Tháng 4 tạm tính | −10.000 | 2.030.000 |
+
+- Mỗi dòng ứng với một tháng có bút toán theo giờ Việt Nam. Hai bút toán bù nhau vẫn cho một dòng ròng bằng 0. Tháng trống được bỏ qua. Số ròng bằng 0 chưa đủ để kết luận đơn đã hủy.
+- Tháng đang xem phải đã kết thúc, có dự báo được duyệt và có chứng từ. Các kỳ khác của đơn có thể nằm ngoài sáu tháng hoặc chưa có dự báo. Khoản hoàn thuộc tháng phát sinh, kể cả khi ghi sổ sau đó.
+- Lũy kế là tổng của riêng đơn đến hết dòng tương ứng. Chênh lệch dự báo là của cả chiến dịch trong một tháng. Chưa có đối soát với ngân hàng, ERP hoặc cổng thanh toán.
+
+### API từ chứng từ
+
+`GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/forecast/trace/order` với ba tham số bắt buộc `month`, `snapshot` và `receipt_id` lấy từ cùng báo cáo bút toán. Chủ workspace hoặc quản trị viên có quyền trong chiến dịch. Không lưu cache.
+
+Máy chủ đọc sổ một lần, xác minh dấu của **tháng đã chọn** rồi mới tra mã đơn từ chứng từ. Các tháng khác thể hiện số liệu khi mở đối chiếu. Đóng rồi mở lại để cập nhật. Thay đổi tháng được chọn làm mất hiệu lực dấu cũ ngay cả khi số ròng không đổi. Phiên bản sai hoặc thiếu căn cứ trả 409. Chứng từ ngoài tháng trả 404 khi phiên bản hợp lệ. Định dạng sai hoặc chọn tháng chưa kết thúc trả 422.
+
+`months` theo kỳ tăng dần. Ròng mỗi kỳ bằng `sales_vnd + corrections_vnd - refunds_vnd - cancellations_vnd`. Điều chỉnh có dấu. Hoàn tiền và hủy trong API là số dương, trên màn hình thể hiện mức giảm. Dòng cuối có `running_net_vnd` bằng `net_vnd` của đơn. `entry_count` và `late_count` đếm số bút toán và số ghi sau kỳ tại mỗi dòng và toàn đơn. Không trả lý do, dữ liệu liên hệ hay mã người thao tác.
+
+Không đổi schema. Lùi về MS181 với giao diện cùng phiên bản, giữ sổ và xét duyệt. Đọc lại sổ chiến dịch mỗi lần mở vẫn có chi phí. Chưa đo tải lớn.
+
+[Kiểm tra phạm vi](../tests/test_order_trace.py) · [Kiểm tra số](../tests/test_order_math.py) · [Chromium](../tests/browser_trace.py). Tham khảo [Shopify Sales reports](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) để tách kỳ phát sinh khoản giảm và doanh thu khỏi dòng tiền.

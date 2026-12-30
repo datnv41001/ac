@@ -67,3 +67,7 @@ Trước bàn giao, mở bản chạy thật bằng dữ liệu được phép, 
 Trên màn hình chủ, cho phép chọn cả dòng quyết định hoặc rủi ro để đến nguồn. Không duyệt qua thao tác điều hướng. Gộp các chiến dịch chưa có gì để xem vào một mục thu gọn khi có ít nhất hai chiến dịch như vậy. Luôn giữ số 0, hạn mức, công việc đã xong hay điều chỉnh liên quan.
 
 Trong lịch sử dự báo, dùng chính số chênh lệch làm nút khi đủ điều kiện đối chiếu. Mỗi lần chỉ mở một tháng. Mặc định hiện loại khoản, số tiền có dấu, chênh lệch lũy kế và nhãn ghi muộn. Chọn từng khoản để xem thời gian, mã đơn và chứng từ. Khi dữ liệu thay đổi giữa các trang, bỏ phần cũ trước khi yêu cầu đọc lại. Trả tiêu điểm cho số đã chọn khi đóng.
+
+## MS182 · Chi tiết theo yêu cầu
+
+Mở nguồn từ số chính và dấu mũi tên trên mỗi thẻ. Giữ cảnh báo thiếu dữ liệu khi duyệt bằng bàn phím. Trong bút toán, mỗi lần mở một đơn. Chỉ hiện tháng có biến động, ròng, lũy kế và ngoại lệ. Mở tháng để kiểm các thành phần. Dùng điều khiển gốc và trạng thái mở rõ ràng theo [W3C APG](https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/).
