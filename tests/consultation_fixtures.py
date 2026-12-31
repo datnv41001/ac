@@ -12,6 +12,13 @@ from knowledge_fixtures import accepted
 from test_claim_desk import reader
 
 
+def assert_pre_complaint_desk_denied(result):
+    # MS176 rejects inspect/append before an old process can see private complaints.
+    # The pinned TestClient maps the database exception to 500, not a business conflict.
+    assert result["status"] == 500 and result["sqlstate"] == "42501"
+    assert "body" not in result
+
+
 def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, additional_inquiry, *, pg):
     sales = reader(api, owner, "viewer")
     alternate = reader(api, owner, "viewer")
@@ -50,7 +57,9 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
     assert decision(sales,role,referral).status_code==404
     if pg:
         with previous_api("c5c6329599a66fd2dc6011428e7ab8eed9208df4") as old:
-            assert old("POST",desk+"/"+routing+"/decisions",operator,referral | {"step":"assign"})["status"]==409
+            assignment = referral | {"step": "assign"}
+            assert decision(operator, routing, assignment).status_code == 409
+            assert_pre_complaint_desk_denied(old("POST", desk+"/"+routing+"/decisions", operator, assignment))
             assert old("POST",desk+"/"+routing+"/decisions",operator,referral)["status"]==422
             old_metrics=old("GET",sandbox,owner)["body"]["intake_measurement"]
             assert old_metrics["qualified_quotes"]==0 and "quotes_issued" not in old_metrics
@@ -67,9 +76,10 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
     if pg:
         with previous_api("c5c6329599a66fd2dc6011428e7ab8eed9208df4") as old:
             for step in ("quote","order"):
-                assert old("POST",desk+"/"+role+"/decisions",sales,payload(step,2))["status"]==409
+                assert_pre_complaint_desk_denied(old("POST", desk+"/"+role+"/decisions", sales, payload(step, 2)))
             assert old("POST",desk+"/"+role+"/decisions",sales,note)["status"]==422
-            assert old("GET",desk+"/"+role+"/inbox",sales)["body"]["items"][0]["value"]["revision"]==2
+            assert_pre_complaint_desk_denied(old("GET", desk+"/"+role+"/inbox", sales))
+            assert accepted(inbox(sales))["items"][0]["value"]["revision"] == 2
         barrier=Barrier(2)
         def worker(cmd):
             barrier.wait(timeout=10)
@@ -103,7 +113,8 @@ def settle_inquiry(api, owner, buyer, other, operator, desk, sandbox, original, 
     if pg:
         with previous_api("c5c6329599a66fd2dc6011428e7ab8eed9208df4") as old:
             for step in ("accept","reject","quote","order"):
-                assert old("POST",desk+"/"+role+"/decisions",alternate,payload(step,6,reason="Read-only handback."))["status"]==409
+                handback = payload(step, 6, reason="Read-only handback.")
+                assert_pre_complaint_desk_denied(old("POST", desk+"/"+role+"/decisions", alternate, handback))
     metrics=measure()
     assert metrics["qualified_rfqs"]==metrics["qualified_quotes"]==metrics["inquiries"]==1
     assert metrics["quotes_issued"]==metrics["orders"]==metrics["sales_accepted"]==0

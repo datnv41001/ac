@@ -194,6 +194,18 @@ Không có yêu cầu mạng bổ sung. Giao diện lấy các tổng ở trang 
 
 [Kiểm quyền và hai trang](../tests/test_order_reductions.py) · [Ghi muộn](../tests/test_forecast_trace.py) · [Hai chiều](../tests/test_reduction_math.py) · [Chromium](../tests/browser_trace.py). Tham khảo cách phân loại khoản giảm của [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và cách đối chiếu theo kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/). Các nhóm trên dựa vào bút toán của AMC.
 
+## Biến động doanh thu ròng theo tháng
+
+Từ **Lịch sử dự báo**, chọn chênh lệch tháng đã đóng và mở **Doanh thu ròng so với** tháng trước. Hai dòng cho biết tiền bán hàng và các khoản điều chỉnh đã làm số ròng tăng hay giảm bao nhiêu. Mỗi số lấy tháng đang xem trừ tháng lịch liền trước, bằng đồng. Dự báo chỉ quyết định kỳ đủ điều kiện và không tham gia phép trừ này.
+
+| Sổ mô phỏng | Tháng trước | Tháng đang xem | Thay đổi |
+|---|---:|---:|---:|
+| Bán hàng | 2.150.000 | 350.000 | −1.800.000 |
+| Điều chỉnh | −250.000 | −2.060.000 | −1.810.000 |
+| **Doanh thu ròng** | **1.900.000** | **−1.710.000** | **−3.610.000** |
+
+Hai thanh dùng cùng thang đo. Bên trái là giảm, bên phải là tăng. Nếu hai phần bù hết, số ròng bằng 0 vẫn mở được. Nếu cả hai tháng chỉ bán hàng, phần điều chỉnh bằng 0. Nếu thiếu kỳ đủ điều kiện, ẩn so sánh. Để xem từng nguyên nhân điều chỉnh, mở bảng bên dưới.
+
 ## So sánh điều chỉnh với tháng liền trước
 
 Trong **Lịch sử dự báo**, chọn chênh lệch tháng muốn xem rồi mở **Điều chỉnh so với**. Số bên phải là mức thay đổi của riêng các khoản điều chỉnh. Số dương cho biết tác động đến doanh thu tốt hơn tháng trước. Dòng có mức thay đổi lớn nhất theo giá trị tuyệt đối đứng đầu. Nếu bằng nhau, các dòng cùng mức lớn nhất đều được in đậm.
@@ -210,7 +222,7 @@ Mỗi dòng lấy **tác động tháng đang xem trừ tác động tháng trư
 
 Nếu tổng hoàn giảm từ 250.000 còn 110.000 đồng, dòng hoàn hiển thị **+140.000 đồng**. Đây là phần giảm trừ đã bớt đi. Không suy ra tác nhân kinh doanh hoặc quyết định ngân sách từ con số này.
 
-Tháng liền trước tính theo giờ Việt Nam, kể cả tháng 12 năm trước và tháng nằm ngoài sáu dòng đang xem. Hai tháng đều cần có dự báo đầu kỳ đã duyệt và có ít nhất một bút toán. Thiếu một tháng thì ẩn so sánh, không lấy tháng xa hơn. Tháng chỉ bán có mức điều chỉnh bằng 0. Nếu cả hai tháng chỉ bán thì ẩn bảng. Nếu có điều chỉnh nhưng tổng thay đổi bằng 0 thì vẫn có thể mở để xem những khoản bù nhau.
+Tháng liền trước tính theo giờ Việt Nam, kể cả tháng 12 năm trước và tháng nằm ngoài sáu dòng đang xem. Hai tháng đều cần có dự báo đầu kỳ đã duyệt và có ít nhất một bút toán. Thiếu một tháng thì ẩn so sánh, không lấy tháng xa hơn. Tháng chỉ bán có mức điều chỉnh bằng 0. Nếu cả hai tháng chỉ bán thì ẩn riêng bảng chi tiết điều chỉnh. Nếu có điều chỉnh nhưng tổng thay đổi bằng 0 thì vẫn có thể mở để xem những khoản bù nhau.
 
 ### API đối chiếu hai tháng
 
@@ -218,8 +230,9 @@ Thêm `compare=true` vào yêu cầu `GET /api/tenants/{tenant_id}/campaigns/{ca
 
 - Trang đầu có `comparison` bằng `null` nếu không đủ kỳ trước. Khi so được, các trường `month`, `revision`, `amount_vnd`, `entry_count`, `net_vnd`, `adjustments` thuộc kỳ trước. Không trả danh sách đơn hoặc chứng từ của kỳ trước.
 - `changes` gồm `refund`, `cancellation`, `correction_down`, `correction_up`. Mỗi số là chênh lệch có dấu tính trên toàn tháng, kể cả trang chưa tải. Tổng bốn số là `delta_vnd`.
+- Từ MS186, `comparison.sales_delta_vnd` là chênh lệch nhóm `sale`. `comparison.net_delta_vnd` là chênh lệch doanh thu ròng của hai kỳ. Máy chủ và trình duyệt kiểm tra `sales_delta_vnd + delta_vnd = net_delta_vnd` trên toàn bộ hai kỳ trước khi hiển thị. Trang sau không lặp tổng.
 - `snapshot` của chế độ so sánh gắn với cả hai sổ đủ điều kiện. Khi dữ liệu thay đổi, kể cả các dòng bù nhau, tải thêm hoặc mở đơn trả 409. Mở lại báo cáo trước khi tiếp tục. Tắt cờ khi dùng dấu so sánh cũng bị từ chối. API cũ vẫn kiểm riêng kỳ đã chọn.
 
-Một lần đọc sổ chiến dịch và thêm tối đa một truy vấn dự báo kỳ trước. Chưa đo tải lớn. Lùi đồng bộ máy chủ và giao diện về MS184 nếu cần. Không di chuyển dữ liệu.
+Một lần đọc sổ chiến dịch và thêm tối đa một truy vấn dự báo kỳ trước. Chưa đo tải lớn. Lùi đồng bộ máy chủ và giao diện về MS185 cùng giao diện Trời quang nếu cần. Không di chuyển dữ liệu.
 
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

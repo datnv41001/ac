@@ -460,11 +460,11 @@
 }
 .comparison-row strong { color: var(--ink); }
 @container history (min-width: 32rem) {
-  .trace-comparison .comparison-row {
+  :is(.trace-comparison,.trace-net-change) .comparison-row {
     display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(9rem, auto);
     gap: var(--amc-space-3); align-items: center;
   }
-  .trace-comparison .comparison-row svg { grid-area: 1 / 2; margin-top: 0; }
+  :is(.trace-comparison,.trace-net-change) .comparison-row svg { grid-area: 1 / 2; margin-top: 0; }
   .comparison-row bdi { grid-area: 1 / 3; text-align: end; }
 }
 :is(.adjustment-row,.comparison-row) bdi { color: var(--ink); font-weight: 600; }
@@ -472,8 +472,8 @@
 .trace-reductions > small { padding-block: var(--amc-space-2); }
 .trace-reductions[open] > summary bdi { display: none; }
 .reduction-row + .reduction-row { border-top: 1px solid var(--border); }
-:is(.trace-reductions,.trace-adjustments,.trace-comparison) > summary { display: flow-root list-item; }
-:is(.trace-reductions,.trace-adjustments,.trace-comparison) > summary bdi { color: var(--ink); font-weight: 700; }
+:is(.trace-reductions,.trace-adjustments,.trace-comparison,.trace-net-change) > summary { display: flow-root list-item; }
+:is(.trace-reductions,.trace-adjustments,.trace-comparison,.trace-net-change) > summary bdi { color: var(--ink); font-weight: 700; }
 #desk-revops .reduction-trigger {
   box-shadow: none; display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
   gap: var(--amc-space-2); width: 100%; padding: var(--amc-space-2) 0; margin: 0;

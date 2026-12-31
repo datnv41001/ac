@@ -106,6 +106,17 @@ def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
     summary = first["comparison"]
     assert summary["month"] == "2026-12" and summary["delta_vnd"] == 0
     assert summary["changes"] == dict(refund=-10, cancellation=0, correction_down=10, correction_up=0)
+    assert summary["net_delta_vnd"] == summary["sales_delta_vnd"] == 0
+    # Sales alone, then a refund on page two that exactly offsets the sales increase.
+    original_book = book[:]
+    book[:] = [dict(old, kind="sale", sale_month="2026-12", amount_vnd=100),
+               dict(book[1], kind="sale", sale_month=MONTH, amount_vnd=130)]
+    result = compare()["comparison"]
+    assert result["sales_delta_vnd"] == result["net_delta_vnd"] == 30 and result["delta_vnd"] == 0
+    book.append(dict(line("refund", "B", -30), kind="refund", sale_month=MONTH))
+    result = compare()["comparison"]
+    assert result["sales_delta_vnd"] == 30 and result["delta_vnd"] == -30 and result["net_delta_vnd"] == 0
+    book[:] = original_book
     book.append(dict(old, month="2026-11", receipt_id="outside"))
     assert compare(first["snapshot"]) == first
     # Both months would validate in isolation. Refuse a reused receipt or a later movement after cancellation.

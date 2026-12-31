@@ -739,9 +739,26 @@ function createCampaignRoleDesk(api,mayLeave) {
             !validGroups(c,c.adjustments) || !c.changes || Object.keys(c.changes).length!==compareKeys.length)return false;
           if(prior && (prior.variance_vnd===null ||
             ['month','revision','net_vnd','amount_vnd'].some(key=>prior[key]!==c[key])))return false;
+          if(!Number.isSafeInteger(c.sales_delta_vnd) || c.sales_delta_vnd!==adjustments.sale.net_vnd-c.adjustments.sale.net_vnd ||
+            !Number.isSafeInteger(c.net_delta_vnd) || c.net_delta_vnd!==item.net_vnd-c.net_vnd ||
+            !Number.isSafeInteger(c.delta_vnd) || c.sales_delta_vnd+c.delta_vnd!==c.net_delta_vnd)return false;
           return compareKeys.every(key=>Number.isSafeInteger(c.changes[key]) &&
             c.changes[key]===adjustments[key].net_vnd-c.adjustments[key].net_vnd) &&
-            Number.isSafeInteger(c.delta_vnd) && c.delta_vnd===(item.net_vnd-adjustments.sale.net_vnd)-(c.net_vnd-c.adjustments.sale.net_vnd);
+            c.delta_vnd===(item.net_vnd-adjustments.sale.net_vnd)-(c.net_vnd-c.adjustments.sale.net_vnd);
+        }
+
+        function showNetChange(c){
+          if(!c)return;
+          const block=node(summaries,'details');block.className='trace-net-change';
+          const title=node(block,'summary');
+          node(title,'strong','Doanh thu ròng so với '+forecastMonth(c.month));
+          node(title,'bdi',signed(c.net_delta_vnd));
+          const peak=Math.max(Math.abs(c.sales_delta_vnd),Math.abs(c.delta_vnd));
+          for(const [name,value] of [['Bán hàng',c.sales_delta_vnd],['Điều chỉnh',c.delta_vnd]]){
+            const row=node(block,'div');row.className='comparison-row';
+            node(row,'span',name);node(row,'bdi',signed(value));
+            if(peak)bar(row,value,peak);
+          }
         }
 
         function showComparison(c){
@@ -1037,7 +1054,7 @@ function createCampaignRoleDesk(api,mayLeave) {
             if(!verifiedReductions(checked))return stale();
             if(!last){
               comparison=page.comparison;
-              showAdjustments(page);showComparison(comparison);showReductions();
+              showNetChange(comparison);showAdjustments(page);showComparison(comparison);showReductions();
             }
             panel.dataset.state='ready';append(page);last=checked;
             if(orderView?.result && !verifiedOrder(orderView.result,orderView.entry))return stale();

@@ -231,6 +231,11 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
     expect(panel).to_have_attribute("data-state", "ready")
     adjust = panel.locator(".trace-adjustments")
     summary = adjust.locator("summary")
+    change = panel.locator(".trace-net-change")
+    net = change.locator("summary bdi")
+    expect(net).to_have_text("-3.610.000 VND")
+    change.locator("summary").tap()
+    expect(change.locator(".comparison-row bdi")).to_have_text(["-1.800.000 VND", "-1.810.000 VND"])
     expect(summary.locator("bdi")).to_have_text("-2.060.000 VND")
     expect(panel.locator("ol li")).to_have_count(10)
     summary.tap()
@@ -273,6 +278,7 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
             region.screenshot(path=out / (label + ".png"), animations="disabled")
     panel.get_by_role("button", name="Xem thêm").tap()
     expect(panel.locator("ol li")).to_have_count(17)
+    expect(net).to_have_text("-3.610.000 VND")
     expect(delta).to_have_text("-1.810.000 VND")
     expect(values).to_have_text(amounts)
     (out / "metrics.json").write_text(json.dumps({
@@ -371,6 +377,16 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 comparison_label = compare.locator(":scope > summary")
                 prev = payload["comparison"]
                 assert prev["month"] == first_month and prev["net_vnd"] == 2_150_000 and prev["entry_count"] == 1
+                change = panel.locator(".trace-net-change")
+                total = change.locator("summary")
+                expect(total).to_contain_text("Doanh thu ròng so với " + first_month[5:] + "/" + first_month[:4])
+                expect(total.locator("bdi")).to_have_text("-250.000 VND")
+                expect(change).not_to_have_attribute("open", "")
+                total.press("Space")
+                expect(change.locator(".comparison-row span")).to_have_text(["Bán hàng", "Điều chỉnh"])
+                expect(change.locator(".comparison-row bdi")).to_have_text(["0 VND", "-250.000 VND"])
+                total.press("Enter")
+                expect(total).to_be_focused()
                 assert prev["delta_vnd"] == -250_000
                 assert prev["changes"] == dict(refund=-250_000, cancellation=0, correction_up=0, correction_down=0)
                 expect(comparison_label).to_contain_text("Điều chỉnh so với " + first_month[5:] + "/" + first_month[:4])
@@ -448,11 +464,16 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 head.tap()
                 expect(adjust.locator(".adjustment-row span")).to_have_text(["Hoàn tiền · 11"])
                 expect(comparison_label.locator("bdi")).to_have_text("+140.000 VND")
+                expect(total.locator("bdi")).to_have_text("-2.010.000 VND")
+                total.tap()
+                expect(change.locator(".comparison-row bdi")).to_have_text(["-2.150.000 VND", "+140.000 VND"])
+                total.tap()
                 order, more, check = inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines)
                 with page.expect_response(lambda r: trace + many + "&offset=10&snapshot=" in r.url) as second_page:
                     more.tap()
                 assert second_page.value.ok and "adjustments" not in second_page.value.json()
                 assert "comparison" not in second_page.value.json()
+                expect(total.locator("bdi")).to_have_text("-2.010.000 VND")
                 expect(comparison_label.locator("bdi")).to_have_text("+140.000 VND")
                 expect(head.locator("bdi")).to_have_text("-110.000 VND")
                 expect(adjust.locator(".adjustment-row")).to_be_visible()
@@ -498,6 +519,8 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 ranking = payload["reductions"]
                 leader, = ranking["orders"]
                 for changed in ({"comparison": None}, {"comparison": dict(prev, month=many)},
+                                {"comparison": dict(prev, sales_delta_vnd=1, net_delta_vnd=-249_999)},
+                                {"comparison": dict(prev, net_delta_vnd=None)},
                                 {"comparison": dict(prev, delta_vnd=-249_999)},
                                 {"comparison": dict(prev, changes=dict(prev["changes"], refund=0, cancellation=-250_000))},
                                 {"comparison": dict(prev, entry_count=2)}, {"comparison": dict(prev, revision=prev["revision"] + 1)},
@@ -517,6 +540,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                     expect(lines).to_have_count(0)
                     expect(adjust).to_have_count(0)
                     expect(compare).to_have_count(0)
+                    expect(change).to_have_count(0)
                     expect(panel).not_to_contain_text(a["receipt_id"])
                     panel.get_by_role("button", name="Đóng").press("Enter")
 
@@ -529,6 +553,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(lines.first).to_contain_text("Lệch lũy kế 0 VND")
                 expect(panel.locator(".trace-reductions")).to_have_count(0)
                 expect(lines.first.locator("summary")).to_be_focused()
+                expect(change).to_have_count(0)  # No approved adjacent baseline.
                 expect(adjust).to_have_count(0)  # Sale only.
                 expect(compare).to_have_count(0)
 

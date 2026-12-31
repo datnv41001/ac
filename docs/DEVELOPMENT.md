@@ -51,6 +51,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 25. Kiểm `tests/test_order_trace.py`, `tests/test_order_math.py` và `tests/browser_trace.py`. Mở đơn nhiều kỳ từ chứng từ hợp lệ. Kiểm phạm vi, lũy kế, ghi muộn và đơn hoàn nhiều lần.
 26. Kiểm điều chỉnh toàn tháng, thay đổi giữa hai kỳ liền kề, hai chiều sửa giá, trang sau và số ròng từng đơn trong `tests/test_forecast_trace.py`, `tests/test_order_reductions.py`, `tests/test_reduction_math.py`, `tests/browser_trace.py` và `tests/browser_owner_overview.py`. Kiểm toàn tháng, đồng hạng, dấu phiên bản, phân trang và nhóm việc theo chiến dịch.
 
+27. MS186 kiểm doanh thu ròng của hai tháng liền kề trong `tests/test_reduction_math.py`, `tests/test_order_reductions.py` và `tests/browser_trace.py`. Với PostgreSQL lab đã cấu hình, `tests/test_production_studios.py::test_restricted_production[False]` dùng hai tiến trình cũ xuyên nâng cấp để kiểm chặn ở lớp dữ liệu và kiểm nghiệp vụ trên API hiện tại.
+
 ## CI
 
 | Sự kiện | Phạm vi |

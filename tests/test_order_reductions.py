@@ -183,7 +183,7 @@ def test_compare_monthly_adjustments_and_bind_both_periods(api, agency, monkeypa
     first = accepted(read(limit=1, adjustments="true", reductions="true"))
     assert first["comparison"] == dict(
         month=prev["month"], revision=prev["revision"], amount_vnd=120_000, entry_count=2, net_vnd=450_000,
-        adjustments=prev["adjustments"], delta_vnd=-450_000,
+        adjustments=prev["adjustments"], sales_delta_vnd=-500_000, delta_vnd=-450_000, net_delta_vnd=-950_000,
         changes=dict(refund=-30_000, cancellation=-420_000, correction_up=0, correction_down=0))
     assert first["snapshot"] != legacy["snapshot"]
     cursor = dict(offset=1, limit=1, snapshot=first["snapshot"])
@@ -200,6 +200,8 @@ def test_compare_monthly_adjustments_and_bind_both_periods(api, agency, monkeypa
     assert trace(api, root, owner, month, limit=1) == legacy
     assert read(**cursor).status_code == read(PATH + "/order", **anchor).status_code == 409
     updated = accepted(read(limit=1))["comparison"]
+    assert updated["sales_delta_vnd"] == -500_000
+    assert updated["net_delta_vnd"] == first["net_vnd"] - prev["net_vnd"] == -950_000
     assert updated["entry_count"] == 4 and updated["net_vnd"] == 450_000
     assert updated["delta_vnd"] == -450_000 and updated["changes"]["refund"] == -10_000
     assert updated["changes"]["correction_up"] == -20_000

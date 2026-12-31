@@ -201,7 +201,13 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
             changes = {kind: part["net_vnd"] - prior["adjustments"][kind]["net_vnd"]
                        for kind, part in page["adjustments"].items() if kind != "sale"}
             fields = ("month", "revision", "amount_vnd", "net_vnd", "entry_count", "adjustments")
-            page["comparison"] = dict({key: prior[key] for key in fields}, changes=changes, delta_vnd=sum(changes.values()))
+            sales = page["adjustments"]["sale"]["net_vnd"] - prior["adjustments"]["sale"]["net_vnd"]
+            adjustments_delta = sum(changes.values())
+            net = page["net_vnd"] - prior["net_vnd"]
+            if sales + adjustments_delta != net:
+                conflict("Tổng biến động bán hàng và điều chỉnh không khớp doanh thu ròng.")
+            page["comparison"] = dict({key: prior[key] for key in fields}, changes=changes,
+                                      sales_delta_vnd=sales, delta_vnd=adjustments_delta, net_delta_vnd=net)
     if not adjustments:
         page.pop("adjustments", None)
     return page
