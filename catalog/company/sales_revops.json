@@ -247,7 +247,7 @@
         "tests/test_reduction_math.py::test_order_metrics_use_initial_sales_and_unrounded_means_across_pages",
         "tests/test_order_reductions.py::test_compare_monthly_adjustments_and_bind_both_periods"
       ],
-      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán và số ròng từng đơn qua các kỳ. Xếp ba đơn giảm mạnh nhất, tách hoàn, hủy, sửa giá hai chiều và so với tháng liền kề. Tách biến động doanh thu ròng thành bán hàng và điều chỉnh, đo tác động của số đơn và bình quân mỗi đơn, so hai kỳ sáu tháng liền nhau và đối chiếu tiền bán với hoàn tiền, hủy, sửa giá tăng, sửa giá giảm và doanh thu ròng. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
+      "gap": "Lab phân nhóm lý do, đối soát nguồn, tính chi phí phục vụ và so doanh thu ròng với dự báo đã duyệt trong tối đa sáu tháng. Đối chiếu sai lệch từng tháng đã kết thúc đủ dữ liệu đến từng bút toán và số ròng từng đơn qua các kỳ. Xếp ba đơn giảm mạnh nhất, tách hoàn, hủy, sửa giá hai chiều và so với tháng liền kề. Tách biến động doanh thu ròng thành bán hàng và điều chỉnh, đo tác động của số đơn và bình quân mỗi đơn, so hai kỳ sáu tháng liền nhau và đối chiếu tiền bán với hoàn tiền, hủy, sửa giá tăng, sửa giá giảm và doanh thu ròng. Xác định cặp tháng có chênh lệch điều chỉnh lớn nhất và mở bút toán tháng đã duyệt. Còn xác minh căn cứ và đối soát giao dịch ngoài hệ thống."
     }
   ],
   "roles": [

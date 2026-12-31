@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS192 · Tháng biến động điều chỉnh lớn nhất · 31/12/2026
+
+Mở **Đơn bán theo tháng → So sánh hai kỳ 6 tháng → Chi tiết điều chỉnh**. [Biến động lớn nhất](docs/V2-M06-FORECAST.md#biến-động-điều-chỉnh-lớn-nhất) so hai tháng cách nhau sáu tháng. Chọn từng tháng để kiểm bút toán khi có dự báo đã duyệt. Phép so với tháng liền trước trong bảng bút toán vẫn giữ nguyên. Kiểm SHA, CI và mục 0 của sổ khi tiếp quản.
+
 ## MS191 · Chi tiết điều chỉnh hai kỳ · 31/12/2026
 
 Trong **Đơn bán theo tháng → So sánh hai kỳ 6 tháng**, mở [Chi tiết điều chỉnh](docs/V2-M06-FORECAST.md#chi-tiết-điều-chỉnh-hai-kỳ). Đọc tác động theo chiều kỳ gần nhất trừ kỳ trước. Kiểm cả trường hợp hai hướng sửa giá bù nhau và ghi bổ sung sau khi tháng kết thúc. Giữ quyền tài chính. Đọc mục 0 của sổ khi tiếp quản.

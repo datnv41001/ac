@@ -348,4 +348,16 @@ Khoản hoàn nhỏ đi 510.000 đ nên tác động mang dấu dương. Đơn b
 - Mỗi tháng, cộng tiền bán gốc với bốn nhóm phải khớp doanh thu ròng. Tổng bốn chênh lệch phải khớp `adjustments_delta_vnd`. Trình duyệt kiểm từng nhóm, chiều dấu và số tháng trước khi hiển thị.
 - [Tham khảo cách Shopify ghi nhận các khoản giảm sau bán](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report). AMC dùng giá trị thay đổi có dấu trên sổ nội bộ. Không thêm truy vấn, quyền hoặc bảng. Khi lùi bản, đồng bộ API và giao diện về MS190.
 
+## Biến động điều chỉnh lớn nhất
+
+Từ MS192, dưới **Chi tiết điều chỉnh**, xem cặp tháng có mức thay đổi lớn nhất và các nhóm đóng góp. Chọn tháng gạch chân để mở bút toán. Nhấn Escape để quay lại. Nếu tháng chưa có dự báo được duyệt, màn hình chỉ thông báo lý do. Người dùng vẫn cần quyền tài chính của chiến dịch.
+
+Hai kỳ sáu tháng được ghép theo vị trí. Ví dụ, kỳ tháng 1–6 so với tháng 7–12 sẽ ghép tháng 1 với tháng 7, tháng 2 với tháng 8, tiếp tục đến tháng 6 với tháng 12. Mỗi tháng lấy doanh thu ròng trừ tiền bán gốc, đúng bằng tổng bốn nhóm có dấu. Lấy tháng của kỳ gần nhất trừ tháng tương ứng kỳ trước rồi xếp theo trị tuyệt đối. Nếu đồng hạng, hiển thị cặp gần nhất và số cặp cùng hạng. Chỉ tính tháng đã kết thúc.
+
+Trong ví dụ MS191, tổng điều chỉnh cả kỳ cải thiện 160.000 đ. Riêng tháng 6 → tháng 12, điều chỉnh từ −10.000 đ xuống −360.000 đ, chênh **−350.000 đ**. Hủy đơn đóng góp −300.000 đ, sửa giảm −100.000 đ, sửa tăng +50.000 đ. Hoàn tiền không đổi. Đây là chênh lệch lớn nhất trong sáu cặp.
+
+- Với `compare_periods=true`, `order_trend.comparison.impact.peak_adjustment` trả `previous_month`, `recent_month`, `previous_vnd`, `recent_vnd`, `delta_vnd` và `tie_count`. Tiền theo quy ước MS190. Thiếu tháng giữ `impact=null`. Khi đủ dữ liệu nhưng cả sáu chênh lệch đều bằng 0 thì `peak_adjustment=null`. Hai chênh lệch trái dấu vẫn được xét dù tổng cả kỳ bằng 0.
+- Trình duyệt tính độc lập từ bốn nhóm MS191. Khi mở tháng ngoài bảng, tải lịch sử theo đúng tháng để xác minh quyết định. Trang bút toán phải khớp số đơn, tiền bán và bốn nhóm, kể cả khi thay đổi bù trừ giữ nguyên số ròng. Phép so tháng liền trước ở trang bút toán là phép so riêng. Nếu không khớp, mở lại báo cáo.
+- Không đổi quyền, SQL hoặc schema. Khi lùi, đưa API và giao diện về MS191 cùng lúc. Tham khảo [phép dịch theo tháng lịch của Microsoft](https://learn.microsoft.com/en-us/dax/dateadd-function-dax). Quy tắc chọn cặp và đồng hạng do AMC xác định.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

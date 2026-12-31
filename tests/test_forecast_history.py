@@ -234,4 +234,7 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
         correction_down=breakdown(0, -10_000, [-10_000] + [0] * 11))
     assert pair["impact"] == dict(volume_effect_vnd=-425_000, average_effect_vnd=-125_000, adjustments=adjustments,
                                   sales_delta_vnd=-550_000, adjustments_delta_vnd=346_000, net_delta_vnd=-204_000,
+                                  peak_adjustment=dict(previous_month=keys[9], recent_month=keys[3],
+                                                       previous_vnd=-450_000, recent_vnd=-1_000,
+                                                       delta_vnd=449_000, tie_count=1),
                                   net_by_month_vnd=dict(zip(keys, amounts, strict=True)))

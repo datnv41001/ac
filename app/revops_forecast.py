@@ -381,7 +381,7 @@ def _order_points(months, book):
         origin = entry["sale_month"]
         if origins.setdefault(order, origin) != origin:
             conflict("Tháng bán của đơn khác nhau giữa các kỳ.")
-        # Attribute adjustments to their posting month, even for sales before the window.
+        # Attribute adjustments to their occurrence month, even for sales before the window.
         movements[month][_movement_group(entry)] += entry["amount_vnd"]
         if entry["kind"] != "sale" and origin in periods_by_month and order not in periods_by_month[origin]:
             conflict("Thiếu bút toán bán của đơn trong kỳ.")
@@ -425,6 +425,23 @@ def _window_adjustments(previous, recent, movements, expected_delta):
     return result
 
 
+def _peak_adjustment(previous, recent, net):
+    """Align calendar positions, newest first. Rank signed adjustments independently of original sales."""
+    peak = None
+    largest = 0
+    for before, after in zip(previous["months"], recent["months"], strict=True):
+        left = net[before["month"]] - before["sales_vnd"]
+        right = net[after["month"]] - after["sales_vnd"]
+        delta = right - left
+        if abs(delta) > largest:
+            largest = abs(delta)
+            peak = dict(previous_month=before["month"], recent_month=after["month"], tie_count=1,
+                        previous_vnd=_effect_value(left), recent_vnd=_effect_value(right), delta_vnd=_effect_value(delta))
+        elif peak and abs(delta) == largest:
+            peak["tie_count"] += 1
+    return peak
+
+
 def _compare_windows(previous, recent, net, movements):
     """Attribute the original sales change first. Reconcile post-sale adjustments to signed net revenue."""
     comparison = dict(previous=previous, recent=recent, count_delta=None, average_delta_vnd=None, impact=None)
@@ -445,6 +462,7 @@ def _compare_windows(previous, recent, net, movements):
         volume_effect_vnd=metrics["volume_effect_vnd"], average_effect_vnd=metrics["average_effect_vnd"],
         sales_delta_vnd=_effect_value(gross_change), adjustments_delta_vnd=_effect_value(net_change - gross_change),
         net_delta_vnd=_effect_value(net_change), net_by_month_vnd=net_by_month,
+        peak_adjustment=_peak_adjustment(previous, recent, net),
         adjustments=_window_adjustments(previous, recent, movements, net_change - gross_change)))
     return comparison
 

@@ -236,7 +236,13 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 # Complete the twelve closed months with real ledger entries, including refund-only months.
                 last = datetime.fromisoformat(at)
                 for revision in range(8, 16):
-                    last = advance_month(clock, last)
+                    if revision in (9, 15):
+                        month, approved_at = approve_and_advance(0)
+                        last = datetime.fromisoformat(approved_at)
+                        if revision == 9:
+                            before = month
+                    else:
+                        last = advance_month(clock, last)
                     settle(api, owner, base, plan, first, "refund", revision, amount_vnd=10_000,
                            reason="Hoàn một phần.", occurred_at=last.isoformat())
                 send = sandbox_sender(api, root, plan)
@@ -271,6 +277,67 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(details.locator("bdi")).to_have_text(["+510.000 đ", "-300.000 đ", "-100.000 đ", "+50.000 đ"])
                 expect(details.locator("small")).to_have_text([
                     "-570.000 đ → -60.000 đ", "0 đ → -300.000 đ", "0 đ → -100.000 đ", "0 đ → +50.000 đ"])
+                peak = details.locator(".peak-adjustment")
+                expect(peak).to_be_visible()
+                expect(peak.locator("strong span")).to_have_text("-350.000 đ")
+                expect(peak.locator("div span")).to_have_text([
+                    "-10.000 đ", "-360.000 đ", "Hủy đơn", "-300.000 đ", "Sửa giá giảm", "-100.000 đ",
+                    "Sửa giá tăng", "+50.000 đ"])
+                buttons = peak.get_by_role("button")
+                expect(buttons).to_have_text(["/".join(before.split("-")[::-1]), last.strftime("%m/%Y")])
+                panel = section.locator(".forecast-trace")
+                buttons.first.press("Enter")
+                expect(panel).to_have_attribute("data-state", "ready")
+                expect(panel.locator("ol li")).to_have_count(1)
+                panel.locator("h4").press("Escape")
+                expect(buttons.first).to_be_focused()
+                buttons.last.press("Space")
+                expect(panel).to_have_attribute("data-state", "ready")
+                expect(panel.locator("ol li")).to_have_count(5)
+                panel.locator("h4").press("Escape")
+                expect(buttons.last).to_be_focused()
+
+                def unapproved(route):
+                    response = route.fetch()
+                    body = response.json()
+                    body["months"][0].update(status="expired", variance_vnd=None, approved_at=None)
+                    route.fulfill(response=response, json=body)
+
+                page.route("**" + report + "/forecast/history?month=" + before, unapproved, times=1)
+                buttons.first.press("Enter")
+                expect(panel).to_have_attribute("data-state", "unavailable")
+                expect(panel.locator("ol li")).to_have_count(0)
+                panel.locator("h4").press("Escape")
+
+                def stale_month(route):
+                    response = route.fetch()
+                    body = response.json()
+                    # A later entry can change the composition without changing the net total.
+                    body["adjustments"]["correction_up"]["net_vnd"] += 1
+                    body["adjustments"]["correction_down"]["net_vnd"] -= 1
+                    # Keep the trace internally consistent, including every running balance.
+                    shift = 0
+                    for entry in body["entries"]:
+                        if entry["kind"] == "correction":
+                            change = 1 if entry["amount_vnd"] > 0 else -1
+                            entry["amount_vnd"] += change
+                            shift += change
+                        entry["running_variance_vnd"] += shift
+                    assert shift == 0 and body["comparison"] is None
+                    route.fulfill(response=response, json=body)
+
+                page.route("**" + report + "/forecast/trace?month=*", stale_month, times=1)
+                buttons.last.press("Enter")
+                expect(panel).to_have_attribute("data-state", "error")
+                expect(panel.locator("ol li")).to_have_count(0)
+                details.locator("summary").press("Space")
+                expect(panel).to_have_count(0)
+                page.route("**" + report + "/forecast/trace?month=*", stale_month, times=1)
+                rows.nth(1).locator(".trace-trigger").press("Enter")
+                expect(panel).to_have_attribute("data-state", "error")
+                expect(panel.locator("ol li")).to_have_count(0)
+                panel.locator("h4").press("Escape")
+                details.locator("summary").press("Space")
                 details.locator("summary").blur()
                 expect(pair).to_contain_text("2 → 1")
                 expect(pair).to_contain_text("2.150.000 → 350.000")
@@ -292,7 +359,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).to_have_text(labels)
 
                 # Even compensating changes must not pass by merely preserving the displayed totals.
-                for fault in ("average", "effects", "adjustments", "net", "missing", "swap", "shift", "omit", "sign"):
+                for fault in ("average", "effects", "adjustments", "net", "missing", "swap", "shift", "omit", "sign", "pair", "ties", "peak"):
                     def wrong_delta(route):
                         response = route.fetch()
                         body = response.json()
@@ -300,6 +367,12 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                         impact = data["impact"]
                         if fault == "average":
                             data["average_delta_vnd"] += 1
+                        elif fault == "pair":
+                            impact["peak_adjustment"]["previous_month"] = data["previous"]["months"][1]["month"]
+                        elif fault == "ties":
+                            impact["peak_adjustment"]["tie_count"] += 1
+                        elif fault == "peak":
+                            impact["peak_adjustment"]["delta_vnd"] *= -1
                         elif fault == "effects":
                             impact["volume_effect_vnd"] += 1
                             impact["average_effect_vnd"] -= 1

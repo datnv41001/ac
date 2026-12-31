@@ -203,6 +203,15 @@ def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
     assert balanced["adjustments"]["correction_up"]["delta_vnd"] == 7
     assert balanced["adjustments"]["correction_down"]["delta_vnd"] == -7
     assert balanced["net_by_month_vnd"] == impact["net_by_month_vnd"]
+    assert balanced["peak_adjustment"] is impact["peak_adjustment"] is None
+    # Opposite changes can sum to zero. Keep the latest of two equal magnitudes across New Year.
+    earlier = dict(up, month="2026-12", occurred_at="2026-12-01T00:00:00Z")
+    tied = compare(closed[:-1] + [earlier, closed[-1], down])["impact"]
+    assert tied["adjustments_delta_vnd"] == 0
+    assert tied["peak_adjustment"] == dict(previous_month="2026-07", recent_month="2027-01",
+                                           previous_vnd=-1, recent_vnd=-8, delta_vnd=-7, tie_count=2)
+    huge = compare(closed + [dict(down, amount_vnd=-(2**53))])["impact"]["peak_adjustment"]
+    assert huge["delta_vnd"] == str(-(2**53)) and huge["recent_vnd"] == str(-(2**53) - 1)
     # Equal sales can hide opposing effects. A negative half tie rounds away from zero.
     half = [prior[0], prior[2], dict(recent[0], amount_vnd=201)]
     flat = compare(half + refunds)["impact"]
@@ -223,6 +232,8 @@ def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
     assert zero["impact"]["sales_delta_vnd"] == -301 and zero["impact"]["net_delta_vnd"] == -306
     assert zero["impact"]["volume_effect_vnd"] is zero["impact"]["average_effect_vnd"] is None
     assert zero["impact"]["adjustments"]["refund"]["delta_vnd"] == -5
+    assert zero["impact"]["peak_adjustment"] == dict(previous_month="2026-02", recent_month="2026-08",
+                                                     previous_vnd=0, recent_vnd=-5, delta_vnd=-5, tie_count=1)
     # Adjustments posted in the provisional month never enter either complete window.
     assert compare(closed + [row("new", "2027-02", -2, "a0")], "2027-02") == result
     assert compare([], "2000-11") is None and compare([], "2000-12")["previous"]["covered_months"] == 0
