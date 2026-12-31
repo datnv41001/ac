@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS187 · V2-M06 ngày 31/12/2026.** [Số đơn và bình quân](V2-M06-FORECAST.md) so hai tháng liền kề trong lab. Hai tác động cộng bằng biến động tiền bán gốc. Tháng chỉ có điều chỉnh có 0 đơn và không có bình quân. Chưa đối soát giao dịch thật.
+
 **MS186 · V2-M06 ngày 31/12/2026.** [Đối chiếu biến động tháng](V2-M06-FORECAST.md) từ tiền bán và điều chỉnh. Cùng dấu phiên bản, quyền và sổ hiện có. Cập nhật kỳ vọng cho thử nghiệm [API cũ qua nâng cấp](V2-M05.md), không đổi quy tắc chặn.
 
 **MS185 · V2-M06 ngày 31/12/2026.** [So sánh hai tháng liền kề](V2-M06-FORECAST.md) trong lab. Chỉ so khi cả hai tháng đã kết thúc, có dự báo được duyệt và có bút toán. Ghi muộn kỳ trước có thể thay đổi kết quả. Không đổi quyền hay schema.

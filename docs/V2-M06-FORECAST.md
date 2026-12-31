@@ -235,4 +235,23 @@ Thêm `compare=true` vào yêu cầu `GET /api/tenants/{tenant_id}/campaigns/{ca
 
 Một lần đọc sổ chiến dịch và thêm tối đa một truy vấn dự báo kỳ trước. Chưa đo tải lớn. Lùi đồng bộ máy chủ và giao diện về MS185 cùng giao diện Trời quang nếu cần. Không di chuyển dữ liệu.
 
+## Số đơn và bình quân mỗi đơn
+
+Từ MS187, mở **Doanh thu ròng so với** tháng trước. Mỗi chỉ số hiển thị chênh lệch và hai mốc từ tháng trước → tháng chọn. Khi số đơn thay đổi và cả hai tháng đều có bán, xem thêm tác động của từng yếu tố lên tiền bán gốc. Đây là cách phân bổ chênh lệch, chưa xác định nguyên nhân kinh doanh.
+
+| Ví dụ | Tháng trước | Tháng chọn | Thay đổi | Tác động tới tiền bán |
+|---|---:|---:|---:|---:|
+| Số đơn bán | 2 | 1 | −1 | −1.250.000 đ |
+| Bình quân/đơn | 1.250.000 đ | 350.000 đ | −900.000 đ | −900.000 đ |
+| Tiền bán | 2.500.000 đ | 350.000 đ | −2.150.000 đ | −2.150.000 đ |
+
+Chỉ đếm một lần xác nhận bán cho mỗi đơn. Hoàn tiền, hủy và sửa giá sau bán nằm ở điều chỉnh, kể cả hủy cùng tháng. Đơn có tháng bán mâu thuẫn giữa hai sổ bị từ chối với mã 409. Tham khảo cách [Shopify tính giá trị đơn bình quân](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report). AMC dùng giá trị xác nhận trên sổ nội bộ.
+
+Trên trang đầu khi `compare=true` và đủ điều kiện, `comparison.order_metrics` dùng toàn bộ nhóm `sale` của hai tháng. Gọi n₀, n₁ là số đơn và S₀, S₁ là tiền bán lần lượt của tháng trước và tháng chọn.
+
+- `previous_count`, `count`, `count_delta` lần lượt bằng n₀, n₁ và n₁ − n₀.
+- `previous_average_vnd`, `average_vnd` bằng S₀/n₀ và S₁/n₁. `average_delta_vnd` lấy hiệu chính xác trước khi làm tròn đến đồng, nửa đồng làm tròn ra xa 0. Ví dụ 301/3 và 499/5 cùng hiện 100 đ nhưng chênh lệch là −1 đ.
+- `volume_effect_vnd` lấy (n₁ − n₀) × S₀/n₀ rồi làm tròn. `average_effect_vnd` lấy S₁ − S₀ trừ tác động số đơn đã làm tròn, bao gồm phần dư. Mỗi tác động vượt ±(2⁵³ − 1) được gửi dưới dạng chuỗi số nguyên thập phân để trình duyệt đối chiếu chính xác.
+- Kỳ chỉ có điều chỉnh vẫn có 0 đơn. Bình quân của kỳ đó, chênh lệch bình quân và cả hai tác động đều là `null`. Nếu thiếu kỳ so sánh thì ẩn cả khối. Không thêm truy vấn, quyền hoặc bảng. Khi lùi chỉ phần MS187, đồng bộ API và giao diện về MS186.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

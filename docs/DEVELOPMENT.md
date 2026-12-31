@@ -53,6 +53,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 27. MS186 kiểm doanh thu ròng của hai tháng liền kề trong `tests/test_reduction_math.py`, `tests/test_order_reductions.py` và `tests/browser_trace.py`. Với PostgreSQL lab đã cấu hình, `tests/test_production_studios.py::test_restricted_production[False]` dùng hai tiến trình cũ xuyên nâng cấp để kiểm chặn ở lớp dữ liệu và kiểm nghiệp vụ trên API hiện tại.
 
+28. MS187 kiểm chênh lệch số đơn và bình quân mỗi đơn bằng `tests/test_reduction_math.py`. Kiểm API có phân trang trên SQLite và PostgreSQL bằng `tests/test_order_reductions.py`, giao diện bằng `tests/browser_trace.py` và `tests/test_interface_style.py`. [Quy tắc làm tròn và tách biến động](V2-M06-FORECAST.md#số-đơn-và-bình-quân-mỗi-đơn).
+
 ## CI
 
 | Sự kiện | Phạm vi |

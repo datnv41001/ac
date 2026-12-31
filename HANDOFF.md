@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS187 · Số đơn và bình quân mỗi đơn · 31/12/2026
+
+Trong [đối chiếu tháng](docs/V2-M06-FORECAST.md), mở **Doanh thu ròng so với** tháng trước để xem số đơn, bình quân và tác động lên tiền bán. Đếm mỗi đơn khi bán lần đầu. Kiểm cả kỳ chỉ hoàn tiền và giao dịch ghi muộn. Giữ quyền tài chính, schema và sàn đầy đủ MS185. Đọc mục 0 của sổ trước khi tiếp quản.
+
 ## MS186 · Biến động doanh thu ròng · 31/12/2026
 
 Mở [chênh lệch theo tháng](docs/V2-M06-FORECAST.md) rồi **Doanh thu ròng so với** tháng trước. Hai phần bán hàng và điều chỉnh phải cộng khớp kể cả khi tổng bằng 0. Giữ [quy tắc chặn API trước MS176](docs/V2-M05.md). Lượt này kiểm theo phạm vi chủ dự án yêu cầu, giữ sàn đầy đủ ở MS185. Xem mục 0 của sổ trước khi tiếp quản.

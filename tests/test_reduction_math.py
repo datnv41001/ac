@@ -107,6 +107,9 @@ def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
     assert summary["month"] == "2026-12" and summary["delta_vnd"] == 0
     assert summary["changes"] == dict(refund=-10, cancellation=0, correction_down=10, correction_up=0)
     assert summary["net_delta_vnd"] == summary["sales_delta_vnd"] == 0
+    assert summary["order_metrics"] == dict(previous_count=0, count=0, count_delta=0,
+                                             previous_average_vnd=None, average_vnd=None, average_delta_vnd=None,
+                                             volume_effect_vnd=None, average_effect_vnd=None)
     # Sales alone, then a refund on page two that exactly offsets the sales increase.
     original_book = book[:]
     book[:] = [dict(old, kind="sale", sale_month="2026-12", amount_vnd=100),
@@ -116,6 +119,9 @@ def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
     book.append(dict(line("refund", "B", -30), kind="refund", sale_month=MONTH))
     result = compare()["comparison"]
     assert result["sales_delta_vnd"] == 30 and result["delta_vnd"] == -30 and result["net_delta_vnd"] == 0
+    assert result["order_metrics"] == dict(previous_count=1, count=1, count_delta=0,
+                                            previous_average_vnd=100, average_vnd=130, average_delta_vnd=30,
+                                            volume_effect_vnd=0, average_effect_vnd=30)
     book[:] = original_book
     book.append(dict(old, month="2026-11", receipt_id="outside"))
     assert compare(first["snapshot"]) == first
@@ -137,3 +143,41 @@ def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
     with pytest.raises(HTTPException) as exc:
         compare(first["snapshot"])
     assert exc.value.status_code == 409
+
+
+def test_order_metrics_use_initial_sales_and_unrounded_means_across_pages():
+    issued = "2026-11-30T16:59:59Z"
+    previous = dict(approved(), month="2026-12", revision=3, proposed_at=issued, approved_at=issued)
+    prior = [dict(line(f"p{i}", f"p{i}", value), kind="sale", month="2026-12", sale_month="2026-12",
+                  occurred_at="2026-12-31T16:59:59Z") for i, value in enumerate((100, 100, 101))]
+    current = [dict(line(f"n{i}", f"n{i}", value), kind="sale", sale_month=MONTH)
+               for i, value in enumerate((99, 100, 100, 100, 100))]
+
+    def compare(rows):
+        return trace_page("A", MONTH, dict(approved(), revision=2), rows, offset=0, limit=1, snapshot=None,
+                          compare=True, previous=previous)["comparison"]
+
+    cancel = dict(line("cancel", "n0", -99), kind="cancellation", sale_month=MONTH)
+    result = compare(prior + current + [cancel])
+    assert result["sales_delta_vnd"] == 198 and result["net_delta_vnd"] == 99
+    # Rounded means are equal, but the exact delta is -8/15. Cancellation is a separate movement.
+    assert result["order_metrics"] == dict(previous_count=3, count=5, count_delta=2, previous_average_vnd=100,
+                                            average_vnd=100, average_delta_vnd=-1, volume_effect_vnd=201,
+                                            average_effect_vnd=-3)
+    empty = dict(prior[0], kind="refund", sale_month="2026-11", amount_vnd=-10)
+    assert compare([empty] + current[:2])["order_metrics"] == dict(
+        previous_count=0, count=2, count_delta=2, previous_average_vnd=None, average_vnd=100,
+        average_delta_vnd=None, volume_effect_vnd=None, average_effect_vnd=None)
+    # A negative half tie rounds away from zero. Effects always reconcile to the last đồng.
+    assert compare(prior[1:] + current[1:2])["order_metrics"] == dict(
+        previous_count=2, count=1, count_delta=-1, previous_average_vnd=101, average_vnd=100,
+        average_delta_vnd=-1, volume_effect_vnd=-101, average_effect_vnd=0)
+    # Both actual totals fit in JSON safe integers, but the two offsetting effects can be much larger.
+    large = [dict(prior[0], amount_vnd=9_000_000_000_000)]
+    small = [dict(current[0], amount_vnd=1, receipt_id=str(i), rfq_id=str(i)) for i in range(1002)]
+    effects = compare(large + small)["order_metrics"]
+    assert effects["volume_effect_vnd"] == "9009000000000000"
+    assert effects["average_effect_vnd"] == "-9017999999998998"
+    with pytest.raises(HTTPException) as duplicate:
+        compare(prior + [dict(current[0], rfq_id="p0")])
+    assert duplicate.value.status_code == 409

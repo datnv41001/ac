@@ -236,6 +236,9 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
     expect(net).to_have_text("-3.610.000 VND")
     change.locator("summary").tap()
     expect(change.locator(".comparison-row bdi")).to_have_text(["-1.800.000 VND", "-1.810.000 VND"])
+    expect(change.locator(".order-metrics bdi")).to_have_text(["0", "-1.800.000 VND"])
+    history = change.locator(".order-metrics small")
+    expect(history).to_have_text(["1 → 1", "2.150.000 VND → 350.000 VND"])
     expect(summary.locator("bdi")).to_have_text("-2.060.000 VND")
     expect(panel.locator("ol li")).to_have_count(10)
     summary.tap()
@@ -278,6 +281,7 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
             region.screenshot(path=out / (label + ".png"), animations="disabled")
     panel.get_by_role("button", name="Xem thêm").tap()
     expect(panel.locator("ol li")).to_have_count(17)
+    expect(history).to_have_text(["1 → 1", "2.150.000 VND → 350.000 VND"])
     expect(net).to_have_text("-3.610.000 VND")
     expect(delta).to_have_text("-1.810.000 VND")
     expect(values).to_have_text(amounts)
@@ -384,6 +388,9 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(change).not_to_have_attribute("open", "")
                 total.press("Space")
                 expect(change.locator(".comparison-row span")).to_have_text(["Bán hàng", "Điều chỉnh"])
+                metrics = change.locator(".order-metrics")
+                expect(metrics.locator("bdi")).to_have_text(["0", "0 VND"])
+                expect(metrics.locator("small")).to_have_text(["1 → 1", "2.150.000 VND → 2.150.000 VND"])
                 expect(change.locator(".comparison-row bdi")).to_have_text(["0 VND", "-250.000 VND"])
                 total.press("Enter")
                 expect(total).to_be_focused()
@@ -467,6 +474,8 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(total.locator("bdi")).to_have_text("-2.010.000 VND")
                 total.tap()
                 expect(change.locator(".comparison-row bdi")).to_have_text(["-2.150.000 VND", "+140.000 VND"])
+                expect(metrics.locator("bdi")).to_have_text(["-1", "—"])
+                expect(metrics.locator("small")).to_have_text(["1 → 0", "2.150.000 VND → —"])
                 total.tap()
                 order, more, check = inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines)
                 with page.expect_response(lambda r: trace + many + "&offset=10&snapshot=" in r.url) as second_page:
@@ -521,6 +530,10 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 for changed in ({"comparison": None}, {"comparison": dict(prev, month=many)},
                                 {"comparison": dict(prev, sales_delta_vnd=1, net_delta_vnd=-249_999)},
                                 {"comparison": dict(prev, net_delta_vnd=None)},
+                                {"comparison": dict(prev, order_metrics=None)},
+                                *({"comparison": dict(prev, order_metrics=dict(prev["order_metrics"], **{key: value}))}
+                                  for key, value in (("count", True), ("average_vnd", 0), ("average_delta_vnd", None),
+                                                     ("volume_effect_vnd", 1), ("average_effect_vnd", -1))),
                                 {"comparison": dict(prev, delta_vnd=-249_999)},
                                 {"comparison": dict(prev, changes=dict(prev["changes"], refund=0, cancellation=-250_000))},
                                 {"comparison": dict(prev, entry_count=2)}, {"comparison": dict(prev, revision=prev["revision"] + 1)},
@@ -626,6 +639,20 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(compare).to_have_count(0)
                 expect(lines).to_have_count(0)
                 expect(panel.get_by_role("status")).to_be_focused()
+                panel.get_by_role("button", name="Đóng").tap()
+                trigger(many).tap()
+                expect(panel).to_have_attribute("data-state", "ready")
+                total.tap()
+                expect(metrics.locator("bdi")).to_have_text(["-1", "-900.000 VND"])
+                expect(metrics.locator("small")).to_have_text([
+                    "2 → 1", "Tác động bán hàng -1.250.000 VND",
+                    "1.250.000 VND → 350.000 VND", "Tác động bán hàng -900.000 VND"])
+                assert change.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                change.screenshot(path=out / "order-effects.png", animations="disabled")
+                page.set_viewport_size({"width": 1440, "height": 900})
+                page.emulate_media(color_scheme="light", reduced_motion="reduce")
+                expect(page.locator("html")).to_have_attribute("data-theme", "light")
+                change.screenshot(path=out / "order-effects-wide.png", animations="disabled")
                 assert all("compare=true" in r.url for r in requests + orders)
                 assert len(requests) >= 10 and all(r.method == "GET" for r in requests)
                 assert not errors, errors

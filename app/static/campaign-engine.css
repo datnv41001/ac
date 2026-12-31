@@ -458,6 +458,13 @@
   gap: var(--amc-space-1) var(--amc-space-2); padding-block: var(--amc-space-1);
   font-size: .875rem; color: var(--muted); overflow-wrap: anywhere;
 }
+.order-metrics {
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,15rem),1fr));
+  gap: var(--amc-space-2) var(--amc-space-4); margin-top: var(--amc-space-2);
+  border-top: 1px solid var(--border); padding-top: var(--amc-space-1);
+  font-variant-numeric: tabular-nums; overflow-wrap: anywhere;
+}
+.order-metrics small { display: block; color: var(--muted); }
 .comparison-row strong { color: var(--ink); }
 @container history (min-width: 32rem) {
   :is(.trace-comparison,.trace-net-change) .comparison-row {

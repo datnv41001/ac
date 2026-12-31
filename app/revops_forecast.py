@@ -176,17 +176,43 @@ def _reductions(totals):
                 orders=leaders)
 
 
+def _rounded_ratio(numerator, denominator):
+    """Round once to whole VND, with ties away from zero."""
+    return (1 if numerator >= 0 else -1) * ((abs(numerator) + denominator // 2) // denominator)
+
+
+def _effect_value(amount):
+    # A hypothetical volume effect can exceed JSON's interoperable integer range even for small sales totals.
+    return str(amount) if amount is not None and abs(amount) >= 2**53 else amount
+
+
+def _order_metrics(before, after):
+    """One original sale per order. Later movements belong to the adjustments bridge."""
+    n0, n1 = before["entry_count"], after["entry_count"]
+    s0, s1 = before["net_vnd"], after["net_vnd"]
+    average_delta = volume = mix = None
+    if n0 and n1:
+        average_delta = _rounded_ratio(s1 * n0 - s0 * n1, n0 * n1)
+        volume = _rounded_ratio((n1 - n0) * s0, n0)
+        mix = s1 - s0 - volume  # Assign the rounding remainder here so the two effects reconcile.
+    return dict(previous_count=n0, count=n1, count_delta=n1 - n0,
+                previous_average_vnd=_rounded_ratio(s0, n0) if n0 else None,
+                average_vnd=_rounded_ratio(s1, n1) if n1 else None,
+                average_delta_vnd=average_delta, volume_effect_vnd=_effect_value(volume), average_effect_vnd=_effect_value(mix))
+
+
 def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
                reductions=False, adjustments=False, compare=False, previous=None):
     """Compare adjacent calendar months from one campaign ledger. Never replace a missing baseline with zero."""
     # Receipt identity and cancellation are final across the pair, not reset at a page boundary.
     receipts, cancelled = set(), set()
+    sale_months = {} if compare else None
     prior = None
     if compare and previous is not None and month > "2000-01":
         before = history_months(month)[1]
         if history_row(before, previous, None)["status"] == "approved" and any(row["month"] == before for row in book):
             prior = _month_page(campaign_id, before, previous, book, offset=0, limit=1, snapshot=None,
-                                adjustments=True, receipts=receipts, cancelled=cancelled)
+                                adjustments=True, receipts=receipts, cancelled=cancelled, sale_months=sale_months)
 
     # Keep legacy cursors unchanged. Comparisons bind both journals, even when late changes offset.
     tag = None
@@ -194,19 +220,21 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
         tag = prior["snapshot"] if prior else "missing"
     page = _month_page(campaign_id, month, statement, book, offset=offset, limit=limit, snapshot=snapshot,
                        reductions=reductions, adjustments=adjustments or compare, comparison_tag=tag,
-                       receipts=receipts, cancelled=cancelled)
+                       receipts=receipts, cancelled=cancelled, sale_months=sale_months)
     if compare and offset == 0:
         page["comparison"] = None
         if prior:
             changes = {kind: part["net_vnd"] - prior["adjustments"][kind]["net_vnd"]
                        for kind, part in page["adjustments"].items() if kind != "sale"}
             fields = ("month", "revision", "amount_vnd", "net_vnd", "entry_count", "adjustments")
-            sales = page["adjustments"]["sale"]["net_vnd"] - prior["adjustments"]["sale"]["net_vnd"]
+            before_sale, after_sale = prior["adjustments"]["sale"], page["adjustments"]["sale"]
+            sales = after_sale["net_vnd"] - before_sale["net_vnd"]
             adjustments_delta = sum(changes.values())
             net = page["net_vnd"] - prior["net_vnd"]
             if sales + adjustments_delta != net:
                 conflict("Tổng biến động bán hàng và điều chỉnh không khớp doanh thu ròng.")
             page["comparison"] = dict({key: prior[key] for key in fields}, changes=changes,
+                                      order_metrics=_order_metrics(before_sale, after_sale),
                                       sales_delta_vnd=sales, delta_vnd=adjustments_delta, net_delta_vnd=net)
     if not adjustments:
         page.pop("adjustments", None)
@@ -214,7 +242,7 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
 
 
 def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
-                receipts, cancelled, reductions=False, adjustments=False, comparison_tag=None):
+                receipts, cancelled, sale_months, reductions=False, adjustments=False, comparison_tag=None):
     """One signed ledger in posting order. A later page must describe the same movements."""
     rows = [entry for entry in book if entry["month"] == month]
     decision = history_row(month, statement, None)
@@ -246,6 +274,8 @@ def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
         late_count += int(late)
         if reductions or adjustments:
             _accumulate_order(totals, cancelled, entry, late)
+            if sale_months is not None and sale_months.setdefault(entry["rfq_id"], entry["sale_month"]) != entry["sale_month"]:
+                conflict("Tháng bán của đơn khác nhau giữa hai kỳ.")
         if adjustments:
             kind = entry["kind"]
             if kind == "correction":

@@ -729,6 +729,25 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
 
         const compareKeys=Object.keys(categories).filter(key=>key!=='sale');
+        function verifiedOrders(c){
+          const metrics=c.order_metrics;
+          if(!metrics)return false;
+          // The groups have safe integer inputs, but their cross-products can exceed 2^53.
+          const n0=BigInt(c.adjustments.sale.entry_count),n1=BigInt(adjustments.sale.entry_count);
+          const s0=BigInt(c.adjustments.sale.net_vnd),s1=BigInt(adjustments.sale.net_vnd);
+          const round=(x,n)=>(x+(x<0n?-n:n)/2n)/n;
+          const effect=x=>Number.isSafeInteger(Number(x))?Number(x):String(x);
+          const both=n0>0n && n1>0n;
+          const volume=both?round((n1-n0)*s0,n0):null;
+          const expected={
+            previous_count:Number(n0),count:Number(n1),count_delta:Number(n1-n0),
+            previous_average_vnd:n0?Number(round(s0,n0)):null,average_vnd:n1?Number(round(s1,n1)):null,
+            average_delta_vnd:both?Number(round(s1*n0-s0*n1,n0*n1)):null,
+            volume_effect_vnd:both?effect(volume):null,average_effect_vnd:both?effect(s1-s0-volume):null
+          };
+          return Object.entries(expected).every(([key,value])=>metrics[key]===value);
+        }
+
         function verifiedComparison(c){
           // The oldest visible row can have a predecessor outside the six-month window.
           if(c===null)return !prior || prior.variance_vnd===null;
@@ -742,7 +761,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(!Number.isSafeInteger(c.sales_delta_vnd) || c.sales_delta_vnd!==adjustments.sale.net_vnd-c.adjustments.sale.net_vnd ||
             !Number.isSafeInteger(c.net_delta_vnd) || c.net_delta_vnd!==item.net_vnd-c.net_vnd ||
             !Number.isSafeInteger(c.delta_vnd) || c.sales_delta_vnd+c.delta_vnd!==c.net_delta_vnd)return false;
-          return compareKeys.every(key=>Number.isSafeInteger(c.changes[key]) &&
+          return verifiedOrders(c) && compareKeys.every(key=>Number.isSafeInteger(c.changes[key]) &&
             c.changes[key]===adjustments[key].net_vnd-c.adjustments[key].net_vnd) &&
             c.delta_vnd===(item.net_vnd-adjustments.sale.net_vnd)-(c.net_vnd-c.adjustments.sale.net_vnd);
         }
@@ -759,6 +778,26 @@ function createCampaignRoleDesk(api,mayLeave) {
             node(row,'span',name);node(row,'bdi',signed(value));
             if(peak)bar(row,value,peak);
           }
+          const m=c.order_metrics;
+          const count=n=>n.toLocaleString('vi-VN');
+          const average=n=>n===null?'—':money(n);
+          const grid=node(block,'div');grid.className='order-metrics';
+          function metric(key,label,previous,current,delta,effect){
+            const cell=node(grid,'div');cell.dataset.metric=key;
+            const row=node(cell,'div');row.className='adjustment-row';
+            node(row,'span',label);node(row,'bdi',delta);
+            node(cell,'small',previous+' → '+current);
+            if(effect!==null && m.count_delta!==0){
+              const value=BigInt(effect);
+              node(cell,'small','Tác động bán hàng '+(value>0n?'+':'')+value.toLocaleString('vi-VN')+' VND');
+            }
+          }
+          metric('orders','Số đơn bán',count(m.previous_count),count(m.count),
+            (m.count_delta>0?'+':'')+count(m.count_delta),m.volume_effect_vnd);
+          metric('average','Bình quân/đơn',average(m.previous_average_vnd),average(m.average_vnd),
+            m.average_delta_vnd===null?'—':signed(m.average_delta_vnd),m.average_effect_vnd);
+          if(m.average_delta_vnd!==null && m.average_vnd-m.previous_average_vnd!==m.average_delta_vnd)
+            node(grid.lastElementChild,'small','Chênh lệch tính trước khi làm tròn.');
         }
 
         function showComparison(c){
