@@ -7,7 +7,7 @@
 .rounds-card li{padding:.75rem 0;border-top:1px solid var(--border)}
 .rounds-card summary{padding-block:.7rem;cursor:pointer}
 .rounds-count,.rounds-state{font-weight:600}
-.panel .rounds-alert{flex:1 1 100%;color:var(--warn);background:var(--warn-bg);padding:.5rem .75rem;border-radius:8px}
+.panel .rounds-alert{flex:1 1 100%;color:var(--warn);background:var(--warn-bg);padding:.5rem .75rem;border-radius:var(--amc-radius-inner)}
 .rounds-choice{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin:.5rem 0}
 .rounds-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.5rem;align-items:end;max-width:48rem;margin:.5rem 0}
 .rounds-choice .rounds-form{flex:1 1 20rem;margin:0}

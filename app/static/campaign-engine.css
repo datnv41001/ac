@@ -34,7 +34,7 @@
 @media(max-width:630px){.engine-card .engine-row[data-entity]{grid-template-columns:minmax(0,1fr)}.engine-row[data-entity]>.state-chip{order:-1;justify-self:start}}
 
 #campaign-role-desk .desk-queue, #campaign-role-desk .desk-wait {
-  display:grid; gap:.3rem; margin:.75rem 0; padding:.75rem 1rem; border-radius:8px;
+  display:grid; gap:.3rem; margin:.75rem 0; padding:.75rem 1rem; border-radius:var(--amc-radius-inner);
   background:var(--layer); color:var(--ink); font-variant-numeric:tabular-nums;
 }
 #campaign-role-desk .desk-queue { grid-template-columns:minmax(0,1fr) auto; align-items:center; column-gap:.8rem; }
@@ -47,7 +47,7 @@
 }
 
 #campaign-role-desk :is(.rfq-link,.rfq-advice,.rfq-quote,.rfq-aftercare) {
-  margin:.85rem 0; border:1px solid var(--accent); border-radius:10px;
+  margin:.85rem 0; border:1px solid var(--accent); border-radius:var(--amc-radius-inner);
   background:var(--layer); color:var(--ink); overflow-wrap:anywhere; min-width:0;
 }
 #campaign-role-desk :is(.rfq-link,.rfq-advice,.rfq-quote,.rfq-aftercare) summary { padding:.8rem 1rem; cursor:pointer; font-weight:650; }
@@ -76,7 +76,7 @@
 #campaign-role-desk .rfq-advice .rfq-solution { padding-top:.85rem; border-top:1px solid var(--border); }
 #campaign-role-desk .rfq-solution p { margin:0; color:var(--ink); }
 #campaign-role-desk .rfq-solution :is(.rfq-estimate,.rfq-script,.rfq-fact) {
-  display:grid; gap:.3rem; padding:.75rem; border-radius:8px; color:var(--ink); background:var(--paper);
+  display:grid; gap:.3rem; padding:.75rem; border-radius:var(--amc-radius-inner); color:var(--ink); background:var(--paper);
 }
 #campaign-role-desk .rfq-solution .rfq-estimate { background:var(--tint); font-variant-numeric:tabular-nums; }
 #campaign-role-desk .rfq-solution .rfq-estimate strong { font-size:1.1rem; }
@@ -116,7 +116,7 @@
 .desk-report :is(.report-totals,.report-split) {
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap:.65rem;
 }
-.desk-report .report-totals > div { padding:.8rem 1rem; border-radius:8px; background:var(--layer); }
+.desk-report .report-totals > div { padding:.8rem 1rem; border-radius:var(--amc-radius-inner); background:var(--layer); }
 .desk-report .report-totals > div:first-child { background:var(--tint); }
 .desk-report .report-totals dd { font-size:clamp(1.12rem,1.6vw,1.4rem); margin-top:.2rem; }
 .desk-report .report-totals small { margin-top:.2rem; }
@@ -141,7 +141,7 @@
 #campaign-role-desk .desk-coordination { grid-column:1/-1; font-weight:600; overflow-wrap:anywhere; }
 #campaign-role-desk .rfq-coordination {
   display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; margin-block:.8rem;
-  padding:.75rem 1rem; border-radius:8px; color:var(--ink); background:var(--layer); overflow-wrap:anywhere;
+  padding:.75rem 1rem; border-radius:var(--amc-radius-inner); color:var(--ink); background:var(--layer); overflow-wrap:anywhere;
 }
 #campaign-role-desk .rfq-coordination :is(h5,p) { margin:0; color:var(--ink); }
 #campaign-role-desk .rfq-coordination h5 { font-size:1rem; line-height:1.45; }
@@ -156,7 +156,7 @@
 #campaign-role-desk [data-support-search] { min-width:0; width:100%; min-height:44px; }
 #campaign-role-desk .support-step {
   display:grid; grid-template-columns:minmax(0,1fr); gap:.3rem; margin-block:.75rem; padding:.8rem 1rem;
-  background:var(--layer); color:var(--ink); border-radius:8px; border-inline-start:4px solid var(--accent);
+  background:var(--layer); color:var(--ink); border-radius:var(--amc-radius-inner); border-inline-start:4px solid var(--accent);
   overflow-wrap:anywhere; font-variant-numeric:tabular-nums;
 }
 #campaign-role-desk .support-step :is(h5,p) { margin:0; color:inherit; }
@@ -166,7 +166,7 @@
 
 .desk-report :is(.report-feedback .report-columns,.report-reconciliation dl) { margin-top:.75rem; }
 .desk-report :is(.report-feedback [data-factor],.report-reconciliation [data-gap]) {
-  min-width:0; padding:.8rem 1rem; border-radius:8px; background:var(--layer); color:var(--ink);
+  min-width:0; padding:.8rem 1rem; border-radius:var(--amc-radius-inner); background:var(--layer); color:var(--ink);
 }
 .desk-report :is(.report-feedback [data-factor],.report-reconciliation [data-gap]) > span {
   display:block; margin-top:.2rem; font-variant-numeric:tabular-nums;
@@ -199,7 +199,7 @@
 }
 #campaign-role-desk .rfq-variant {
   display:grid; grid-template-columns:minmax(0,1fr); gap:.35rem; align-content:start;
-  padding:.8rem; border-radius:8px; border-inline-start:3px solid var(--accent);
+  padding:.8rem; border-radius:var(--amc-radius-inner); border-inline-start:3px solid var(--accent);
   background:var(--paper); color:var(--ink); overflow-wrap:anywhere;
 }
 #campaign-role-desk .rfq-alternatives :is(h6,p,small) { margin:0; color:var(--ink); }
@@ -209,7 +209,7 @@
 
 #campaign-role-desk .rfq-quote :is(.rfq-payment,.rfq-review) {
   display:grid; grid-template-columns:minmax(0,1fr); gap:.4rem; overflow-wrap:anywhere;
-  padding:.75rem .9rem; margin-block:.75rem; border-radius:8px; color:var(--ink); background:var(--paper);
+  padding:.75rem .9rem; margin-block:.75rem; border-radius:var(--amc-radius-inner); color:var(--ink); background:var(--paper);
 }
 #campaign-role-desk .rfq-quote :is(.rfq-payment,.rfq-review) :is(h5,p,small) { margin:0; color:inherit; }
 #campaign-role-desk .rfq-payment h5 { font-size:1rem; line-height:1.45; }
@@ -222,7 +222,7 @@
 #campaign-role-desk .rfq-aftercare .rfq-complaint {
   display:grid; grid-template-columns:minmax(0,1fr); gap:.55rem; min-width:0;
   background:var(--paper); color:var(--ink); border-inline-start:4px solid var(--accent);
-  border-radius:8px; padding:.8rem;
+  border-radius:var(--amc-radius-inner); padding:.8rem;
 }
 #campaign-role-desk .rfq-complaint h5 { margin:0; color:inherit; font-size:1rem; line-height:1.45; }
 #campaign-role-desk .rfq-complaint :is(p,small) { color:inherit; }
@@ -234,7 +234,7 @@
   display:grid; gap:.8rem; grid-template-columns:repeat(auto-fit,minmax(min(100%,21rem),1fr)); align-items:start;
 }
 .desk-report .service-order {
-  display:grid; gap:.5rem; grid-template-columns:minmax(0,1fr); border-radius:8px;
+  display:grid; gap:.5rem; grid-template-columns:minmax(0,1fr); border-radius:var(--amc-radius-inner);
   padding:.9rem; background:var(--layer); color:var(--ink); font-variant-numeric:tabular-nums;
 }
 .desk-report .service-order h5 { margin:0; font-size:1rem; line-height:1.45; color:inherit; }

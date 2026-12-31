@@ -5,7 +5,7 @@
 .lead-head label{flex:1 1 16rem;max-width:28rem;margin:0}
 #lead-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(16rem,100%),1fr));gap:.75rem;max-width:56rem;align-items:start}
 #lead-form label:has(textarea),#lead-form fieldset,#lead-form button{grid-column:1/-1}
-#lead-form fieldset{display:flex;flex-wrap:wrap;gap:0 1.25rem;min-width:0;border:1px solid var(--border);border-radius:8px}
+#lead-form fieldset{display:flex;flex-wrap:wrap;gap:0 1.25rem;min-width:0;border:1px solid var(--border);border-radius:var(--amc-radius-inner)}
 #lead-form button{justify-self:start}
 .lead-check{display:flex;gap:.6rem;align-items:center;min-height:var(--touch);font-weight:400}
 .lead-check input{flex:none;width:22px;min-height:22px;height:22px;margin:0}
@@ -14,7 +14,7 @@
 .lead-card summary{padding-block:.7rem;cursor:pointer}
 .lead-card ul{list-style:none;margin:0;padding:0}
 .lead-card li{padding:.5rem 0;border-top:1px solid var(--border)}
-.panel .lead-alert{color:var(--warn);background:var(--warn-bg);padding:.5rem .75rem;border-radius:8px}
+.panel .lead-alert{color:var(--warn);background:var(--warn-bg);padding:.5rem .75rem;border-radius:var(--amc-radius-inner)}
 .lead-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.5rem;align-items:end;max-width:44rem;margin:.5rem 0}
 .lead-decision select,.lead-decision input{width:100%;min-width:0}
 .lead-decision button{justify-self:start}

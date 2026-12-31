@@ -6,7 +6,8 @@
 2. Read the [entire current ledger](docs/AMC-AUTO-DEV-LEDGER.md), especially §0, §5, §7–11. This is the only source of current priorities. Check the latest row of archive A and relevant decisions, evidence and failures in [the archive](docs/AMC-AUTO-DEV-ARCHIVE.md). Read relevant [Master Instructions](docs/AMC-MASTER-INSTRUCTIONS.md).
 3. Follow the [machine handoff](docs/AMC-START-ON-ANOTHER-MACHINE.md). Verify checkout identity, access, approved runtime, environment, real work in progress and locks before writing. The paths in the original prompt describe the source machine. Do not assume the same paths, remote, secrets, privileges or scheduler elsewhere.
 4. Apply V2.0 §§11–16, 22–27, 29–35 and 38–42. One coordinator owns RUN.lock, integration, main and ledger writes. Independent teams use disjoint scopes, isolated trees and resources when permitted. Register concurrent writers through `scripts/auto_lab.py team-reserve`. Otherwise use parallel read-only investigation and one writer. Do not grant yourself Git, external, spending or production permissions. Follow branch protection. Do not change scheduled jobs.
-5. End with tested commits, recorded evidence, a verified backup, proper release of owned locks and a Vietnamese A–G report. Escalate conflicts instead of silently overriding controls.
+5. Before adding or changing anything a user sees, follow the owner's [style guide](docs/AMC-STYLE-GUIDE.md) and run `tests/test_interface_style.py`. New screens reuse the shared frame, colours and components instead of their own.
+6. End with tested commits, recorded evidence, a verified backup, proper release of owned locks and a Vietnamese A–G report. Escalate conflicts instead of silently overriding controls.
 
 ## Mandate and decision rights
 

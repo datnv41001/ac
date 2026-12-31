@@ -72,7 +72,7 @@
 
 .marketing-studio .studio-blockers {
   display:grid; gap:.55rem; margin-bottom:1rem; padding:.85rem 1rem;
-  color:var(--warn); background:var(--warn-bg); border-inline-start:4px solid currentColor; border-radius:8px;
+  color:var(--warn); background:var(--warn-bg); border-inline-start:4px solid currentColor; border-radius:var(--amc-radius-inner);
 }
 .marketing-studio .studio-blockers button {
   justify-self:start; text-align:start; min-height:44px; max-width:100%; white-space:normal; overflow-wrap:anywhere;

@@ -1,11 +1,11 @@
 # AMC · Quy chuẩn trải nghiệm và nhận diện
 
-Áp dụng cho web app **AI Marketing & Sales Company** từ MS178. Đọc cùng [hệ thống hiện hành](AMC-DESIGN-SYSTEM.md), [nghiệm thu](UI_ACCEPTANCE.md) và [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md) trước mỗi thay đổi giao diện. Mục 0 của [sổ điều hành](AMC-AUTO-DEV-LEDGER.md) vẫn chọn việc tiếp theo.
+Áp dụng cho web app **AI Marketing & Sales Company** từ MS178. Làm theo [hướng dẫn phong cách](AMC-STYLE-GUIDE.md) trước tiên. Đọc cùng [hệ thống hiện hành](AMC-DESIGN-SYSTEM.md), [nghiệm thu](UI_ACCEPTANCE.md) và [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md) trước mỗi thay đổi giao diện. Mục 0 của [sổ điều hành](AMC-AUTO-DEV-LEDGER.md) vẫn chọn việc tiếp theo.
 
 ## Phạm vi và quyết định
 
 - **Đã xác nhận** · Chủ dự án yêu cầu một sản phẩm chuyên nghiệp, có bản sắc, thay bộ xanh đậm, bạc hà và tím. Giữ hệ thống quyền, luồng xác minh và quy trình phê duyệt. Dữ liệu lab phải được nhận biết rõ.
-- **Đã áp dụng** · Tên đầy đủ gồm Marketing và Sales, giữ chữ AMC và hình ba nét nghiêng. Chữ đen than, nền trắng ngà, đỏ son cho hành động và bước đang chọn. Dùng nhãn rõ ràng cho trạng thái. Đồ họa ba lớp mang dấu AMC trên trang tài khoản diễn đạt việc phối hợp, không biểu diễn kết quả kinh doanh.
+- **Đã áp dụng** · Tên đầy đủ gồm Marketing và Sales, giữ chữ AMC và ba nét của biểu tượng, nay là ba cánh mềm. Từ ngày 31/12/2026, theo yêu cầu trực tiếp của chủ dự án, phong cách «Trời quang» thay bảng đỏ son, than và ngà: xanh bầu trời chủ đạo, vàng nắng nhấn rất ít, hình khối cánh hoa, có chiều sâu. Bông hoa và mặt trời trên mảng trời là hình nhận diện, không biểu diễn kết quả kinh doanh. Cách làm từng thành phần ở [hướng dẫn phong cách](AMC-STYLE-GUIDE.md).
 - **Giả định cần kiểm chứng** · Nhân viên agency và đội nội bộ thường lập kế hoạch trên máy tính, quản lý có thể xét nhanh trên điện thoại. Cách phân cấp và màu cụ thể là lựa chọn của đội thiết kế, chưa thử với người dùng thật.
 - **Còn mở** · Đo nhận biết thương hiệu khi che logo, độ dễ hiểu cho người mới, kiểm thử công nghệ hỗ trợ, thiết bị thật và các màn hình ngoài mẫu. Không tự đổi bảng màu ở lượt kế tiếp. Thay đổi chung phải nêu lý do và tác động, cập nhật chuẩn và bằng chứng.
 
@@ -24,20 +24,21 @@
 
 ## Quy ước triển khai
 
-Dùng [design-system.css](../app/static/design-system.css) cho bảng màu gốc, [workspace-focus.css](../app/static/workspace-focus.css) cho bố cục và kích thước dùng chung. [campaign-engine.css](../app/static/campaign-engine.css) chỉ định kiểu theo nghiệp vụ. Không tạo bảng màu song song trong từng module. Không đổi stylesheet của sản phẩm xuất cho khách. Tiếp tục dùng HTML, CSS, JavaScript hiện có, SVG nội bộ và API có xác thực.
+Dùng [design-system.css](../app/static/design-system.css) cho bảng màu gốc, [workspace-focus.css](../app/static/workspace-focus.css) cho bố cục và kích thước dùng chung, [amc-brand.css](../app/static/amc-brand.css) cho lớp nhận diện luôn nạp cuối. [campaign-engine.css](../app/static/campaign-engine.css) chỉ định kiểu theo nghiệp vụ. Không tạo bảng màu song song trong từng module. Không đổi stylesheet của sản phẩm xuất cho khách. Tiếp tục dùng HTML, CSS, JavaScript hiện có, SVG nội bộ và API có xác thực.
 
 | Vai trò | Sáng | Tối |
 |---|---|---|
-| Nền và giấy | `--canvas #f8f8f6`, `--paper #fff` | `#151513`, `#201f1d` |
-| Chữ và chữ phụ | `--ink #1e1d1a`, `--muted #57554f` | `#f9f8f5`, `#c7c3bb` |
-| Nút chính | `--accent #c53610` trên nút, chữ trắng | `#ff9b73`, chữ `#301308` |
-| Nhấn bước | `--signal #ff9468` trên `--hero #252421` | Cam san hô trên `#282622` |
-| Trường, focus | `--input-border #87847c`, `--focus #c53610` | `#a19f97`, `#ffb499` |
+| Nền và giấy | `--canvas #f4f9fe`, `--paper #fff` | `#071521`, `#0f2334` |
+| Chữ và chữ phụ | `--ink #0b2239`, `--muted #435e78` | `#f2f8ff`, `#b4cbe0` |
+| Nút chính | `--accent #0068c9`, chữ trắng | `#7cc4ff`, chữ `#00284d` |
+| Xanh trời, nền nhạt, chữ trên nền nhạt | `#2ea8ff`, `#e3f2ff`, `#004f96` | `#4db5ff`, `#123f63`, `#b5deff` |
+| Vàng nắng cho bước nên làm tiếp | `--signal #ffc52e`, chữ `#33240a` | Như bản sáng |
+| Trường, focus | `--input-border #6f8ba5`, `--focus #0068c9` | `#7f9db8`, `#b5deff` |
 | Phản hồi | `--danger` lỗi, `--warn` cần kiểm tra, `--chart-done` hoàn tất | Dùng biến theo theme, luôn có chữ |
 
-- **Chữ** · Inter, Segoe UI, system-ui, sans-serif tại máy. Nền 16 px, chiều cao dòng 1,5. Tiêu đề theo độ rộng, số VND dùng định dạng Việt Nam, cho phép xuống dòng. Không thêm font từ mạng.
-- **Nhịp** · `--amc-space-1/2/3/4/6` theo 4, 8, 12, 16 và 24 px khi cỡ gốc 16 px. Bo `--amc-radius` 12 px trong cụm, `--radius` 16 px ở khối. Viền 1 px, tránh bóng dày. Giữ lớp màn che 11, ngăn kéo cao hơn, popover gốc ở lớp trên của trình duyệt. Không đặt lớp che focus.
-- **Hành động** · Dùng button, form, label, details, summary và select gốc. Nút chính nền đặc, nút phụ viền. `--amc-control` theo vùng chạm 44 px. Focus nhìn thấy, dùng `--amc-focus` 3 px ở biểu mẫu mới. `--amc-motion` 140 ms cho phản hồi nhỏ, về 0 khi giảm chuyển động.
+- **Chữ** · Be Vietnam Pro lưu trong sản phẩm, rồi Inter, Segoe UI, system-ui. Nền 16 px, chiều cao dòng 1,5. Tiêu đề theo độ rộng, số VND dùng định dạng Việt Nam, cho phép xuống dòng. Không thêm font từ mạng.
+- **Nhịp** · `--amc-space-1/2/3/4/6` theo 4, 8, 12, 16 và 24 px khi cỡ gốc 16 px. Bo `--amc-radius` 20 px trong cụm, `--amc-radius-inner` 14 px ở chi tiết, `--radius` 24 px ở thẻ. Bóng theo ba mức `--lift-1`, `--lift-2`, `--lift-hero`. Giữ lớp màn che 11, ngăn kéo cao hơn, popover gốc ở lớp trên của trình duyệt. Không đặt lớp che focus.
+- **Hành động** · Dùng button, form, label, details, summary và select gốc. Nút chính nền đặc, nút phụ viền. `--amc-control` theo vùng chạm 44 px. Focus nhìn thấy, dùng `--amc-focus` 3 px ở biểu mẫu mới. `--amc-motion` 200 ms cho phản hồi nhỏ, về 0 khi giảm chuyển động.
 - **Bố cục** · Cụm tài khoản một cột dưới 48 rem. Lưới nghiệp vụ thu theo nội dung, thanh điều hướng đổi thành ngăn kéo trên màn hình nhỏ. Không che tràn ngang để lách kiểm thử. Bảng cần hai chiều phải có vùng cuộn có nhãn và sử dụng được bằng bàn phím.
 - **Giọng văn** · Viết tiếng Việt, động từ cụ thể như “Đọc lại dự báo”. Khi sai, chỉ ra trường và cách sửa. Không hứa kết quả, tự đoán quyền hoặc đưa dữ liệu khách vào minh họa.
 
@@ -51,7 +52,7 @@ Trước bàn giao, mở bản chạy thật bằng dữ liệu được phép, 
 
 ## MS179 · Điều hướng và bảng số liệu
 
-- Giữ nền ngà, đen than và đỏ son đã chọn. Khung làm việc dùng chung tiêu đề, khoảng đệm và nhóm điều hướng. Đặt brief và bản giao cạnh phê duyệt. Nếu chỉ có một trạng thái, dùng số đếm và chú thích, bỏ thanh tỷ lệ phủ kín.
+- Khung làm việc dùng chung tiêu đề, khoảng đệm và nhóm điều hướng. Đặt brief và bản giao cạnh phê duyệt. Nếu chỉ có một trạng thái, dùng số đếm và chú thích, bỏ thanh tỷ lệ phủ kín.
 - Cắt câu lặp, giữ cảnh báo tài chính, quyền của khách, đồng ý và giới hạn mô phỏng. Thông tin tra cứu dài có tiêu đề mở bằng bàn phím. Không tự động giấu nút, biểu mẫu, thông báo lỗi hoặc công việc cần quyết định.
 - Nút **Đến mục trong trang** dành cho nhân viên ở Chiến dịch, Hồ sơ doanh nghiệp và Phạm vi công việc. Chỉ lấy các mục đang hiển thị, theo thứ tự trang. Chuyển tiêu điểm đến tiêu đề hoặc dòng mở báo cáo, không tự mở, tải dữ liệu, đổi chiến dịch hoặc gửi lệnh. Kiểm bằng bàn phím, cảm ứng và khi đổi quyền.
 - [Lịch sử dự báo](V2-M06-FORECAST.md) thu gọn mặc định. Chỉ truy vấn khi người có quyền mở mục, bỏ dữ liệu và hủy lượt đọc cũ khi đổi kỳ. Xác minh chiến dịch, tháng liên tiếp, phiên bản, trạng thái và chênh lệch. Bảng có chú thích, tiêu đề cột và hàng. Màn hình hẹp xếp mỗi kỳ thành cụm có nhãn. Căn cứ và thời điểm được mở riêng. Số thiếu, số 0 và số âm có cách đọc riêng.

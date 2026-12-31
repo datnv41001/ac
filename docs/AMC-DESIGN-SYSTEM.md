@@ -1,5 +1,7 @@
 # Chuẩn giao diện AMC
 
+Thêm hoặc sửa màn hình: làm theo [hướng dẫn phong cách](AMC-STYLE-GUIDE.md) và chạy `tests/test_interface_style.py`. Trang này giữ phần nguồn dữ liệu, phạm vi và nghiệm thu.
+
 ## Màn hình và phạm vi
 
 Sidebar mở từng màn hình nghiệp vụ. Liên kết `?workspace=<id>#/knowledge` mở hồ sơ sau đăng nhập. Các đường dẫn `#/overview`, `#/campaigns`, `#/workforce`, `#/reviews` và `#/deliverables` mở tổng quan, chiến dịch, điều phối AI, phê duyệt và bàn giao. Cổng khách hàng chỉ có các màn hình thuộc vai trò của người nhận. Khi thu hẹp quyền, ứng dụng xóa dữ liệu cũ và hiển thị thông báo.
@@ -32,7 +34,7 @@ Mỗi màn hình cần trả lời người dùng đang ở tổ chức nào, d�
 | Thành phần | Quy tắc triển khai |
 | --- | --- |
 | Khung ứng dụng | Dùng chung thanh điều hướng, khu vực tài khoản, chọn workspace và chọn giao diện. Liên kết phải đến đích sử dụng được trong phạm vi quyền hiện tại. |
-| Tiêu đề và chữ | Dùng Inter hoặc font hệ thống hỗ trợ đầy đủ tiếng Việt. Tiêu đề cấp trang có độ lớn thích ứng với viewport. Nhãn, đơn vị và thông tin về nguồn dữ liệu luôn đọc được khi zoom. |
+| Tiêu đề và chữ | Dùng Be Vietnam Pro lưu trong sản phẩm, có font hệ thống dự phòng. Tiêu đề cấp trang có độ lớn thích ứng với viewport. Nhãn, đơn vị và thông tin về nguồn dữ liệu luôn đọc được khi zoom. |
 | Bề mặt và màu | Dùng `--canvas`, `--paper`, `--layer`, `--ink`, `--muted`, `--border` theo vai trò. `--accent` dành cho hành động, `--warn` cho việc cần chú ý và `--danger` cho lỗi. Văn bản mô tả trạng thái đi cùng màu. |
 | Thẻ và số liệu | Dùng `.command-card`, `.metric`, `.state-chip`, `.panel` hoặc thành phần tương đương dựa trên cùng token. Chỉ hiển thị số 0 sau khi nguồn trả kết quả. Dùng dấu gạch và giải thích khi thiếu mẫu số hoặc chưa tải được dữ liệu. |
 | Biểu mẫu | Mỗi trường có nhãn, ràng buộc và thông báo bằng ngôn ngữ người dùng. Giữ nội dung đang chỉnh sửa khi chỉ cập nhật bảng điều hành. Quyết định QA, tài chính và thay đổi quyền đi qua luồng có thẩm quyền của server. |

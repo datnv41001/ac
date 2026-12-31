@@ -84,6 +84,11 @@
   <link rel="stylesheet" href="/static/unsaved-guard.css">
   <script src="/static/unsaved-guard.js" defer></script>
   <link rel="stylesheet" href="/static/change-points.css">
+  <!-- The brand layer stays last. Add module stylesheets above it. -->
+  <link rel="preload" href="/static/vendor/be-vietnam-pro/BeVietnamPro-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/static/vendor/be-vietnam-pro/BeVietnamPro-SemiBold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="preload" href="/static/vendor/be-vietnam-pro/BeVietnamPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="/static/amc-brand.css">
   <script src="/static/change-points.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
@@ -159,54 +164,7 @@
             <span class="amc-kicker">AI Marketing &amp; Sales Company</span>
             <h1><span>Từ chiến dịch</span> đến doanh thu</h1>
           </div>
-          <svg class="entry-signal" aria-hidden="true" focusable="false" viewBox="0 0 600 330" fill="none">
-            <defs>
-              <pattern id="amc-grid" width="14" height="14" patternUnits="userSpaceOnUse">
-                <circle cx="7" cy="7" r=".85" fill="currentColor" opacity=".24"/>
-              </pattern>
-              <linearGradient id="amc-edge">
-                <stop stop-color="#c0280b"/><stop offset=".46" stop-color="#ff531d"/>
-                <stop offset=".51" stop-color="#ff8242"/><stop offset="1" stop-color="#ad1c00"/>
-              </linearGradient>
-              <linearGradient id="amc-red" x2=".85" y2="1">
-                <stop stop-color="#ff954a"/><stop offset=".48" stop-color="#ff5524"/><stop offset="1" stop-color="#e32a07"/>
-              </linearGradient>
-              <linearGradient id="amc-glass" x2="1" y2=".25">
-                <stop stop-color="#ff8e59" stop-opacity=".85"/><stop offset=".5" stop-color="#ffc79d" stop-opacity=".4"/>
-                <stop offset="1" stop-color="#ff7640" stop-opacity=".8"/>
-              </linearGradient>
-              <radialGradient id="amc-shadow">
-                <stop stop-color="#6e1800" stop-opacity=".4"/><stop offset="1" stop-color="#992a01" stop-opacity="0"/>
-              </radialGradient>
-              <path id="amc-tile" d="M129 88Q113 80 129 72L282 6Q300-2 318 6L471 72Q487 80 471 88L318 154Q300 162 282 154Z"/>
-              <path id="amc-rim" d="M121 80v12q0 4 8 8l153 66q18 8 36 0l153-66q8-4 8-8V80L300 150Z"/>
-              <g id="amc-plate">
-                <use href="#amc-rim" fill="url(#amc-edge)"/>
-                <use href="#amc-tile" fill="url(#amc-red)" stroke="#ffa77e" stroke-width="1.5"/>
-              </g>
-              <g id="amc-cross" stroke="currentColor"><path d="M-6 0H6M0-6V6"/></g>
-            </defs>
-            <path fill="url(#amc-grid)" d="M0 0h600v330H0z"/>
-            <g stroke="currentColor" opacity=".35" stroke-dasharray="4 5">
-              <path d="M10 29 590 280M10 280 590 29M300 0V330M121 48v205M479 48v205"/>
-            </g>
-            <g opacity=".6"><use href="#amc-cross" x="30" y="38"/><use href="#amc-cross" x="570" y="38"/>
-              <use href="#amc-cross" x="30" y="271"/><use href="#amc-cross" x="570" y="271"/></g>
-            <ellipse cx="300" cy="253" rx="198" ry="75" fill="url(#amc-shadow)"/>
-            <use href="#amc-plate" y="132"/>
-            <use href="#amc-tile" transform="translate(45 137) scale(.85)" fill="#9d1b02" opacity=".32"/>
-            <use href="#amc-rim" y="74" fill="url(#amc-glass)" stroke="#ff6732"/>
-            <use href="#amc-tile" y="74" fill="url(#amc-glass)" stroke="#ff8354" stroke-width="1.5"/>
-            <use href="#amc-tile" transform="translate(45 86) scale(.85)" stroke="#fff" stroke-dasharray="3 3"/>
-            <use href="#amc-plate" y="16"/>
-            <g transform="matrix(1 .43 -1 .43 300 96) skewX(-17)" fill="#fff8ee">
-              <rect x="-66" y="-41" width="28" height="82" rx="6"/>
-              <rect x="-14" y="-74" width="28" height="148" rx="6"/>
-              <rect x="38" y="-54" width="28" height="108" rx="6"/>
-            </g>
-            <g stroke="#f54b16" stroke-width="1.5"><path d="M0 177h62l59-24M479 153l59-24h62"/></g>
-            <g fill="#f54b16"><circle cx="62" cy="177" r="5"/><circle cx="538" cy="129" r="5"/></g>
-          </svg>
+          <img class="entry-signal" src="/static/amc-petals.svg" width="600" height="400" alt="" aria-hidden="true">
         </header>
         <div class="auth-grid">
           <p id="auth-starting" role="status">Đang mở biểu mẫu an toàn. Nếu chờ lâu, hãy kiểm tra JavaScript và tải lại trang.</p>

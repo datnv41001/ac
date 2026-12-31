@@ -13,6 +13,7 @@ FILES = (
     "requirements-registry.txt", "scripts/init_env.py", "scripts/start_server.py",
     "scripts/provision_pool.py", "scripts/campaign_execution_lab.py",
     "LICENSE-STATUS.md", "docs/SERVER.md", "app/static/vendor/open-props/LICENSE",
+    "app/static/vendor/be-vietnam-pro/OFL.txt",
 )
 TREES = ("app/", "catalog/", "migrations/")
 
