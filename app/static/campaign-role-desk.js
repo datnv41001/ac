@@ -668,6 +668,20 @@ function createCampaignRoleDesk(api,mayLeave) {
           balance,lateSeen:late};
       }
 
+      // Keep the monthly drill-down and the six-month comparison on the same exact arithmetic.
+      const wireAmount=x=>Number.isSafeInteger(Number(x))?Number(x):String(x);
+      function orderMetrics(n0,s0,n1,s1){
+        const round=(x,n)=>(x+(x<0n?-n:n)/2n)/n;
+        const both=n0>0n && n1>0n;
+        const volume=both?round((n1-n0)*s0,n0):null;
+        return {
+          previous_count:Number(n0),count:Number(n1),count_delta:Number(n1-n0),
+          previous_average_vnd:n0?Number(round(s0,n0)):null,average_vnd:n1?Number(round(s1,n1)):null,
+          average_delta_vnd:both?Number(round(s1*n0-s0*n1,n0*n1)):null,
+          volume_effect_vnd:both?wireAmount(volume):null,average_effect_vnd:both?wireAmount(s1-s0-volume):null
+        };
+      }
+
       function openTrace(item,trigger,host,prior){
         const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
         traceRequest?.abort();traceRequest=null;closeOrder();
@@ -735,16 +749,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           // The groups have safe integer inputs, but their cross-products can exceed 2^53.
           const n0=BigInt(c.adjustments.sale.entry_count),n1=BigInt(adjustments.sale.entry_count);
           const s0=BigInt(c.adjustments.sale.net_vnd),s1=BigInt(adjustments.sale.net_vnd);
-          const round=(x,n)=>(x+(x<0n?-n:n)/2n)/n;
-          const effect=x=>Number.isSafeInteger(Number(x))?Number(x):String(x);
-          const both=n0>0n && n1>0n;
-          const volume=both?round((n1-n0)*s0,n0):null;
-          const expected={
-            previous_count:Number(n0),count:Number(n1),count_delta:Number(n1-n0),
-            previous_average_vnd:n0?Number(round(s0,n0)):null,average_vnd:n1?Number(round(s1,n1)):null,
-            average_delta_vnd:both?Number(round(s1*n0-s0*n1,n0*n1)):null,
-            volume_effect_vnd:both?effect(volume):null,average_effect_vnd:both?effect(s1-s0-volume):null
-          };
+          const expected=orderMetrics(n0,s0,n1,s1);
           return Object.entries(expected).every(([key,value])=>metrics[key]===value);
         }
 
@@ -1147,13 +1152,28 @@ function createCampaignRoleDesk(api,mayLeave) {
         const prior=checkedWindow(pair?.previous,calendar.slice(6));
         if(!last || !prior || trend.months.slice(skip).some((point,i)=>
           ['count','sales_vnd','average_vnd'].some(key=>point[key]!==pair.recent.months[i][key])))return false;
-        const complete=last.covered===6 && prior.covered===6;
-        let delta=null;
-        if(complete && last.count && prior.count){
-          const x=last.gross*prior.count-prior.gross*last.count, n=last.count*prior.count;
-          delta=Number((x+(x<0n?-n:n)/2n)/n);
+        const impact=pair.impact;
+        if(last.covered!==6 || prior.covered!==6)
+          return pair.count_delta===null && pair.average_delta_vnd===null && impact===null;
+        const metrics=orderMetrics(prior.count,prior.gross,last.count,last.gross);
+        const ledger=impact?.net_by_month_vnd;
+        if(!ledger || Object.keys(ledger).length!==12 || pair.count_delta!==metrics.count_delta ||
+          pair.average_delta_vnd!==metrics.average_delta_vnd ||
+          impact.volume_effect_vnd!==metrics.volume_effect_vnd ||
+          impact.average_effect_vnd!==metrics.average_effect_vnd)return false;
+
+        // The provisional month is outside both windows. Match the overlapping closed months first.
+        if(months.slice(skip).some(row=>ledger[row.month]!==row.net_vnd))return false;
+        let net=0n;
+        for(const [i,month] of calendar.entries()){
+          const value=ledger[month];
+          if(!Number.isSafeInteger(value) && !(typeof value==='string' && /^-?[1-9][0-9]{15,31}$/.test(value) &&
+            wireAmount(BigInt(value))===value))return false;
+          net+=i<6?BigInt(value):-BigInt(value);
         }
-        return pair.count_delta===(complete?Number(last.count-prior.count):null) && pair.average_delta_vnd===delta;
+        const sales=last.gross-prior.gross;
+        return impact.sales_delta_vnd===wireAmount(sales) && impact.net_delta_vnd===wireAmount(net) &&
+          impact.adjustments_delta_vnd===wireAmount(net-sales);
       }
 
       function showPeriods(block,pair,format){
@@ -1171,16 +1191,27 @@ function createCampaignRoleDesk(api,mayLeave) {
           return;
         }
         const grid=node(region,'div');grid.className='order-metrics';
-        function change(label,key,delta){
+        const impact=pair.impact;
+        const signedAmount=value=>(BigInt(value)>0n?'+':'')+format(BigInt(value))+' đ';
+        function change(label,key,delta,effect){
           const cell=node(grid,'div');
           const row=node(cell,'div');row.className='adjustment-row';
           node(row,'span',label);node(row,'bdi',(delta>0?'+':'')+format(delta));
           node(cell,'small',format(pair.previous[key])+' → '+format(pair.recent[key]));
+          if(effect!==null)node(cell,'small','Tác động '+signedAmount(effect)).className='sales-effect';
         }
-        change('Số đơn bán','count',pair.count_delta);
-        change('Bình quân (đ)','average_vnd',pair.average_delta_vnd);
+        change('Số đơn bán','count',pair.count_delta,impact.volume_effect_vnd);
+        change('Bình quân (đ)','average_vnd',pair.average_delta_vnd,impact.average_effect_vnd);
         if(pair.average_delta_vnd!==null && pair.average_delta_vnd!==pair.recent.average_vnd-pair.previous.average_vnd)
           node(region,'small','Chênh lệch tính trước khi làm tròn.');
+        if(impact.volume_effect_vnd===null)
+          node(region,'small','Có kỳ không bán được đơn nào nên chưa tách được tác động.');
+        const totals=node(region,'div');totals.className='period-totals';
+        for(const [label,value] of [['Tiền bán',impact.sales_delta_vnd],['Điều chỉnh',impact.adjustments_delta_vnd],
+          ['Doanh thu ròng',impact.net_delta_vnd]]){
+          const row=node(totals,'div');row.className='adjustment-row';
+          node(row,'span',label);node(row,'bdi',signedAmount(value));
+        }
       }
 
       function showTrend(trend){

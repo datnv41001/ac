@@ -380,16 +380,17 @@ def _order_points(months, book):
         elif origin in periods_by_month and order not in periods_by_month[origin]:
             conflict("Thiếu bút toán bán của đơn trong kỳ.")
 
-    points = []
+    points, net = [], {}
     for month, orders in periods_by_month.items():
         if not orders:
             points.append(dict(month=month, count=None, sales_vnd=None, average_vnd=None))
             continue
+        net[month] = sum(order["net_vnd"] for order in orders.values())
         n = sum(order["sale_month"] == month for order in orders.values())
         total = sales.get(month, 0)
         points.append(dict(month=month, count=n, sales_vnd=total,
                            average_vnd=_rounded_ratio(total, n) if n else None))
-    return points
+    return points, net
 
 
 def _order_window(points, current_month):
@@ -398,6 +399,29 @@ def _order_window(points, current_month):
     gross = sum(p["sales_vnd"] for p in measured)
     return dict(months=points, covered_months=len(measured), count=count if measured else None,
                 average_vnd=_rounded_ratio(gross, count) if count else None)
+
+
+def _compare_windows(previous, recent, net):
+    """Attribute the original sales change first. Reconcile post-sale adjustments to signed net revenue."""
+    comparison = dict(previous=previous, recent=recent, count_delta=None, average_delta_vnd=None, impact=None)
+    if previous["covered_months"] != HISTORY_SIZE or recent["covered_months"] != HISTORY_SIZE:
+        return comparison
+
+    def sales(window):
+        return dict(entry_count=window["count"], net_vnd=sum(p["sales_vnd"] for p in window["months"]))
+
+    before, after = sales(previous), sales(recent)
+    metrics = _order_metrics(before, after)
+    gross_change = after["net_vnd"] - before["net_vnd"]
+    net_change = (sum(net[p["month"]] for p in recent["months"])
+                  - sum(net[p["month"]] for p in previous["months"]))
+    # Exclude the provisional month even when it is present in the trend.
+    net_by_month = {p["month"]: _effect_value(net[p["month"]]) for p in previous["months"] + recent["months"]}
+    comparison.update(count_delta=metrics["count_delta"], average_delta_vnd=metrics["average_delta_vnd"], impact=dict(
+        volume_effect_vnd=metrics["volume_effect_vnd"], average_effect_vnd=metrics["average_effect_vnd"],
+        sales_delta_vnd=_effect_value(gross_change), adjustments_delta_vnd=_effect_value(net_change - gross_change),
+        net_delta_vnd=_effect_value(net_change), net_by_month_vnd=net_by_month))
+    return comparison
 
 
 def order_trend(rows, book, current_month, *, compare_periods=False):
@@ -410,7 +434,7 @@ def order_trend(rows, book, current_month, *, compare_periods=False):
     available = compare_periods and end - needed + 1 >= periods._number("2000-01")
     if available:
         months.extend(periods.month_of(periods._start(end - i)) for i in range(len(months), needed))
-    points = _order_points(months, book)
+    points, net = _order_points(months, book)
     trend = _order_window(points[:size], current_month)
     if not compare_periods:
         return trend
@@ -418,13 +442,7 @@ def order_trend(rows, book, current_month, *, compare_periods=False):
     if available:
         recent = _order_window(points[offset:offset + size], current_month)
         previous = _order_window(points[offset + size:], current_month)
-        delta = average = None
-        if recent["covered_months"] == previous["covered_months"] == size:
-            delta = recent["count"] - previous["count"]
-            s0 = sum(p["sales_vnd"] for p in previous["months"])
-            s1 = sum(p["sales_vnd"] for p in recent["months"])
-            average = _average_change(s0, previous["count"], s1, recent["count"])
-        trend["comparison"] = dict(previous=previous, recent=recent, count_delta=delta, average_delta_vnd=average)
+        trend["comparison"] = _compare_windows(previous, recent, net)
     return trend
 
 

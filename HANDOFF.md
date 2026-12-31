@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS190 · Tác động lên doanh thu hai kỳ · 31/12/2026
+
+Mở [So sánh hai kỳ 6 tháng](docs/V2-M06-FORECAST.md#tác-động-lên-doanh-thu-hai-kỳ). Kiểm hai tác động có cộng khớp tiền bán và tiền bán cộng điều chỉnh có khớp thay đổi ròng. Không suy diễn tác động khi một kỳ không có đơn. Giữ quyền tài chính và sổ hiện hành. Đọc mục 0 của sổ khi tiếp quản.
+
 ## MS189 · So sánh hai kỳ sáu tháng · 31/12/2026
 
 Trong [Đơn bán theo tháng](docs/V2-M06-FORECAST.md#so-sánh-hai-kỳ-sáu-tháng), kiểm ngày đầu và cuối hai kỳ. Khi chọn tháng đang chạy, báo cáo lùi mốc cuối về tháng vừa kết thúc. Chỉ so khi đủ chứng từ 12 tháng. Giữ quyền tài chính và cấu trúc phản hồi cũ khi tắt cờ. Đọc mục 0 của sổ trước khi tiếp quản.

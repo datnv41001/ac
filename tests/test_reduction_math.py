@@ -190,14 +190,28 @@ def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
     assert result["previous"]["count"] == 3 and result["recent"]["count"] == 5
     assert result["previous"]["average_vnd"] == result["recent"]["average_vnd"] == 100
     assert result["count_delta"] == 2 and result["average_delta_vnd"] == -1
+    impact = result["impact"]
+    assert impact["volume_effect_vnd"] == 201 and impact["average_effect_vnd"] == -3
+    assert impact["sales_delta_vnd"] == impact["net_delta_vnd"] == 198 and impact["adjustments_delta_vnd"] == 0
+    # Equal sales can hide opposing effects. A negative half tie rounds away from zero.
+    half = [prior[0], prior[2], dict(recent[0], amount_vnd=201)]
+    flat = compare(half + refunds)["impact"]
+    assert flat["sales_delta_vnd"] == 0 and flat["volume_effect_vnd"] == -101 and flat["average_effect_vnd"] == 101
+    many = [row(f"x{i}", "2026-08", 1) for i in range(1002)]
+    large = compare([dict(prior[0], amount_vnd=9_000_000_000_000)] + many + refunds)["impact"]
+    assert large["volume_effect_vnd"] == "9009000000000000"
+    assert large["average_effect_vnd"] == "-9017999999998998"
     assert [p["month"] for p in result["previous"]["months"]] == history_months("2026-07")
     assert [p["month"] for p in result["recent"]["months"]] == history_months(MONTH)
     assert compare([row("old", "2026-01", 500)] + closed + [row("open", "2027-02", 900)], "2027-02") == result
     gap = compare(closed[:-1])
+    assert gap["impact"] is None
     assert gap["recent"]["covered_months"] == 5 and gap["count_delta"] is gap["average_delta_vnd"] is None
     zero = compare(prior + refunds[:5] + [row("only", "2026-08", -5, "a0")] + refunds[5:])
     assert zero["recent"]["count"] == 0 and zero["count_delta"] == -3
     assert zero["recent"]["average_vnd"] is zero["average_delta_vnd"] is None
+    assert zero["impact"]["sales_delta_vnd"] == -301 and zero["impact"]["net_delta_vnd"] == -306
+    assert zero["impact"]["volume_effect_vnd"] is zero["impact"]["average_effect_vnd"] is None
     assert compare([], "2000-11") is None and compare([], "2000-12")["previous"]["covered_months"] == 0
     assert compare([], "2000-12", "2000-12") is None
     for extra in (dict(recent[0], receipt_id="a0", rfq_id="another"), dict(recent[0], receipt_id="x", rfq_id="a0")):

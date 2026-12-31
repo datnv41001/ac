@@ -116,6 +116,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).to_contain_text("3/6")
                 expect(pair).to_contain_text("Cần đủ chứng từ")
                 expect(pair.locator("bdi")).to_have_count(0)
+                expect(pair.locator(".period-totals")).to_have_count(0)
                 points = trend.locator("[data-month]")
                 expect(points).to_have_count(6)
                 expect(points.first).to_contain_text("Tạm tính")
@@ -253,7 +254,11 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(rows.locator("svg")).to_have_count(0)
                 select(running.strftime("%Y-%m"))
                 title.press("Enter")
-                expect(pair.locator("bdi")).to_have_text(["-1", "-1.800.000"])
+                expect(pair.locator(".order-metrics bdi")).to_have_text(["-1", "-1.800.000"])
+                effects = pair.locator(".sales-effect")
+                totals = pair.locator(".period-totals bdi")
+                expect(effects).to_have_text(["Tác động -2.150.000 đ", "Tác động -1.800.000 đ"])
+                expect(totals).to_have_text(["-3.950.000 đ", "+510.000 đ", "-3.440.000 đ"])
                 expect(pair).to_contain_text("2 → 1")
                 expect(pair).to_contain_text("2.150.000 → 350.000")
                 expect(pair).to_contain_text("/".join(exact.split("-")[::-1]))
@@ -261,7 +266,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).not_to_contain_text(running.strftime("%m/%Y"))
                 labels = pair.text_content()
                 title.blur()
-                for width, theme in ((320, "dark"), (1440, "light")):
+                for width, theme in ((320, "dark"), (390, "light"), (820, "dark"), (1440, "light")):
                     page.set_viewport_size({"width": width, "height": 900})
                     page.emulate_media(color_scheme=theme)
                     expect(page.locator("html")).to_have_attribute("data-theme", theme)
@@ -273,18 +278,34 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 title.press("Space")
                 expect(pair).to_have_text(labels)
 
-                def wrong_delta(route):
-                    response = route.fetch()
-                    body = response.json()
-                    body["order_trend"]["comparison"]["average_delta_vnd"] += 1
-                    route.fulfill(response=response, json=body)
+                # Even compensating changes must not pass by merely preserving the displayed totals.
+                for fault in ("average", "effects", "adjustments", "net", "missing"):
+                    def wrong_delta(route):
+                        response = route.fetch()
+                        body = response.json()
+                        data = body["order_trend"]["comparison"]
+                        impact = data["impact"]
+                        if fault == "average":
+                            data["average_delta_vnd"] += 1
+                        elif fault == "effects":
+                            impact["volume_effect_vnd"] += 1
+                            impact["average_effect_vnd"] -= 1
+                        elif fault == "adjustments":
+                            impact["adjustments_delta_vnd"] += 1
+                            impact["net_delta_vnd"] += 1
+                        elif fault == "net":
+                            for i, sign in enumerate((1, -1)):
+                                impact["net_by_month_vnd"][data["recent"]["months"][i]["month"]] += sign
+                        else:
+                            del data["impact"]
+                        route.fulfill(response=response, json=body)
 
-                toggle.press("Enter")
-                expect(section).to_have_attribute("data-state", "idle")
-                page.route("**" + history + last.strftime("%Y-%m"), wrong_delta, times=1)
-                toggle.press("Enter")
-                expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
-                expect(pair).to_have_count(0)
+                    toggle.press("Enter")
+                    expect(section).to_have_attribute("data-state", "idle")
+                    page.route("**" + history + last.strftime("%Y-%m"), wrong_delta, times=1)
+                    toggle.press("Enter")
+                    expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
+                    expect(pair).to_have_count(0)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({
                     "browser": browser.version, "synthetic": True, "database": "SQLite",

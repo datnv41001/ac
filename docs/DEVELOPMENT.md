@@ -59,6 +59,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 30. MS189 kiểm mốc thời gian và số liệu bằng `tests/test_reduction_math.py::test_consecutive_six_month_windows_use_closed_months_and_exact_averages`. Chạy hai ca quyền và bút toán của MS188 trên SQLite và PostgreSQL, hai ca trình duyệt lịch sử và sai lệch, cùng kiểm giao diện và catalog. [Quy tắc so hai kỳ](V2-M06-FORECAST.md#so-sánh-hai-kỳ-sáu-tháng).
 
+31. MS190 kiểm ba ca trong `tests/test_reduction_math.py` về xu hướng, hai kỳ liên tiếp và bình quân trước làm tròn. Kiểm quyền và số liệu 12 tháng trên hai DB bằng hai ca MS189 ở `tests/test_forecast_history.py`. Kiểm catalog, quy chuẩn giao diện, `tests/browser_variance.py` và `tests/browser_trace.py` do dùng chung phép tính. [Cách đối chiếu](V2-M06-FORECAST.md#tác-động-lên-doanh-thu-hai-kỳ).
+
 ## CI
 
 | Sự kiện | Phạm vi |

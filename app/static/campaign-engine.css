@@ -561,6 +561,15 @@
   border-radius: var(--amc-radius-inner); background: var(--paper); font-variant-numeric: tabular-nums;
 }
 .trend-comparison > strong { display: block; margin-bottom: var(--amc-space-1); }
+.trend-comparison .sales-effect { color: var(--ink); font-weight: 600; }
+.period-totals {
+  margin-top: var(--amc-space-2); padding-top: var(--amc-space-2); border-top: 1px solid var(--border);
+  display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,12rem),1fr)); gap: var(--amc-space-2);
+}
+.period-totals .adjustment-row:last-child { font-weight: 600; color: var(--ink); }
+@container history (min-width: 42rem) {
+  .period-totals .adjustment-row { flex-direction: column; }
+}
 .order-trend summary small { font-weight: 400; }
 .trend-list { font-variant-numeric: tabular-nums; font-size: .875rem; }
 .trend-list > div {

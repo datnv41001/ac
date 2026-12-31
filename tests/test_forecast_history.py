@@ -70,6 +70,7 @@ def test_forecast_history_is_financial_and_campaign_scoped(api, agency, monkeypa
     pair = periods["order_trend"]["comparison"]
     assert pair["count_delta"] is pair["average_delta_vnd"] is None
     assert pair["previous"]["covered_months"] == pair["recent"]["covered_months"] == 0
+    assert pair["impact"] is None
     for query in ({"month": month}, params, comparison):
         assert api.get(root + PATH, params=query).status_code == 401
         for actor in (operator, sales, business, editor, stranger, customer):
@@ -215,3 +216,9 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
     assert pair["previous"]["count"] == 2 and pair["previous"]["average_vnd"] == 425_000
     assert pair["recent"]["count"] == 1 and pair["recent"]["average_vnd"] == 300_000
     assert pair["count_delta"] == -1 and pair["average_delta_vnd"] == -125_000
+    # Sales, corrections, cancellation and refunds are independently observable in the real journal.
+    keys = [p["month"] for period in ("recent", "previous") for p in pair[period]["months"]]
+    amounts = [-1_000] * 5 + [299_000, -1_000, -1_000, 500_000, -450_000, 0, 450_000]
+    assert pair["impact"] == dict(volume_effect_vnd=-425_000, average_effect_vnd=-125_000,
+                                  sales_delta_vnd=-550_000, adjustments_delta_vnd=346_000, net_delta_vnd=-204_000,
+                                  net_by_month_vnd=dict(zip(keys, amounts, strict=True)))

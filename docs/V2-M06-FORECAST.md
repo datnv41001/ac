@@ -299,4 +299,31 @@ Thêm `compare_periods=true` vào API lịch sử để nhận `order_trend.comp
 
 Tham khảo [so sánh với kỳ liền trước của Google Analytics](https://support.google.com/analytics/answer/13412290?hl=en). AMC dùng tháng lịch đã kết thúc. Lùi đồng bộ API và giao diện về MS188 khi cần, không đổi schema.
 
+## Tác động lên doanh thu hai kỳ
+
+Từ MS190, ngay dưới số đơn và bình quân trong **So sánh hai kỳ 6 tháng**, mỗi dòng **Tác động** cho biết phần thay đổi tiền bán gốc quy cho chỉ số đó. Dòng cuối đối chiếu với doanh thu ròng. Các số đều tính theo kỳ gần nhất trừ kỳ trước. Cách phân bổ này không xác định nguyên nhân kinh doanh.
+
+| Dữ liệu mô phỏng | 01–06/2027 | 07–12/2027 | Thay đổi |
+|---|---:|---:|---:|
+| Số đơn bán | 2 | 1 | −1 |
+| Bình quân mỗi đơn | 2.150.000 đ | 350.000 đ | −1.800.000 đ |
+| Tiền bán | 4.300.000 đ | 350.000 đ | −3.950.000 đ |
+| Điều chỉnh | −570.000 đ | −60.000 đ | +510.000 đ |
+| Doanh thu ròng | 3.730.000 đ | 290.000 đ | −3.440.000 đ |
+
+Bớt một đơn ở mức bình quân cũ làm giảm 2.150.000 đ. Bình quân giảm 1.800.000 đ trên một đơn ở kỳ mới. Hai khoản cộng lại bằng mức giảm tiền bán 3.950.000 đ. Các khoản giảm sau bán nhỏ hơn kỳ trước 510.000 đ nên doanh thu ròng giảm 3.440.000 đ.
+
+Với `compare_periods=true`, `order_trend.comparison` bổ sung `impact`. Không thêm truy vấn, không cấp thêm quyền. `impact` là `null` nếu có tháng thiếu chứng từ. Giữ quy tắc MS189 khi chưa đủ tháng lịch. Có đủ chứng từ nhưng một kỳ không có đơn thì vẫn đối chiếu ba tổng, để trống hai tác động.
+
+| Trường trong `impact` | Quy tắc |
+|---|---|
+| `volume_effect_vnd` | Chênh lệch số đơn nhân với bình quân chính xác của kỳ trước. Làm tròn một lần đến đồng, nửa đồng ra xa 0 |
+| `average_effect_vnd` | Chênh lệch tiền bán trừ tác động số đơn đã làm tròn, bao gồm phần dư. Tương ứng thay đổi bình quân nhân số đơn kỳ gần nhất |
+| `sales_delta_vnd` | Chênh lệch tổng bán gốc của hai kỳ |
+| `adjustments_delta_vnd` | Chênh lệch điều chỉnh có dấu do hoàn, hủy, sửa giá. Tính bằng thay đổi ròng trừ thay đổi tiền bán |
+| `net_delta_vnd` | Chênh lệch tổng doanh thu ròng |
+| `net_by_month_vnd` | Ánh xạ đúng 12 tháng đã kết thúc sang số ròng từng tháng, không chứa mã đơn hay mã chứng từ |
+
+Các số tiền trong `impact` vượt giới hạn số nguyên an toàn của JavaScript được gửi dưới dạng chuỗi thập phân. Trình duyệt tính lại bằng BigInt, đối chiếu những tháng trùng với lịch sử và kiểm riêng từng tác động, kể cả khi chúng bù nhau. Các trường số tháng sẵn có ở lịch sử và xu hướng vẫn yêu cầu số nguyên an toàn. Khi cần lùi, đồng bộ API và giao diện về MS189, không đổi schema.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.
