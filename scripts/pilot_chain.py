@@ -7,6 +7,7 @@ import sys
 from app.text_hygiene import comparable
 from .pilot_budget import _at, _digest, _identifier, _identity, _positive, _same_version, assess_budget, attach_demo_order
 from .pilot_evidence import COSTS, _invalid_constant, _unique
+from .pilot_qa import assess_form, attach_demo_forms, demo_sources
 
 SCOPE = ("tenant_id", "campaign_id", "case_id", "source_revision", "rfq_id", "rfq_revision", "rfq_receipt", "recipient")
 GUIDE = ("run_id", "document_id", "revision", "content_digest", "order_digest", "qa_receipt")
@@ -113,7 +114,7 @@ def _check_sources(sources, scope, editions, plan):
     try:
         sales = sales_reference(sources["sales"])
         at = _at(sources["sales"]["value"]["last_event_at"])
-        boundary = editions[0].get("estimate", editions[0]["handoff"]) if editions else plan
+        boundary = (editions[0].get("estimate") or editions[0]["handoff"]) if editions else plan
         if (not _same_version(sales, {key: scope[key] for key in sales})
                 or at > _at(boundary["at"])):
             errors.add("sources.sales")
@@ -132,19 +133,30 @@ def _check_sources(sources, scope, editions, plan):
     return errors
 
 
-def assess_chain(record, *, require_sources=False, require_order=False, check_plan=False):
-    """Bind a single case's ordered return cycles to one final use. Never export identifiers."""
+def assess_chain(record, *, require_sources=False, require_order=False, check_plan=False, require_qa=False, check_handoff=False):
+    """Return an explicit negative verdict even when input validation stops early."""
+    result = _assess_chain(record, require_sources, require_order, check_plan, require_qa, check_handoff)
+    if result["errors"] and (require_qa or check_handoff):
+        result.update(qa_passed=False, handoff_ready=False if check_handoff else None)
+    return result
+
+
+def _assess_chain(record, require_sources, require_order, check_plan, require_qa, check_handoff):
     if not isinstance(record, dict) or record.get("synthetic") is not True or record.get("workflow") != "WF-06":
         return _invalid({"workflow"})
     scope, editions = record.get("scope"), record.get("editions")
     if (not isinstance(scope, dict) or set(scope) != set(SCOPE) or not _positive(scope["rfq_revision"])
             or not all(_identifier(scope[k]) for k in SCOPE if k != "rfq_revision")):
         return _invalid({"scope"})
-    if check_plan != ("plan" in record):
+    if (check_plan and check_handoff) or check_plan != ("plan" in record):
         return _invalid({"plan"})
     if not isinstance(editions, list) or (not check_plan and not editions):
         return _invalid({"editions"})
 
+    # Partial presence must not silently downgrade a QA chain to the legacy receipt format.
+    strict = require_qa or check_handoff or any(isinstance(e, dict) and "qa_form" in e for e in editions)
+    if strict and not editions:
+        return _invalid({"qa_form"})
     errors = set()
     manual = record.get("manual_minutes")
     if not _positive(manual):
@@ -198,7 +210,15 @@ def assess_chain(record, *, require_sources=False, require_order=False, check_pl
             reviewers.add(_identity(reviewer))
             if creators & reviewers or _identity(recipient) in creators | reviewers:
                 errors.add(prefix + "independence")
-        handoff = receipt("handoff", edition.get("handoff"), qa.get("id"))
+        handoff_parent = qa.get("id")
+        if strict:
+            form = receipt("qa_form", edition.get("qa_form"), handoff_parent)
+            handoff_parent = form.get("id")
+        if check_handoff and index == len(editions):
+            if set(edition) != {"guide", "estimate", "qa", "qa_form"}:
+                errors.add(prefix + "before_sales")
+            continue
+        handoff = receipt("handoff", edition.get("handoff"), handoff_parent)
         if handoff.get("recipient") != recipient:
             errors.add(prefix + "handoff.recipient")
         sales = receipt("sales", edition.get("sales"), handoff.get("id"))
@@ -210,7 +230,7 @@ def assess_chain(record, *, require_sources=False, require_order=False, check_pl
                 errors.add(prefix + "returned")
             prior_return = parent = sales.get("id")
         else:
-            if check_plan or sales.get("decision") != "accepted" or index != len(editions):
+            if check_plan or check_handoff or sales.get("decision") != "accepted" or index != len(editions):
                 errors.add(prefix + "sales.decision")
             use = receipt("use", edition.get("use"), sales.get("id"))
             if (use.get("actor") != recipient or use.get("confirmed") is not True
@@ -239,20 +259,37 @@ def assess_chain(record, *, require_sources=False, require_order=False, check_pl
         results.append(dict(revision=guide["revision"], state="returned" if returned else "used",
                             **totals, total_cost_vnd=sum(totals[k] for k in COSTS)))
     budget = None
-    if not errors and (require_order or check_plan or "order" in record or any("estimate" in e for e in editions)):
+    if not errors and (strict or require_order or check_plan or "order" in record or any("estimate" in e for e in editions)):
         try:
             budget = assess_budget(record, results, seen, creators | reviewers | {_identity(recipient)})
         except ValueError as exc:
             return _invalid({str(exc)})
         if check_plan and _identity(record["plan"]["actor"]) in reviewers:
             return _invalid({"plan.actor"})
-    if not errors and (require_sources or "sources" in record):
+    if not errors and (strict or require_sources or "sources" in record):
         errors.update(_check_sources(record.get("sources"), scope, editions, record.get("plan")))
     if errors:
         return _invalid(errors)
+    reviews = []
+    if strict:
+        views = record["sources"]["guides"]
+        deadline = _at(record["order"]["terms"]["expires_at"])
+        participants = creators | reviewers | {_identity(recipient)}
+        for i, (edition, view) in enumerate(zip(editions, views, strict=True)):
+            try:
+                reviews.append(assess_form(edition, view, views[i - 1] if i else None, deadline, participants, seen))
+            except ValueError as exc:
+                return _invalid({f"editions.{i + 1}.qa_form.{exc}"})
     totals = {k: sum(row[k] for row in results) for k in (*MEASURES, "total_cost_vnd")}
-    result = dict(complete=not check_plan, sources_checked="sources" in record, errors=[], editions=results,
-                  manual_minutes=manual, saved_minutes=None if check_plan else manual - totals["work_minutes"], **totals)
+    complete = not (check_plan or check_handoff)
+    result = dict(complete=complete, sources_checked="sources" in record, errors=[], editions=results,
+                  manual_minutes=manual, saved_minutes=manual - totals["work_minutes"] if complete else None, **totals)
+    if strict:
+        passed = not any(r["issues"] for r in reviews)
+        if not passed:
+            result["saved_minutes"] = None
+        result.update(qa_reviews=reviews, qa_passed=passed,
+                      handoff_ready=(passed and not budget["issues"]) if check_handoff else None)
     if budget is not None:
         result["budget"] = budget
         result["guides_checked"] = len(editions) if result["sources_checked"] else 0
@@ -298,14 +335,21 @@ def main():
     parser.add_argument("--example", action="store_true", help="Print a synthetic return and resubmission case.")
     parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
     parser.add_argument("--require-order", action="store_true", help="Require an approved simulated work order.")
-    parser.add_argument("--check-plan", action="store_true", help="Check the next estimate before starting a version.")
+    parser.add_argument("--require-qa", action="store_true", help="Audit the ten-item form on every version with its source snapshots.")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--check-handoff", action="store_true", help="Check a QA candidate before Sales events exist.")
+    mode.add_argument("--check-plan", action="store_true", help="Check the next estimate before starting a version.")
     parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
     args = parser.parse_args()
     if args.example:
-        if args.require_sources:
-            parser.error("Examples contain no independent source snapshots.")
         example = demo_record(rework=True)
-        if args.require_order or args.check_plan:
+        if args.require_qa or args.check_handoff:
+            demo_sources(example, guide_reference)
+            attach_demo_order(example, pending=args.check_plan)
+            attach_demo_forms(example, before_sales=args.check_handoff)
+        elif args.require_sources:
+            parser.error("Use --check-handoff or --require-qa for an example with simulated sources.")
+        elif args.require_order or args.check_plan:
             attach_demo_order(example, pending=args.check_plan)
         print(json.dumps(example, indent=2))
         return 0
@@ -317,13 +361,14 @@ def main():
         print("Cần một phiếu JSON hợp lệ, không trùng trường.", file=sys.stderr)
         return 2
     result = assess_chain(record, require_sources=args.require_sources,
-                          require_order=args.require_order, check_plan=args.check_plan)
+                          require_order=args.require_order, check_plan=args.check_plan,
+                          require_qa=args.require_qa, check_handoff=args.check_handoff)
     if args.html:
         from .pilot_report import render_report
         print(render_report(result))
     else:
         print(json.dumps(result, indent=2))
-    return 1 if result["errors"] or result.get("budget", {}).get("issues") else 0
+    return 1 if result["errors"] or result.get("budget", {}).get("issues") or result.get("qa_passed") is False else 0
 
 
 if __name__ == "__main__":

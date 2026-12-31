@@ -680,6 +680,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS196 · WF-06 | Tách kiểm QA trước bàn giao khỏi xác nhận dùng. | Kiểm mọi bản kể cả bản trả sửa. Tách điểm QA và người đọc. Lỗi chặn giữ bản dù điểm cao. | Chờ pilot có quyền. | Điều phối |
 | 31/12/2026 | MS195 · WF-06 | Kiểm dự toán trước khi làm và thực ghi sau mỗi bản. | Giữ số dư âm khi vượt, dừng khi hết. Thiếu lệnh thì không đánh giá trần. | Chờ pilot có quyền. | Điều phối |
 | 31/12/2026 | MS194 · WF-06 | Đo công theo bản Guide. | Tách tiếp nhận và dùng, kiểm đúng người, đúng bản, tính cả công sửa. | Chờ pilot có quyền. | Điều phối |
 | 31/12/2026 | MS193 · Xếp đơn | Tìm đơn chi phối cặp tháng. | Lấy ba đơn theo độ lớn chênh lệch, cộng phần còn lại và tách tăng giảm. Giữ quyền tài chính và kiểm hai phê duyệt. | Chưa đối chiếu ngoài. | Điều phối |
@@ -956,6 +957,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS196 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại e3e46a2c | Giữ 8 quan sát, lịch sử sửa và thời gian, đối chiếu nguồn. Không nhập mã ngoài. | Kiểm trước bàn giao và đối soát lại. Lùi e3e46a2c. |
 | 31/12/2026 | MS195 · WF-06 | [Mẫu 06](evaluation/mi-sprint01/cost/cost.mjs) tại 2ee0f97c và PILOT-WF06 mục 00, 01, 06 | Áp dụng trần công 90 phút trong mẫu lab. Tách hết dư và vượt trần, cần căn cứ cho cả dòng 0 đ. Không nhập mã ngoài. | Kiểm lệnh, dự toán, tiền và công cộng dồn. Lùi 2ee0f97c. |
 | 31/12/2026 | MS194 · WF-06 | [Python datetime](https://docs.python.org/3.12/library/datetime.html#datetime.datetime.fromisoformat) và MS193 | Đối chiếu thời điểm có múi giờ, tách thời gian chờ và công thực. Không nhập mã. | Kiểm sai bản, tuần tự và chéo người nhận. Lùi ad4dbedd. |
 | 31/12/2026 | MS193 · Xếp đơn | [Python heapq](https://docs.python.org/3/library/heapq.html#heapq.nsmallest) và MS192 | Dùng nsmallest sẵn có cho ba giá trị lớn nhất theo trị tuyệt đối, hòa theo mã đơn. Không nhập mã. | Kiểm đồng hạng, bù trừ, sổ đổi và quyền. Lùi c09b9283. |
@@ -2766,3 +2768,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS194 · AD-32 · WF-06** · datnv41001/ac ad4dbedddcc91b29bcbc5a4d36b50c3d88c92126. §9, §38. Guide, Sales, chi phí. Điều phối ghi. Chủ dự án chọn kiểm liên quan. So phiên bản, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi ad4dbedd. evidence/AD-32/MS194.
 
 **MS194** · 3237ae59da tích hợp. Xem A–D.
+
+## Phiếu MS195
+
+**MS195 · AD-32 · WF-06** · datnv41001/ac 2ee0f97c47b5315fc59dd95b41aa93525fec23b8. §9, §38. Lệnh thử, trần công, tiền, dừng khi hết. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm trước và sau, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi 2ee0f97c. evidence/AD-32/MS195.
+
+**MS195** · f60d7daef8 tích hợp. Xem A–D.

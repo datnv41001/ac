@@ -99,10 +99,10 @@ def assess_budget(record, rows, seen, participants):
     issues, balances = [], []
     pending = None
     # Check each estimate against the balance *before* that edition. Never bill estimates.
-    for index in range(len(rows) + int("plan" in record)):
+    for index in range(len(record["editions"]) + int("plan" in record)):
         future = index == len(rows)
-        edition = None if future else record["editions"][index]
-        plan = record["plan"] if future else edition.get("estimate")
+        edition = None if index == len(record["editions"]) else record["editions"][index]
+        plan = record["plan"] if edition is None else edition.get("estimate")
         key = "plan" if future else f"editions.{index + 1}"
         if (not isinstance(plan, dict)
                 or set(plan) != {"id", "terms", "revision", "actor", "at", "parent", "work_minutes", "total_cost_vnd"}
@@ -121,14 +121,16 @@ def assess_budget(record, rows, seen, participants):
             issues.append(key + ".estimated_work")
         if plan["total_cost_vnd"] > vnd:
             issues.append(key + ".estimated_cost")
+        if edition is not None:
+            guide = edition["guide"]
+            if (any(guide[k] != terms[k] for k in ORIGIN) or plan["revision"] != guide["revision"]
+                    or plan["actor"] != edition["qa"]["creator"] or "parent" not in edition["qa"]
+                    or when > _at(edition["qa"]["at"])):
+                raise ValueError(key + ".binding")
         if future:
+            # A QA candidate has a version and estimate but no Sales decision or actual charges.
             pending = {k: plan[k] for k in ("revision", "work_minutes", "total_cost_vnd")}
             break
-        guide = edition["guide"]
-        if (any(guide[k] != terms[k] for k in ORIGIN) or plan["revision"] != guide["revision"]
-                or plan["actor"] != edition["qa"]["creator"] or "parent" not in edition["qa"]
-                or when > _at(edition["qa"]["at"])):
-            raise ValueError(key + ".binding")
         for line in edition["costs"]:
             unique(line.get("evidence_id"), key + ".evidence")
         previous_time = _at(edition["costs"][-1]["at"])

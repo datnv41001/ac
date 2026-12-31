@@ -395,3 +395,190 @@ def test_budget_cli_distinguishes_overrun_and_invalid_evidence(monkeypatch, caps
         assert expected in output and "demo-" not in output and "approval-" not in output
         if "order" not in record:
             assert "20.000" not in output
+
+
+def _qa_record(before_sales=True):
+    from scripts.pilot_budget import attach_demo_order
+    from scripts.pilot_chain import guide_reference
+    from scripts.pilot_qa import attach_demo_forms, demo_sources
+
+    record = demo_sources(demo_record(rework=True), guide_reference)
+    return attach_demo_forms(attach_demo_order(record), before_sales=before_sales)
+
+
+def test_candidate_checked_before_sales_is_neither_used_nor_billed():
+    record = _qa_record()
+    result = assess_chain(record, check_handoff=True)
+    assert result["handoff_ready"] and result["qa_passed"] and result["guides_checked"] == 2
+    assert not result["complete"] and result["saved_minutes"] is None
+    assert result["total_cost_vnd"] == 8500 and result["budget"]["pending"]["total_cost_vnd"] == 20000
+    assert [r["changes"] for r in result["qa_reviews"]] == [0, 1]
+    assert result["qa_reviews"][1]["reader_scores"] == [None] * 8
+    assert assess_chain(record)["errors"]
+    record["editions"][-1]["estimate"]["work_minutes"] = 23
+    result = assess_chain(record, check_handoff=True)
+    assert result["qa_passed"] and not result["handoff_ready"] and result["budget"]["issues"] == ["plan.estimated_work"]
+
+
+@pytest.mark.parametrize("fault", [
+    "qa_form", "previous", "sales", "use", "handoff", "costs", "order", "sources", "source_edit", "stale",
+    "reviewer", "receipt", "replay", "obligation_replay", "bad_parent", "deadline", "after_qa", "too_early",
+    "mismatched_order", "wrong_field", "no_change", "prior_digest", "saves", "minutes", "locale", "rubric",
+])
+def test_handoff_fails_closed_for_every_edition(fault):
+    record = _qa_record()
+    first, last = record["editions"]
+    form = last["qa_form"]
+    if fault in ("order", "sources"):
+        del record[fault]
+    elif fault == "qa_form":
+        del last["qa_form"]
+    elif fault == "previous":
+        del first["qa_form"]
+    elif fault in ("sales", "use", "handoff", "costs"):
+        last[fault] = None
+    elif fault == "source_edit":
+        record["sources"]["guides"][-1]["guide"]["title"] = "private-modified"
+    elif fault == "stale":
+        last["qa_form"] = deepcopy(first["qa_form"])
+    elif fault == "reviewer":
+        form["reviewer"] = last["qa"]["creator"]
+    elif fault == "receipt":
+        form["version"]["revision"] = 2.0
+    elif fault == "replay":
+        form["criteria"]["cta"]["evidence_id"] = first["qa_form"]["criteria"]["cta"]["evidence_id"]
+    elif fault == "obligation_replay":
+        form["checks"]["obligations"] = first["qa_form"]["checks"]["obligations"]
+    elif fault == "bad_parent":
+        first["handoff"]["parent"] = first["qa"]["id"]
+    elif fault == "deadline":
+        form["at"] = record["order"]["terms"]["expires_at"]
+    elif fault == "after_qa":
+        first["qa_form"]["at"] = "2026-12-01T02:02:01Z"
+    elif fault == "too_early":
+        form["at"] = "2026-12-01T02:59:59Z"
+    elif fault == "mismatched_order":
+        form["version"]["order_digest"] = "e" * 64
+    elif fault == "wrong_field":
+        form["edits"]["changes"][0]["field"] = "cta"
+    elif fault == "no_change":
+        form["edits"]["changes"].clear()
+    elif fault == "prior_digest":
+        form["edits"]["from_digest"] = "b" * 64
+    elif fault == "saves":
+        form["edits"]["saves"] = True
+    elif fault == "minutes":
+        form["minutes"]["qa"] = -1
+    else:
+        form[fault] = "private-invalid"
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and result["saved_minutes"] is None
+    assert "private-" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("criterion", ["context", "sequence", "accuracy", "qualifiers", "audience", "cta", "display", "traceability"])
+@pytest.mark.parametrize("value", [None, 0, True, 1.0, 3, -1])
+def test_no_missing_or_invalid_qa_score_is_compensated(criterion, value):
+    record = _qa_record()
+    record["editions"][0]["qa_form"]["criteria"][criterion]["qa"] = value
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and not result["qa_passed"]
+
+
+def _fault(code, form):
+    return dict(code=code, field="steps", source="P1", excerpt="private-quote", expected="private-a",
+                observed="private-b", verifier=form["reviewer"])
+
+
+@pytest.mark.parametrize("fault", ["fact", "steps", "qualifier", "cta", "source", "disclosure", "unsafe"])
+def test_critical_findings_override_perfect_scores_and_do_not_disclose_text(fault):
+    from scripts.pilot_report import render_report
+
+    record = _qa_record()
+    form = record["editions"][0]["qa_form"]
+    form["findings"].append(_fault(fault, form))
+    result = assess_chain(record, check_handoff=True)
+    html = render_report(result)
+    assert not result["handoff_ready"] and result["qa_reviews"][0]["issues"] == ["critical"]
+    assert "Tạm giữ · Bản 1" in html and result["qa_reviews"][0]["hard_failures"] == [fault]
+    if fault == "qualifier":
+        assert "Sai điều kiện áp dụng" in html
+    assert "private-" not in html + json.dumps(result) and "demo-" not in html
+
+
+@pytest.mark.parametrize("fault", ["source", "cta", "obligations", "hold", "revise", "rejected"])
+def test_explicit_signoff_and_all_obligations_required(fault):
+    record = _qa_record()
+    form = record["editions"][1]["qa_form"]
+    if fault in ("source", "cta"):
+        form["checks"][fault] = 1
+    elif fault == "obligations":
+        form["checks"]["obligations"].clear()
+    else:
+        form["decision"] = fault
+    assert not assess_chain(record, check_handoff=True)["handoff_ready"]
+
+
+@pytest.mark.parametrize("fault", ["earlier", "late", "actor", "zero", "duration", "estimate", "valid"])
+def test_reader_is_separate_from_qa_and_must_follow_studio_approval(fault):
+    record = _qa_record()
+    edition = record["editions"][1]
+    form = edition["qa_form"]
+    form["at"] = "2026-12-01T10:30:00+07:00"
+    form["criteria"]["context"].update(qa=1, reader=0)
+    reader = form["reader"] = dict(actor="private-reader", observer="private-observer", start="2026-12-01T03:00:00Z",
+                                   end="2026-12-01T03:10:00Z", read_minutes=3, task_minutes=4, wait_minutes=1,
+                                   completed=False, reason="private-reason")
+    if fault == "earlier":
+        reader["start"] = "2026-12-01T02:59:59Z"
+    elif fault == "late":
+        reader["end"] = "2026-12-01T03:30:01Z"
+    elif fault == "actor":
+        reader["observer"] = "DEMO-QA"
+    elif fault == "zero":
+        reader.update(read_minutes=0, task_minutes=0, completed=True)
+    elif fault == "duration":
+        reader["read_minutes"] = 6
+    elif fault == "estimate":
+        edition["estimate"]["work_minutes"] = 10
+    result = assess_chain(record, check_handoff=True)
+    assert result["handoff_ready"] == (fault == "valid")
+    assert "private-" not in json.dumps(result)
+    if fault == "valid":
+        assert result["qa_reviews"][-1]["reader_scores"][0] == 0
+        assert result["qa_reviews"][-1]["scores"][0] == 1
+
+
+def test_qa_post_use_review_cannot_erase_rejected_evidence_or_claim_savings():
+    from scripts.pilot_report import render_report
+
+    record = _qa_record(False)
+    result = assess_chain(record, require_qa=True)
+    assert result["qa_passed"] and result["complete"] and result["saved_minutes"] == 8
+    record["editions"][0]["qa_form"]["decision"] = "hold"
+    result = assess_chain(record)
+    assert not result["qa_passed"] and result["saved_minutes"] is None and result["total_cost_vnd"] == 28500
+    assert "Hậu kiểm QA không đạt" in render_report(result)
+    del record["editions"][0]["qa_form"]
+    assert assess_chain(record)["errors"]
+    assert assess_chain(_ordered(), require_qa=True)["errors"]
+
+
+def test_cli_qa_modes_and_legacy_sources(monkeypatch, capsys):
+    from io import StringIO
+    from scripts.pilot_chain import main
+
+    for flags in (["--check-handoff"], ["--require-qa"], ["--check-plan", "--require-qa"]):
+        monkeypatch.setattr("sys.argv", ["pilot_chain", "--example", *flags])
+        assert main() == 0
+        data = capsys.readouterr().out
+        monkeypatch.setattr("sys.argv", ["pilot_chain", *flags, "--html"])
+        monkeypatch.setattr("sys.stdin", StringIO(data))
+        assert main() == 0 and "QA bản 1" in capsys.readouterr().out
+        bad = json.loads(data)
+        bad["editions"][0]["qa_form"]["decision"] = "hold"
+        monkeypatch.setattr("sys.stdin", StringIO(json.dumps(bad)))
+        assert main() == 1 and "Tạm giữ" in capsys.readouterr().out
+    monkeypatch.setattr("sys.argv", ["pilot_chain", "--html"])
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(_from_sources())))
+    assert main() == 0 and "Đã đối chiếu bản ghi Guide" in capsys.readouterr().out

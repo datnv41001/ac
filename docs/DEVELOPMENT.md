@@ -71,6 +71,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 36. MS195 kiểm lệnh, dự toán và số dư [WF-06](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm cả dự toán đầu tiên, lần sửa bị chặn và báo cáo HTML.
 
+37. MS196 kiểm [QA từng bản WF-06](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. So các trạng thái đủ điều kiện, giữ lại và đã dùng. Kiểm bàn phím và bố cục thu gọn trên màn hình nhỏ.
+
 ## CI
 
 | Sự kiện | Phạm vi |

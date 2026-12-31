@@ -43,6 +43,59 @@ def budget_summary(budget, metric, money):
             f'<dl class="summary">{first}{balance}</dl>')
 
 
+def qa_summary(result):
+    """Show only verified numeric fields and fixed labels, never evidence or aliases."""
+    reviews = result.get("qa_reviews")
+    if not reviews:
+        return ""
+    names = ("Hoàn cảnh và mục đích", "Trình tự và định dạng", "Tính đúng với nguồn P1", "Điều kiện áp dụng",
+             "Đúng đối tượng", "Hành động tiếp theo", "Hiển thị trên thiết bị", "Truy nguồn")
+    reasons = {
+        "critical": "Lỗi nghiêm trọng", "decision": "QA chưa duyệt", "criteria": "Tiêu chí chưa đạt",
+        "obligations": "Thiếu yêu cầu bắt buộc", "source": "Chưa xác minh nguồn",
+        "cta": "Hành động chưa đúng", "timing": "Cần kiểm tra thời gian",
+    }
+
+    failures = {
+        "fact": "Sai dữ kiện", "steps": "Sai bước", "qualifier": "Sai điều kiện áp dụng",
+        "cta": "Hành động vượt quyền", "source": "Nguồn chưa được phép",
+        "disclosure": "Lộ dữ liệu", "unsafe": "Thao tác không an toàn",
+    }
+
+    def score(value):
+        return "Chưa quan sát" if value is None else f"{value:d}/2"
+
+    ready = result.get("handoff_ready")
+    failed = next((r for r in reviews if r["issues"]), None)
+    label = "Có thể bàn giao Sales · Mô phỏng" if ready else "Đã đối chiếu phiếu QA"
+    if failed:
+        label = f'Tạm giữ · Bản {failed["revision"]:d} · {reasons.get(failed["issues"][0], "Cần kiểm tra QA")}'
+    elif ready is False:
+        label = "Tạm giữ · Kiểm tra hạn mức"
+    tone = ' data-tone="attention"' if failed or ready is False else ""
+    parts = [f'<p class="state-chip"{tone}>{label}</p>']
+    for row in reviews:
+        labels = [failures[code] for code in row["hard_failures"]]
+        labels.extend(reasons[code] for code in row["issues"] if code != "critical")
+        issues = " · ".join(labels)
+        parts.append(f'<details class="item"><summary>QA bản {row["revision"]:d} · {issues or "10 mục"}</summary><dl>')
+        for i, (name, qa, reader) in enumerate(zip(names, row["scores"], row["reader_scores"], strict=True), 1):
+            parts.append(f'<div><dt>{i}. {name}</dt><dd>QA {score(qa)}<br>Người đọc · {score(reader)}</dd></div>')
+        reader_note = "Chưa quan sát"
+        if row["reader_completed"] is not None:
+            outcome = "Hoàn tất" if row["reader_completed"] else "Chưa hoàn tất"
+            reader_note = f'Đọc {row["read_minutes"]} phút · Làm {row["task_minutes"]} phút · {outcome}'
+        decision = {"approved": "QA duyệt", "hold": "Tạm giữ", "revise": "Yêu cầu sửa", "rejected": "Từ chối"}[row["decision"]]
+        if issues and row["decision"] == "approved":
+            decision = "Tạm giữ dù QA duyệt"
+        parts.append(
+            f'<div><dt>9. Biên tập</dt><dd>{row["changes"]:d} lần sửa · {row["fields"]:d} trường · {row["saves"]:d} lần lưu</dd></div>'
+            f'<div><dt>10. Thời gian và quyết định</dt><dd>Soạn {row["edit_minutes"]:d} phút · QA {row["qa_minutes"]:d} phút'
+            f'<br>Chờ {row["wait_minutes"]} phút · {reader_note}<br>{decision}</dd></div></dl></details>'
+        )
+    return "".join(parts)
+
+
 def render_report(result: dict) -> str:
     """Render the checked pilot result offline. Never echo input fields or diagnostics."""
 
@@ -56,15 +109,17 @@ def render_report(result: dict) -> str:
         body = (
             '<p class="state-chip" data-tone="attention">Chưa đủ dữ liệu</p>'
             f'<p class="empty">Có {len(result["errors"])} lỗi cần xử lý. '
-            "Kiểm tra phiếu, lệnh giao việc và phê duyệt.</p>"
+            "Tạm giữ. Kiểm tra phiên bản, phiếu QA, nguồn và lệnh giao việc.</p>"
         )
     else:
         level = "Chỉ đối chiếu phiếu mô phỏng"
         if result["sources_checked"]:
-            level = "Đã đối chiếu bản ghi Guide và RFQ" if result["editions"] else "Đã đối chiếu RFQ · Chưa có bản Guide"
+            level = "Đã đối chiếu bản ghi Guide và RFQ" if result.get("guides_checked", len(result["editions"])) else "Đã đối chiếu RFQ · Chưa có bản Guide"
         if "budget" in result:
-            body = budget_summary(result["budget"], metric, money)
-            if result["complete"]:
+            body = qa_summary(result) + budget_summary(result["budget"], metric, money)
+            if result["complete"] and result.get("qa_passed") is False:
+                level += " · Hậu kiểm QA không đạt"
+            elif result["complete"]:
                 saved = result["saved_minutes"]
                 difference = "Tiết kiệm" if saved > 0 else "Tốn thêm" if saved < 0 else "Chênh lệch"
                 level += f" · {difference} {abs(saved):d} phút công"
@@ -140,6 +195,10 @@ dd{margin:.15rem 0 0;font-weight:600}
 .summary dd{font-size:1.15rem;font-weight:700;color:var(--sky-deep)}
 .item{padding:1.25rem 0;border-bottom:1px solid var(--border);break-inside:avoid}
 footer{margin-top:1rem}
+summary{cursor:pointer;font-weight:600}
+summary:focus-visible{outline:3px solid var(--sky);outline-offset:3px}
+details dl{margin-top:1rem}
+details+.state-chip{margin-top:1rem}
 @media(max-width:52rem){
   dl,.summary{grid-template-columns:repeat(2,minmax(0,1fr))}
 }

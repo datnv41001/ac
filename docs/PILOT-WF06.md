@@ -1,6 +1,41 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS195 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS196 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS196 · Kiểm QA trước bàn giao Sales
+
+Công cụ ngoại tuyến chỉ kiểm ca mô phỏng. Chạy bằng Bash hoặc cmd.exe từ gốc checkout trong môi trường phát triển. Lưu phiếu bên ngoài Git.
+
+```sh
+python -X utf8 -m scripts.pilot_chain --example --check-handoff > ../truoc-sales.json
+python -X utf8 -m scripts.pilot_chain --check-handoff < ../truoc-sales.json
+python -X utf8 -m scripts.pilot_chain --check-handoff --html < ../truoc-sales.json > ../qa.html
+python -X utf8 -m scripts.pilot_chain --example --require-qa > ../sau-sales.json
+python -X utf8 -m scripts.pilot_chain --require-qa < ../sau-sales.json
+```
+
+**Trước bàn giao** dùng `--check-handoff`. Chỉ khi mã thoát bằng 0 và `handoff_ready=true` thì bản cuối đủ điều kiện mô phỏng. Kết quả này chưa ghi nhận Sales đã dùng. Các bản trước đều phải có quyết định trả sửa. Bản cuối chỉ gồm `guide`, `estimate`, `qa`, `qa_form`. Chưa tính chi phí dự toán vào thực ghi. Trường `complete` vẫn là `false` và số phút tiết kiệm vẫn trống.
+
+**Hậu kiểm** dùng `--require-qa` cho phiếu đã dùng. Để kiểm lịch sử khi lập dự toán mới sau trả sửa, dùng thêm `--check-plan` khi đã có bản trả. Phiếu có bất kỳ `qa_form` nào tự bật kiểm đủ mọi bản, lệnh và hai nguồn. Phiếu MS194–195 cũ chỉ phục vụ kiểm lịch sử, không cấp kết quả đủ điều kiện bàn giao. Bàn giao mới trỏ `handoff.parent` vào mã phiếu QA, phiếu QA trỏ `parent` vào biên nhận duyệt Studio của đúng bản.
+
+### Cách đọc 10 mục
+
+Dùng [phiếu gốc](evaluation/guide-qualification/quality/RUBRIC.md) và [quy trình đánh giá](evaluation/guide-qualification/quality/PRACTITIONER.md). Mỗi `qa_form` mang mã riêng, `rubric=WF-06/10/v1`, phiên bản đầy đủ, thiết bị, ngôn ngữ, người duyệt độc lập khớp biên nhận, quyết định và lý do. Trong mẫu `criteria` có tám khóa theo thứ tự sau.
+
+| Mục | Nội dung |
+|---|---|
+| 1–2 | `context` hoàn cảnh và mục đích, `sequence` trình tự và định dạng |
+| 3–4 | `accuracy` căn cứ P1, `qualifiers` điều kiện áp dụng |
+| 5–6 | `audience` đúng đối tượng, `cta` hành động tiếp theo |
+| 7–8 | `display` hiển thị trên thiết bị, `traceability` truy nguồn |
+| 9 | `edits` đối chiếu bản trước với bản đã duyệt. Ghi trường, loại, lý do, số bản của từng sửa. Đếm riêng lần sửa, trường và lần lưu. |
+| 10 | `started_at`, `minutes`, `reader`, `decision`, `reason` ghi công soạn, QA, chờ và quyết định. Khi có quan sát, ghi riêng thời gian đọc, làm và kết quả. |
+
+Mỗi mục 1–8 có mã căn cứ riêng và lý do. Hai cột QA và người đọc nhận điểm nguyên 0, 1, 2 hoặc `null` khi chưa quan sát. Mặc định chưa quan sát người đọc. Khi có lượt đọc, ghi sau duyệt Studio và trước khi khóa phiếu. Lỗi thực hiện của người đọc được báo riêng. Với phép kiểm lab này, điểm QA 0 hoặc chưa quan sát giữ lại bản để xem xét. Không cộng điểm. Chỉ `approved` mới qua, còn `hold`, `revise`, `rejected` đều giữ lại.
+
+**Lỗi chặn** trong `findings` có mã `fact`, `steps`, `qualifier`, `cta`, `source`, `disclosure` hoặc `unsafe`. Mỗi lỗi ghi `field`, `source`, `excerpt`, `expected`, `observed`, `verifier`. Một lỗi là đủ chặn dù tám điểm QA đều đạt 2. Phải xác nhận cả nguồn, CTA và từng nghĩa vụ theo bản duyệt. Đổi `decision` của bản cuối thành `hold` để thử. Báo cáo giữ số đã ghi khi phát hiện lỗi nghiệp vụ, không công nhận tiết kiệm khi QA chưa đạt. Phiếu sai cấu trúc hoặc sai bằng chứng ẩn toàn bộ tổng. Mã 1 khi bị chặn, 2 khi đầu vào không đọc được.
+
+Kết quả chỉ đối chiếu bản ghi cung cấp. Chưa xác thực chữ ký, sự đầy đủ của nguồn gốc hoặc bản nháp đầu nếu chỉ có mã băm. Công cụ không gửi dữ liệu, không khóa API Sales thật và không cấp lệnh H801.
 
 ## MS195 · Kiểm lệnh và hạn mức từng lần sửa
 
