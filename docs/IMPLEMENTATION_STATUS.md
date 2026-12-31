@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS195 · AD-32 ngày 31/12/2026.** [Phiếu WF-06](PILOT-WF06.md) kiểm lệnh mô phỏng, dự toán và tiền công cộng dồn theo từng bản. Hiển thị lý do dừng và mức vượt. Chưa có lệnh H801 hoặc cơ chế giữ ngân sách thật.
+
 **MS194 · AD-32 ngày 31/12/2026.** [Phiếu WF-06](PILOT-WF06.md) đối chiếu phiên bản Guide và biên nhận Sales, kiểm xác nhận dùng, tính cả chi phí sửa và tách thời gian chờ trong lab. Chưa có số liệu vận hành thật hoặc nghiệm thu H801.
 
 **MS193 · V2-M06 ngày 31/12/2026.** [Xếp hạng đơn](V2-M06-FORECAST.md#đơn-ảnh-hưởng-lớn-nhất) trong lab. Kiểm cả hai tháng, quyền, dữ liệu đến muộn và phân bổ bù trừ. [Kiểm kê AD-32](PILOT-WF06.md) còn thiếu hồ sơ nghiệp vụ được duyệt.

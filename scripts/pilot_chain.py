@@ -1,47 +1,16 @@
 """Reconcile synthetic WF-06 case records locally, without writing a business decision."""
 import argparse
 import hashlib
-from datetime import datetime
 import json
-import re
 import sys
-from unicodedata import category, normalize
 
-from app.text_hygiene import comparable, hidden
+from app.text_hygiene import comparable
+from .pilot_budget import _at, _digest, _identifier, _identity, _positive, _same_version, assess_budget, attach_demo_order
 from .pilot_evidence import COSTS, _invalid_constant, _unique
 
 SCOPE = ("tenant_id", "campaign_id", "case_id", "source_revision", "rfq_id", "rfq_revision", "rfq_receipt", "recipient")
 GUIDE = ("run_id", "document_id", "revision", "content_digest", "order_digest", "qa_receipt")
 MEASURES = ("work_minutes", "wait_minutes", *COSTS)
-
-
-def _identifier(value):
-    return (isinstance(value, str) and 0 < len(value) <= 256 and value == value.strip()
-            and comparable(value).strip() and not hidden(value)['total']
-            and not any(category(c).startswith("C") for c in value))
-
-
-def _digest(value):
-    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
-
-
-def _identity(value):
-    return normalize("NFKC", comparable(value)).strip().casefold()
-
-
-def _positive(value):
-    return type(value) is int and value > 0
-
-
-def _at(value):
-    if not isinstance(value, str) or not re.fullmatch(
-        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", value
-    ):
-        return None
-    try:
-        return datetime.fromisoformat(value)
-    except ValueError:
-        return None
 
 
 def guide_reference(view):
@@ -131,18 +100,12 @@ def sales_reference(receipt):
                 rfq_receipt=receipt["id"])
 
 
-def _same_version(candidate, expected):
-    # JSON true and 1.0 must never stand in for a revision number.
-    return (isinstance(candidate, dict) and candidate == expected
-            and all(type(candidate[k]) is type(value) for k, value in expected.items()))
-
-
 def _invalid(errors):
     return dict(complete=False, errors=sorted(errors), editions=[], manual_minutes=None,
                 work_minutes=None, wait_minutes=None, saved_minutes=None, total_cost_vnd=None)
 
 
-def _check_sources(sources, scope, editions):
+def _check_sources(sources, scope, editions, plan):
     """Cross-check supplied lab snapshots independently of the version labels on the form."""
     if not isinstance(sources, dict) or set(sources) != {"sales", "guides"}:
         return {"sources"}
@@ -150,8 +113,9 @@ def _check_sources(sources, scope, editions):
     try:
         sales = sales_reference(sources["sales"])
         at = _at(sources["sales"]["value"]["last_event_at"])
+        boundary = editions[0].get("estimate", editions[0]["handoff"]) if editions else plan
         if (not _same_version(sales, {key: scope[key] for key in sales})
-                or at > _at(editions[0]["handoff"]["at"])):
+                or at > _at(boundary["at"])):
             errors.add("sources.sales")
     except ValueError:
         errors.add("sources.sales")
@@ -168,7 +132,7 @@ def _check_sources(sources, scope, editions):
     return errors
 
 
-def assess_chain(record, *, require_sources=False):
+def assess_chain(record, *, require_sources=False, require_order=False, check_plan=False):
     """Bind a single case's ordered return cycles to one final use. Never export identifiers."""
     if not isinstance(record, dict) or record.get("synthetic") is not True or record.get("workflow") != "WF-06":
         return _invalid({"workflow"})
@@ -176,7 +140,9 @@ def assess_chain(record, *, require_sources=False):
     if (not isinstance(scope, dict) or set(scope) != set(SCOPE) or not _positive(scope["rfq_revision"])
             or not all(_identifier(scope[k]) for k in SCOPE if k != "rfq_revision")):
         return _invalid({"scope"})
-    if not isinstance(editions, list) or not editions:
+    if check_plan != ("plan" in record):
+        return _invalid({"plan"})
+    if not isinstance(editions, list) or (not check_plan and not editions):
         return _invalid({"editions"})
 
     errors = set()
@@ -240,11 +206,11 @@ def assess_chain(record, *, require_sources=False):
             errors.add(prefix + "sales")
         returned = sales.get("decision") == "returned"
         if returned:
-            if "use" in edition or index == len(editions):
+            if "use" in edition or (not check_plan and index == len(editions)):
                 errors.add(prefix + "returned")
             prior_return = parent = sales.get("id")
         else:
-            if sales.get("decision") != "accepted" or index != len(editions):
+            if check_plan or sales.get("decision") != "accepted" or index != len(editions):
                 errors.add(prefix + "sales.decision")
             use = receipt("use", edition.get("use"), sales.get("id"))
             if (use.get("actor") != recipient or use.get("confirmed") is not True
@@ -272,13 +238,25 @@ def assess_chain(record, *, require_sources=False):
                     totals[key] += amount
         results.append(dict(revision=guide["revision"], state="returned" if returned else "used",
                             **totals, total_cost_vnd=sum(totals[k] for k in COSTS)))
+    budget = None
+    if not errors and (require_order or check_plan or "order" in record or any("estimate" in e for e in editions)):
+        try:
+            budget = assess_budget(record, results, seen, creators | reviewers | {_identity(recipient)})
+        except ValueError as exc:
+            return _invalid({str(exc)})
+        if check_plan and _identity(record["plan"]["actor"]) in reviewers:
+            return _invalid({"plan.actor"})
     if not errors and (require_sources or "sources" in record):
-        errors.update(_check_sources(record.get("sources"), scope, editions))
+        errors.update(_check_sources(record.get("sources"), scope, editions, record.get("plan")))
     if errors:
         return _invalid(errors)
     totals = {k: sum(row[k] for row in results) for k in (*MEASURES, "total_cost_vnd")}
-    return dict(complete=True, sources_checked="sources" in record, errors=[], editions=results, manual_minutes=manual,
-                saved_minutes=manual - totals["work_minutes"], **totals)
+    result = dict(complete=not check_plan, sources_checked="sources" in record, errors=[], editions=results,
+                  manual_minutes=manual, saved_minutes=None if check_plan else manual - totals["work_minutes"], **totals)
+    if budget is not None:
+        result["budget"] = budget
+        result["guides_checked"] = len(editions) if result["sources_checked"] else 0
+    return result
 
 
 def demo_record(reference=None, *, rework=False, sales=None):
@@ -319,10 +297,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--example", action="store_true", help="Print a synthetic return and resubmission case.")
     parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
+    parser.add_argument("--require-order", action="store_true", help="Require an approved simulated work order.")
+    parser.add_argument("--check-plan", action="store_true", help="Check the next estimate before starting a version.")
     parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
     args = parser.parse_args()
     if args.example:
-        print(json.dumps(demo_record(rework=True), indent=2))
+        if args.require_sources:
+            parser.error("Examples contain no independent source snapshots.")
+        example = demo_record(rework=True)
+        if args.require_order or args.check_plan:
+            attach_demo_order(example, pending=args.check_plan)
+        print(json.dumps(example, indent=2))
         return 0
     try:
         record = json.load(sys.stdin, object_pairs_hook=_unique, parse_constant=_invalid_constant)
@@ -331,13 +316,14 @@ def main():
     except (ValueError, RecursionError):
         print("Cần một phiếu JSON hợp lệ, không trùng trường.", file=sys.stderr)
         return 2
-    result = assess_chain(record, require_sources=args.require_sources)
+    result = assess_chain(record, require_sources=args.require_sources,
+                          require_order=args.require_order, check_plan=args.check_plan)
     if args.html:
         from .pilot_report import render_report
         print(render_report(result))
     else:
         print(json.dumps(result, indent=2))
-    return 0 if result["complete"] else 1
+    return 1 if result["errors"] or result.get("budget", {}).get("issues") else 0
 
 
 if __name__ == "__main__":

@@ -1,3 +1,48 @@
+def budget_summary(budget, metric, money):
+    """Remaining balances exclude the pending estimate. Never echo raw issue strings."""
+    plan = budget["pending"]
+    minutes, vnd = budget["remaining_minutes"], budget["remaining_vnd"]
+    status = budget["status"]
+    label = {
+        "within_limit": "Trong hạn mức mô phỏng",
+        "exhausted": "Đã chạm hạn mức",
+        "blocked": "Tạm dừng · Kiểm tra hạn mức",
+    }[status]
+    tone = '' if status == "within_limit" else ' data-tone="attention"'
+    if plan:
+        first = (
+            metric("Công hiện còn", f"{minutes:d} phút")
+            + metric("Ngân sách hiện còn", money(vnd))
+        )
+        minutes -= plan["work_minutes"]
+        vnd -= plan["total_cost_vnd"]
+        note = (f'Dự toán bản {plan["revision"]:d} · {plan["work_minutes"]:d} phút · '
+                f'{money(plan["total_cost_vnd"])}')
+    else:
+        first = (
+            metric("Công đã dùng", f'{budget["limit_minutes"] - minutes:d} phút')
+            + metric("Chi phí đã ghi", money(budget["limit_vnd"] - vnd))
+        )
+        note = f'Hạn mức · {budget["limit_minutes"]:d} phút · {money(budget["limit_vnd"])}'
+    work_label = "Công sau dự toán" if plan else "Công còn lại"
+    cost_label = "Tiền sau dự toán" if plan else "Ngân sách còn lại"
+    balance = (
+        metric("Vượt công" if minutes < 0 else work_label, f"{abs(minutes):d} phút")
+        + metric("Vượt ngân sách" if vnd < 0 else cost_label, money(abs(vnd)))
+    )
+    if budget["issues"]:
+        ref, reason = budget["issues"][0].rsplit(".", 1)
+        number = plan["revision"] if ref == "plan" else budget["balances"][int(ref.split(".")[1]) - 1]["revision"]
+        message = {
+            "estimated_work": "Dự toán vượt công", "estimated_cost": "Dự toán vượt ngân sách",
+            "actual_work": "Công đã vượt trần", "actual_cost": "Chi phí đã vượt trần",
+            "exhausted": "Đã hết hạn mức",
+        }[reason]
+        label = f"Tạm dừng · Bản {number:d} · {message}"
+    return (f'<p class="state-chip"{tone}>{label}</p><p>{note}</p>'
+            f'<dl class="summary">{first}{balance}</dl>')
+
+
 def render_report(result: dict) -> str:
     """Render the checked pilot result offline. Never echo input fields or diagnostics."""
 
@@ -7,23 +52,35 @@ def render_report(result: dict) -> str:
     def metric(label: str, value: str) -> str:
         return f'<div class="metric"><dt>{label}</dt><dd>{value}</dd></div>'
 
-    if result.get("complete") is not True or result["errors"]:
+    if result["errors"] or (not result["complete"] and "budget" not in result):
         body = (
             '<p class="state-chip" data-tone="attention">Chưa đủ dữ liệu</p>'
             f'<p class="empty">Có {len(result["errors"])} lỗi cần xử lý. '
-            "Kiểm tra lại phiếu và chạy lại phép đo để xem thời gian và chi phí.</p>"
+            "Kiểm tra phiếu, lệnh giao việc và phê duyệt.</p>"
         )
     else:
-        saved = result["saved_minutes"]
-        difference = "Tiết kiệm" if saved > 0 else "Tốn thêm" if saved < 0 else "Chênh lệch"
-        summary = (
-            metric("Làm thủ công", f'{result["manual_minutes"]:d} phút')
-            + metric("Làm thực tế", f'{result["work_minutes"]:d} phút')
-            + metric(difference, f"{abs(saved):d} phút")
-            + metric("Chi phí đã ghi", money(result["total_cost_vnd"]))
-        )
-        level = "Đã đối chiếu bản ghi Guide và RFQ" if result["sources_checked"] else "Chỉ đối chiếu phiếu mô phỏng"
-        body = f'<p class="state-chip">{level}</p><dl class="summary">{summary}</dl><h2>Chi tiết từng phiên bản</h2>'
+        level = "Chỉ đối chiếu phiếu mô phỏng"
+        if result["sources_checked"]:
+            level = "Đã đối chiếu bản ghi Guide và RFQ" if result["editions"] else "Đã đối chiếu RFQ · Chưa có bản Guide"
+        if "budget" in result:
+            body = budget_summary(result["budget"], metric, money)
+            if result["complete"]:
+                saved = result["saved_minutes"]
+                difference = "Tiết kiệm" if saved > 0 else "Tốn thêm" if saved < 0 else "Chênh lệch"
+                level += f" · {difference} {abs(saved):d} phút công"
+            body += f'<p class="empty">{level}</p>'
+        else:
+            saved = result["saved_minutes"]
+            difference = "Tiết kiệm" if saved > 0 else "Tốn thêm" if saved < 0 else "Chênh lệch"
+            summary = (
+                metric("Làm thủ công", f'{result["manual_minutes"]:d} phút')
+                + metric("Làm thực tế", f'{result["work_minutes"]:d} phút')
+                + metric(difference, f"{abs(saved):d} phút")
+                + metric("Chi phí đã ghi", money(result["total_cost_vnd"]))
+            )
+            body = f'<p class="state-chip">{level}</p><dl class="summary">{summary}</dl>'
+        if result["editions"]:
+            body += '<h2>Chi tiết từng phiên bản</h2>'
         for edition in result["editions"]:
             status = {"returned": "Trả lại để sửa", "used": "Đã sử dụng"}[edition["state"]]
             details = (

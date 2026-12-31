@@ -1,19 +1,21 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS194 · Chuẩn bị thử nghiệm nghiệp vụ
+## MS195 · Chuẩn bị thử nghiệm nghiệp vụ
 
-**Mốc đã kiểm đến MS193.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS194.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
 
 **Kết quả MS194.** [Phiếu WF-06](PILOT-WF06.md) kiểm từng bản từ lúc duyệt đến khi dùng hoặc trả sửa. Báo cáo ngoại tuyến tính công, thời gian chờ và ba khoản chi phí trên dữ liệu mô phỏng. Chưa có xác nhận của người sử dụng thật.
 
+**Kết quả MS195.** Kiểm dự toán trước từng lần làm và số dư sau khi sửa theo lệnh mô phỏng. Cần tiếp tục đối chiếu phiếu chấm QA với đúng bản đã dùng.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
-| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau diễn tập MS194. Kiểm lệnh giao việc, giới hạn công và chi phí trước khi thử. | Phát hiện thiếu phê duyệt hoặc vượt giới hạn kể cả khi phát sinh lần sửa. |
+| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau diễn tập MS195. Gắn phiếu QA 10 mục với phiên bản Guide. | Kiểm được từng mục, lỗi nghiêm trọng và quyết định ở đúng phiên bản. |
 | AI · M2 | Phân tích ảnh hưởng của thứ tự trường (AD-51). Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
 | Kỹ thuật · AD-13 | Đối chiếu xếp hạng với bút toán, thử mất quyền tài chính và kiểm hồi quy trên PostgreSQL. | Tổng đóng góp khớp chênh lệch của cặp tháng, người mất quyền không xem được dữ liệu, có biên nhận kiểm thử và CI trên đúng SHA. |
 

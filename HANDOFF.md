@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS195 · Lệnh và hạn mức WF-06 · 31/12/2026
+
+[Kiểm trước khi làm và sau khi dùng](docs/PILOT-WF06.md) với `--check-plan` và `--require-order`. Đọc cả lý do dừng và số dư từng bản. Chỉ dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 chờ lệnh.
+
 ## MS194 · WF-06 đến Sales · 31/12/2026
 
 [Chạy thử phiếu theo phiên bản](docs/PILOT-WF06.md) để kiểm duyệt, trả sửa, xác nhận sử dụng và chi phí. Chỉ dùng dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 vẫn chờ lệnh công việc.

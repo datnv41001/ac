@@ -69,6 +69,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 35. MS194 kiểm [chuỗi WF-06](PILOT-WF06.md) ngoại tuyến bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py`. Với PostgreSQL lab, kiểm bản duyệt Studio trong `tests/test_pilot_chain_pg.py` và biên nhận Sales trong `tests/test_rfq_handoff.py`. Đây là hai nguồn kiểm riêng.
 
+36. MS195 kiểm lệnh, dự toán và số dư [WF-06](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm cả dự toán đầu tiên, lần sửa bị chặn và báo cáo HTML.
+
 ## CI
 
 | Sự kiện | Phạm vi |

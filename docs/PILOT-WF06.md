@@ -1,6 +1,30 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS194 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS195 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS195 · Kiểm lệnh và hạn mức từng lần sửa
+
+Dùng Python trong môi trường phát triển. Chạy từ gốc checkout bằng Bash hoặc cmd.exe. Lưu dữ liệu ngoài Git. Các quyết định và số liệu trong mẫu hoàn toàn giả lập.
+
+```sh
+python -X utf8 -m scripts.pilot_chain --example --check-plan > ../ke-hoach.json
+python -X utf8 -m scripts.pilot_chain --check-plan < ../ke-hoach.json
+python -X utf8 -m scripts.pilot_chain --example --require-order > ../ket-thuc.json
+python -X utf8 -m scripts.pilot_chain --require-order --html < ../ket-thuc.json > ../ket-thuc.html
+```
+
+**Trước khi làm** dùng `--check-plan`. Phiếu có `plan` và danh sách `editions` rỗng hoặc chỉ chứa các bản đã trả sửa và ghi chi phí. Công cụ so dự toán với số dư, giữ riêng chi phí đã ghi và để trống số phút tiết kiệm. Khi Sales đã xác nhận dùng, không nhận kế hoạch mới. Trong mẫu, sau bản đầu còn 22 phút và 21.500 đ. Đổi hai số của `plan` thành 23 phút và 22.000 đ để thấy vượt 1 phút và 500 đ.
+
+**Sau khi dùng** kiểm bằng `--require-order`. Bỏ `plan`, đưa dự toán của lần đó vào `estimate` của bản tương ứng. Mỗi dòng `costs` cần một mã căn cứ `evidence_id` riêng, kể cả khi không mất tiền. Chi phí cả hai lần là 28.500 đ và 27 phút công. Với trần mô phỏng 30.000 đ và 30 phút, còn 1.500 đ và 3 phút. Phút chờ ghi riêng.
+
+- `order.state` phải là `approved`. `order.terms` gồm toàn bộ trường của `scope`, `workflow`, mã lệnh `id`, số bản lệnh `order_revision`, `run_id`, `document_id`, `order_digest`, hạn `expires_at`, trần `limit_minutes` (1–90 theo [mẫu 06](evaluation/mi-sprint01/cost/cost.mjs)) và `limit_vnd` (số nguyên không âm). Hết một trong hai hạn mức thì dừng cấp việc mới.
+- `order.approvals` gồm `project`, `business`, `source` cho chủ dự án, chủ nghiệp vụ và chủ nguồn P1. Mỗi người khác nhau, tách biệt với người tạo, QA và Sales. Mỗi quyết định và dự toán giữ nguyên bản sao `terms`. Khi sửa phạm vi hay trần cần phê duyệt lại.
+- Dự toán gắn với người tạo, phiên bản, mã trả lại trước đó hoặc `null` cho lần đầu. Thời điểm dự kiến bắt đầu có múi giờ, sau hoặc cùng lúc duyệt và ghi phí bản trước, trước hạn. Kiểm chuỗi đến dòng chi phí cuối cùng. So theo thời điểm trong phiếu để có thể tái hiện, không dùng đồng hồ máy để cấp quyền.
+- Thêm `--require-sources` khi có bản ghi nguồn độc lập. Phải nhận RFQ trước hoặc cùng lúc bắt đầu bản đầu. Khi chưa có Guide, `guides_checked` bằng 0 và chỉ đối chiếu RFQ. Dùng `--html` ở cả hai bước để xem báo cáo.
+
+**Đọc kết quả.** Mã 0 khi đạt phép kiểm, kể cả khi đã dùng vừa đủ trần (`exhausted`). Mã 1 khi dữ liệu sai hoặc vượt giới hạn. Nếu sai bằng chứng, ẩn số liệu. Nếu đủ bằng chứng nhưng vượt, giữ số dư có dấu và chỉ ra vi phạm trong `budget.issues`, kể cả dự toán cũ vượt dù thực ghi thấp. `complete` phản ánh việc đã xác nhận dùng, không biểu thị quyền chi. Mã 2 khi JSON hoặc tham số không hợp lệ. Phiếu MS194 thiếu lệnh chỉ dùng được ở chế độ cũ.
+
+Công cụ chỉ đối chiếu các bản ghi được cung cấp. Không xác thực chữ ký hay phát hiện hồ sơ bị thay đồng bộ, không giữ chỗ ngân sách, không ghi lệnh hoặc cấp quyền cho H801.
 
 ## MS194 · Đối chiếu bản hướng dẫn WF-06 từ lúc duyệt đến khi Sales sử dụng
 

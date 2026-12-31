@@ -219,3 +219,179 @@ def test_pilot_chain_cli_redacts_outputs_and_refuses_duplicates(capsys, monkeypa
             assert "demo-" not in output.out
             assert ("Đã đối chiếu" in output.out) == (code == 0)
             assert ("20.000 đ" in output.out) == (code == 0)
+
+
+def _ordered(pending=False, **limits):
+    from scripts.pilot_budget import attach_demo_order
+
+    record = attach_demo_order(demo_record(rework=True), pending=pending)
+    order = record["order"]
+    order["terms"].update(limits)
+    for receipt in order["approvals"].values():
+        receipt["terms"].update(limits)
+    for edition in record["editions"]:
+        edition["estimate"]["terms"].update(limits)
+    if pending:
+        record["plan"]["terms"].update(limits)
+    return record
+
+
+@pytest.mark.parametrize("field,value", [
+    ("order_revision", True), ("limit_minutes", False), ("limit_minutes", 27.0), ("limit_minutes", 0),
+    ("limit_minutes", 91), ("limit_vnd", True), ("limit_vnd", -1), ("limit_vnd", "30000"),
+    ("expires_at", "2026-12-01T10:20:00+07:00"), ("expires_at", "2026-12-01T12:00:00"),
+    ("workflow", "WF-03"), ("tenant_id", "other"), ("rfq_revision", 3.0),
+    ("order_digest", "b" * 64), ("source_revision", "other"), ("run_id", "other"), ("document_id", "other"),
+])
+def test_work_order_requires_the_approved_scope_and_window(field, value):
+    _assert_incomplete(_ordered(**{field: value}))
+
+
+@pytest.mark.parametrize("fault", ["missing", "revoked", "late", "actor", "same_owner", "evidence", "replay",
+                                   "cap", "creator", "role", "estimate", "no_order", "parent", "revision", "early"])
+def test_approvals_and_estimates_bind_to_exact_work_and_independent_actors(fault):
+    record = _ordered()
+    order = record["order"]
+    owner = order["approvals"]["project"]
+    last = record["editions"][1]
+    if fault == "missing":
+        del order["approvals"]["source"]
+    elif fault == "revoked":
+        order["state"] = "revoked"
+    elif fault == "late":
+        owner["at"] = "2026-12-01T01:56:00Z"
+    elif fault == "actor":
+        owner["actor"] = "DEMO-EDITOR"
+    elif fault == "same_owner":
+        owner["actor"] = order["approvals"]["source"]["actor"]
+    elif fault == "evidence":
+        del last["costs"][0]["evidence_id"]
+    elif fault == "replay":
+        owner["id"] = last["use"]["evidence_id"]
+    elif fault == "cap":
+        owner["terms"]["limit_vnd"] += 1
+    elif fault == "creator":
+        last["estimate"]["actor"] = "demo-sales"
+    elif fault == "role":
+        owner["role"] = "business"
+    elif fault == "estimate":
+        del last["estimate"]
+    elif fault == "no_order":
+        del record["order"]
+    elif fault == "parent":
+        last["estimate"]["parent"] = None
+    elif fault == "revision":
+        last["estimate"]["revision"] += 1
+    else:
+        last["estimate"]["at"] = "2026-12-01T09:19:59+07:00"
+    _assert_incomplete(record)
+
+
+@pytest.mark.parametrize("minutes,vnd,state", [(27, 28500, "exhausted"), (27, 30000, "exhausted"),
+                                               (28, 28500, "exhausted"), (26, 28500, "blocked"),
+                                               (27, 28499, "blocked"), (30, 30000, "within_limit")])
+def test_caps_include_all_returns_and_charges_but_not_wait(minutes, vnd, state):
+    result = assess_chain(_ordered(limit_minutes=minutes, limit_vnd=vnd), require_order=True)
+    assert result["complete"] and result["saved_minutes"] == 8
+    budget = result["budget"]
+    assert budget["status"] == state
+    assert budget["balances"][0] == dict(revision=1, remaining_minutes=minutes - 8, remaining_vnd=vnd - 8500)
+    assert budget["remaining_minutes"] == minutes - 27 and budget["remaining_vnd"] == vnd - 28500
+    assert bool(budget["issues"]) == (state == "blocked")
+
+
+def test_overrun_keeps_real_balance_and_earlier_estimate_violation():
+    record = _ordered()
+    record["editions"][0]["estimate"]["work_minutes"] = 31
+    costs = record["editions"][1]["costs"]
+    costs.append(dict(costs[0], id="extra", evidence_id="bill", work_minutes=1,
+                      human_cost_vnd=0, compute_cost_vnd=0, provider_cost_vnd=1501))
+    budget = assess_chain(record)["budget"]
+    assert budget["remaining_vnd"] == -1 and budget["remaining_minutes"] == 2
+    assert budget["issues"] == ["editions.1.estimated_work", "editions.2.actual_cost"]
+
+
+@pytest.mark.parametrize("field,value", [("work_minutes", 23), ("total_cost_vnd", 21501), (None, None)])
+def test_pending_rework_estimates_are_never_billed(field, value):
+    record = _ordered(pending=True)
+    if field:
+        record["plan"][field] = value
+    result = assess_chain(record, check_plan=True)
+    assert not result["complete"] and result["saved_minutes"] is None
+    assert result["work_minutes"] == 8 and result["total_cost_vnd"] == 8500
+    assert result["budget"]["status"] == ("blocked" if field else "within_limit")
+    assert result["budget"]["pending"]["revision"] == 2
+    assert assess_chain(record)["errors"] == ["plan"]
+
+
+@pytest.mark.parametrize("key,value", [("revision", 1), ("actor", "demo-qa"), ("actor", "demo-sales"),
+                                       ("parent", None), ("work_minutes", True), ("total_cost_vnd", -1),
+                                       ("at", "2026-12-01T05:00:00Z"), ("at", "2026-12-01T02:19:59Z")])
+def test_pending_work_requires_a_valid_new_revision(key, value):
+    record = _ordered(pending=True)
+    record["plan"][key] = value
+    result = assess_chain(record, check_plan=True)
+    assert result["errors"] and "budget" not in result and result["total_cost_vnd"] is None
+
+
+def test_no_plan_after_completion_or_no_budget_left():
+    record = _ordered()
+    record["plan"] = _ordered(True)["plan"]
+    assert assess_chain(record, check_plan=True)["errors"]
+    record = _ordered(True, limit_vnd=8500)
+    record["plan"]["total_cost_vnd"] = 0
+    assert assess_chain(record, check_plan=True)["budget"]["issues"] == ["plan.exhausted"]
+    assert assess_chain(demo_record(), require_order=True)["errors"] == ["order"]
+
+
+def test_preflight_before_first_version_checks_sources_and_no_usage():
+    from scripts.pilot_budget import attach_demo_order
+
+    record = attach_demo_order(_from_sources(), pending=True)
+    result = assess_chain(record, check_plan=True, require_sources=True)
+    from scripts.pilot_report import render_report
+    assert result["budget"]["status"] == "within_limit" and result["editions"] == []
+    assert result["guides_checked"] == 0 and "Chưa có bản Guide" in render_report(result)
+    assert result["saved_minutes"] is None and result["work_minutes"] == result["total_cost_vnd"] == 0
+    record["sources"]["sales"]["value"]["last_event_at"] = "2026-12-01T01:56:00Z"
+    assert assess_chain(record, check_plan=True)["errors"] == ["sources.sales"]
+
+
+def test_order_checks_rfq_before_work_even_when_handoff_is_later():
+    from scripts.pilot_budget import attach_demo_order
+    from scripts.pilot_report import render_report
+
+    record = attach_demo_order(_from_sources())
+    result = assess_chain(record, require_order=True, require_sources=True)
+    assert result["guides_checked"] == 1 and "Đã đối chiếu bản ghi Guide" in render_report(result)
+    record["sources"]["sales"]["value"]["last_event_at"] = "2026-12-01T01:56:00Z"
+    assert assess_chain(record)["errors"] == ["sources.sales"]
+
+
+def test_rework_report_keeps_prior_estimate_violation_visible():
+    from scripts.pilot_report import render_report
+
+    record = _ordered(True)
+    record["editions"][0]["estimate"]["total_cost_vnd"] = 30001
+    html = render_report(assess_chain(record, check_plan=True))
+    assert "Tạm dừng · Bản 1 · Dự toán vượt ngân sách" in html
+
+
+def test_budget_cli_distinguishes_overrun_and_invalid_evidence(monkeypatch, capsys):
+    from io import StringIO
+    from scripts.pilot_chain import main
+
+    for flags, record, rc, expected in [
+        (["--require-order"], _ordered(limit_vnd=28499), 1, "Vượt ngân sách"),
+        (["--require-order"], _ordered(limit_minutes=27), 0, "Đã chạm hạn mức"),
+        (["--check-plan"], _ordered(True), 0, "Dự toán bản 2"),
+        (["--check-plan"], _ordered(True, limit_minutes=26), 1, "Vượt công"),
+        (["--require-order"], demo_record(), 1, "Chưa đủ dữ liệu"),
+    ]:
+        monkeypatch.setattr("sys.argv", ["pilot_chain", *flags, "--html"])
+        monkeypatch.setattr("sys.stdin", StringIO(json.dumps(record)))
+        assert main() == rc
+        output = capsys.readouterr().out
+        assert expected in output and "demo-" not in output and "approval-" not in output
+        if "order" not in record:
+            assert "20.000" not in output
