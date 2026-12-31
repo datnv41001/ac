@@ -25,4 +25,5 @@
 .webhook-endpoint p,.webhook-event p{margin:.25rem 0}
 .webhook-endpoint details{margin-top:.5rem}
 .webhook-revoke form{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center;margin:0}
-.webhook-revoke label{flex:1 1 16rem;font-weight:400}
+.webhook-revoke label{display:flex;gap:.5rem;align-items:flex-start;flex:1 1 16rem;font-weight:400}
+.webhook-revoke label input[type=checkbox]{flex:none;margin-top:.2rem}

@@ -3,9 +3,9 @@
 #support-ops{display:grid;grid-template-columns:minmax(0,1fr);gap:1rem}
 .support-ops-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
 .support-ops-head h2{margin:0}
-.support-ops-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+.support-ops-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:.5rem}
 .support-ops-tabs [role=tab]{min-height:44px}
-.support-ops-tabs [aria-selected=true]{font-weight:700;outline:2px solid var(--focus);outline-offset:2px}
+.support-ops-tabs [aria-selected=true]{font-weight:700}
 #support-ops [role=tabpanel]{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
 #support-ops [role=tabpanel] h3{margin:0}
 #support-ops-article-form,#support-ops-ticket-form,#support-ops-flag-form,#support-ops .support-edit form,#support-ops .support-reply-new form,#support-ops .support-assign form,#support-ops .support-escalate form,#support-ops .support-toggle{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:46rem}

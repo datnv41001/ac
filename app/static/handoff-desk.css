@@ -6,4 +6,4 @@
 .handoff-row summary { min-height: 44px; align-content: center; cursor: pointer; }
 .handoff-row form { display: grid; gap: .5rem; max-width: 40rem; }
 .handoff-row form :is(input, textarea, button) { min-height: 44px; }
-.handoff-row .handoff-refusal { padding: .5rem; color: var(--danger); background: var(--danger-bg); }
+.handoff-row .handoff-refusal { padding: .5rem .7rem; border-radius: var(--amc-radius-inner); color: var(--danger); background: var(--danger-bg); }

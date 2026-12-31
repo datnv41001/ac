@@ -1347,6 +1347,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     let busy=false;
     function action(parent,title,handler){
       const button=node(parent,'button',title);button.type='button';
+        if(title==='Kiểm tra lại')button.className='secondary';
       button.onclick=()=>{if(!busy && current())handler();};
     }
     async function refresh(destination,payload){
@@ -1464,7 +1465,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     node(box,'summary','Gợi ý tư vấn');
     const area=node(box,'div'), status=node(area,'p'), content=node(area,'div');
     status.setAttribute('role','status');
-    const retry=node(area,'button','Kiểm tra lại nguồn');retry.type='button';
+    const retry=node(area,'button','Kiểm tra lại nguồn');retry.type='button';retry.className='secondary';
     const commercial=[...step.options].find(option=>['quote','order'].includes(option.value));
     let digest=null, ticket=0, placeholder;
     if(commercial){
@@ -2383,7 +2384,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         const pendingIssues=complaints?' · '+complaints+' khiếu nại chờ xem xét':'';
         node(summary,'span',(service?'':'Hỗ trợ theo đơn · ')+totals+pendingIssues).className='desk-support';
       }
-      const refresh=node(summary,'button','Đọc lại bàn giao');refresh.type='button';
+      const refresh=node(summary,'button','Đọc lại bàn giao');refresh.type='button';refresh.className='secondary';
       refresh.addEventListener('click',async ()=>{
         if(!await allowRedraw())return;
         const next=epoch+1;

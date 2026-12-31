@@ -127,7 +127,9 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 @media(max-width:630px){
   #owner-overview { --owner-gap:var(--amc-space-2); --owner-inset:var(--amc-space-3); }
   .owner-head > div { flex-basis:100%; }
-  .owner-head label,.owner-head label:first-of-type { flex:1 1 9rem; }
+  .owner-head label { flex:1 1 9.25rem; }
+  .owner-head label:first-of-type { flex:1 1 8.75rem; }
+  .owner-head select { letter-spacing:-.025em; }
   #owner-overview .owner-shared { display:block; margin:0; }
   .owner-shared::before { content:none; }
   .owner-tile h3 { font-size:.875rem; }

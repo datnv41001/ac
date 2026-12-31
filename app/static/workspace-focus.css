@@ -196,7 +196,7 @@
 #campaign-engine .engine-header {
   background:var(--paper); color:var(--ink);
 }
-.engine-nav button[aria-current=location] { color: var(--accent); background: var(--tint); border-color: var(--accent); box-shadow: inset 0 -2px currentColor; }
+.engine-nav button[aria-current=location] { color: var(--sky-deep); background: var(--sky-soft); border-color: transparent; box-shadow: none; }
 #engine-dashboard .funnel-bar { color: var(--chart-active); accent-color: var(--chart-active); }
 #engine-dashboard .funnel-bar::-webkit-progress-value { background: var(--chart-active); }
 #engine-dashboard .funnel-bar::-webkit-progress-bar { background: var(--chart-track); }
@@ -204,7 +204,7 @@
 :is(#workforce-panel,#review-panel,.delivery-layout) details[open] > summary { color: var(--accent); }
 @media(max-width:760px) { .delivery-layout { grid-template-columns:minmax(0,1fr); } }
 /* Keep secondary workspace tools readable at desk and tablet widths. */
-#workspace-forms { display:grid; align-items:start; grid-template-columns:minmax(12rem,1fr) minmax(0,2.35fr); max-width:66rem; gap:1rem; }
+#workspace-forms { display:grid; align-items:start; grid-template-columns:minmax(12rem,1fr) minmax(0,2.35fr); gap:1rem; }
 #workspace-forms.hidden,#workspace-forms.screen-off {display:none;}
 .settings-picker {display:grid;gap:.45rem;}
 .main .settings-picker button {
@@ -212,8 +212,8 @@
   display:flex;align-items:center;justify-content:space-between;gap:.75rem;padding:.8rem 1rem;margin:0;
   text-align:left;color:var(--ink);background:var(--paper);border:1px solid var(--border);border-radius:var(--amc-radius-inner);
 }
-.main .settings-picker button:hover,.main .settings-picker button[aria-pressed=true] {background:var(--tint);color:var(--accent);}
-.main .settings-picker button[aria-pressed=true] {border-color:var(--accent);box-shadow:inset 3px 0 var(--accent);}
+.main .settings-picker button:is(:hover,[aria-pressed=true]) {background:var(--sky-soft);color:var(--sky-deep);}
+.main .settings-picker button[aria-pressed=true] {border-color:transparent;}
 .main .settings-picker button:active {background:var(--tint);color:var(--accent);outline:2px solid var(--accent);outline-offset:1px;}
 .settings-picker span {
   color:var(--ink);background:var(--layer-2);border-radius:1rem;
@@ -227,8 +227,8 @@
 #operations-panel { max-width: 68rem; }
 .management-head {display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;}
 .management-head h2,.account-overview h2 {margin:0;}
-#operations-month {color:var(--ink);padding:.75rem 1rem;background:var(--tint);border-inline-start:3px solid var(--accent);border-radius:6px;}
-#operations-month[data-tone=attention] {color:var(--warn);background:var(--warn-bg);border-color:var(--chart-attention);}
+#operations-month {color:var(--ink);padding:.75rem 1rem;background:var(--tint);border-radius:var(--amc-radius-inner);}
+#operations-month[data-tone=attention] {color:var(--warn);background:var(--warn-bg);}
 #operations-values:not(:empty),.management-metrics {
   display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr)); gap:.65rem;margin:1rem 0;
 }
@@ -553,7 +553,6 @@ body:is([data-access=staff],[data-access=portal]) #workspace-sidebar :is(button,
 #command-center .command-card ul:not(#command-capabilities,#command-decisions) {
   block-size:auto; max-block-size:clamp(12.5rem,24vh,17rem);
 }
-#command-center .command-card:has(> ul > .empty:only-child) { box-shadow:none; }
 #command-center .decision-card:has(.empty:only-child) h3::before { background:var(--input-border); }
 
 @media(min-width:1140px) {
@@ -634,9 +633,8 @@ body:is([data-access=staff],[data-access=portal]) #workspace-sidebar :is(button,
   border-radius:var(--amc-radius);
   box-shadow:none;
 }
-#workspace > [data-screen].panel:not(#campaign-role-desk),
 #workspace > :is(.delivery-layout,#workspace-forms) > .panel {
-  padding:clamp(var(--amc-space-3),2vw,var(--amc-space-6));
+  padding:clamp(var(--amc-space-4),2vw,var(--amc-space-6));
 }
 #workspace > :is(#support-desk,#support-ops,#commercial-desk,#rounds-desk,#lead-desk,
                   #quote-desk,#contract-desk,#billing-desk,#influence-desk,#webhook-desk) {

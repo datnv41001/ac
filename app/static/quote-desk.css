@@ -4,7 +4,7 @@
 .quote-columns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(26rem,100%),1fr));gap:1rem}
 .quote-column{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;align-content:start;min-width:0}
 .quote-column-head{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;justify-content:space-between}
-.quote-column-head h3,#quote-catalog-title{margin:0}
+.quote-column-head h3{margin:0}
 #quote-service-new form,#quote-new form,.quote-service-edit form,.quote-edit form{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:44rem}
 #quote-service-new form button,#quote-new form button,.quote-service-edit form button,.quote-edit form button{justify-self:start}
 #quote-service-list,#quote-list{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}

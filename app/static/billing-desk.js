@@ -266,7 +266,7 @@ function createBillingDesk(api) {
     const others=plans.filter(p=>p.code!==x.plan && p.code!==x.pending_plan);
     if(!others.length)return;
     const plan=choose(local,'Gói mới (từ kỳ kế)',others.map(p=>[p.code,p.name]));
-    const button=node(local,'button','Đổi gói');button.type='submit';
+    const button=node(local,'button','Đổi gói','secondary');button.type='submit';
     local.onsubmit=async event=>{
       event.preventDefault();
       if(!local.reportValidity())return;
@@ -282,7 +282,7 @@ function createBillingDesk(api) {
     const local=node(parent,'form',null,'billing-cancel');
     const wrapper=node(local,'label',null), box=node(wrapper,'input');box.type='checkbox';box.required=true;
     node(wrapper,'span','Tôi hiểu: thuê bao hết hiệu lực khi kỳ hiện tại kết thúc ('+when(held.ends_at)+'); không xóa gì');
-    const button=node(local,'button','Hủy thuê bao');button.type='submit';
+    const button=node(local,'button','Hủy thuê bao','secondary');button.type='submit';
     local.onsubmit=async event=>{
       event.preventDefault();
       if(!local.reportValidity())return;
@@ -392,7 +392,7 @@ function createBillingDesk(api) {
       else{
         const local=node(article,'form',null,'billing-void');
         const reason=input(local,'Lý do vô hiệu hóa đơn số '+x.number,'text',{maxlength:'200',autocomplete:'off'});
-        const button=node(local,'button','Vô hiệu');button.type='submit';
+        const button=node(local,'button','Vô hiệu','secondary');button.type='submit';
         local.onsubmit=async event=>{
           event.preventDefault();
           if(!local.reportValidity())return;

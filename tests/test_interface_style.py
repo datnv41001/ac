@@ -12,7 +12,7 @@ CORE = {"design-system.css", "amc-brand.css"}
 APART = {"landing-layouts.css", "weekly-report.css"}
 # What was already there on 31/12/2026. A number may go down and never up; a new file starts at zero.
 COLOURS = {"catalog.css": 3, "change-points.css": 2, "knowledge.css": 21, "marketing-studio.css": 1, "style.css": 59, "unsaved-guard.css": 1, "workspace-focus.css": 28}
-CORNERS = {"campaign-engine.css": 9, "influence-desk.css": 5, "knowledge.css": 1, "marketing-studio.css": 3, "product-guide.css": 2, "quarter-strategy.css": 1, "storyboard-editor.css": 1, "style.css": 13, "workspace-focus.css": 15}
+CORNERS = {"campaign-engine.css": 3, "influence-desk.css": 5, "knowledge.css": 1, "marketing-studio.css": 3, "product-guide.css": 2, "storyboard-editor.css": 1, "style.css": 13, "workspace-focus.css": 14}
 FONTS = {"contract-desk.css": 2, "quote-desk.css": 1, "style.css": 1, "webhook-desk.css": 1, "workspace-focus.css": 2}
 VOID = {"area", "base", "br", "col", "embed", "hr", "img", "input", "link", "meta", "source", "track", "wbr"}
 
@@ -105,6 +105,30 @@ def test_module_styles_take_corners_and_letters_from_the_shared_shapes():
     assert not corners, f"Bo góc viết thẳng: {corners}. Dùng var(--petal), var(--amc-radius) hoặc var(--amc-radius-inner). {GUIDE}"
     fonts = over(r"font-family\s*:", FONTS)
     assert not fonts, f"Kiểu chữ riêng: {fonts}. Chữ đi theo var(--font). {GUIDE}"
+
+
+
+def rules():
+    return [(name, head.strip(), body) for name in modules() for head, body in re.findall(r"([^{}]+)\{([^{}]*)\}", text(name))]
+
+
+def test_a_warning_box_is_as_soft_as_the_cards_around_it():
+    square = [(name, head) for name, head, body in rules() if re.search(r"background(-color)?\s*:\s*var\(--(warn|danger)-bg\)", body)
+              and "padding" in body and "border-radius" not in body]
+    assert not square, f"Hộp báo có góc vuông: {square}. Thêm border-radius:var(--amc-radius-inner). {GUIDE}"
+
+
+def test_an_outline_only_ever_means_keyboard_focus():
+    found = [(name, head) for name, head, body in rules() if re.search(r"outline\s*:\s*(?!none|0)", body) and "focus" not in head and ":active" not in head]
+    assert not found, f"Viền outline ngoài trạng thái focus: {found}. Mục đang chọn dùng nền var(--sky-soft). {GUIDE}"
+
+
+def test_scripts_leave_looks_to_the_styles():
+    looks = re.compile(r"\.style\.(?:color|background\w*|border\w*|boxShadow|font\w*|outline\w*|fill|stroke)\b"
+                       r"|setAttribute\(\s*['\"](?:style|fill|stroke|color|bgcolor)['\"]")
+    found = {p.name: looks.findall(p.read_text("utf-8")) for p in STATIC.glob("*.js")}
+    found = {name: hits for name, hits in found.items() if hits}
+    assert not found, f"Kiểu viết trong mã JS: {found}. Đặt lớp hoặc data-…, viết kiểu trong tệp CSS. {GUIDE}"
 
 
 def test_the_brand_layer_is_last_and_every_module_style_is_linked(page):

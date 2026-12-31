@@ -16,4 +16,5 @@
 .commercial-revise input:not([type=checkbox]),.commercial-revise textarea{width:100%}
 /* The sign form states what is signed next to the box that confirms it. */
 .commercial-sign{display:flex;flex:1 1 20rem;flex-wrap:wrap;gap:.75rem;align-items:center}
-.commercial-sign label{flex:1 1 16rem;font-weight:400}
+.commercial-sign label{display:flex;gap:.5rem;align-items:flex-start;flex:1 1 16rem;font-weight:400}
+.commercial-sign label input[type=checkbox]{flex:none;margin-top:.2rem}

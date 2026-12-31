@@ -63,7 +63,7 @@
 .strategy-handoff article {margin-top:.7rem; padding:.75rem; border:1px solid var(--border); border-radius:.65rem}
 .strategy-handoff blockquote {margin:.4rem 0; border-inline-start:.2rem solid var(--border); padding-inline-start:.75rem; white-space:pre-line}
 .strategy-handoff ul {margin:0; padding-inline-start:1.25rem}
-.strategy-handoff .strategy-error {color:var(--danger); padding:.5rem; background:var(--danger-bg)}
+.strategy-handoff .strategy-error {color:var(--danger); padding:.5rem .7rem; border-radius:var(--amc-radius-inner); background:var(--danger-bg)}
 .strategy-handoff :focus-visible {outline:3px solid var(--focus); outline-offset:2px}
 @media(max-width: 740px) {
   .studio-layout { grid-template-columns: minmax(0, 1fr); }

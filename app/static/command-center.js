@@ -40,6 +40,7 @@ function createCommandCenter(api,screens) {
     body.append(text('strong',name),text('small',detail));
     const chip=text('span',tag,'state-chip');
     if(['Chờ QA','Cần sửa','Đang vướng','Đã dừng','Thất bại'].includes(tag)) chip.dataset.tone='attention';
+      else chip.dataset.tone=workspaceTone(tag);
     li.append(body,chip);
     return li;
   };

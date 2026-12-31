@@ -160,7 +160,7 @@ def test_commissioned_strategy_run_is_bound_to_the_approved_plan(api, width):
         row = card.locator(".engine-row").filter(has_text=queued["id"][:8])
         expect(row).to_have_count(1)
         expect(row.locator("strong")).to_have_text("Chiến lược")
-        expect(row.locator("small")).to_have_text(f"0 checkpoint · {queued['id'][:8]}")
+        expect(row.locator("small")).to_have_text(f"Brief {ref['brief_id'][:8]} · Lượt {queued['id'][:8]} · 0 checkpoint")
         expect(row.locator(".state-chip")).to_have_text("Đã xếp hàng")
         expect(panel.locator(".engine-kpis .metric").filter(has_text="Lượt Workforce").locator("strong")).to_have_text("1")
         # A queued run has produced nothing: no asset in this card opens the QA queue.

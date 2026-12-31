@@ -48,4 +48,4 @@
 #quarter-strategy .capacity-inputs{grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));align-items:end}
 #quarter-strategy .capacity-inputs legend{max-width:100%;font-weight:650;overflow-wrap:anywhere}
 #quarter-strategy .capacity-result{grid-column:1/-1;font-weight:600;font-variant-numeric:tabular-nums}
-#quarter-strategy .capacity-short{padding:.45rem .6rem;border-radius:.35rem;color:var(--warn);background:var(--warn-bg)}
+#quarter-strategy .capacity-short{padding:.45rem .6rem;border-radius:var(--amc-radius-inner);color:var(--warn);background:var(--warn-bg)}

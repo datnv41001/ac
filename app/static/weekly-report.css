@@ -21,6 +21,7 @@
 #weekly-report form{display:grid;gap:12px;max-width:52rem}
 #weekly-report form>button{justify-self:start}
 .weekly-action{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px;border:1px solid var(--border);border-radius:var(--radius);min-width:0}
+.weekly-action legend{font-size:.9375rem;font-weight:600}
 .weekly-action label:first-of-type{grid-column:1/-1}
 .weekly-action button{justify-self:start;min-height:var(--touch)}
 @media(max-width:700px){.weekly-action{grid-template-columns:minmax(0,1fr)}}

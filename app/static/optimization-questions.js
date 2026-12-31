@@ -127,7 +127,7 @@ function createOptimizationQuestions(api) {
   function draw(data) {
     const now=data.standing, top=add(board,'div',null,'questions-standing');
     add(top,'strong',verdicts[now.verdict]);reasons(top,now.missing,data.today);
-    const again=add(board,'button','Tải lại');again.type='button';
+    const again=add(board,'button','Tải lại');again.type='button';again.className='secondary';
     again.onclick=()=>{if(board.querySelector('details[open]>form'))notice.textContent='Đóng biểu mẫu đang mở rồi bấm «Tải lại». Tải lại sẽ xóa nội dung đang nhập.';else load();};
     if(data.plan_id)editor(board,data);
     for(const asked of data.questions){

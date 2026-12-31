@@ -6,6 +6,6 @@
 .rival-item { border-top:1px solid var(--border);padding:.65rem 0; }
 .rival-item p { margin:.3rem 0; }
 .rival-item small { display:block;color:var(--muted); }
-.rival-warning { padding:.5rem;color:var(--danger);background:var(--danger-bg); }
+.rival-warning { padding:.5rem .7rem;border-radius:var(--amc-radius-inner);color:var(--danger);background:var(--danger-bg); }
 .engine-card .rival-check { display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:.6rem;min-height:44px; }
 .rival-check input { width:1.25rem;height:1.25rem;margin:0; }

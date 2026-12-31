@@ -27,7 +27,7 @@ Mục mới trên thanh điều hướng chép nguyên một dòng `.nav` có s�
 |---|---|---|
 | Hành động chính, mỗi khối một nút | `<button>` | Xanh trời, chữ trắng, bo tròn |
 | Hành động phụ | `<button class="secondary">` | Nền trắng, viền nhạt |
-| Đọc lại dữ liệu | `<button id="…-reload">` | Luôn là nút phụ |
+| Đọc lại, thử lại, kiểm tra lại | `<button id="…-reload" class="secondary">`, nút tạo bằng JS cũng thêm lớp `secondary` | Luôn là nút phụ |
 | Mở biểu mẫu tạo mới | `<details id="…-new"><summary>Lập …</summary>` | Viên xanh nhạt có dấu cộng |
 | Xem thêm chi tiết | `<details><summary>…` | Mũi tên xanh |
 | Trạng thái | `<span class="state-chip">`, cần chú ý thêm `data-tone="attention"` | Viên xanh nhạt hoặc vàng nhạt |
@@ -60,6 +60,10 @@ Mọi màu nằm ở đầu [design-system.css](../app/static/design-system.css)
 - **Mảng trời.** Mỗi màn có nhiều nhất một. Hiện dùng ở Tổng quan, Chủ doanh nghiệp và trang đăng nhập. Bông hoa và mặt trời (`amc-petals.svg`) chỉ xuất hiện trong mảng trời, không nằm dưới chữ.
 - **Chữ.** Be Vietnam Pro qua `var(--font)`, ba độ đậm 400, 600 và 700. Tiêu đề viết như câu bình thường, không viết hoa toàn bộ.
 - **Khoảng cách.** `--amc-space-1` đến `--amc-space-6`. Thà để trống còn hơn thêm đường kẻ.
+- **Mục đang chọn.** Nền `--sky-soft`, chữ `--sky-deep`, không viền. `outline` chỉ dành cho bàn phím.
+- **Hộp báo.** Có nền `--warn-bg` hoặc `--danger-bg` thì có `border-radius:var(--amc-radius-inner)`.
+- **Dòng thông báo.** Đặt id kết thúc bằng `-notice`: lúc chưa có chữ nó không chiếm chỗ.
+- **Mã JS.** Chỉ đặt lớp hoặc `data-…`; màu, viền, chữ và bóng viết trong tệp CSS.
 - **Chuyển động.** `--amc-motion` với `--ease`, chỉ khi người dùng chạm vào. Tắt hẳn khi máy yêu cầu giảm chuyển động.
 
 ## Trước khi lưu
