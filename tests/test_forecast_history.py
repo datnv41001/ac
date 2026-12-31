@@ -59,13 +59,19 @@ def test_forecast_history_is_financial_and_campaign_scoped(api, agency, monkeypa
     assert all(marker not in str(rows) for marker in (
         owner["id"], admin["id"], proposal["proposal_id"], decision["id"], owner["email"], body["key"]))
     assert history(api, campaigns + "/" + other["id"], owner, month) == [missing(r["month"]) for r in rows]
+    params = {"month": month, "trend": True}
+    assert api.get(root + PATH, headers=owner["headers"], params=dict(params, trend="invalid")).status_code == 422
+    blank = accepted(api.get(campaigns + "/" + other["id"] + PATH, headers=owner["headers"], params=params))
+    assert blank["order_trend"] == dict(covered_months=0, count=None, average_vnd=None, months=[
+        dict(month=r["month"], count=None, sales_vnd=None, average_vnd=None) for r in rows])
+    for query in ({"month": month}, params):
+        assert api.get(root + PATH, params=query).status_code == 401
+        for actor in (operator, sales, business, editor, stranger, customer):
+            denied = api.get(root + PATH, headers=actor["headers"], params=query)
+            assert denied.status_code in (403, 404) and "654321" not in denied.text
+        wrong_tenant = root.replace(owner["tenant"], operator["tenant"])
+        assert api.get(wrong_tenant + PATH, headers=operator["headers"], params=query).status_code == 404
     params = {"month": month}
-    assert api.get(root + PATH, params=params).status_code == 401
-    for actor in (operator, sales, business, editor, stranger, customer):
-        denied = api.get(root + PATH, headers=actor["headers"], params=params)
-        assert denied.status_code in (403, 404) and "654321" not in denied.text
-    wrong_tenant = root.replace(owner["tenant"], operator["tenant"])
-    assert api.get(wrong_tenant + PATH, headers=operator["headers"], params=params).status_code == 404
     for actor, role in ((operator, "marketing_operator"), (business, "business_owner")):
         team = accepted(api.get(f"{desk}/{role}/revops", headers=actor["headers"], params=params))
         assert all(field not in str(team) for field in ("forecast", "654321", "contracts", "net_vnd", "variance_vnd"))
@@ -163,6 +169,15 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
     end = following.strftime("%Y-%m")
     rows = history(api, root, owner, end)
     assert rows[:3] == [missing(end, -450_000), zero, prior]
+    response = api.get(root + PATH, headers=admin["headers"], params=dict(month=end, analysis=True, trend=True))
+    assert "no-store" in response.headers["cache-control"]
+    data = accepted(response)
+    assert data["months"] == rows and data["analysis"]["compared_count"] == 1
+    assert data["order_trend"] == dict(covered_months=2, count=1, average_vnd=350_000, months=[
+        dict(month=end, count=0, sales_vnd=0, average_vnd=None),
+        dict(month=month, count=0, sales_vnd=0, average_vnd=None),
+        dict(month=initial["month"], count=1, sales_vnd=350_000, average_vnd=350_000),
+        *(dict(month=r["month"], count=None, sales_vnd=None, average_vnd=None) for r in rows[3:])])
     for row in rows[:3]:
         view = report(api, root, admin, row["month"])
         assert row["net_vnd"] == view["figures"]["net_vnd"]

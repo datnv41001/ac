@@ -55,6 +55,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 28. MS187 kiểm chênh lệch số đơn và bình quân mỗi đơn bằng `tests/test_reduction_math.py`. Kiểm API có phân trang trên SQLite và PostgreSQL bằng `tests/test_order_reductions.py`, giao diện bằng `tests/browser_trace.py` và `tests/test_interface_style.py`. [Quy tắc làm tròn và tách biến động](V2-M06-FORECAST.md#số-đơn-và-bình-quân-mỗi-đơn).
 
+29. MS188 kiểm xu hướng bằng `tests/test_reduction_math.py::test_six_month_order_trend_weights_closed_sales_and_preserves_gaps`. Trong `tests/test_forecast_history.py`, chọn hai ca kiểm quyền và đối chiếu bút toán với SQLite và PostgreSQL. Kiểm bảng thu gọn, số liệu bất nhất và hai thang đo trong `tests/browser_variance.py`, điều hướng trong `tests/browser_forecast_history.py`, quy chuẩn trong `tests/test_interface_style.py`. [Cách đọc](V2-M06-FORECAST.md#đơn-bán-theo-tháng).
+
 ## CI
 
 | Sự kiện | Phạm vi |

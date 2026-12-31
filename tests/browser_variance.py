@@ -30,7 +30,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
     def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
         root = base + "/campaigns/" + plan["campaign_id"]
         report = root + "/revops"
-        history = report + "/forecast/history?analysis=true&month="
+        history = report + "/forecast/history?analysis=true&trend=true&month="
         admin = reader(api, owner, "admin")
         for inquiry in (first, second):
             win(api, owner, sales, base, plan, inquiry)
@@ -105,6 +105,23 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     expect(mark).to_have_attribute("x", str(left))
                     expect(mark).to_have_attribute("width", str(width))
 
+                trend = section.locator(".order-trend")
+                title = trend.locator("summary")
+                expect(title).to_contain_text("2 đơn · 2.150.000 VND/đơn · 3/5 tháng đã kết thúc")
+                expect(trend).not_to_have_attribute("open", "")
+                title.press("Space")
+                points = trend.locator("[data-month]")
+                expect(points).to_have_count(6)
+                expect(points.first).to_contain_text("Tạm tính")
+                expect(points.nth(1)).to_have_attribute("data-month", high)
+                expect(points.locator("bdi")).to_have_text([
+                    "0", "—", "1", "2.150.000", "0", "—", "1", "2.150.000", "—", "—", "—", "—"])
+                expect(trend.get_by_role("table")).to_have_accessible_name("Số đơn bán và bình quân mỗi đơn")
+                expect(trend.get_by_role("rowheader")).to_have_count(6)
+                expect(trend.get_by_role("columnheader")).to_have_text(["Tháng", "Đơn", "Bình quân (đ)"])
+                expect(points.locator("svg[aria-hidden=true] rect")).to_have_count(4)
+                expect(points.nth(1).locator("rect").first).to_have_attribute("width", "100%")
+                title.blur()
                 for width, height in ((1440, 900), (820, 1180), (390, 844), (320, 740)):
                     size = {"width": width, "height": height}
                     page.set_viewport_size(size)
@@ -124,6 +141,8 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                         full = max(height, section.evaluate("e => e.offsetHeight + 40"))
                         page.set_viewport_size(dict(size, height=full))
                         section.screenshot(path=out / (label + ".png"), animations="disabled")
+                        assert trend.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                        trend.screenshot(path=out / (label.replace("variance", "trend") + ".png"), animations="disabled")
                         page.set_viewport_size(size)
 
                 # Replay corrupt aggregates on the same campaign. No rows or amounts may remain.
@@ -144,7 +163,50 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     expect(summary).to_have_count(0)
                     toggle.press("Enter")
                     expect(section).to_have_attribute("data-state", "idle")
+                # Same gross, three orders instead of one. Exercise independent scales and the weighted mean.
+                def split_sale(route):
+                    response = route.fetch()
+                    body = response.json()
+                    window = body["order_trend"]
+                    window["months"][3].update(count=3, average_vnd=716_667)
+                    window.update(count=4, average_vnd=1_075_000)
+                    route.fulfill(response=response, json=body)
+
+                page.route("**" + history + current, split_sale, times=1)
+                toggle.press("Enter")
+                expect(title).to_contain_text("4 đơn · 1.075.000 VND/đơn")
+                title.press("Enter")
+                expect(points.nth(3).locator("bdi")).to_have_text(["3", "716.667"])
+                for index, column in ((1, 0), (3, 1)):
+                    width = points.nth(index).locator("rect").nth(column).get_attribute("width")
+                    assert float(width.rstrip("%")) == pytest.approx(100 / 3, abs=0.001)
+                toggle.press("Enter")
+                expect(section).to_have_attribute("data-state", "idle")
+                for change in ("average", "count", "sequence", "missing", "gross"):
+                    def tamper(route):
+                        response = route.fetch()
+                        body = response.json()
+                        series = body["order_trend"]["months"]
+                        if change == "average":
+                            body["order_trend"]["average_vnd"] = 1
+                        elif change == "count":
+                            series[1]["count"] = True
+                        elif change == "sequence":
+                            series.reverse()
+                        elif change == "gross":
+                            series[0].update(count=1, sales_vnd=10, average_vnd=10)
+                        else:
+                            series[-1].update(count=0, sales_vnd=0)
+                        route.fulfill(response=response, json=body)
+                    page.route("**" + history + current, tamper, times=1)
+                    toggle.press("Enter")
+                    expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
+                    expect(rows).to_have_count(0)
+                    expect(trend).to_have_count(0)
+                    toggle.press("Enter")
+                    expect(section).to_have_attribute("data-state", "idle")
                 select(short)
+                expect(title).to_contain_text("1 đơn · 2.150.000 VND/đơn · 2/6 tháng đã kết thúc")
                 expect(summary.locator("bdi")).to_have_text(["-250.000 VND", "250.000 VND", "-250.000 VND"])
                 expect(summary).to_contain_text("2/6 tháng đã kết thúc")
                 select(exact)
@@ -152,6 +214,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(summary).not_to_contain_text("Lệch nhiều nhất")
                 expect(rows.locator("svg")).to_have_count(0)
                 select("2000-01")
+                expect(trend).to_have_count(0)
                 expect(summary).to_have_count(0)
                 expect(section.locator(".variance-empty")).to_contain_text("Chưa có tháng")
                 expect(rows).to_have_count(1)

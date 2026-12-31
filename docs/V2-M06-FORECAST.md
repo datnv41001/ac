@@ -254,4 +254,25 @@ Trên trang đầu khi `compare=true` và đủ điều kiện, `comparison.orde
 - `volume_effect_vnd` lấy (n₁ − n₀) × S₀/n₀ rồi làm tròn. `average_effect_vnd` lấy S₁ − S₀ trừ tác động số đơn đã làm tròn, bao gồm phần dư. Mỗi tác động vượt ±(2⁵³ − 1) được gửi dưới dạng chuỗi số nguyên thập phân để trình duyệt đối chiếu chính xác.
 - Kỳ chỉ có điều chỉnh vẫn có 0 đơn. Bình quân của kỳ đó, chênh lệch bình quân và cả hai tác động đều là `null`. Nếu thiếu kỳ so sánh thì ẩn cả khối. Không thêm truy vấn, quyền hoặc bảng. Khi lùi chỉ phần MS187, đồng bộ API và giao diện về MS186.
 
+## Đơn bán theo tháng
+
+Từ MS188, trong **Lịch sử dự báo**, mở **Đơn bán theo tháng** dưới bảng dự báo. Chọn tháng đối soát để đổi mốc cuối. Các dòng xếp từ mới đến cũ. Cột số đơn và cột bình quân theo đồng dùng hai thang đo riêng, mỗi thanh dài nhất ứng với giá trị lớn nhất đang hiển thị của cột đó. Chỉ so độ dài trong cùng cột.
+
+- Một đơn được tính tại tháng xác nhận bán gốc. Các lần hoàn, hủy hoặc sửa giá không tạo đơn mới. Giữ cách tính bình quân MS187.
+- Số bán thực tế không phụ thuộc việc duyệt dự báo. Điều kiện duyệt vẫn áp dụng khi phân tích sai lệch dự báo và truy nguyên chứng từ.
+- Tháng chưa có bút toán hiện hai dấu **—**. Tháng chỉ có điều chỉnh hiện **0** đơn và **—** cho bình quân. Ẩn cả mục nếu toàn cửa sổ chưa có bút toán.
+- Dòng **Tạm tính** hiện số liệu đến lúc xem. Tổng và bình quân ở tiêu đề chỉ dùng các tháng đã kết thúc có chứng từ. Tỷ lệ tháng cho biết có bao nhiêu tháng trong số đã kết thúc có dữ liệu.
+- Ví dụ có tháng bán 1 đơn giá 100.000 đ và tháng bán 3 đơn giá 200.000 đ mỗi đơn. Cả kỳ bán được 4 đơn, bình quân 700.000 / 4 = 175.000 đ. Chỉ làm tròn sau khi chia, nửa đồng làm tròn lên.
+
+Thêm `trend=true` vào API lịch sử để nhận `order_trend` cùng dữ liệu gốc. Có thể dùng độc lập hoặc cùng `analysis=true`. Khi bỏ cờ hoặc đặt `false`, các trường cũ giữ nguyên. Tái sử dụng sổ và quyền tài chính của chiến dịch, không thêm truy vấn hoặc trả mã đơn.
+
+| Trường | Ý nghĩa |
+|---|---|
+| `months[]` | Cùng tháng và thứ tự như lịch sử, tối đa sáu kỳ theo giờ Việt Nam, sớm nhất là 01/2000 |
+| `month`, `count`, `sales_vnd`, `average_vnd` mỗi dòng | Kỳ, số đơn, tổng bán gốc và bình quân. Thiếu chứng từ thì cả ba số là `null` |
+| `covered_months` | Số tháng đã kết thúc có chứng từ, kể cả tháng chỉ có điều chỉnh |
+| `count`, `average_vnd` cấp ngoài | Số đơn và bình quân có trọng số của các kỳ đã kết thúc. Thiếu mẫu thì số đơn là `null`. Không có đơn thì bình quân là `null` |
+
+Khi dữ liệu tháng chọn đã thay đổi về tổng bán hoặc số ròng, chọn lại **Xem báo cáo**. Nếu cần lùi, đồng bộ API và giao diện về MS187. Không thay đổi cơ sở dữ liệu.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

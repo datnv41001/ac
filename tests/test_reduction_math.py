@@ -4,7 +4,7 @@ from random import Random
 import pytest
 from fastapi import HTTPException
 
-from app.revops_forecast import trace_page
+from app.revops_forecast import history_months, order_trend, trace_page
 from test_forecast_math import approved
 from test_trace_math import MONTH, move
 
@@ -143,6 +143,33 @@ def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
     with pytest.raises(HTTPException) as exc:
         compare(first["snapshot"])
     assert exc.value.status_code == 409
+
+
+def test_six_month_order_trend_weights_closed_sales_and_preserves_gaps():
+    rows = [dict(month=m) for m in history_months(MONTH)]
+
+    def sale(key, month, amount):
+        return dict(line(key, key, amount), month=month, sale_month=month, kind="sale",
+                    occurred_at=month + "-01T00:00:00Z")
+
+    old = sale("old", "2026-07", 900)
+    first = sale("first", "2026-08", 100)
+    books = [old, first, *(sale(str(i), "2026-12", 200) for i in range(3)), sale("open", MONTH, 10_000)]
+    result = order_trend(rows, books, MONTH)
+    assert [p["month"] for p in result["months"]] == history_months(MONTH)
+    assert [p["count"] for p in result["months"]] == [1, 3, None, None, None, 1]
+    assert [p["average_vnd"] for p in result["months"]] == [10_000, 200, None, None, None, 100]
+    assert result["covered_months"] == 2 and result["count"] == 4 and result["average_vnd"] == 175
+    assert order_trend(rows, books, "2027-02")["average_vnd"] == 2140
+    assert order_trend(rows, books[-1:], MONTH)["count"] is None
+    refund = dict(line("refund", "old", -1), sale_month=old["month"], kind="refund")
+    zero = order_trend(rows, [old, refund], "2027-02")
+    assert zero["count"] == 0 and zero["average_vnd"] is None and zero["covered_months"] == 1
+    for invalid in [first, dict(books[-1], rfq_id="first", receipt_id="again"),
+                    dict(refund, sale_month="2026-10")]:
+        with pytest.raises(HTTPException) as conflict:
+            order_trend(rows, books + [invalid], MONTH)
+        assert conflict.value.status_code == 409
 
 
 def test_order_metrics_use_initial_sales_and_unrounded_means_across_pages():

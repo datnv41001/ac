@@ -356,6 +356,46 @@ def analyze_variance(rows, current_month):
                 absolute_error_vnd=sum(map(abs, errors)) if errors else None, largest_month=month if peak else None)
 
 
+def order_trend(rows, book, current_month):
+    """Actual sales are independent of forecast approval. Keep gaps and provisional months visible."""
+    periods_by_month = {row["month"]: {} for row in rows}
+    receipts, cancelled, origins = set(), set(), {}
+    sales = {}
+    for entry in book:
+        month = entry["month"]
+        if month not in periods_by_month:
+            continue
+        _check_movement(entry, month, receipts)
+        _accumulate_order(periods_by_month[month], cancelled, entry, False)
+        order = entry["rfq_id"]
+        origin = entry["sale_month"]
+        if origins.setdefault(order, origin) != origin:
+            conflict("Tháng bán của đơn khác nhau giữa các kỳ.")
+        if entry["kind"] == "sale":
+            sales[month] = sales.get(month, 0) + entry["amount_vnd"]
+        elif origin in periods_by_month and order not in periods_by_month[origin]:
+            conflict("Thiếu bút toán bán của đơn trong kỳ.")
+
+    points = []
+    covered = count = gross = 0
+    for row in rows:
+        month = row["month"]
+        orders = periods_by_month[month]
+        if not orders:
+            points.append(dict(month=month, count=None, sales_vnd=None, average_vnd=None))
+            continue
+        n = sum(order["sale_month"] == month for order in orders.values())
+        total = sales.get(month, 0)
+        points.append(dict(month=month, count=n, sales_vnd=total,
+                           average_vnd=_rounded_ratio(total, n) if n else None))
+        if month < current_month:
+            covered += 1
+            count += n
+            gross += total
+    return dict(months=points, covered_months=covered, count=count if covered else None,
+                average_vnd=_rounded_ratio(gross, count) if count else None)
+
+
 def history(store, campaign_id, end, book):
     months = history_months(end)
     result = KnowledgeCommand.result

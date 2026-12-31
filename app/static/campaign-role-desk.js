@@ -1114,7 +1114,68 @@ function createCampaignRoleDesk(api,mayLeave) {
         heading.focus();readPage();
       }
 
-      function show(rows,analysis){
+      // Fit the same calendar window as the forecasts. Never turn missing receipts into zero orders.
+      function verifiedTrend({months,order_trend:trend}){
+        if(!Array.isArray(trend?.months) || trend.months.length!==months.length)return false;
+        let count=0n,gross=0n,covered=0;
+        const mean=(sum,n)=>n?Number((sum+n/2n)/n):null;
+        for(const [i,point] of trend.months.entries()){
+          if(point?.month!==months[i].month)return false;
+          const {count:n,sales_vnd:sales,average_vnd:average}=point;
+          if(i===0 && sales!==data.figures.sales_vnd)return false;
+          if(months[i].net_vnd===null){
+            if(n!==null || sales!==null || average!==null)return false;
+            continue;
+          }
+          if(!Number.isSafeInteger(n) || n<0 || !Number.isSafeInteger(sales) || sales<n ||
+            (!n && sales!==0) || average!==mean(BigInt(sales),BigInt(n)))return false;
+          if(i===0 && data.status==='running')continue;
+          covered++;count+=BigInt(n);gross+=BigInt(sales);
+        }
+        return covered===trend.covered_months && count<=BigInt(Number.MAX_SAFE_INTEGER) &&
+          trend.count===(covered?Number(count):null) && trend.average_vnd===mean(gross,count);
+      }
+
+      function showTrend(trend){
+        const points=trend.months;
+        if(points.every(p=>p.count===null))return;
+        const block=node(body,'details');block.className='order-trend';
+        const title=node(block,'summary');
+        node(title,'strong','Đơn bán theo tháng');
+        const format=n=>n===null?'—':n.toLocaleString('vi-VN');
+        if(trend.covered_months){
+          const hint=trend.average_vnd===null?'':' · '+money(trend.average_vnd)+'/đơn';
+          const closed=points.length-(data.status==='running'?1:0);
+          node(title,'small',format(trend.count)+' đơn'+hint+' · '+trend.covered_months+'/'+closed+' tháng đã kết thúc');
+        }
+        const list=node(block,'div');list.className='trend-list';
+        list.setAttribute('role','table');list.setAttribute('aria-label','Số đơn bán và bình quân mỗi đơn');
+        const labels=node(list,'div');labels.setAttribute('role','row');
+        for(const label of ['Tháng','Đơn','Bình quân (đ)'])node(labels,'span',label).setAttribute('role','columnheader');
+        const peak=key=>Math.max(...points.map(p=>p[key] || 0));
+        const maxCount=peak('count'),maxMean=peak('average_vnd');
+        function plot(row,label,value,text,max){
+          const cell=node(row,'div');cell.setAttribute('role','cell');
+          node(cell,'bdi',text);
+          cell.setAttribute('aria-label',label+' '+(value===null?'chưa có dữ liệu':text));
+          if(!value)return;
+          const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+          svg.setAttribute('aria-hidden','true');
+          const rect=document.createElementNS(svg.namespaceURI,'rect');
+          rect.setAttribute('width',value/max*100+'%');rect.setAttribute('height','100%');
+          svg.append(rect);cell.append(svg);
+        }
+        for(const point of points){
+          const row=node(list,'div');row.dataset.month=point.month;
+          row.setAttribute('role','row');
+          const period=node(row,'span',forecastMonth(point.month));period.setAttribute('role','rowheader');
+          if(point.month===end && data.status==='running')node(period,'small','Tạm tính');
+          plot(row,'Số đơn',point.count,format(point.count),maxCount);
+          plot(row,'Bình quân mỗi đơn',point.average_vnd,format(point.average_vnd),maxMean);
+        }
+      }
+
+      function show(rows,analysis,trend){
         const peak=summarize(rows,analysis);
         const table=node(body,'table'), host=node(body,'div');
         host.id='forecast-trace';
@@ -1160,6 +1221,7 @@ function createCampaignRoleDesk(api,mayLeave) {
             }
           }
         }
+        showTrend(trend);
         node(body,'p','Chênh lệch = doanh thu ròng − dự báo đã duyệt. Chọn số gạch chân để xem bút toán.');
       }
 
@@ -1171,7 +1233,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         body.replaceChildren();section.dataset.state='loading';
         note.textContent='Đang đọc lịch sử dự báo…';
         try{
-          const result=await api(path+'/forecast/history?analysis=true&month='+encodeURIComponent(end),'GET',null,false,request.signal);
+          const result=await api(path+'/forecast/history?analysis=true&trend=true&month='+encodeURIComponent(end),'GET',null,false,request.signal);
           if(!valid() || request!==historyRequest)return;
           if(!verified(result)){
             section.dataset.state='error';
@@ -1188,7 +1250,12 @@ function createCampaignRoleDesk(api,mayLeave) {
             note.textContent='Không thể xác minh sai lệch. Chọn “Xem báo cáo” để cập nhật.';
             return;
           }
-          show(result.months,result.analysis);
+          if(!verifiedTrend(result)){
+            section.dataset.state='error';
+            note.textContent='Không thể xác minh số đơn. Chọn “Xem báo cáo” để cập nhật.';
+            return;
+          }
+          show(result.months,result.analysis,result.order_trend);
           note.textContent='';section.dataset.state='ready';
         }catch(e){
           if(!valid() || request!==historyRequest)return;

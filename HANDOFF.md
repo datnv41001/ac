@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS188 · Xu hướng đơn bán trong sáu tháng · 31/12/2026
+
+Mở [Lịch sử dự báo → Đơn bán theo tháng](docs/V2-M06-FORECAST.md#đơn-bán-theo-tháng). Tách kỳ tạm tính, tháng thiếu chứng từ và tháng chỉ có điều chỉnh. Bình quân toàn kỳ tính theo số đơn thực tế của các tháng đã kết thúc. Không thêm quyền hay bảng. Đọc mục 0 của sổ khi tiếp quản.
+
 ## MS187 · Số đơn và bình quân mỗi đơn · 31/12/2026
 
 Trong [đối chiếu tháng](docs/V2-M06-FORECAST.md), mở **Doanh thu ròng so với** tháng trước để xem số đơn, bình quân và tác động lên tiền bán. Đếm mỗi đơn khi bán lần đầu. Kiểm cả kỳ chỉ hoàn tiền và giao dịch ghi muộn. Giữ quyền tài chính, schema và sàn đầy đủ MS185. Đọc mục 0 của sổ trước khi tiếp quản.
