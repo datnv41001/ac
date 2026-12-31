@@ -61,6 +61,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 31. MS190 kiểm ba ca trong `tests/test_reduction_math.py` về xu hướng, hai kỳ liên tiếp và bình quân trước làm tròn. Kiểm quyền và số liệu 12 tháng trên hai DB bằng hai ca MS189 ở `tests/test_forecast_history.py`. Kiểm catalog, quy chuẩn giao diện, `tests/browser_variance.py` và `tests/browser_trace.py` do dùng chung phép tính. [Cách đối chiếu](V2-M06-FORECAST.md#tác-động-lên-doanh-thu-hai-kỳ).
 
+32. MS191 kiểm ba ca về điều chỉnh bù trừ, xu hướng và hai kỳ trong `tests/test_reduction_math.py`. Kiểm quyền và đối chiếu 12 tháng trên SQLite, PostgreSQL bằng hai ca MS189 ở `tests/test_forecast_history.py`. Kiểm catalog và giao diện, gồm `tests/browser_variance.py` và `tests/browser_trace.py` do dùng chung phân loại bút toán. [Quy tắc phân nhóm](V2-M06-FORECAST.md#chi-tiết-điều-chỉnh-hai-kỳ).
+
 ## CI
 
 | Sự kiện | Phạm vi |

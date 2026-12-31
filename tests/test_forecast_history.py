@@ -200,6 +200,10 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
         if i >= 4:
             walk.send("sales", owner, rfq_id="sibling", step="refund", amount_vnd=1_000, expected_revision=i + 2,
                       occurred_at=following.isoformat(), reason="Hoàn từng phần.")
+    # Equal and opposite corrections leave the old totals intact but must both remain observable.
+    for revision, amount in ((6, 310_000), (7, 300_000)):
+        walk.send("sales", owner, rfq_id="third", step="correct", amount_vnd=amount, expected_revision=revision,
+                  occurred_at=following.isoformat(), reason="Điều chỉnh giá cuối kỳ.")
     current = advance_month(monkeypatch, following)
     results = []
     for at in (current, following):
@@ -219,6 +223,15 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
     # Sales, corrections, cancellation and refunds are independently observable in the real journal.
     keys = [p["month"] for period in ("recent", "previous") for p in pair[period]["months"]]
     amounts = [-1_000] * 5 + [299_000, -1_000, -1_000, 500_000, -450_000, 0, 450_000]
-    assert pair["impact"] == dict(volume_effect_vnd=-425_000, average_effect_vnd=-125_000,
+    def breakdown(before, after, amounts):
+        return dict(previous_vnd=before, recent_vnd=after, delta_vnd=after - before,
+                    by_month_vnd=dict(zip(keys, amounts, strict=True)))
+
+    adjustments = dict(
+        refund=breakdown(-52_000, -6_000, [-1_000] * 8 + [0, 0, -50_000, 0]),
+        cancellation=breakdown(-450_000, 0, [0] * 9 + [-450_000, 0, 0]),
+        correction_up=breakdown(150_000, 10_000, [10_000] + [0] * 9 + [50_000, 100_000]),
+        correction_down=breakdown(0, -10_000, [-10_000] + [0] * 11))
+    assert pair["impact"] == dict(volume_effect_vnd=-425_000, average_effect_vnd=-125_000, adjustments=adjustments,
                                   sales_delta_vnd=-550_000, adjustments_delta_vnd=346_000, net_delta_vnd=-204_000,
                                   net_by_month_vnd=dict(zip(keys, amounts, strict=True)))

@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS191 · V2-M06 ngày 31/12/2026.** [Chi tiết điều chỉnh hai kỳ](V2-M06-FORECAST.md#chi-tiết-điều-chỉnh-hai-kỳ) trong lab. Theo dõi thay đổi do hoàn, hủy và hai chiều sửa giá. Đối chiếu từng tháng và cả kỳ với số ròng. Chưa xác minh giao dịch ngoài hệ thống.
+
 **MS190 · V2-M06 ngày 31/12/2026.** [Tác động lên doanh thu hai kỳ](V2-M06-FORECAST.md#tác-động-lên-doanh-thu-hai-kỳ) trong lab. Dùng bình quân kỳ trước để tách thay đổi tiền bán, kiểm điều chỉnh và doanh thu ròng theo tháng. Chưa đối soát với hệ thống ngoài.
 
 **MS189 · V2-M06 ngày 31/12/2026.** [So sánh hai kỳ sáu tháng](V2-M06-FORECAST.md#so-sánh-hai-kỳ-sáu-tháng) trong lab. Số đơn bán gốc, giá trị bình quân và chênh lệch có dấu. Kỳ thiếu bút toán hiển thị số tháng có dữ liệu. Chưa xác minh với hệ thống ngoài.

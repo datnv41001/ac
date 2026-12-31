@@ -193,6 +193,16 @@ def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
     impact = result["impact"]
     assert impact["volume_effect_vnd"] == 201 and impact["average_effect_vnd"] == -3
     assert impact["sales_delta_vnd"] == impact["net_delta_vnd"] == 198 and impact["adjustments_delta_vnd"] == 0
+    groups = impact["adjustments"]
+    assert groups["refund"]["recent_vnd"] == groups["refund"]["previous_vnd"] == -5
+    assert all(group["delta_vnd"] == 0 for group in groups.values())
+    up = dict(row("up", MONTH, 7, "a0"), kind="correction")
+    down = dict(up, receipt_id="down", amount_vnd=-7)
+    balanced = compare(closed + [up, down])["impact"]
+    assert balanced["adjustments_delta_vnd"] == 0
+    assert balanced["adjustments"]["correction_up"]["delta_vnd"] == 7
+    assert balanced["adjustments"]["correction_down"]["delta_vnd"] == -7
+    assert balanced["net_by_month_vnd"] == impact["net_by_month_vnd"]
     # Equal sales can hide opposing effects. A negative half tie rounds away from zero.
     half = [prior[0], prior[2], dict(recent[0], amount_vnd=201)]
     flat = compare(half + refunds)["impact"]
@@ -212,6 +222,9 @@ def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
     assert zero["recent"]["average_vnd"] is zero["average_delta_vnd"] is None
     assert zero["impact"]["sales_delta_vnd"] == -301 and zero["impact"]["net_delta_vnd"] == -306
     assert zero["impact"]["volume_effect_vnd"] is zero["impact"]["average_effect_vnd"] is None
+    assert zero["impact"]["adjustments"]["refund"]["delta_vnd"] == -5
+    # Adjustments posted in the provisional month never enter either complete window.
+    assert compare(closed + [row("new", "2027-02", -2, "a0")], "2027-02") == result
     assert compare([], "2000-11") is None and compare([], "2000-12")["previous"]["covered_months"] == 0
     assert compare([], "2000-12", "2000-12") is None
     for extra in (dict(recent[0], receipt_id="a0", rfq_id="another"), dict(recent[0], receipt_id="x", rfq_id="a0")):

@@ -682,6 +682,9 @@ function createCampaignRoleDesk(api,mayLeave) {
         };
       }
 
+      const adjustmentNames={refund:'Hoàn tiền',cancellation:'Hủy đơn',
+        correction_down:'Sửa giá giảm',correction_up:'Sửa giá tăng'};
+
       function openTrace(item,trigger,host,prior){
         const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
         traceRequest?.abort();traceRequest=null;closeOrder();
@@ -709,8 +712,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         let last=null, ranking=null;
         const byReduction=(a,b)=>a.net_vnd-b.net_vnd || (a.rfq_id===b.rfq_id?0:a.rfq_id<b.rfq_id?-1:1);
 
-        const categories={sale:'Bán hàng',refund:'Hoàn tiền',cancellation:'Hủy đơn',
-          correction_down:'Sửa giá giảm',correction_up:'Sửa giá tăng'};
+        const categories={sale:'Bán hàng',...adjustmentNames};
         const totals=Object.fromEntries(Object.keys(categories).map(k=>[k,{count:0,net:0}]));
         let adjustments, comparison;
 
@@ -1138,6 +1140,37 @@ function createCampaignRoleDesk(api,mayLeave) {
         return {gross,count,covered};
       }
 
+      function isWireAmount(value){
+        return Number.isSafeInteger(value) || (typeof value==='string' && /^-?[1-9][0-9]{15,31}$/.test(value) &&
+          wireAmount(BigInt(value))===value);
+      }
+
+      function verifiedAdjustmentsByPeriod(pair,calendar,ledger){
+        const groups=pair.impact.adjustments;
+        const keys=Object.keys(adjustmentNames);
+        if(!groups || Object.keys(groups).length!==keys.length)return false;
+        const totals=Array(calendar.length).fill(0n);
+        let change=0n;
+        for(const key of keys){
+          const group=groups[key],amounts=group?.by_month_vnd;
+          if(!amounts || Object.keys(amounts).length!==calendar.length)return false;
+          let previous=0n,recent=0n;
+          for(const [i,month] of calendar.entries()){
+            if(!isWireAmount(amounts[month]))return false;
+            const amount=BigInt(amounts[month]);
+            if(key==='correction_up'?amount<0n:amount>0n)return false;
+            totals[i]+=amount;
+            if(i<6)recent+=amount;else previous+=amount;
+          }
+          if(group.previous_vnd!==wireAmount(previous) || group.recent_vnd!==wireAmount(recent) ||
+            group.delta_vnd!==wireAmount(recent-previous))return false;
+          change+=recent-previous;
+        }
+        const points=pair.recent.months.concat(pair.previous.months);
+        return pair.impact.adjustments_delta_vnd===wireAmount(change) &&
+          points.every((point,i)=>BigInt(point.sales_vnd)+totals[i]===BigInt(ledger[point.month]));
+      }
+
       function verifiedTrend({months,order_trend:trend}){
         const skip=data.status==='running'?1:0;
         if(!checkedWindow(trend,months.map(row=>row.month),skip) ||
@@ -1167,13 +1200,12 @@ function createCampaignRoleDesk(api,mayLeave) {
         let net=0n;
         for(const [i,month] of calendar.entries()){
           const value=ledger[month];
-          if(!Number.isSafeInteger(value) && !(typeof value==='string' && /^-?[1-9][0-9]{15,31}$/.test(value) &&
-            wireAmount(BigInt(value))===value))return false;
+          if(!isWireAmount(value))return false;
           net+=i<6?BigInt(value):-BigInt(value);
         }
         const sales=last.gross-prior.gross;
         return impact.sales_delta_vnd===wireAmount(sales) && impact.net_delta_vnd===wireAmount(net) &&
-          impact.adjustments_delta_vnd===wireAmount(net-sales);
+          impact.adjustments_delta_vnd===wireAmount(net-sales) && verifiedAdjustmentsByPeriod(pair,calendar,ledger);
       }
 
       function showPeriods(block,pair,format){
@@ -1211,6 +1243,23 @@ function createCampaignRoleDesk(api,mayLeave) {
           ['Doanh thu ròng',impact.net_delta_vnd]]){
           const row=node(totals,'div');row.className='adjustment-row';
           node(row,'span',label);node(row,'bdi',signedAmount(value));
+        }
+        const groups=impact.adjustments;
+        const active=Object.keys(adjustmentNames).filter(key=>groups[key].previous_vnd!==0 || groups[key].recent_vnd!==0);
+        if(!active.length)return;
+        const magnitude=key=>{
+          const change=BigInt(groups[key].delta_vnd);
+          return change<0n?-change:change;
+        };
+        active.sort((a,b)=>magnitude(a)===magnitude(b)?0:magnitude(a)>magnitude(b)?-1:1);
+        const details=node(region,'details');details.className='period-adjustments';
+        node(details,'summary','Chi tiết điều chỉnh');
+        for(const key of active){
+          const group=groups[key];
+          const row=node(details,'div');row.className='adjustment-row';row.dataset.kind=key;
+          node(row,'span',adjustmentNames[key]);
+          node(row,'bdi',signedAmount(group.delta_vnd));
+          node(row,'small',signedAmount(group.previous_vnd)+' → '+signedAmount(group.recent_vnd));
         }
       }
 

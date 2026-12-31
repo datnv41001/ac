@@ -107,7 +107,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     expect(mark).to_have_attribute("width", str(width))
 
                 trend = section.locator(".order-trend")
-                title = trend.locator("summary")
+                title = trend.locator(":scope > summary")
                 expect(title).to_contain_text("2 đơn · 2.150.000 VND/đơn · 3/5 tháng đã kết thúc")
                 expect(trend).not_to_have_attribute("open", "")
                 title.press("Space")
@@ -117,6 +117,8 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).to_contain_text("Cần đủ chứng từ")
                 expect(pair.locator("bdi")).to_have_count(0)
                 expect(pair.locator(".period-totals")).to_have_count(0)
+                details = pair.locator(".period-adjustments")
+                expect(details).to_have_count(0)
                 points = trend.locator("[data-month]")
                 expect(points).to_have_count(6)
                 expect(points.first).to_contain_text("Tạm tính")
@@ -242,7 +244,10 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                      quantity="5", location="Xưởng", occurred_at=last.isoformat(), contact_purpose="quote_request",
                      required_date=(last + timedelta(days=14)).date().isoformat())
                 steps = [("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"}),
-                         ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": 350_000})]
+                         ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": 350_000}),
+                         ("correct", {"amount_vnd": 400_000, "reason": "Sửa tăng."}),
+                         ("correct", {"amount_vnd": 300_000, "reason": "Sửa giảm."}),
+                         ("cancel", {"reason": "Hủy đơn."})]
                 for revision, (step, fields) in enumerate(steps, 1):
                     send("sales", owner, rfq_id="extra", step=step, expected_revision=revision, occurred_at=last.isoformat(), **fields)
                 running = advance_month(clock, last)
@@ -258,7 +263,15 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 effects = pair.locator(".sales-effect")
                 totals = pair.locator(".period-totals bdi")
                 expect(effects).to_have_text(["Tác động -2.150.000 đ", "Tác động -1.800.000 đ"])
-                expect(totals).to_have_text(["-3.950.000 đ", "+510.000 đ", "-3.440.000 đ"])
+                expect(totals).to_have_text(["-3.950.000 đ", "+160.000 đ", "-3.790.000 đ"])
+                expect(details).not_to_have_attribute("open", "")
+                details.locator("summary").press("Space")
+                expect(details.locator(".adjustment-row span")).to_have_text(
+                    ["Hoàn tiền", "Hủy đơn", "Sửa giá giảm", "Sửa giá tăng"])
+                expect(details.locator("bdi")).to_have_text(["+510.000 đ", "-300.000 đ", "-100.000 đ", "+50.000 đ"])
+                expect(details.locator("small")).to_have_text([
+                    "-570.000 đ → -60.000 đ", "0 đ → -300.000 đ", "0 đ → -100.000 đ", "0 đ → +50.000 đ"])
+                details.locator("summary").blur()
                 expect(pair).to_contain_text("2 → 1")
                 expect(pair).to_contain_text("2.150.000 → 350.000")
                 expect(pair).to_contain_text("/".join(exact.split("-")[::-1]))
@@ -279,7 +292,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).to_have_text(labels)
 
                 # Even compensating changes must not pass by merely preserving the displayed totals.
-                for fault in ("average", "effects", "adjustments", "net", "missing"):
+                for fault in ("average", "effects", "adjustments", "net", "missing", "swap", "shift", "omit", "sign"):
                     def wrong_delta(route):
                         response = route.fetch()
                         body = response.json()
@@ -293,6 +306,20 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                         elif fault == "adjustments":
                             impact["adjustments_delta_vnd"] += 1
                             impact["net_delta_vnd"] += 1
+                        elif fault == "swap":
+                            impact["adjustments"]["refund"]["delta_vnd"] -= 1
+                            impact["adjustments"]["cancellation"]["delta_vnd"] += 1
+                        elif fault == "shift":
+                            # Keep the category and period totals intact but shift one đồng between months.
+                            for i, sign in enumerate((1, -1)):
+                                key = data["recent"]["months"][i]["month"]
+                                impact["adjustments"]["refund"]["by_month_vnd"][key] += sign
+                        elif fault == "omit":
+                            del impact["adjustments"]["correction_down"]
+                        elif fault == "sign":
+                            # Reverse the directions without changing net, month or period totals.
+                            groups = impact["adjustments"]
+                            groups["correction_up"], groups["correction_down"] = groups["correction_down"], groups["correction_up"]
                         elif fault == "net":
                             for i, sign in enumerate((1, -1)):
                                 impact["net_by_month_vnd"][data["recent"]["months"][i]["month"]] += sign
@@ -306,6 +333,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     toggle.press("Enter")
                     expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
                     expect(pair).to_have_count(0)
+                    expect(trend).to_have_count(0)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({
                     "browser": browser.version, "synthetic": True, "database": "SQLite",

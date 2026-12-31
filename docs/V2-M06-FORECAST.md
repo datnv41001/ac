@@ -326,4 +326,26 @@ Với `compare_periods=true`, `order_trend.comparison` bổ sung `impact`. Khôn
 
 Các số tiền trong `impact` vượt giới hạn số nguyên an toàn của JavaScript được gửi dưới dạng chuỗi thập phân. Trình duyệt tính lại bằng BigInt, đối chiếu những tháng trùng với lịch sử và kiểm riêng từng tác động, kể cả khi chúng bù nhau. Các trường số tháng sẵn có ở lịch sử và xu hướng vẫn yêu cầu số nguyên an toàn. Khi cần lùi, đồng bộ API và giao diện về MS189, không đổi schema.
 
+## Chi tiết điều chỉnh hai kỳ
+
+Từ MS191, mở **Đơn bán theo tháng → So sánh hai kỳ 6 tháng → Chi tiết điều chỉnh**. Mỗi dòng hiển thị số tiền có dấu kỳ trước → kỳ gần nhất và tác động lên thay đổi doanh thu ròng. Dòng có thay đổi lớn nhất theo trị tuyệt đối đứng đầu. Chỉ hiện nhóm có phát sinh ở ít nhất một kỳ, kể cả khi chênh lệch bằng 0. Khi không có phát sinh, mục chi tiết được ẩn.
+
+Ví dụ mô phỏng có thêm hai lần sửa giá và một lần hủy đơn so với ví dụ MS190.
+
+| Nhóm | Kỳ trước | Kỳ gần nhất | Tác động |
+|---|---:|---:|---:|
+| Hoàn tiền | −570.000 đ | −60.000 đ | +510.000 đ |
+| Hủy đơn | 0 đ | −300.000 đ | −300.000 đ |
+| Sửa giá giảm | 0 đ | −100.000 đ | −100.000 đ |
+| Sửa giá tăng | 0 đ | +50.000 đ | +50.000 đ |
+| **Tổng điều chỉnh** | **−570.000 đ** | **−410.000 đ** | **+160.000 đ** |
+
+Khoản hoàn nhỏ đi 510.000 đ nên tác động mang dấu dương. Đơn bán 350.000 đ được sửa lên 400.000 đ rồi xuống 300.000 đ. Khi hủy, sổ trừ phần còn lại 300.000 đ. Tiền bán gốc giảm 3.950.000 đ và tổng điều chỉnh cải thiện 160.000 đ, nên doanh thu ròng giảm 3.790.000 đ.
+
+- Mỗi khoản thuộc tháng phát sinh theo `occurred_at` ở múi giờ Việt Nam. Tháng bán gốc và thời điểm hệ thống nhận bút toán `recorded_at` có thể khác tháng này.
+- Dùng chung quy tắc hai kỳ của MS189 và MS190. Khi thiếu tháng thì `impact` vẫn là `null`. Không đưa tháng đang chạy vào tổng.
+- Với `compare_periods=true`, trường `order_trend.comparison.impact.adjustments` trả đủ `refund`, `cancellation`, `correction_down`, `correction_up`. Mỗi nhóm có `previous_vnd`, `recent_vnd`, `delta_vnd` và `by_month_vnd` theo đúng 12 tháng đã kết thúc. Số tiền dùng quy tắc số nguyên của MS190. API không trả mã đơn hay mã chứng từ trong phần này.
+- Mỗi tháng, cộng tiền bán gốc với bốn nhóm phải khớp doanh thu ròng. Tổng bốn chênh lệch phải khớp `adjustments_delta_vnd`. Trình duyệt kiểm từng nhóm, chiều dấu và số tháng trước khi hiển thị.
+- [Tham khảo cách Shopify ghi nhận các khoản giảm sau bán](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report). AMC dùng giá trị thay đổi có dấu trên sổ nội bộ. Không thêm truy vấn, quyền hoặc bảng. Khi lùi bản, đồng bộ API và giao diện về MS190.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

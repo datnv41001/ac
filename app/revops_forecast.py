@@ -245,6 +245,15 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
     return page
 
 
+_ADJUSTMENT_KINDS = ("refund", "cancellation", "correction_up", "correction_down")
+
+
+def _movement_group(entry):
+    if entry["kind"] == "correction":
+        return "correction_up" if entry["amount_vnd"] > 0 else "correction_down"
+    return entry["kind"]
+
+
 def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
                 receipts, cancelled, sale_months, reductions=False, adjustments=False, comparison_tag=None):
     """One signed ledger in posting order. A later page must describe the same movements."""
@@ -266,8 +275,7 @@ def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
         totals = {}
     if adjustments:
         # Keep increases and decreases separate even when the net correction is zero.
-        groups = {key: dict(entry_count=0, net_vnd=0)
-                  for key in ("sale", "refund", "cancellation", "correction_up", "correction_down")}
+        groups = {key: dict(entry_count=0, net_vnd=0) for key in ("sale", *_ADJUSTMENT_KINDS)}
     for index, entry in enumerate(rows):
         _, recorded = _check_movement(entry, month, receipts)
         line = {key: entry[key] for key in ("receipt_id", "rfq_id", "kind", "amount_vnd", "sale_month",
@@ -281,9 +289,7 @@ def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
             if sale_months is not None and sale_months.setdefault(entry["rfq_id"], entry["sale_month"]) != entry["sale_month"]:
                 conflict("Tháng bán của đơn khác nhau giữa hai kỳ.")
         if adjustments:
-            kind = entry["kind"]
-            if kind == "correction":
-                kind = "correction_up" if entry["amount_vnd"] > 0 else "correction_down"
+            kind = _movement_group(entry)
             groups[kind]["entry_count"] += 1
             groups[kind]["net_vnd"] += entry["amount_vnd"]
         if offset <= index < offset + limit:
@@ -364,7 +370,7 @@ def _order_points(months, book):
     """Validate the entire range together, including orders straddling the two windows."""
     periods_by_month = {month: {} for month in months}
     receipts, cancelled, origins = set(), set(), {}
-    sales = {}
+    movements = {m: dict.fromkeys(("sale", *_ADJUSTMENT_KINDS), 0) for m in months}
     for entry in book:
         month = entry["month"]
         if month not in periods_by_month:
@@ -375,9 +381,9 @@ def _order_points(months, book):
         origin = entry["sale_month"]
         if origins.setdefault(order, origin) != origin:
             conflict("Tháng bán của đơn khác nhau giữa các kỳ.")
-        if entry["kind"] == "sale":
-            sales[month] = sales.get(month, 0) + entry["amount_vnd"]
-        elif origin in periods_by_month and order not in periods_by_month[origin]:
+        # Attribute adjustments to their posting month, even for sales before the window.
+        movements[month][_movement_group(entry)] += entry["amount_vnd"]
+        if entry["kind"] != "sale" and origin in periods_by_month and order not in periods_by_month[origin]:
             conflict("Thiếu bút toán bán của đơn trong kỳ.")
 
     points, net = [], {}
@@ -387,10 +393,12 @@ def _order_points(months, book):
             continue
         net[month] = sum(order["net_vnd"] for order in orders.values())
         n = sum(order["sale_month"] == month for order in orders.values())
-        total = sales.get(month, 0)
+        if sum(movements[month].values()) != net[month]:
+            conflict("Tổng bán hàng và điều chỉnh không khớp sổ tháng.")
+        total = movements[month]["sale"]
         points.append(dict(month=month, count=n, sales_vnd=total,
                            average_vnd=_rounded_ratio(total, n) if n else None))
-    return points, net
+    return points, net, movements
 
 
 def _order_window(points, current_month):
@@ -401,7 +409,23 @@ def _order_window(points, current_month):
                 average_vnd=_rounded_ratio(gross, count) if count else None)
 
 
-def _compare_windows(previous, recent, net):
+def _window_adjustments(previous, recent, movements, expected_delta):
+    result = {}
+    change = 0
+    for kind in _ADJUSTMENT_KINDS:
+        before = sum(movements[p["month"]][kind] for p in previous["months"])
+        after = sum(movements[p["month"]][kind] for p in recent["months"])
+        change += after - before
+        monthly = {p["month"]: _effect_value(movements[p["month"]][kind])
+                   for p in previous["months"] + recent["months"]}
+        result[kind] = dict(previous_vnd=_effect_value(before), recent_vnd=_effect_value(after),
+                            delta_vnd=_effect_value(after - before), by_month_vnd=monthly)
+    if change != expected_delta:
+        conflict("Chênh lệch các nhóm điều chỉnh không khớp doanh thu hai kỳ.")
+    return result
+
+
+def _compare_windows(previous, recent, net, movements):
     """Attribute the original sales change first. Reconcile post-sale adjustments to signed net revenue."""
     comparison = dict(previous=previous, recent=recent, count_delta=None, average_delta_vnd=None, impact=None)
     if previous["covered_months"] != HISTORY_SIZE or recent["covered_months"] != HISTORY_SIZE:
@@ -420,7 +444,8 @@ def _compare_windows(previous, recent, net):
     comparison.update(count_delta=metrics["count_delta"], average_delta_vnd=metrics["average_delta_vnd"], impact=dict(
         volume_effect_vnd=metrics["volume_effect_vnd"], average_effect_vnd=metrics["average_effect_vnd"],
         sales_delta_vnd=_effect_value(gross_change), adjustments_delta_vnd=_effect_value(net_change - gross_change),
-        net_delta_vnd=_effect_value(net_change), net_by_month_vnd=net_by_month))
+        net_delta_vnd=_effect_value(net_change), net_by_month_vnd=net_by_month,
+        adjustments=_window_adjustments(previous, recent, movements, net_change - gross_change)))
     return comparison
 
 
@@ -434,7 +459,7 @@ def order_trend(rows, book, current_month, *, compare_periods=False):
     available = compare_periods and end - needed + 1 >= periods._number("2000-01")
     if available:
         months.extend(periods.month_of(periods._start(end - i)) for i in range(len(months), needed))
-    points, net = _order_points(months, book)
+    points, net, movements = _order_points(months, book)
     trend = _order_window(points[:size], current_month)
     if not compare_periods:
         return trend
@@ -442,7 +467,7 @@ def order_trend(rows, book, current_month, *, compare_periods=False):
     if available:
         recent = _order_window(points[offset:offset + size], current_month)
         previous = _order_window(points[offset + size:], current_month)
-        trend["comparison"] = _compare_windows(previous, recent, net)
+        trend["comparison"] = _compare_windows(previous, recent, net, movements)
     return trend
 
 
