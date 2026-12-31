@@ -1,6 +1,49 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS193 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS194 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS194 · Đối chiếu bản hướng dẫn WF-06 từ lúc duyệt đến khi Sales sử dụng
+
+Chỉ dùng dữ liệu mô phỏng. Công cụ chạy ngoại tuyến, không gửi dữ liệu và không ghi quyết định nghiệp vụ.
+Một phiếu hợp lệ cho thấy các bản ghi khớp nhau. Kết quả không xác nhận người thật đã dùng tài liệu hay đã nghiệm thu.
+
+### Chạy thử từ thư mục gốc của dự án
+
+Trong `cmd.exe` hoặc Bash, ba lệnh sau tạo phiếu mẫu, kiểm tra phiếu rồi xuất báo cáo để mở bằng trình duyệt.
+
+```sh
+python -X utf8 -m scripts.pilot_chain --example > ../wf06.json
+python -X utf8 -m scripts.pilot_chain < ../wf06.json
+python -X utf8 -m scripts.pilot_chain --html < ../wf06.json > ../wf06.html
+```
+
+Bản 1 bị trả lại, mất 8 phút làm, 3 phút chờ và 8.500 đ. Bản 2 đã được dùng, mất 19 phút làm, 2 phút chờ và 20.000 đ.
+Cả hai bản tốn **28.500 đ**. So với 35 phút làm thủ công, người làm tiết kiệm **8 phút** (35 − 27). Báo cáo ghi riêng 5 phút chờ.
+Tổng gồm 27.000 đ nhân công, 1.500 đ tính toán và 0 đ nhà cung cấp. Số phút tiết kiệm âm nghĩa là tốn thêm thời gian.
+
+### Chuẩn bị một phiếu JSON
+
+- Đặt `workflow` là `WF-06`, `synthetic` là `true`, `manual_minutes` là số nguyên dương và sắp `editions` theo thứ tự gửi, ít nhất một bản.
+- `scope` gồm đúng `tenant_id`, `campaign_id`, `case_id`, `source_revision`, `rfq_id`, `rfq_revision`, `rfq_receipt`, `recipient`. Số phiên bản yêu cầu báo giá `rfq_revision` phải là số nguyên dương.
+- Mỗi `guide` gồm đúng `run_id`, `document_id`, `order_digest`, `content_digest`, `revision`, `qa_receipt`. Giữ nguyên ba trường đầu qua các lần sửa. Hai mã băm dài 64 ký tự từ 0–9 và a–f. Số nguyên dương `revision` tăng sau mỗi lần sửa.
+- Mỗi sự kiện có `id` riêng, `at` có múi giờ và không lùi, `version` gộp đúng các trường và kiểu dữ liệu của `scope` và `guide`, cùng `parent` trỏ tới mã sự kiện trước.
+- Theo thứ tự `qa` → `handoff` → `sales`, người duyệt xác nhận `approved` với mã `qa_receipt`, rồi bàn giao cho `recipient`. Người tạo, người duyệt và người nhận phải tách biệt trong toàn bộ phiếu.
+- Người nhận ghi quyết định và lý do `reason`. Nếu `returned`, bỏ hẳn `use` và thêm bản sửa. `qa.parent` của bản sửa trỏ đến mã `sales` trả lại. Bản đầu dùng `null`.
+- Chỉ bản cuối được `accepted`. Chính người nhận xác nhận `use` với `confirmed` bằng `true`, `evidence_id` riêng và `action` là `counter_guide`, `quote_support` hoặc `product_explanation`.
+- Mỗi bản có ít nhất một dòng `costs`, trỏ đến `sales` nếu bị trả lại hoặc `use` nếu đã dùng. Ghi người nhập `recorder` và năm số nguyên không âm `work_minutes`, `wait_minutes`, `human_cost_vnd`, `compute_cost_vnd`, `provider_cost_vnd`.
+
+Khi kiểm tra, mã thoát `0` nghĩa là đủ dữ liệu. Với mã `1`, xem `errors` trong kết quả JSON rồi sửa phiếu. Công cụ ẩn toàn bộ số liệu khi có lỗi.
+Mã `2` báo đầu vào không phải một đối tượng JSON hợp lệ hoặc có trường trùng tên. Báo cáo HTML không hiển thị mã định danh nguồn.
+
+### Kiểm chéo với bản ghi nguồn trong lab
+
+Mẫu mặc định chỉ kiểm tính nhất quán nội bộ (`sources_checked=false`). Để kiểm chéo, thêm đối tượng `sources` gồm `guides` (danh sách bản đã duyệt do Studio trả về theo thứ tự gửi) và `sales` (biên nhận nhận RFQ từ bàn Sales). Chạy trong môi trường phát triển đã cài các thư viện ứng dụng.
+
+```sh
+python -X utf8 -m scripts.pilot_chain --require-sources < ../wf06-sources.json
+```
+
+Khi có `sources`, công cụ luôn kiểm lại nội dung hiển thị, yêu cầu công việc, mã duyệt, chiến dịch, yêu cầu báo giá, người nhận và thời điểm nhận RFQ trước khi bàn giao Guide. Cờ trên buộc phải có cả hai nguồn. Nhận RFQ, chấp nhận Guide và xác nhận dùng là ba sự kiện riêng. Hai nguồn chưa đủ để xác thực độc lập cùng tổ chức, cùng nguồn P1 hay danh tính người ký. Giữ tệp thử ngoài Git. Công cụ không truy vấn máy chủ, không cấp quyền và không gửi dữ liệu.
 
 ## Kiểm kê
 

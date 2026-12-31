@@ -678,6 +678,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 31/12/2026 | MS194 · WF-06 | Đo công theo bản Guide. | Tách tiếp nhận và dùng, kiểm đúng người, đúng bản, tính cả công sửa. | Chờ pilot có quyền. | Điều phối |
 | 31/12/2026 | MS193 · Xếp đơn | Tìm đơn chi phối cặp tháng. | Lấy ba đơn theo độ lớn chênh lệch, cộng phần còn lại và tách tăng giảm. Giữ quyền tài chính và kiểm hai phê duyệt. | Chưa đối chiếu ngoài. | Điều phối |
 | 31/12/2026 | MS192 · Truy tháng | Tìm biến động điều chỉnh lớn nhất. | Ghép sáu cặp tháng tương ứng, giữ dấu và đếm đồng hạng. Xem bút toán từng tháng đã duyệt. | Chưa đối chiếu ngoài. | Điều phối |
 | 31/12/2026 | MS191 · Điều chỉnh | Tách điều chỉnh hai kỳ. | Tách hoàn, hủy, sửa tăng và giảm theo kỳ phát sinh. Đối chiếu từng tháng với số ròng. | Chưa đối chiếu ngoài. | Điều phối |
@@ -952,6 +953,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 31/12/2026 | MS194 · WF-06 | [Python datetime](https://docs.python.org/3.12/library/datetime.html#datetime.datetime.fromisoformat) và MS193 | Đối chiếu thời điểm có múi giờ, tách thời gian chờ và công thực. Không nhập mã. | Kiểm sai bản, tuần tự và chéo người nhận. Lùi ad4dbedd. |
 | 31/12/2026 | MS193 · Xếp đơn | [Python heapq](https://docs.python.org/3/library/heapq.html#heapq.nsmallest) và MS192 | Dùng nsmallest sẵn có cho ba giá trị lớn nhất theo trị tuyệt đối, hòa theo mã đơn. Không nhập mã. | Kiểm đồng hạng, bù trừ, sổ đổi và quyền. Lùi c09b9283. |
 | 31/12/2026 | MS192 · Truy tháng | [Microsoft Learn](https://learn.microsoft.com/en-us/dax/dateadd-function-dax) và MS191 | Đối chiếu cách dịch theo tháng lịch. AMC ghép theo vị trí trong hai kỳ đã chốt. Không nhập mã. | Kiểm đồng hạng, bù trừ, kỳ thiếu và số lớn. Lùi e46838f9. |
 | 31/12/2026 | MS191 · Điều chỉnh | [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và MS190 | Đọc ngày ghi. Lấy khoản giảm theo tháng ghi nhận điều chỉnh. Phân loại theo nghiệp vụ sổ AMC. Không nhập mã. | Kiểm sai một đồng, bù trừ, kỳ thiếu và số lớn. Lùi 292b8833. |
@@ -2746,3 +2748,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS192 · AD-13 · V2-M06** · datnv41001/ac e46838f905f9786d266e213bb7e1d2c0d3d0a0e0. §8.9, §9. RevOps truy tháng đỉnh. Điều phối tích hợp, api187 sổ, tests187 số, browser187 UI. Chủ dự án chọn kiểm liên quan. So đồng hạng, quyền, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi e46838f9. evidence/AD-13/MS192.
 
 **MS192** · 40c067e2e1 tích hợp. Xem A–D.
+
+## Phiếu MS193
+
+**MS193 · AD-13 · V2-M06** · datnv41001/ac c09b9283170a9869f8abb33c3f9e012a7bee8036. §8.9, §9. RevOps xếp đơn. Điều phối ghi, nhóm rà sổ, số, UI, lộ trình. Chủ dự án chọn kiểm liên quan. So đồng hạng, quyền, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c09b9283. evidence/AD-13/MS193.
+
+**MS193** · c12cd0d3cf tích hợp. Xem A–D.

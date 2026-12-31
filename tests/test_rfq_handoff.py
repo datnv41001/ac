@@ -7,6 +7,7 @@ import pytest
 from app import c3_assets
 from campaign_planner_fixtures import CASES, facts
 from knowledge_fixtures import accepted
+from scripts.pilot_chain import assess_chain, demo_record, sales_reference
 from test_channel_editions import commission, lifecycle, workforce as workforce_fixture
 from test_claim_desk import reader
 from test_moc_rfq_studio import prepare_moc_landing
@@ -115,6 +116,18 @@ def check_handoff(api, owner, reviewer, base, plan, doc, request):
     assert post(receiving, new, take | {"response_due_at": due}).status_code == 409
     receipt = twice(receiving, new, take)
     assert receipt["actor"] == new["id"] and receipt["value"]["state"] == "accepted"
+    # Accepting an RFQ supplies the assignment, never proof that the guide was used.
+    ref = sales_reference(receipt)
+    assert ref == dict(rfq_id=a, recipient=new["id"], rfq_revision=4,
+                       campaign_id=plan["campaign_id"], rfq_receipt=receipt["id"])
+    with pytest.raises(ValueError):
+        sales_reference(moved)
+    with pytest.raises(ValueError):
+        sales_reference(dict(receipt, actor=old["id"]))
+    chain = demo_record(sales=ref)
+    assert assess_chain(chain)["complete"]
+    del chain["editions"][0]["use"]
+    assert not assess_chain(chain)["complete"]
     assert post(receiving, new, take | {"reason": "Lý do khác"}).status_code == 409
     assert visible(operator, route)[a]["feedback"][-1]["text"] == take["reason"]
     assert linked(left) == [a] and linked(right) == [b]

@@ -1,0 +1,344 @@
+"""Reconcile synthetic WF-06 case records locally, without writing a business decision."""
+import argparse
+import hashlib
+from datetime import datetime
+import json
+import re
+import sys
+from unicodedata import category, normalize
+
+from app.text_hygiene import comparable, hidden
+from .pilot_evidence import COSTS, _invalid_constant, _unique
+
+SCOPE = ("tenant_id", "campaign_id", "case_id", "source_revision", "rfq_id", "rfq_revision", "rfq_receipt", "recipient")
+GUIDE = ("run_id", "document_id", "revision", "content_digest", "order_digest", "qa_receipt")
+MEASURES = ("work_minutes", "wait_minutes", *COSTS)
+
+
+def _identifier(value):
+    return (isinstance(value, str) and 0 < len(value) <= 256 and value == value.strip()
+            and comparable(value).strip() and not hidden(value)['total']
+            and not any(category(c).startswith("C") for c in value))
+
+
+def _digest(value):
+    return isinstance(value, str) and re.fullmatch("[0-9a-f]{64}", value) is not None
+
+
+def _identity(value):
+    return normalize("NFKC", comparable(value)).strip().casefold()
+
+
+def _positive(value):
+    return type(value) is int and value > 0
+
+
+def _at(value):
+    if not isinstance(value, str) or not re.fullmatch(
+        r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}:\d{2}(?:\.\d{1,6})?(?:Z|[+-](?:[01]\d|2[0-3]):[0-5]\d)", value
+    ):
+        return None
+    try:
+        return datetime.fromisoformat(value)
+    except ValueError:
+        return None
+
+
+def guide_reference(view):
+    """Project an approved Studio view. Never copy instructions or reviewer text."""
+    if type(view) is not dict or view.get("status") != "approved":
+        raise ValueError("guide")
+    ids = ("run_id", "document_id", "qa_receipt", "order_review_receipt")
+    revision = view.get("revision")
+    if (not all(_identifier(view.get(key)) for key in ids)
+            or view["qa_receipt"] != view["order_review_receipt"]
+            or type(revision) is not int or revision < 1 or not _digest(view.get("content_digest"))):
+        raise ValueError("guide")
+
+    order, review, guide = view.get("work_order"), view.get("guide_review"), view.get("guide")
+    if (type(order) is not dict or type(review) is not dict or type(guide) is not dict
+            or type(guide.get("choices")) is not dict
+            or set(review) != {"sequence", "order_digest", "obligations"}
+            or not _digest(order.get("digest")) or review["order_digest"] != order["digest"]):
+        raise ValueError("guide")
+    layout = guide["choices"].get("layout")
+    if (layout not in ("numbered", "checklist") or review["sequence"] not in ("ordered", "independent")
+            or (review["sequence"] == "ordered" and layout != "numbered")):
+        raise ValueError("guide")
+
+    from app.product_guide_runtime import EDITION, preview
+    from app.revision_qa import content_digest
+
+    try:
+        rendered = preview(guide)
+        if (guide["version"] != EDITION or not isinstance(guide["steps"], list) or not guide["steps"]
+                or not isinstance(guide["limitations"], list)
+                or guide["source_map"]["steps"] != ["P1"] * len(guide["steps"])
+                or content_digest(rendered["title"], rendered["body"]) != view["content_digest"]):
+            raise ValueError
+    except (TypeError, ValueError, KeyError):
+        raise ValueError("guide") from None
+    rows = order.get("obligations")
+    if type(rows) is not list or not 1 <= len(rows) <= 100 or type(review["obligations"]) is not dict:
+        raise ValueError("guide")
+    expected = {}
+    for row in rows:
+        if (type(row) is not dict or set(row) != {"id", "field", "text"}
+                or not _identifier(row["id"]) or not _identifier(row["field"])
+                or type(row["text"]) is not str or not row["text"].strip() or row["id"] in expected):
+            raise ValueError("guide")
+        expected[row["id"]] = "met"
+    if review["obligations"] != expected:
+        raise ValueError("guide")
+    try:
+        canonical = json.dumps(rows, sort_keys=True, separators=(",", ":"), ensure_ascii=False, allow_nan=False)
+        signature = hashlib.sha256(canonical.encode("utf-8")).hexdigest()
+    except (TypeError, ValueError):
+        raise ValueError("guide") from None
+    if order["digest"] != signature:
+        raise ValueError("guide")
+    return dict(run_id=view["run_id"], document_id=view["document_id"], revision=revision,
+                content_digest=view["content_digest"], order_digest=signature, qa_receipt=view["qa_receipt"])
+
+
+def sales_reference(receipt):
+    """Project the Sales desk acceptance event, excluding feedback and customer details."""
+    if (type(receipt) is not dict or receipt.get("entity") != "leads" or receipt.get("kind") != "sales"
+            or receipt.get("desk_role") != "sales_recipient" or receipt.get("step") != "accept"
+            or type(receipt.get("value")) is not dict):
+        raise ValueError("sales")
+    value = receipt["value"]
+    actor, rfq_id, revision = receipt.get("actor"), receipt.get("entity_id"), value.get("revision")
+    if (not _identifier(actor) or actor != value.get("assignee_id")
+            or not _identifier(rfq_id) or rfq_id != value.get("id")
+            or type(revision) is not int or revision < 1 or value.get("state") != "accepted"
+            or not _identifier(receipt.get("plan_id")) or receipt["plan_id"] != value.get("plan_id")
+            or not _at(value.get("last_event_at"))
+            or value.get("sales_accepted") is not True or value.get("missing") != []):
+        raise ValueError("sales")
+    history = value.get("feedback")
+    if type(history) is not list or not history or any(type(note) is not dict for note in history):
+        raise ValueError("sales")
+    decision = history[-1]
+    text = decision.get("text")
+    if (decision.get("step") != "accept" or decision.get("actor") != actor
+            or any(note.get("step") == "accept" for note in history[:-1])
+            or type(text) is not str or not comparable(text).strip()):
+        raise ValueError("sales")
+    if not _identifier(receipt.get("campaign_id")) or not _identifier(receipt.get("id")):
+        raise ValueError("sales")
+    return dict(rfq_id=rfq_id, recipient=actor, rfq_revision=revision, campaign_id=receipt["campaign_id"],
+                rfq_receipt=receipt["id"])
+
+
+def _same_version(candidate, expected):
+    # JSON true and 1.0 must never stand in for a revision number.
+    return (isinstance(candidate, dict) and candidate == expected
+            and all(type(candidate[k]) is type(value) for k, value in expected.items()))
+
+
+def _invalid(errors):
+    return dict(complete=False, errors=sorted(errors), editions=[], manual_minutes=None,
+                work_minutes=None, wait_minutes=None, saved_minutes=None, total_cost_vnd=None)
+
+
+def _check_sources(sources, scope, editions):
+    """Cross-check supplied lab snapshots independently of the version labels on the form."""
+    if not isinstance(sources, dict) or set(sources) != {"sales", "guides"}:
+        return {"sources"}
+    errors = set()
+    try:
+        sales = sales_reference(sources["sales"])
+        at = _at(sources["sales"]["value"]["last_event_at"])
+        if (not _same_version(sales, {key: scope[key] for key in sales})
+                or at > _at(editions[0]["handoff"]["at"])):
+            errors.add("sources.sales")
+    except ValueError:
+        errors.add("sources.sales")
+    guides = sources["guides"]
+    if not isinstance(guides, list) or len(guides) != len(editions):
+        errors.add("sources.guides")
+    else:
+        for view, edition in zip(guides, editions, strict=True):
+            try:
+                if not _same_version(guide_reference(view), edition["guide"]):
+                    errors.add("sources.guides")
+            except ValueError:
+                errors.add("sources.guides")
+    return errors
+
+
+def assess_chain(record, *, require_sources=False):
+    """Bind a single case's ordered return cycles to one final use. Never export identifiers."""
+    if not isinstance(record, dict) or record.get("synthetic") is not True or record.get("workflow") != "WF-06":
+        return _invalid({"workflow"})
+    scope, editions = record.get("scope"), record.get("editions")
+    if (not isinstance(scope, dict) or set(scope) != set(SCOPE) or not _positive(scope["rfq_revision"])
+            or not all(_identifier(scope[k]) for k in SCOPE if k != "rfq_revision")):
+        return _invalid({"scope"})
+    if not isinstance(editions, list) or not editions:
+        return _invalid({"editions"})
+
+    errors = set()
+    manual = record.get("manual_minutes")
+    if not _positive(manual):
+        errors.add("manual_minutes")
+    seen = {scope["rfq_receipt"]}
+    recipient = scope["recipient"]
+    results = []
+    previous_revision, origin, last_time, prior_return = 0, None, None, None
+    creators, reviewers = set(), set()
+    for index, edition in enumerate(editions, 1):
+        prefix = f"editions.{index}."
+        guide = edition.get("guide") if isinstance(edition, dict) else None
+        if (not isinstance(guide, dict) or set(guide) != set(GUIDE)
+                or not _positive(guide["revision"]) or guide["revision"] <= previous_revision
+                or not all(_identifier(guide[k]) for k in ("document_id", "run_id", "qa_receipt"))
+                or not all(_digest(guide[k]) for k in ("content_digest", "order_digest"))):
+            return _invalid(errors | {prefix + "guide"})
+        origin_key = (guide["document_id"], guide["run_id"], guide["order_digest"])
+        if origin is not None and origin != origin_key:
+            errors.add(prefix + "origin")
+        origin, previous_revision = origin_key, guide["revision"]
+        version = scope | guide
+
+        def receipt(stage, value, parent):
+            nonlocal last_time
+            if not isinstance(value, dict):
+                errors.add(prefix + stage)
+                return {}
+            rid, at = value.get("id"), _at(value.get("at"))
+            if not _identifier(rid) or rid in seen:
+                errors.add(prefix + stage + ".id")
+            else:
+                seen.add(rid)
+            if at is None or (last_time is not None and at < last_time):
+                errors.add(prefix + stage + ".at")
+            else:
+                last_time = at
+            if not _same_version(value.get("version"), version):
+                errors.add(prefix + stage + ".version")
+            if value.get("parent") != parent:
+                errors.add(prefix + stage + ".parent")
+            return value
+
+        qa = receipt("qa", edition.get("qa"), prior_return)
+        creator, reviewer = qa.get("creator"), qa.get("reviewer")
+        if (qa.get("id") != guide["qa_receipt"] or qa.get("decision") != "approved"
+                or not _identifier(creator) or not _identifier(reviewer)):
+            errors.add(prefix + "qa")
+        else:
+            creators.add(_identity(creator))
+            reviewers.add(_identity(reviewer))
+            if creators & reviewers or _identity(recipient) in creators | reviewers:
+                errors.add(prefix + "independence")
+        handoff = receipt("handoff", edition.get("handoff"), qa.get("id"))
+        if handoff.get("recipient") != recipient:
+            errors.add(prefix + "handoff.recipient")
+        sales = receipt("sales", edition.get("sales"), handoff.get("id"))
+        if sales.get("actor") != recipient or not _identifier(sales.get("reason")):
+            errors.add(prefix + "sales")
+        returned = sales.get("decision") == "returned"
+        if returned:
+            if "use" in edition or index == len(editions):
+                errors.add(prefix + "returned")
+            prior_return = parent = sales.get("id")
+        else:
+            if sales.get("decision") != "accepted" or index != len(editions):
+                errors.add(prefix + "sales.decision")
+            use = receipt("use", edition.get("use"), sales.get("id"))
+            if (use.get("actor") != recipient or use.get("confirmed") is not True
+                    or use.get("action") not in ("counter_guide", "quote_support", "product_explanation") or not _identifier(use.get("evidence_id"))
+                    or use.get("evidence_id") in seen):
+                errors.add(prefix + "use")
+            else:
+                seen.add(use["evidence_id"])
+            parent = use.get("id")
+
+        charges = edition.get("costs")
+        if not isinstance(charges, list) or not charges:
+            errors.add(prefix + "costs")
+            continue
+        totals = dict.fromkeys(MEASURES, 0)
+        for number, charge in enumerate(charges, 1):
+            line = receipt(f"costs.{number}", charge, parent)
+            if not _identifier(line.get("recorder")):
+                errors.add(prefix + "costs.recorder")
+            for key in MEASURES:
+                amount = line.get(key)
+                if type(amount) is not int or amount < 0:
+                    errors.add(prefix + "costs." + key)
+                else:
+                    totals[key] += amount
+        results.append(dict(revision=guide["revision"], state="returned" if returned else "used",
+                            **totals, total_cost_vnd=sum(totals[k] for k in COSTS)))
+    if not errors and (require_sources or "sources" in record):
+        errors.update(_check_sources(record.get("sources"), scope, editions))
+    if errors:
+        return _invalid(errors)
+    totals = {k: sum(row[k] for row in results) for k in (*MEASURES, "total_cost_vnd")}
+    return dict(complete=True, sources_checked="sources" in record, errors=[], editions=results, manual_minutes=manual,
+                saved_minutes=manual - totals["work_minutes"], **totals)
+
+
+def demo_record(reference=None, *, rework=False, sales=None):
+    """Generate an explicitly synthetic lab example. No IDs for real people are needed."""
+    scope = dict(tenant_id="demo-tenant", campaign_id="demo-campaign", case_id="demo-case",
+                 source_revision="P1-v2", rfq_id="demo-rfq", rfq_revision=3, rfq_receipt="demo-acceptance", recipient="demo-sales")
+    if sales:
+        scope.update(sales)
+    editions = []
+    for n in range(1, 3 if rework else 2):
+        returned = rework and n == 1
+        guide = dict(reference) if reference is not None else dict(
+            run_id="demo-run", document_id="demo-guide", revision=n,
+            content_digest=str(n) * 64, order_digest="c" * 64, qa_receipt=f"qa-{n}")
+
+        def event(rid, parent, minute, **fields):
+            return dict(id=rid, parent=parent, at=f"2026-12-01T{8+n:02d}:{minute:02d}:00+07:00",
+                        version=scope | guide, **fields)
+
+        qa = event(guide["qa_receipt"], editions[-1]["sales"]["id"] if editions else None, 0,
+                   creator="demo-editor", reviewer="demo-qa", decision="approved")
+        handoff = event(f"handoff-{n}", qa["id"], 2, recipient=scope["recipient"])
+        sales = event(f"sales-{n}", handoff["id"], 4, actor=scope["recipient"],
+                      decision="returned" if returned else "accepted", reason="layout" if returned else "ready")
+        row = dict(guide=guide, qa=qa, handoff=handoff, sales=sales)
+        if not returned:
+            row["use"] = event(f"use-{n}", sales["id"], 13, actor=scope["recipient"],
+                               confirmed=True, action="counter_guide", evidence_id=f"observed-{n}")
+        row["costs"] = [event(f"cost-{n}", row.get("use", sales)["id"], 20, recorder="demo-revops",
+                              work_minutes=8 if returned else 19, wait_minutes=3 if returned else 2,
+                              human_cost_vnd=8000 if returned else 19000,
+                              compute_cost_vnd=500 if returned else 1000, provider_cost_vnd=0)]
+        editions.append(row)
+    return dict(workflow="WF-06", synthetic=True, scope=scope, manual_minutes=35, editions=editions)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--example", action="store_true", help="Print a synthetic return and resubmission case.")
+    parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
+    parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
+    args = parser.parse_args()
+    if args.example:
+        print(json.dumps(demo_record(rework=True), indent=2))
+        return 0
+    try:
+        record = json.load(sys.stdin, object_pairs_hook=_unique, parse_constant=_invalid_constant)
+        if not isinstance(record, dict):
+            raise ValueError
+    except (ValueError, RecursionError):
+        print("Cần một phiếu JSON hợp lệ, không trùng trường.", file=sys.stderr)
+        return 2
+    result = assess_chain(record, require_sources=args.require_sources)
+    if args.html:
+        from .pilot_report import render_report
+        print(render_report(result))
+    else:
+        print(json.dumps(result, indent=2))
+    return 0 if result["complete"] else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())

@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS194 · WF-06 đến Sales · 31/12/2026
+
+[Chạy thử phiếu theo phiên bản](docs/PILOT-WF06.md) để kiểm duyệt, trả sửa, xác nhận sử dụng và chi phí. Chỉ dùng dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 vẫn chờ lệnh công việc.
+
 ## MS193 · Đơn ảnh hưởng lớn nhất · 31/12/2026
 
 Chọn **Biến động lớn nhất → Đơn ảnh hưởng lớn nhất** sau khi mở chi tiết điều chỉnh. [Quy tắc xếp hạng](docs/V2-M06-FORECAST.md#đơn-ảnh-hưởng-lớn-nhất) yêu cầu hai dự báo đã duyệt. [Hồ sơ WF-06](docs/PILOT-WF06.md) có phép kiểm ngoại tuyến và bảng phần còn thiếu. H801 vẫn chờ giao việc. Kiểm SHA, CI, mục 0 của sổ.

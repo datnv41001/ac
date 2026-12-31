@@ -1,0 +1,100 @@
+def render_report(result: dict) -> str:
+    """Render the checked pilot result offline. Never echo input fields or diagnostics."""
+
+    def money(value: int) -> str:
+        return format(value, ",d").replace(",", ".") + " đ"
+
+    def metric(label: str, value: str) -> str:
+        return f'<div class="metric"><dt>{label}</dt><dd>{value}</dd></div>'
+
+    if result.get("complete") is not True or result["errors"]:
+        body = (
+            '<p class="state-chip" data-tone="attention">Chưa đủ dữ liệu</p>'
+            f'<p class="empty">Có {len(result["errors"])} lỗi cần xử lý. '
+            "Kiểm tra lại phiếu và chạy lại phép đo để xem thời gian và chi phí.</p>"
+        )
+    else:
+        saved = result["saved_minutes"]
+        difference = "Tiết kiệm" if saved > 0 else "Tốn thêm" if saved < 0 else "Chênh lệch"
+        summary = (
+            metric("Làm thủ công", f'{result["manual_minutes"]:d} phút')
+            + metric("Làm thực tế", f'{result["work_minutes"]:d} phút')
+            + metric(difference, f"{abs(saved):d} phút")
+            + metric("Chi phí đã ghi", money(result["total_cost_vnd"]))
+        )
+        level = "Đã đối chiếu bản ghi Guide và RFQ" if result["sources_checked"] else "Chỉ đối chiếu phiếu mô phỏng"
+        body = f'<p class="state-chip">{level}</p><dl class="summary">{summary}</dl><h2>Chi tiết từng phiên bản</h2>'
+        for edition in result["editions"]:
+            status = {"returned": "Trả lại để sửa", "used": "Đã sử dụng"}[edition["state"]]
+            details = (
+                metric("Thời gian làm", f'{edition["work_minutes"]:d} phút')
+                + metric("Chờ", f'{edition["wait_minutes"]:d} phút')
+                + metric("Nhân công", money(edition["human_cost_vnd"]))
+                + metric("Tính toán", money(edition["compute_cost_vnd"]))
+                + metric("Nhà cung cấp", money(edition["provider_cost_vnd"]))
+                + metric("Cộng", money(edition["total_cost_vnd"]))
+            )
+            body += (
+                f'<section class="item"><h3>Phiên bản {edition["revision"]:d}'
+                f'<span class="state-chip">{status}</span></h3><dl>{details}</dl></section>'
+            )
+
+    # Inline the Trời quang tokens needed by a standalone file, including OS dark mode.
+    return """<!doctype html>
+<html lang="vi"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WF-06 · Từ bản duyệt đến Sales</title>
+<style>
+:root{
+  color-scheme:light;--sky:#2ea8ff;--sky-soft:#e3f2ff;--sky-deep:#004f96;
+  --sun-soft:#fff4d3;--sun-deep:#6b4800;--canvas:#f4f9fe;--paper:#fff;
+  --ink:#0b2239;--muted:#435e78;--border:#d8e6f3;
+  --font:"Be Vietnam Pro","AMC Fallback",Inter,"Segoe UI",system-ui,sans-serif;
+  --petal:28px 28px 28px 10px;--petal-small:14px 14px 14px 5px;
+  --lift-2:0 2px 4px #0a3f7a0f,0 18px 40px -18px #0a3f7a4d
+}
+@media screen and (prefers-color-scheme:dark){
+  :root{
+    color-scheme:dark;--sky:#4db5ff;--sky-soft:#123f63;--sky-deep:#b5deff;
+    --sun-soft:#2b2e24;--sun-deep:#ffe08f;--canvas:#071521;--paper:#0f2334;
+    --ink:#f2f8ff;--muted:#b4cbe0;--border:#234259;
+    --lift-2:0 2px 4px #0000004d,0 22px 44px -20px #000000b3
+  }
+}
+body{margin:0;padding:clamp(12px,4vw,48px);background:var(--canvas);color:var(--ink);
+  font:400 1rem/1.5 var(--font);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.panel{max-width:56rem;margin:auto;padding:clamp(16px,4vw,36px);
+  background:var(--paper);box-shadow:var(--lift-2);border-radius:var(--petal)}
+h1,h2,h3{line-height:1.3;letter-spacing:-.025em;text-wrap:balance}
+h1{font-size:clamp(1.5rem,4vw,2rem);margin:0 0 1.25rem}
+h1::before{content:"";display:inline-block;width:.65em;height:.65em;margin-right:.35em;
+  background:var(--sky);border-radius:var(--petal-small)}
+h2{font-size:1.25rem;margin:1.75rem 0 0}
+h3{display:flex;align-items:center;flex-wrap:wrap;gap:.6rem;font-size:1rem;margin:0 0 .8rem}
+.state-chip{display:inline-block;padding:.25rem .7rem;border-radius:999px;font-size:.875rem;
+  font-weight:600;letter-spacing:normal;background:var(--sky-soft);color:var(--sky-deep);margin:0}
+[data-tone=attention]{background:var(--sun-soft);color:var(--sun-deep)}
+dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.75rem;margin:0}
+.summary{grid-template-columns:repeat(4,minmax(0,1fr));padding:1rem;margin-top:1rem;
+  background:var(--sky-soft);border-radius:var(--petal-small)}
+dt,footer,.empty{color:var(--muted);font-size:.9375rem}
+dd{margin:.15rem 0 0;font-weight:600}
+.summary dd{font-size:1.15rem;font-weight:700;color:var(--sky-deep)}
+.item{padding:1.25rem 0;border-bottom:1px solid var(--border);break-inside:avoid}
+footer{margin-top:1rem}
+@media(max-width:52rem){
+  dl,.summary{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:32rem){
+  dl,.summary{grid-template-columns:100%}
+  .metric{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:0 .5rem}
+}
+@media print{body,.panel{padding:0;box-shadow:none}}
+</style></head>
+<body><main class="panel"><h1>WF-06 · Từ bản duyệt đến Sales</h1>
+""" + body + """
+<footer>Dữ liệu mô phỏng · Phút chờ được ghi riêng. Chi phí chỉ gồm ba nhóm đã nhập.
+Báo cáo này không xác nhận nghiệm thu.</footer>
+</main></body></html>
+"""

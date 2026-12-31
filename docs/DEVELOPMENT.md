@@ -67,6 +67,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 34. MS193 kiểm xếp hạng và đối chiếu hai kỳ trong `tests/test_reduction_math.py`, hai ca quyền và 12 tháng của MS189, catalog, `tests/browser_variance.py`, `tests/test_interface_style.py` và `tests/test_pilot_evidence.py`. Dùng [hướng dẫn pilot WF-06](PILOT-WF06.md) để chạy thử phiếu giả lập.
 
+35. MS194 kiểm [chuỗi WF-06](PILOT-WF06.md) ngoại tuyến bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py`. Với PostgreSQL lab, kiểm bản duyệt Studio trong `tests/test_pilot_chain_pg.py` và biên nhận Sales trong `tests/test_rfq_handoff.py`. Đây là hai nguồn kiểm riêng.
+
 ## CI
 
 | Sự kiện | Phạm vi |
