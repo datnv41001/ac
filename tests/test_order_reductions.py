@@ -62,10 +62,12 @@ def test_order_reductions_require_finance_scope_and_closed_approved_month(api, a
     assert trace(api, root, owner, month, reductions="false") == parent
     assert trace(api, root, owner, month, adjustments="false") == parent
     assert status(dict(month=month, adjustments="maybe")) == 422
-    for params in (dict(month=month, adjustments="true"), query | {"adjustments": "true"}):
+    assert status(dict(month=month, compare="maybe")) == 422
+    for params in (dict(month=month, compare="true"), dict(month=month, adjustments="true"), query | {"adjustments": "true"}):
         for actor in (editor, operator, walk.customer, walk.stranger):
             denied = api.get(root + PATH, headers=actor["headers"], params=params)
             assert denied.status_code in (403, 404) and "adjustments" not in denied.json()
+            assert "comparison" not in denied.json()
         assert status(params | {"month": sale}) == 409
         assert status(params | {"month": now.strftime("%Y-%m")}) == 422
         denied = api.get(campaigns + "/" + sibling["id"] + PATH, headers=owner["headers"], params=params)
@@ -157,3 +159,56 @@ def test_order_reductions_reject_stale_snapshot_and_keep_empty_results(api, agen
         correction_up=(2, 70_000), correction_down=(0, 0)), reductions=empty)
     move(walk, 10, "refund", current, amount_vnd=1_000)
     assert ranked(walk, walk.owner, month=month, snapshot=neutral["snapshot"]) == (neutral, empty)
+
+
+def test_compare_monthly_adjustments_and_bind_both_periods(api, agency, monkeypatch):
+    walk, _, prior, _ = start(api, agency, monkeypatch, sibling=True)
+    root, owner, admin = walk.root, walk.owner, walk.approver
+    walk.serve("other", prior.isoformat(), 500_000)
+    month = approve(api, root, owner, admin, 0)["month"]
+    at = advance_month(monkeypatch, prior)
+    receipt = adjust(walk, at, "other", 6, "refund", amount_vnd=80_000)
+    adjust(walk, at, "other", 7, "cancel")
+    next_open = advance_month(monkeypatch, at)
+    legacy = trace(api, root, owner, month, limit=1)
+    assert trace(api, root, owner, month, limit=1, compare="false") == legacy
+
+    def read(path=PATH, **params):
+        response = api.get(root + path, headers=admin["headers"], params=dict(month=month, compare="true") | params)
+        assert "no-store" in response.headers["cache-control"]
+        return response
+
+    prev = accepted(read(month=prior.strftime("%Y-%m"), adjustments="true"))
+    assert prev["comparison"] is None  # Previous sale, no approved forecast.
+    first = accepted(read(limit=1, adjustments="true", reductions="true"))
+    assert first["comparison"] == dict(
+        month=prev["month"], revision=prev["revision"], amount_vnd=120_000, entry_count=2, net_vnd=450_000,
+        adjustments=prev["adjustments"], delta_vnd=-450_000,
+        changes=dict(refund=-30_000, cancellation=-420_000, correction_up=0, correction_down=0))
+    assert first["snapshot"] != legacy["snapshot"]
+    cursor = dict(offset=1, limit=1, snapshot=first["snapshot"])
+    anchor = dict(snapshot=first["snapshot"], receipt_id=receipt)
+    second = accepted(read(**cursor))
+    assert second["entries"][0]["kind"] == "cancellation" and "comparison" not in second
+    assert accepted(read(PATH + "/order", **anchor))["rfq_id"] == "other"
+    assert read(**dict(cursor, snapshot=legacy["snapshot"])).status_code == 409
+    assert read(PATH + "/order", compare="false", **anchor).status_code == 409
+
+    # Backdated entries cancel out. The previous net stays identical, but the split changes.
+    move(walk, 7, "correct", prior, amount_vnd=370_000)
+    move(walk, 8, "refund", prior, amount_vnd=20_000)
+    assert trace(api, root, owner, month, limit=1) == legacy
+    assert read(**cursor).status_code == read(PATH + "/order", **anchor).status_code == 409
+    updated = accepted(read(limit=1))["comparison"]
+    assert updated["entry_count"] == 4 and updated["net_vnd"] == 450_000
+    assert updated["delta_vnd"] == -450_000 and updated["changes"]["refund"] == -10_000
+    assert updated["changes"]["correction_up"] == -20_000
+
+    # Do not skip back over an approved month with no receipts.
+    approve(api, root, owner, admin, 1)
+    empty = advance_month(monkeypatch, next_open)
+    target = approve(api, root, owner, admin, 1)["month"]
+    later = advance_month(monkeypatch, empty)
+    move(walk, 9, "refund", later, amount_vnd=1_000)
+    advance_month(monkeypatch, later)
+    assert accepted(read(month=target))["comparison"] is None

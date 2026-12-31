@@ -668,7 +668,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           balance,lateSeen:late};
       }
 
-      function openTrace(item,trigger,host){
+      function openTrace(item,trigger,host,prior){
         const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
         traceRequest?.abort();traceRequest=null;closeOrder();
         previous?.setAttribute('aria-expanded','false');
@@ -679,7 +679,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         const head=node(panel,'div');head.className='trace-head';
         const heading=node(head,'h4','Bút toán · '+forecastMonth(item.month));heading.tabIndex=-1;
         const close=node(head,'button','Đóng');close.className='secondary';close.type='button';
-        close.onclick=()=>{openTrace(item,trigger,host);trigger.focus();};
+        close.onclick=()=>{openTrace(item,trigger,host,prior);trigger.focus();};
         panel.onkeydown=e=>{
           if(e.key!=='Escape')return;
           e.preventDefault();
@@ -698,19 +698,24 @@ function createCampaignRoleDesk(api,mayLeave) {
         const categories={sale:'Bán hàng',refund:'Hoàn tiền',cancellation:'Hủy đơn',
           correction_down:'Sửa giá giảm',correction_up:'Sửa giá tăng'};
         const totals=Object.fromEntries(Object.keys(categories).map(k=>[k,{count:0,net:0}]));
-        let adjustments;
+        let adjustments, comparison;
 
         function verifiedAdjustments(page){
-          if(!adjustments || Object.keys(adjustments).length!==Object.keys(categories).length)return false;
           for(const row of page.entries){
             const kind=row.kind==='correction'?(row.amount_vnd>0?'correction_up':'correction_down'):row.kind;
             const group=totals[kind];
             group.count++;group.net+=row.amount_vnd;
             if(!Number.isSafeInteger(group.net))return false;
           }
+          return validGroups(page,adjustments,totals);
+        }
+
+        function validGroups(period,groups,loadedGroups){
+          if(!groups || Object.keys(groups).length!==Object.keys(categories).length)return false;
           let count=0,net=0;
-          for(const [key,loaded] of Object.entries(totals)){
-            const part=adjustments[key];
+          for(const key of Object.keys(categories)){
+            const loaded=loadedGroups?.[key] || {count:0,net:0};
+            const part=groups[key];
             if(!Number.isSafeInteger(part?.entry_count) || !Number.isSafeInteger(part.net_vnd))return false;
             const remaining=part.entry_count-loaded.count;
             const sign=key==='sale' || key==='correction_up'?1:-1;
@@ -720,7 +725,45 @@ function createCampaignRoleDesk(api,mayLeave) {
             count+=part.entry_count;net+=part.net_vnd;
             if(!Number.isSafeInteger(net))return false;
           }
-          return count===page.entry_count && net===item.net_vnd && Number.isSafeInteger(net-adjustments.sale.net_vnd);
+          return count===period.entry_count && net===period.net_vnd && Number.isSafeInteger(net-groups.sale.net_vnd);
+        }
+
+        const compareKeys=Object.keys(categories).filter(key=>key!=='sale');
+        function verifiedComparison(c){
+          // The oldest visible row can have a predecessor outside the six-month window.
+          if(c===null)return !prior || prior.variance_vnd===null;
+          const [y,m]=item.month.split('-').map(Number);
+          const month=new Date(Date.UTC(y,m-2,1)).toISOString().slice(0,7);
+          if(!c || month < '2000-01' || c.month!==month || !Number.isSafeInteger(c.revision) || c.revision<1 ||
+            !forecastAmount(c.amount_vnd) || !Number.isSafeInteger(c.entry_count) || c.entry_count<1 ||
+            !validGroups(c,c.adjustments) || !c.changes || Object.keys(c.changes).length!==compareKeys.length)return false;
+          if(prior && (prior.variance_vnd===null ||
+            ['month','revision','net_vnd','amount_vnd'].some(key=>prior[key]!==c[key])))return false;
+          return compareKeys.every(key=>Number.isSafeInteger(c.changes[key]) &&
+            c.changes[key]===adjustments[key].net_vnd-c.adjustments[key].net_vnd) &&
+            Number.isSafeInteger(c.delta_vnd) && c.delta_vnd===(item.net_vnd-adjustments.sale.net_vnd)-(c.net_vnd-c.adjustments.sale.net_vnd);
+        }
+
+        function showComparison(c){
+          if(!c)return;
+          const keys=compareKeys.filter(k=>adjustments[k].entry_count || c.adjustments[k].entry_count);
+          if(!keys.length)return;
+          const size=k=>Math.abs(c.changes[k]);
+          keys.sort((a,b)=>size(b)-size(a));
+          const block=node(summaries,'details');block.className='trace-comparison';
+          const title=node(block,'summary');
+          node(title,'strong','Điều chỉnh so với '+forecastMonth(c.month));
+          node(title,'bdi',signed(c.delta_vnd));
+          title.setAttribute('aria-label','Điều chỉnh ròng so với '+forecastMonth(c.month)+' · '+signed(c.delta_vnd));
+          node(block,'small','Tác động đến doanh thu');
+          for(const k of keys){
+            const row=node(block,'div');row.className='comparison-row';row.dataset.kind=k;
+            row.title=forecastMonth(c.month)+' · '+signed(c.adjustments[k].net_vnd)+' → '+forecastMonth(item.month)+' · '+signed(adjustments[k].net_vnd);
+            const peak=size(k)>0 && size(k)===size(keys[0]);
+            node(row,peak?'strong':'span',categories[k]);
+            node(row,'bdi',signed(c.changes[k]));
+            if(size(keys[0]))bar(row,c.changes[k],size(keys[0]));
+          }
         }
 
         function showAdjustments(page){
@@ -843,6 +886,11 @@ function createCampaignRoleDesk(api,mayLeave) {
             balance+=row.net_vnd;count+=row.entry_count;late+=row.late_count;
             if(!Number.isSafeInteger(balance) || balance<0 || row.running_net_vnd!==balance ||
               (cancel && (balance!==0 || row!==result.months.at(-1))))return false;
+            if(row.month===comparison?.month){
+              const groups=comparison.adjustments;
+              if(row.entry_count>comparison.entry_count || sale>groups.sale.net_vnd || refund> -groups.refund.net_vnd ||
+                cancel> -groups.cancellation.net_vnd || delta < groups.correction_down.net_vnd || delta>groups.correction_up.net_vnd)return false;
+            }
             if(row.month===item.month)selectedMonth=row;
             prior=row.month;
           }
@@ -909,7 +957,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           const state=node(view,'p','Đang đối chiếu đơn…');state.setAttribute('role','status');state.tabIndex=-1;
           state.focus();
           try{
-            const query=new URLSearchParams({month:item.month,snapshot:last.snapshot,receipt_id:entry.receipt_id});
+            const query=new URLSearchParams({month:item.month,snapshot:last.snapshot,receipt_id:entry.receipt_id,compare:true});
             const result=await api(path+'/forecast/trace/order?'+query,'GET',null,false,request.signal);
             if(!live())return;
             if(!verifiedOrder(result,entry))return stale();
@@ -976,19 +1024,20 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(fromButton)status.focus({preventScroll:true});
           try{
             const cursor=last?'&offset='+last.next_offset+'&snapshot='+last.snapshot:'&reductions=true&adjustments=true';
-            const page=await api(path+'/forecast/trace?month='+item.month+cursor,'GET',null,false,request.signal);
+            const page=await api(path+'/forecast/trace?month='+item.month+cursor+'&compare=true','GET',null,false,request.signal);
             if(!live())return;
             const checked=tracePage(page,item,last,seen);
-            if(!checked || (last && (page.reductions!==undefined || page.adjustments!==undefined)))return stale();
+            if(!checked || (last && (page.reductions!==undefined || page.adjustments!==undefined || page.comparison!==undefined)))return stale();
             if(!last){ranking=page.reductions;adjustments=page.adjustments;}
-            if(!verifiedAdjustments(page))return stale();
+            if(!verifiedAdjustments(page) || (!last && !verifiedComparison(page.comparison)))return stale();
             for(const row of page.entries){
               if(!grouped.has(row.rfq_id))grouped.set(row.rfq_id,[]);
               grouped.get(row.rfq_id).push(row);
             }
             if(!verifiedReductions(checked))return stale();
             if(!last){
-              showAdjustments(page);showReductions();
+              comparison=page.comparison;
+              showAdjustments(page);showComparison(comparison);showReductions();
             }
             panel.dataset.state='ready';append(page);last=checked;
             if(orderView?.result && !verifiedOrder(orderView.result,orderView.entry))return stale();
@@ -1048,7 +1097,7 @@ function createCampaignRoleDesk(api,mayLeave) {
               value.setAttribute('aria-label',value.title+' · '+display);
               value.setAttribute('aria-controls',host.id);
               value.setAttribute('aria-expanded','false');
-              value.onclick=()=>openTrace(item,value,host);
+              value.onclick=()=>openTrace(item,value,host,rows[rows.indexOf(item)+1]);
             }
             if(comparable && peak){
               bar(cell,item[key],peak);

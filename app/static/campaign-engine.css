@@ -451,19 +451,28 @@
   border: 1px solid var(--border); border-radius: var(--amc-radius);
 }
 .trace-summaries > details + details { border-top: 1px solid var(--border); }
-.adjustment-row {
+:is(.adjustment-row,.comparison-row) {
   display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between;
   gap: var(--amc-space-1) var(--amc-space-2); padding-block: var(--amc-space-1);
   font-size: .875rem; color: var(--muted); overflow-wrap: anywhere;
 }
-.adjustment-row bdi { color: var(--ink); font-weight: 600; }
+.comparison-row strong { color: var(--ink); }
+@container history (min-width: 32rem) {
+  .trace-comparison .comparison-row {
+    display: grid; grid-template-columns: 8rem minmax(0, 1fr) minmax(9rem, auto);
+    gap: var(--amc-space-3); align-items: center;
+  }
+  .trace-comparison .comparison-row svg { grid-area: 1 / 2; margin-top: 0; }
+  .comparison-row bdi { grid-area: 1 / 3; text-align: end; }
+}
+:is(.adjustment-row,.comparison-row) bdi { color: var(--ink); font-weight: 600; }
 .adjustment-row[data-kind=sale] { border-bottom: 1px solid var(--border); }
 .trace-reductions > small { padding-block: var(--amc-space-2); }
 .trace-reductions[open] > summary bdi { display: none; }
-:is(.trace-reductions,.trace-adjustments) > summary::marker { color: var(--accent); }
+:is(.trace-reductions,.trace-adjustments,.trace-comparison) > summary::marker { color: var(--accent); }
 .reduction-row + .reduction-row { border-top: 1px solid var(--border); }
-:is(.trace-reductions,.trace-adjustments) > summary { display: flow-root list-item; }
-:is(.trace-reductions,.trace-adjustments) > summary bdi { color: var(--ink); font-weight: 700; }
+:is(.trace-reductions,.trace-adjustments,.trace-comparison) > summary { display: flow-root list-item; }
+:is(.trace-reductions,.trace-adjustments,.trace-comparison) > summary bdi { color: var(--ink); font-weight: 700; }
 #desk-revops .reduction-trigger {
   display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center;
   gap: var(--amc-space-2); width: 100%; padding: var(--amc-space-2) 0; margin: 0;
@@ -541,11 +550,13 @@
 }
 .forecast-history .variance-summary dd { font-size: 1.125rem; }
 .forecast-history .variance-summary small { font-weight: 400; }
-.forecast-history td[data-value=variance_vnd] svg {
+.forecast-history td[data-value=variance_vnd] svg,
+.comparison-row svg {
   display: block; width: 100%; height: .625rem; margin-top: var(--amc-space-1);
-  background: var(--chart-track); fill: var(--accent); border-radius: .2rem;
+  background: var(--chart-track); fill: var(--accent); border-radius: var(--amc-radius-inner);
 }
-.forecast-history td[data-value=variance_vnd] svg path { stroke: var(--ink); }
+.forecast-history td[data-value=variance_vnd] svg path,
+.comparison-row svg path { stroke: var(--ink); }
 .forecast-history table {
   width: 100%; border-collapse: collapse; table-layout: fixed;
   font-size: .9375rem; font-variant-numeric: tabular-nums;

@@ -20,7 +20,7 @@ from test_spend_lock import sandbox_sender
 
 workforce = workforce_fixture
 TARGET = "#desk-revops .forecast-trace"
-EXTRAS = "&reductions=true&adjustments=true"
+EXTRAS = "&reductions=true&adjustments=true&compare=true"
 
 
 def inspect_single_order(page, panel, lines, line, orders, order_path, payload):
@@ -239,8 +239,20 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
     expect(values).to_have_text(amounts)
     expect(adjust.locator(".adjustment-row span")).to_have_text(
         ["Bán hàng · 1", "Hoàn tiền · 13", "Hủy đơn · 1", "Sửa giá giảm · 1", "Sửa giá tăng · 1"])
+    compare = panel.locator(".trace-comparison")
+    delta = compare.locator("summary bdi")
+    expect(delta).to_have_text("-1.810.000 VND")
+    compare.locator("summary").tap()
+    expect(compare.locator(".comparison-row bdi")).to_have_text(
+        ["-1.580.000 VND", "-180.000 VND", "-100.000 VND", "+50.000 VND"])
+    expect(compare.locator(".comparison-row strong")).to_have_text("Hủy đơn")
+    marks = compare.locator("svg[aria-hidden=true] rect")
+    expect(marks).to_have_count(4)
+    assert marks.first.get_attribute("x") == "0" and marks.first.get_attribute("width") == "50"
+    assert marks.last.get_attribute("x") == "50"
+    assert float(marks.last.get_attribute("width")) == pytest.approx(50 * 50_000 / 1_580_000)
     elapsed = round((monotonic() - started) * 1000)
-    summary.blur()
+    compare.locator("summary").blur()
     views = []
     for width, height in ((1440, 900), (820, 1180), (390, 844), (320, 740)):
         page.set_viewport_size({"width": width, "height": height})
@@ -261,6 +273,7 @@ def inspect_adjustments(page, browser, panel, toggle, trigger, out):
             region.screenshot(path=out / (label + ".png"), animations="disabled")
     panel.get_by_role("button", name="Xem thêm").tap()
     expect(panel.locator("ol li")).to_have_count(17)
+    expect(delta).to_have_text("-1.810.000 VND")
     expect(values).to_have_text(amounts)
     (out / "metrics.json").write_text(json.dumps({
         "browser": browser.version, "synthetic": True, "database": "SQLite",
@@ -354,6 +367,19 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 adjust = panel.locator("details.trace-adjustments")
                 head = adjust.locator(":scope > summary")
                 parts = payload["adjustments"]
+                compare = panel.locator("details.trace-comparison")
+                comparison_label = compare.locator(":scope > summary")
+                prev = payload["comparison"]
+                assert prev["month"] == first_month and prev["net_vnd"] == 2_150_000 and prev["entry_count"] == 1
+                assert prev["delta_vnd"] == -250_000
+                assert prev["changes"] == dict(refund=-250_000, cancellation=0, correction_up=0, correction_down=0)
+                expect(comparison_label).to_contain_text("Điều chỉnh so với " + first_month[5:] + "/" + first_month[:4])
+                expect(comparison_label.locator("bdi")).to_have_text("-250.000 VND")
+                expect(compare).not_to_have_attribute("open", "")
+                comparison_label.press("Space")
+                expect(compare.locator(".comparison-row strong")).to_have_text("Hoàn tiền")
+                comparison_label.press("Enter")
+                expect(comparison_label).to_be_focused()
                 expect(head).to_contain_text("Điều chỉnh ròng")
                 expect(head.locator("bdi")).to_have_text("-250.000 VND")
                 expect(adjust.locator(".adjustment-row").first).to_be_hidden()
@@ -421,10 +447,13 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(head.locator("bdi")).to_have_text("-110.000 VND")
                 head.tap()
                 expect(adjust.locator(".adjustment-row span")).to_have_text(["Hoàn tiền · 11"])
+                expect(comparison_label.locator("bdi")).to_have_text("+140.000 VND")
                 order, more, check = inspect_partial_order(page, browser, order_path, order_out, order_ms, section, panel, lines)
                 with page.expect_response(lambda r: trace + many + "&offset=10&snapshot=" in r.url) as second_page:
                     more.tap()
                 assert second_page.value.ok and "adjustments" not in second_page.value.json()
+                assert "comparison" not in second_page.value.json()
+                expect(comparison_label.locator("bdi")).to_have_text("+140.000 VND")
                 expect(head.locator("bdi")).to_have_text("-110.000 VND")
                 expect(adjust.locator(".adjustment-row")).to_be_visible()
                 expect(lines).to_have_count(11)
@@ -468,7 +497,11 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 a, b = payload["entries"]
                 ranking = payload["reductions"]
                 leader, = ranking["orders"]
-                for changed in ({"adjustments": None},
+                for changed in ({"comparison": None}, {"comparison": dict(prev, month=many)},
+                                {"comparison": dict(prev, delta_vnd=-249_999)},
+                                {"comparison": dict(prev, changes=dict(prev["changes"], refund=0, cancellation=-250_000))},
+                                {"comparison": dict(prev, entry_count=2)}, {"comparison": dict(prev, revision=prev["revision"] + 1)},
+                                {"adjustments": None},
                                 {"adjustments": dict(parts, refund=parts["cancellation"], cancellation=parts["refund"])},
                                 {"adjustments": dict(parts, refund=dict(parts["refund"], entry_count=2))},
                                 {"reductions": None}, {"reductions": dict(ranking, largest_count=0)},
@@ -483,6 +516,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                     expect(panel).to_have_attribute("data-state", "error")
                     expect(lines).to_have_count(0)
                     expect(adjust).to_have_count(0)
+                    expect(compare).to_have_count(0)
                     expect(panel).not_to_contain_text(a["receipt_id"])
                     panel.get_by_role("button", name="Đóng").press("Enter")
 
@@ -496,6 +530,7 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 expect(panel.locator(".trace-reductions")).to_have_count(0)
                 expect(lines.first.locator("summary")).to_be_focused()
                 expect(adjust).to_have_count(0)  # Sale only.
+                expect(compare).to_have_count(0)
 
                 # Synthetic opposite corrections retain the exact sale and monthly variance.
                 def offsetting(route):
@@ -553,6 +588,20 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 for revision, (step, fields) in enumerate(steps, 1):
                     send("sales", owner, rfq_id="extra", expected_revision=revision, step=step, occurred_at=month_at, **fields)
                 inspect_adjustments(page, browser, panel, toggle, trigger(many), out.parent / "adjustments")
+                # A backdated sale and cancellation preserve both monthly nets. The old pair is still stale.
+                send("rfq", owner, rfq_id="prior-late", product_id=plan["product_id"], unit=plan["selling_unit"],
+                     quantity="5", location="Xưởng", occurred_at=earlier, required_date="2027-06-01", contact_purpose="quote_request")
+                for revision, (step, fields) in enumerate(steps[:5] + [("cancel", {"reason": "Hủy đơn."})], 1):
+                    send("sales", owner, rfq_id="prior-late", expected_revision=revision, step=step, occurred_at=earlier, **fields)
+                lines.first.locator("summary").tap()
+                with page.expect_response(lambda r: order_path in r.url) as stale:
+                    lines.first.locator(".order-trigger").tap()
+                assert stale.value.status == 409
+                expect(panel).to_have_attribute("data-state", "error")
+                expect(compare).to_have_count(0)
+                expect(lines).to_have_count(0)
+                expect(panel.get_by_role("status")).to_be_focused()
+                assert all("compare=true" in r.url for r in requests + orders)
                 assert len(requests) >= 10 and all(r.method == "GET" for r in requests)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({

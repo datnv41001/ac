@@ -176,7 +176,39 @@ def _reductions(totals):
                 orders=leaders)
 
 
-def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, reductions=False, adjustments=False):
+def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
+               reductions=False, adjustments=False, compare=False, previous=None):
+    """Compare adjacent calendar months from one campaign ledger. Never replace a missing baseline with zero."""
+    # Receipt identity and cancellation are final across the pair, not reset at a page boundary.
+    receipts, cancelled = set(), set()
+    prior = None
+    if compare and previous is not None and month > "2000-01":
+        before = history_months(month)[1]
+        if history_row(before, previous, None)["status"] == "approved" and any(row["month"] == before for row in book):
+            prior = _month_page(campaign_id, before, previous, book, offset=0, limit=1, snapshot=None,
+                                adjustments=True, receipts=receipts, cancelled=cancelled)
+
+    # Keep legacy cursors unchanged. Comparisons bind both journals, even when late changes offset.
+    tag = None
+    if compare:
+        tag = prior["snapshot"] if prior else "missing"
+    page = _month_page(campaign_id, month, statement, book, offset=offset, limit=limit, snapshot=snapshot,
+                       reductions=reductions, adjustments=adjustments or compare, comparison_tag=tag,
+                       receipts=receipts, cancelled=cancelled)
+    if compare and offset == 0:
+        page["comparison"] = None
+        if prior:
+            changes = {kind: part["net_vnd"] - prior["adjustments"][kind]["net_vnd"]
+                       for kind, part in page["adjustments"].items() if kind != "sale"}
+            fields = ("month", "revision", "amount_vnd", "net_vnd", "entry_count", "adjustments")
+            page["comparison"] = dict({key: prior[key] for key in fields}, changes=changes, delta_vnd=sum(changes.values()))
+    if not adjustments:
+        page.pop("adjustments", None)
+    return page
+
+
+def _month_page(campaign_id, month, statement, book, *, offset, limit, snapshot,
+                receipts, cancelled, reductions=False, adjustments=False, comparison_tag=None):
     """One signed ledger in posting order. A later page must describe the same movements."""
     rows = [entry for entry in book if entry["month"] == month]
     decision = history_row(month, statement, None)
@@ -187,11 +219,13 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
     summary = dict(campaign_id=campaign_id, month=month, revision=decision["revision"], amount_vnd=amount)
     # Bind the window to the whole ordered month, including changes that offset one another.
     version = hashlib.sha256(json.dumps(summary, sort_keys=True).encode())
+    if comparison_tag is not None:
+        version.update(b"compare:" + comparison_tag.encode())
     end = periods._start(periods._number(month) + 1)
     balance, late_count = -amount, 0
-    page, receipts = [], set()
+    page = []
     if reductions or adjustments:
-        totals, cancelled = {}, set()
+        totals = {}
     if adjustments:
         # Keep increases and decreases separate even when the net correction is zero.
         groups = {key: dict(entry_count=0, net_vnd=0)
@@ -217,7 +251,8 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
 
     tag = version.hexdigest()
     if snapshot is not None and snapshot != tag:
-        conflict("Bút toán đã thay đổi. Mở lại báo cáo để đối chiếu.")
+        raise HTTPException(409, "Bút toán đã thay đổi. Mở lại báo cáo để đối chiếu.",
+                            headers={"Cache-Control": "private, no-store"})
     if offset >= len(rows):
         raise HTTPException(422, "Vị trí vượt quá số bút toán trong tháng.")
     if reductions:
@@ -229,14 +264,15 @@ def trace_page(campaign_id, month, statement, book, *, offset, limit, snapshot, 
                 offset=offset, next_offset=following if following < len(rows) else None, snapshot=tag, entries=page)
 
 
-def order_trace(campaign_id, month, statement, book, *, current_month, receipt_id, snapshot):
+def order_trace(campaign_id, month, statement, book, *, current_month, receipt_id, snapshot, compare=False, previous=None):
     """Resolve the order from the selected receipt on the same read as its parent trace."""
-    trace_page(campaign_id, month, statement, book, offset=0, limit=1, snapshot=snapshot)
+    trace_page(campaign_id, month, statement, book, offset=0, limit=1, snapshot=snapshot,
+               compare=compare, previous=previous)
     source = next((row for row in book if row["month"] == month and row["receipt_id"] == receipt_id), None)
     if source is None:
         missing()
 
-    # The snapshot covers only the selected month. Later months reflect the latest journal.
+    # The snapshot covers the selected month and any requested comparison. Later months reflect the latest journal.
     order, sale_month = source["rfq_id"], source["sale_month"]
     cutoff = periods._start(periods._number(current_month) + 1)
     seen, groups = set(), {}

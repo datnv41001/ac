@@ -85,3 +85,8 @@ Chạy `python -m pytest -q tests/browser_amc_screens.py tests/browser_forecast_
 
 - So hai tháng chỉ bán và sửa ngược chiều về 0. Kiểm 10/11 và 11/11 dòng có cùng tổng. Từ chối khi trang sau đổi loại dù tổng không đổi.
 - Kiểm dấu và tiền bằng bàn phím, chạm, 320/390/820/1440 px sáng tối. Xem AD-13/MS184/web/trace và [kiểm thử](../tests/browser_trace.py).
+
+## MS185 · Kiểm hai tháng liền kề
+
+- Xác minh giảm hoàn tiền làm tác động dương, tách nhóm sửa giá và không cộng doanh số. Thiếu tháng trước thì ẩn. Sai kỳ, sai dấu hoặc sai phiên bản phải ngừng hiển thị.
+- Kiểm mở bằng Space, Enter và chạm. So 10/17 với 17/17 dòng, thử cập nhật kỳ trước khi đang mở đơn. Xem AD-13/MS185/web/adjustments sáng tối ở 320/390/820/1440 px.

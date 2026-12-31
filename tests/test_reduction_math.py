@@ -85,3 +85,44 @@ def test_adjustments_keep_both_directions_when_they_cancel_out():
     for key, part in result["adjustments"].items():
         sign = {"correction_up": 1, "correction_down": -1}.get(key, 0)
         assert part == dict(entry_count=100 if sign else 0, net_vnd=sign * 5050)
+
+
+def test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months():
+    issued = "2026-11-30T16:59:59Z"
+    previous = dict(approved(), month="2026-12", revision=3, proposed_at=issued, approved_at=issued)
+    opening = dict(approved(), revision=2)
+    old = dict(line("old", "A", -10), month="2026-12", sale_month="2026-11", occurred_at="2026-12-31T16:59:59Z")
+    book = [old, dict(line("now", "B", -10), kind="refund", occurred_at="2026-12-31T17:00:00Z")]
+
+    def compare(snapshot=None):
+        return trace_page("A", MONTH, opening, book, offset=0, limit=1, snapshot=snapshot, compare=True, previous=previous)
+
+    first = compare()
+    assert not {"adjustments", "reductions"} & first.keys()
+    for status in ("pending", "rejected"):
+        unavailable = trace_page("A", MONTH, opening, book, offset=0, limit=1, snapshot=None,
+                                 compare=True, previous=dict(previous, status=status))
+        assert unavailable["comparison"] is None
+    summary = first["comparison"]
+    assert summary["month"] == "2026-12" and summary["delta_vnd"] == 0
+    assert summary["changes"] == dict(refund=-10, cancellation=0, correction_down=10, correction_up=0)
+    book.append(dict(old, month="2026-11", receipt_id="outside"))
+    assert compare(first["snapshot"]) == first
+    # Both months would validate in isolation. Refuse a reused receipt or a later movement after cancellation.
+    book[1]["receipt_id"] = old["receipt_id"]
+    with pytest.raises(HTTPException) as duplicate:
+        compare()
+    assert duplicate.value.status_code == 409
+    book[1]["receipt_id"] = "now"
+    old["kind"] = "cancellation"
+    original = book[1]
+    book[1] = dict(original, rfq_id="A", sale_month=old["sale_month"])
+    with pytest.raises(HTTPException) as cancelled:
+        compare()
+    assert cancelled.value.status_code == 409
+    old["kind"] = "correction"
+    book[1] = original
+    old["receipt_id"] = "different"
+    with pytest.raises(HTTPException) as exc:
+        compare(first["snapshot"])
+    assert exc.value.status_code == 409

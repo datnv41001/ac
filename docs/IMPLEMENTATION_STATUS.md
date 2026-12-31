@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS185 · V2-M06 ngày 31/12/2026.** [So sánh hai tháng liền kề](V2-M06-FORECAST.md) trong lab. Chỉ so khi cả hai tháng đã kết thúc, có dự báo được duyệt và có bút toán. Ghi muộn kỳ trước có thể thay đổi kết quả. Không đổi quyền hay schema.
+
 **MS184 · V2-M06 ngày 30/12/2026.** [Điều chỉnh ròng theo tháng](V2-M06-FORECAST.md) trong lab. Cộng có dấu cho mọi bút toán, hiển thị số lần và số tiền hoàn, hủy, sửa tăng, sửa giảm. Đối chiếu các trang với cùng phiên bản sổ.
 
 **MS183 · V2-M06 ngày 30/12/2026.** [Mức giảm theo đơn](V2-M06-FORECAST.md) trong lab. Xếp theo tổng có dấu của đơn trong tháng. Hiện mức giảm lớn nhất và số đơn đồng mức. Mở đơn từ bảng tóm tắt kể cả khi chứng từ ở trang sau. Màn hình chủ nhóm các việc liền nhau theo chiến dịch.

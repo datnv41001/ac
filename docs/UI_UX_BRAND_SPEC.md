@@ -80,3 +80,7 @@ Chỉ hiện tóm tắt khi có đơn giảm ròng. Mở tối đa ba dòng rồ
 ## MS184 · Một dòng điều chỉnh ròng
 
 Trong bút toán tháng, mặc định chỉ hiện tổng điều chỉnh khi có phát sinh ngoài bán hàng. Mở bằng chạm, Space hoặc Enter. Tách tiền bán khỏi các dòng điều chỉnh bằng đường kẻ. Giữ dấu, số tiền và số lần, ẩn dòng không phát sinh.
+
+## MS185 · So sánh theo tháng
+
+Thu gọn thành một dòng có tháng đối chiếu và mức thay đổi điều chỉnh ròng. Mở khi cần xem chi tiết. Ưu tiên độ lớn thay đổi, giữ dấu và nhãn ngay cả khi hai khoản bù trừ. Thanh so sánh dùng chung trục giữa, âm sang trái và dương sang phải. Ẩn thanh khi mọi thay đổi đều bằng 0.

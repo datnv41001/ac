@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS185 · So sánh điều chỉnh giữa hai tháng · 31/12/2026
+
+Mở [chênh lệch tháng](docs/V2-M06-FORECAST.md) rồi **Điều chỉnh so với** tháng trước. Kiểm đúng kỳ liền kề, quyền tài chính, khoản giảm đã bớt đi và trường hợp hai khoản bù nhau. Đổi chứng từ kỳ trước phải yêu cầu cập nhật khi tải thêm hoặc mở đơn. Không đổi schema. Theo mục 0 của sổ để tiếp quản.
+
 ## MS184 · Điều chỉnh doanh thu theo tháng · 30/12/2026
 
 Từ [chênh lệch](docs/V2-M06-FORECAST.md) mở **Điều chỉnh ròng**. Kiểm hoàn tiền, hủy và hai chiều sửa giá, kể cả khi bù hết. Đối chiếu số phát sinh toàn tháng với số ròng và chứng từ ở trang sau. Giữ nguyên quyền, dữ liệu, schema. Xem mục 0 để tiếp quản.

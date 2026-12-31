@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS184 · 7821ef240f · 2195 đạt, 1211 bỏ qua, 0 lỗi, 43 subtest. PG đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS184 b185b5d7e1dc APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS185 7cef309f189c APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS183](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS184](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS184 · AD-13 · V2-M06** · datnv41001/ac a01b3044effb1311d125e21b9a4a69ffed8492b2. §8.9, §9. RevOps tách hoàn, hủy, sửa giá. Điều phối API, rankqa183 quyền, rankui183 UI, trim183 Chromium. Từ sổ kỳ, thử dấu, tổng, bù, đổi trang. Lab, không model. Sàn, PG, UI, runtime, CI. Sai SHA, quyền, khóa thì dừng. Lùi MS183. evidence/AD-13/MS184.
-
-**MS184** · 7821ef240f tích hợp. Xem A–D.
+**MS185 · AD-13 · V2-M06** · datnv41001/ac 775543f34b4ff709107c269689655bfb1103bfaf. §8.9, §9. RevOps so điều chỉnh tháng liền trước. Điều phối API, apiqa185 quyền, ui185 UI, browser185 Chromium. Kiểm dấu hai tháng, thiếu kỳ, ghi muộn. Lab, không model. SQLite bỏ qua 1 PG mới. Sàn, PG, UI, runtime, CI. Sai SHA, quyền, khóa thì dừng. Lùi MS184. evidence/AD-13/MS185/sky.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

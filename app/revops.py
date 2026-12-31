@@ -259,7 +259,7 @@ def submit_service_cost(tenant_id: str, campaign_id: str, body: costs.Propose | 
     return costs.record(store, campaign_id, operations.entries(store, campaign_id), body)
 
 
-def _trace_source(db, user, tenant_id, campaign_id, month, *, invalid_page=False):
+def _trace_source(db, user, tenant_id, campaign_id, month, *, compare, invalid_page=False):
     store = campaign_store(db, user, tenant_id, campaign_id, write=False)
     if not store.approver:
         missing()
@@ -270,7 +270,10 @@ def _trace_source(db, user, tenant_id, campaign_id, month, *, invalid_page=False
         raise HTTPException(422, "Trang tiếp theo cần mã đối chiếu của trang trước.")
     statement = forecasts.current(store, campaign_id, month)
     book = periods.ledger(operations.entries(store, campaign_id))
-    return statement or None, book, current_month
+    previous = None
+    if compare and month > "2000-01":
+        previous = forecasts.current(store, campaign_id, forecasts.history_months(month)[1])
+    return statement or None, book, current_month, previous or None
 
 
 @router.get("/revops/forecast/trace")
@@ -278,22 +281,23 @@ def forecast_trace(tenant_id: str, campaign_id: str, month: periods.Month,
                    user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
                    offset: Offset = 0, limit: Annotated[int, Query(ge=1, le=25)] = 10,
                    snapshot: Annotated[str | None, Query(pattern=r"^[0-9a-f]{64}$")] = None,
-                   reductions: bool = False, adjustments: bool = False):
-    statement, book, _ = _trace_source(db, user, tenant_id, campaign_id, month,
-                                       invalid_page=bool(offset and not snapshot))
+                   reductions: bool = False, adjustments: bool = False, compare: bool = False):
+    statement, book, _, previous = _trace_source(db, user, tenant_id, campaign_id, month, compare=compare,
+                                                 invalid_page=bool(offset and not snapshot))
     return forecasts.trace_page(campaign_id, month, statement, book,
                                 offset=offset, limit=limit, snapshot=snapshot, reductions=reductions,
-                                adjustments=adjustments)
+                                adjustments=adjustments, compare=compare, previous=previous)
 
 
 @router.get("/revops/forecast/trace/order")
 def forecast_order(tenant_id: str, campaign_id: str, month: periods.Month,
                    receipt_id: Annotated[str, Query(pattern=r"^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$")],
                    snapshot: Annotated[str, Query(pattern=r"^[0-9a-f]{64}$")],
-                   user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
-    statement, book, current_month = _trace_source(db, user, tenant_id, campaign_id, month)
+                   user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                   compare: bool = False):
+    statement, book, current_month, previous = _trace_source(db, user, tenant_id, campaign_id, month, compare=compare)
     return forecasts.order_trace(campaign_id, month, statement, book, current_month=current_month,
-                                 receipt_id=receipt_id, snapshot=snapshot)
+                                 receipt_id=receipt_id, snapshot=snapshot, compare=compare, previous=previous)
 
 
 @router.get("/revops/forecast/history")

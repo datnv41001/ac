@@ -193,3 +193,33 @@ Thêm `adjustments=true` vào cùng API xếp hạng. Dùng độc lập hoặc 
 Không có yêu cầu mạng bổ sung. Giao diện lấy các tổng ở trang đầu, kiểm dần từng trang và kiểm các khoản còn lại khi mở đơn. Đổi dấu phiên bản, số lượng hoặc số tiền không khớp sẽ yêu cầu tải lại. Mỗi lần vẫn đọc sổ một chiến dịch và kiểm các đơn của tháng. Chưa đo tải lớn. Có thể lùi ứng dụng và giao diện cùng lúc về MS183.
 
 [Kiểm quyền và hai trang](../tests/test_order_reductions.py) · [Ghi muộn](../tests/test_forecast_trace.py) · [Hai chiều](../tests/test_reduction_math.py) · [Chromium](../tests/browser_trace.py). Tham khảo cách phân loại khoản giảm của [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và cách đối chiếu theo kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/). Các nhóm trên dựa vào bút toán của AMC.
+
+## So sánh điều chỉnh với tháng liền trước
+
+Trong **Lịch sử dự báo**, chọn chênh lệch tháng muốn xem rồi mở **Điều chỉnh so với**. Số bên phải là mức thay đổi của riêng các khoản điều chỉnh. Số dương cho biết tác động đến doanh thu tốt hơn tháng trước. Dòng có mức thay đổi lớn nhất theo giá trị tuyệt đối đứng đầu. Nếu bằng nhau, các dòng cùng mức lớn nhất đều được in đậm.
+
+Mỗi dòng lấy **tác động tháng đang xem trừ tác động tháng trước**. Bán hàng không tính vào chênh lệch này. Ví dụ mô phỏng của [bài kiểm tra trình duyệt](../tests/browser_trace.py) dùng đồng Việt Nam.
+
+| Loại | Tháng trước | Tháng đang xem | Thay đổi |
+|---|---:|---:|---:|
+| Hủy đơn | 0 | −1.580.000 | −1.580.000 |
+| Hoàn tiền | −250.000 | −430.000 | −180.000 |
+| Sửa giá giảm | 0 | −100.000 | −100.000 |
+| Sửa giá tăng | 0 | +50.000 | +50.000 |
+| **Điều chỉnh ròng** | **−250.000** | **−2.060.000** | **−1.810.000** |
+
+Nếu tổng hoàn giảm từ 250.000 còn 110.000 đồng, dòng hoàn hiển thị **+140.000 đồng**. Đây là phần giảm trừ đã bớt đi. Không suy ra tác nhân kinh doanh hoặc quyết định ngân sách từ con số này.
+
+Tháng liền trước tính theo giờ Việt Nam, kể cả tháng 12 năm trước và tháng nằm ngoài sáu dòng đang xem. Hai tháng đều cần có dự báo đầu kỳ đã duyệt và có ít nhất một bút toán. Thiếu một tháng thì ẩn so sánh, không lấy tháng xa hơn. Tháng chỉ bán có mức điều chỉnh bằng 0. Nếu cả hai tháng chỉ bán thì ẩn bảng. Nếu có điều chỉnh nhưng tổng thay đổi bằng 0 thì vẫn có thể mở để xem những khoản bù nhau.
+
+### API đối chiếu hai tháng
+
+Thêm `compare=true` vào yêu cầu `GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/revops/forecast/trace?month=YYYY-MM`. Dùng cùng cờ khi tải trang sau và mở `/trace/order`. Cờ mặc định tắt, dùng độc lập với `adjustments` và `reductions`.
+
+- Trang đầu có `comparison` bằng `null` nếu không đủ kỳ trước. Khi so được, các trường `month`, `revision`, `amount_vnd`, `entry_count`, `net_vnd`, `adjustments` thuộc kỳ trước. Không trả danh sách đơn hoặc chứng từ của kỳ trước.
+- `changes` gồm `refund`, `cancellation`, `correction_down`, `correction_up`. Mỗi số là chênh lệch có dấu tính trên toàn tháng, kể cả trang chưa tải. Tổng bốn số là `delta_vnd`.
+- `snapshot` của chế độ so sánh gắn với cả hai sổ đủ điều kiện. Khi dữ liệu thay đổi, kể cả các dòng bù nhau, tải thêm hoặc mở đơn trả 409. Mở lại báo cáo trước khi tiếp tục. Tắt cờ khi dùng dấu so sánh cũng bị từ chối. API cũ vẫn kiểm riêng kỳ đã chọn.
+
+Một lần đọc sổ chiến dịch và thêm tối đa một truy vấn dự báo kỳ trước. Chưa đo tải lớn. Lùi đồng bộ máy chủ và giao diện về MS184 nếu cần. Không di chuyển dữ liệu.
+
+[Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

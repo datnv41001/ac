@@ -49,7 +49,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 23. Kiểm `tests/test_forecast_variance.py` trên cả hai cơ sở dữ liệu và `tests/browser_variance.py` trên Chromium. Đối chiếu số 0, tháng thiếu, hai tháng bù trừ và giờ sang tháng ở Việt Nam.
 24. Kiểm `tests/test_forecast_trace.py`, `tests/test_trace_math.py` và `tests/browser_trace.py`. Xác nhận tổng cuối trang, bút toán ghi muộn qua kỳ, quyền và mã phiên bản khi hai khoản bù trừ nhau.
 25. Kiểm `tests/test_order_trace.py`, `tests/test_order_math.py` và `tests/browser_trace.py`. Mở đơn nhiều kỳ từ chứng từ hợp lệ. Kiểm phạm vi, lũy kế, ghi muộn và đơn hoàn nhiều lần.
-26. Kiểm điều chỉnh toàn tháng, hai chiều sửa giá, trang sau và số ròng từng đơn trong `tests/test_forecast_trace.py`, `tests/test_order_reductions.py`, `tests/test_reduction_math.py`, `tests/browser_trace.py` và `tests/browser_owner_overview.py`. Kiểm toàn tháng, đồng hạng, dấu phiên bản, phân trang và nhóm việc theo chiến dịch.
+26. Kiểm điều chỉnh toàn tháng, thay đổi giữa hai kỳ liền kề, hai chiều sửa giá, trang sau và số ròng từng đơn trong `tests/test_forecast_trace.py`, `tests/test_order_reductions.py`, `tests/test_reduction_math.py`, `tests/browser_trace.py` và `tests/browser_owner_overview.py`. Kiểm toàn tháng, đồng hạng, dấu phiên bản, phân trang và nhóm việc theo chiến dịch.
 
 ## CI
 

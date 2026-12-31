@@ -324,3 +324,7 @@ Từ chênh lệch của kỳ có dự báo đã duyệt, quản lý xem đượ
 ## MS184 · Tách khoản điều chỉnh
 
 [Điều chỉnh ròng](V2-M06-FORECAST.md) theo tháng đã chốt trong lab. Tách sửa giá hai chiều, giữ số lần và số tiền theo loại. Chưa đối soát ERP hay dòng tiền thực.
+
+## MS185 · So sánh hai tháng
+
+[Điều chỉnh theo tháng](V2-M06-FORECAST.md) cho thấy khoản nào thay đổi mạnh nhất và tác động có dấu lên doanh thu. Chưa đối soát ERP hay dòng tiền thực.
