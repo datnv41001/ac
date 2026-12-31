@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS189 · V2-M06 ngày 31/12/2026.** [So sánh hai kỳ sáu tháng](V2-M06-FORECAST.md#so-sánh-hai-kỳ-sáu-tháng) trong lab. Số đơn bán gốc, giá trị bình quân và chênh lệch có dấu. Kỳ thiếu bút toán hiển thị số tháng có dữ liệu. Chưa xác minh với hệ thống ngoài.
+
 **MS188 · V2-M06 ngày 31/12/2026.** [Xu hướng đơn bán](V2-M06-FORECAST.md#đơn-bán-theo-tháng) theo chiến dịch trong lab. Hai thang đo độc lập cho số đơn và giá trị bình quân trong tối đa sáu tháng. Giữ quyền tài chính của báo cáo. Chưa đối soát với chứng từ ngoài hệ thống.
 
 **MS187 · V2-M06 ngày 31/12/2026.** [Số đơn và bình quân](V2-M06-FORECAST.md) so hai tháng liền kề trong lab. Hai tác động cộng bằng biến động tiền bán gốc. Tháng chỉ có điều chỉnh có 0 đơn và không có bình quân. Chưa đối soát giao dịch thật.

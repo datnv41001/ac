@@ -172,6 +172,40 @@ def test_six_month_order_trend_weights_closed_sales_and_preserves_gaps():
         assert conflict.value.status_code == 409
 
 
+def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():
+    def row(key, month, value, order=None):
+        return dict(line(key, order or key, value), month=month, kind="refund" if order else "sale",
+                    sale_month="2026-02" if order else month,
+                    occurred_at=month + "-01T00:00:00Z", recorded_at="2027-02-28T00:00:00Z")
+
+    def compare(book, end=MONTH, current="2027-02"):
+        months = [dict(month=m) for m in history_months(end)]
+        return order_trend(months, book, current, compare_periods=True)["comparison"]
+
+    prior = [row("a" + str(i), "2026-02", value) for i, value in enumerate((100, 100, 101))]
+    recent = [row("b" + str(i), "2026-08", value) for i, value in enumerate((99, 100, 100, 100, 100))]
+    refunds = [row(m, m, -1, "a0") for m in sorted(history_months("2026-07")[:5] + history_months(MONTH)[:5])]
+    closed = prior + recent + refunds
+    result = compare(closed)
+    assert result["previous"]["count"] == 3 and result["recent"]["count"] == 5
+    assert result["previous"]["average_vnd"] == result["recent"]["average_vnd"] == 100
+    assert result["count_delta"] == 2 and result["average_delta_vnd"] == -1
+    assert [p["month"] for p in result["previous"]["months"]] == history_months("2026-07")
+    assert [p["month"] for p in result["recent"]["months"]] == history_months(MONTH)
+    assert compare([row("old", "2026-01", 500)] + closed + [row("open", "2027-02", 900)], "2027-02") == result
+    gap = compare(closed[:-1])
+    assert gap["recent"]["covered_months"] == 5 and gap["count_delta"] is gap["average_delta_vnd"] is None
+    zero = compare(prior + refunds[:5] + [row("only", "2026-08", -5, "a0")] + refunds[5:])
+    assert zero["recent"]["count"] == 0 and zero["count_delta"] == -3
+    assert zero["recent"]["average_vnd"] is zero["average_delta_vnd"] is None
+    assert compare([], "2000-11") is None and compare([], "2000-12")["previous"]["covered_months"] == 0
+    assert compare([], "2000-12", "2000-12") is None
+    for extra in (dict(recent[0], receipt_id="a0", rfq_id="another"), dict(recent[0], receipt_id="x", rfq_id="a0")):
+        with pytest.raises(HTTPException) as conflict:
+            compare(closed + [extra])
+        assert conflict.value.status_code == 409
+
+
 def test_order_metrics_use_initial_sales_and_unrounded_means_across_pages():
     issued = "2026-11-30T16:59:59Z"
     previous = dict(approved(), month="2026-12", revision=3, proposed_at=issued, approved_at=issued)

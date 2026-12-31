@@ -1115,30 +1115,78 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
 
       // Fit the same calendar window as the forecasts. Never turn missing receipts into zero orders.
-      function verifiedTrend({months,order_trend:trend}){
-        if(!Array.isArray(trend?.months) || trend.months.length!==months.length)return false;
+      function checkedWindow(window,expected,skip=0){
+        if(!Array.isArray(window?.months) || window.months.length!==expected.length)return null;
         let count=0n,gross=0n,covered=0;
         const mean=(sum,n)=>n?Number((sum+n/2n)/n):null;
-        for(const [i,point] of trend.months.entries()){
-          if(point?.month!==months[i].month)return false;
+        for(const [i,point] of window.months.entries()){
+          if(point?.month!==expected[i])return null;
           const {count:n,sales_vnd:sales,average_vnd:average}=point;
-          if(i===0 && sales!==data.figures.sales_vnd)return false;
-          if(months[i].net_vnd===null){
-            if(n!==null || sales!==null || average!==null)return false;
-            continue;
-          }
+          if(n===null && sales===null && average===null)continue;
           if(!Number.isSafeInteger(n) || n<0 || !Number.isSafeInteger(sales) || sales<n ||
-            (!n && sales!==0) || average!==mean(BigInt(sales),BigInt(n)))return false;
-          if(i===0 && data.status==='running')continue;
+            (!n && sales!==0) || average!==mean(BigInt(sales),BigInt(n)))return null;
+          if(i<skip)continue;
           covered++;count+=BigInt(n);gross+=BigInt(sales);
         }
-        return covered===trend.covered_months && count<=BigInt(Number.MAX_SAFE_INTEGER) &&
-          trend.count===(covered?Number(count):null) && trend.average_vnd===mean(gross,count);
+        if(covered!==window.covered_months || count>BigInt(Number.MAX_SAFE_INTEGER) ||
+          window.count!==(covered?Number(count):null) || window.average_vnd!==mean(gross,count))return null;
+        return {gross,count,covered};
+      }
+
+      function verifiedTrend({months,order_trend:trend}){
+        const skip=data.status==='running'?1:0;
+        if(!checkedWindow(trend,months.map(row=>row.month),skip) ||
+          trend.months[0].sales_vnd!==data.figures.sales_vnd ||
+          months.some((row,i)=>(row.net_vnd===null)!==(trend.months[i].count===null)))return false;
+
+        const pair=trend.comparison;
+        const [y,m]=end.split('-').map(Number);
+        const calendar=Array.from({length:12},(_,i)=>new Date(Date.UTC(y,m-1-skip-i,1)).toISOString().slice(0,7));
+        if(calendar[11]<'2000-01')return pair===null;
+        const last=checkedWindow(pair?.recent,calendar.slice(0,6));
+        const prior=checkedWindow(pair?.previous,calendar.slice(6));
+        if(!last || !prior || trend.months.slice(skip).some((point,i)=>
+          ['count','sales_vnd','average_vnd'].some(key=>point[key]!==pair.recent.months[i][key])))return false;
+        const complete=last.covered===6 && prior.covered===6;
+        let delta=null;
+        if(complete && last.count && prior.count){
+          const x=last.gross*prior.count-prior.gross*last.count, n=last.count*prior.count;
+          delta=Number((x+(x<0n?-n:n)/2n)/n);
+        }
+        return pair.count_delta===(complete?Number(last.count-prior.count):null) && pair.average_delta_vnd===delta;
+      }
+
+      function showPeriods(block,pair,format){
+        if(!pair)return;
+        const region=node(block,'div');region.className='trend-comparison';
+        region.setAttribute('role','group');region.setAttribute('aria-label','So sánh hai kỳ 6 tháng');
+        node(region,'strong','So sánh hai kỳ 6 tháng');
+        for(const period of [pair.previous,pair.recent]){
+          const range=node(region,'div');range.className='adjustment-row';
+          node(range,'span',forecastMonth(period.months[5].month)+' – '+forecastMonth(period.months[0].month));
+          node(range,'span',period.covered_months+'/6').title='Tháng có chứng từ';
+        }
+        if(pair.count_delta===null){
+          node(region,'small','Cần đủ chứng từ cả 12 tháng để so sánh.');
+          return;
+        }
+        const grid=node(region,'div');grid.className='order-metrics';
+        function change(label,key,delta){
+          const cell=node(grid,'div');
+          const row=node(cell,'div');row.className='adjustment-row';
+          node(row,'span',label);node(row,'bdi',(delta>0?'+':'')+format(delta));
+          node(cell,'small',format(pair.previous[key])+' → '+format(pair.recent[key]));
+        }
+        change('Số đơn bán','count',pair.count_delta);
+        change('Bình quân (đ)','average_vnd',pair.average_delta_vnd);
+        if(pair.average_delta_vnd!==null && pair.average_delta_vnd!==pair.recent.average_vnd-pair.previous.average_vnd)
+          node(region,'small','Chênh lệch tính trước khi làm tròn.');
       }
 
       function showTrend(trend){
         const points=trend.months;
-        if(points.every(p=>p.count===null))return;
+        const pair=trend.comparison;
+        if(points.every(p=>p.count===null) && !pair?.previous.covered_months && !pair?.recent.covered_months)return;
         const block=node(body,'details');block.className='order-trend';
         const title=node(block,'summary');
         node(title,'strong','Đơn bán theo tháng');
@@ -1173,6 +1221,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           plot(row,'Số đơn',point.count,format(point.count),maxCount);
           plot(row,'Bình quân mỗi đơn',point.average_vnd,format(point.average_vnd),maxMean);
         }
+        showPeriods(block,pair,format);
       }
 
       function show(rows,analysis,trend){
@@ -1233,7 +1282,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         body.replaceChildren();section.dataset.state='loading';
         note.textContent='Đang đọc lịch sử dự báo…';
         try{
-          const result=await api(path+'/forecast/history?analysis=true&trend=true&month='+encodeURIComponent(end),'GET',null,false,request.signal);
+          const result=await api(path+'/forecast/history?analysis=true&trend=true&compare_periods=true&month='+encodeURIComponent(end),'GET',null,false,request.signal);
           if(!valid() || request!==historyRequest)return;
           if(!verified(result)){
             section.dataset.state='error';

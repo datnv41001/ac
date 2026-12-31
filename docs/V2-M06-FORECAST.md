@@ -275,4 +275,28 @@ Thêm `trend=true` vào API lịch sử để nhận `order_trend` cùng dữ li
 
 Khi dữ liệu tháng chọn đã thay đổi về tổng bán hoặc số ròng, chọn lại **Xem báo cáo**. Nếu cần lùi, đồng bộ API và giao diện về MS187. Không thay đổi cơ sở dữ liệu.
 
+## So sánh hai kỳ sáu tháng
+
+Từ MS189, mở **Lịch sử dự báo → Đơn bán theo tháng → So sánh hai kỳ 6 tháng**. Số liệu đọc theo chiều kỳ trước → kỳ gần nhất. Nếu chọn 01/2027 khi tháng này đang chạy, hai kỳ là 01–06/2026 và 07–12/2026. Chọn 12/2026 đã kết thúc cũng cho cùng cặp. Bảng xu hướng phía trên vẫn hiển thị tháng đang chạy khi chọn tháng đó.
+
+| Ví dụ trong lab | Kỳ trước | Kỳ gần nhất | Chênh lệch |
+|---|---:|---:|---:|
+| Số đơn bán | 2 | 1 | −1 |
+| Bình quân/đơn | 2.150.000 đ | 350.000 đ | −1.800.000 đ |
+
+- Mỗi kỳ gồm sáu tháng lịch theo giờ Việt Nam. Hai kỳ liền nhau, không dùng chung tháng. Không kéo lùi để bù tháng thiếu.
+- Mỗi tháng có bút toán được tính một lần vào độ phủ, kể cả chỉ có điều chỉnh. Có đủ 6/6 ở cả hai kỳ mới tính chênh lệch. Độ phủ ghi nhận sự hiện diện của chứng từ, chưa xác nhận sổ đã đối chiếu đầy đủ với bên ngoài.
+- Đếm đơn bán gốc như MS188. Bình quân mỗi kỳ bằng tổng tiền bán gốc chia tổng số đơn. Tính hiệu hai phân số chính xác rồi làm tròn một lần đến đồng, nửa đồng làm tròn ra xa 0. Khi có kỳ 0 đơn, vẫn so số đơn, để trống bình quân kỳ đó và chênh lệch bình quân.
+- Nếu cả hai kỳ đều không có chứng từ và bảng xu hướng cũng trống, ẩn mục đơn bán. Nếu chưa thể lấy 12 tháng trọn vẹn kể từ 01/2000, chỉ hiển thị xu hướng khi có dữ liệu.
+
+Thêm `compare_periods=true` vào API lịch sử để nhận `order_trend.comparison`. Cờ này tự bật xu hướng và dùng được cùng `analysis=true`. Khi tắt cờ, hợp đồng MS188 giữ nguyên. Dùng lại quyền tài chính và sổ của chiến dịch, không gọi API từng tháng. Máy chủ kiểm chứng từ trùng, tháng bán và hủy đơn trên toàn dải. Trình duyệt kiểm lại lịch, các tháng dùng chung, số liệu và chênh lệch trước khi hiện.
+
+| Trường | Ý nghĩa |
+|---|---|
+| `comparison` | `null` khi không đủ lịch trước biên 01/2000 |
+| `previous`, `recent` | Mỗi kỳ có `months` từ mới tới cũ, `covered_months`, `count` và `average_vnd` như MS188. Khi thiếu tháng, các tổng chỉ phản ánh phần có dữ liệu |
+| `count_delta`, `average_delta_vnd` | Kỳ gần nhất trừ kỳ trước. Giá trị `null` nếu không đủ dữ liệu để so chỉ số đó |
+
+Tham khảo [so sánh với kỳ liền trước của Google Analytics](https://support.google.com/analytics/answer/13412290?hl=en). AMC dùng tháng lịch đã kết thúc. Lùi đồng bộ API và giao diện về MS188 khi cần, không đổi schema.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

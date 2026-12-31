@@ -1,5 +1,5 @@
 """V2-M06. Distinguish offsetting monthly errors, an exact forecast and missing comparisons."""
-from datetime import datetime
+from datetime import datetime, timedelta
 import json
 import os
 from pathlib import Path
@@ -16,6 +16,7 @@ from test_revops import advance_month
 from test_revops_forecast import preview, propose, review, save
 from test_rfq_aftercare import settle, win
 from test_rfq_quotes import OWNER, sqlite_quotes
+from test_spend_lock import sandbox_sender
 
 workforce = workforce_fixture
 TARGET = "#desk-revops .forecast-history"
@@ -30,7 +31,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
     def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
         root = base + "/campaigns/" + plan["campaign_id"]
         report = root + "/revops"
-        history = report + "/forecast/history?analysis=true&trend=true&month="
+        history = report + "/forecast/history?analysis=true&trend=true&compare_periods=true&month="
         admin = reader(api, owner, "admin")
         for inquiry in (first, second):
             win(api, owner, sales, base, plan, inquiry)
@@ -110,6 +111,11 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(title).to_contain_text("2 đơn · 2.150.000 VND/đơn · 3/5 tháng đã kết thúc")
                 expect(trend).not_to_have_attribute("open", "")
                 title.press("Space")
+                pair = trend.get_by_role("group", name="So sánh hai kỳ 6 tháng")
+                expect(pair).to_contain_text("0/6")
+                expect(pair).to_contain_text("3/6")
+                expect(pair).to_contain_text("Cần đủ chứng từ")
+                expect(pair.locator("bdi")).to_have_count(0)
                 points = trend.locator("[data-month]")
                 expect(points).to_have_count(6)
                 expect(points.first).to_contain_text("Tạm tính")
@@ -170,6 +176,9 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     window = body["order_trend"]
                     window["months"][3].update(count=3, average_vnd=716_667)
                     window.update(count=4, average_vnd=1_075_000)
+                    recent = window["comparison"]["recent"]
+                    recent["months"][2].update(count=3, average_vnd=716_667)
+                    recent.update(count=4, average_vnd=1_075_000)
                     route.fulfill(response=response, json=body)
 
                 page.route("**" + history + current, split_sale, times=1)
@@ -182,12 +191,20 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     assert float(width.rstrip("%")) == pytest.approx(100 / 3, abs=0.001)
                 toggle.press("Enter")
                 expect(section).to_have_attribute("data-state", "idle")
-                for change in ("average", "count", "sequence", "missing", "gross"):
+                for change in ("average", "count", "sequence", "missing", "gross", "range", "partial", "mismatch"):
                     def tamper(route):
                         response = route.fetch()
                         body = response.json()
                         series = body["order_trend"]["months"]
-                        if change == "average":
+                        periods = body["order_trend"]["comparison"]
+                        if change == "range":
+                            periods["previous"]["months"][0]["month"] = current
+                        elif change == "partial":
+                            periods["count_delta"] = 2
+                        elif change == "mismatch":
+                            periods["recent"]["months"][0].update(count=2, average_vnd=1_075_000)
+                            periods["recent"].update(count=3, average_vnd=1_433_333)
+                        elif change == "average":
                             body["order_trend"]["average_vnd"] = 1
                         elif change == "count":
                             series[1]["count"] = True
@@ -213,12 +230,61 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(summary.locator("bdi")).to_have_text(["0 VND", "0 VND"])
                 expect(summary).not_to_contain_text("Lệch nhiều nhất")
                 expect(rows.locator("svg")).to_have_count(0)
+                # Complete the twelve closed months with real ledger entries, including refund-only months.
+                last = datetime.fromisoformat(at)
+                for revision in range(8, 16):
+                    last = advance_month(clock, last)
+                    settle(api, owner, base, plan, first, "refund", revision, amount_vnd=10_000,
+                           reason="Hoàn một phần.", occurred_at=last.isoformat())
+                send = sandbox_sender(api, root, plan)
+                send("rfq", owner, rfq_id="extra", product_id=plan["product_id"], unit=plan["selling_unit"],
+                     quantity="5", location="Xưởng", occurred_at=last.isoformat(), contact_purpose="quote_request",
+                     required_date=(last + timedelta(days=14)).date().isoformat())
+                steps = [("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"}),
+                         ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": 350_000})]
+                for revision, (step, fields) in enumerate(steps, 1):
+                    send("sales", owner, rfq_id="extra", step=step, expected_revision=revision, occurred_at=last.isoformat(), **fields)
+                running = advance_month(clock, last)
                 select("2000-01")
                 expect(trend).to_have_count(0)
                 expect(summary).to_have_count(0)
                 expect(section.locator(".variance-empty")).to_contain_text("Chưa có tháng")
                 expect(rows).to_have_count(1)
                 expect(rows.locator("svg")).to_have_count(0)
+                select(running.strftime("%Y-%m"))
+                title.press("Enter")
+                expect(pair.locator("bdi")).to_have_text(["-1", "-1.800.000"])
+                expect(pair).to_contain_text("2 → 1")
+                expect(pair).to_contain_text("2.150.000 → 350.000")
+                expect(pair).to_contain_text("/".join(exact.split("-")[::-1]))
+                expect(pair).to_contain_text(last.strftime("%m/%Y"))
+                expect(pair).not_to_contain_text(running.strftime("%m/%Y"))
+                labels = pair.text_content()
+                title.blur()
+                for width, theme in ((320, "dark"), (1440, "light")):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert pair.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    audit = contrast(page, TARGET + " .trend-comparison", str(width))
+                    assert not audit["failed"] and not audit["unresolved"], audit
+                    trend.screenshot(path=out / f"periods-{width}-{theme}.png", animations="disabled")
+                select(last.strftime("%Y-%m"))
+                title.press("Space")
+                expect(pair).to_have_text(labels)
+
+                def wrong_delta(route):
+                    response = route.fetch()
+                    body = response.json()
+                    body["order_trend"]["comparison"]["average_delta_vnd"] += 1
+                    route.fulfill(response=response, json=body)
+
+                toggle.press("Enter")
+                expect(section).to_have_attribute("data-state", "idle")
+                page.route("**" + history + last.strftime("%Y-%m"), wrong_delta, times=1)
+                toggle.press("Enter")
+                expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
+                expect(pair).to_have_count(0)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({
                     "browser": browser.version, "synthetic": True, "database": "SQLite",

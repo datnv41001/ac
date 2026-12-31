@@ -186,13 +186,17 @@ def _effect_value(amount):
     return str(amount) if amount is not None and abs(amount) >= 2**53 else amount
 
 
+def _average_change(s0, n0, s1, n1):
+    return _rounded_ratio(s1 * n0 - s0 * n1, n0 * n1) if n0 and n1 else None
+
+
 def _order_metrics(before, after):
     """One original sale per order. Later movements belong to the adjustments bridge."""
     n0, n1 = before["entry_count"], after["entry_count"]
     s0, s1 = before["net_vnd"], after["net_vnd"]
     average_delta = volume = mix = None
     if n0 and n1:
-        average_delta = _rounded_ratio(s1 * n0 - s0 * n1, n0 * n1)
+        average_delta = _average_change(s0, n0, s1, n1)
         volume = _rounded_ratio((n1 - n0) * s0, n0)
         mix = s1 - s0 - volume  # Assign the rounding remainder here so the two effects reconcile.
     return dict(previous_count=n0, count=n1, count_delta=n1 - n0,
@@ -356,9 +360,9 @@ def analyze_variance(rows, current_month):
                 absolute_error_vnd=sum(map(abs, errors)) if errors else None, largest_month=month if peak else None)
 
 
-def order_trend(rows, book, current_month):
-    """Actual sales are independent of forecast approval. Keep gaps and provisional months visible."""
-    periods_by_month = {row["month"]: {} for row in rows}
+def _order_points(months, book):
+    """Validate the entire range together, including orders straddling the two windows."""
+    periods_by_month = {month: {} for month in months}
     receipts, cancelled, origins = set(), set(), {}
     sales = {}
     for entry in book:
@@ -377,10 +381,7 @@ def order_trend(rows, book, current_month):
             conflict("Thiếu bút toán bán của đơn trong kỳ.")
 
     points = []
-    covered = count = gross = 0
-    for row in rows:
-        month = row["month"]
-        orders = periods_by_month[month]
+    for month, orders in periods_by_month.items():
         if not orders:
             points.append(dict(month=month, count=None, sales_vnd=None, average_vnd=None))
             continue
@@ -388,12 +389,43 @@ def order_trend(rows, book, current_month):
         total = sales.get(month, 0)
         points.append(dict(month=month, count=n, sales_vnd=total,
                            average_vnd=_rounded_ratio(total, n) if n else None))
-        if month < current_month:
-            covered += 1
-            count += n
-            gross += total
-    return dict(months=points, covered_months=covered, count=count if covered else None,
+    return points
+
+
+def _order_window(points, current_month):
+    measured = [p for p in points if p["month"] < current_month and p["count"] is not None]
+    count = sum(p["count"] for p in measured)
+    gross = sum(p["sales_vnd"] for p in measured)
+    return dict(months=points, covered_months=len(measured), count=count if measured else None,
                 average_vnd=_rounded_ratio(gross, count) if count else None)
+
+
+def order_trend(rows, book, current_month, *, compare_periods=False):
+    """Keep the selected trend intact. Compare two fixed six-month windows ending at the last closed month."""
+    months = [row["month"] for row in rows]
+    size = HISTORY_SIZE
+    offset = int(months[0] == current_month)
+    needed = 2 * size + offset
+    end = periods._number(months[0])
+    available = compare_periods and end - needed + 1 >= periods._number("2000-01")
+    if available:
+        months.extend(periods.month_of(periods._start(end - i)) for i in range(len(months), needed))
+    points = _order_points(months, book)
+    trend = _order_window(points[:size], current_month)
+    if not compare_periods:
+        return trend
+    trend["comparison"] = None
+    if available:
+        recent = _order_window(points[offset:offset + size], current_month)
+        previous = _order_window(points[offset + size:], current_month)
+        delta = average = None
+        if recent["covered_months"] == previous["covered_months"] == size:
+            delta = recent["count"] - previous["count"]
+            s0 = sum(p["sales_vnd"] for p in previous["months"])
+            s1 = sum(p["sales_vnd"] for p in recent["months"])
+            average = _average_change(s0, previous["count"], s1, recent["count"])
+        trend["comparison"] = dict(previous=previous, recent=recent, count_delta=delta, average_delta_vnd=average)
+    return trend
 
 
 def history(store, campaign_id, end, book):

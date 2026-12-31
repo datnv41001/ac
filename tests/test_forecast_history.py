@@ -64,7 +64,13 @@ def test_forecast_history_is_financial_and_campaign_scoped(api, agency, monkeypa
     blank = accepted(api.get(campaigns + "/" + other["id"] + PATH, headers=owner["headers"], params=params))
     assert blank["order_trend"] == dict(covered_months=0, count=None, average_vnd=None, months=[
         dict(month=r["month"], count=None, sales_vnd=None, average_vnd=None) for r in rows])
-    for query in ({"month": month}, params):
+    comparison = dict(month=month, compare_periods=True)
+    assert api.get(root + PATH, headers=owner["headers"], params=dict(comparison, compare_periods="bad")).status_code == 422
+    periods = accepted(api.get(campaigns + "/" + other["id"] + PATH, headers=owner["headers"], params=comparison))
+    pair = periods["order_trend"]["comparison"]
+    assert pair["count_delta"] is pair["average_delta_vnd"] is None
+    assert pair["previous"]["covered_months"] == pair["recent"]["covered_months"] == 0
+    for query in ({"month": month}, params, comparison):
         assert api.get(root + PATH, params=query).status_code == 401
         for actor in (operator, sales, business, editor, stranger, customer):
             denied = api.get(root + PATH, headers=actor["headers"], params=query)
@@ -138,6 +144,8 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
     initial = report(api, root, owner)
     at = initial["as_of"]
     walk.request("order", at)
+    walk.request("sibling", at)
+    walk.request("third", at)
     walk.serve("order", at, 350_000)
     save(api, root, owner, propose(preview(api, root, owner), 120_000), "pending")
     save(api, root, admin, review(preview(api, root, admin)), "approved")
@@ -182,3 +190,28 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
         view = report(api, root, admin, row["month"])
         assert row["net_vnd"] == view["figures"]["net_vnd"]
         assert row["variance_vnd"] == view["opening_forecast"]["variance_vnd"]
+
+    # Exercise a full pair of adjacent windows, including a sale corrected after posting.
+    for i in range(3, 12):
+        following = advance_month(monkeypatch, following)
+        if i in (3, 6):
+            walk.serve("sibling" if i == 3 else "third", following.isoformat(), 500_000 if i == 3 else 300_000)
+        if i >= 4:
+            walk.send("sales", owner, rfq_id="sibling", step="refund", amount_vnd=1_000, expected_revision=i + 2,
+                      occurred_at=following.isoformat(), reason="Hoàn từng phần.")
+    current = advance_month(monkeypatch, following)
+    results = []
+    for at in (current, following):
+        params = dict(month=at.strftime("%Y-%m"), compare_periods=True, analysis=True)
+        response = api.get(root + PATH, headers=owner["headers"], params=params)
+        assert "no-store" in response.headers["cache-control"]
+        pair = accepted(response)["order_trend"]["comparison"]
+        for period in (pair["previous"], pair["recent"]):
+            assert period["covered_months"] == len(period["months"]) == 6
+            for item in period["months"]:
+                assert set(item) == {"month", "count", "sales_vnd", "average_vnd"}
+        results.append(pair)
+    assert results[0] == results[1]
+    assert pair["previous"]["count"] == 2 and pair["previous"]["average_vnd"] == 425_000
+    assert pair["recent"]["count"] == 1 and pair["recent"]["average_vnd"] == 300_000
+    assert pair["count_delta"] == -1 and pair["average_delta_vnd"] == -125_000

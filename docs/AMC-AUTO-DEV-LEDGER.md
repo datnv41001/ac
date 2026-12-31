@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS185 · c70e414b25 · 2205 đạt, 1212 bỏ qua, 0 lỗi, 43 subtest. PG đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS188 a72de455576e APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS189 d43bf0a6824d APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS187](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS188](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS188 · AD-13 · V2-M06** · datnv41001/ac a43c1008b8106b175837ace7702cf661c4c7e6cd. §8.9, §9. RevOps xu hướng đơn sáu tháng. Điều phối tích hợp, api187 sổ, tests187 số, browser187 UI. Chủ dự án chọn kiểm liên quan. So phép tính, kỳ trống, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi a43c1008. evidence/AD-13/MS188.
-
-**MS188** · e58af8f036 tích hợp. Xem A–D.
+**MS189 · AD-13 · V2-M06** · datnv41001/ac 327224ab271482ba3f74575e4803a9a97536e7b0. §8.9, §9. RevOps so hai kỳ đơn bán. Điều phối tích hợp, api187 sổ, tests187 số, browser187 UI. Chủ dự án chọn kiểm liên quan. So phép tính, kỳ trống, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi 327224ab. evidence/AD-13/MS189.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

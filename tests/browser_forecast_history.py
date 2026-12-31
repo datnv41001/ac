@@ -56,7 +56,7 @@ def test_forecast_history_for_selected_period_and_late_read(api, workforce, monk
         admin = reader(api, owner, "admin")
         win(api, owner, sales, base, plan, first)
         target = "#desk-revops .forecast-history"
-        history = path + "/history?analysis=true&trend=true&month="
+        history = path + "/history?analysis=true&trend=true&compare_periods=true&month="
 
         def enter(page, actor, role):
             form = page.locator("#login-form")

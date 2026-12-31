@@ -556,6 +556,11 @@
   margin-block: var(--amc-space-3); padding: var(--amc-space-2) var(--amc-space-3);
   border-radius: var(--amc-radius); background: var(--layer);
 }
+.trend-comparison {
+  margin-top: var(--amc-space-2); padding: var(--amc-space-3);
+  border-radius: var(--amc-radius-inner); background: var(--paper); font-variant-numeric: tabular-nums;
+}
+.trend-comparison > strong { display: block; margin-bottom: var(--amc-space-1); }
 .order-trend summary small { font-weight: 400; }
 .trend-list { font-variant-numeric: tabular-nums; font-size: .875rem; }
 .trend-list > div {
