@@ -467,6 +467,66 @@ def _compare_windows(previous, recent, net, movements):
     return comparison
 
 
+def _peak_snapshot(peak, book):
+    # Bind the two journals, even when reassignment or late entries preserve every monthly total.
+    months = {peak["previous_month"], peak["recent_month"]}
+    digest = hashlib.sha256()
+    for row in book:
+        if row["month"] in months:
+            fields = [row[key] for key in ("month", "rfq_id", "receipt_id", "kind", "amount_vnd")]
+            digest.update(json.dumps(fields).encode())
+    return digest.hexdigest()
+
+
+def _rank_adjustments(peak, book):
+    """One contribution per order, regardless of the number of movements or the sale month."""
+    months = (peak["previous_month"], peak["recent_month"])
+    grouped = {}
+    totals = [0, 0]
+    for entry in book:
+        if entry["kind"] == "sale" or entry["month"] not in months:
+            continue
+        side = months.index(entry["month"])
+        order = entry["rfq_id"]
+        if order not in grouped:
+            grouped[order] = [dict.fromkeys(_ADJUSTMENT_KINDS, 0) for _ in months]
+        grouped[order][side][_movement_group(entry)] += entry["amount_vnd"]
+        totals[side] += entry["amount_vnd"]
+    if [_effect_value(n) for n in totals] != [peak["previous_vnd"], peak["recent_vnd"]]:
+        conflict("Tổng điều chỉnh theo đơn không khớp hai tháng.")
+
+    changes = {key: sum(after.values()) - sum(before.values()) for key, (before, after) in grouped.items()}
+    increases = sum(v for v in changes.values() if v > 0)
+    decreases = sum(v for v in changes.values() if v < 0)
+    if _effect_value(increases + decreases) != peak["delta_vnd"]:
+        conflict("Tổng chênh lệch theo đơn không khớp hai tháng.")
+    leaders = nsmallest(3, (key for key, delta in changes.items() if delta),
+                        key=lambda key: (-abs(changes[key]), key))
+    orders = []
+    for key in leaders:
+        before, after = grouped[key]
+        orders.append(dict(rfq_id=key, previous_vnd=_effect_value(sum(before.values())),
+                           recent_vnd=_effect_value(sum(after.values())), delta_vnd=_effect_value(changes[key]),
+                           changes={k: _effect_value(after[k] - before[k]) for k in _ADJUSTMENT_KINDS}))
+    return dict(orders=orders, order_count=sum(bool(v) for v in changes.values()),
+                increase_vnd=_effect_value(increases), decrease_vnd=_effect_value(decreases),
+                other_delta_vnd=_effect_value(increases + decreases - sum(changes[k] for k in leaders)))
+
+
+def peak_orders(store, campaign_id, end, book, current_month, snapshot):
+    months = [dict(month=m) for m in history_months(end)]
+    pair = order_trend(months, book, current_month, compare_periods=True)["comparison"]
+    peak = pair and pair["impact"] and pair["impact"]["peak_adjustment"]
+    if not peak or (snapshot is not None and snapshot != pair["peak_snapshot"]):
+        conflict("Cặp tháng đã thay đổi hoặc chưa đủ dữ liệu. Mở lại báo cáo.")
+    # A difference exposes both sides, so a single approved month is insufficient.
+    for month in (peak["previous_month"], peak["recent_month"]):
+        if history_row(month, current(store, campaign_id, month) or None, None)["status"] != "approved":
+            conflict("Cần dự báo được duyệt cho cả hai tháng để xem đơn.")
+    return dict(campaign_id=campaign_id, month=end, peak=peak, snapshot=pair["peak_snapshot"],
+                **_rank_adjustments(peak, book))
+
+
 def order_trend(rows, book, current_month, *, compare_periods=False):
     """Keep the selected trend intact. Compare two fixed six-month windows ending at the last closed month."""
     months = [row["month"] for row in rows]
@@ -486,6 +546,9 @@ def order_trend(rows, book, current_month, *, compare_periods=False):
         recent = _order_window(points[offset:offset + size], current_month)
         previous = _order_window(points[offset + size:], current_month)
         trend["comparison"] = _compare_windows(previous, recent, net, movements)
+        impact = trend["comparison"]["impact"]
+        if impact and impact["peak_adjustment"]:
+            trend["comparison"]["peak_snapshot"] = _peak_snapshot(impact["peak_adjustment"], book)
     return trend
 
 

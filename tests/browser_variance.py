@@ -271,7 +271,7 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(effects).to_have_text(["Tác động -2.150.000 đ", "Tác động -1.800.000 đ"])
                 expect(totals).to_have_text(["-3.950.000 đ", "+160.000 đ", "-3.790.000 đ"])
                 expect(details).not_to_have_attribute("open", "")
-                details.locator("summary").press("Space")
+                details.locator(":scope > summary").press("Space")
                 expect(details.locator(".adjustment-row span")).to_have_text(
                     ["Hoàn tiền", "Hủy đơn", "Sửa giá giảm", "Sửa giá tăng"])
                 expect(details.locator("bdi")).to_have_text(["+510.000 đ", "-300.000 đ", "-100.000 đ", "+50.000 đ"])
@@ -330,21 +330,35 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 buttons.last.press("Enter")
                 expect(panel).to_have_attribute("data-state", "error")
                 expect(panel.locator("ol li")).to_have_count(0)
-                details.locator("summary").press("Space")
+                details.locator(":scope > summary").press("Space")
                 expect(panel).to_have_count(0)
                 page.route("**" + report + "/forecast/trace?month=*", stale_month, times=1)
                 rows.nth(1).locator(".trace-trigger").press("Enter")
                 expect(panel).to_have_attribute("data-state", "error")
                 expect(panel.locator("ol li")).to_have_count(0)
                 panel.locator("h4").press("Escape")
-                details.locator("summary").press("Space")
-                details.locator("summary").blur()
+                details.locator(":scope > summary").press("Space")
+                details.locator(":scope > summary").blur()
                 expect(pair).to_contain_text("2 → 1")
                 expect(pair).to_contain_text("2.150.000 → 350.000")
                 expect(pair).to_contain_text("/".join(exact.split("-")[::-1]))
                 expect(pair).to_contain_text(last.strftime("%m/%Y"))
                 expect(pair).not_to_contain_text(running.strftime("%m/%Y"))
                 labels = pair.text_content()
+                ranking = peak.locator(".peak-orders")
+                heading = ranking.locator(":scope > summary")
+                orders = ranking.locator("details")
+                expect(orders).to_have_count(0)
+                with page.expect_response(lambda r: report + "/forecast/peak-orders?" in r.url) as loaded_orders:
+                    heading.press("Enter")
+                assert loaded_orders.value.ok and "snapshot=" in loaded_orders.value.url
+                expect(orders).to_have_count(1)
+                expect(orders.locator("summary span span")).to_have_text("1. extra")
+                expect(orders.locator("summary bdi")).to_have_text("-350.000 đ")
+                orders.locator("summary").press("Space")
+                expect(orders.locator(".adjustment-row bdi")).to_have_text([
+                    "0 đ", "-350.000 đ", "-300.000 đ", "-100.000 đ", "+50.000 đ"])
+                orders.locator("summary").blur()
                 title.blur()
                 for width, theme in ((320, "dark"), (390, "light"), (820, "dark"), (1440, "light")):
                     page.set_viewport_size({"width": width, "height": 900})
@@ -354,6 +368,39 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     audit = contrast(page, TARGET + " .trend-comparison", str(width))
                     assert not audit["failed"] and not audit["unresolved"], audit
                     trend.screenshot(path=out / f"periods-{width}-{theme}.png", animations="disabled")
+                heading.press("Enter")
+                expect(orders).to_have_count(0)
+                for problem in ("snapshot", "changes", "other", "duplicate", "split", "category"):
+                    def invalid_order(route):
+                        response = route.fetch()
+                        body = response.json()
+                        if problem == "snapshot":
+                            body["snapshot"] = "0" * 64
+                        elif problem == "changes":
+                            body["orders"][0]["changes"]["cancellation"] += 1
+                        elif problem == "category":
+                            changes = body["orders"][0]["changes"]
+                            changes["cancellation"] -= 1
+                            changes["correction_up"] += 1
+                        elif problem == "split":
+                            body["order_count"] = 4
+                            for key, value in (("minus", -10), ("plus", 10)):
+                                changes = dict(refund=value, cancellation=0, correction_up=0, correction_down=0)
+                                body["orders"].append(dict(rfq_id=key, previous_vnd=-max(value, 0), recent_vnd=min(value, 0),
+                                                           delta_vnd=value, changes=changes))
+                            body.update(increase_vnd=12, decrease_vnd=-350_012)
+                        elif problem == "duplicate":
+                            body["order_count"] = 2
+                            body["orders"].append(body["orders"][0])
+                        else:
+                            body["other_delta_vnd"] = 1
+                        route.fulfill(response=response, json=body)
+                    page.route("**" + report + "/forecast/peak-orders?*", invalid_order, times=1)
+                    heading.press("Enter")
+                    expect(ranking.get_by_role("status")).to_contain_text("Không thể đối chiếu đơn")
+                    expect(orders).to_have_count(0)
+                    heading.press("Enter")
+                    expect(ranking.locator("p")).to_be_empty()
                 select(last.strftime("%Y-%m"))
                 title.press("Space")
                 expect(pair).to_have_text(labels)
@@ -407,6 +454,19 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     expect(section.get_by_role("status")).to_contain_text("Không thể xác minh số đơn")
                     expect(pair).to_have_count(0)
                     expect(trend).to_have_count(0)
+                # A late refund changes an existing order on one side of the pair.
+                settle(api, owner, base, plan, first, "refund", 16, amount_vnd=20_000,
+                       reason="Hoàn thêm.", occurred_at=last.isoformat())
+                select(running.strftime("%Y-%m"))
+                title.press("Enter")
+                details.locator(":scope > summary").press("Enter")
+                heading.press("Space")
+                expect(orders).to_have_count(2)
+                expect(orders.locator("summary bdi")).to_have_text(["-350.000 đ", "-20.000 đ"])
+                orders.last.locator("summary").press("Enter")
+                expect(orders.last.locator(".adjustment-row bdi")).to_have_text(["-10.000 đ", "-30.000 đ", "-20.000 đ"])
+                details.locator(":scope > summary").press("Space")
+                expect(orders).to_have_count(0)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({
                     "browser": browser.version, "synthetic": True, "database": "SQLite",

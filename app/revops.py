@@ -300,6 +300,20 @@ def forecast_order(tenant_id: str, campaign_id: str, month: periods.Month,
                                  receipt_id=receipt_id, snapshot=snapshot, compare=compare, previous=previous)
 
 
+@router.get("/revops/forecast/peak-orders")
+def forecast_peak_orders(tenant_id: str, campaign_id: str, month: periods.Month,
+                         user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                         snapshot: Annotated[str | None, Query(pattern=r"^[0-9a-f]{64}$")] = None):
+    store = campaign_store(db, user, tenant_id, campaign_id, write=False)
+    if not store.approver:
+        missing()
+    current = periods.month_of(store.now())
+    if month > current:
+        raise HTTPException(422, "Chọn tháng hiện tại hoặc một tháng trước đó.")
+    book = periods.ledger(operations.entries(store, campaign_id))
+    return forecasts.peak_orders(store, campaign_id, month, book, current, snapshot)
+
+
 @router.get("/revops/forecast/history")
 def forecast_history(tenant_id: str, campaign_id: str, month: periods.Month,
                      user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],

@@ -4,7 +4,7 @@ from random import Random
 import pytest
 from fastapi import HTTPException
 
-from app.revops_forecast import history_months, order_trend, trace_page
+from app.revops_forecast import _rank_adjustments, history_months, order_trend, trace_page
 from test_forecast_math import approved
 from test_trace_math import MONTH, move
 
@@ -170,6 +170,26 @@ def test_six_month_order_trend_weights_closed_sales_and_preserves_gaps():
         with pytest.raises(HTTPException) as conflict:
             order_trend(rows, books + [invalid], MONTH)
         assert conflict.value.status_code == 409
+
+
+def test_rank_peak_adjustments_by_order_with_offsets_ties_and_residual():
+    peak = dict(previous_month="2026-07", recent_month=MONTH, previous_vnd=-10, recent_vnd=-6, delta_vnd=4)
+
+    def entry(order, amount, month=MONTH, kind="correction"):
+        return dict(rfq_id=order, amount_vnd=amount, kind=kind, month=month)
+
+    book = [entry("unchanged", -10, "2026-07", "refund"), entry("unchanged", -10, kind="refund"),
+            entry("a2", -20), entry("a1", 27), entry("a1", -7), entry("b0", 13), entry("b1", -9),
+            entry("ignored", 700, kind="sale"), entry("ignored", -710, "2026-12")]
+    result = _rank_adjustments(peak, book)
+    assert result == _rank_adjustments(peak, reversed(book))
+    assert [(r["rfq_id"], r["delta_vnd"]) for r in result["orders"]] == [("a1", 20), ("a2", -20), ("b0", 13)]
+    assert result["orders"][0]["changes"] == dict(refund=0, cancellation=0, correction_up=27, correction_down=-7)
+    assert result["order_count"] == 4 and result["other_delta_vnd"] == -9
+    assert result["increase_vnd"] == 33 and result["decrease_vnd"] == -29
+    with pytest.raises(HTTPException) as failure:
+        _rank_adjustments(dict(peak, delta_vnd=5), book)
+    assert failure.value.status_code == 409
 
 
 def test_consecutive_six_month_windows_use_closed_months_and_exact_averages():

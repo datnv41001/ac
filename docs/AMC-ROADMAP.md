@@ -1,5 +1,28 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
+## MS193 · Chuẩn bị thử nghiệm nghiệp vụ
+
+**Mốc đã kiểm đến MS192.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
+
+**Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
+
+### Ba việc đề xuất làm song song để chuẩn bị pilot
+
+| Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
+|---|---|---|
+| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau đợt kiểm kê MS193. Chạy thử một ca từ yêu cầu báo giá đến Sales bằng dữ liệu giả lập. | Người đánh giá lần được đúng phiên bản đã duyệt, ghi được lý do nhận hoặc trả, thời gian, công sửa và chi phí. |
+| AI · M2 | Phân tích ảnh hưởng của thứ tự trường (AD-51). Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
+| Kỹ thuật · AD-13 | Đối chiếu xếp hạng với bút toán, thử mất quyền tài chính và kiểm hồi quy trên PostgreSQL. | Tổng đóng góp khớp chênh lệch của cặp tháng, người mất quyền không xem được dữ liệu, có biên nhận kiểm thử và CI trên đúng SHA. |
+
+**Quyền thực hiện.** Theo mục 0 và 10 của sổ, một điều phối ghi cục bộ, các nhóm khác rà soát song song. Xác minh riêng quyền ghi từ xa, bảo vệ nhánh và ngân sách CI.
+**Mở pilot.** H801 vẫn chờ lệnh công việc. Chủ dự án cần duyệt phạm vi, người tham gia, dữ liệu và chi phí. Người có thẩm quyền nghiệp vụ xác nhận phiên bản thực sự được dùng.
+**Thời điểm.** Chưa đủ căn cứ hẹn ngày. Khi có phạm vi được duyệt, lịch người nhận và thời gian đo qua lần chạy thử, ước tính theo nhánh lâu nhất cộng thời gian tích hợp và nghiệm thu.
+
+**Phát hành.** Production và Commercial GA vẫn NO-GO. [Các cổng phát hành](SECURITY_AND_GA_BLOCKERS.md) còn mở gồm phục hồi đúng quyền (R71-01) và kiểm tải, lỗi, chi phí của bộ kết xuất (R60-03). Mỗi quyết định phát hành cần phê duyệt riêng.
+
+## Các mốc trước
+
 **MS156 · 28/12/2026.** Theo [bản đồ V2](COMPANY-V2.md), kiểm lần lượt người nhận RFQ, đồng ý và phạm vi, báo giá có thẩm quyền, sau bán và đối soát nguồn. Mỗi bước cần bằng chứng sử dụng và trường hợp từ chối. Mở rộng thiết kế chưa tạo quyền, tác động ngoài hoặc doanh thu.
 
 **V2.0 có hiệu lực từ MS147.** Đọc [bản đồ Marketing và Sales](#ms146) trên cùng P00–P12. Lấy việc từ [sổ mục 0](AMC-AUTO-DEV-LEDGER.md) theo [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md). Tiêu đề, đề xuất và trật tự công việc ở các mục có ngày cũ chỉ ghi lại lịch sử.
@@ -68,7 +91,7 @@ Từ 10/12/2026, PO chọn `main` cho phát triển và bàn giao giữa các m�
 | Vận hành | Mailbox 6/6 ca và bốn đối chứng trong lab. Renderer phase 1 đạt 24/24 batch, 36/36 request và 56/56 probe ở concurrency 1/2. | R60-03 production và R71-01 OPEN. Restore BLOCKED do authority sau recovery point. Giữ cả các lượt STOP. [Hồ sơ vận hành](evaluation/bounded-operations/README.md) · [Run renderer](https://github.com/datnv41001/ac/actions/runs/46565638356) |
 | Marketing Intelligence | RS-01/02 và WF-03 có bốn bản static editorial qua reviewer. D2.1 trên 32 slot cho thấy thiếu coding thì 0/8 tự chọn được phương pháp, coding đúng trích dẫn nhưng sai nghĩa thì 8/8 chọn sai. D3.1 H/A/B có 24/24 first return, Strategy 0/24. A 21/80, B 23/80. Model quality FAIL, ưu thế model INCONCLUSIVE. | Giữ WF-03 baseline. Nghiên cứu phải chứng minh ảnh hưởng đến quyết định Marketing. Kết quả D3.1 ưu tiên hơn dòng “A/B chưa chạy” lịch sử. [Thiết kế H/A/B](../engineering/mi04-live/MATCHED.md) · [Run A](https://github.com/datnv41001/ac/actions/runs/46618422472) · [Run B](https://github.com/datnv41001/ac/actions/runs/46621552051) |
 | Semantic và Decision Engine | D3.2 #86 CHANGES_REQUESTED. Holdout 190/300, positive Strategy 0/11, Recovery 30/30, 2/2 DENIED, 123/123 quan hệ insufficient. D3.2.1 #87 dừng ở guard. Revision domain `e28e0e7a1b888b3a099adb7d63625719033f8822`, adapter `d076be8d22ed7d2f6f8771093df610684f47e4d5` đạt cold 2/2, G2 16/16, parity 6/6. Suite lịch sử 614 pass, 29 fail, 333 skip. | R01–04 chờ reviewer. Runtime integration BLOCKED. Decision Study 24/24 NOT_RUN. TOOLCHAIN_PREP_BLOCKED đến khi có builder, chủ sở hữu, quyền acquisition, nơi nhận và ngân sách. [PR #86](https://github.com/datnv41001/ac/pull/86) · [PR #87](https://github.com/datnv41001/ac/pull/87) |
-| Business Validation | Kit 00–06, rubric 10 mục và workbook chi phí đã có. H801 chỉ là development case. Attempt thử Guide dừng trước render. Component-02 import xong, admission từ chối, compose/preview đều 0. | WORK_ORDER_PENDING. Mở lại H801 chỉ theo đúng điều kiện PO. Tách bằng chứng viết tay, DEV và việc người thật đã nhận. [Nhiệm vụ sản phẩm](PRODUCT_MISSION.md) |
+| Business Validation | MS193 xác minh phiếu chấm và workbook 06. Chưa xác minh đủ bộ 00–05 dành cho H801. H801 chỉ là development case. Attempt thử Guide dừng trước render. Component-02 import xong, admission từ chối, compose/preview đều 0. | WORK_ORDER_PENDING. Mở lại H801 chỉ theo đúng điều kiện PO. Tách bằng chứng viết tay, DEV và việc người thật đã nhận. [Nhiệm vụ sản phẩm](PRODUCT_MISSION.md) |
 | Sales Advice và thùng hỗn hợp | Nghiên cứu local đã kiểm các đại lượng, vật được đo, SKU và phạm vi. Mốc `1a03e2e8` có 27 ca DEV và 10 đối chứng âm cho bàn giao. Mốc `ef7932bf` kiểm 54 ca DEV giữ decision/claim, 24 lời đáp đổi cách nói, 10/10 test tập trung. Chưa mở 12 ca kín. | Catalog là fixture. Content và Landing dùng hàm thật trên fixture. QA DEV phát hiện câu thêm sai, Sales đọc nguồn hiện hành. API Catalog, Studio, ACL PostgreSQL, CRM thật và thời gian nhân viên chưa được xác minh trong lượt Sales. [Ca và giới hạn](../research/sales_advice/MIXED-CARTON.md) · [Mã kiểm bàn giao](../research/sales_advice/test_mixed_handoff.py) |
 
 **Các bộ đếm hiện tại** · AI-qualified static editorial 4 · AI-qualified runtime 0 · Business-accepted Marketing Work Units 0. Production và Commercial GA vẫn NO-GO. Technical Qualification cần kết quả từ mã tại SHA cụ thể. Marketing Professional Qualification cần rubric nghiệp vụ có revision. AI-qualified Work Unit cần reviewer AI khóa phiếu của chính đầu ra. Business acceptance còn cần bằng chứng sử dụng và người có thẩm quyền nhận. Các góc nhìn của cùng một AI được ghi dưới cùng một reviewer.

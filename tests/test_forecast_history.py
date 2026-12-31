@@ -14,6 +14,7 @@ from test_sales_journey_reliability import grant
 
 
 PATH = "/revops/forecast/history"
+PEAK_ORDERS = "/revops/forecast/peak-orders"
 
 
 def history(api, root, actor, month):
@@ -71,14 +72,18 @@ def test_forecast_history_is_financial_and_campaign_scoped(api, agency, monkeypa
     assert pair["count_delta"] is pair["average_delta_vnd"] is None
     assert pair["previous"]["covered_months"] == pair["recent"]["covered_months"] == 0
     assert pair["impact"] is None
-    for query in ({"month": month}, params, comparison):
-        assert api.get(root + PATH, params=query).status_code == 401
+    for path, query in ((PATH, {"month": month}), (PATH, params), (PATH, comparison), (PEAK_ORDERS, {"month": month})):
+        assert api.get(root + path, params=query).status_code == 401
         for actor in (operator, sales, business, editor, stranger, customer):
-            denied = api.get(root + PATH, headers=actor["headers"], params=query)
+            denied = api.get(root + path, headers=actor["headers"], params=query)
             assert denied.status_code in (403, 404) and "654321" not in denied.text
         wrong_tenant = root.replace(owner["tenant"], operator["tenant"])
-        assert api.get(wrong_tenant + PATH, headers=operator["headers"], params=query).status_code == 404
+        assert api.get(wrong_tenant + path, headers=operator["headers"], params=query).status_code == 404
     params = {"month": month}
+    future = preview(api, root, owner)["month"]
+    assert api.get(root + PEAK_ORDERS, headers=owner["headers"], params={"month": future}).status_code == 422
+    isolated = campaigns + "/" + other["id"] + PEAK_ORDERS
+    assert api.get(isolated, headers=admin["headers"], params=params).status_code == 409
     for actor, role in ((operator, "marketing_operator"), (business, "business_owner")):
         team = accepted(api.get(f"{desk}/{role}/revops", headers=actor["headers"], params=params))
         assert all(field not in str(team) for field in ("forecast", "654321", "contracts", "net_vnd", "variance_vnd"))
@@ -148,9 +153,13 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
     walk.request("sibling", at)
     walk.request("third", at)
     walk.serve("order", at, 350_000)
-    save(api, root, owner, propose(preview(api, root, owner), 120_000), "pending")
-    save(api, root, admin, review(preview(api, root, admin)), "approved")
-    approved = preview(api, root, owner)
+
+    def approve_next(amount):
+        save(api, root, owner, propose(preview(api, root, owner), amount), "pending")
+        save(api, root, admin, review(preview(api, root, admin)), "approved")
+        return preview(api, root, owner)
+
+    approved = approve_next(120_000)
     month = approved["month"]
     later = advance_month(monkeypatch, datetime.fromisoformat(at))
     start = later.replace(day=1).astimezone(timezone.utc)
@@ -172,12 +181,17 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
               reason="Điều chỉnh kỳ này.", occurred_at=later.isoformat())
     zero = dict(expected, net_vnd=0, variance_vnd=-120_000)
     assert history(api, root, owner, month)[:2] == [zero, prior]
+    cancellation_month = approve_next(50_000)
     following = advance_month(monkeypatch, later)
     walk.send("sales", owner, rfq_id="order", step="cancel", expected_revision=9,
               reason="Hủy sau khi hoàn một phần.", occurred_at=following.isoformat())
     end = following.strftime("%Y-%m")
     rows = history(api, root, owner, end)
-    assert rows[:3] == [missing(end, -450_000), zero, prior]
+    cancelled = dict(missing(end, -450_000), status="approved", amount_vnd=50_000, basis="pipeline",
+                     proposed_at=cancellation_month["proposed_at"], approved_at=cancellation_month["approved_at"],
+                     revision=2, variance_vnd=-500_000)
+    assert rows[:3] == [cancelled, zero, prior]
+    assert api.get(root + PEAK_ORDERS, headers=owner["headers"], params={"month": end}).status_code == 409
     response = api.get(root + PATH, headers=admin["headers"], params=dict(month=end, analysis=True, trend=True))
     assert "no-store" in response.headers["cache-control"]
     data = accepted(response)
@@ -194,6 +208,8 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
 
     # Exercise a full pair of adjacent windows, including a sale corrected after posting.
     for i in range(3, 12):
+        if i in (5, 8):
+            approve_next(10_000)
         following = advance_month(monkeypatch, following)
         if i in (3, 6):
             walk.serve("sibling" if i == 3 else "third", following.isoformat(), 500_000 if i == 3 else 300_000)
@@ -238,3 +254,32 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
                                                        previous_vnd=-450_000, recent_vnd=-1_000,
                                                        delta_vnd=449_000, tie_count=1),
                                   net_by_month_vnd=dict(zip(keys, amounts, strict=True)))
+
+    # Both the current selection and its last closed month must reconcile to the same peak.
+    for actor, at in ((owner, current), (admin, following)):
+        selected = at.strftime("%Y-%m")
+        response = api.get(root + PEAK_ORDERS, headers=actor["headers"], params={"month": selected, "snapshot": pair["peak_snapshot"]})
+        assert "no-store" in response.headers["cache-control"]
+        detail = accepted(response)
+        assert detail["campaign_id"] == walk.cid and detail["month"] == selected
+        assert detail["peak"] == pair["impact"]["peak_adjustment"]
+        assert detail["increase_vnd"] == 450_000 and detail["decrease_vnd"] == -1_000
+        assert detail["snapshot"] == pair["peak_snapshot"]
+        assert detail["order_count"] == 2 and detail["other_delta_vnd"] == 0
+        assert [(r["rfq_id"], r["previous_vnd"], r["recent_vnd"], r["delta_vnd"], r["changes"])
+                for r in detail["orders"]] == [
+            ("order", -450_000, 0, 450_000, dict(refund=0, cancellation=450_000, correction_up=0, correction_down=0)),
+            ("sibling", 0, -1_000, -1_000, dict(refund=-1_000, cancellation=0, correction_up=0, correction_down=0))]
+
+    wrong = "0" * 64 if pair["peak_snapshot"] != "0" * 64 else "1" * 64
+    stale = api.get(root + PEAK_ORDERS, headers=owner["headers"], params={"month": selected, "snapshot": wrong})
+    assert stale.status_code == 409 and "sibling" not in stale.text
+
+    # A late refund moves the largest swing to a pair without two approved forecasts.
+    walk.send("sales", owner, rfq_id="sibling", step="refund", amount_vnd=475_000, expected_revision=14,
+              occurred_at=following.isoformat(), reason="Hoàn bổ sung sau khi kết thúc tháng.")
+    for extra in ({"snapshot": pair["peak_snapshot"]}, {}):
+        denied = api.get(root + PEAK_ORDERS, headers=owner["headers"], params={"month": selected, **extra})
+        assert denied.status_code == 409 and "sibling" not in denied.text
+        if not extra:
+            assert "duyệt" in denied.text

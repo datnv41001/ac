@@ -65,6 +65,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 33. MS192 kiểm [chênh lệch điều chỉnh theo cặp tháng](V2-M06-FORECAST.md#biến-động-điều-chỉnh-lớn-nhất). Giữ phạm vi chọn lọc MS191. Kiểm đồng hạng trái dấu qua năm, thiếu tháng, số lớn, tháng tạm tính, lịch sử ngoài bảng, phê duyệt, phím Escape và dữ liệu đổi trước khi mở bút toán.
 
+34. MS193 kiểm xếp hạng và đối chiếu hai kỳ trong `tests/test_reduction_math.py`, hai ca quyền và 12 tháng của MS189, catalog, `tests/browser_variance.py`, `tests/test_interface_style.py` và `tests/test_pilot_evidence.py`. Dùng [hướng dẫn pilot WF-06](PILOT-WF06.md) để chạy thử phiếu giả lập.
+
 ## CI
 
 | Sự kiện | Phạm vi |

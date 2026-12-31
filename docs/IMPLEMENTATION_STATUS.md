@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS193 · V2-M06 ngày 31/12/2026.** [Xếp hạng đơn](V2-M06-FORECAST.md#đơn-ảnh-hưởng-lớn-nhất) trong lab. Kiểm cả hai tháng, quyền, dữ liệu đến muộn và phân bổ bù trừ. [Kiểm kê AD-32](PILOT-WF06.md) còn thiếu hồ sơ nghiệp vụ được duyệt.
+
 **MS192 · V2-M06 ngày 31/12/2026.** [Biến động điều chỉnh lớn nhất](V2-M06-FORECAST.md#biến-động-điều-chỉnh-lớn-nhất) giữa sáu cặp tháng trong lab. Truy từng tháng đã duyệt và so nhóm với báo cáo. Chưa đối chiếu giao dịch bên ngoài.
 
 **MS191 · V2-M06 ngày 31/12/2026.** [Chi tiết điều chỉnh hai kỳ](V2-M06-FORECAST.md#chi-tiết-điều-chỉnh-hai-kỳ) trong lab. Theo dõi thay đổi do hoàn, hủy và hai chiều sửa giá. Đối chiếu từng tháng và cả kỳ với số ròng. Chưa xác minh giao dịch ngoài hệ thống.

@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS193 · Đơn ảnh hưởng lớn nhất · 31/12/2026
+
+Chọn **Biến động lớn nhất → Đơn ảnh hưởng lớn nhất** sau khi mở chi tiết điều chỉnh. [Quy tắc xếp hạng](docs/V2-M06-FORECAST.md#đơn-ảnh-hưởng-lớn-nhất) yêu cầu hai dự báo đã duyệt. [Hồ sơ WF-06](docs/PILOT-WF06.md) có phép kiểm ngoại tuyến và bảng phần còn thiếu. H801 vẫn chờ giao việc. Kiểm SHA, CI, mục 0 của sổ.
+
 ## MS192 · Tháng biến động điều chỉnh lớn nhất · 31/12/2026
 
 Mở **Đơn bán theo tháng → So sánh hai kỳ 6 tháng → Chi tiết điều chỉnh**. [Biến động lớn nhất](docs/V2-M06-FORECAST.md#biến-động-điều-chỉnh-lớn-nhất) so hai tháng cách nhau sáu tháng. Chọn từng tháng để kiểm bút toán khi có dự báo đã duyệt. Phép so với tháng liền trước trong bảng bút toán vẫn giữ nguyên. Kiểm SHA, CI và mục 0 của sổ khi tiếp quản.

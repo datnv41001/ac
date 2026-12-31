@@ -677,6 +677,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 31/12/2026 | MS193 · Xếp đơn | Tìm đơn chi phối cặp tháng. | Lấy ba đơn theo độ lớn chênh lệch, cộng phần còn lại và tách tăng giảm. Giữ quyền tài chính và kiểm hai phê duyệt. | Chưa đối chiếu ngoài. | Điều phối |
 | 31/12/2026 | MS192 · Truy tháng | Tìm biến động điều chỉnh lớn nhất. | Ghép sáu cặp tháng tương ứng, giữ dấu và đếm đồng hạng. Xem bút toán từng tháng đã duyệt. | Chưa đối chiếu ngoài. | Điều phối |
 | 31/12/2026 | MS191 · Điều chỉnh | Tách điều chỉnh hai kỳ. | Tách hoàn, hủy, sửa tăng và giảm theo kỳ phát sinh. Đối chiếu từng tháng với số ròng. | Chưa đối chiếu ngoài. | Điều phối |
 | 31/12/2026 | MS190 · Tác động | Tách tiền bán hai kỳ. | Dùng bình quân gốc kỳ trước, cộng phần dư vào tác động bình quân. Đối chiếu riêng điều chỉnh và ròng. | Chưa đối chiếu ngoài. | Điều phối |
@@ -950,6 +951,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 31/12/2026 | MS193 · Xếp đơn | [Python heapq](https://docs.python.org/3/library/heapq.html#heapq.nsmallest) và MS192 | Dùng nsmallest sẵn có cho ba giá trị lớn nhất theo trị tuyệt đối, hòa theo mã đơn. Không nhập mã. | Kiểm đồng hạng, bù trừ, sổ đổi và quyền. Lùi c09b9283. |
 | 31/12/2026 | MS192 · Truy tháng | [Microsoft Learn](https://learn.microsoft.com/en-us/dax/dateadd-function-dax) và MS191 | Đối chiếu cách dịch theo tháng lịch. AMC ghép theo vị trí trong hai kỳ đã chốt. Không nhập mã. | Kiểm đồng hạng, bù trừ, kỳ thiếu và số lớn. Lùi e46838f9. |
 | 31/12/2026 | MS191 · Điều chỉnh | [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và MS190 | Đọc ngày ghi. Lấy khoản giảm theo tháng ghi nhận điều chỉnh. Phân loại theo nghiệp vụ sổ AMC. Không nhập mã. | Kiểm sai một đồng, bù trừ, kỳ thiếu và số lớn. Lùi 292b8833. |
 | 31/12/2026 | MS190 · Tác động | [Shopify](https://help.shopify.com/en/manual/reports-and-analytics/shopify-reports/report-types/default-reports/sales-report) và MS187 | Đọc ngày ghi. Tách điều chỉnh sau bán. Áp dụng công thức tháng cho hai kỳ đã đóng. Không nhập mã. | Kiểm sai một đồng, bù trừ, kỳ thiếu và số lớn. Lùi d057d639. |
@@ -1109,6 +1111,7 @@ Số đo nền:
 | MS180 · 30/12/2026 · e4d53cbeb2 | GitHub 7957e515 #477 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 285 tệp 2171 đạt 1200 bỏ qua. Sau 286 tệp 2176 đạt 1202 bỏ qua. Giữ 3371 kết quả cũ và 43 subtest. MS179 thiếu phân tích (red.xml). SQLite 64 đạt 15 bỏ qua. Bật PG 79 đạt gồm 2 ca PG mới. Giữ dự báo và biên nhận MS179 (legacy.xml). Ghi và đọc đồng thời (parallel.xml). Ruff, hai ma trận và JS đạt. Chromium web 17 đạt, screens 12 đạt. 18 mục, 36 ảnh. Phân tích 8 ảnh 320/390/820/1440 sáng tối, tương phản chữ mẫu thấp nhất 5.372. Một lượt tải 79 ms. 10 cấu hình browser_premium_ui trên PG. Xem evidence/AD-13/MS180/checks.json, dashboard.json, XML và logs/MS180-*. |
 | MS179 · 30/12/2026 · 30ca3b158e | GitHub 2671e8ed #476 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 283 tệp 2165 đạt 1197 bỏ qua. Sau 285 tệp 2171 đạt 1200 bỏ qua. Giữ 3362 kết quả cũ, 43 subtest. MS178 chưa có API lịch sử (red.xml). SQLite 59 đạt 13 bỏ qua. Bật PG 72 đạt gồm 3 ca PG mới. Giữ dự báo và biên nhận MS178 (legacy.xml). Lập và xét đồng thời, hai người đọc cùng bản cuối (parallel.xml). Ruff, hai ma trận và JS kiểm tĩnh đạt. Chromium web 16 đạt, screens 12 đạt. 18 mục điều hướng, 36 ảnh. Lịch sử 8 ảnh 320/390/820/1440 sáng tối, tương phản chữ mẫu thấp nhất 5.372. Một lượt đổi kỳ 282 ms, thử lại 328 ms. 10 cấu hình browser_premium_ui trên PG, xem dashboard.json. Xem evidence/AD-13/MS179/checks.json, XML và logs/MS179-*. |
 | MS178 · 30/12/2026 · 9da1d7a623 | GitHub 3e3d937b #475 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 281 tệp 2155 đạt 1194 bỏ qua. Sau 283 tệp 2165 đạt 1197 bỏ qua. Giữ 3349 kết quả cũ, 43 subtest. MS177 chưa có API dự báo (red.xml). SQLite 53 đạt 10 bỏ qua. Bật PG 63 đạt gồm 3 ca PG mới. Giữ chi phí và biên nhận MS177 (legacy.xml). Hai đề xuất đồng thời rồi hai quyết định trái chiều, mỗi cặp trả 200 và 409 (parallel.xml). Ruff, hai ma trận và JS kiểm tĩnh đạt. Chromium 19 đạt. Sửa vị trí cuộn 820 px và dịch 50 px ở 390 px trong CSS khi đang hồi quy. Kiểm lại 26 đạt và 10 cấu hình browser_premium_ui trên PG, xem dashboard.json. 64 ảnh web, 24 ảnh forecast 320/390/820/1440 sáng tối, tương phản chữ dự báo thấp nhất 5.372. Máy thử lập 125 ms, từ chối 203 ms, duyệt 219 ms. Xem evidence/AD-13/MS178/checks.json, XML và logs/MS178-*. |
+| MS193 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 8a7c4e1a83565089036672dc741d4d481860c4534c026b933d8a22924ad1f1ec APPROVED. Xếp hạng ba đơn theo chênh lệch điều chỉnh, không đổi migration SQL hay quyền. evidence/AD-13/MS193. |
 | MS192 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 85f165b79459c039dfb51e34539fba9e963ae4f951c7de853712245cc42c3135 APPROVED. Xác định tháng biến động lớn nhất và đối chiếu bút toán, không đổi migration SQL hay quyền. evidence/AD-13/MS192. |
 | MS191 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 9151284c29d8831ee6f67c4889b9c140c0eb185725c63db69ff1a920af6ce643 APPROVED. Phân loại điều chỉnh hai kỳ và đối chiếu từng tháng, không đổi migration SQL hay quyền. evidence/AD-13/MS191. |
 | MS190 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. ed7f3af1fad5d84db0b80a9678f23d62162139b0eb429bf7dc1b84c7cb2deb1c APPROVED. Tách tác động lên tiền bán và đối chiếu số ròng hai kỳ, không đổi migration SQL hay quyền. evidence/AD-13/MS190. |
@@ -2735,3 +2738,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS191 · AD-13 · V2-M06** · datnv41001/ac 292b8833b416c43e659f6c69c636d2c6db42b5e7. §8.9, §9. RevOps điều chỉnh hai kỳ. Điều phối tích hợp, api187 sổ, tests187 số, browser187 UI. Chủ dự án chọn kiểm liên quan. So phép tính, kỳ trống, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi 292b8833. evidence/AD-13/MS191.
 
 **MS191** · 4e48a7750f tích hợp. Xem A–D.
+
+## Phiếu MS192
+
+**MS192 · AD-13 · V2-M06** · datnv41001/ac e46838f905f9786d266e213bb7e1d2c0d3d0a0e0. §8.9, §9. RevOps truy tháng đỉnh. Điều phối tích hợp, api187 sổ, tests187 số, browser187 UI. Chủ dự án chọn kiểm liên quan. So đồng hạng, quyền, PG, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi e46838f9. evidence/AD-13/MS192.
+
+**MS192** · 40c067e2e1 tích hợp. Xem A–D.

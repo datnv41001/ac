@@ -360,4 +360,16 @@ Trong ví dụ MS191, tổng điều chỉnh cả kỳ cải thiện 160.000 đ.
 - Trình duyệt tính độc lập từ bốn nhóm MS191. Khi mở tháng ngoài bảng, tải lịch sử theo đúng tháng để xác minh quyết định. Trang bút toán phải khớp số đơn, tiền bán và bốn nhóm, kể cả khi thay đổi bù trừ giữ nguyên số ròng. Phép so tháng liền trước ở trang bút toán là phép so riêng. Nếu không khớp, mở lại báo cáo.
 - Không đổi quyền, SQL hoặc schema. Khi lùi, đưa API và giao diện về MS191 cùng lúc. Tham khảo [phép dịch theo tháng lịch của Microsoft](https://learn.microsoft.com/en-us/dax/dateadd-function-dax). Quy tắc chọn cặp và đồng hạng do AMC xác định.
 
+## Đơn ảnh hưởng lớn nhất
+
+Trong **Đơn bán theo tháng → So sánh hai kỳ 6 tháng → Chi tiết điều chỉnh → Biến động lớn nhất**, mở **Đơn ảnh hưởng lớn nhất**. Chọn một đơn để xem số điều chỉnh từng tháng và đóng góp theo hoàn tiền, hủy, sửa tăng, sửa giảm. Chọn tháng ở phía trên để xem sổ. Khi cả hai chiều cùng phát sinh, tổng tăng và tổng giảm cho thấy phần bù trừ.
+
+Mỗi mã đơn được cộng một lần trên toàn bộ sổ của hai tháng. Lấy tổng bốn nhóm tháng gần nhất trừ tổng bốn nhóm tháng tương ứng trước đó. Không cộng giá trị bán gốc. Đơn vắng ở một bên đóng góp 0 ở bên đó. Bỏ chênh lệch bằng 0. Chọn ba trị tuyệt đối lớn nhất, cùng độ lớn thì mã đơn tăng dần. Tổng có dấu của ba dòng cộng phần còn lại phải bằng chênh lệch của cặp tháng.
+
+Ví dụ mô phỏng có đơn hủy ở kỳ trước đóng góp +450.000 đ và một đơn được hoàn thêm ở kỳ gần nhất đóng góp −1.000 đ. Cặp tháng tăng 449.000 đ. Ngược lại, đơn bán 350.000 đ rồi sửa và hủy hết có số ròng bằng 0 nhưng vẫn đóng góp −350.000 đ vào biến động điều chỉnh.
+
+- Từ MS193, `comparison.peak_snapshot` định danh các bút toán của cặp tháng. Lịch sử tổng hợp tiếp tục ẩn mã đơn. Chỉ khi mở xếp hạng mới gọi `GET /revops/forecast/peak-orders?month=YYYY-MM&snapshot=…` trong chiến dịch. Mốc là tháng của báo cáo. Máy chủ tự tính lại cặp thắng. Nếu bỏ snapshot, API trả kết quả hiện hành.
+- Cần quyền tài chính và dự báo được duyệt của cả hai tháng. Sai mốc tương lai trả 422. Thiếu phê duyệt, thiếu cặp hoặc sổ thay đổi trả 409. Giao diện xóa xếp hạng khi đóng, kiểm lại chiến dịch, cặp, số cặp đồng hạng, snapshot, thứ tự, giới hạn theo nhóm, tổng tăng giảm và phần dư.
+- `orders` chứa tối đa ba dòng với `rfq_id`, `previous_vnd`, `recent_vnd`, `delta_vnd`, `changes`. Các trường `order_count`, `increase_vnd`, `decrease_vnd`, `other_delta_vnd` tính trên mọi đơn có chênh lệch. Quy tắc số lớn theo MS190. Dùng [heapq.nsmallest](https://docs.python.org/3/library/heapq.html#heapq.nsmallest) với khóa âm của trị tuyệt đối. Không đổi SQL hoặc quyền ghi. Lùi đồng bộ giao diện và API về MS192.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

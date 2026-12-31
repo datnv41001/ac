@@ -350,7 +350,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     const button=node(form,'button','Xem báo cáo');button.type='submit';
     const message=node(box,'p');message.setAttribute('role','status');
     const content=node(box,'div');content.className='report-content';
-    let revision=0, latest='', writing=false, historyRequest=null, traceRequest=null;
+    let revision=0, latest='', writing=false, historyRequest=null, traceRequest=null, peakRequest=null;
     let orderView=null;
     year.disabled=month.disabled=true;
 
@@ -389,7 +389,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     }
     function clearReport(){
       revision++;
-      historyRequest?.abort();historyRequest=null;
+      historyRequest?.abort();historyRequest=null;peakRequest?.abort();peakRequest=null;
       traceRequest?.abort();traceRequest=null;closeOrder();
       content.replaceChildren();
       delete box.dataset.month;
@@ -1203,6 +1203,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           peak.delta_vnd!==wireAmount(deltas[i]) || peak.tie_count!==sizes.filter(n=>n===largest).length
         ))return false;
         const points=pair.recent.months.concat(pair.previous.months);
+        if(peak && (typeof pair.peak_snapshot!=='string' || !/^[0-9a-f]{64}$/.test(pair.peak_snapshot)))return false;
         return pair.impact.adjustments_delta_vnd===wireAmount(change) &&
           points.every((point,i)=>BigInt(point.sales_vnd)+totals[i]===BigInt(ledger[point.month]));
       }
@@ -1242,6 +1243,104 @@ function createCampaignRoleDesk(api,mayLeave) {
         const sales=last.gross-prior.gross;
         return impact.sales_delta_vnd===wireAmount(sales) && impact.net_delta_vnd===wireAmount(net) &&
           impact.adjustments_delta_vnd===wireAmount(net-sales) && verifiedAdjustmentsByPeriod(pair,calendar,ledger);
+      }
+
+      function verifiedLeaders(data,pair){
+        const peak=pair.impact.peak_adjustment,keys=Object.keys(adjustmentNames);
+        if(!data || data.campaign_id!==selected || data.month!==end || data.snapshot!==pair.peak_snapshot ||
+          Object.keys(peak).some(key=>data.peak?.[key]!==peak[key]) ||
+          !Number.isSafeInteger(data.order_count) || data.order_count<1 || !Array.isArray(data.orders) ||
+          data.orders.length!==Math.min(data.order_count,3) ||
+          ![data.increase_vnd,data.decrease_vnd,data.other_delta_vnd].every(isWireAmount))return false;
+        const gain=BigInt(data.increase_vnd),loss=BigInt(data.decrease_vnd);
+        const capacity=keys.map(k=>{
+          const months=pair.impact.adjustments[k].by_month_vnd;
+          const before=BigInt(months[peak.previous_month]),after=BigInt(months[peak.recent_month]);
+          return k==='correction_up'?[after,before]:[-before,-after];
+        });
+        const seen=new Set();
+        let positive=0n,negative=0n,limit=null,lastId='';
+        for(const order of data.orders){
+          const id=order?.rfq_id;
+          if(!ref(id) || seen.has(id) || !order.changes || Object.keys(order.changes).length!==keys.length ||
+            ![order.previous_vnd,order.recent_vnd,order.delta_vnd,...keys.map(k=>order.changes[k])].every(isWireAmount))return false;
+          const delta=BigInt(order.delta_vnd),amount=delta<0n?-delta:delta;
+          if(!delta || BigInt(order.recent_vnd)-BigInt(order.previous_vnd)!==delta ||
+            keys.reduce((sum,k)=>sum+BigInt(order.changes[k]),0n)!==delta ||
+            (limit!==null && (amount>limit || (amount===limit && id<=lastId))))return false;
+          // Across all leaders, signed changes cannot consume more than either month's entire group.
+          for(const [i,key] of keys.entries()){
+            const value=BigInt(order.changes[key]),side=value<0n?1:0;
+            capacity[i][side]-=value<0n?-value:value;
+            if(capacity[i][side]<0n)return false;
+          }
+          seen.add(id);lastId=id;limit=amount;
+          if(delta>0n)positive+=delta;else negative+=delta;
+        }
+        const rest=BigInt(data.order_count-seen.size),up=gain-positive,down=negative-loss;
+        // Each unseen order can contribute in only one direction, up to the third largest magnitude.
+        const needed=n=>(n+limit-1n)/limit;
+        return gain>=positive && loss<=negative && gain+loss===BigInt(peak.delta_vnd) &&
+          positive+negative+BigInt(data.other_delta_vnd)===gain+loss &&
+          up+down>=rest && needed(up)+needed(down)<=rest;
+      }
+
+      function peakOrders(section,pair,signedAmount){
+        const list=node(section,'details');list.className='peak-orders';
+        node(list,'summary','Đơn ảnh hưởng lớn nhất');
+        const content=node(list,'div');
+        const status=node(list,'p');status.setAttribute('role','status');
+        const peak=pair.impact.peak_adjustment;
+        function effect(target,label,value){
+          const line=node(target,'div');line.className='adjustment-row';
+          node(line,'span',label);node(line,'bdi',signedAmount(value));
+        }
+        function reset(){
+          peakRequest?.abort();peakRequest=null;
+          content.replaceChildren();status.textContent='';list.open=false;
+        }
+        list.ontoggle=async ()=>{
+          if(!list.open)return reset();
+          const request=new AbortController(),timer=setTimeout(()=>request.abort(),15000);
+          peakRequest?.abort();peakRequest=request;
+          const live=()=>valid() && list.open && list.isConnected && peakRequest===request;
+          content.replaceChildren();status.textContent='Đang đối chiếu đơn…';
+          try{
+            const url=path+'/forecast/peak-orders?month='+end+'&snapshot='+pair.peak_snapshot;
+            const result=await api(url,'GET',null,false,request.signal);
+            if(!live())return;
+            if(!verifiedLeaders(result,pair)){
+              status.textContent='Không thể đối chiếu đơn. Mở lại báo cáo.';
+              return;
+            }
+            status.textContent='';
+            if(result.increase_vnd && result.decrease_vnd){
+              effect(content,'Tổng tăng',result.increase_vnd);
+              effect(content,'Tổng giảm',result.decrease_vnd);
+            }
+            for(const [i,order] of result.orders.entries()){
+              const item=node(content,'details');
+              const head=node(node(item,'summary'),'span');
+              node(head,'span',(i+1)+'. '+order.rfq_id);
+              node(head,'bdi',signedAmount(order.delta_vnd));
+              effect(item,forecastMonth(peak.previous_month),order.previous_vnd);
+              effect(item,forecastMonth(peak.recent_month),order.recent_vnd);
+              for(const [k,label] of Object.entries(adjustmentNames)){
+                if(order.changes[k])effect(item,label,order.changes[k]);
+              }
+            }
+            if(result.order_count>3)effect(content,(result.order_count-3)+' đơn còn lại',result.other_delta_vnd);
+          }catch(error){
+            if(!live())return;
+            if([401,403,404].includes(error.status))return denied();
+            status.textContent=error.status===409?'Kiểm tra phê duyệt cả hai tháng và mở lại báo cáo.':
+              'Chưa tải được đơn. Đóng và mở lại để thử lại.';
+          }finally{
+            clearTimeout(timer);
+            if(peakRequest===request)peakRequest=null;
+          }
+        };
+        return reset;
       }
 
       function showPeriods(block,pair,format,rows,host){
@@ -1319,7 +1418,9 @@ function createCampaignRoleDesk(api,mayLeave) {
           const line=node(section,'div');
           node(line,'span',adjustmentNames[key]);node(line,'span',signedAmount(delta));
         }
+        const resetOrders=peakOrders(section,pair,signedAmount);
         const closePeak=()=>{
+          if(!details.open || !block.open)resetOrders();
           const trigger=section.querySelector('[aria-expanded=true]');
           if(trigger && (!details.open || !block.open))trigger.click();
         };
@@ -1468,7 +1569,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       section.ontoggle=()=>{
         if(current!==revision || !section.isConnected)return;
         if(section.open)return fetchRows();
-        historyRequest?.abort();historyRequest=null;
+        historyRequest?.abort();historyRequest=null;peakRequest?.abort();peakRequest=null;
         traceRequest?.abort();traceRequest=null;closeOrder();
         section.dataset.state='idle';note.textContent='';body.replaceChildren();
       };
