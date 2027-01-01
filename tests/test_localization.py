@@ -289,6 +289,7 @@ def test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_tr
     assert api.post(path, headers=editor["headers"], json=body | {"manifest_id": private["id"]}).status_code == 404
     mine = accepted(api.post(path, headers=editor["headers"], json=body))
     assert mine["state"] == "ready"
+    assert [r["translation_id"] for r in _translation_queue(api, base, owner)["items"]] == [mine["id"]]
     assert [r["id"] for r in accepted(api.get(path, headers=editor["headers"]))] == [mine["id"]]
     assert [(r["id"], r["state"]) for r in accepted(api.get(path, headers=owner["headers"]))] == [
         (first["id"], "superseded"), (hidden["id"], "superseded"), (mine["id"], "ready")]
@@ -299,6 +300,7 @@ def test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_tr
     # the editor works from the pinned brief; a fact withdrawn since then stops at the approver, whose handover checks everything again
     accepted(withdraw(api, owner, setup))
     late = accepted(api.post(path, headers=editor["headers"], json=body | {"key": uuid4().hex}))
+    assert not _translation_queue(api, base, owner)["items"]
     assert late["state"] == "ready" and _handover(api, path, owner, late).status_code == 409
     assert api.post(path, headers=admin["headers"], json=body | {"key": uuid4().hex}).status_code == 409
 
@@ -357,7 +359,7 @@ def test_handover_candidates_are_private_to_the_document_and_its_tenant_approver
 
 
 def test_handover_candidates_recheck_the_approved_revision_and_the_brief(api, agency):
-    owner, _, editor, admin, snap, setup, path, digest = _setup(api, agency)
+    owner, base, editor, admin, snap, setup, path, digest = _setup(api, agency)
     old = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
     assert [row["id"] for row in _candidates(api, path, owner)] == [old["id"]]
     doc = path.removesuffix("/localizations")
@@ -370,9 +372,95 @@ def test_handover_candidates_recheck_the_approved_revision_and_the_brief(api, ag
     assert done["qa_approved_digest"] == digest and done["qa_approved_revision"] > old["source"]["qa_revision"]
     assert _candidates(api, path, owner) == []
     assert _handover(api, path, owner, old).status_code == 412
+    assert not _translation_queue(api, base, owner)["items"]
     current = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
     assert [row["id"] for row in _candidates(api, path, owner)] == [current["id"]]
     accepted(withdraw(api, owner, setup))
     assert accepted(api.get(path, headers=owner["headers"]))[-1]["state"] == "ready"
     assert _candidates(api, path, owner) == []
     assert _handover(api, path, owner, current).status_code == 409
+
+
+def _translation_queue(api, base, actor, **params):
+    return accepted(api.get(base + "/translation-queue", headers=actor["headers"], params=params))
+
+
+def _queue_entry(row, scope):
+    return {"deliverable_id": row["deliverable_id"], "campaign_id": sorted(scope["campaigns"])[0],
+            "client_id": next(iter(scope["clients"])), "title": TITLE, "locale": row["target"]["locale"],
+            "revision": row["revision"], "translation_id": row["id"]}
+
+
+def test_translation_queue_keeps_identical_documents_separate_and_rechecks_the_latest_translation(api, agency, monkeypatch):
+    owner, base, editor, admin, snap, setup, path, digest = _setup(api, agency)
+    scope = agency[2][0][1]
+    second, same = _approved(api, base, editor, owner, sorted(scope["campaigns"])[0], TITLE, TEXT)
+    assert same == digest
+
+    def translate(where, actor, **changes):
+        return accepted(api.post(where, headers=actor["headers"], json=_body(snap, digest, **changes)))
+
+    def check(actor, *expected):
+        queue = _translation_queue(api, base, actor)
+        assert queue["total"] == len(queue["items"]) == len(expected)
+        assert {r["translation_id"]: r for r in queue["items"]} == {r["id"]: _queue_entry(r, scope) for r in expected}
+
+    first = translate(path, admin)
+    other = translate(second, admin)
+    assert first["deliverable_id"] != other["deliverable_id"]
+    check(owner, first, other)
+    with monkeypatch.context() as patch:
+        patch.setattr("app.localization.QUEUE_PAGE", 1)
+        page = _translation_queue(api, base, owner, locale="en-US")
+        assert page["page_size"] == page["next_offset"] == 1
+        last = _translation_queue(api, base, owner, locale="en-US", offset=page["next_offset"])
+        assert "next_offset" not in last
+        assert [r["deliverable_id"] for r in page["items"] + last["items"]] == sorted([first["deliverable_id"], other["deliverable_id"]])
+        assert _translation_queue(api, base, owner, offset=2) == {"total": 0, "items": [], "page_size": 1}
+    assert not _translation_queue(api, base, owner, locale="vi-VN")["items"]
+    for invalid in ({"offset": -1}, {"locale": "unknown"}):
+        assert api.get(base + "/translation-queue", params=invalid, headers=owner["headers"]).status_code == 422
+    check(admin)
+    blocked = translate(path, admin, text=EN.replace("430,000 VND", "403,000 VND"))
+    assert blocked["state"] == "blocked"
+    check(owner, other)
+    fresh = translate(path, admin)
+    check(owner, fresh, other)
+    own = translate(path, owner)
+    check(owner, other)
+    check(admin, own)
+    assert _candidates(api, path, owner) == []
+    assert [row["id"] for row in _candidates(api, second, owner)] == [other["id"]]
+    accepted(_handover(api, second, owner, other))
+    check(owner)
+    check(admin, own)
+    accepted(withdraw(api, owner, setup))
+    assert _handover(api, path, admin, own).status_code == 409
+    check(admin)
+
+
+def test_translation_queue_filters_clients_and_never_returns_the_source_or_translation_body(api, agency):
+    from agency_fixtures import create
+
+    owner, base, editor, admin, snap, _, path, digest = _setup(api, agency)
+    (customer, scope), (other_customer, other_scope) = agency[2]
+    first = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
+    campaign = _campaign(api, owner, base, other_scope)
+    other_client = next(iter(other_scope["clients"]))
+    [manifest], _ = prepare_inputs(api, owner, other_customer, other_client, campaign["brand_id"], campaign["id"], CASES[0],
+                                   workflows=(c3_assets.LANDING,))
+    elsewhere, same = _approved(api, base, editor, owner, campaign["id"], TITLE, TEXT)
+    second = accepted(api.post(elsewhere, headers=admin["headers"], json=_body(manifest, same)))
+    assert _translation_queue(api, base, owner)["total"] == 2
+    for row, source in ((first, scope), (second, other_scope)):
+        client = next(iter(source["clients"]))
+        assert _translation_queue(api, base, owner, client_id=client) == {"total": 1, "page_size": 10, "items": [_queue_entry(row, source)]}
+
+    outsider = account(api, "OtherAgency")
+    endpoint = base + "/translation-queue"
+    for actor in (editor, reader(api, owner, "viewer"), customer, other_customer, outsider):
+        assert api.get(endpoint, headers=actor["headers"]).status_code == 404
+    foreign_base = "/api/tenants/" + outsider["tenant"]
+    away = create(api, foreign_base + "/clients", outsider, {"name": "Another client"})
+    assert _translation_queue(api, foreign_base, outsider) == {"total": 0, "page_size": 10, "items": []}
+    assert api.get(endpoint, headers=owner["headers"], params={"client_id": away["id"]}).status_code == 404

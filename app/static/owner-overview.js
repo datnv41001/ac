@@ -80,6 +80,86 @@ function createOwnerOverview(api) {
     }
   }
 
+  function translationQueue(parent,campaigns,empty) {
+    const titles=new Map(campaigns.map(c=>[c.id,c.name]));
+    const controls=node(parent,'div',null,'owner-translation-controls');
+    const button=node(controls,'button','Bản dịch chờ duyệt','secondary');
+    button.id='translation-queue-load';
+    button.type='button';
+    const desk=node(controls,'a','Đối chiếu bản dịch','owner-link');
+    desk.href='#/deliverables?translations='+encodeURIComponent(client||'all');
+    const language=node(controls,'select');
+    language.hidden=true;
+    language.setAttribute('aria-label','Ngôn ngữ bản dịch');
+    const locales={'en-US':'Tiếng Anh','vi-VN':'Tiếng Việt'};
+    language.add(new Option('Mọi ngôn ngữ',''));
+    for(const [code,name] of Object.entries(locales))language.add(new Option(name,code));
+    const box=node(parent,'div');
+    box.id='translation-queue';
+    button.setAttribute('aria-controls',box.id);
+    const status=node(box,'p');
+    status.setAttribute('role','status');
+    status.tabIndex=-1;
+    const results=node(box,'div');
+    const names=new Map(JSON.parse(clients));
+    const ownerEpoch=epoch;
+    let request;
+    async function read(offset=0,move=false) {
+      if(ownerEpoch!==epoch || !button.isConnected)return;
+      request?.abort();
+      const current=request=new AbortController();
+      const query=new URLSearchParams();
+      if(client)query.set('client_id',client);
+      if(language.value)query.set('locale',language.value);
+      if(offset)query.set('offset',offset);
+      const active=()=>ownerEpoch===epoch && request===current && button.isConnected && document.body.dataset.screen==='owner';
+      results.replaceChildren();
+      if(empty)empty.hidden=true;
+      status.textContent='Đang kiểm tra bản nguồn…';
+      box.setAttribute('aria-busy','true');
+      button.disabled=true;
+      try{
+        const data=await api('/api/tenants/'+encodeURIComponent(tenant)+'/translation-queue?'+query,'GET',null,false,current.signal);
+        if(!active())return;
+        const paged=offset || data.next_offset;
+        language.hidden=false;
+        button.textContent='Kiểm tra lại';
+        status.textContent=paged?'Trang '+(offset/data.page_size+1)+' · '+count(data.total)+' bản chờ bạn':
+          data.total?count(data.total)+' bản dịch chờ bạn':'Không có bản dịch chờ bạn.';
+        if(data.items.length){
+          const list=node(results,'ul',null,'owner-list');
+          for(const item of data.items){
+            const row=node(list,'li');
+            const a=node(row,'a',null,'owner-link');
+            const params=new URLSearchParams({translations:item.client_id,document:item.deliverable_id,
+              locale:item.locale,translation:item.translation_id});
+            a.href='#/deliverables?'+params;
+            node(a,'span',item.title);
+            node(a,'small',[names.get(item.client_id),titles.get(item.campaign_id),item.deliverable_id.slice(0,8),
+              locales[item.locale]||item.locale,'v'+item.revision].filter(Boolean).join(' · '));
+          }
+        }
+        function page(label,start) {
+          const control=node(results,'button',label,'secondary');
+          control.type='button';
+          control.onclick=()=>read(start,true);
+        }
+        if(offset)page('Trang trước',Math.max(0,offset-data.page_size));
+        if(data.next_offset)page('Trang sau',data.next_offset);
+        if(move)status.focus();
+      }catch{
+        if(active()){
+          status.textContent='Chưa kiểm tra được bản dịch. Hãy thử lại.';
+          if(move)status.focus();
+        }
+      }finally{
+        if(request===current){box.removeAttribute('aria-busy');button.disabled=false;}
+      }
+    }
+    button.onclick=()=>read();
+    language.onchange=()=>read();
+  }
+
   function build() {
     section.replaceChildren();
     const head=node(section,'header',null,'owner-head'), words=node(head,'div');
@@ -189,7 +269,7 @@ function createOwnerOverview(api) {
     const {items,total,yours}=data.decisions;
     if(total)waitingCount.textContent=count(yours)+' chờ bạn';
     if(data.risks.length)riskCount.textContent=count(data.risks.length)+' cảnh báo';
-    if(!total)node(view.decisions,'p','Không có việc nào chờ quyết định.');
+    const empty=total?null:node(view.decisions,'p','Không có việc nào chờ quyết định.');
     actionList(view.decisions,items.filter(d=>d.yours),true);
     const other=items.filter(d=>!d.yours);
     if(other.length){
@@ -198,13 +278,10 @@ function createOwnerOverview(api) {
       actionList(more,other,true);
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
-    if(reads() && data.campaigns.length){
-      const desk=node(view.decisions,'a','Đối chiếu bản dịch','owner-link');
-      desk.href='#/deliverables?translations='+encodeURIComponent(client||'all');
-    }
+    if(reads() && data.campaigns.length)translationQueue(view.decisions,data.campaigns,empty);
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
-    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch được kiểm riêng khi mở tài liệu.');
+    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch được kiểm riêng theo khách hàng, mỗi trang kiểm tối đa 10 bản.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     actionList(view.risks,data.risks,false);
   }

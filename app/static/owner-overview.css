@@ -139,3 +139,12 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
   .owner-tiles { grid-template-columns:minmax(0,1fr); }
   .owner-brief { min-height:0; }
 }
+.owner-translation-controls {
+  display:flex; flex-wrap:wrap; align-items:center; gap:var(--amc-space-2) var(--owner-gap);
+  margin-top:var(--owner-gap);
+}
+.owner-translation-controls select { max-width:100%; width:auto; min-height:var(--amc-control); }
+#translation-queue p:not(:empty) { margin:var(--amc-space-2) 0; }
+#translation-queue p:empty { display:none; }
+#translation-queue .owner-list { margin-top:var(--amc-space-2); }
+#translation-queue button { margin-inline-end:var(--amc-space-2); }

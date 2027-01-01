@@ -3,13 +3,13 @@ and, as of now, the risks and the decisions that wait. Everything is derived on 
 screen it comes from. A figure without a record is null, never zero. Batched journal queries serve all campaigns, so the number of queries
 does not grow with them."""
 from datetime import timedelta
-from typing import Annotated
+from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import case, func, select, tuple_
 from sqlalchemy.orm import Session
 
-from . import brand_memory
+from . import brand_memory, localization
 from .billing import clock
 from .billing_models import BillingInvoice, BillingRefund
 from .campaign_operations import OP, state_of
@@ -34,7 +34,7 @@ LIMITS = ["All money is simulated VND of the lab; it is not matched with a bank,
           "Money spent is the cost of the actions that ran. Production cost and AI cost are on the campaign and operations screens.",
           "The cap belongs to the whole approved plan or its spend lock, not to one month.",
           "Work is counted from approved plans; a customer is one order confirmed and not cancelled in the month, or one completed visit.",
-          "Brand memory groups actionable proposals per brand with a listed campaign. Decisions on positioning drafts, translations and discovery answers are not listed; quotes and contracts wait for the customer."]
+          "Brand memory groups actionable proposals per brand with a listed campaign. Translations have their own on-demand queue. Decisions on positioning drafts and discovery answers are not listed; quotes and contracts wait for the customer."]
 
 
 def _source(campaign, area=None, screen="campaigns"):
@@ -191,6 +191,14 @@ def _waiting_records(db, user, tenant_id, campaigns):
 def _total(rows, name):
     values = [row[name] for row in rows if row[name] is not None]
     return {"value": sum(values) if values else None, "measured": len(values), "missing": len(rows) - len(values)}
+
+
+@router.get("/translation-queue")
+def translation_queue(tenant_id: str, user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                      client_id: str | None = None, locale: Literal["vi-VN", "en-US"] | None = None,
+                      offset: Annotated[int, Query(ge=0, le=2147483647)] = 0):
+    """Count eligible translations on this page only. Continue with next_offset if present."""
+    return localization.translation_queue(db, user, tenant_id, client_id, locale, offset)
 
 
 @router.get("/owner-overview")

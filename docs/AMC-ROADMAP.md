@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS205 · Đối chiếu bản dịch trước khi bàn giao
+## MS206 · Bản dịch chờ duyệt theo khách hàng và ngôn ngữ
 
-**Mốc đã kiểm đến MS205.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS206.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -31,13 +31,15 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS205.** AD-27 có [màn đối chiếu bản dịch](DEVELOPMENT.md#bàn-giao-bản-dịch-ms205) theo tài liệu. Kiểm bản nguồn, phạm vi khách, quyền duyệt độc lập, xác nhận điều kiện và thử lại khi mất biên nhận.
 
+**Kết quả MS206.** AD-27 có [danh sách bản dịch chờ duyệt](DEVELOPMENT.md#bản-dịch-chờ-duyệt-ms206) theo yêu cầu. Mỗi liên kết chỉ mở đúng bản đã chọn. Dùng chung phép kiểm hồ sơ nguồn trong cùng yêu cầu khi cùng chiến dịch và cùng hồ sơ.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
 | Nghiệp vụ · XD-03 | Chuẩn bị đối chứng WF-06 cùng nhiệm vụ, kiểm bản điền Excel và rà [hồ sơ 00–06](PILOT-WF06.md). | Có người, nguồn, phạm vi và hạn mức được duyệt trước khi bắt đầu ca thật. |
 | AI · M2 | Dùng kết quả AD-51(a) để quyết định có cố định thứ tự trường hay không. Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
-| Kỹ thuật · AD-27 | Tổng hợp bản dịch cần xử lý theo khách hàng và ngôn ngữ. | Chỉ tính bản còn đủ căn cứ. Kiểm giới hạn truy vấn, quyền và mở đúng bản ở màn đích. |
+| Kỹ thuật · AD-27 | Tổng hợp quyết định về công cụ AI còn chờ trên Tổng quan. | Kiểm quyền, tách khách và mở đúng yêu cầu, không lộ khóa hoặc tự cấp quyền. |
 
 **Quyền thực hiện.** Theo mục 0 và 10 của sổ, một điều phối ghi cục bộ, các nhóm khác rà soát song song. Xác minh riêng quyền ghi từ xa, bảo vệ nhánh và ngân sách CI.
 **Mở pilot.** H801 vẫn chờ lệnh công việc. Chủ dự án cần duyệt phạm vi, người tham gia, dữ liệu và chi phí. Người có thẩm quyền nghiệp vụ xác nhận phiên bản thực sự được dùng.

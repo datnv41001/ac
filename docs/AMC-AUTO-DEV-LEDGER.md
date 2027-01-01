@@ -228,29 +228,27 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS204](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS205](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-### AD-27 · Bản dịch · MS205
+### AD-27 · Danh sách bản dịch · MS206
 
 | Trường | Nội dung |
 |---|---|
-| 1. Task ID | AD-27 · MS205. Điều phối ghi. |
-| 2. Background | API dịch có kiểm bàn giao, thiếu màn hình. Trạng thái ready có thể đã cũ. |
-| 3. Business objective | Người duyệt đối chiếu bản gốc với bản dịch, xử lý đúng ngôn ngữ và bản QA. |
-| 4. Canonical references | Mục 7, app/localization.py, tests/test_localization.py và AMC-STYLE-GUIDE.md. |
-| 5. Current baseline commit | datnv41001/ac ea87bcc27f4ecf31d06384f7dd68b45ee7929209 · CI #506. |
-| 6. Scope | Bản giao nội bộ, quyền chủ doanh nghiệp hoặc quản trị viên, đường dẫn từ Tổng quan. |
-| 7. Non-scope | Không sinh bản dịch, không gửi ngoài, không thay quyền, mô hình hay cấu trúc lưu trữ. |
-| 8. Functional requirements | Đối chiếu bản mới nhất theo tài liệu và ngôn ngữ. Xác nhận từng điều chưa thể hiện. |
-| 9. Technical constraints | Đọc không khóa đích. Khi ghi kiểm lại nguồn, mã băm, phiên bản và quyền. |
-| 10. Acceptance | Chặn tự duyệt, nguồn cũ, bản bị thay, đã giao hoặc có lỗi. Hủy kết quả cũ khi đổi phạm vi. |
-| 11. Test plan | API SQLite, PostgreSQL lab, Chromium 390, 820 và 1440 px, sáng tối, quy tắc giao diện, CI. |
-| 12. Security requirements | Không chép nội dung lên tổng quan, không để thông tin nhạy cảm trên URL. |
+| 1. Task ID | AD-27 · MS206. Điều phối tích hợp. |
+| 2. Background | MS205 ghi 372 SELECT để kiểm 4 tài liệu cùng hồ sơ nguồn bằng 4 lượt độc lập. |
+| 3. Business objective | Chủ doanh nghiệp mở đúng bản chờ mình bàn giao theo khách và ngôn ngữ. |
+| 4. Canonical references | Mục 7, app/localization.py, app/owner_overview.py và AMC-STYLE-GUIDE.md. |
+| 5. Current baseline commit | datnv41001/ac cb8d21ed9016774aec13fd030c2117ee5534ca53 · CI #507. |
+| 6. Scope | Danh sách theo yêu cầu từ Tổng quan, bộ lọc, số lượng, liên kết và kiểm tra lại. |
+| 7. Non-scope | Không tự duyệt, không gửi ngoài hoặc đổi cấu trúc lưu trữ. |
+| 8. Functional requirements | Đúng quyền, khách hàng, tài liệu, phiên bản và ngôn ngữ. Bản mới không đủ điều kiện không làm sống lại bản trước. |
+| 9. Technical constraints | Gộp kiểm hồ sơ trong một yêu cầu. Giới hạn số bản cần đối chiếu, đo số truy vấn. |
+| 10. Acceptance | Không đếm sai hoặc lộ nội dung. Không âm thầm mở bản mới khi liên kết đã cũ. |
+| 11. Test plan | SQLite, PostgreSQL lab, Chromium sáng tối ở 390, 820, 1440 px, phong cách và CI. |
+| 12. Security requirements | Không giữ kết quả qua yêu cầu. Kiểm nguồn lại khi bàn giao. |
 | 13. Dependencies | Python đã duyệt, Chromium lab. |
 | 14. Budget | Không chi tiền hay gọi mô hình. Giới hạn theo sổ. |
-| 15. Stop, rollback, handoff | Dừng khi sai quyền, khóa hoặc SHA. Lùi ea87bcc2. Xem evidence/AD-27/MS205. |
-
-**MS205** · 7324314af9 tích hợp. Xem A–D.
+| 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi cb8d21ed. Xem evidence/AD-27/MS206. |
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

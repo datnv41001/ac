@@ -29,7 +29,7 @@ function createTranslationDesk(api,params) {
     picker.replaceChildren(new Option('Chọn tài liệu',''));
     panel.hidden=!tenant || document.body.dataset.screen!=='deliverables';
     if(panel.hidden)return;
-    const filter=params().get('translations');
+    const route=params(), filter=route.get('translations');
     for(const d of documents){
       if(filter!==null && filter!=='all' && d.client!==filter)continue;
       picker.add(new Option(d.label,d.id));
@@ -39,6 +39,15 @@ function createTranslationDesk(api,params) {
       picker.options[0].text='Chọn tài liệu · '+documents.find(d=>d.client===filter).clientName;
     }
     if(picker.disabled)notice.textContent='Chưa có tài liệu đã duyệt trong phạm vi này.';
+    if(filter!==null && ['document','locale','translation'].some(key=>route.has(key))){
+      picker.value=route.get('document')||'';
+      if(picker.value && route.get('locale') && route.get('translation')){
+        load({id:route.get('translation'),locale:route.get('locale')});
+      }else{
+        picker.value='';
+        notice.textContent='Bản dịch đã thay đổi hoặc không còn trong phạm vi này.';
+      }
+    }
     if(filter!==null && !document.getElementById('workspace').hasAttribute('data-loading')){
       (picker.disabled?notice:picker).focus();
     }
@@ -61,7 +70,7 @@ function createTranslationDesk(api,params) {
     show();
   }
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/deliverables/'+encodeURIComponent(picker.value)+'/localizations';
-  async function load() {
+  async function load(expected=null) {
     reset();
     if(!picker.value || !tenant)return;
     const ticket=generation, did=picker.value;
@@ -72,6 +81,13 @@ function createTranslationDesk(api,params) {
       const data=await api(root()+'/handover-candidates','GET',null,false,request.signal);
       if(ticket!==generation)return;
       rows=data.filter(row=>row.deliverable_id===did);
+      if(expected){
+        rows=rows.filter(row=>row.id===expected.id && row.target.locale===expected.locale);
+        if(!rows.length){
+          notice.textContent='Bản dịch đã thay đổi hoặc không còn chờ bạn. Tải lại để xem bản hiện tại.';
+          return;
+        }
+      }
       for(const row of rows)locale.add(new Option(language(row.target.locale),row.target.locale));
       locale.disabled=!rows.length;
       notice.textContent=rows.length?'':'Không có bản dịch đủ điều kiện để bạn bàn giao.';
@@ -148,7 +164,15 @@ function createTranslationDesk(api,params) {
       }
     };
   }
-  picker.onchange=reload.onclick=load;
+  picker.onchange=reload.onclick=()=>{
+    // A manual selection leaves the pinned link. A refreshed link must never silently select a replacement.
+    const query=params();
+    if(query.has('translation') || query.has('document') || query.has('locale')){
+      for(const key of ['translation','document','locale'])query.delete(key);
+      history.replaceState(history.state,'','#/deliverables?'+query);
+    }
+    load();
+  };
   locale.onchange=render;
   new MutationObserver(show).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
   return {scope};

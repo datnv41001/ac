@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS206 · Bản dịch chờ duyệt · 01/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có [danh sách bản dịch](docs/DEVELOPMENT.md#bản-dịch-chờ-duyệt-ms206) theo khách và ngôn ngữ. Chỉ đếm trong trang. Tiếp AD-27, rà quyết định về công cụ AI cần người có quyền xử lý, kiểm tách khách và tránh lộ thông tin xác thực. Giữ cổng mô hình và thử nghiệm thật.
+
 ## MS205 · Bàn giao bản dịch · 01/01/2027
 
 Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có thể [đối chiếu bản dịch](docs/DEVELOPMENT.md#bàn-giao-bản-dịch-ms205) từ Tổng quan. Việc kiểm nguồn thực hiện theo tài liệu. Tiếp AD-27, lập danh sách bản dịch cần xử lý theo khách hàng và ngôn ngữ, kiểm nguồn hiện tại trước khi tính số việc. Kiểm tải truy vấn trong lab. Giữ các cổng mô hình và thử nghiệm thật.

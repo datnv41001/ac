@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS206 · 01/01/2027.** [Bản dịch chờ duyệt](DEVELOPMENT.md#bản-dịch-chờ-duyệt-ms206) đã kiểm trên SQLite, PostgreSQL và Chromium với dữ liệu giả. Số bản đủ điều kiện tính riêng từng trang. Chi phí kiểm tăng theo số hồ sơ nguồn khác nhau.
+
 **MS205 · 01/01/2027.** [Bàn giao bản dịch](DEVELOPMENT.md#bàn-giao-bản-dịch-ms205) đã kiểm trên SQLite, PostgreSQL và Chromium với dữ liệu giả. Tổng quan có đường tra cứu theo khách hàng. Chưa có số bản dịch cần xử lý toàn danh sách.
 
 **MS204 · 01/01/2027.** [Tổng quan](DEVELOPMENT.md#bộ-nhớ-thương-hiệu-ms204) có một dòng chờ xem xét cho mỗi thương hiệu có chiến dịch hiển thị và đề xuất của người khác. Đã kiểm trên SQLite, PostgreSQL và Chromium trong lab. Còn bản dịch, công cụ và lựa chọn mô hình.

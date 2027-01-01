@@ -204,3 +204,125 @@ def test_owner_lookup_keeps_the_selected_client_and_retries_a_lost_receipt(api, 
             assert not errors
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_translation_queue_rechecks_the_link_and_clears_after_handover(api, agency, tmp_path):  # noqa: F811
+    from urllib.parse import parse_qs, urlsplit
+    from test_localization import TITLE
+
+    owner, base, _, translator, snap, _, path, digest = _setup(api, agency)
+    (_, first), (_, other) = agency[2]
+    client_id, other_id = next(iter(first["clients"])), next(iter(other["clients"]))
+    original = accepted(api.post(path, headers=translator["headers"], json=_body(snap, digest)))
+    assert original["state"] == "ready"
+    out = Path(os.getenv("OWNER_SHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    errors, calls = [], []
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = enter(browser, origin, owner["tenant"], owner, errors)
+
+            def queue_request(request):
+                return request.method == "GET" and urlsplit(request.url).path == base + "/translation-queue"
+
+            page.on("request", lambda request: calls.append(request.url) if queue_request(request) else None)
+            page.locator(".sidebar [data-route=owner]").press("Enter")
+            panel = page.locator("#owner-decisions")
+            customer = page.get_by_label("Xem số của", exact=True)
+            load = panel.locator("#translation-queue-load")
+            queue = panel.locator("#translation-queue")
+            link = queue.get_by_role("link").filter(has_text=TITLE)
+
+            def select_client(ident):
+                with page.expect_response(lambda r: urlsplit(r.url).path == base + "/owner-overview"
+                                          and parse_qs(urlsplit(r.url).query).get("client_id") == [ident]):
+                    customer.select_option(ident)
+                expect(load).to_be_enabled()
+                expect(link).to_have_count(0)
+
+            def fetch(ident, row=None, touch=False):
+                expect(customer).to_have_value(ident)
+                expect(load).to_be_enabled()
+                count = len(calls)
+                start = perf_counter()
+                with page.expect_response(lambda r: queue_request(r.request)) as observed:
+                    if touch:
+                        load.tap()
+                    else:
+                        load.press("Enter")
+                response = observed.value
+                assert response.ok and parse_qs(urlsplit(response.url).query)["client_id"] == [ident]
+                if row is None:
+                    expect(queue).to_contain_text("Không có bản dịch chờ bạn.")
+                    elapsed = perf_counter() - start
+                    expect(link).to_have_count(0)
+                else:
+                    expect(link).to_be_visible()
+                    elapsed = perf_counter() - start
+                    expect(queue).to_contain_text("Tiếng Anh")
+                    dest = urlsplit(link.get_attribute("href").removeprefix("#"))
+                    assert dest.path == "/deliverables"
+                    assert parse_qs(dest.query) == {"translations": [ident], "document": [row["deliverable_id"]],
+                                                   "locale": ["en-US"], "translation": [row["id"]]}
+                    expect(queue).not_to_contain_text(row["target"]["text"].splitlines()[0])
+                assert len(calls) == count + 1
+                return round(elapsed * 1000)
+
+            select_client(other_id)
+            assert not calls  # The owner chooses whether to run the additional check.
+            fetch(other_id)
+            for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    if customer.input_value() == client_id:
+                        select_client(other_id)
+                    select_client(client_id)
+                    elapsed = fetch(client_id, original, touch=width < 1440)
+                    with (out / "queue-timing.txt").open("a", encoding="utf8") as timings:
+                        print(width, theme, elapsed, file=timings)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, theme)
+                    assert link.bounding_box()["height"] >= 44
+                    panel.screenshot(path=out / f"owner-translations-{width}-{theme}.png", animations="disabled")
+
+            language = page.get_by_label("Ngôn ngữ bản dịch", exact=True)
+            for locale in ("vi-VN", "en-US"):
+                with page.expect_response(lambda r: queue_request(r.request)) as filtered:
+                    language.select_option(locale)
+                assert parse_qs(urlsplit(filtered.value.url).query)["locale"] == [locale]
+                if locale == "vi-VN":
+                    expect(queue).to_contain_text("Không có bản dịch chờ bạn.")
+                else:
+                    expect(link).to_contain_text(original["deliverable_id"][:8])
+
+            # Same document and locale, but a new translation. The old link must not silently select its replacement.
+            revised = _body(snap, digest, title=EN_TITLE + " revised")
+            latest = accepted(api.post(path, headers=translator["headers"], json=revised))
+            assert latest["state"] == "ready" and latest["id"] != original["id"]
+            link.press("Enter")
+            notice = page.locator("#translation-notice")
+            review = page.locator("#translation-review")
+            button = page.locator("#translation-handover")
+            expect(notice).to_contain_text("Bản dịch đã thay đổi")
+            expect(review).not_to_contain_text(latest["target"]["title"])
+            expect(button).not_to_be_enabled()
+            page.go_back()
+            fetch(client_id, latest)
+            link.press("Enter")
+            expect(page.locator("#translation-document")).to_have_value(latest["deliverable_id"])
+            expect(page.locator("#translation-locale")).to_have_value("en-US")
+            expect(review).to_contain_text(latest["target"]["title"])
+            expect(button).to_be_enabled()
+            response = hand_over(page, button, path, latest)
+            assert response.ok and response.json()["id"] == latest["id"]
+            expect(notice).to_contain_text("Đã bàn giao")
+            page.go_back()
+            fetch(client_id)
+            stored = accepted(api.get(path, headers=owner["headers"]))
+            assert [(r["id"], r["state"]) for r in stored] == [(original["id"], "superseded"), (latest["id"], "handed_over")]
+            assert not errors
+        finally:
+            browser.close()

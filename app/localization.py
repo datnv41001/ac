@@ -13,8 +13,8 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import Field, model_validator
-from sqlalchemy import select
-from sqlalchemy.orm import Session
+from sqlalchemy import func, select
+from sqlalchemy.orm import Session, aliased
 
 from .c3_projection import unpack
 from .campaign_planner import KINDS, campaign_store, selection
@@ -23,10 +23,11 @@ from .delivery import lock_document
 from .knowledge_contracts import Input, Key, Note, Ref
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import canonical, conflict, digest, missing
-from .models import Deliverable, User, new_id
-from .product_guide_studio import check_document
+from .models import Brand, Campaign, Client, Deliverable, User, new_id
+from .workforce_models import WorkforceRun
+from .product_guide_studio import check_document, subject_runs
 from .revision_qa import content_digest
-from .c3_boundaries import run_for
+from .c3_boundaries import bound_run, run_for
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/deliverables/{did}/localizations", tags=["Localization"])
@@ -352,12 +353,12 @@ def _rows(store, did):
         KnowledgeCommand.operation.in_((MADE, SENT)), KnowledgeCommand.result["deliverable_id"].as_string() == did)).all()
     sent = {r.result["id"] for r in kept if r.operation == SENT}
     # Time first: an editor counts only the revisions they may see, so two rows can hold the same number.
-    rows = [r.result for r in sorted((r for r in kept if r.operation == MADE), key=lambda r: (r.effective_at, r.result["revision"]))]
+    rows = [r.result for r in sorted((r for r in kept if r.operation == MADE), key=lambda r: (r.effective_at, r.result["revision"], r.id))]
     newest = {row["target"]["locale"]: row["id"] for row in rows}
     return [{**row, "state": "handed_over" if row["id"] in sent else row["state"] if row["id"] in newest.values() else "superseded"} for row in rows]
 
 
-def _source(store, doc, manifest_id, expected, *, lock_target=True):
+def _source(store, doc, manifest_id, expected, *, lock_target=True, batch=None):
     """The approved revision of the text and the approved brief it is checked against, both as they stand now."""
     preview = doc.content.get("client_preview") or ""
     if not preview.strip():
@@ -367,9 +368,13 @@ def _source(store, doc, manifest_id, expected, *, lock_target=True):
         conflict("Only an approved text can be translated")
     if current != expected:
         raise HTTPException(412, "The approved text changed. Reload it and translate the current revision.")
-    run = run_for(store.db, doc)
+    run = run_for(store.db, doc) if batch is None else batch.runs.get(doc.id)
     if run and run.knowledge["c3_manifest"]["id"] != manifest_id:
         conflict("Use the manifest this text was written from")
+    if batch is not None:
+        assert not lock_target and store.approver
+        snap, _, projection = batch.brief(store, doc.campaign_id, manifest_id)
+        return snap, projection
     if store.approver:
         snap, _, projection = selection(store, doc.campaign_id, manifest_id, stage="qa", lock_target=lock_target)
         return snap, projection
@@ -409,7 +414,7 @@ def submit_translation(tenant_id: str, did: str, body: Translation, user: User =
     return store.command(MADE, body, make, target=did)
 
 
-def _check_handover(store, doc, row, *, body: Handover | None):
+def _check_handover(store, doc, row, *, body: Handover | None, batch=None):
     """Only POST supplies a confirmation and locks the source. Both paths recheck the current brief."""
     if body is not None and row["digest"] != body.expected_digest:
         conflict("The translation differs from the one you read. Reload it.")
@@ -422,12 +427,109 @@ def _check_handover(store, doc, row, *, body: Handover | None):
         raise HTTPException(403, "Another approver must hand over your translation")
     if body is not None and sorted(body.confirm_unstated) != sorted(row["unstated"]):
         conflict("Confirm exactly the approved terms the text does not state: " + "; ".join(row["unstated"]))
-    snap, _ = _source(store, doc, row["source"]["manifest_id"], row["source"]["digest"], lock_target=body is not None)
+    snap, _ = _source(store, doc, row["source"]["manifest_id"], row["source"]["digest"], lock_target=body is not None, batch=batch)
     if snap.digest != row["source"]["manifest_digest"]:
         conflict("The approved brief changed. Translate against the current one.")
     if doc.qa_revision != row["source"]["qa_revision"]:  # the same words approved again are another revision, as on the claim sheet
         raise HTTPException(412, "The approved text has a new revision. Translate the current one.")
     return snap
+
+
+_EXCLUDED = (403, 404, 409, 412, 422)
+QUEUE_PAGE = 10
+
+
+class _QueueRead:
+    """Request-local only. A shared brief check never substitutes for a document's own QA checks."""
+
+    def __init__(self, db, tenant_id, ids):
+        self.briefs = {}
+        self.excluded = set(subject_runs(db, tenant_id, ids))
+        self.runs = {}
+        for run in db.scalars(select(WorkforceRun).where(WorkforceRun.tenant_id == tenant_id, WorkforceRun.deliverable_id.in_(ids))):
+            if run.deliverable_id in self.runs:
+                self.excluded.add(run.deliverable_id)
+            self.runs[run.deliverable_id] = bound_run(run)
+
+    def brief(self, store, campaign, manifest):
+        key = campaign, manifest
+        if key not in self.briefs:
+            try:
+                self.briefs[key] = selection(store, campaign, manifest, stage="qa", lock_target=False)
+            except HTTPException as exc:
+                if exc.status_code not in _EXCLUDED:
+                    raise
+                self.briefs[key] = None
+        if self.briefs[key] is None:
+            missing()
+        return self.briefs[key]
+
+
+def _pending_page(db, tenant, actor, client, locale, offset):
+    # Rank before filtering: a newer blocked, self-authored or sent translation replaces its predecessor.
+    record = KnowledgeCommand
+    doc = Deliverable
+    result = record.result
+    did = result["deliverable_id"].as_string()
+    language = result["target"]["locale"].as_string()
+    rank = func.row_number().over(partition_by=(did, language),
+                                  order_by=(record.effective_at.desc(), result["revision"].as_integer().desc(), record.id.desc()))
+    latest = (select(record.id.label("command"), did.label("document"), language.label("locale"),
+                     result["id"].as_string().label("translation"), rank.label("position"))
+              .join_from(record, doc, (doc.id == did) & (doc.tenant_id == record.tenant_id))
+              .join(Campaign, (Campaign.id == doc.campaign_id) & (Campaign.tenant_id == tenant))
+              .join(Brand, (Brand.id == Campaign.brand_id) & (Brand.tenant_id == tenant))
+              .where(record.tenant_id == tenant, record.operation == MADE, record.brand_id == Brand.id,
+                     record.client_id == Brand.client_id, doc.status.in_(("approved", "shared"))))
+    if client is not None:
+        latest = latest.where(record.client_id == client)
+    if locale is not None:
+        latest = latest.where(language == locale)
+    latest = latest.subquery()
+    sent = aliased(record)
+    handed = select(sent.id).where(sent.tenant_id == tenant, sent.operation == SENT, sent.client_id == record.client_id,
+                                   sent.brand_id == record.brand_id, sent.result["deliverable_id"].as_string() == latest.c.document,
+                                   sent.result["id"].as_string() == latest.c.translation).exists()
+    return db.execute(select(doc, record.result, record.client_id).select_from(latest)
+                      .join(record, record.id == latest.c.command).join(doc, doc.id == latest.c.document)
+                      .where(latest.c.position == 1, ~handed, result["state"].as_string() == "ready",
+                             result["translator"].as_string() != actor, doc.qa_revision == result["source"]["qa_revision"].as_integer())
+                      .order_by(record.client_id, latest.c.document, latest.c.locale)
+                      .offset(offset).limit(QUEUE_PAGE + 1)).all()
+
+
+def translation_queue(db, user, tenant_id, client_id, locale, offset):
+    require_tenant(db, user, tenant_id, "admin")
+    if client_id is not None and not db.scalar(select(Client.id).filter_by(tenant_id=tenant_id, id=client_id)):
+        missing()
+    page = _pending_page(db, tenant_id, user.id, client_id, locale, offset)
+    answer = {"total": 0, "items": [], "page_size": QUEUE_PAGE}
+    if not page:
+        return answer
+    if len(page) > QUEUE_PAGE:
+        answer["next_offset"] = offset + QUEUE_PAGE
+        page = page[:QUEUE_PAGE]
+    batch = _QueueRead(db, tenant_id, {doc.id for doc, _, _ in page})
+    stores = {}
+    for doc, row, client in page:
+        if doc.id in batch.excluded:
+            continue
+        cid = doc.campaign_id
+        if cid not in stores:
+            stores[cid] = campaign_store(db, user, tenant_id, cid, write=False)
+        store = stores[cid]
+        if not store.approver or store.scope["client_id"] != client:
+            missing()
+        try:
+            _check_handover(store, doc, row, body=None, batch=batch)
+        except HTTPException as exc:
+            if exc.status_code not in _EXCLUDED:
+                raise
+            continue
+        answer["items"].append({"deliverable_id": doc.id, "campaign_id": cid, "client_id": client, "title": doc.title,
+                                "locale": row["target"]["locale"], "revision": row["revision"], "translation_id": row["id"]})
+    answer["total"] = len(answer["items"])
+    return answer
 
 
 @router.get("/handover-candidates")
@@ -444,7 +546,7 @@ def handover_candidates(tenant_id: str, did: str, user: User = Depends(current_u
         try:
             _check_handover(store, doc, row, body=None)
         except HTTPException as exc:
-            if exc.status_code not in (403, 404, 409, 412, 422):
+            if exc.status_code not in _EXCLUDED:
                 raise
             continue
         candidates.append({**row, "source_title": doc.title, "source_preview": doc.content["client_preview"]})

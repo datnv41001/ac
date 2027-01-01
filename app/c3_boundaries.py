@@ -33,6 +33,11 @@ def record(store, snap, operation, key, result):
 
 def run_for(db, doc):
     run = db.scalar(select(WorkforceRun).filter_by(tenant_id=doc.tenant_id, deliverable_id=doc.id))
+    return bound_run(run)
+
+
+def bound_run(run):
+    """Apply the same producer check to individual and batched lookups."""
     from .storyboard_runtime import is_run
     from . import product_guide_runtime
     if c3_content_evidence.marketing_run(run) or is_run(run) or product_guide_runtime.is_run(run):
