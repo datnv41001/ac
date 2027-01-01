@@ -1,7 +1,8 @@
 """Walk one shared document from the customer's record back to the approved plan and check every link by id and digest.
 
 Read-only. Inputs are the evidence folder of one journey run and a PostgreSQL database (``AMC_MIGRATION_DSN``).
-Every link ends as ``verified``, ``missing`` or ``mismatch``. The receipt holds ids, digests and counts only.
+Every link ends as ``verified``, ``missing`` or ``mismatch``. Full receipts may include private plan data and local paths.
+Use --summary-only to keep only check names, statuses and counts.
 Exit status 1 when any link mismatches; a missing link is reported, not hidden.
 
 Usage, from the repository root with the lab environment loaded:
@@ -33,6 +34,49 @@ def _link(links, name, left, right, note=""):
     status = _same(left, right)
     links.append({"id": name, "status": status, "left": left, "right": right, "note": note})
     return status
+
+
+def handoff_link(answer, run, document, review, entry):
+    """Compare the public result with its stored references, never copying customer input into the link."""
+    expected = {
+        "state": AFTER_SHARE.get(entry if entry is not None else "pending"),
+        "document.id": document.get("id"),
+        "run.id": run.get("id"),
+        "sent.review_id": review.get("id"),
+        "sent.digest": review.get("digest"),
+        "sent.version": review.get("version"),
+        "sent.revision": document.get("qa_approved_revision"),
+    }
+
+    def check(path, target):
+        value = answer
+        for key in path.split("."):
+            if value is None:
+                break
+            if not isinstance(value, dict):
+                return "mismatch"
+            value = value.get(key)
+        for item in (value, target):
+            if item is None:
+                continue
+            if path in ("sent.version", "sent.revision"):
+                if type(item) is not int or item < 1:
+                    return "mismatch"
+            elif not isinstance(item, str) or not item.strip():
+                return "mismatch"
+        if value is None or target is None:
+            return "missing"
+        return _same(value, target)
+
+    checks = {key: check(key, target) for key, target in expected.items()}
+    if expected["state"] is None:
+        checks["state"] = "mismatch"
+    if not answer and run.get("state") != "awaiting_qa":
+        checks["run.state"] = "mismatch"
+    # A missing field must not hide a contradiction in another field.
+    status = next(result for result in ("mismatch", "missing", "verified") if result in checks.values())
+    return {"id": "run_state_reflects_result", "status": status, "checks": checks, "left": None, "right": None,
+            "note": "GET .../workforce/runs/{rid}/handoff compared with stored release and QA revision"}
 
 
 def evaluate(facts):
@@ -105,15 +149,7 @@ def evaluate(facts):
     replaced = ev.get("fields_replaced_by_editor")
     links.append({"id": "delivered_text_traced_to_model", "status": "missing", "left": {"model_fields_replaced_by_editor": replaced},
                   "right": None, "note": "no delivered sentence can be traced to the model when the editor replaced the model's fields"})
-    if answer := ev.get("handoff"):
-        # The stored run state stays awaiting_qa by design. What the product answers for the run is compared with the stored decision.
-        sent = answer.get("sent") or {}
-        _link(links, "run_state_reflects_result", [answer.get("state"), (answer.get("document") or {}).get("id"), sent.get("review_id"), sent.get("digest")],
-              [AFTER_SHARE[db.get("entry") or "pending"], document["id"], review["id"], review["digest"]], "GET .../workforce/runs/{rid}/handoff")
-    else:
-        links.append({"id": "run_state_reflects_result", "status": _same(run["state"], "awaiting_qa"), "left": run["state"], "right": document["status"],
-                      "note": "the evidence holds no handoff answer for the run, whose stored state keeps awaiting_qa"})
-        links[-1]["status"] = "missing" if links[-1]["status"] == "verified" else "mismatch"
+    links.append(handoff_link(ev.get("handoff"), run, document, review, db.get("entry")))
     links.append({"id": "customer_can_open_plan", "status": "missing", "left": sorted(review.get("plan") or {}), "right": None,
                   "note": "the record names the plan revision; plans are approved by the agency and are not readable by the customer"})
     return links
@@ -129,7 +165,9 @@ def from_evidence(folder):
         produced = after["studio"]["groups"]
         replaced = sum(1 for group, fields in produced.items() for field, value in fields.items() if edited.get(group, {}).get(field) != value)
     handoff = folder / "handoff.json"
-    return {"handoff": json.loads(handoff.read_text(encoding="utf-8"))["response"] if handoff.exists() else None,
+    wrapper = json.loads(handoff.read_text(encoding="utf-8")) if handoff.exists() else None
+    answer = wrapper.get("response") if isinstance(wrapper, dict) else wrapper
+    return {"handoff": answer,
             "review": {key: shared.get(key) for key in ("id", "deliverable_id", "digest", "version", "plan")}, "run": dict(after["run"]),
             "plan": dict(after["plan"]), "attempts": after["attempts"], "model": after["model"], "fields_replaced_by_editor": replaced}
 
@@ -182,6 +220,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--evidence", type=Path, required=True)
     parser.add_argument("--out", type=Path, required=True, help="receipt file, outside the repository")
+    parser.add_argument("--summary-only", action="store_true", help="omit local paths, identifiers, digests, notes and compared values")
     args = parser.parse_args()
     dsn = os.environ.get("AMC_MIGRATION_DSN")
     if not dsn:
@@ -190,6 +229,9 @@ def main():
     links = evaluate({"evidence": evidence, "database": from_database(dsn, evidence)})
     counts = {status: sum(link["status"] == status for link in links) for status in ("verified", "missing", "mismatch")}
     receipt = {"level": "L3 (integration verified in the lab; not business acceptance)", "evidence_folder": str(args.evidence), "counts": counts, "links": links}
+    if args.summary_only:
+        receipt = {"counts": counts, "links": [
+            {key: link[key] for key in ("id", "status", "checks") if key in link} for link in links]}
     args.out.parent.mkdir(parents=True, exist_ok=True)
     args.out.write_text(json.dumps(receipt, ensure_ascii=False, indent=2, default=str) + "\n", encoding="utf-8")
     for link in links:

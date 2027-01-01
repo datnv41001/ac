@@ -19,7 +19,7 @@ def chain():
                                                  "manifest_id": "manifest", "manifest_digest": "m" * 64},
                          "registry": {"manifest_digest": "r" * 64}, "c3_manifest": {"id": "manifest", "digest": "m" * 64}}}
     approved = content_digest("Tấm gỗ", "Chiến lược Marketing")
-    review = {"id": "review", "deliverable_id": "doc", "digest": approved, "plan": {field: plan[field] for field in PLAN_FIELDS}}
+    review = {"id": "review", "version": 2, "deliverable_id": "doc", "digest": approved, "plan": {field: plan[field] for field in PLAN_FIELDS}}
     document = {"id": "doc", "status": "shared", "qa_revision": 3, "qa_approved_revision": 3, "qa_approved_digest": approved,
                 "title": "Tấm gỗ", "preview": "Chiến lược Marketing", "run_id": "run", "qa_evidence": {"content_digest": approved}}
     decision = {"run_id": "run", "document_id": "doc", "qa_revision": 3, "content_digest": approved,
@@ -82,3 +82,89 @@ def test_evidence_reader_counts_the_fields_the_editor_replaced(tmp_path):
     (tmp_path / "edited.json").write_text(json.dumps({"edited": {"groups": {"research": {"question": "editor text", "method": "kept"}}}}), encoding="utf-8")
     evidence = from_evidence(tmp_path)
     assert evidence["fields_replaced_by_editor"] == 1 and evidence["review"]["id"] == "review" and evidence["run"]["id"] == "run"
+
+
+@pytest.mark.parametrize("run,sent,expected", [
+    ({"id": "run"}, {"version": 2, "revision": 3}, "verified"),
+    ({}, {"version": 2, "revision": 3}, "missing"),
+    ({"id": None}, {"version": 2, "revision": 3}, "missing"),
+    ({"id": "run"}, {"revision": 3}, "missing"),
+    ({"id": "run"}, {"version": None, "revision": 3}, "missing"),
+    ({"id": "run"}, {"version": 2}, "missing"),
+    ({"id": "run"}, {"version": 2, "revision": None}, "missing"),
+    ({"id": "other"}, {"version": 2, "revision": 3}, "mismatch"),
+    ({"id": 7}, {"version": 2, "revision": 3}, "mismatch"),
+    ({"id": "run"}, {"version": 1, "revision": 3}, "mismatch"),
+    ({"id": "run"}, {"version": 2, "revision": 2}, "mismatch"),
+    ({"id": "run"}, {"version": "2", "revision": 3}, "mismatch"),
+    ({"id": "run"}, {"version": 2, "revision": "3"}, "mismatch"),
+    ({"id": "run"}, {"version": 2.0, "revision": 3}, "mismatch"),
+    ({"id": "run"}, {"version": 2, "revision": 3.0}, "mismatch"),
+    # A gap cannot hide a contradiction, whichever field is checked first.
+    ({}, {"version": 1, "revision": 3}, "mismatch"),
+    ({"id": "other"}, {"version": 2, "revision": None}, "mismatch"),
+])
+def test_handoff_evidence_identifies_run_sent_version_and_approved_revision(tmp_path, run, sent, expected):
+    facts = chain()
+    ev, db = facts["evidence"], facts["database"]
+    answer = {"state": "with_customer", "document": {"id": "doc"}, "run": run,
+              "sent": {"review_id": "review", "digest": db["review"]["digest"], **sent}}
+    save_inputs(tmp_path, ev, db, {"response": answer})
+    facts["evidence"] = from_evidence(tmp_path)
+    assert by_id(facts)["run_state_reflects_result"]["status"] == expected
+
+
+@pytest.mark.parametrize("sent_value", [True, 1.0, False, 0, -1, [], {"note": "private-customer"}])
+def test_handoff_rejects_invalid_numbers_even_if_equal_in_python(sent_value):
+    facts = chain()
+    facts["database"]["review"]["version"] = 1
+    facts["evidence"]["handoff"] = {"sent": {"version": sent_value}}
+    link = by_id(facts)["run_state_reflects_result"]
+    assert link["status"] == link["checks"]["sent.version"] == "mismatch"
+    assert "private-customer" not in json.dumps(link)
+
+
+@pytest.mark.parametrize("wrapper,status", [
+    ({}, "missing"), (None, "missing"), ({"response": {}}, "missing"), ({"response": None}, "missing"),
+    ({"response": {"document": []}}, "mismatch"), ({"response": {"run": "private-value"}}, "mismatch"),
+    ({"response": []}, "mismatch"), ({"response": {"sent": False}}, "mismatch"),
+])
+def test_incomplete_handoff_envelopes_never_verify(tmp_path, wrapper, status):
+    facts = chain()
+    ev, db = facts["evidence"], facts["database"]
+    save_inputs(tmp_path, ev, db, wrapper)
+    facts["evidence"] = from_evidence(tmp_path)
+    link = by_id(facts)["run_state_reflects_result"]
+    assert link["status"] == status and "private-value" not in json.dumps(link)
+
+
+def save_inputs(folder, ev, db, wrapper):
+    after = {"run": ev["run"], "plan": db["plan"], "attempts": ev["attempts"], "model": ev["model"]}
+    (folder / "shared.json").write_text(json.dumps({"response": ev["review"]}), encoding="utf-8")
+    (folder / "after-run.json").write_text(json.dumps(after), encoding="utf-8")
+    (folder / "handoff.json").write_text(json.dumps(wrapper), encoding="utf-8")
+
+
+@pytest.mark.parametrize("revision,status,exit_code", [(3, "verified", 0), (2, "mismatch", 1), (None, "missing", 0)])
+def test_summary_only_retains_field_status_but_no_customer_content(tmp_path, monkeypatch, revision, status, exit_code):
+    import sys
+    from scripts import provenance_chain
+
+    facts = chain()
+    ev, db = facts["evidence"], facts["database"]
+    answer = {"state": "with_customer", "run": {"id": "run"}, "document": {"id": "doc", "title": "private-title"},
+              "sent": {"review_id": "review", "digest": db["review"]["digest"], "version": 2, "revision": revision},
+              "decision": {"note": "private-note", "by": {"email": "private-email"}}}
+    save_inputs(tmp_path, ev, db, {"response": answer})
+    out = tmp_path / "receipt.json"
+    monkeypatch.setenv("AMC_MIGRATION_DSN", "unused")
+    monkeypatch.setattr(provenance_chain, "from_database", lambda dsn, evidence: db)
+    monkeypatch.setattr(sys, "argv", ["provenance_chain.py", "--evidence", str(tmp_path), "--out", str(out), "--summary-only"])
+    assert provenance_chain.main() == exit_code
+    raw = out.read_text(encoding="utf8")
+    receipt = json.loads(raw)
+    link = next(row for row in receipt["links"] if row["id"] == "run_state_reflects_result")
+    assert link["status"] == link["checks"]["sent.revision"] == status
+    assert receipt["counts"]["mismatch"] == exit_code
+    assert all(marker not in raw for marker in ("private-", "Mục tiêu", "Kết quả", "evidence_folder", db["review"]["digest"]))
+    assert all(set(row) <= {"id", "status", "checks"} for row in receipt["links"])

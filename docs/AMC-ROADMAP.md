@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS202 · Kiểm độ ổn định của phép đo AI
+## MS203 · Xác minh bàn giao sau kiểm duyệt
 
-**Mốc đã kiểm đến MS202.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS203.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -25,13 +25,15 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS202.** AD-51(a) đã ghi [thứ tự trường WF-03](WF03-FIELD-ORDER.md). Thử đọc qua PostgreSQL cho thấy Research và Strategy đổi thứ tự dù mã băm chuẩn giống nhau. Mô phỏng này chưa đánh giá chất lượng mô hình.
 
+**Kết quả MS203.** [Đối chiếu biên nhận](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203) kiểm mã lần chạy, phiên bản chia sẻ và lần sửa đã duyệt. Phép thử dùng dữ liệu giả lập. Vẫn cần xác minh lại toàn chuỗi với mô hình được duyệt.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
 | Nghiệp vụ · XD-03 | Chuẩn bị đối chứng WF-06 cùng nhiệm vụ, kiểm bản điền Excel và rà [hồ sơ 00–06](PILOT-WF06.md). | Có người, nguồn, phạm vi và hạn mức được duyệt trước khi bắt đầu ca thật. |
 | AI · M2 | Dùng kết quả AD-51(a) để quyết định có cố định thứ tự trường hay không. Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
-| Kỹ thuật · AD-39 | Đối chiếu kết quả bàn giao với đúng lần chạy, phiên bản gửi và lần duyệt QA. | Dùng hồ sơ mô phỏng để phân biệt khớp, sai và thiếu bằng chứng. Lần đo thật cần quyền riêng. |
+| Kỹ thuật · AD-27 | Tổng hợp quyết định bộ nhớ thương hiệu cho chủ doanh nghiệp. | Chỉ hiện việc người xem được phép xử lý. Kiểm quyền và bố cục máy tính, điện thoại. |
 
 **Quyền thực hiện.** Theo mục 0 và 10 của sổ, một điều phối ghi cục bộ, các nhóm khác rà soát song song. Xác minh riêng quyền ghi từ xa, bảo vệ nhánh và ngân sách CI.
 **Mở pilot.** H801 vẫn chờ lệnh công việc. Chủ dự án cần duyệt phạm vi, người tham gia, dữ liệu và chi phí. Người có thẩm quyền nghiệp vụ xác nhận phiên bản thực sự được dùng.

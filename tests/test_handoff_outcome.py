@@ -151,15 +151,27 @@ def test_every_other_end_of_a_shared_version_has_its_own_state(journey, monkeypa
     assert j.at_run()["state"] == "returned_by_qa"
     j.edit("Sổ tay A5 cho sinh viên.")
     accepted(j.api.post(j.doc + "/submit", headers=j.editor["headers"]))
+    from scripts.provenance_chain import handoff_link
+
     j.qa()
+    document = accepted(j.api.get(j.doc, headers=j.owner["headers"]))
     v1 = j.share()
+    assert (v1["version"], document["qa_approved_revision"]) == (1, 2)
+    assert handoff_link(j.at_run(), {"id": j.run}, document, v1, None)["status"] == "verified"
     accepted(j.decide(j.editor, v1, "cancelled"))
     cancelled = j.at_run()
+    assert handoff_link(cancelled, {"id": j.run}, document, v1, "cancelled")["status"] == "verified"
     assert (cancelled["state"], cancelled["decision"]) == ("share_cancelled", None)  # staff withdrew it; the customer decided nothing
     j.edit("Sổ tay A5 cho sinh viên, có tại quầy.")
     accepted(j.api.post(j.doc + "/submit", headers=j.editor["headers"]))
     j.qa()
+    latest = accepted(j.api.get(j.doc, headers=j.owner["headers"]))
     v2 = j.share()
+    assert (v2["version"], latest["qa_approved_revision"]) == (2, 3)
+    current = j.at_run()
+    assert handoff_link(current, {"id": j.run}, latest, v2, None)["status"] == "verified"
+    stale = handoff_link(current, {"id": j.run}, document, v1, None)
+    assert stale["status"] == stale["checks"]["sent.version"] == stale["checks"]["sent.revision"] == "mismatch"
     j.rights(j.alice)
     accepted(j.decide(j.alice, v2, "changes_requested", "Thêm địa chỉ quầy"))
     assert j.at_run()["returned"] == {"reason": "Thêm địa chỉ quầy", "last_editor_id": j.editor["id"]}
@@ -376,7 +388,8 @@ def test_the_chain_checker_compares_the_answer_with_the_stored_decision(kind, st
     facts = chain()
     facts["database"]["entry"] = kind
     assert link(facts) == "missing"  # no answer of the product in the evidence: still a gap
-    answer = {"state": state, "document": {"id": "doc"}, "sent": {"review_id": "review", "digest": facts["database"]["review"]["digest"]}}
+    answer = {"state": state, "document": {"id": "doc"}, "run": {"id": "run"},
+              "sent": {"review_id": "review", "version": 2, "revision": 3, "digest": facts["database"]["review"]["digest"]}}
     facts["evidence"]["handoff"] = answer
     assert link(facts) == "verified"
     for wrong in ({"state": "awaiting_qa"}, {"document": {"id": "other"}}, {"sent": {"review_id": "review", "digest": "0" * 64}}):

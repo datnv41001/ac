@@ -54,3 +54,29 @@ Kết quả: 13 đã kiểm, 3 thiếu, 0 lệch.
 ## Thách thức dành cho người phản biện
 
 (1) Toàn bộ bằng chứng do một mô hình, một phiên tạo và tự kiểm; chưa có reviewer độc lập. (2) Model là model trình diễn 0.5B và phần việc của nó đã bị thay hết trước khi bàn giao. (3) Công cụ kiểm chuỗi dùng quyền đọc của danh tính migration trong lab, không phải quyền của một reviewer thật. (4) Hai mắt xích thiếu đầu đo từ dữ liệu thật của lượt chạy; mắt xích "khách mở được kế hoạch" dựa trên đọc mã, chưa có phép thử. Với cả ba mắt xích này, công cụ hiện không thể ghi trạng thái đã kiểm. (5) Chữ ký từng nhóm được kiểm bằng sự có mặt trong quyết định QA, chưa kiểm lại digest tài sản của từng chữ ký ở đây. (6) Bộ PostgreSQL đầy đủ và các kiểm tra nâng cấp chưa chạy lại với lược đồ 27. (7) Chưa có phép thử âm ở cấp SQL cho chính sách chèn khối kế hoạch.
+
+## Đối chiếu bàn giao MS203
+
+Ghi chú ngày 01/01/2027. Giữ nguyên kết quả lịch sử phía trên. Phép thử này dùng tài liệu giả lập, chưa chạy lại với mô hình.
+
+Công cụ đọc `handoff.json` từ kết quả sau khi chia sẻ, rồi kiểm mắt xích `run_state_reflects_result` với hồ sơ đã lưu. Trường `checks` chỉ ra từng điểm cần kiểm. Khi có mâu thuẫn, trạng thái chung là `mismatch` kể cả khi thiếu trường khác. Nếu chỉ thiếu căn cứ, trạng thái là `missing`. Chỉ khi cả bảy trường khớp mới ghi `verified`.
+
+| Trường phản hồi | Nguồn đối chiếu |
+|---|---|
+| state | Trạng thái bàn giao theo sự kiện đã lưu, mặc định đang chờ nếu chưa có quyết định |
+| document.id, run.id | Mã tài liệu và mã lần chạy trong cơ sở dữ liệu |
+| sent.review_id, sent.digest | Mã bản chia sẻ và mã băm của bản khách nhận |
+| sent.version | Số phiên bản đã gửi |
+| sent.revision | Số lần sửa đã duyệt của tài liệu |
+
+Ví dụ, nếu QA từ chối lần đầu, phiên bản gửi số 1 có thể là lần sửa số 2. Sau khi rút lại và gửi bản mới, phiên bản gửi số 2 có thể là lần sửa số 3. Hai số là số nguyên dương và được kiểm riêng. Mã băm giống nhau không thay thế được việc kiểm hai số này. Đây là căn cứ cho lần sửa được duyệt, chưa xác định duy nhất người hoặc thao tác duyệt. Trạng thái lưu của lần chạy vẫn là `awaiting_qa`. Thời điểm hết hạn chưa được truy vấn độc lập khi không có sự kiện.
+
+### Xuất biên nhận
+
+Trong môi trường lab đã được phép, thêm `--summary-only` vào lệnh kiểm chuỗi để chỉ xuất số lượng, tên mắt xích, trạng thái và kết quả kiểm từng trường. Mẫu dưới đây cần cấu hình cơ sở dữ liệu lab như hướng dẫn phía trên.
+
+```sh
+python scripts/provenance_chain.py --evidence "$EVIDENCE" --out "$RECEIPT" --summary-only
+```
+
+Biên nhận đầy đủ và hồ sơ đầu vào có thể chứa thông tin riêng. Giữ ngoài Git. Mã thoát 1 báo có mâu thuẫn. Mã 0 vẫn có thể còn trường thiếu. Luôn xem số `missing` và từng mắt xích trước khi kết luận. Phép kiểm này không thay đổi quyền hoặc gửi tài liệu. Có thể lùi công cụ về MS202, giữ nguyên bằng chứng và kiểm thủ công ba trường vừa bổ sung.

@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS203 · Xác minh bàn giao WF-03 · 01/01/2027
+
+Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. AD-39 đã kiểm chuỗi bằng tệp mô phỏng và API lab. [Hướng dẫn](docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203) phân biệt phiên bản gửi với lần sửa đã duyệt. Còn chờ lần chạy mô hình được phép. Bước tiếp theo là AD-27, hiển thị việc chờ duyệt bộ nhớ thương hiệu trên tổng quan chủ doanh nghiệp.
+
 ## MS202 · Thứ tự trường WF-03 · 01/01/2027
 
 Kiểm SHA và CI theo mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). AD-51(a) đã có [phép đo](docs/WF03-FIELD-ORDER.md) và kiểm mô phỏng. Phần (b) chờ chủ dự án. Mục tiêu kế là AD-39 đối chiếu mã lần chạy, phiên bản chia sẻ và lần duyệt QA trong biên nhận bàn giao. Giữ nguyên trạng thái lưu trong hệ thống. H801 còn chờ lệnh.

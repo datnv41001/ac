@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS203 · 01/01/2027.** [Chuỗi bàn giao WF-03](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203) có phép kiểm bảy trường và chế độ xuất trạng thái tối giản. AD-39 còn chờ chạy lại có mô hình.
+
 **MS202 · 01/01/2027.** [Đo thứ tự trường WF-03](WF03-FIELD-ORDER.md) trong hành trình và khi phát lại. Đã kiểm trên dữ liệu mô phỏng với PostgreSQL 16. AD-51(b) chờ quyết định. Giữ nguyên tiêu chí AD-46 và kết quả lịch sử.
 
 **MS201 · 01/01/2027.** [V2-M06](V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) kiểm từng nhóm của hai tháng, phần ngoài ba đơn và thu hồi quyền giữa hai lần đọc. Dữ liệu mô phỏng trong lab. Còn R71-01 và nghiệm thu nghiệp vụ.
