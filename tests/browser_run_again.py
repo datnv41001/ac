@@ -101,6 +101,9 @@ def test_a_refused_document_is_sent_again_from_the_desk(api, workforce, width): 
     with screen(j.owner, tenant, "deliverables") as page:
         page.set_viewport_size({"width": width, "height": 900})
         row = page.locator("#handoff-desk .handoff-row")
+        # The desk can mount before the workspace removes its loading cover.
+        expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+        expect(row).to_be_visible()
         press(page, row.get_by_text("Gửi lại đúng bản này", exact=True))
         deadline, message = row.get_by_label("Hạn trả lời mới"), row.get_by_label("Lời nhắn cho khách")
         send = row.get_by_role("button", name="Gửi lại cho khách")
@@ -129,6 +132,15 @@ def test_a_refused_document_is_sent_again_from_the_desk(api, workforce, width): 
         expect(row).to_be_focused()
         expect(row.get_by_text("Gửi lại đúng bản này", exact=True)).to_have_count(0)
         expect(page.locator("#review-panel").get_by_role("button", name=first["title"], include_hidden=True)).to_have_count(2)  # the list of sendings was read again
+        # The previous rejection belongs to v1 even after the agency sends v2.
+        press(page, row.get_by_role("button", name="Xem bản khách đã phản hồi"))
+        article = page.locator("#review-panel article")
+        expect(article).to_contain_text("Chưa thấy giá")
+        assert "review=" + first["id"] in page.url
+        page.go_back()
+        press(page, row.get_by_role("button", name="Xem bản đã gửi"))
+        expect(article).to_contain_text("Phiên bản 2")
+        assert "review=" + first["id"] not in page.url
     with screen(j.alice, tenant, "reviews") as page:
         page.set_viewport_size({"width": width, "height": 900})
         page.locator("#review-panel").get_by_role("button", name="v2").press("Enter")

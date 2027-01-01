@@ -6,7 +6,7 @@ function createChangePoints(panel, desk, api, notify) {
   const outcomes = {done:'Đã sửa', not_done:'Không sửa'};
   const typed = new Map(); // review id -> what the reader has not sent yet; a refresh draws the form again
   const keys = new Map(); // the same content after a lost answer is sent with the same key
-  let latest = null, reader = null, request = 0, points = new Map(), forms = new Map();
+  let scope = null, reader = null, request = 0, points = new Map(), forms = new Map();
 
   function add(parent, tag, text, className) {
     const node = document.createElement(tag);
@@ -171,12 +171,13 @@ function createChangePoints(panel, desk, api, notify) {
       } finally { send.disabled = false; }
     };
   }
-  new MutationObserver(() => {
-    const pre = panel.querySelector('article > pre.review-preview');
-    if (!pre || pre.dataset.points || !latest || pre.textContent !== latest.item.preview) return;
-    pre.dataset.points = 'shown';
-    mount(pre, latest);
-  }).observe(panel, {childList:true, subtree:true});
+  // Keep the response with the exact review object, even for identical previews
+  // and overlapping requests. A discarded response never mounts its controls.
+  const reports = new WeakMap();
+  function attach(pre, item) {
+    const received = reports.get(item);
+    if (received) mount(pre, {item, ...received});
+  }
 
   /* ---- the editor ---- */
   function openDraft(id) {
@@ -235,6 +236,7 @@ function createChangePoints(panel, desk, api, notify) {
     for (const item of list.items) {
       const box = add(body, 'article'), head = add(box, 'h4', item.title + ' '), reading = ['submitted', 'approved'].includes(item.status);
       add(head, 'span', item.open ? 'Còn ' + item.open + '/' + item.points.length + ' điểm chưa trả lời' : 'Đã trả lời đủ', 'state-chip').dataset.tone = item.open ? 'attention' : 'done';
+      add(box, 'small', scope.document(item));
       if (item.with_customer) add(box, 'p', 'Phiên bản này vẫn đang chờ duyệt, người đọc có thể thêm điểm.');
       if (item.approved) add(box, 'p', 'Phiên bản này đã được duyệt nhưng còn điểm cần xem. Trả lời để ghi lại cách xử lý, hoặc sửa bản nháp rồi gửi lại.');
       if (reading) add(box, 'p', 'Bản này đang ở bước QA. Muốn đổi câu trả lời, hãy sửa bản nháp trước.');
@@ -260,7 +262,8 @@ function createChangePoints(panel, desk, api, notify) {
     if (saved) (forms.get(saved)?.querySelector('button') || (desk.hidden ? panel.querySelector('h2') : title))?.focus();
     else if (focused?.isConnected && desk.contains(focused)) focused.focus();
   }
-  async function show(tenant, role, saved) {
+  async function show(tenant, role, saved, current = scope) {
+    scope = current;
     if (role === 'client_viewer') { desk.hidden = true; return; }
     const ticket = ++request;
     let list;
@@ -279,7 +282,7 @@ function createChangePoints(panel, desk, api, notify) {
   function reset() {
     request++;
     typed.clear(); keys.clear(); points.clear(); forms.clear();
-    latest = reader = null;
+    scope = reader = null;
     desk.replaceChildren();
     desk.hidden = true;
   }
@@ -287,7 +290,7 @@ function createChangePoints(panel, desk, api, notify) {
   async function watched(path, method = 'GET', ...rest) {
     if (method === 'GET' && /\/reviews\/[^/?]+$/.test(path)) {
       const [item, report] = await Promise.all([api(path, method, ...rest), api(path + '/points').catch(() => null)]);
-      latest = {item, path, report};
+      reports.set(item, {path, report});
       return item;
     }
     try { return await api(path, method, ...rest); }
@@ -299,5 +302,5 @@ function createChangePoints(panel, desk, api, notify) {
       throw error;
     }
   }
-  return {api:watched, show, reset};
+  return {api:watched, attach, show, reset};
 }

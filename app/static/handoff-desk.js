@@ -1,6 +1,6 @@
 /* What the customer answered to each shared document: once on the handoff screen, once next to the runs. Values are written as text only. */
-function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload) {
-  let request = 0;
+function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, openReview) {
+  let request = 0, scope;
   const typed = new Map(); // what a person wrote in a form, by the version it answers: a redraw puts it back
   const answered = ['customer_deadline_passed', 'returned_by_customer', 'share_cancelled'];
   const refusals = [
@@ -18,7 +18,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload) {
   const decisions = {approved:'Khách đã duyệt', changes_requested:'Khách yêu cầu sửa', rejected:'Khách từ chối'};
   const next = {
     with_customer:'Việc tiếp theo: chờ khách trả lời.', customer_deadline_passed:'Việc tiếp theo: liên hệ khách, rồi quản trị viên gửi lại đúng bản này. Nếu cần sửa nội dung thì sửa và gửi QA.',
-    returned_by_customer:'Việc tiếp theo: biên tập viên sửa theo lý do trên, gửi QA rồi chia sẻ phiên bản mới. Nếu khách đồng ý đọc lại bản cũ, quản trị viên gửi lại đúng bản này.',
+
     share_cancelled:'Việc tiếp theo: quản trị viên gửi lại đúng bản này, hoặc sửa nội dung và gửi QA.', editing:'Việc tiếp theo: hoàn tất bản sửa rồi gửi QA.',
     returned_by_qa:'Việc tiếp theo: sửa theo ghi chú của QA.', awaiting_qa:'Việc tiếp theo: chờ người QA độc lập.',
     qa_approved:'Việc tiếp theo: quản trị viên chia sẻ phiên bản mới.'
@@ -41,6 +41,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload) {
   function origin(parent, row, tenant) {
     const box = add(parent, 'details');
     add(box, 'summary', 'Nguồn gốc của bản đã gửi');
+    if (row.sent && row.decision?.current) add(box, 'p', 'Đã gửi ' + version(row.sent) + ' lúc ' + when(row.sent.at));
     const body = add(box, 'div');
     async function load() {
       body.replaceChildren();
@@ -55,6 +56,10 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload) {
       }
       body.replaceChildren();
       const plan = trace.plan, dispatch = trace.dispatch, sent = trace.recipient_version;
+      if (sent?.review_id !== row.sent?.review_id) {
+        add(body, 'p', 'Bản gửi đã thay đổi. Hãy làm mới để xem nguồn gốc.');
+        return;
+      }
       add(body, 'p', !plan ? 'Kế hoạch: tài liệu này không được làm từ một kế hoạch chiến dịch.'
         : plan.approval ? 'Kế hoạch đã duyệt: bản ' + plan.revision + ', duyệt lúc ' + when(plan.approval.at) + '. Mục tiêu: ' + plan.objective
         : 'Kế hoạch: bản ' + plan.revision + '. Vai trò của bạn không đọc được quyết định duyệt.');
@@ -123,28 +128,36 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload) {
       const chip = add(head, 'span', states[row.state]);
       chip.className = 'state-chip';
       chip.dataset.tone = tones[row.state] || 'attention';
+      add(item, 'small', scope.document(row.document));
       if (byRun) add(item, 'p', 'Lượt chạy ' + row.run.id.slice(0, 8));
-      if (row.sent) add(item, 'p', 'Đã gửi ' + version(row.sent) + ' lúc ' + when(row.sent.at) + ', hạn trả lời ' + when(row.sent.expires_at));
+      if (row.sent && !row.decision?.current) add(item, 'p', 'Đã gửi ' + version(row.sent) + ' lúc ' + when(row.sent.at) + ', hạn trả lời ' + when(row.sent.expires_at));
       const answer = row.decision;
       if (answer) {
         add(item, 'p', (answer.current ? '' : 'Lần trước: ') + decisions[answer.kind] + ' ' + version(answer) + ' lúc ' + when(answer.at)
           + '. Người quyết định: ' + (answer.by.email || 'người đại diện ' + answer.by.id.slice(0, 8)) + ', ' + answer.by.client);
         if (answer.note) add(item, 'p', (answer.kind === 'approved' ? 'Ý kiến: ' : 'Lý do: ') + answer.note).className = 'handoff-reason';
       }
+      if (row.returned && role==='viewer') add(item, 'p', 'Biên tập viên sửa theo phản hồi rồi gửi QA.');
       if (next[row.state]) add(item, 'p', next[row.state]);
       if (byRun) continue;
-      if (row.returned && role !== 'viewer') button(item, 'Mở bản cần sửa', () => openDraft(row));
+      const actions = add(item, 'div');
+      actions.className = 'handoff-actions';
+      if (row.sent) button(actions, 'Xem bản đã gửi', () => openReview(row.sent.review_id)).className = 'secondary';
+      if (answer && answer.review_id !== row.sent?.review_id)
+        button(actions, 'Xem bản khách đã phản hồi', () => openReview(answer.review_id)).className = 'secondary';
+      if (row.returned && role !== 'viewer') button(actions, 'Mở bản cần sửa', () => openDraft(row));
       if (answered.includes(row.state) && row.sent.revision && ['owner', 'admin'].includes(role)) sendAgain(item, row, tenant, role);
       origin(item, row, tenant);
     }
     if (more) add(host, 'p', 'Danh sách chỉ hiện 100 tài liệu: bản khách trả lại đứng đầu, sau đó là bản gửi gần nhất.');
   }
   function reset() {
-    request++; typed.clear();
+    request++; typed.clear(); scope = null;
     for (const host of [documentsHost, runsHost]) { host.replaceChildren(); host.hidden = true; }
   }
-  async function show(tenant, role) {
+  async function show(tenant, role, current = scope) {
     if (role === 'client_viewer') { reset(); return; }
+    scope = current;
     const ticket = ++request;
     try {
       const list = await api('/api/tenants/' + tenant + '/handoffs');

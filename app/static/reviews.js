@@ -1,5 +1,5 @@
 /* This panel receives an authenticated API function from app.js. Keep bearer tokens in memory. */
-function createReviewPanel(root, api, notify) {
+function createReviewPanel(root, api, notify, attachPoints) {
   let context = null;
   let generation = 0;
   let reload = null;
@@ -178,9 +178,27 @@ function createReviewPanel(root, api, notify) {
     el('p','Phiên bản '+report.decided.version+': '+report.decided.digest,marks);
     el('p','Phiên bản '+report.version+': '+report.digest,marks);
   }
+  // Only replace the selected receipt in this workspace's history entry.
+  function remember(ctx,id) {
+    const address=new URL(location.href);
+    if(document.body.dataset.screen!=='reviews' || address.searchParams.get('workspace')!==ctx.tenant)return;
+    if(id)address.searchParams.set('review',id);
+    else address.searchParams.delete('review');
+    if(address.href!==location.href)history.replaceState(history.state,'',address);
+  }
+  function clearReceipt(ctx){
+    generation++;
+    ctx.body?.replaceChildren();
+    if(ctx.body)delete ctx.body.dataset.review;
+    remember(ctx,null);
+  }
   async function detail(ctx, id, parent) {
     const current = ++generation;
     parent.replaceChildren();
+    delete parent.dataset.review;
+    if(ctx.editor)ctx.editor.open=false;
+    ctx.draftId=null;
+    remember(ctx,id);
     let item;
     try { item = await api(url(ctx,'reviews/'+encodeURIComponent(id))); }
     catch (error) {
@@ -190,7 +208,10 @@ function createReviewPanel(root, api, notify) {
       return;
     }
     if (context !== ctx || generation !== current) return;
+    if (item.id !== id) return;
+    parent.dataset.review=id;
     el('h4',item.title+' · Phiên bản '+item.version,parent);
+    el('small',ctx.scope.document(item),parent);
     el('p',labels[item.status]+' · Hạn '+new Date(item.expires_at).toLocaleString('vi-VN'),parent);
     // A document produced from an approved campaign plan names that revision, so the customer reads its
     // objective and horizon and can refer back to it without staff access.
@@ -201,7 +222,9 @@ function createReviewPanel(root, api, notify) {
       el('p','Mục tiêu: '+item.plan.objective,plan);
       el('p','Kết quả cần đạt: '+item.plan.target_outcome,plan);
     }
-    el('pre',item.preview,parent).className='review-preview';
+    const preview=el('pre',item.preview,parent);
+    preview.className='review-preview';
+    attachPoints(preview,item);
     if (item.version > 1 && (item.can_decide || item.can_cancel)) {
       // The decision comes after the changes: late changes would push its buttons away under the pointer.
       await changesSince(ctx,item,el('section',null,parent));
@@ -241,16 +264,17 @@ function createReviewPanel(root, api, notify) {
         const bodyKey=JSON.stringify([kind,note.value]);
         if (!keys.has(bodyKey)) keys.set(bodyKey,crypto.randomUUID());
         await write(ctx,'reviews/'+item.id+'/events','POST',{kind,note:note.value,digest:item.digest,request_key:keys.get(bodyKey)});
-        if (context === ctx) await reload(item.id);
+        if (context === ctx && generation===current) await reload(item.id);
       });
     }
   }
   function staff(ctx,panel,docs,campaigns) {
     const box=el('details',null,panel); el('summary','Soạn và bàn giao cho khách',box);
+    ctx.editor=box;
     const pick=field(box,'Bản làm việc','select');
     pick.setAttribute('aria-label','Bản làm việc');
     pick.add(new Option('Tạo bản mới',''));
-    docs.forEach(d=>pick.add(new Option(d.title+' · '+(d.status==='approved'?'QA đã duyệt':labels[d.status]||d.status),d.id)));
+    docs.forEach(d=>pick.add(new Option(d.title+' · '+(d.status==='approved'?'QA đã duyệt':labels[d.status]||d.status)+' · '+ctx.scope.document(d),d.id)));
     if(ctx.draftId && docs.some(d=>d.id===ctx.draftId)){pick.value=ctx.draftId;box.open=true;}
     const form=el('div',null,box);
     function draw() {
@@ -261,12 +285,14 @@ function createReviewPanel(root, api, notify) {
         return;
       }
       const campaign=field(form,'Chiến dịch','select');
-      campaigns.forEach(c=>campaign.add(new Option(c.name,c.id)));
+      campaigns.forEach(c=>campaign.add(new Option(ctx.scope.campaign(c.id),c.id)));
       if(doc){campaign.value=doc.campaign_id;campaign.disabled=true;}
       const title=field(form,'Tiêu đề gửi khách','input',doc?.title||'');
       const preview=field(form,'Nội dung khách sẽ xem','textarea',doc?.content?.client_preview||'');
       const update=async(path,method,body)=>{
+        const before=generation;
         const saved=await write(ctx,path,method,body);
+        if(context!==ctx || before!==generation)return;
         ctx.draftId=doc?.id || saved?.id;
         if(context===ctx) await reload();
       };
@@ -345,6 +371,10 @@ function createReviewPanel(root, api, notify) {
       studioHost?.addEventListener('studiochange',updateDisplay);
       if(!['owner','admin'].includes(ctx.role))return;
       if(report && (doc.status==='submitted' || (doc.status==='approved' && !doc.qa_approved_revision))){
+        if(ctx.actor && [doc.created_by,doc.last_editor_id].includes(ctx.actor)){
+          el('p','Cần người khác duyệt vì bạn đã tạo hoặc sửa bản này.',form);
+          return;
+        }
         const note=field(form,'Ghi chú QA nội bộ','textarea');
         for(const [kind,label] of [['approved','QA duyệt'],['rejected','Trả lại để sửa']])
           button(form,label,async()=>{
@@ -368,7 +398,7 @@ function createReviewPanel(root, api, notify) {
         });
       }
     }
-    pick.onchange=()=>{ctx.draftId=pick.value;draw();};draw();
+    pick.onchange=()=>{clearReceipt(ctx);ctx.draftId=pick.value;draw();};draw();
     return id=>{pick.value=id;pick.onchange();box.open=true;pick.focus();};
   }
   async function load(ctx,docs,campaigns,selected=null) {
@@ -392,15 +422,16 @@ function createReviewPanel(root, api, notify) {
       if (!waiting.length) el('p','Chưa có tài liệu chờ QA hoặc cần sửa.',queue);
       for (const doc of waiting) {
         const jump=button(queue,doc.title,()=>openDraft(doc.id)); jump.className='workspace-row-link';
-        labelCampaignRow(jump,doc.title,doc.campaign_id,campaigns);
+        labelCampaignRow(jump,doc.title,doc.campaign_id,campaigns,ctx.scope.document(doc));
         const badge=el('span',deliverableStage(doc),jump);
         badge.className='state-chip'; badge.dataset.tone='attention';
       }
     }
     const list=el('div',null,content); list.className='review-buttons';
     const body=el('article',null,content); body.setAttribute('aria-live','polite');
+    ctx.body=body;
     const addRows = items => {
-      for (const row of items) button(list,row.title+' · v'+row.version+' · '+labels[row.status],()=>detail(ctx,row.id,body));
+      for (const row of items) button(list,row.title+' · v'+row.version+' · '+labels[row.status]+' · '+ctx.scope.document(row),()=>detail(ctx,row.id,body));
     };
     if (!rows.items.length) el('p','Chưa có phiên bản nào được chia sẻ.',list);
     addRows(rows.items);
@@ -414,13 +445,29 @@ function createReviewPanel(root, api, notify) {
         if (!cursor) more.remove();
       });
     }
-    if(selected)await detail(ctx,selected,body);
-  }
-  return {setContext, show:async(docs,campaigns,refresh)=>{
-    const ctx=context;if(!ctx)return;
-    reload=refresh;
     const query=new URLSearchParams(location.search);
-    await load(ctx,docs,campaigns,ctx.selected || (query.get('workspace')===ctx.tenant?query.get('review'):null));
+    const id=selected || (query.get('workspace')===ctx.tenant ? query.get('review') : null);
+    if(id)await detail(ctx,id,body);
+  }
+  document.addEventListener('amc-open-reviews',event=>{
+    const ctx=context, query=new URLSearchParams(location.search);
+    if(!ctx?.body?.isConnected || document.body.dataset.screen!=='reviews' || query.get('workspace')!==ctx.tenant)return;
+    const id=query.get('review');
+    if(!id && !event.detail.history && ctx.body.dataset.review)remember(ctx,ctx.body.dataset.review);
+    else if(!id)clearReceipt(ctx);
+    else if(ctx.body.dataset.review!==id)void detail(ctx,id,ctx.body);
+  });
+  return {setContext, async open(id){
+    const ctx=context, body=ctx?.body;
+    if(!body?.isConnected){notify('Hãy làm mới để mở bản bàn giao.',true);return;}
+    await detail(ctx,id,body);
+    if(body.isConnected && body.dataset.review===id){body.tabIndex=-1;body.focus();}
+  }, show:async(docs,campaigns,refresh,scope)=>{
+    const ctx=context;if(!ctx)return;
+    ctx.scope=scope;
+    reload=refresh;
+    const selected=ctx.selected;
     ctx.selected=null;
+    await load(ctx,docs,campaigns,selected);
   }, select(id){if(context)context.selected=id;}};
 }

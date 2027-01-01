@@ -82,6 +82,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 47. MS206 kiểm [bản dịch chờ duyệt](#bản-dịch-chờ-duyệt-ms206) trong lab. CI nhánh thêm hai ca SQLite, một ca PostgreSQL và hành trình Chromium mở đúng bản từ Tổng quan.
 48. MS207 kiểm [duyệt công cụ AI](#duyệt-công-cụ-ai-ms207). CI nhánh thêm hai ca trên cả SQLite và PostgreSQL cùng một hành trình Chromium.
 49. MS208 kiểm [tác vụ chờ mô hình](#tác-vụ-chờ-mô-hình-ms208) và [phân quyền xem kết quả kinh doanh](AMC-UX-INVENTORY.md). CI nhánh thêm ba ca SQLite, một ca PostgreSQL và một hành trình Chromium.
+50. MS209 kiểm [phạm vi bản giao](#đúng-bản-giao-ms209). CI nhánh thêm sáu ca Chromium trên SQLite.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -163,3 +164,18 @@ Tại **Cho chủ doanh nghiệp**, chọn khách hàng hoặc tất cả, mở 
 - **Mở báo cáo** tải đúng mã tác vụ kể cả khi nằm ngoài danh sách 100 lượt mới nhất. Nếu việc đã tiến triển hoặc quyền thay đổi, kiểm tra lại danh sách. Xem báo cáo không tự đổi chính sách, chạy mô hình hoặc ghi thêm lượt xử lý.
 
 Dưới `/api/tenants/{tenant_id}`, GET `/model-waits` nhận client_id và offset tùy chọn. Chỉ tác vụ queued có sự kiện xử lý cuối là waiting mới được xét. Khi tìm sự kiện này, bỏ qua dòng routing_policy. Mỗi trang xét tối đa 10 tác vụ, total chỉ tính bản được xem trên trang. Dùng next_offset nếu có, kể cả khi trang trống. GET `/model-waits/{rid}` bắt buộc client_id và kiểm lại phạm vi, quyền và trạng thái. Chỉ trả thông tin nhận diện, lý do chuẩn hóa và chính sách rút gọn. Không gửi nội dung brief hoặc nhật ký.
+
+## Đúng bản giao MS209
+
+- **Phê duyệt**. Đối chiếu khách, thương hiệu, chiến dịch và mã bản trước khi mở hàng chờ. Người tạo và người sửa gần nhất cần một người khác duyệt. Đổi bản đã gửi sẽ đổi liên kết. Tải lại rồi đăng nhập bằng tài khoản còn quyền để xem đúng phiên bản.
+- **Bản giao**. Chọn **Xem bản đã gửi** để mở phiên bản mới nhất trên dòng. Nếu khách đã phản hồi bản cũ rồi agency gửi lại, chọn **Xem bản khách đã phản hồi** để đối chiếu. **Mở bản cần sửa** chọn đúng tài liệu làm việc và bỏ phần xem bản gửi trước.
+- **Khách nhận**. Mã bản trên cổng khách dùng để phân biệt các tài liệu trùng tên. Chỉ trả nội dung được chia sẻ theo quyền hiện hành. Một liên kết không cấp thêm quyền.
+- **Giới hạn**. Danh sách phiên bản dùng **Xem thêm bản bàn giao**. Phản hồi trên màn Bản giao mới liệt kê tối đa 100 tài liệu. Nhãn nội bộ phản ánh danh mục hiện tại, không khôi phục tên lịch sử.
+
+Kiểm trong lab với dữ liệu giả. Chạy từ gốc repo trong môi trường đã cài phụ thuộc trình duyệt và Chromium.
+
+```bash
+python -m pytest -q tests/browser_review_scope.py tests/browser_handoff_outcome.py tests/browser_change_points.py tests/browser_run_again.py::test_a_refused_document_is_sent_again_from_the_desk tests/test_interface_style.py
+```
+
+Đặt `AMC_MS209_SCREENSHOTS` trỏ ra ngoài checkout nếu cần sáu ảnh và thời gian mở bản. Kiểm lại quyền khách, biên nhận và phản hồi trên cả SQLite và PostgreSQL theo quy trình lab của sổ mục 5. Không cần đổi dữ liệu hoặc cấu trúc bảng khi lùi giao diện về `67fb0b9b`.

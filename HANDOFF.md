@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS209 · Đúng bản giao · 01/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Phê duyệt và phản hồi](docs/DEVELOPMENT.md#đúng-bản-giao-ms209) phân biệt tài liệu trùng tên, giữ đúng bản sau tải lại. Tiếp AD-39, tìm phản hồi theo khách ngoài 100 tài liệu đầu tiên. Kiểm quyền với tài liệu hạn chế, thứ tự sau khi gửi lại và liên kết đến bản đã nhận phản hồi. Giữ cổng mô hình.
+
 ## MS208 · Tác vụ chờ mô hình · 01/01/2027
 
 Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Kiểm kê trải nghiệm](docs/AMC-UX-INVENTORY.md) và [tác vụ chờ mô hình](docs/DEVELOPMENT.md#tác-vụ-chờ-mô-hình-ms208) đã có bằng chứng trong lab. Tiếp AD-39, kiểm hai khách có bản cùng tên và phiên bản khi xem phản hồi, duyệt hoặc trả sửa. Giữ phạm vi khách, chiến dịch và nguồn gốc sau tải lại.

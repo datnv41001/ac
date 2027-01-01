@@ -33,8 +33,8 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     params = new URLSearchParams(params);
     if(view!=='campaigns')params.delete('area');
     if(view!=='deliverables')for(const key of ['translations','document','locale','translation'])params.delete(key);
+    if (view!=='reviews' || next.searchParams.get('workspace')!==workspace) next.searchParams.delete('review');
     next.searchParams.set('workspace',workspace);
-    if (view!=='reviews') next.searchParams.delete('review');
     const query = params.toString();
     next.hash = '/' + view + (query ? '?' + query : '');
     return next;
@@ -155,6 +155,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     const target=allowed(view) ? view : preferred();
     write(url(target,params),replace);
     draw(target,focus);
+    if(target==='reviews')document.dispatchEvent(new CustomEvent('amc-open-reviews',{detail:{history:replace}}));
     if(target==='campaigns')onCampaignPlan?.(parse().params);
     if(target==='knowledge') document.dispatchEvent(new CustomEvent('amc-open-brand',{detail:parse().params.get('brand')}));
     if(target==='overview') onContext?.(parse().params);
@@ -167,7 +168,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     for(const form of el('workspace-forms').querySelectorAll('form'))form.reset();
     const link=parse();
     tenant=membership.tenant_id; role=membership.role; mode=membership.mode; revoked=lost; onContext=null;
-    const target=(matches && allowed(link.view)) ? link.view : (loc.searchParams.has('review')?'reviews':preferred());
+    const target=(matches && allowed(link.view)) ? link.view : (matches && loc.searchParams.has('review')?'reviews':preferred());
     write(url(target,matches && role!=='client_viewer' ? link.params : new URLSearchParams()),true);
     el('scope-trigger').hidden=false; el('refresh').hidden=false;
     el('scope-label').textContent=membership.organization_name || 'Không gian làm việc';

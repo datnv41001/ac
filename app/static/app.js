@@ -152,7 +152,7 @@
   });
   const workforce = createWorkforce($('workforce-panel'),api,msg,(tenant,briefs,runs)=>command.activity(tenant,briefs,runs));
   const changePoints = createChangePoints($('review-panel'),$('change-points'),api,msg);
-  const portal = createReviewPanel($('review-panel'),changePoints.api,msg);
+  const portal = createReviewPanel($('review-panel'),changePoints.api,msg,changePoints.attach);
   const weeklyReport = createWeeklyReport($('weekly-report'),$('weekly-report-reader'),api);
   const handoffDesk = createHandoffDesk($('handoff-desk'),$('handoff-runs'),api,row=>{
     screens.navigate('reviews');
@@ -161,7 +161,10 @@
     pick.closest('details').open=true;
     pick.value=row.document.id;pick.dispatchEvent(new Event('change'));pick.focus();
     msg('Khách trả lại phiên bản '+row.decision.version+'. Lý do: '+row.returned.reason);
-  },async()=>!unsaved.unsaved().length && (await refresh(),true));
+  },async()=>!unsaved.unsaved().length && (await refresh(),true),id=>{
+    screens.navigate('reviews');
+    portal.open(id);
+  });
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
     invitation = null;
     document.body.classList.remove('invitation-entry');
@@ -243,7 +246,7 @@
     knowledge.reset();
     $('review-panel').before($('recipient-panel'));
     state.token = token; state.tenantId = tenantId; state.mode = membership.mode; state.email = email;
-    portal.setContext({tenant:tenantId,role:membership.role});
+    portal.setContext({tenant:tenantId,role:membership.role,actor:state.userId});
     $('operations-panel').classList.add('hidden'); clearOperations();
     accessPanel.reset(); workforce.reset(); handoffDesk.reset(); weeklyReport.reset();
     changePoints.reset();
@@ -527,12 +530,14 @@
     }).join('') : (state.readOnly ? '<div class="empty">Chưa có chiến dịch.</div>' :
       '<div class="empty">Chưa có chiến dịch. Tạo chiến dịch trong Thiết lập nghiệp vụ.</div>');
     $('actions-list').innerHTML = actions.length ? actions.map(a=>`<div class="item"><div><strong>${esc(a.action_kind)}</strong><small>${esc(a.state)} · ${esc(a.id.slice(0,8))}</small></div><span class="tag">${esc(a.state)}</span></div>`).join('') : '<div class="empty">Chưa có yêu cầu hành động.</div>';
+    const scope=deliveryScope(state,deliverables);
     $('deliverables-list').innerHTML = deliverables.length ? deliverables.map(a=>{
       const stage=deliverableStage(a);
-      return `<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(state.campaigns.find(c=>c.id===a.campaign_id)?.name || a.id.slice(0,8))}</small></div><span class="state-chip" data-tone="${workspaceTone(stage)}">${esc(stage)}</span></div>`;
+      return `<div class="item"><div><strong>${esc(a.title)}</strong><small>${esc(scope.document(a))}</small></div><span class="state-chip" data-tone="${workspaceTone(stage)}">${esc(stage)}</span></div>`;
     }).join('') : '<div class="empty">Chưa có tài liệu.</div>';
     if (deliverables.length) showWorkspaceDistribution($('deliverables-list'),'Tài liệu theo trạng thái',deliverables.map(deliverableStage));
     if (state.campaigns.length) showWorkspaceDistribution($('campaigns-list'),'Chiến dịch theo trạng thái',state.campaigns.map(c=>campaignStatus[c.status] || c.status));
+    return scope;
   };
   function clearWorkspacePresentation() {
     workspaceGeneration++;
@@ -596,14 +601,15 @@
       const go = !pressed || await unsaved.mayLeave({keeps:refreshKeeps});
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
       if (!go) { await refreshWorkforce(tenantId); return; }
-      state.clients=clients;state.brands=brands;state.campaigns=campaigns;render(actions,deliverables,pressed);
+      state.clients=clients;state.brands=brands;state.campaigns=campaigns;
+      const scope=render(actions,deliverables,pressed);
       await Promise.all([dashboardTicket===overviewRequest ? showCommand({clients,brands,campaigns,deliverables}) : null, profileRemoved ? knowledge.permissionChanged() : knowledge.show({
         tenant: tenantId, actor: state.userId, role: state.role, mode: state.mode, campaigns,
         requestedBrand: document.body.dataset.screen==='knowledge' ? screens.params().get('brand') : null,
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',
         clients, brands
-      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh),handoffDesk.show(tenantId,state.role),weeklyReport.show(tenantId,state.role,campaigns,state.userId),
-        changePoints.show(tenantId,state.role),
+      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh,scope),handoffDesk.show(tenantId,state.role,scope),weeklyReport.show(tenantId,state.role,campaigns,state.userId),
+        changePoints.show(tenantId,state.role,undefined,scope),
         accessPanel.show(tenantId, state.role, clients, brands, campaigns,membership.organization_name)]);
     } catch (error) {
       if (generation !== workspaceGeneration || sequence !== refreshSequence) return;
