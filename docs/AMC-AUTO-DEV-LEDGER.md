@@ -228,29 +228,47 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS206](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS207](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-### AD-27 · Quyền công cụ AI · MS207
+### AD-26 · Kiểm kê giao diện · MS208
 
 | Trường | Nội dung |
 |---|---|
-| 1. Task ID | AD-27 · MS207. Điều phối tích hợp. |
-| 2. Background | API đã có quyết định độc lập. Tổng quan chưa dẫn tới đề xuất công cụ theo vai trò. |
-| 3. Business objective | Người duyệt tìm đúng đề xuất còn hiệu lực, hiểu quyền thay đổi và duyệt có lý do. |
-| 4. Canonical references | Mục 7, app/tool_broker.py, app/owner_overview.py và AMC-STYLE-GUIDE.md. |
-| 5. Current baseline commit | datnv41001/ac 5a3487e2015a71df6fa88aa498e6ac2238488f48 · CI #508. |
-| 6. Scope | Danh sách theo yêu cầu, lọc khách, kiểm lại khi mở, xác nhận đúng đề xuất, giữ khóa thử lại. |
-| 7. Non-scope | Không mở phiên công cụ, không gọi AI, không tự duyệt, không cấp quyền ngoài danh sách. |
-| 8. Functional requirements | Kiểm độc lập tác giả, phiên bản nền, định nghĩa công cụ, chiến dịch, khách hàng và quyền. |
-| 9. Technical constraints | Giới hạn mỗi trang và tránh truy vấn riêng từng đề xuất. Dùng lệnh duyệt sẵn có. |
-| 10. Acceptance | Loại đề xuất cũ, không trả nội dung trong danh sách. Chặn lẫn khách và duyệt nhầm. |
+| 1. Task ID | AD-26 · Phụ thuộc của AD-27. Điều phối tích hợp. |
+| 2. Background | 9 màn trong 3be111b3 đã mở rộng. Câu về nguồn doanh thu cũ gây hiểu nhầm. |
+| 3. Business objective | Phân biệt ba nhu cầu khi định hướng phát triển. |
+| 4. Canonical references | Master Instructions I, workspace-focus.md, screens.js, AMC-STYLE-GUIDE.md. |
+| 5. Current baseline commit | ac1b6d90 · CI #509. |
+| 6. Scope | Bảng 9 màn và 3 nhóm, điểm thiếu, việc theo sau. Làm rõ nguồn số liệu. |
+| 7. Non-scope | Không suy diễn hiệu quả hay mức chấp nhận thật. |
+| 8. Functional requirements | Đúng tên màn, đúng vai trò và số liệu đo được. |
+| 9. Technical constraints | Kiểm danh mục bằng mã nguồn Git. |
+| 10. Acceptance | Mỗi màn có đủ ba góc nhìn và việc theo sau. |
+| 11. Test plan | So tuyến gốc và hiện hành, Chromium chủ doanh nghiệp, kiểm chỉ dẫn doanh thu. |
+| 12. Security requirements | Chỉ tài khoản có quyền mới thấy liên kết quản trị. |
+| 13. Dependencies | Fixture và trình duyệt riêng trong lab. |
+| 14. Budget | Không mô hình và không chi tiền. |
+| 15. Stop, rollback, handoff | Dừng khi sai quyền, lùi ac1b6d90. Bằng chứng chung MS208. |
+
+### AD-27 · Tác vụ chờ mô hình · MS208
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-27 · MS208. Điều phối tích hợp. |
+| 2. Background | Báo cáo từng tác vụ đã có nguyên nhân chờ. Tổng quan chưa tổng hợp và đối chiếu chính sách. |
+| 3. Business objective | Chủ doanh nghiệp xác định việc đang chờ mô hình và mở đúng báo cáo. |
+| 4. Canonical references | Mục 7, app/model_routing.py, app/workforce.py và AMC-STYLE-GUIDE.md. |
+| 5. Current baseline commit | datnv41001/ac ac1b6d9026259915b56a11233f606ad15e28b75a · CI #509. |
+| 6. Scope | Danh sách theo khách, lý do, chính sách từng việc so với thương hiệu và mở báo cáo. |
+| 7. Non-scope | Không chạy mô hình, không tự chuyển chính sách hoặc thay đổi luồng thực thi. |
+| 8. Functional requirements | Chỉ đếm tác vụ có biên nhận chờ còn hiệu lực. Xét riêng luồng không hỗ trợ mẫu. |
+| 9. Technical constraints | Giới hạn số tác vụ trên trang, gộp truy vấn chính sách, không phụ thuộc 100 báo cáo mới nhất. |
+| 10. Acceptance | Đúng quyền, tác vụ, phạm vi, nguyên nhân và phiên bản. Tải lại trước khi mở. |
 | 11. Test plan | SQLite, PostgreSQL lab, Chromium sáng tối ở 390, 820, 1440 px, phong cách và CI. |
-| 12. Security requirements | Không đọc khóa phiên công cụ. Kiểm lại dưới khóa khi ghi. |
+| 12. Security requirements | Không đưa nhật ký, đầu vào, địa chỉ hoặc khóa vào danh sách. Giữ kiểm quyền hướng dẫn sản phẩm. |
 | 13. Dependencies | Python đã duyệt, Chromium lab. |
 | 14. Budget | Không chi tiền hay gọi mô hình. Giới hạn theo sổ. |
-| 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi 5a3487e2. Xem evidence/AD-27/MS207. |
-
-**MS207** · b1bfc1eef3 tích hợp. Xem A–D.
+| 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi ac1b6d90. Xem evidence/AD-27/MS208. |
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

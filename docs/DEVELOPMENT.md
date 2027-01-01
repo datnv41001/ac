@@ -81,6 +81,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 46. MS205 kiểm [bàn giao bản dịch](#bàn-giao-bản-dịch-ms205) trong lab. CI nhánh chạy ba ca API mới trên SQLite, ca nguồn thay đổi trên PostgreSQL và ba hành trình Chromium.
 47. MS206 kiểm [bản dịch chờ duyệt](#bản-dịch-chờ-duyệt-ms206) trong lab. CI nhánh thêm hai ca SQLite, một ca PostgreSQL và hành trình Chromium mở đúng bản từ Tổng quan.
 48. MS207 kiểm [duyệt công cụ AI](#duyệt-công-cụ-ai-ms207). CI nhánh thêm hai ca trên cả SQLite và PostgreSQL cùng một hành trình Chromium.
+49. MS208 kiểm [tác vụ chờ mô hình](#tác-vụ-chờ-mô-hình-ms208) và [phân quyền xem kết quả kinh doanh](AMC-UX-INVENTORY.md). CI nhánh thêm ba ca SQLite, một ca PostgreSQL và một hành trình Chromium.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -152,3 +153,13 @@ Tại **Doanh nghiệp của bạn**, chọn khách hàng rồi **Bản dịch c
 4. Quyết định được ghi nội bộ. Màn này không tạo phiên, phát khóa, gọi công cụ hay chạy mô hình. Xem [quy trình công cụ và thu hồi](campaign-engine/SANDBOX-OPERATIONS.md).
 
 Dưới `/api/tenants/{tenant_id}`, GET `/ai-tool-queue` nhận client_id và offset tùy chọn. total chỉ đếm bản đủ điều kiện trên trang, previous_offset và next_offset chỉ xuất hiện khi còn trang tương ứng. Danh sách không kèm ghi chú, nội dung công cụ, mã xác thực hay biên nhận. GET `/campaigns/{campaign_id}/ai-tools/{role}/proposals/{proposal_id}` yêu cầu client_id, kiểm lại phiên bản và định nghĩa trước khi trả chi tiết. POST decisions giữ nguyên kiểm tra độc lập dưới khóa. Khi có thay đổi đồng thời, tải lại từ đầu để cập nhật các trang.
+
+## Tác vụ chờ mô hình MS208
+
+Tại **Cho chủ doanh nghiệp**, chọn khách hàng hoặc tất cả, mở **Việc chờ mô hình** trong phần rủi ro. Danh sách phản ánh hiện tại, độc lập với tháng của các chỉ số. Chọn **Xem tác vụ** để đọc lại nguyên nhân và hai chính sách.
+
+- **Đang áp dụng** là quyết định đã gắn với tác vụ. Mặc định là chờ mô hình. Tác vụ trên nhóm worker và quy trình không hỗ trợ mẫu chỉ có thể chờ.
+- **Thương hiệu** là quyết định hiện hành. Cùng lựa chọn nhưng khác phiên bản vẫn cần đối chiếu. Chủ doanh nghiệp hoặc quản trị viên quyết định cho thương hiệu. Biên tập viên mới có thể áp dụng quyết định cho tác vụ đang chờ có hỗ trợ mẫu.
+- **Mở báo cáo** tải đúng mã tác vụ kể cả khi nằm ngoài danh sách 100 lượt mới nhất. Nếu việc đã tiến triển hoặc quyền thay đổi, kiểm tra lại danh sách. Xem báo cáo không tự đổi chính sách, chạy mô hình hoặc ghi thêm lượt xử lý.
+
+Dưới `/api/tenants/{tenant_id}`, GET `/model-waits` nhận client_id và offset tùy chọn. Chỉ tác vụ queued có sự kiện xử lý cuối là waiting mới được xét. Khi tìm sự kiện này, bỏ qua dòng routing_policy. Mỗi trang xét tối đa 10 tác vụ, total chỉ tính bản được xem trên trang. Dùng next_offset nếu có, kể cả khi trang trống. GET `/model-waits/{rid}` bắt buộc client_id và kiểm lại phạm vi, quyền và trạng thái. Chỉ trả thông tin nhận diện, lý do chuẩn hóa và chính sách rút gọn. Không gửi nội dung brief hoặc nhật ký.

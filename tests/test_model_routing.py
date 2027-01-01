@@ -479,7 +479,16 @@ def test_a_linear_run_of_the_pool_is_not_promised_a_template_path():
     with lab_client(app) as client:
         lab = Lab(client, os.environ["AMC_MIGRATION_DSN"])
         try:
-            base, admin, *_ = lab.cases[0]
+            from app.scheduler_telemetry import worker_heartbeat
+
+            base, admin, _, client_id, _ = lab.cases[0]
+            for worker in lab.workers:
+                assert worker.take() is None
+                worker_heartbeat(worker.conn, lab.config, "model_unreachable")
+            for _ in range(3):
+                assert not lab.dispatch()
+            [row] = _model_waits(client, base, admin, client_id=client_id)["items"]
+            assert row["id"] == lab.runs[0] and row["waiting"] == "model_unreachable" and row["template_path"] is False
             shown = client.get(f"{base}/workforce/runs/{lab.runs[0]}", headers=admin["headers"]).json()
             assert shown["graph"] is None and shown["model_route"]["template_path"] is False
         finally:
@@ -503,3 +512,90 @@ def test_the_dispatcher_offers_no_model_work_to_a_worker_whose_model_is_gone(poo
     for worker in pool.workers:
         worker_heartbeat(worker.conn, pool.config)
     assert pool.dispatch()
+
+
+def _model_waits(api, base, actor, **params):
+    response = api.get(base + "/model-waits", headers=actor["headers"], params=params)
+    assert response.status_code == 200, response.text
+    return response.json()
+
+
+def test_model_waits_requires_a_wait_receipt_and_keeps_it_until_the_worker_resumes(api, workforce):
+    from test_claim_desk import reader
+
+    owner, _, _, base, root, scope, bind, _ = workforce
+    editor = reader(api, owner, "editor")
+    rid = submit_and_start(api, workforce)
+    empty = {"total": 0, "items": []}
+    assert report(api, workforce, rid)["state"] == "queued"
+    assert _model_waits(api, base, owner) == empty
+    # Reject the empty address locally before any connection can be attempted.
+    unavailable, circuit = replace(LOCAL, url=""), routing.Circuit(Clock())
+    assert drive(bind, scope, unavailable, circuit, 1) == 0
+    item = {"id": rid, "campaign_id": scope.campaign, "client_id": scope.client, "brand_id": scope.brand,
+            "campaign": "Launch", "brand": "Paper Street", "waiting": "address_not_loopback", "template_path": True,
+            "pinned": None, "policy": {"revision": 0, "when_unavailable": "wait"}, "policy_changed": False}
+    assert _model_waits(api, base, owner) == {"total": 1, "items": [item]}
+    approved = policy(api, owner, scope, "deterministic")
+    assert approved.status_code == 201
+    current = {"revision": 1, "when_unavailable": "deterministic"}
+    item.update(policy=current, policy_changed=True)
+    assert _model_waits(api, base, owner) == {"total": 1, "items": [item]}
+    assert drive(bind, scope, unavailable, circuit, 1) == 0
+    pinned = api.post(f"{root}/runs/{rid}/model-routing", headers=editor["headers"],
+                      json={"expected_revision": 1, "expected_digest": approved.json()["digest"]})
+    assert pinned.status_code == 200
+    item.update(pinned=current, policy_changed=False)
+    assert _model_waits(api, base, owner) == {"total": 1, "items": [item]}
+    # A later approval of the same choice is still a different revision from the pin.
+    assert policy(api, owner, scope, "deterministic").status_code == 201
+    item.update(policy={**current, "revision": 2}, policy_changed=True)
+    assert _model_waits(api, base, owner) == {"total": 1, "items": [item]}
+    assert drive(bind, scope, unavailable, circuit) == len(CORE)
+    assert report(api, workforce, rid)["state"] == "awaiting_qa"
+    assert _model_waits(api, base, owner) == empty
+    assert api.get(base + "/model-waits/" + rid, params={"client_id": scope.client}, headers=owner["headers"]).status_code == 404
+
+
+def test_model_waits_is_private_to_tenant_approvers_and_the_selected_client(api, workforce, agency):
+    from test_claim_desk import reader
+
+    owner, alice, bob, base, _, scope, bind, _ = workforce
+    admin = reader(api, owner, "admin")
+    rid = submit_and_start(api, workforce)
+    assert drive(bind, scope, replace(LOCAL, url=""), routing.Circuit(Clock()), 1) == 0
+    own = _model_waits(api, base, owner, client_id=scope.client)
+    def detail(actor, client=scope.client):
+        return api.get(base + "/model-waits/" + rid, params={"client_id": client}, headers=actor["headers"])
+
+    assert own == _model_waits(api, base, admin)
+    assert detail(admin).json() == own["items"][0]
+    assert own["total"] == 1 and [row["id"] for row in own["items"]] == [rid]
+    other_client = next(iter(agency[2][1][1]["clients"]))
+    assert detail(owner, other_client).status_code == 404
+    assert _model_waits(api, base, admin, client_id=other_client) == {"total": 0, "items": []}
+    foreign = account(api, "OtherAgency")
+    for actor in (alice, bob, reader(api, owner, "viewer"), reader(api, owner, "editor"), foreign):
+        assert detail(actor).status_code == 404
+        assert api.get(base + "/model-waits", headers=actor["headers"]).status_code == 404
+    away = "/api/tenants/" + foreign["tenant"]
+    client = create(api, away + "/clients", foreign, {"name": "Other client"})
+    assert _model_waits(api, away, foreign) == {"total": 0, "items": []}
+    assert api.get(base + "/model-waits", headers=owner["headers"], params={"client_id": client["id"]}).status_code == 404
+
+
+def test_model_waits_pages_ignore_unstarted_work_and_cover_both_waits(api, workforce, monkeypatch):
+    owner, alice, _, base, root, scope, bind, _ = workforce
+    monkeypatch.setattr(routing, "WAIT_PAGE", 1)
+    first = submit_and_start(api, workforce)
+    unavailable = replace(LOCAL, url="")
+    assert drive(bind, scope, unavailable, routing.Circuit(Clock()), 1) == 0
+    brief = create(api, root + "/briefs", owner, {"campaign_id": scope.campaign, "recipient_id": alice["id"], "title": "Another brief"})
+    second = submit_and_start(api, (*workforce[:-1], brief))
+    assert "next_offset" not in _model_waits(api, base, owner)
+    assert drive(bind, scope, unavailable, routing.Circuit(Clock()), 1) == 0
+    page = _model_waits(api, base, owner)
+    more = _model_waits(api, base, owner, offset=page["next_offset"])
+    assert page["next_offset"] == 1 and more["previous_offset"] == 0 and "next_offset" not in more
+    assert {row["id"] for row in page["items"] + more["items"]} == {first, second}
+    assert api.get(base + "/model-waits", params={"offset": -1}, headers=owner["headers"]).status_code == 422

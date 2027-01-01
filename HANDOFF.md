@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS208 · Tác vụ chờ mô hình · 01/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Kiểm kê trải nghiệm](docs/AMC-UX-INVENTORY.md) và [tác vụ chờ mô hình](docs/DEVELOPMENT.md#tác-vụ-chờ-mô-hình-ms208) đã có bằng chứng trong lab. Tiếp AD-39, kiểm hai khách có bản cùng tên và phiên bản khi xem phản hồi, duyệt hoặc trả sửa. Giữ phạm vi khách, chiến dịch và nguồn gốc sau tải lại.
+
 ## MS207 · Duyệt công cụ AI · 01/01/2027
 
 Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có thể [duyệt danh sách công cụ](docs/DEVELOPMENT.md#duyệt-công-cụ-ai-ms207) từ Tổng quan. Tiếp AD-27, đối chiếu tác vụ chờ mô hình và chính sách dự phòng theo thương hiệu, dẫn về đúng màn xử lý. Giữ cổng mô hình và thử nghiệm thật.

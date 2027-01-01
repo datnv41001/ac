@@ -132,7 +132,8 @@
   const command = createCommandCenter(api,screens);
   const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
-  const ownerOverview = createOwnerOverview(api,unsaved);
+  const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
+    workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
   // refresh() draws the other panels again and leaves these forms as they are.
   const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile';
   $('engine-select').addEventListener('change',()=>{

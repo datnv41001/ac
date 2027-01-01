@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS207 · Quyền sử dụng công cụ AI theo chiến dịch
+## MS208 · Tác vụ chờ mô hình và quyền xem số liệu
 
-**Mốc đã kiểm đến MS207.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS208.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -35,13 +35,15 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS207.** AD-27 có [màn duyệt công cụ AI](DEVELOPMENT.md#duyệt-công-cụ-ai-ms207) cho từng vai trò trong chiến dịch. Đã kiểm quyền độc lập, thay đổi định nghĩa, hai đề xuất cạnh tranh và mất biên nhận.
 
+**Kết quả MS208.** AD-26 có [kiểm kê chín màn gốc](AMC-UX-INVENTORY.md) theo ba nhóm người dùng. AD-27 bổ sung [tác vụ chờ mô hình](DEVELOPMENT.md#tác-vụ-chờ-mô-hình-ms208) theo khách hàng, đối chiếu chính sách thương hiệu và mở báo cáo theo mã tác vụ. Bằng chứng ở mức kỹ thuật trong lab.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
 | Nghiệp vụ · XD-03 | Chuẩn bị đối chứng WF-06 cùng nhiệm vụ, kiểm bản điền Excel và rà [hồ sơ 00–06](PILOT-WF06.md). | Có người, nguồn, phạm vi và hạn mức được duyệt trước khi bắt đầu ca thật. |
 | AI · M2 | Dùng kết quả AD-51(a) để quyết định có cố định thứ tự trường hay không. Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
-| Kỹ thuật · AD-27 | Tìm tác vụ chờ mô hình và đối chiếu chính sách dự phòng. | Tách khách và thương hiệu, mở đúng tác vụ, không tự đổi chính sách hay gọi mô hình. |
+| Kỹ thuật · AD-39 | Phân biệt phản hồi và bản cần duyệt trùng tiêu đề, trùng phiên bản. | Kiểm hai khách khác nhau, đúng chiến dịch và phiên bản sau khi tải lại. |
 
 **Quyền thực hiện.** Theo mục 0 và 10 của sổ, một điều phối ghi cục bộ, các nhóm khác rà soát song song. Xác minh riêng quyền ghi từ xa, bảo vệ nhánh và ngân sách CI.
 **Mở pilot.** H801 vẫn chờ lệnh công việc. Chủ dự án cần duyệt phạm vi, người tham gia, dữ liệu và chi phí. Người có thẩm quyền nghiệp vụ xác nhận phiên bản thực sự được dùng.

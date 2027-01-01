@@ -159,3 +159,11 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 #ai-tool-queue .owner-list li { padding-block:var(--amc-space-2); }
 #ai-tool-review form button { margin:0; }
 #ai-tool-queue .owner-list button { justify-self:start; }
+#model-waits { margin-top:var(--owner-gap); overflow-wrap:anywhere; }
+#model-waits-status:empty { display:none; }
+#model-waits-status:not(:empty) { margin-block:var(--amc-space-2); }
+#model-waits .owner-list li { padding-block:var(--amc-space-2); }
+#model-waits .owner-list button { justify-self:start; }
+#model-wait-detail:not(:empty) { display:grid; grid-template-columns:minmax(0,1fr); gap:var(--amc-space-2); }
+#model-wait-detail > div { display:flex; align-items:center; gap:var(--amc-space-2); flex-wrap:wrap; }
+#model-wait-detail button { margin:0; }

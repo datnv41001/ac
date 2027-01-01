@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS208 · 01/01/2027.** [Tác vụ chờ mô hình](DEVELOPMENT.md#tác-vụ-chờ-mô-hình-ms208) đã kiểm bằng SQLite, PostgreSQL và Chromium. [Kiểm kê giao diện](AMC-UX-INVENTORY.md) bao phủ chín màn gốc. Đã kiểm điều hướng 18 màn trong vai trò chủ agency, chưa thử với khách hàng thật.
+
 **MS207 · 01/01/2027.** [Duyệt công cụ AI](DEVELOPMENT.md#duyệt-công-cụ-ai-ms207) từ Tổng quan đã kiểm trong lab trên SQLite, PostgreSQL và Chromium. Quyết định thay danh sách cho một vai trò của một chiến dịch. Không tạo phiên gọi công cụ.
 
 **MS206 · 01/01/2027.** [Bản dịch chờ duyệt](DEVELOPMENT.md#bản-dịch-chờ-duyệt-ms206) đã kiểm trên SQLite, PostgreSQL và Chromium với dữ liệu giả. Số bản đủ điều kiện tính riêng từng trang. Chi phí kiểm tăng theo số hồ sơ nguồn khác nhau.

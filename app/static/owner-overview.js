@@ -1,7 +1,7 @@
 /* The screen of the business owner (AD-27): the month in four figures, then the decisions and the risks of today. The server derives
    every figure from the other screens and says null for what nobody recorded; that is written as "Chưa có số liệu", never as 0.
    Every text from the server is written with textContent. */
-function createOwnerOverview(api,unsaved) {
+function createOwnerOverview(api,unsaved,openRun) {
   const section=document.getElementById('owner-overview');
   let tenant='', role='', user='', clients='', month='', client='', epoch=0, view=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
@@ -15,7 +15,7 @@ function createOwnerOverview(api,unsaved) {
       line:d=>(d.finished==null?'Xong: chưa có số liệu':count(d.finished)+' xong')+' · '+(d.late==null?'Trễ: chưa có số liệu':count(d.late)+' trễ')},
     {key:'customers',title:'Khách và yêu cầu',hint:'Yêu cầu báo giá và đặt lịch nhận trong tháng',figure:'requests',show:v=>count(v)+' yêu cầu',
       line:d=>d.customers==null?'Chưa ghi nhận khách mua hoặc dùng dịch vụ':count(d.customers)+' khách đã mua hoặc đã dùng dịch vụ (đếm theo đơn và lượt)'},
-    {key:'revenue',title:'Doanh thu ghi nhận',hint:'Đơn đã xác nhận, trừ hoàn tiền và hủy trong tháng',figure:'revenue_vnd',show:vnd,
+    {key:'revenue',title:'Doanh thu ghi nhận',hint:'Đơn đã xác nhận, trừ hoàn tiền và hủy trong tháng. Chưa đo hiệu quả đầu tư vì thiếu chi phí đầy đủ và căn cứ quy doanh thu cho chiến dịch.',figure:'revenue_vnd',show:vnd,
       line:d=>d.changed?count(d.changed)+' chiến dịch có đơn của tháng này được điều chỉnh ở tháng sau':''},
   ];
   const risks={
@@ -300,8 +300,13 @@ function createOwnerOverview(api,unsaved) {
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
     node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch và đề xuất công cụ AI được kiểm riêng theo khách hàng, tối đa 10 mục mỗi trang.');
-    if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
+    const noRisks=data.risks.length?null:node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     actionList(view.risks,data.risks,false);
+    if(reads() && data.campaigns.length){
+      const snapshot=epoch;
+      view.closeWait=ownerModelWaits({api,node,parent:view.risks,empty:noRisks,tenant,client,customers:new Map(JSON.parse(clients)),
+        active:()=>epoch===snapshot,openRun});
+    }
   }
 
   async function load() {
@@ -340,10 +345,14 @@ function createOwnerOverview(api,unsaved) {
     const same=names===clients && view;
     tenant=t;role=r;user=u;clients=names;epoch++;
     section.hidden=!t || r==='client_viewer';
+    document.getElementById('business-owner-link').hidden=!t || !reads();
     if(!list.some(c=>c.id===client))client='';
     if(!same)build();
     load();
   }
-  new MutationObserver(()=>{if(!view || !unsaved.hasPending(view.decisions))load();}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+  new MutationObserver(()=>{
+    if(document.body.dataset.screen!=='owner')view?.closeWait?.();
+    else if(!view || !unsaved.hasPending(view.decisions))load();
+  }).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
   return {scope};
 }

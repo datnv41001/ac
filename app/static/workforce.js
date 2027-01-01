@@ -1,7 +1,16 @@
 /* Keep the intake form separate from agency-only checkpoints and QA. */
+function modelWaitReason(why) {
+  const routeReasons={model_unreachable:'mô hình AI không trả lời',model_not_served:'máy chủ không chạy đúng mô hình đã duyệt',
+    model_failing:'mô hình AI đang lỗi',address_not_loopback:'địa chỉ mô hình không nằm trên máy này'};
+  return Object.hasOwn(routeReasons,why)?routeReasons[why]:'mô hình chưa sẵn sàng';
+}
+
 function createWorkforce(root, api, notify, onActivity=()=>{}) {
-  let revision = 0;
-  function reset() { revision++; root.inert=false; root.replaceChildren(); }
+  let revision = 0, focusWaiting;
+  function reset() { revision++; focusWaiting=null; root.inert=false; root.replaceChildren(); }
+  new MutationObserver(()=>{
+    if(document.body.dataset.screen!=='workforce')root.querySelector('#waiting-run-report')?.remove();
+  }).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
   function node(parent, tag, text) {
     const item=document.createElement(tag);
     if (text) item.textContent=text;
@@ -119,16 +128,14 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       if(item.retry_at)node(row,'p','Có thể thử lại từ '+new Date(item.retry_at).toLocaleString());
     }
   }
-  const routeReasons={model_unreachable:'mô hình AI không trả lời',model_not_served:'máy chủ không chạy đúng mô hình đã duyệt',
-    model_failing:'mô hình AI đang lỗi',address_not_loopback:'địa chỉ mô hình không nằm trên máy này'};
   function showRoute(info, tenant, base, run, role, reload) {
     const route=run.model_route;
     if(!route)return;
     if(route.template_skills.length)
       node(info,'p','Soạn theo mẫu từ brief, không dùng mô hình AI: '+route.template_skills.map(s=>labels[s]||s).join(', ')
-        +'. Lý do: '+route.template_why.map(why=>routeReasons[why]||why).join('; ')+'. Hãy đọc và bổ sung trước khi duyệt.');
+        +'. Lý do: '+route.template_why.map(why=>modelWaitReason(why)).join('; ')+'. Hãy đọc và bổ sung trước khi duyệt.');
     if(route.waiting)
-      node(info,'p','Đang chờ: '+(routeReasons[route.waiting]||route.waiting)+'. Việc tự chạy tiếp khi mô hình sẵn sàng và không mất lượt xử lý nào.');
+      node(info,'p','Đang chờ: '+modelWaitReason(route.waiting)+'. Việc tự chạy tiếp khi mô hình sẵn sàng và không mất lượt xử lý nào.');
     if(!route.template_path || !['queued','running'].includes(run.state))return;
     const allowed=route.policy.when_unavailable==='deterministic', known={expected_revision:route.policy.revision,expected_digest:route.policy.digest};
     const applied=(route.pinned?.digest||null)===(route.policy.revision?route.policy.digest:null);
@@ -203,7 +210,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     }
   }
   async function show(tenant,role,campaigns,expanded,mode) {
-    const ticket=++revision; root.inert=true;
+    const ticket=++revision; focusWaiting=null; root.inert=true;
     const base='/api/tenants/'+encodeURIComponent(tenant)+'/workforce';
     const admin=['owner','admin'].includes(role), external=role==='client_viewer';
     const reload=()=>ticket===revision && show(tenant,role,campaigns,true,mode);
@@ -342,13 +349,38 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
         node(row,'p',r.done+'/'+r.skills.length+' bước · '+(r.workflow==='diamond-v1'?'Director → Research → Strategy → (Content + SEO) → Join':r.skills.map(s=>labels[s]).join(' → ')));
         const info=node(row,'div');action(row,'Xem kết quả và chi phí',async()=>{
           const v=await api(base+'/runs/'+r.id);if(ticket!==revision)return;
+          renderReport(info,v);
+        });
+      }
+      // An owner may arrive from a wait older than the last 100 runs. Read that ID directly.
+      focusWaiting=async(expected,item,active,navigate)=>{
+        const stale=()=>Object.assign(new Error('Tác vụ không còn chờ.'),{status:409});
+        if(!admin || tenant!==expected || ticket!==revision)throw stale();
+        const v=await api(base+'/runs/'+encodeURIComponent(item.id));
+        if(!active())return;
+        const route=v.model_route;
+        if(ticket!==revision || v.id!==item.id || !route?.waiting ||
+           route.client_id!==item.client_id || route.brand_id!==item.brand_id)throw stale();
+        root.querySelector('#waiting-run-report')?.remove();
+        const panel=document.createElement('section');
+        panel.id='waiting-run-report';
+        panel.className='panel';
+        panel.dataset.run=v.id;
+        const heading=node(panel,'h2',item.brand+' · '+item.campaign+' · #'+v.id.slice(0,8));
+        heading.tabIndex=-1;
+        renderReport(node(panel,'div'),v);
+        root.prepend(panel);
+        navigate();
+        heading.focus();
+      };
+      function renderReport(info,v){
           info.replaceChildren();node(info,'p',v.journal.filter(j=>!['waiting','routing_policy'].includes(j.outcome)).length+' lượt xử lý · Chi phí đã tính hoặc giữ chỗ: '+(v.reserved_microusd/1000000).toFixed(6)+' USD');
           if(v.registry?.status==='legacy_v13')node(info,'p','Lịch sử thực thi · legacy_v13');
           if(v.graph)showGraph(info,v.graph);
           if(v.graph && ['owner','admin'].includes(role)){
             const panel=node(info,'section');
             action(info,'Xem lý do node chờ',async()=>{
-              const data=await api(base+'/runs/'+r.id+'/wait-diagnostics');
+              const data=await api(base+'/runs/'+v.id+'/wait-diagnostics');
               if(ticket===revision)showWaits(panel,data);
             });
           }
@@ -400,9 +432,12 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
             if(p.quality?.numbers_for_qa?.length)node(info,'p','Số liệu cần QA đối chiếu: '+p.quality.numbers_for_qa.join(', '));});
           if(v.deliverable_id)node(info,'p','Mở mục Bàn giao và duyệt nội dung để kiểm tra bộ tài sản.');
           v.approved_assets.forEach(a=>{const link=node(info,'a','Mở bộ tài sản đã duyệt · v'+a.version);link.href='?workspace='+encodeURIComponent(tenant)+'&review='+encodeURIComponent(a.id);});
-        });
       }
     }
   }
-  return {reset,show,pause(){ revision++; root.inert=true; }};
+  async function openWaiting(...args){
+    if(!focusWaiting)throw new Error('Chưa tải được báo cáo.');
+    return focusWaiting(...args);
+  }
+  return {reset,show,openWaiting,pause(){ revision++; focusWaiting=null; root.inert=true; }};
 }

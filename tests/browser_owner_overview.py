@@ -125,6 +125,7 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             source.focus()
             page.keyboard.press("Space")
             expect(source).to_be_focused()
+            expect(tile(page, "revenue")).to_contain_text("Chưa đo hiệu quả đầu tư")
             expect(tile(page, "revenue").locator("li:visible")).to_have_count(1)
             page.keyboard.press("Space")
             expect(tile(page, "revenue").locator("li:visible")).to_have_count(0)
@@ -561,5 +562,37 @@ def test_owner_approves_a_current_tool_proposal_for_the_selected_client(api, age
             assert saved["lists"] == [receipt] and not saved["open_proposals"]
             assert accepted(api.get(other.root + "/ai-tools", headers=owner["headers"]))["open_proposals"] == [neighbour]
             assert not desk.calls() and not other.calls() and not errors
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_business_results_link_is_only_available_to_approvers(api, agency):  # noqa: F811
+    owner, base, _ = agency
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            for person, allowed in ((owner, True), (reader(api, owner, "admin"), True), (reader(api, owner, "editor"), False)):
+                page = browser.new_page()
+                page.goto(origin + "/?workspace=" + owner["tenant"] + "#/overview")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(person["email"])
+                login.get_by_label("Mật khẩu").fill(person["password"])
+                login.get_by_role("button").press("Enter")
+                expect(page.locator("#workspace")).to_be_visible()
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                section = page.locator(".business-results")
+                section.locator("summary").press("Enter")
+                expect(section).to_contain_text("Hiệu quả đầu tư chưa đo được")
+                link = section.locator("#business-owner-link")
+                if allowed:
+                    with page.expect_response(lambda r: base + "/owner-overview" in r.url) as response:
+                        link.press("Enter")
+                    assert response.value.ok
+                    expect(page.locator("#owner-overview")).to_be_visible()
+                else:
+                    expect(link).to_be_hidden()
+                    assert api.get(base + "/owner-overview", headers=person["headers"]).status_code == 404
+                page.close()
         finally:
             browser.close()

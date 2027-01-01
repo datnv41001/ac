@@ -79,6 +79,7 @@
   <link rel="stylesheet" href="/static/translation-desk.css">
   <script src="/static/translation-desk.js" defer></script>
   <script src="/static/owner-tools.js" defer></script>
+  <script src="/static/owner-model-waits.js" defer></script>
   <script src="/static/owner-overview.js" defer></script>
   <link rel="stylesheet" href="/static/handoff-desk.css">
   <script src="/static/handoff-desk.js" defer></script>
@@ -227,7 +228,8 @@
           <div class="metric"><span>Chờ QA</span><strong id="command-review-count">—</strong></div>
           <div class="metric"><span>Đã qua QA</span><strong id="command-approved-count">—</strong></div>
         </div>
-        <details class="business-results"><summary>Kết quả kinh doanh</summary><p>Chưa có nguồn đo lead, doanh thu hoặc chuyển đổi cho chiến dịch.</p></details>
+        <details class="business-results"><summary>Kết quả kinh doanh</summary><p>Các số đếm trên phản ánh tiến độ công việc. Hiệu quả đầu tư chưa đo được vì thiếu chi phí đầy đủ và doanh thu quy cho chiến dịch.</p>
+          <a id="business-owner-link" href="#/owner" hidden>Xem chi phí và doanh thu ghi nhận theo tháng</a></details>
       </section>
         <section id="knowledge-panel" data-screen="knowledge" class="knowledge hidden" aria-labelledby="knowledge-title">
           <header class="knowledge-heading"><div><p id="knowledge-org"></p><h2 id="knowledge-title" tabindex="-1">Hồ sơ doanh nghiệp</h2></div></header>

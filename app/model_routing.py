@@ -17,17 +17,17 @@ from typing import Annotated, Literal
 from urllib.parse import urlsplit
 
 import httpx
-from fastapi import APIRouter, Depends, HTTPException
+from fastapi import APIRouter, Depends, HTTPException, Query
 from pydantic import Field
-from sqlalchemy import select, text
-from sqlalchemy.orm import Session
+from sqlalchemy import func, literal, literal_column, select, text, tuple_
+from sqlalchemy.orm import Session, load_only
 
 from .business_knowledge import reader, writer
 from .database import get_db
 from .knowledge_contracts import Input, Key
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import canonical, digest, missing, stamp
-from .models import AuditEvent, User, utcnow
+from .models import AuditEvent, Brand, Campaign, Client, User, utcnow
 from .security import current_user, require_tenant
 from .workforce_gateway import SECTIONS, Gateway, GatewayError
 from .workforce_models import WorkforceRun
@@ -129,6 +129,10 @@ def current(db, scope):
     row = db.scalar(select(Record).filter_by(operation=POLICY, **scope).order_by(Record.result["revision"].as_integer().desc()).limit(1))
     if row:
         return row.result
+    return _default_policy()
+
+
+def _default_policy():
     unset = {"revision": 0, "when_unavailable": "wait", "path": PATH, "approved_by": None, "approved_at": None}
     return unset | {"digest": digest(canonical(unset))}
 
@@ -281,12 +285,104 @@ def pool_wait(db, scope, rid, why, step):
         db.flush()
 
 
+WAIT_PAGE = 10
+WAIT_REASONS = {"model_unreachable", "model_not_served", "model_failing", ADDRESS}
+
+
+def _waiting(run):
+    last = next((line for line in reversed(run.journal) if line["outcome"] != "routing_policy"), {})
+    return last["route"]["why"] if run.state == "queued" and last.get("outcome") == "waiting" else None
+
+
+def _policy_heads(db, tenant, scopes):
+    if not scopes:
+        return {}
+    rank = func.row_number().over(partition_by=(Record.client_id, Record.brand_id), order_by=Record.result["revision"].as_integer().desc())
+    policies = (select(Record.client_id, Record.brand_id, Record.result, rank.label("position"))
+                .where(Record.tenant_id == tenant, Record.operation == POLICY, tuple_(Record.client_id, Record.brand_id).in_(list(scopes)))
+                .subquery())
+    p = policies.c
+    return {(client, brand): row for client, brand, row in db.execute(select(p.client_id, p.brand_id, p.result).where(p.position == 1))}
+
+
+def _policy_summary(policy):
+    return {key: policy[key] for key in ("revision", "when_unavailable")} if policy else None
+
+
+def _wait_page(db, user, tenant, client, offset, rid=None):
+    from . import product_guide_runtime, product_guide_studio
+
+    require_tenant(db, user, tenant, "admin")
+    if db.info.get("amc_worker_scope"):
+        missing()
+    if client is not None and not db.scalar(select(Client.id).filter_by(tenant_id=tenant, id=client)):
+        missing()
+
+    # Filter before pagination. A new routing_policy line by itself never ends a wait.
+    postgres = db.get_bind().dialect.name == "postgresql"
+    if postgres:
+        outcome = literal_column("""(SELECT e->>'outcome' FROM json_array_elements(workforce_runs.journal)
+            WITH ORDINALITY AS j(e,n) WHERE (e->>'outcome') IS DISTINCT FROM 'routing_policy' ORDER BY n DESC LIMIT 1)""")
+        mode = literal_column("workforce_runs.execution_mode")
+    else:
+        outcome = literal_column("""(SELECT json_extract(j.value,'$.outcome') FROM json_each(workforce_runs.journal) AS j
+            WHERE json_extract(j.value,'$.outcome') IS NOT 'routing_policy' ORDER BY j.key DESC LIMIT 1)""")
+        mode = literal("legacy")
+    r = WorkforceRun
+    query = (select(r, Campaign.name, Brand.name, mode)
+             .join_from(r, Campaign, (Campaign.id == r.campaign_id) & (Campaign.tenant_id == tenant) & (Campaign.brand_id == r.brand_id))
+             .join(Brand, (Brand.id == r.brand_id) & (Brand.tenant_id == tenant) & (Brand.client_id == r.client_id))
+             .options(load_only(r.id, r.tenant_id, r.client_id, r.brand_id, r.campaign_id, r.brief_id, r.state, r.knowledge, r.journal))
+             .where(r.tenant_id == tenant, r.state == "queued", outcome == "waiting"))
+    if client is not None:
+        query = query.where(r.client_id == client)
+    if rid is not None:
+        query = query.where(r.id == rid)
+    page = db.execute(query.order_by(r.created_at, r.id).offset(offset).limit(WAIT_PAGE + 1)).all()
+    visible = [(run, campaign, brand, mode) for run, campaign, brand, mode in page[:WAIT_PAGE]
+               if not product_guide_runtime.is_run(run) or product_guide_studio.can_read(db, user, run)]
+    heads = _policy_heads(db, tenant, {(run.client_id, run.brand_id) for run, *_ in visible})
+    items = []
+    for run, campaign, brand, execution in visible:
+        why = _waiting(run)
+        if not why:
+            continue
+        policy = heads.get((run.client_id, run.brand_id)) or _default_policy()
+        applied = pinned(run)
+        supported = execution != "pool" and not run.knowledge.get("workflow")
+        changed = (applied or _default_policy())["digest"] != policy["digest"]
+        items.append({"id": run.id, "client_id": run.client_id, "brand_id": run.brand_id, "campaign_id": run.campaign_id,
+                      "campaign": campaign, "brand": brand, "waiting": why if why in WAIT_REASONS else "unknown",
+                      "template_path": supported, "pinned": _policy_summary(applied), "policy": _policy_summary(policy),
+                      "policy_changed": changed})
+    result = {"total": len(items), "items": items}
+    if offset:
+        result["previous_offset"] = max(0, offset - WAIT_PAGE)
+    if len(page) > WAIT_PAGE:
+        result["next_offset"] = offset + WAIT_PAGE
+    return result
+
+
+@router.get("/model-waits")
+def model_waits(tenant_id: str, user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+                client_id: str | None = None, offset: Annotated[int, Query(ge=0, le=2147483647)] = 0):
+    """Current waits only. Count visible items on this page, never return the journal or model address."""
+    return _wait_page(db, user, tenant_id, client_id, offset)
+
+
+@router.get("/model-waits/{rid}")
+def model_wait(tenant_id: str, rid: str, client_id: str, user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+    rows = _wait_page(db, user, tenant_id, client_id, 0, rid)["items"]
+    if not rows:
+        missing()
+    return rows[0]
+
+
 def shown(db, run):
     """For the report of a run: what holds it now, what no model wrote, and what the brand allows today."""
-    waiting = next((line for line in reversed(run.journal) if line["outcome"] != "routing_policy"), {})
     pooled = db.get_bind().dialect.name == "postgresql" and db.scalar(
         text("select execution_mode from workforce_runs where id=:r"), {"r": run.id}) == "pool"
-    return {"waiting": waiting["route"]["why"] if run.state == "queued" and waiting.get("outcome") == "waiting" else None,
+    return {"waiting": _waiting(run),
             "template_skills": template_skills(run),
             "template_why": sorted({line["route"]["why"] for line in run.journal if line.get("route", {}).get("taken") == "deterministic"}),
             "pinned": pinned(run), "template_path": not pooled and not run.knowledge.get("workflow"),
