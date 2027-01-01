@@ -1,14 +1,15 @@
 """One screen for the owner of the business (AD-27): for one month the money spent and its cap, the work, the customers and the revenue;
 and, as of now, the risks and the decisions that wait. Everything is derived on read from the records of the other screens and names the
-screen it comes from. A figure without a record is null, never zero. One journal query serves all campaigns, so the number of queries
+screen it comes from. A figure without a record is null, never zero. Batched journal queries serve all campaigns, so the number of queries
 does not grow with them."""
 from datetime import timedelta
 from typing import Annotated
 
 from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy import func, select
+from sqlalchemy import case, func, select, tuple_
 from sqlalchemy.orm import Session
 
+from . import brand_memory
 from .billing import clock
 from .billing_models import BillingInvoice, BillingRefund
 from .campaign_operations import OP, state_of
@@ -28,12 +29,12 @@ router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["Owner overview"])
 PLANS, SANDBOX = ("campaign_plan", "campaign_plan_approve"), ("campaign_sandbox_v1", OP)
 MAX_CAMPAIGNS, MAX_DECISIONS, NEAR_CAP_PERCENT = 100, 20, 80
 FIGURES = ("spent_vnd", "cap_vnd", "used_vnd", "remaining_vnd", "finished", "running", "late", "requests", "customers", "revenue_vnd")
-KINDS = ("plan", "spend_lock", "action", "assign_request", "document", "refund", "optimization", "external_action")  # the order of the list
+KINDS = ("plan", "spend_lock", "action", "assign_request", "document", "refund", "brand_memory", "optimization", "external_action")  # the order of the list
 LIMITS = ["All money is simulated VND of the lab; it is not matched with a bank, an advertising account or an ERP.",
           "Money spent is the cost of the actions that ran. Production cost and AI cost are on the campaign and operations screens.",
           "The cap belongs to the whole approved plan or its spend lock, not to one month.",
           "Work is counted from approved plans; a customer is one order confirmed and not cancelled in the month, or one completed visit.",
-          "Decisions on brand memory, positioning drafts, translations and discovery answers are not listed; quotes and contracts wait for the customer."]
+          "Brand memory groups actionable proposals per brand with a listed campaign. Decisions on positioning drafts, translations and discovery answers are not listed; quotes and contracts wait for the customer."]
 
 
 def _source(campaign, area=None, screen="campaigns"):
@@ -147,6 +148,32 @@ def _decisions(campaign, plans, plan, state, me):
     return found
 
 
+def _waiting_memory(db, tenant_id, me, campaigns):
+    """One link per visible brand. Only approvers reach this read, and only the destination receives the text."""
+    targets = {}
+    for campaign in campaigns.values():
+        targets.setdefault((campaign.client_id, campaign.brand_id), campaign)
+    if not targets:
+        return []
+
+    record = KnowledgeCommand
+    # A decision (including withdrawal) closes its own revision. A correction opens a higher one.
+    # Compare the newest revision by another writer to all own revisions and all decisions.
+    revision = record.result["revision"].as_integer()
+    other = (record.operation == brand_memory.ITEM) & (record.actor != me)
+    pending = (select(record.client_id, record.brand_id)
+               .where(record.tenant_id == tenant_id, record.operation.in_((brand_memory.ITEM, brand_memory.DECISION)),
+                      tuple_(record.client_id, record.brand_id).in_(list(targets)))
+               .group_by(record.client_id, record.brand_id, record.result["item_id"].as_string())
+               .having(func.max(case((other, revision), else_=0)) > func.max(case((other, 0), else_=revision)))
+               .subquery())
+    counts = {(client, brand): count for client, brand, count in db.execute(
+        select(pending.c.client_id, pending.c.brand_id, func.count()).group_by(pending.c.client_id, pending.c.brand_id))}
+    return [{"kind": "brand_memory", "yours": True, "count": min(counts[key], brand_memory.LISTED),
+             "more": counts[key] > brand_memory.LISTED, "brand": campaign.brand_name, "source": _source(campaign, "memory")}
+            for key, campaign in targets.items() if key in counts]
+
+
 def _waiting_records(db, user, tenant_id, campaigns):
     """Documents submitted for review and external requests, which are rows of their own and not journal entries."""
     doc, ask = Deliverable, ActionRequest
@@ -180,7 +207,7 @@ def owner_overview(tenant_id: str, user: Annotated[User, Depends(current_user)],
         raise HTTPException(422, "Choose the current month or an earlier one")
     end = _start(number + 1)
     closing = now if number == running else aware(end) - timedelta(microseconds=1)
-    known = (select(Campaign.id, Campaign.name, Campaign.brand_id, Client.name.label("client")).join(Brand, Brand.id == Campaign.brand_id)
+    known = (select(Campaign.id, Campaign.name, Campaign.brand_id, Brand.client_id, Brand.name.label("brand_name"), Client.name.label("client")).join(Brand, Brand.id == Campaign.brand_id)
              .join(Client, Client.id == Brand.client_id).where(Campaign.tenant_id == tenant_id, Brand.tenant_id == tenant_id, *scope))
     count = db.scalar(select(func.count()).select_from(known.subquery()))
     campaigns = {row.id: row for row in db.execute(known.order_by(Campaign.name, Campaign.id).limit(MAX_CAMPAIGNS))}
@@ -196,6 +223,7 @@ def owner_overview(tenant_id: str, user: Annotated[User, Depends(current_user)],
         risks += _risks(campaign, plan, state, now, approvers)
         decisions += _decisions(campaign, plans, plan, state, user.id)
     decisions += _waiting_records(db, user, tenant_id, campaigns)
+    decisions += _waiting_memory(db, tenant_id, user.id, campaigns)
     if client_id is None and (refunds := db.scalar(select(func.count()).where(BillingRefund.tenant_id == tenant_id, BillingRefund.status == "requested"))):
         decisions.append({"kind": "refund", "count": refunds, "yours": True, "source": {"screen": "billing"}})
     decisions.sort(key=lambda d: (not d["yours"], KINDS.index(d["kind"])))

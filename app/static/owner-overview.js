@@ -29,6 +29,7 @@ function createOwnerOverview(api) {
     plan:d=>'Duyệt kế hoạch «'+d.subject+'», ngân sách '+vnd(d.amount_vnd), spend_lock:d=>'Duyệt khóa chi với trần '+vnd(d.amount_vnd),
     action:d=>'Cho phép chạy việc «'+d.subject+'», chi phí '+vnd(d.amount_vnd), assign_request:d=>'Giao người phụ trách cho '+count(d.count)+' yêu cầu của khách',
     document:d=>'Duyệt tài liệu «'+d.subject+'»', refund:d=>'Quyết '+count(d.count)+' yêu cầu hoàn tiền thuê bao AMC', optimization:d=>'Duyệt đề xuất cải thiện: '+d.subject,
+    brand_memory:d=>'Xem xét bộ nhớ thương hiệu · '+d.brand+' · '+count(d.count)+(d.more?'+':'')+' đề xuất',
     external_action:d=>'Yêu cầu hành động ra bên ngoài «'+d.subject+'» (AMC đang chặn mọi hành động ra ngoài)',
   };
   function link(parent,source,text,about) {
@@ -199,7 +200,7 @@ function createOwnerOverview(api) {
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
-    node(scope,'p','Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá. Xem riêng trong từng khách hàng hoặc chiến dịch.');
+    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá. Xem riêng trong từng khách hàng hoặc chiến dịch.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     actionList(view.risks,data.risks,false);
   }

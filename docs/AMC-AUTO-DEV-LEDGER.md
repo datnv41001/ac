@@ -228,29 +228,27 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS202](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS203](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-### AD-39 · WF-03 · MS203
+### AD-27 · Tổng quan · MS204
 
 | Trường | Nội dung |
 |---|---|
-| 1. Task ID | AD-39 · MS203, ưu tiên 1. Điều phối ghi. |
-| 2. Background | MS202 tái hiện 6 ca xác nhận nhầm khi đổi hoặc thiếu mã lần chạy, phiên bản gửi, lần sửa đã duyệt. |
-| 3. Business objective | QA cần biết kết quả khách hàng có thuộc đúng bản đã bàn giao hay không. |
-| 4. Canonical references | Mục 7 AD-39, app/handoff_outcome.py, app/delivery.py và scripts/provenance_chain.py. |
-| 5. Current baseline commit | datnv41001/ac d200b35495237a2022e8be8ffe182d41d46e2281 · CI #504. |
-| 6. Scope | Kiểm chuỗi bàn giao WF-03, biên nhận tối giản, kiểm từ tệp và từ API trong lab. |
-| 7. Non-scope | Không thay quyền, trạng thái lưu, API, SQL, gateway, nội dung khách hàng hay lịch sử xác minh. |
-| 8. Functional requirements | So mã lần chạy, bản gửi và lần sửa đã duyệt cùng trạng thái, tài liệu, mã chia sẻ và mã băm. |
-| 9. Technical constraints | Bản gửi và lần sửa có thể khác số. Sai lệch có ưu tiên trên dữ liệu thiếu. |
-| 10. Acceptance criteria | Không xác nhận thiếu hoặc sai. Giữ ba trạng thái và quy ước mã thoát. |
-| 11. Test requirements | Tệp mô phỏng, trả về sai kiểu, từ chối QA và gửi lại trên SQLite, PostgreSQL lab. Ruff, CI. |
-| 12. Security requirements | Báo cáo tối giản không chứa đường dẫn, định danh, ghi chú, nội dung hoặc khóa lạ. |
-| 13. Dependencies | Python đã duyệt, API lab và đầu ra tĩnh. Đường có mô hình chờ quyền. |
-| 14. Budget | Không chi tiền, không gọi mô hình. Giới hạn theo sổ. |
-| 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi công cụ về d200b354. Xem evidence/AD-39/MS203. |
-
-**MS203** · 661823e417 tích hợp. Xem A–D.
+| 1. Task ID | AD-27 · MS204. Điều phối ghi. |
+| 2. Background | MS203 tái hiện đổi chiến dịch thủ công rồi mở lại liên kết nhưng vẫn ở lựa chọn cũ. |
+| 3. Business objective | Chủ doanh nghiệp thấy đúng số đề xuất bộ nhớ đang chờ mình xem xét. |
+| 4. Canonical references | Mục 7, app/brand_memory.py, app/owner_overview.py và AMC-STYLE-GUIDE.md. |
+| 5. Current baseline commit | datnv41001/ac 25d7efaf979647049c318acb011c259c66da673c · CI #505. |
+| 6. Scope | Tổng quan, liên kết chiến dịch và danh sách bộ nhớ theo thương hiệu. |
+| 7. Non-scope | Không thay quyền duyệt, mô hình, SQL lưu trữ hay tác vụ ngoài. |
+| 8. Functional requirements | Đếm bản mới nhất chờ người khác duyệt một lần theo thương hiệu trong tập chiến dịch hiển thị. |
+| 9. Technical constraints | Truy vấn theo lô. Dùng cùng thứ tự đề xuất và giới hạn như danh sách đích. |
+| 10. Acceptance | Không đếm trùng, không hiện ngoài phạm vi hoặc tự duyệt. Bàn phím mở đúng chiến dịch. |
+| 11. Test plan | API SQLite, PostgreSQL lab, trình duyệt 390 và 1440 px, sáng tối, quy tắc giao diện, CI. |
+| 12. Security requirements | Không chuyển nội dung bộ nhớ hay tên người viết vào tổng quan. |
+| 13. Dependencies | Python đã duyệt, Chromium lab. |
+| 14. Budget | Không chi tiền hay gọi mô hình. Giới hạn theo sổ. |
+| 15. Stop, rollback, handoff | Dừng khi sai quyền, khóa hoặc SHA. Lùi 25d7efaf. Xem evidence/AD-27/MS204. |
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

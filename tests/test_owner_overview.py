@@ -414,3 +414,77 @@ def test_work_the_customer_accepted_is_finished_and_a_document_waits_for_the_per
         assert at < aware(receipt.effective_at)
         units = [owner_overview._state(rows, moment)[2]["work_units"] for moment in (at - timedelta(microseconds=1), at)]
     assert [bool(u.get(receipt.result["entity_id"], {}).get("acceptance")) for u in units] == [False, True]
+
+
+def test_brand_memory_counts_only_the_latest_proposals_this_approver_can_decide(api, agency, monkeypatch):
+    from test_brand_memory import correct, decide, memory, states, write
+
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    owner, admin = walk.owner, walk.approver
+    editor = reader(api, owner, "editor")
+    path = f"{walk.base}/clients/{walk.client}/brands/{walk.brand}/knowledge"
+
+    def waiting(actor):
+        return of(walk.see(actor)["decisions"]["items"], "brand_memory")
+
+    first = accepted(write(api, editor, path, "Use the short brand name", learned_in=walk.cid))
+    own = accepted(write(api, owner, path, "Put the size first"))
+    assert set(states(api, owner, path).values()) == {"proposed"}
+    [row] = waiting(owner)
+    assert row["yours"] is True and row["count"] == 1
+    assert row["source"] == {"screen": "campaigns", "area": "memory", "brand": walk.brand, "campaign": walk.cid}
+    [both] = waiting(admin)
+    assert both["yours"] is True and both["count"] == 2
+    monkeypatch.setattr("app.brand_memory.LISTED", 1)
+    listed = accepted(api.get(memory(path), headers=owner["headers"]))
+    assert listed["more"] and listed["items"][0]["item_id"] == first["item_id"]
+    assert waiting(owner)[0]["count"] == 1 and not waiting(owner)[0]["more"]
+    assert waiting(admin)[0]["count"] == 1 and waiting(admin)[0]["more"]
+    assert "Use the short brand name" not in str(waiting(owner))
+    assert decide(api, owner, path, own, "approve").status_code == 409
+    accepted(decide(api, owner, path, first, "approve"))
+    assert waiting(owner) == []
+    accepted(decide(api, admin, path, own, "reject"))
+    assert waiting(admin) == []
+
+    # The older approval does not close the correction. Only its latest author is excluded.
+    revised = accepted(correct(api, owner, path, first, "Use the short name on labels"))
+    assert waiting(owner) == [] and [r["count"] for r in waiting(admin)] == [1]
+    latest = accepted(correct(api, editor, path, revised, "Use the full name on labels"))
+    assert [r["count"] for r in waiting(owner)] == [1] == [r["count"] for r in waiting(admin)]
+    accepted(decide(api, editor, path, latest, "withdraw"))
+    assert waiting(owner) == waiting(admin) == []
+
+
+def test_brand_memory_has_one_link_per_visible_brand_inside_the_selected_client(api, agency, monkeypatch):
+    from test_brand_memory import campaign, write
+
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    editor = reader(api, walk.owner, "editor")
+    other_client = next(iter(walk.other["clients"]))
+    other_brand = next(iter(walk.other["brands"]))
+    hidden = create(api, walk.base + "/brands", walk.owner, {"client_id": walk.client, "name": "No campaign yet"})
+    for client, brand in ((walk.client, walk.brand), (other_client, other_brand), (walk.client, hidden["id"])):
+        path = f"{walk.base}/clients/{client}/brands/{brand}/knowledge"
+        accepted(write(api, editor, path))
+        if brand == walk.brand:
+            campaign(api, walk.owner, path, "Another launch")
+            accepted(write(api, editor, path, "Spell out the unit"))
+
+    def counts(**params):
+        seen = walk.see(**params)
+        brands = {c["id"]: c["sources"]["work"]["brand"] for c in seen["campaigns"]}
+        rows = of(seen["decisions"]["items"], "brand_memory")
+        assert len(rows) == len({r["source"]["brand"] for r in rows}) == seen["decisions"]["yours"]
+        for row in rows:
+            source = row["source"]
+            assert source["brand"] == brands[source["campaign"]]
+        return {r["source"]["brand"]: r["count"] for r in rows}
+
+    assert counts() == {walk.brand: 2, other_brand: 1}
+    assert counts(client_id=walk.client) == {walk.brand: 2}
+    assert counts(client_id=other_client) == {other_brand: 1}
+    for actor in (editor, reader(api, walk.owner, "viewer"), walk.customer, account(api, "Elsewhere")):
+        walk.see(actor, 404)
+    monkeypatch.setattr(owner_overview, "MAX_CAMPAIGNS", 1)
+    assert counts() == {walk.brand: 2}  # Only "Another launch" fits.

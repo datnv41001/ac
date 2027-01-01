@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS204 · 01/01/2027.** [Tổng quan](DEVELOPMENT.md#bộ-nhớ-thương-hiệu-ms204) có một dòng chờ xem xét cho mỗi thương hiệu có chiến dịch hiển thị và đề xuất của người khác. Đã kiểm trên SQLite, PostgreSQL và Chromium trong lab. Còn bản dịch, công cụ và lựa chọn mô hình.
+
 **MS203 · 01/01/2027.** [Chuỗi bàn giao WF-03](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203) có phép kiểm bảy trường và chế độ xuất trạng thái tối giản. AD-39 còn chờ chạy lại có mô hình.
 
 **MS202 · 01/01/2027.** [Đo thứ tự trường WF-03](WF03-FIELD-ORDER.md) trong hành trình và khi phát lại. Đã kiểm trên dữ liệu mô phỏng với PostgreSQL 16. AD-51(b) chờ quyết định. Giữ nguyên tiêu chí AD-46 và kết quả lịch sử.

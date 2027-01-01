@@ -97,7 +97,7 @@
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api, options=>unsaved.mayLeave(options));
   const rivalPrices = createRivalPrices(api);
-  const brandMemory = createBrandMemory(api);
+  const brandMemory = createBrandMemory(api, options=>unsaved.mayLeave(options), board=>unsaved.hasPending(board));
   const optimizationQuestions = createOptimizationQuestions(api);
   const supportDesk = createSupportDesk(api);
   const supportOps = createSupportOps(api);
@@ -120,7 +120,7 @@
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
     if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
-    if(campaign)brandMemory.follow(campaign.id);
+    if(campaign)brandMemory.follow(campaign.id,focus && params.get('area')==='memory');
     if(campaign)optimizationQuestions.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {

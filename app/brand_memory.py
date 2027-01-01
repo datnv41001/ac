@@ -208,7 +208,12 @@ def _record(store, body, item_id=None):
 
 @router.get(BRAND)
 def listing(store=Depends(reader)):
-    found = sorted(items(store, store.now()).values(), key=lambda i: (i["state"] in ("in_use", "proposed"), parse_time(i["written_at"]), i["item_id"]), reverse=True)
+    def priority(item):
+        # Keep actionable proposals reachable from the owner overview, even at the page limit.
+        waiting = store.approver and item["state"] == "proposed" and item["written_by"] != store.actor
+        return waiting, item["state"] in ("in_use", "proposed"), parse_time(item["written_at"]), item["item_id"]
+
+    found = sorted(items(store, store.now()).values(), key=priority, reverse=True)
     return {"items": found[:LISTED], "more": len(found) > LISTED, "may_decide": store.approver}
 
 

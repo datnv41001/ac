@@ -283,3 +283,129 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
             assert worker.locator("[data-figure]").count() == 0 and worker.errors == []
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_reopens_the_same_memory_link_after_a_manual_brand_change(api):  # noqa: F811
+    from time import perf_counter
+    from urllib.parse import parse_qs, urlsplit
+
+    from agency_fixtures import account
+    from knowledge_fixtures import scope
+    from test_brand_memory import campaign, staff, write
+
+    owner = account(api, "MemoryOwner")
+    editor = staff(api, owner, "editor", "MemoryAuthor")
+    path_a = scope(api, owner, "Xưởng gốm")
+    path_b = scope(api, owner, "Xưởng mộc")
+    a = campaign(api, owner, path_a, "Bộ ấm trà")
+    b = campaign(api, owner, path_b, "Bàn ăn")
+    note_a = "Dùng tên men ngọc cho bộ ấm trà"
+    note_b = "Ghi rõ loại gỗ của bàn ăn"
+    accepted(write(api, editor, path_a, note_a, learned_in=a["id"]))
+    accepted(write(api, owner, path_b, note_b, learned_in=b["id"]))
+
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page(viewport={"width": 1440, "height": 900}, color_scheme="light", has_touch=True)
+            errors = []
+            page.on("pageerror", lambda error: errors.append(str(error)))
+            page.goto(origin + "/?workspace=" + owner["tenant"] + "#/owner")
+            login = page.locator("#login-form")
+            login.get_by_label("Email").fill(owner["email"])
+            login.get_by_label("Mật khẩu").fill(owner["password"])
+            login.get_by_role("button").press("Enter")
+            expect(page.locator("#workspace")).to_be_visible()
+            expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+            waiting = page.locator("#owner-decisions")
+            link = waiting.get_by_role("link", name="Xem xét bộ nhớ thương hiệu")
+            expect(link).to_have_count(1)
+            expect(waiting).not_to_contain_text(note_a)
+            expect(waiting).not_to_contain_text(note_b)
+            href = link.get_attribute("href")
+            assert href.startswith("#/campaigns?")
+            assert parse_qs(urlsplit(href[1:]).query) == {"brand": [a["brand_id"]], "campaign": [a["id"]], "area": ["memory"]}
+            desk = page.locator("#brand-memory")
+            picker = desk.locator("#memory-campaign")
+            for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    expect(link).to_be_visible()
+                    assert link.bounding_box()["height"] >= 44
+                    assert page.evaluate(MEASURE) == {"wide": 0, "low": [], "pale": []}
+                    if folder := os.getenv("OWNER_SHOTS"):
+                        page.screenshot(path=f"{folder}/owner-memory-{width}-{theme}.png", full_page=True, animations="disabled")
+                    started = perf_counter()
+                    if width == 1440:
+                        link.click()
+                    else:
+                        link.tap()
+                    expect(picker).to_have_value(a["id"])
+                    expect(desk).to_contain_text(note_a)
+                    expect(picker).to_be_focused()
+                    if folder:
+                        with open(f"{folder}/memory-timing.txt", "a", encoding="utf8") as timings:
+                            print(width, theme, round((perf_counter() - started) * 1000), file=timings)
+                    page.go_back()
+                    expect(link).to_be_visible()
+
+            def open_a():
+                expect(link).to_have_attribute("href", href)
+                link.focus()
+                page.keyboard.press("Enter")
+                expect(picker).to_have_value(a["id"])
+                expect(desk).to_contain_text(note_a)
+                expect(desk).not_to_contain_text(note_b)
+                expect(picker).to_be_focused()
+                expect(desk.get_by_role("button", name="Duyệt", exact=True)).to_be_visible()
+
+            open_a()
+            picker.select_option(b["id"])
+            expect(desk).to_contain_text(note_b)
+            expect(desk).not_to_contain_text(note_a)
+            expect(desk.get_by_role("button", name="Duyệt", exact=True)).to_have_count(0)
+
+            # The URL still names A. Wait for fresh picker options to prove a passive refresh kept B.
+            added = campaign(api, owner, path_b, "Ghế ăn")
+            page.locator("#refresh").press("Enter")
+            expect(picker.locator(f'option[value="{added["id"]}"]')).to_have_count(1)
+            expect(picker).to_have_value(b["id"])
+            expect(desk).to_contain_text(note_b)
+
+            # A second explicit visit must override that manual choice, even with an identical URL.
+            page.go_back()
+            open_a()
+            # A collapsed writing form remains a draft on the same campaign.
+            summary = desk.get_by_text("Ghi một điều mới học", exact=True)
+            summary.press("Enter")
+            draft = desk.locator("#memory-board > details").get_by_label("Điều đã học")
+            draft.fill("Cần kiểm thêm màu men")
+            summary.press("Enter")
+            page.go_back()
+            open_a()
+            summary.press("Enter")
+            expect(draft).to_have_value("Cần kiểm thêm màu men")
+            draft.fill("")
+            summary.press("Enter")
+            reason = desk.get_by_label("Lý do quyết định")
+            reason.fill("Đã xem mẫu men")
+            picker.select_option(b["id"])
+            page.get_by_role("dialog").get_by_role("button", name="Ở lại").press("Enter")
+            expect(picker).to_have_value(a["id"])
+            expect(reason).to_have_value("Đã xem mẫu men")
+            expect(desk).not_to_contain_text(note_b)
+            page.locator("#refresh").press("Enter")
+            page.get_by_role("dialog").get_by_role("button", name="Ở lại").press("Enter")
+            expect(reason).to_have_value("Đã xem mẫu men")
+            expect(picker).to_have_value(a["id"])
+            desk.get_by_role("button", name="Duyệt", exact=True).press("Enter")
+            expect(desk.locator("#memory-notice")).to_have_text("Đã ghi nhận.")
+            page.go_back()
+            expect(waiting).to_contain_text("Không có việc nào chờ quyết định.")
+            expect(link).to_have_count(0)
+            assert errors == []
+        finally:
+            browser.close()

@@ -133,6 +133,7 @@ function createUnsavedGuard({open}) {
 
   return {
     unsaved,
+    hasPending: within => pending().some(el => within.contains(el)),
     /* True when nothing is lost or the person lets it go. `keeps` is a selector of forms the next step leaves as they are. */
     async mayLeave({keeps, within, except} = {}) {
       if (answer) return false;

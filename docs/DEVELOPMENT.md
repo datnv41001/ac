@@ -77,6 +77,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 42. MS201 kiểm [hai sổ điều chỉnh](V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) với `tests/test_forecast_history.py` trên SQLite và PostgreSQL lab. Kiểm số học ở `tests/test_reduction_math.py`. Chạy Chromium bằng `tests/browser_variance.py` cùng `tests/test_interface_style.py`. Ca giao diện dùng phản hồi giả lập cho phần dư và thu hồi vai trò trong cơ sở dữ liệu thử.
 43. MS202 kiểm [thứ tự trường WF-03](WF03-FIELD-ORDER.md) bằng nhà cung cấp mô phỏng. Bốn tệp kiểm thử thuần chạy cùng nhóm nhanh của CI. Không cần máy chủ mô hình.
 44. MS203 kiểm tệp bàn giao bằng `tests/test_provenance_chain.py` và kiểm vòng đời phát hành bằng `tests/test_handoff_outcome.py`. Xem [biên nhận tối giản](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203).
+45. MS204 kiểm [việc chờ duyệt bộ nhớ](#bộ-nhớ-thương-hiệu-ms204) trên tổng quan. CI chạy hai ca API mới trên mỗi cơ sở dữ liệu và một hành trình trình duyệt.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -108,3 +109,14 @@ Dùng môi trường thử tách biệt và dữ liệu giả. PostgreSQL cần 
 - [Đối chiếu công nghệ](GITHUB_RESEARCH_AND_REUSE.md) · [Kiến trúc](ADR-001-OWN-SaaS-CORE.md) · [Đặc tả gốc](PRODUCT_SPEC_V1.md)
 
 Giữ thông báo bản quyền Open Props theo MIT và Be Vietnam Pro theo OFL-1.1 khi phân phối. Kiểm phụ thuộc bằng [SBOM](../scripts/sbom.py) và [trạng thái giấy phép](../LICENSE-STATUS.md) trước khi tái sử dụng thương mại.
+
+## Bộ nhớ thương hiệu MS204
+
+Trong **Doanh nghiệp của bạn → Đang chờ quyết định**, chủ doanh nghiệp hoặc quản trị viên chọn **Xem xét bộ nhớ thương hiệu** để mở chiến dịch. Dùng phím Enter để đến bộ chọn chiến dịch. Kiểm nội dung tại mục *Điều đã học về thương hiệu*. Khi có bản nháp, chọn *Ở lại* để giữ bản nháp ở chiến dịch cũ.
+
+- Việc chờ xử lý tính ở hiện tại, kể cả khi xem báo cáo tháng trước. Một dòng ứng với một thương hiệu trong phạm vi khách và tối đa 100 chiến dịch đang được tổng hợp. Liên kết chọn chiến dịch đầu tiên theo tên rồi mã. Thương hiệu chưa có chiến dịch trong tập này chưa có liên kết.
+- Chỉ tính bản sửa mới nhất, do người khác viết và chưa có quyết định. Dòng tổng quan chỉ có tên thương hiệu, số đề xuất và đường dẫn. Khi có hơn 200 đề xuất cần xử lý, danh sách bộ nhớ ưu tiên 200 đề xuất mới nhất có thể xem xét và tổng quan ghi 200+. Tối đa 20 dòng quyết định thuộc mọi loại trên tổng quan.
+- Mục hết hạn hoặc mất nguồn có thể bị từ chối. API kiểm lại nguồn, thời hạn, phiên bản và quyền khi duyệt. Người viết có thể rút đề xuất của mình tại màn chiến dịch.
+- Mở liên kết chủ động chọn lại đúng chiến dịch. Làm mới nền giữ lựa chọn thủ công và biểu mẫu đang sửa.
+
+Kiểm tra trong lab bằng hai ca có tên bắt đầu bằng `test_brand_memory_` ở `tests/test_owner_overview.py` và `tests/browser_owner_overview.py::test_owner_reopens_the_same_memory_link_after_a_manual_brand_change`. Đặt `OWNER_SHOTS` tới thư mục bằng chứng riêng để lưu ảnh và thời gian từ thao tác tới khi hiện đề xuất và tiêu điểm. Lùi về 25d7efaf theo quy trình Git nếu cần, giữ nguyên nhật ký nghiệp vụ.

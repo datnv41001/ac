@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS204 · Duyệt bộ nhớ thương hiệu · 01/01/2027
+
+Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. AD-27 đã đưa [việc chờ xem xét](docs/DEVELOPMENT.md#bộ-nhớ-thương-hiệu-ms204) lên tổng quan. Lượt kế kiểm bản dịch chờ bàn giao theo ngôn ngữ và lần duyệt nguồn. Phải có màn đích đúng quyền trước khi tạo liên kết từ tổng quan. H801 vẫn chờ lệnh.
+
 ## MS203 · Xác minh bàn giao WF-03 · 01/01/2027
 
 Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. AD-39 đã kiểm chuỗi bằng tệp mô phỏng và API lab. [Hướng dẫn](docs/AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203) phân biệt phiên bản gửi với lần sửa đã duyệt. Còn chờ lần chạy mô hình được phép. Bước tiếp theo là AD-27, hiển thị việc chờ duyệt bộ nhớ thương hiệu trên tổng quan chủ doanh nghiệp.

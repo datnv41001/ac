@@ -1,5 +1,5 @@
 /* What earlier work taught about this brand, shown where a campaign starts. Text from people is written with textContent only. */
-function createBrandMemory(api) {
+function createBrandMemory(api,mayLeave,hasPending) {
   const by=id=>document.getElementById(id);
   const panel=by('brand-memory'), picker=by('memory-campaign'), board=by('memory-board'), notice=by('memory-notice');
   const kinds={decision:'Quyết định',correction:'Điều cần sửa',preference:'Sở thích của khách'};
@@ -26,20 +26,37 @@ function createBrandMemory(api) {
     return '/api/tenants/'+encodeURIComponent(tenant)+'/clients/'+encodeURIComponent(brand.client_id)+'/brands/'+encodeURIComponent(brand.id);
   }
   function clear() {epoch++;board.replaceChildren();notice.textContent='';}
+  const editing=()=>hasPending?.(board) || board.querySelector('details[open]>form') || [...board.querySelectorAll('article>form input')].some(input=>input.value);
   function scope(nextTenant,nextRole,campaigns,brandRows,user) {
     if(nextTenant!==tenant || nextRole!==role || user!==actor || !campaigns.some(row=>row.id===cid)){clear();cid=followed='';}
     tenant=nextTenant;role=nextRole;actor=user;rows=campaigns;brands=brandRows;
     panel.hidden=!tenant || role==='client_viewer' || !rows.length;
     picker.replaceChildren(new Option('Chọn chiến dịch',''),...rows.map(row=>new Option(row.name,row.id)));picker.value=cid;
     // A refresh reads the memory again, unless somebody is writing in a form.
-    if(cid && !board.querySelector('details[open]>form') && ![...board.querySelectorAll('article>form input')].some(input=>input.value))load();
+    if(cid && !editing())load(true);
   }
-  const open=id=>{clear();cid=id;picker.value=id;load();};
+  async function open(id,focus=false) {
+    const turn=epoch;
+    if(cid && mayLeave){
+      picker.value=cid;
+      const allowed=await mayLeave({within:board});
+      if(turn!==epoch)return;
+      if(!allowed){notice.textContent='Đã giữ bản nháp ở chiến dịch đang chọn.';picker.focus();return;}
+    }
+    clear();cid=id;picker.value=id;load();
+    if(focus)picker.focus();
+  }
   picker.addEventListener('change',()=>open(picker.value));
   // The campaign opened by a link or in the control room is the one a person starts working on. Each is followed once, so that a refresh keeps the choice made here.
-  function follow(id) {
-    if(id===followed || !rows.some(row=>row.id===id))return;
-    followed=id;if(id!==cid)open(id);
+  function follow(id,explicit=false) {
+    // Background refresh keeps a manual choice. An owner link always targets its own campaign.
+    if((!explicit && id===followed) || !rows.some(row=>row.id===id))return;
+    followed=id;
+    if(id!==cid)open(id,explicit);
+    else if(explicit){
+      if(!editing())load(true);
+      picker.focus();
+    }
   }
   by('engine-select').addEventListener('change',event=>follow(event.target.value));
   const who=id=>id===actor?'bạn':'mã '+id.slice(0,8);
@@ -122,7 +139,7 @@ function createBrandMemory(api) {
     }
     editor(box,'Sửa lại',documents,item);
   }
-  async function load() {
+  async function load(preserveDraft=false) {
     if(!cid)return;
     const turn=++epoch;notice.textContent='Đang tải…';
     try{
@@ -130,6 +147,8 @@ function createBrandMemory(api) {
       const [offer,all,...documents]=await Promise.all([get('/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid)+'/memory'),get(root()+'/memory'),
         ...['guidelines','source'].map(kind=>get(root()+'/knowledge/revisions?limit=100&kind='+kind))]);
       if(turn!==epoch)return;
+      // A user may start a draft while a passive read is in flight.
+      if(preserveDraft && editing()){notice.textContent='';return;}
       const papers=documents.flat(), used=new Set(offer.items.map(item=>item.item_id));
       board.replaceChildren();
       add(board,'h4','Nên nhớ khi làm chiến dịch này ('+offer.items.length+(offer.more?'+':'')+')');
