@@ -1,7 +1,7 @@
 /* The screen of the business owner (AD-27): the month in four figures, then the decisions and the risks of today. The server derives
    every figure from the other screens and says null for what nobody recorded; that is written as "Chưa có số liệu", never as 0.
    Every text from the server is written with textContent. */
-function createOwnerOverview(api) {
+function createOwnerOverview(api,unsaved) {
   const section=document.getElementById('owner-overview');
   let tenant='', role='', user='', clients='', month='', client='', epoch=0, view=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
@@ -166,9 +166,22 @@ function createOwnerOverview(api) {
     node(words,'h2','Doanh nghiệp của bạn').id='owner-title';
     node(words,'p','Số liệu thử nghiệm · tiền mô phỏng (VND)');
     if(!reads()){node(section,'p','Chỉ chủ doanh nghiệp và quản trị viên xem được màn này.');view=null;return;}
-    const pick=(label,change)=>{const s=node(node(head,'label',label),'select');s.setAttribute('aria-label',label);s.onchange=()=>change(s.value);return s;};
-    const months=pick('Tháng',value=>{month=value;load();});
-    const customers=pick('Xem số của',value=>{client=value;lists(null);load();});
+    const pick=(label,current,change)=>{
+      const s=node(node(head,'label',label),'select');
+      s.setAttribute('aria-label',label);
+      s.onchange=async()=>{
+        const before=epoch, next=s.value;
+        s.value=current();
+        if(view.decisions.querySelector('form[aria-busy=true]'))return;
+        if(await unsaved.mayLeave({within:view.decisions}) && before===epoch && s.isConnected){
+          s.value=next;
+          change(next);
+        }
+      };
+      return s;
+    };
+    const months=pick('Tháng',()=>month,value=>{month=value;load();});
+    const customers=pick('Xem số của',()=>client,value=>{client=value;lists(null);load();});
     customers.append(new Option('Tất cả khách hàng',''),...JSON.parse(clients).map(([id,name])=>new Option(name,id)));
     customers.value=client;
     const status=node(section,'p','','owner-status');status.setAttribute('role','status');
@@ -278,10 +291,15 @@ function createOwnerOverview(api) {
       actionList(more,other,true);
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
-    if(reads() && data.campaigns.length)translationQueue(view.decisions,data.campaigns,empty);
+    if(reads() && data.campaigns.length){
+      const snapshot=epoch;
+      ownerToolQueue({api,node,parent:view.decisions,empty,tenant,user,unsaved,client,customers:new Map(JSON.parse(clients)),
+        campaigns:data.campaigns,active:()=>epoch===snapshot});
+      translationQueue(view.decisions,data.campaigns,empty);
+    }
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
-    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch được kiểm riêng theo khách hàng, mỗi trang kiểm tối đa 10 bản.');
+    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch và đề xuất công cụ AI được kiểm riêng theo khách hàng, tối đa 10 mục mỗi trang.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     actionList(view.risks,data.risks,false);
   }
@@ -326,6 +344,6 @@ function createOwnerOverview(api) {
     if(!same)build();
     load();
   }
-  new MutationObserver(load).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
+  new MutationObserver(()=>{if(!view || !unsaved.hasPending(view.decisions))load();}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
   return {scope};
 }

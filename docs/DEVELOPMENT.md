@@ -80,6 +80,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 45. MS204 kiểm [việc chờ duyệt bộ nhớ](#bộ-nhớ-thương-hiệu-ms204) trên tổng quan. CI chạy hai ca API mới trên mỗi cơ sở dữ liệu và một hành trình trình duyệt.
 46. MS205 kiểm [bàn giao bản dịch](#bàn-giao-bản-dịch-ms205) trong lab. CI nhánh chạy ba ca API mới trên SQLite, ca nguồn thay đổi trên PostgreSQL và ba hành trình Chromium.
 47. MS206 kiểm [bản dịch chờ duyệt](#bản-dịch-chờ-duyệt-ms206) trong lab. CI nhánh thêm hai ca SQLite, một ca PostgreSQL và hành trình Chromium mở đúng bản từ Tổng quan.
+48. MS207 kiểm [duyệt công cụ AI](#duyệt-công-cụ-ai-ms207). CI nhánh thêm hai ca trên cả SQLite và PostgreSQL cùng một hành trình Chromium.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -142,3 +143,12 @@ Tại **Doanh nghiệp của bạn**, chọn khách hàng rồi **Bản dịch c
 - Chỉ chủ doanh nghiệp hoặc quản trị viên được đọc. Danh sách bỏ qua bản do chính người xem dịch, bản đã giao, bản bị chặn, bản có lần duyệt QA hoặc nguồn không còn phù hợp. Khi bản mới nhất không đạt, hệ thống không lấy bản cũ thay vào.
 - GET `/api/tenants/{tenant_id}/translation-queue` nhận `client_id`, `locale` (vi-VN, en-US) và `offset` tùy chọn. Trả về thông tin nhận diện, không trả nội dung dịch. Mỗi trang kiểm tối đa 10 ứng viên. `total` là số bản đủ điều kiện trên trang. Khi có `next_offset`, tiếp tục kể cả khi trang hiện tại trống. Nếu danh sách thay đổi giữa hai lần đọc, nên kiểm tra lại từ đầu.
 - Trong lab SQLite, 4 tài liệu giả cùng chiến dịch và cùng hồ sơ nguồn cần 91 SELECT trong một yêu cầu, so với 372 SELECT khi tra riêng. Với một tài liệu, danh sách cũng dùng 91 SELECT. Chưa đo tải nhiều hồ sơ khác nhau. Mỗi yêu cầu kiểm lại nguồn, mỗi lần ghi vẫn kiểm riêng và khóa như trước.
+
+## Duyệt công cụ AI MS207
+
+1. Trong **Doanh nghiệp của bạn**, chọn khách hàng hoặc tất cả, rồi chọn **Duyệt công cụ AI**. Mỗi trang xét tối đa 10 đề xuất. Nếu còn nút **Trang sau**, có thể đi tiếp cả khi một trang không có bản phù hợp.
+2. Kiểm khách hàng, chiến dịch, vai trò và mã đề xuất. Mở đề xuất để xem lý do. So **Hiện dùng** với **Sau khi duyệt**. Danh sách mới thay toàn bộ danh sách cũ của vai trò trong chiến dịch. Công cụ không còn trong danh sách sẽ không được dùng qua quyền này.
+3. Chỉ chủ doanh nghiệp hoặc quản trị viên khác người đề xuất được duyệt. Ghi lý do rồi chọn **Duyệt danh sách**. Khi một đề xuất được duyệt, các đề xuất khác cho phiên bản cũ hết hiệu lực. Nếu dữ liệu đã thay đổi, tải lại. Nếu chưa nhận đủ biên nhận, chọn **Thử lại** ngay tại màn này để gửi lại cùng quyết định và khóa.
+4. Quyết định được ghi nội bộ. Màn này không tạo phiên, phát khóa, gọi công cụ hay chạy mô hình. Xem [quy trình công cụ và thu hồi](campaign-engine/SANDBOX-OPERATIONS.md).
+
+Dưới `/api/tenants/{tenant_id}`, GET `/ai-tool-queue` nhận client_id và offset tùy chọn. total chỉ đếm bản đủ điều kiện trên trang, previous_offset và next_offset chỉ xuất hiện khi còn trang tương ứng. Danh sách không kèm ghi chú, nội dung công cụ, mã xác thực hay biên nhận. GET `/campaigns/{campaign_id}/ai-tools/{role}/proposals/{proposal_id}` yêu cầu client_id, kiểm lại phiên bản và định nghĩa trước khi trả chi tiết. POST decisions giữ nguyên kiểm tra độc lập dưới khóa. Khi có thay đổi đồng thời, tải lại từ đầu để cập nhật các trang.

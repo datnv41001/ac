@@ -148,3 +148,14 @@ body[data-access=staff]:is([data-role=owner],[data-role=admin]) .owner-nav { dis
 #translation-queue p:empty { display:none; }
 #translation-queue .owner-list { margin-top:var(--amc-space-2); }
 #translation-queue button { margin-inline-end:var(--amc-space-2); }
+#ai-tool-queue { margin-top:var(--owner-gap); overflow-wrap:anywhere; }
+#ai-tool-status:empty { display:none; }
+#ai-tool-status:not(:empty) { margin-block:var(--amc-space-2); }
+#ai-tool-review:not(:empty), #ai-tool-review form {
+  display:grid; grid-template-columns:minmax(0,1fr); gap:var(--amc-space-2);
+}
+#ai-tool-review form div { display:flex; align-items:center; gap:var(--amc-space-2); flex-wrap:wrap; }
+#ai-tool-review input { width:100%; margin-top:var(--amc-space-1); }
+#ai-tool-queue .owner-list li { padding-block:var(--amc-space-2); }
+#ai-tool-review form button { margin:0; }
+#ai-tool-queue .owner-list button { justify-self:start; }

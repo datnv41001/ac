@@ -420,3 +420,98 @@ def test_sqlite_call_pages_preserve_append_order_with_equal_timestamps(api, agen
     assert [r["outcome"] for r in rows] == ["returned", "refused", "returned"]
     assert rows[1]["reason"] == "other_campaign"
     assert [rows[0]["id"], rows[-1]["id"]] == [last, first]
+
+
+def _assert_ai_tool_queue(api, base, actor, *expected, client_id=None):
+    params = {} if client_id is None else {"client_id": client_id}
+    queue = accepted(api.get(base + "/ai-tool-queue", headers=actor["headers"], params=params))
+    # The overview gets counts and identifiers only, never notes, tool definitions, digests or credentials.
+    assert set(queue) == {"total", "items"}
+    assert queue["total"] == len(queue["items"]) == len(expected)
+    assert {row["id"]: row for row in queue["items"]} == {
+        p["id"]: {"id": p["id"], "campaign_id": p["campaign_id"], "client_id": client, "role": p["role"],
+                  "base_revision": p["base_revision"], "tool_count": len(p["tools"])}
+        for p, client in expected}
+
+
+def test_ai_tool_queue_is_scoped_to_the_approver_client_and_tenant(api, agency):
+    from agency_fixtures import create
+
+    owner, base, ((customer, scope), (other_customer, other_scope)) = agency
+    admin, editor = reader(api, owner, "admin"), reader(api, owner, "editor")
+    a, b = (next(iter(s["clients"])) for s in (scope, other_scope))
+    first, second = (Desk(api, base + "/campaigns/" + sorted(s["campaigns"])[0], owner) for s in (scope, other_scope))
+    own = accepted(first.propose(owner, WRITER, ["campaign_brief"]))
+    theirs = accepted(second.propose(admin, WRITER, ["campaign_brief", "approved_facts"]))
+    proposal = accepted(first.propose(editor, ANALYST, ["campaign_plan"]))
+    _assert_ai_tool_queue(api, base, owner, (proposal, a), (theirs, b))
+    _assert_ai_tool_queue(api, base, admin, (proposal, a), (own, a))
+    _assert_ai_tool_queue(api, base, owner, (proposal, a), client_id=a)
+    _assert_ai_tool_queue(api, base, owner, (theirs, b), client_id=b)
+    _assert_ai_tool_queue(api, base, admin, client_id=b)
+
+    def detail(actor, item, client=a, role=ANALYST):
+        return api.get(f"{first.root}/ai-tools/{role}/proposals/{item['id']}", headers=actor["headers"], params={"client_id": client})
+
+    review = accepted(detail(owner, proposal))
+    assert review["digest"] == proposal["digest"] and review["tools"] == ["campaign_plan"] and not review["current_tools"]
+    for response in (detail(owner, own, role=WRITER), detail(editor, proposal), detail(owner, proposal, b),
+                     detail(owner, proposal, role=WRITER), detail(owner, theirs, role=WRITER)):
+        assert response.status_code == 404
+    assert first.approve(owner, WRITER, own).status_code == 409
+    accepted(first.approve(admin, WRITER, own))
+    _assert_ai_tool_queue(api, base, owner, (proposal, a), (theirs, b))
+    _assert_ai_tool_queue(api, base, admin, (proposal, a))
+
+    outsider = account(api, "OtherAgency")
+    endpoint = base + "/ai-tool-queue"
+    for actor in (editor, reader(api, owner, "viewer"), customer, other_customer, outsider):
+        assert api.get(endpoint, headers=actor["headers"]).status_code == 404
+        assert detail(actor, proposal).status_code == 404
+    away = "/api/tenants/" + outsider["tenant"]
+    foreign = create(api, away + "/clients", outsider, {"name": "Another client"})
+    _assert_ai_tool_queue(api, away, outsider)
+    assert api.get(endpoint, headers=owner["headers"], params={"client_id": foreign["id"]}).status_code == 404
+
+
+def test_ai_tool_queue_rechecks_definitions_and_closes_siblings_on_approval_or_withdrawal(api, agency, monkeypatch):
+    owner, base, ((_, scope), _) = agency
+    editor = reader(api, owner, "editor")
+    client = next(iter(scope["clients"]))
+    desk = Desk(api, base + "/campaigns/" + sorted(scope["campaigns"])[0], owner)
+    from app.knowledge_store import Store
+
+    clock = Store.now
+    with monkeypatch.context() as earlier:
+        earlier.setattr(Store, "now", lambda store: clock(store) - timedelta(minutes=1))
+        first = accepted(desk.propose(editor, WRITER, ["campaign_brief", "approved_facts"]))
+    sibling = accepted(desk.propose(editor, WRITER, ["campaign_plan"]))
+    _assert_ai_tool_queue(api, base, owner, (first, client), (sibling, client))
+    def review():
+        return api.get(f"{desk.root}/ai-tools/{WRITER}/proposals/{first['id']}", headers=owner["headers"], params={"client_id": client})
+
+    title, description, schema, read = tool_broker.TOOLS["campaign_brief"]
+    with monkeypatch.context() as patch:
+        patch.setitem(tool_broker.TOOLS, "campaign_brief", (title, description + " Revised.", schema, read))
+        _assert_ai_tool_queue(api, base, owner, (sibling, client))
+        assert review().status_code == 409
+        patch.setattr(tool_broker, "QUEUE_PAGE", 1)
+        page = accepted(api.get(base + "/ai-tool-queue", headers=owner["headers"]))
+        assert page == {"total": 0, "items": [], "next_offset": 1}
+        last = accepted(api.get(base + "/ai-tool-queue", headers=owner["headers"], params={"offset": page["next_offset"]}))
+        assert last["previous_offset"] == 0 and "next_offset" not in last and [i["id"] for i in last["items"]] == [sibling["id"]]
+        patch.setattr(tool_broker, "QUEUE_PAGE", 10)
+        assert desk.approve(owner, WRITER, first).status_code == 409
+        patch.delitem(tool_broker.TOOLS, "campaign_brief")
+        _assert_ai_tool_queue(api, base, owner, (sibling, client))
+    accepted(desk.approve(owner, WRITER, first))
+    assert review().status_code == 409
+    assert desk.approve(owner, WRITER, sibling).status_code == 409
+    _assert_ai_tool_queue(api, base, owner)
+    current = accepted(desk.propose(editor, WRITER, ["campaign_plan"], revision=1))
+    _assert_ai_tool_queue(api, base, owner, (current, client))
+    accepted(desk.post(owner, WRITER, "decisions", expected_revision=1, decision="withdraw", note="Retire the current list"))
+    assert desk.approve(owner, WRITER, current).status_code == 409
+    _assert_ai_tool_queue(api, base, owner)
+    fresh = accepted(desk.propose(editor, WRITER, ["approved_facts"], revision=2))
+    _assert_ai_tool_queue(api, base, owner, (fresh, client))

@@ -115,7 +115,6 @@
   const billingDesk = createBillingDesk(api);
   const influenceDesk = createInfluenceDesk(api);
   const webhookDesk = createWebhookDesk(api);
-  const ownerOverview = createOwnerOverview(api);
   function restoreCampaignPlan(params,focus=false) {
     const campaign=state.campaigns.find(c=>c.id===params.get('campaign') &&
       (!params.get('brand') || c.brand_id===params.get('brand')));
@@ -133,6 +132,7 @@
   const command = createCommandCenter(api,screens);
   const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
+  const ownerOverview = createOwnerOverview(api,unsaved);
   // refresh() draws the other panels again and leaves these forms as they are.
   const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile';
   $('engine-select').addEventListener('change',()=>{

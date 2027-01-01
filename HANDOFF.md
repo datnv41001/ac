@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS207 · Duyệt công cụ AI · 01/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có thể [duyệt danh sách công cụ](docs/DEVELOPMENT.md#duyệt-công-cụ-ai-ms207) từ Tổng quan. Tiếp AD-27, đối chiếu tác vụ chờ mô hình và chính sách dự phòng theo thương hiệu, dẫn về đúng màn xử lý. Giữ cổng mô hình và thử nghiệm thật.
+
 ## MS206 · Bản dịch chờ duyệt · 01/01/2027
 
 Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có [danh sách bản dịch](docs/DEVELOPMENT.md#bản-dịch-chờ-duyệt-ms206) theo khách và ngôn ngữ. Chỉ đếm trong trang. Tiếp AD-27, rà quyết định về công cụ AI cần người có quyền xử lý, kiểm tách khách và tránh lộ thông tin xác thực. Giữ cổng mô hình và thử nghiệm thật.

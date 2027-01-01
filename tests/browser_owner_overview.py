@@ -410,3 +410,156 @@ def test_owner_reopens_the_same_memory_link_after_a_manual_brand_change(api):  #
             assert errors == []
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_approves_a_current_tool_proposal_for_the_selected_client(api, agency, tmp_path):  # noqa: F811
+    from pathlib import Path
+    from time import perf_counter
+    from urllib.parse import parse_qs, urlsplit
+
+    from test_tool_broker import Desk, WRITER
+
+    owner, base, ((_, first), (_, second)) = agency
+    editor, admin = reader(api, owner, "editor"), reader(api, owner, "admin")
+    first_id, second_id = next(iter(first["clients"])), next(iter(second["clients"]))
+    desk, other = [Desk(api, base + "/campaigns/" + sorted(scope["campaigns"])[0], owner) for scope in (first, second)]
+    original = accepted(desk.propose(editor, WRITER, ["campaign_brief"]))
+    mine = accepted(desk.propose(owner, WRITER, ["approved_facts"]))
+    neighbour = accepted(other.propose(editor, WRITER, ["brand_memory"]))
+    out = Path(os.getenv("OWNER_SHOTS", tmp_path))
+    out.mkdir(parents=True, exist_ok=True)
+    errors, queue_requests = [], []
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page(viewport={"width": 1440, "height": 900}, color_scheme="light", has_touch=True)
+            page.on("pageerror", lambda error: errors.append(str(error)))
+
+            def is_queue(request):
+                return request.method == "GET" and urlsplit(request.url).path == base + "/ai-tool-queue"
+
+            page.on("request", lambda request: queue_requests.append(request.url) if is_queue(request) else None)
+            page.goto(origin + "/?workspace=" + owner["tenant"] + "#/owner")
+            login = page.locator("#login-form")
+            login.get_by_label("Email").fill(owner["email"])
+            login.get_by_label("Mật khẩu").fill(owner["password"])
+            login.get_by_role("button").press("Enter")
+            expect(page.locator("#workspace")).to_be_visible()
+            expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+            customer = page.get_by_label("Xem số của", exact=True)
+            load = page.locator("#owner-decisions #ai-tool-queue-load")
+            queue = page.locator("#ai-tool-queue")
+            review = page.locator("#ai-tool-review")
+            note = page.locator("#ai-tool-note")
+            approve = page.locator("#ai-tool-approve")
+            status = page.locator("#ai-tool-status")
+
+            def choose(ident):
+                with page.expect_response(lambda r: urlsplit(r.url).path == base + "/owner-overview"
+                                          and parse_qs(urlsplit(r.url).query).get("client_id") == [ident]):
+                    customer.select_option(ident)
+                expect(load).to_be_enabled()
+                expect(queue.locator("button[data-proposal]")).to_have_count(0)
+
+            def fetch(ident, proposal):
+                expect(customer).to_have_value(ident)
+                with page.expect_response(lambda r: is_queue(r.request)) as observed:
+                    load.press("Enter")
+                response = observed.value
+                assert response.ok and parse_qs(urlsplit(response.url).query)["client_id"] == [ident]
+                button = queue.locator(f'button[data-proposal="{proposal["id"]}"]')
+                expect(button).to_be_visible()
+                expect(queue.locator("button[data-proposal]")).to_have_count(1)
+                expect(queue.locator(f'button[data-proposal="{mine["id"]}"]')).to_have_count(0)
+                return button
+
+            def decide(proposal, reason):
+                note.fill(reason)
+                expect(approve).to_be_enabled()
+                endpoint = desk.root + "/ai-tools/" + WRITER + "/decisions"
+                with page.expect_response(lambda r: r.url.endswith(endpoint) and r.request.method == "POST") as observed:
+                    approve.press("Enter")
+                response = observed.value
+                payload = response.request.post_data_json
+                assert payload["key"] and payload["decision"] == "approve" and payload["note"] == reason
+                assert (payload["proposal_id"], payload["proposal_digest"], payload["expected_revision"]) == (
+                    proposal["id"], proposal["digest"], proposal["base_revision"])
+                return response
+
+            choose(second_id)
+            assert not queue_requests
+            fetch(second_id, neighbour)
+            choose(first_id)
+            fetch(first_id, original).press("Enter")
+            expect(review).to_contain_text(original["note"])
+            # Another approver accepts the competing proposal while the owner is still reading.
+            current = accepted(desk.approve(admin, WRITER, mine))
+            assert current["revision"] == 1
+            assert decide(original, "Đã kiểm tra yêu cầu ban đầu.").status == 409
+            expect(status).to_contain_text("đã thay đổi")
+            latest = accepted(desk.post(editor, WRITER, "proposals", expected_revision=1, tools=["campaign_brief", "approved_facts"],
+                                        note="Đối chiếu thông tin chiến dịch với các dữ kiện đã duyệt trước khi viết."))
+
+            for width, height in ((1440, 900), (820, 1000), (390, 844)):
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    choose(second_id)
+                    choose(first_id)
+                    button = fetch(first_id, latest)
+                    expect(note).to_be_hidden()
+                    start = perf_counter()
+                    if width == 1440:
+                        button.press("Enter")
+                    else:
+                        button.tap()
+                    expect(review).to_contain_text(latest["note"])
+                    expect(note).to_be_visible()
+                    elapsed = round((perf_counter() - start) * 1000)
+                    expect(note).to_have_value("")
+                    assert note.evaluate("el => el.required") or approve.is_disabled()
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), (width, theme)
+                    with (out / "tools-timing.txt").open("a", encoding="utf8") as timings:
+                        print(width, theme, elapsed, file=timings)
+                    queue.screenshot(path=out / f"tools-{width}-{theme}.png", animations="disabled")
+
+            reason = "Chỉ dùng hai nguồn đã kiểm tra trong chiến dịch này."
+            note.fill(reason)
+            customer.select_option(second_id)
+            dialog = page.locator(".unsaved-dialog")
+            dialog.get_by_role("button", name="Ở lại").click()
+            expect(customer).to_have_value(first_id)
+            expect(note).to_have_value(reason)
+
+            # The server commits but a partial receipt reaches the browser. Retry exactly the same command.
+            commands = []
+
+            def lose_receipt(route):
+                commands.append(route.request.post_data_json)
+                if len(commands) == 1:
+                    response = route.fetch()
+                    assert response.status == 201
+                    route.fulfill(status=200, json={**response.json(), "tools": {}})
+                else:
+                    route.continue_()
+
+            page.route("**/ai-tools/" + WRITER + "/decisions", lose_receipt)
+            assert decide(latest, reason).status == 200
+            expect(status).to_contain_text("Chưa xác nhận")
+            expect(note).to_be_disabled()
+            with page.expect_response(lambda r: r.url.endswith(WRITER + "/decisions") and r.request.method == "POST") as reply:
+                approve.press("Enter")
+            result = reply.value
+            assert result.status == 201 and len(commands) == 2 and commands[0] == commands[1]
+            expect(status).to_contain_text("Đã duyệt")
+            receipt = result.json()
+            assert (receipt["proposal_id"], receipt["revision"], receipt["tools"], receipt["approved_by"]) == (
+                latest["id"], 2, latest["tools"], owner["id"])
+            saved = accepted(api.get(desk.root + "/ai-tools", headers=owner["headers"]))
+            assert saved["lists"] == [receipt] and not saved["open_proposals"]
+            assert accepted(api.get(other.root + "/ai-tools", headers=owner["headers"]))["open_proposals"] == [neighbour]
+            assert not desk.calls() and not other.calls() and not errors
+        finally:
+            browser.close()

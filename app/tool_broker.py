@@ -16,7 +16,7 @@ from pathlib import Path
 from typing import Annotated, Literal
 
 import jwt
-from fastapi import APIRouter, Depends, HTTPException, Request, Response
+from fastapi import APIRouter, Depends, HTTPException, Query, Request, Response
 from fastapi.responses import JSONResponse
 from fastapi.security import HTTPAuthorizationCredentials
 from pydantic import Field, ValidationError, model_validator
@@ -34,10 +34,10 @@ from .knowledge_contracts import Input, Ref
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_models import KnowledgeRevision
 from .knowledge_store import canonical, conflict, digest, missing, parse_time, stamp
-from .models import Campaign, User, new_id
+from .models import Brand, Campaign, Client, User, new_id
 from .period_report import period_report
 from .safe_errors import UNNAMED, named, told
-from .security import ISSUER, access_key, current_user, security
+from .security import ISSUER, access_key, current_user, require_tenant, security
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["AI tools"])
 PROPOSAL, LIST, INVOCATION, CALL = "ai_tool_proposal", "ai_tool_list", "ai_tool_invocation", "ai_tool_call"
@@ -182,10 +182,92 @@ def _lists(store, campaign_id):
 
 
 def _head(store, campaign_id, role, expected):
-    head = _lists(store, campaign_id).get(role)
+    latest = (_rows(store, campaign_id, LIST).where(Record.result["role"].as_string() == role)
+              .order_by(Record.result["revision"].as_integer().desc()).limit(1))
+    row = store.db.scalar(latest)
+    head = row.result if row else None
     if expected != (head["revision"] if head else 0):
         conflict("The tool list of this role changed; reload it")
     return head
+
+
+def _proposal(store, campaign_id, role, proposal_id):
+    query = _rows(store, campaign_id, PROPOSAL).where(Record.result["id"].as_string() == proposal_id,
+                                                       Record.result["role"].as_string() == role)
+    row = store.db.scalar(query.limit(1))
+    return row.result if row else missing()
+
+
+QUEUE_PAGE = 10
+
+
+def _current_tools(proposal, pins):
+    tools = proposal["tools"]
+    return bool(tools) and all(name in pins and pins[name] == value for name, value in tools.items())
+
+
+def _pending_lists(tenant_id, client_id, actor):
+    # A decision advances the role's revision, including withdrawal. At one revision several alternatives can be valid.
+    r = Record.result
+    cid, role = r["campaign_id"].as_string(), r["role"].as_string()
+    scope = [Record.tenant_id == tenant_id]
+    if client_id is not None:
+        scope.append(Record.client_id == client_id)
+    lists = (select(Record.client_id, Record.brand_id, cid.label("campaign"), role.label("role"),
+                    r["revision"].as_integer().label("revision"))
+             .where(*scope, Record.operation == LIST).subquery())
+    keys = (lists.c.client_id, lists.c.brand_id, lists.c.campaign, lists.c.role)
+    latest = select(*keys, func.max(lists.c.revision).label("revision")).group_by(*keys).subquery()
+    head = latest.c
+    return (select(Record.client_id, Record.result)
+            .join_from(Record, Campaign, (Campaign.id == cid) & (Campaign.tenant_id == tenant_id) & (Campaign.brand_id == Record.brand_id))
+            .join(Brand, (Brand.id == Record.brand_id) & (Brand.tenant_id == tenant_id) & (Brand.client_id == Record.client_id))
+            .outerjoin(latest, (head.client_id == Record.client_id) & (head.brand_id == Record.brand_id) & (head.campaign == cid) & (head.role == role))
+            .where(*scope, Record.operation == PROPOSAL, r["proposed_by"].as_string() != actor, role.in_(roles()),
+                   r["base_revision"].as_integer() == func.coalesce(head.revision, 0))
+            .order_by(Record.effective_at, Record.id))
+
+
+@router.get("/ai-tool-queue")
+def tool_queue(tenant_id: str, user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)],
+               client_id: str | None = None, offset: Annotated[int, Query(ge=0, le=2147483647)] = 0):
+    """Only actionable proposals on this page. Do not expose notes or any invocation material."""
+    require_tenant(db, user, tenant_id, "admin")
+    if db.info.get("amc_worker_scope"):
+        missing()
+    if client_id is not None and not db.scalar(select(Client.id).filter_by(tenant_id=tenant_id, id=client_id)):
+        missing()
+    page = db.execute(_pending_lists(tenant_id, client_id, user.id).offset(offset).limit(QUEUE_PAGE + 1)).all()
+    pins = _pinned(TOOLS) if page else {}
+    items = [{"id": p["id"], "campaign_id": p["campaign_id"], "client_id": client, "role": p["role"],
+              "base_revision": p["base_revision"], "tool_count": len(p["tools"])}
+             for client, p in page[:QUEUE_PAGE] if _current_tools(p, pins)]
+    result = {"total": len(items), "items": items}
+    if offset:
+        result["previous_offset"] = max(0, offset - QUEUE_PAGE)
+    if len(page) > QUEUE_PAGE:
+        result["next_offset"] = offset + QUEUE_PAGE
+    return result
+
+
+@router.get("/campaigns/{campaign_id}/ai-tools/{role}/proposals/{proposal_id}")
+def review_proposal(tenant_id: str, campaign_id: str, role: str, proposal_id: Id, client_id: str,
+                    user: Annotated[User, Depends(current_user)], db: Annotated[Session, Depends(get_db)]):
+    """Resolve the exact proposal in the selected client. The decision still checks the locked head."""
+    require_tenant(db, user, tenant_id, "admin")
+    store = campaign_store(db, user, tenant_id, campaign_id, write=False)
+    if not store.approver or store.scope["client_id"] != client_id or role not in roles():
+        missing()
+    proposal = _proposal(store, campaign_id, role, proposal_id)
+    if proposal["proposed_by"] == user.id:
+        missing()
+    head = _head(store, campaign_id, role, proposal["base_revision"])
+    if not _current_tools(proposal, _pinned(TOOLS)):
+        conflict("A tool changed after this proposal; propose again")
+    return {"id": proposal["id"], "campaign_id": campaign_id, "client_id": client_id, "role": role,
+            "campaign": db.get(Campaign, campaign_id).name, "base_revision": proposal["base_revision"],
+            "note": proposal["note"], "digest": proposal["digest"], "tools": sorted(proposal["tools"]),
+            "current_tools": _usable(head) if head else []}
 
 
 def _writer(db, user, tenant_id, campaign_id, role):
@@ -241,13 +323,12 @@ def decide(tenant_id: str, campaign_id: str, role: str, body: DecisionIn, user: 
         if body.decision == "withdraw" and not (head and head["tools"]):
             conflict("This role has no tool list to withdraw")
         if body.decision == "approve":
-            proposals = (row.result for row in store.db.scalars(_rows(store, campaign_id, PROPOSAL)))
-            proposal = next((p for p in proposals if p["id"] == body.proposal_id and p["role"] == role), None) or missing()
+            proposal = _proposal(store, campaign_id, role, body.proposal_id)
             if proposal["digest"] != body.proposal_digest or proposal["base_revision"] != body.expected_revision:
                 conflict("The proposal differs from the one you read, or was made for an earlier list; propose again")
             if proposal["proposed_by"] == store.actor:
                 conflict("Another person with approval rights must accept this proposal")
-            if not set(proposal["tools"]) <= set(TOOLS) or proposal["tools"] != _pinned(proposal["tools"]):
+            if not _current_tools(proposal, _pinned(TOOLS)):
                 conflict("A tool changed after this proposal; propose again")
         return _sealed({"id": new_id(), "campaign_id": campaign_id, "role": role, "revision": body.expected_revision + 1, "decision": body.decision,
                         "tools": proposal["tools"], "proposal_id": proposal["id"], "proposed_by": proposal["proposed_by"],
