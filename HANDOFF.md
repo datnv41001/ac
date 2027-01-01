@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS205 · Bàn giao bản dịch · 01/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). Chủ doanh nghiệp và quản trị viên có thể [đối chiếu bản dịch](docs/DEVELOPMENT.md#bàn-giao-bản-dịch-ms205) từ Tổng quan. Việc kiểm nguồn thực hiện theo tài liệu. Tiếp AD-27, lập danh sách bản dịch cần xử lý theo khách hàng và ngôn ngữ, kiểm nguồn hiện tại trước khi tính số việc. Kiểm tải truy vấn trong lab. Giữ các cổng mô hình và thử nghiệm thật.
+
 ## MS204 · Duyệt bộ nhớ thương hiệu · 01/01/2027
 
 Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. AD-27 đã đưa [việc chờ xem xét](docs/DEVELOPMENT.md#bộ-nhớ-thương-hiệu-ms204) lên tổng quan. Lượt kế kiểm bản dịch chờ bàn giao theo ngôn ngữ và lần duyệt nguồn. Phải có màn đích đúng quyền trước khi tạo liên kết từ tổng quan. H801 vẫn chờ lệnh.

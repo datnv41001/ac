@@ -32,6 +32,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     const next = new URL(location.href);
     params = new URLSearchParams(params);
     if(view!=='campaigns')params.delete('area');
+    if(view!=='deliverables')params.delete('translations');
     next.searchParams.set('workspace',workspace);
     if (view!=='reviews') next.searchParams.delete('review');
     const query = params.toString();
@@ -195,6 +196,7 @@ function createWorkspaceScreens(onHistoryScope,onCampaignPlan) {
     if (brand) params.set('brand',brand);
     if (campaign) params.set('campaign',campaign);
     const previous=parse().params;
+    if(screen==='deliverables' && previous.has('translations'))params.set('translations',previous.get('translations'));
     if (area===undefined && previous.get('campaign')===campaign) area=previous.get('area');
     if (area && screen==='campaigns') params.set('area',area);
     write(url(screen,params),replace);

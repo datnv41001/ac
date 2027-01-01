@@ -689,6 +689,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS205 · AD-27 | Kiểm ứng viên khi mở tài liệu. | Trạng thái cũ không chứng minh được phép bàn giao. | Dùng đường tra cứu riêng, chưa cộng vào số chờ duyệt. | Điều phối |
 | 01/01/2027 | MS204 · AD-27 | Đếm việc chờ xem xét theo thương hiệu có chiến dịch hiển thị. | Không phải duyệt lại cùng đề xuất ở nhiều chiến dịch. | Việc duyệt vẫn tại màn chiến dịch. | Điều phối |
 | 01/01/2027 | MS203 · WF-03 | Kiểm độc lập lần chạy, phiên bản và lần sửa. | Sai lệch quan sát được không bị che bởi dữ liệu thiếu. | Hành trình mô hình chờ quyền. | Điều phối |
 | 01/01/2027 | MS202 · WF-03 | Ghi vị trí trường riêng với mã băm chuẩn. | Phân biệt sai thứ tự và thiếu đầu ra. | Chưa cố định thứ tự. | Điều phối |
@@ -974,6 +975,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS205 · AD-27 | [Đối chiếu](../app/localization.py) và [kiểm thử](../tests/test_localization.py) tại ea87bcc2. | Dùng chung kiểm tra trước và khi ghi, giới hạn vào tài liệu đã chọn. | Kiểm quyền và bàn phím, lùi ea87bcc2. |
 | 01/01/2027 | MS204 · AD-27 | [Bộ nhớ](../app/brand_memory.py), [tổng quan](../app/owner_overview.py) và thử Chromium MS203. | Ghép theo phạm vi khách và thương hiệu, phân biệt mở liên kết và làm mới. | Kiểm quyền và bàn phím, lùi 25d7efaf. |
 | 01/01/2027 | MS203 · WF-03 | [Kết quả bàn giao](../app/handoff_outcome.py) và [chia sẻ](../app/delivery.py) tại d200b354 | Đối chiếu trực tiếp ba trường đã có. Không thêm thư viện. | Kiểm hồ sơ giả lập và API, lùi d200b354. |
 | 01/01/2027 | MS202 · WF-03 | [PostgreSQL 16](https://www.postgresql.org/docs/16/datatype-json.html) và [phép đo](../scripts/strategy_stability.py) tại 10a263db | jsonb không giữ thứ tự khóa. Quan sát ngay tại lần gọi. Không thêm thư viện. | Kiểm dữ liệu mô phỏng và tương thích. Lùi 10a263db. |
@@ -1130,6 +1132,7 @@ Số đo nền:
 | MS175 · 29/12/2026 · 7e0f2a386d | GitHub a23d3384 #472 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 275 tệp 2129 đạt 1189 bỏ qua. Sau 277 tệp 2145 đạt 1190 bỏ qua. Giữ 3318 kết quả cũ, 43 subtest. MS174 thiếu điều khoản và kiểm lần cấp quyền (red.xml). SQLite 58 đạt 15 bỏ qua. Bật PG 73 đạt gồm ca PG mới. MS174 giữ biên nhận nhưng cần lập lại bản cũ trước khi duyệt hoặc chốt (legacy.xml). Hai yêu cầu duyệt đồng thời trả 200 và 409. Cấp lại quyền không khôi phục bản cũ (parallel.xml). Không đổi schema. Ruff, hai ma trận, cấu hình CI và JS kiểm tĩnh đạt. Chromium 14 đạt. 18 ảnh web/quote-payment 390/820/1440 sáng tối, tương phản thấp nhất 6.383. Máy thử lập 235 ms, duyệt 328 ms, chốt 265 ms. Xem evidence/AD-13/MS175/checks.json, XML và logs/MS175-*. |
 | MS176 · 30/12/2026 · 41e481a84c | GitHub e99ae088 #473 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 277 tệp 2145 đạt 1190 bỏ qua. Sau 279 tệp 2150 đạt 1192 bỏ qua. Giữ 3335 kết quả cũ, 43 subtest. Đầu tiên thiếu complaint_id trong kiểm kê dòng 3 (initial.xml). Thêm kiểm kê vào quick, thử mã đơn khác và mã không có (scope.xml), chạy lại trọn nhóm 1 và 4. MS175 thiếu bước ghi khiếu nại (red.xml). SQLite 38 đạt 9 bỏ qua. Bật PG 47 đạt gồm 2 ca PG mới. Nâng hàm /8 lên /9, giữ phiếu và biên nhận (legacy.xml). Hai yêu cầu xét đồng thời trả 200 và 409, gửi lại biên nhận thành công (parallel.xml). Ruff, hai ma trận, cấu hình CI và JS kiểm tĩnh đạt. Chromium 15 đạt. 18 ảnh web/rfq-complaints 390/820/1440 sáng tối, tương phản thấp nhất 6.383. Máy thử ghi 157 ms, giao lại 187 ms, xét 235 ms. Xem evidence/AD-13/MS176/checks.json, XML và logs/MS176-*. |
 | MS177 · 30/12/2026 · c3cdb4ce67 | GitHub 0ce7eeb4 #474 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 279 tệp 2150 đạt 1192 bỏ qua. Sau 281 tệp 2155 đạt 1194 bỏ qua. Giữ 3342 kết quả cũ, 43 subtest. MS176 chưa có API chi phí (red.xml). SQLite 52 đạt 11 bỏ qua. Bật PG 63 đạt gồm 2 ca PG mới. Giữ phiếu đã xử lý và biên nhận MS176 (legacy.xml). Hai đơn cạnh tranh cùng mã chứng từ, hai quản lý xét trái chiều, mỗi cặp trả 200 và 409 (parallel.xml). Ruff, hai ma trận, CI và JS kiểm tĩnh đạt. Chromium 12 đạt. 18 ảnh web/service-costs 390/820/1440 sáng tối, tương phản thấp nhất 6.923. Máy thử lập 171 ms, từ chối 156 ms, duyệt 157 ms. Xem evidence/AD-13/MS177/checks.json, XML và logs/MS177-*. |
+| MS205 · runtime | CPython 3.12.16, f49c40bbad1b03789e91fe82500392bfd79f825dd7d96bdb0c6887f2937a757f · auto_runtime_lock.py append cho AD-27, kiểm nguồn bản dịch khi đọc và bàn giao. 14 mã adapter giữ nguyên, không thay tệp đóng băng. Biên nhận runtime-final.json APPROVED. |
 | MS204 · 01/01/2027 · 7379eb3be5 | Pull --ff-only 25d7efaf #505 đạt. Hai ca mới thiếu quyết định trước sửa. pytest test_owner_overview và test_brand_memory chọn lọc SQLite và PG mỗi bên 7 đạt. browser_owner_overview, browser_brand_memory, test_interface_style, browser_unsaved_guard chọn lọc. Một ca cũ trượt vì đổi câu mô tả phạm vi. Khôi phục câu, chạy lại ca đó đạt. Cuối cùng 30 ca riêng biệt đạt, 0 lỗi và 0 bỏ qua. Chromium 390, 820 và 1440 px, sáng tối, bàn phím, chạm và chuột. Mở bộ nhớ 63–155 ms trên lab. Ruff, 2 ma trận và runtime đạt. Xem evidence/AD-27/MS204/checks.json, ui/ và logs/MS204-*. |
 | MS204 · runtime | CPython 3.12.16, 96edadc151f858425a3c30586e7a7a3e0629c472edb746592ee0a353e6fddd26 · auto_runtime_lock.py append cho AD-27, tổng hợp bộ nhớ theo thương hiệu. 14 mã adapter giữ nguyên, không thay tệp đóng băng. Biên nhận runtime-final.json APPROVED. |
 | MS203 · 01/01/2027 · 661823e417 | Pull --ff-only d200b354 #504 đạt. RED 6 ca xác nhận nhầm. GREEN pytest tests/test_provenance_chain.py và ca đối chiếu, hủy và gửi lại trong tests/test_handoff_outcome.py, SQLite và PostgreSQL lab, tổng 52 đạt, 0 lỗi và 0 bỏ qua. Mô phỏng phản hồi mô hình. Đối chứng trước và sau, Ruff tệp đổi, 2 ma trận và runtime đạt. Xem evidence/AD-39/MS203/checks.json, before.json, after.json và logs/MS203-*. |
@@ -2982,3 +2985,27 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 | 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi công cụ về d200b354. Xem evidence/AD-39/MS203. |
 
 **MS203** · 661823e417 tích hợp. Xem A–D.
+
+## Phiếu MS204
+
+### AD-27 · Tổng quan · MS204
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-27 · MS204. Điều phối ghi. |
+| 2. Background | MS203 tái hiện đổi chiến dịch thủ công rồi mở lại liên kết nhưng vẫn ở lựa chọn cũ. |
+| 3. Business objective | Chủ doanh nghiệp thấy đúng số đề xuất bộ nhớ đang chờ mình xem xét. |
+| 4. Canonical references | Mục 7, app/brand_memory.py, app/owner_overview.py và AMC-STYLE-GUIDE.md. |
+| 5. Current baseline commit | datnv41001/ac 25d7efaf979647049c318acb011c259c66da673c · CI #505. |
+| 6. Scope | Tổng quan, liên kết chiến dịch và danh sách bộ nhớ theo thương hiệu. |
+| 7. Non-scope | Không thay quyền duyệt, mô hình, SQL lưu trữ hay tác vụ ngoài. |
+| 8. Functional requirements | Đếm bản mới nhất chờ người khác duyệt một lần theo thương hiệu trong tập chiến dịch hiển thị. |
+| 9. Technical constraints | Truy vấn theo lô. Dùng cùng thứ tự đề xuất và giới hạn như danh sách đích. |
+| 10. Acceptance | Không đếm trùng, không hiện ngoài phạm vi hoặc tự duyệt. Bàn phím mở đúng chiến dịch. |
+| 11. Test plan | API SQLite, PostgreSQL lab, trình duyệt 390 và 1440 px, sáng tối, quy tắc giao diện, CI. |
+| 12. Security requirements | Không chuyển nội dung bộ nhớ hay tên người viết vào tổng quan. |
+| 13. Dependencies | Python đã duyệt, Chromium lab. |
+| 14. Budget | Không chi tiền hay gọi mô hình. Giới hạn theo sổ. |
+| 15. Stop, rollback, handoff | Dừng khi sai quyền, khóa hoặc SHA. Lùi 25d7efaf. Xem evidence/AD-27/MS204. |
+
+**MS204** · 7379eb3be5 tích hợp. Xem A–D.

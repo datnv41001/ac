@@ -255,7 +255,8 @@ def test_the_owner_reads_the_month_and_follows_a_figure_to_its_source(api, agenc
                     expect(tile(view, "money").locator("strong")).to_have_text("8.500 đ")
                     headings = view.locator(".owner-group h4:visible")
                     expect(headings).to_have_text([campaign, campaign])
-                    expect(view.locator(".owner-now a:visible")).to_have_count(7)
+                    expect(view.locator(".owner-now .owner-list a:visible")).to_have_count(7)
+                    expect(view.get_by_role("link", name="Đối chiếu bản dịch")).to_have_attribute("href", "#/deliverables?translations=all")
                     assert view.evaluate(MEASURE) == {"wide": 0, "low": [], "pale": []}
                     if folder := os.getenv("OWNER_SHOTS"):
                         view.screenshot(path=f"{folder}/dashboard-{width}-{theme}.png", full_page=True)

@@ -131,6 +131,7 @@
     return true;
   },params=>restoreCampaignPlan(params,true));
   const command = createCommandCenter(api,screens);
+  const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
   // refresh() draws the other panels again and leaves these forms as they are.
   const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile';
@@ -513,6 +514,7 @@
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
+    translations.scope(state.tenantId,state.role,deliverables,state.campaigns,state.brands,state.clients);
     ownerOverview.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
     $('campaigns-list').innerHTML = state.campaigns.length ? state.campaigns.map(c=>{

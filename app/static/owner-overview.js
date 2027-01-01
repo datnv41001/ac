@@ -198,9 +198,13 @@ function createOwnerOverview(api) {
       actionList(more,other,true);
     }
     if(total>items.length)node(view.decisions,'p','Còn '+count(total-items.length)+' việc nữa trên các màn hình chi tiết.');
+    if(reads() && data.campaigns.length){
+      const desk=node(view.decisions,'a','Đối chiếu bản dịch','owner-link');
+      desk.href='#/deliverables?translations='+encodeURIComponent(client||'all');
+    }
     const scope=node(view.decisions,'details',null,'owner-scope');
     node(scope,'summary','Phạm vi danh sách');
-    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị, bản dịch và câu trả lời khám phá. Xem riêng trong từng khách hàng hoặc chiến dịch.');
+    node(scope,'p','Mỗi thương hiệu có chiến dịch trong danh sách được tính một lần nếu có đề xuất bộ nhớ chờ bạn. Danh sách này chưa gồm việc duyệt hồ sơ doanh nghiệp, bản định vị và câu trả lời khám phá. Bản dịch được kiểm riêng khi mở tài liệu.');
     if(!data.risks.length)node(view.risks,'p',data.campaigns.some(c=>c.cap_vnd!=null)?'Chưa thấy rủi ro trong số liệu đã ghi.':'Chưa có kế hoạch được duyệt nên chưa đánh giá được rủi ro.');
     actionList(view.risks,data.risks,false);
   }

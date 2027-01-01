@@ -78,6 +78,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 43. MS202 kiểm [thứ tự trường WF-03](WF03-FIELD-ORDER.md) bằng nhà cung cấp mô phỏng. Bốn tệp kiểm thử thuần chạy cùng nhóm nhanh của CI. Không cần máy chủ mô hình.
 44. MS203 kiểm tệp bàn giao bằng `tests/test_provenance_chain.py` và kiểm vòng đời phát hành bằng `tests/test_handoff_outcome.py`. Xem [biên nhận tối giản](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#đối-chiếu-bàn-giao-ms203).
 45. MS204 kiểm [việc chờ duyệt bộ nhớ](#bộ-nhớ-thương-hiệu-ms204) trên tổng quan. CI chạy hai ca API mới trên mỗi cơ sở dữ liệu và một hành trình trình duyệt.
+46. MS205 kiểm [bàn giao bản dịch](#bàn-giao-bản-dịch-ms205) trong lab. CI nhánh chạy ba ca API mới trên SQLite, ca nguồn thay đổi trên PostgreSQL và ba hành trình Chromium.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -120,3 +121,15 @@ Trong **Doanh nghiệp của bạn → Đang chờ quyết định**, chủ doan
 - Mở liên kết chủ động chọn lại đúng chiến dịch. Làm mới nền giữ lựa chọn thủ công và biểu mẫu đang sửa.
 
 Kiểm tra trong lab bằng hai ca có tên bắt đầu bằng `test_brand_memory_` ở `tests/test_owner_overview.py` và `tests/browser_owner_overview.py::test_owner_reopens_the_same_memory_link_after_a_manual_brand_change`. Đặt `OWNER_SHOTS` tới thư mục bằng chứng riêng để lưu ảnh và thời gian từ thao tác tới khi hiện đề xuất và tiêu điểm. Lùi về 25d7efaf theo quy trình Git nếu cần, giữ nguyên nhật ký nghiệp vụ.
+
+## Bàn giao bản dịch MS205
+
+Chủ doanh nghiệp hoặc quản trị viên chọn **Doanh nghiệp của bạn → Đối chiếu bản dịch**. Bộ lọc khách hàng đi theo liên kết. Cũng có thể mở **Bản giao → Bàn giao bản dịch**. Chọn tài liệu đã duyệt và ngôn ngữ đích. Nếu có một ngôn ngữ phù hợp, hệ thống tự chọn.
+
+1. So lần sửa QA của bản gốc với nội dung và phiên bản dịch. Kiểm các cặp cần đối chiếu thủ công và mở quy đổi đơn vị nếu có.
+2. Đọc từng điều kiện chưa nêu trong nội dung. Chỉ đánh dấu sau khi đã xác nhận. Nếu cần sửa, dừng và yêu cầu bản mới.
+3. Chọn **Bàn giao bản dịch** để ghi nhận nội bộ. Không gửi ra ngoài. Nếu phản hồi không xác định, thử lại ngay tại màn này để dùng lại khóa của lần ghi trước. Khi bản hoặc quyền đã thay đổi, tải lại và kiểm tra lại từ đầu.
+
+Danh sách tài liệu để tra cứu có thể bao gồm tài liệu chưa có bản dịch. Tổng quan chưa cộng bản dịch vào số quyết định. Mỗi lần chọn tài liệu, GET .../localizations/handover-candidates lấy bản mới nhất theo từng ngôn ngữ, loại bản đã bàn giao, bản lỗi và bản do chính người xem dịch. Máy chủ so lại tài liệu và bản yêu cầu đã phê duyệt. POST .../localizations/{lid}/handover kiểm lại dưới khóa và đối chiếu mã băm cùng các điều kiện được xác nhận. Nếu cùng nguyên văn được duyệt lại, lần sửa QA mới vẫn làm mất hiệu lực bản dịch cũ.
+
+Kiểm trong lab bằng tests/test_localization.py, tests/browser_translation_handover.py, tests/browser_owner_overview.py và tests/test_interface_style.py. Đặt OWNER_SHOTS trỏ tới thư mục riêng để lưu ảnh và thời gian kiểm tra. Dùng dữ liệu giả và giữ biên nhận ngoài Git. Có thể lùi phần mã về ea87bcc2, giữ nguyên nhật ký nghiệp vụ.

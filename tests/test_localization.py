@@ -314,3 +314,65 @@ def test_two_spellings_of_one_condition_do_not_block_the_translation():
     terms["Tránh nước"] = Term(approved="Tránh nước", target="indoor use")
     findings = check("Dùng trong nhà. Tránh nước", "Indoor use", ("vi-VN", "en-US"), {}, needed, terms)[0]
     assert [(f["problem"], f["approved"]) for f in findings] == [("ambiguous", "Tránh nước")]
+
+
+def _candidates(api, path, actor):
+    return accepted(api.get(path + "/handover-candidates", headers=actor["headers"]))
+
+
+def test_handover_candidates_select_the_newest_translation_before_checking_who_may_send_it(api, agency):
+    owner, _, _, admin, snap, _, path, digest = _setup(api, agency)
+
+    def translate(actor, **changes):
+        return accepted(api.post(path, headers=actor["headers"], json=_body(snap, digest, **changes)))
+
+    first = translate(admin)
+    assert _candidates(api, path, owner) == [{**first, "source_title": TITLE, "source_preview": TEXT}]
+    assert _candidates(api, path, admin) == []
+    # A newer blocked translation must not bring back the earlier ready one.
+    blocked = translate(admin, text=EN.replace("430,000 VND", "403,000 VND"))
+    assert blocked["state"] == "blocked" and _candidates(api, path, owner) == []
+    ready = translate(admin)
+    assert [row["id"] for row in _candidates(api, path, owner)] == [ready["id"]]
+    own = translate(owner)
+    assert _candidates(api, path, owner) == []
+    assert _handover(api, path, owner, ready).status_code == 409
+    [candidate] = _candidates(api, path, admin)
+    assert candidate == {**own, "source_title": TITLE, "source_preview": TEXT}
+    assert accepted(_handover(api, path, admin, candidate))["approved_by"] == admin["id"]
+    assert _candidates(api, path, admin) == _candidates(api, path, owner) == []
+
+
+def test_handover_candidates_are_private_to_the_document_and_its_tenant_approvers(api, agency):
+    owner, base, editor, admin, snap, _, path, digest = _setup(api, agency)
+    (customer, scope), (other_customer, other_scope) = agency[2]
+    first = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
+    for actor in (editor, reader(api, owner, "viewer"), customer, other_customer, account(api, "OtherAgency")):
+        assert api.get(path + "/handover-candidates", headers=actor["headers"]).status_code == 404
+    # Even identical approved source text on another document does not share the translation.
+    for campaign in (_campaign(api, owner, base, scope), _campaign(api, owner, base, scope, 1), _campaign(api, owner, base, other_scope)):
+        elsewhere, same = _approved(api, base, editor, owner, campaign["id"], TITLE, TEXT)
+        assert same == digest and _candidates(api, elsewhere, owner) == []
+    assert [row["id"] for row in _candidates(api, path, owner)] == [first["id"]]
+
+
+def test_handover_candidates_recheck_the_approved_revision_and_the_brief(api, agency):
+    owner, _, editor, admin, snap, setup, path, digest = _setup(api, agency)
+    old = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
+    assert [row["id"] for row in _candidates(api, path, owner)] == [old["id"]]
+    doc = path.removesuffix("/localizations")
+    accepted(api.patch(doc + "/draft", headers=editor["headers"], json={"title": TITLE, "client_preview": TEXT}))
+    assert _candidates(api, path, owner) == []
+    ready = accepted(api.post(doc + "/submit", headers=editor["headers"]))
+    done = accepted(api.post(doc + "/review", headers=owner["headers"], json={
+        "decision": "approved", "note": "Checked the same text again", "expected_qa_revision": ready["qa_revision"],
+        "expected_content_digest": ready["qa_evidence"]["content_digest"]}))
+    assert done["qa_approved_digest"] == digest and done["qa_approved_revision"] > old["source"]["qa_revision"]
+    assert _candidates(api, path, owner) == []
+    assert _handover(api, path, owner, old).status_code == 412
+    current = accepted(api.post(path, headers=admin["headers"], json=_body(snap, digest)))
+    assert [row["id"] for row in _candidates(api, path, owner)] == [current["id"]]
+    accepted(withdraw(api, owner, setup))
+    assert accepted(api.get(path, headers=owner["headers"]))[-1]["state"] == "ready"
+    assert _candidates(api, path, owner) == []
+    assert _handover(api, path, owner, current).status_code == 409

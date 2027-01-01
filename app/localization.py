@@ -357,7 +357,7 @@ def _rows(store, did):
     return [{**row, "state": "handed_over" if row["id"] in sent else row["state"] if row["id"] in newest.values() else "superseded"} for row in rows]
 
 
-def _source(store, doc, manifest_id, expected):
+def _source(store, doc, manifest_id, expected, *, lock_target=True):
     """The approved revision of the text and the approved brief it is checked against, both as they stand now."""
     preview = doc.content.get("client_preview") or ""
     if not preview.strip():
@@ -371,7 +371,7 @@ def _source(store, doc, manifest_id, expected):
     if run and run.knowledge["c3_manifest"]["id"] != manifest_id:
         conflict("Use the manifest this text was written from")
     if store.approver:
-        snap, _, projection = selection(store, doc.campaign_id, manifest_id, stage="qa")
+        snap, _, projection = selection(store, doc.campaign_id, manifest_id, stage="qa", lock_target=lock_target)
         return snap, projection
     # PostgreSQL shows the recipient's membership to approvers only, so an editor translates against the pinned brief.
     # The approver who hands the translation over runs the full check above; a stale brief stops there.
@@ -409,6 +409,48 @@ def submit_translation(tenant_id: str, did: str, body: Translation, user: User =
     return store.command(MADE, body, make, target=did)
 
 
+def _check_handover(store, doc, row, *, body: Handover | None):
+    """Only POST supplies a confirmation and locks the source. Both paths recheck the current brief."""
+    if body is not None and row["digest"] != body.expected_digest:
+        conflict("The translation differs from the one you read. Reload it.")
+    if row["findings"]:
+        conflict("The translation cannot be handed over: " + "; ".join(
+            f"{f['kind']} {f['problem']} ({f['approved'] or '-'} -> {f['found'] or '-'})" for f in row["findings"][:20]))
+    if row["state"] in ("handed_over", "superseded"):
+        conflict("Hand over the newest translation of this locale, once")
+    if row["translator"] == store.actor:
+        raise HTTPException(403, "Another approver must hand over your translation")
+    if body is not None and sorted(body.confirm_unstated) != sorted(row["unstated"]):
+        conflict("Confirm exactly the approved terms the text does not state: " + "; ".join(row["unstated"]))
+    snap, _ = _source(store, doc, row["source"]["manifest_id"], row["source"]["digest"], lock_target=body is not None)
+    if snap.digest != row["source"]["manifest_digest"]:
+        conflict("The approved brief changed. Translate against the current one.")
+    if doc.qa_revision != row["source"]["qa_revision"]:  # the same words approved again are another revision, as on the claim sheet
+        raise HTTPException(412, "The approved text has a new revision. Translate the current one.")
+    return snap
+
+
+@router.get("/handover-candidates")
+def handover_candidates(tenant_id: str, did: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    require_tenant(db, user, tenant_id, "admin")
+    store, doc = _open(db, user, tenant_id, did, write=False)
+    if not store.approver:
+        missing()
+    candidates = []
+    # Resolve supersession before filtering. Even a blocked or self-authored revision replaces its predecessor.
+    for row in _rows(store, did):
+        if row["state"] != "ready":
+            continue
+        try:
+            _check_handover(store, doc, row, body=None)
+        except HTTPException as exc:
+            if exc.status_code not in (403, 404, 409, 412, 422):
+                raise
+            continue
+        candidates.append({**row, "source_title": doc.title, "source_preview": doc.content["client_preview"]})
+    return candidates
+
+
 @router.post("/{lid}/handover")
 def hand_over(tenant_id: str, did: str, lid: str, body: Handover, user: User = Depends(current_user), db: Session = Depends(get_db)):
     store, doc = _open(db, user, tenant_id, did, write=True)
@@ -419,22 +461,7 @@ def hand_over(tenant_id: str, did: str, lid: str, body: Handover, user: User = D
         row = next((r for r in _rows(store, did) if r["id"] == lid), None)
         if row is None:
             missing()
-        if row["digest"] != body.expected_digest:
-            conflict("The translation differs from the one you read. Reload it.")
-        if row["findings"]:
-            conflict("The translation cannot be handed over: " + "; ".join(
-                f"{f['kind']} {f['problem']} ({f['approved'] or '-'} -> {f['found'] or '-'})" for f in row["findings"][:20]))
-        if row["state"] in ("handed_over", "superseded"):
-            conflict("Hand over the newest translation of this locale, once")
-        if row["translator"] == store.actor:
-            raise HTTPException(403, "Another approver must hand over your translation")
-        if sorted(body.confirm_unstated) != sorted(row["unstated"]):
-            conflict("Confirm exactly the approved terms the text does not state: " + "; ".join(row["unstated"]))
-        snap, _ = _source(store, doc, row["source"]["manifest_id"], row["source"]["digest"])
-        if snap.digest != row["source"]["manifest_digest"]:
-            conflict("The approved brief changed. Translate against the current one.")
-        if doc.qa_revision != row["source"]["qa_revision"]:  # the same words approved again are another revision, as on the claim sheet
-            raise HTTPException(412, "The approved text has a new revision. Translate the current one.")
+        snap = _check_handover(store, doc, row, body=body)
         return {"id": lid, "deliverable_id": did, "translation_digest": row["digest"], "source_digest": row["source"]["digest"], **row["target"],
                 "conversions": row["conversions"], "unstated": row["unstated"], "translator": row["translator"], "approved_by": store.actor}, snap.visibility, None
 

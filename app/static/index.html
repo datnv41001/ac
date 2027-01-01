@@ -76,6 +76,8 @@
   <link rel="stylesheet" href="/static/review-evidence.css">
   <link rel="stylesheet" href="/static/workspace-focus.css">
   <link rel="stylesheet" href="/static/owner-overview.css">
+  <link rel="stylesheet" href="/static/translation-desk.css">
+  <script src="/static/translation-desk.js" defer></script>
   <script src="/static/owner-overview.js" defer></script>
   <link rel="stylesheet" href="/static/handoff-desk.css">
   <script src="/static/handoff-desk.js" defer></script>
@@ -493,6 +495,17 @@
         </section>
         <div data-screen="deliverables" class="section-head"><div><h2>Bản giao</h2></div></div>
         <div data-screen="deliverables" class="delivery-layout"><section class="panel"><h3>Tài liệu bàn giao</h3><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></section><section class="panel"><h3>Yêu cầu thực thi bên ngoài</h3><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div><details><summary>Phạm vi thực thi</summary><p>Đăng bài, gửi email và thay đổi ngân sách cần được duyệt. Gọi API thực tế chưa được bật.</p></details></section></div>
+        <section id="translation-desk" data-screen="deliverables" class="panel" aria-labelledby="translation-title" hidden>
+          <h2 id="translation-title">Bàn giao bản dịch</h2>
+          <div class="translation-picker">
+            <label>Tài liệu đã duyệt<select id="translation-document"></select></label>
+            <label>Ngôn ngữ đích<select id="translation-locale" disabled></select></label>
+            <button id="translation-reload" class="secondary" type="button" disabled>Tải lại</button>
+          </div>
+          <div id="translation-review"></div>
+          <p id="translation-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <button id="translation-handover" type="button" disabled hidden>Bàn giao bản dịch</button>
+        </section>
         <section id="handoff-desk" data-screen="deliverables" class="panel" aria-labelledby="handoff-desk-title" hidden></section>
       </section>
       <section id="onboarding" data-screen="account" class="section-panel hidden">
