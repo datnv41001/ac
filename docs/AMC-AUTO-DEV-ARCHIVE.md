@@ -460,6 +460,7 @@ Phạm vi đo: một tài liệu Strategy của fixture Hà Nội, từ kế ho�
 
 | Lượt | Hạng mục | Kết quả | Commit | Test | Việc kế |
 |---|---|---|---|---|---|
+| 2027-01-01, 07:44:35 đến 07:52:52 giờ VN · MS198 phiên chủ dự án | AD-32, AD-29, AD-38 | Điều phối ghi. chain198, demo198 hỗ trợ chuỗi và kiểm thử, open198, active198 đối chiếu việc mở, links198, inventory198 rà hồ sơ. review198, tests198, handover198 phản biện. Tối đa 4 AI đồng thời. Không chạy mô hình sản phẩm. Chưa đo phí phiên và CI. | 32d78379c3c9efe9b0cde89fbd7a71f14cbc74bb | 338 ca liên quan đạt sau sửa dữ liệu mẫu. Xem D, E và evidence/AD-32/MS198. | Kiểm CI rồi đối chiếu sổ 06. H801 chờ giao việc. |
 | 2027-01-01, 07:19:12 đến 07:26:21 giờ VN · MS197 phiên chủ dự án | AD-32, WF-06 | Điều phối tích hợp. policy197, logic197, qa197 rà quy chế, luồng và ca biên. tests197, summary197, struct197 hỗ trợ kiểm thử, trình bày và đối chiếu trường. cross197, status197, ui197 phản biện, kiểm tiến độ. Tối đa 4 AI đồng thời. Không chạy mô hình sản phẩm. Chưa đo phí phiên và CI. | d7a715c199e1dfb5dcfdcecf34892a5b30985d4d | Kiểm đúng phần đổi. 294 đạt, giữ sàn đầy đủ MS185. Xem D và evidence/AD-32/MS197. | Kiểm CI rồi nối nhiều lần giữ QA liên tiếp. H801 chờ giao việc. |
 | 2027-01-01, 01:41:07 đến 01:48:24 giờ VN · MS196 phiên chủ dự án | AD-32, WF-06 | Điều phối tích hợp. rubric196, gate196, source196 rà tiêu chí, phiên bản, biên nhận. example196, layout196, edge196 hỗ trợ mẫu, UI và ca biên. cross196, qa_check196, report_check196 phản biện. Tối đa 4 AI đồng thời. Không chạy mô hình sản phẩm. Phí phiên và CI chưa đo. | 1ad2b0be10a696f91cd0ee1fb5c31b1d67a83324 | Kiểm đúng phần đổi. 236 đạt, giữ sàn đầy đủ MS185. Xem D và evidence/AD-32/MS196. | Kiểm CI, truy lỗi QA từ bản giữ tới bản sửa. H801 chờ giao việc. |
 | 2026-12-31, 18:29:39 đến 18:35:13 giờ VN · MS195 phiên chủ dự án | AD-32, WF-06 | Điều phối tích hợp. policy195, qa195, design195 rà quy chế, ca biên và UI. ui195, workorder195, docs195 hỗ trợ báo cáo, lệnh, tài liệu. audit195 và reportqa195 phản biện độc lập. Tối đa 4 AI đồng thời. Không chạy model sản phẩm. Chưa đo phí phiên và CI. | f60d7daef8f6fe7a2d21ebfc3cf3f1304715ad9d | Kiểm đúng phần đổi. 139 đạt, giữ sàn đầy đủ MS185. Xem D và evidence/AD-32/MS195. | Kiểm CI rồi nối phiếu QA với bản WF-06. H801 chờ giao việc. |
@@ -1111,6 +1112,7 @@ Số đo nền:
 | MS175 · 29/12/2026 · 7e0f2a386d | GitHub a23d3384 #472 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 275 tệp 2129 đạt 1189 bỏ qua. Sau 277 tệp 2145 đạt 1190 bỏ qua. Giữ 3318 kết quả cũ, 43 subtest. MS174 thiếu điều khoản và kiểm lần cấp quyền (red.xml). SQLite 58 đạt 15 bỏ qua. Bật PG 73 đạt gồm ca PG mới. MS174 giữ biên nhận nhưng cần lập lại bản cũ trước khi duyệt hoặc chốt (legacy.xml). Hai yêu cầu duyệt đồng thời trả 200 và 409. Cấp lại quyền không khôi phục bản cũ (parallel.xml). Không đổi schema. Ruff, hai ma trận, cấu hình CI và JS kiểm tĩnh đạt. Chromium 14 đạt. 18 ảnh web/quote-payment 390/820/1440 sáng tối, tương phản thấp nhất 6.383. Máy thử lập 235 ms, duyệt 328 ms, chốt 265 ms. Xem evidence/AD-13/MS175/checks.json, XML và logs/MS175-*. |
 | MS176 · 30/12/2026 · 41e481a84c | GitHub e99ae088 #473 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 277 tệp 2145 đạt 1190 bỏ qua. Sau 279 tệp 2150 đạt 1192 bỏ qua. Giữ 3335 kết quả cũ, 43 subtest. Đầu tiên thiếu complaint_id trong kiểm kê dòng 3 (initial.xml). Thêm kiểm kê vào quick, thử mã đơn khác và mã không có (scope.xml), chạy lại trọn nhóm 1 và 4. MS175 thiếu bước ghi khiếu nại (red.xml). SQLite 38 đạt 9 bỏ qua. Bật PG 47 đạt gồm 2 ca PG mới. Nâng hàm /8 lên /9, giữ phiếu và biên nhận (legacy.xml). Hai yêu cầu xét đồng thời trả 200 và 409, gửi lại biên nhận thành công (parallel.xml). Ruff, hai ma trận, cấu hình CI và JS kiểm tĩnh đạt. Chromium 15 đạt. 18 ảnh web/rfq-complaints 390/820/1440 sáng tối, tương phản thấp nhất 6.383. Máy thử ghi 157 ms, giao lại 187 ms, xét 235 ms. Xem evidence/AD-13/MS176/checks.json, XML và logs/MS176-*. |
 | MS177 · 30/12/2026 · c3cdb4ce67 | GitHub 0ce7eeb4 #474 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 279 tệp 2150 đạt 1192 bỏ qua. Sau 281 tệp 2155 đạt 1194 bỏ qua. Giữ 3342 kết quả cũ, 43 subtest. MS176 chưa có API chi phí (red.xml). SQLite 52 đạt 11 bỏ qua. Bật PG 63 đạt gồm 2 ca PG mới. Giữ phiếu đã xử lý và biên nhận MS176 (legacy.xml). Hai đơn cạnh tranh cùng mã chứng từ, hai quản lý xét trái chiều, mỗi cặp trả 200 và 409 (parallel.xml). Ruff, hai ma trận, CI và JS kiểm tĩnh đạt. Chromium 12 đạt. 18 ảnh web/service-costs 390/820/1440 sáng tối, tương phản thấp nhất 6.923. Máy thử lập 171 ms, từ chối 156 ms, duyệt 157 ms. Xem evidence/AD-13/MS177/checks.json, XML và logs/MS177-*. |
+| MS198 · 01/01/2027 · 32d78379c3 | Pull --ff-only 6cb1f955 #499 đạt. Nối lỗi qua nhiều bản QA giữ. Rà chéo bổ sung ràng buộc trích đoạn, chặn chuyển lỗi đã sửa và lỗi tái phát sau Sales. pytest tests/test_pilot_chain.py tests/test_interface_style.py tests/test_auto_tooling.py::test_discovery_inventory_respects_defaults_and_never_imports_modules. 337 đạt, một ca dừng sai tầng vì thiếu nhật ký sửa tiêu đề. Bổ sung nhật ký, kiểm riêng ca này đạt, tổng 338 ca riêng biệt. Chromium 4 tình huống × 320/390/820/1440 sáng tối, bàn phím, 16 ảnh. Ruff, hai ma trận, kiểm kê, runtime đạt. Không đổi API, SQL hay quyền. Xem evidence/AD-32/MS198/checks.json, links.json, XML và logs/MS198-*. |
 | MS197 · 01/01/2027 · d7a715c199 | Pull --ff-only c1491d86 #498 đạt. Liên kết phiếu giữ, lệnh sửa và bằng chứng từng lỗi với bản được duyệt lại trước Sales. Sau phản biện buộc biên nhận mới khớp toàn lệnh, chặn bỏ qua lỗi khác và đoạn sai còn nguyên. pytest -q -p no:cacheprovider tests/test_pilot_chain.py tests/test_interface_style.py. Đợt đầu 285, sau sửa 69 ca phần thay đổi. Tổng 294 ca riêng biệt, không đếm trùng. Chromium bốn tình huống 320/390/820/1440 sáng tối, bàn phím, lưu 16 ảnh. Ruff, hai ma trận và runtime đạt. Không đổi API, SQL hay quyền. Xem evidence/AD-32/MS197/checks.json, XML và logs/MS197-*. |
 | MS196 · 01/01/2027 · 1ad2b0be10 | Pull --ff-only e3e46a2c #497 đạt. Phiếu QA 10 mục từng bản trước Sales, hậu kiểm và dự toán. Chặn lỗi dù điểm tối đa. Sau phản biện khóa mã căn cứ dùng lại, cộng công người đọc, ẩn tiết kiệm khi QA bị giữ, kiểm trạng thái khi thiếu nguồn. pytest -q -p no:cacheprovider tests/test_pilot_chain.py tests/test_interface_style.py. 225 ca chuỗi, 11 phong cách, không tính lặp 18 ca kiểm nhãn. Chromium ba tình huống 320/390/820/1440 sáng tối, bàn phím, lưu 16 ảnh. Ruff, hai ma trận và runtime đạt. Không đổi API, SQL hoặc quyền. Tổng 236 ca chọn lọc đạt. Xem evidence/AD-32/MS196/checks.json, XML và logs/MS196-*. |
 | MS195 · 31/12/2026 · f60d7daef8 | Pull --ff-only 2ee0f97c #496 đạt. Lệnh WF-06 mô phỏng, 3 duyệt, dự toán trước từng bản và số dư kể cả công sửa. Đã sửa nhãn khi chỉ có RFQ, mốc nhận trước dự toán và lý do dừng từ lần trước theo phản biện. Ruff phát hiện import thừa, đã bỏ và kiểm đạt. pytest -q -p no:cacheprovider tests/test_pilot_chain.py tests/test_interface_style.py. 128 ca chuỗi, 11 phong cách. Chromium kiểm mẫu đạt, dự toán đạt và vượt ở 320/390/820/1440 sáng tối. Lưu 16 ảnh. Hai ma trận và runtime đạt. Không đổi ứng dụng, SQL hoặc quyền. Tổng 139 ca chọn lọc đạt. Xem evidence/AD-32/MS195/checks.json, XML và logs/MS195-*. |
@@ -1417,6 +1419,56 @@ Bộ mặc định của lượt 137 trên SQLite, cây sạch `4859f8c`, là s�
 | Toàn bộ bộ test với nhánh PostgreSQL trên cây `6ebd0e9` (chưa có `tests/test_auto_tooling.py`) | 907 đạt, 2 bỏ qua, 43 subtest đạt; 2 547,79 s (42 phút 27 giây). Hai ca bỏ qua: `tests/test_device_sessions.py:104` và `:226`. Log ở `$W/logs/baseline-pg-pytest.log` |
 
 ## E. Phiếu của hạng mục đã đóng
+
+### AD-29 · Xác minh liên kết nghiên cứu · MS198 · L2
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-29 |
+| 2. Background | Mốc cũ báo thiếu hai tài liệu và chín đường dẫn Sales. |
+| 3. Business objective | Người tiếp quản tra được nguồn thật. |
+| 4. Canonical references | Mục 7, HANDOFF.md cũ và docs/research. |
+| 5. Current baseline commit | 6cb1f955be988da6df0da51ca55853ad52523faf đã khớp GitHub main. |
+| 6. Scope | So Git với 6e8ceb0a. |
+| 7. Non-scope | Không khôi phục nhánh hay tạo tài liệu thay thế. |
+| 8. Functional requirements | Xác minh tệp, neo, tên nhánh và hồ sơ Sales. |
+| 9. Technical constraints | Đọc blob và đối chiếu đường dẫn tương đối. |
+| 10. Acceptance criteria | 23/23 liên kết từ 11 tệp hợp lệ, 16 dùng 9 neo riêng. Hai đích ở docs/research. |
+| 11. Test requirements | Đối chiếu 12 liên kết từ 8 tệp ngoài docs/research ở mốc cũ và 9 hồ sơ trong research/sales_advice. |
+| 12. Security requirements | Đọc tĩnh, không chạy nội dung cũ. |
+| 13. Documentation requirements | Sổ, mục A, D và E. |
+| 14. Required evidence | evidence/AD-32/MS198/links.json lưu đường dẫn, dòng, blob, SHA-256. |
+| 15. Stop, rollback, handoff | Mở lại nếu đổi đích. Đối chiếu mốc nền trước khi lùi hồ sơ. |
+
+**Thách thức dành cho người phản biện.** Kiểm neo o-09 và đối chiếu HANDOFF.md dòng 118–136 tại 6e8ceb0a. Chín chuỗi research/amc-sales-* là tên nhánh. Phạm vi chỉ gồm hai tài liệu được nêu và nhóm Sales.
+
+### AD-38 · Kiểm kê ngoài mẫu pytest · MS198 · L2
+
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-38 |
+| 2. Background | Số tệp và phép thử ngoài mẫu đã thay đổi. |
+| 3. Business objective | Xác định phần có thể bị bỏ sót khi CI xanh. |
+| 4. Canonical references | pyproject.toml, tests, .github/workflows/ci.yml, check_studio_cutover.py. |
+| 5. Current baseline commit | 6cb1f955be988da6df0da51ca55853ad52523faf. |
+| 6. Scope | Đọc AST, đường dẫn trực tiếp và điểm gọi Studio. |
+| 7. Non-scope | Không mở thêm cổng, không chạy mô hình. |
+| 8. Functional requirements | Tệp, số hàm, trạng thái CI, lệnh hoặc điểm vào. |
+| 9. Technical constraints | Hai mẫu pytest, tệp Git theo dõi, không import mã thử. |
+| 10. Acceptance criteria | 198 tệp, 89 có 146 hàm, 38 tệp trực tiếp, 1 gián tiếp, 50 chưa thấy cổng. |
+| 11. Test requirements | --write, --check, kiểm riêng hai mẫu tên, lớp, hàm async, chú thích, nodeid, lời gọi gián tiếp. |
+| 12. Security requirements | Dữ liệu giả. Ghi rõ điều kiện lab và PostgreSQL. |
+| 13. Documentation requirements | [Bảng kiểm kê](AMC-TEST-DISCOVERY.md), DEVELOPMENT.md, sổ và lưu trữ. |
+| 14. Required evidence | evidence/AD-32/MS198/focused.xml, checks.json và bảng tạo lại từ Git. |
+| 15. Stop, rollback, handoff | Nếu thay cách discovery, cập nhật script và bảng cùng lúc. Lùi theo mốc nền. Rà độ rủi ro cùng AD-37. |
+
+**Thách thức dành cho người phản biện.** Thử kiểm chéo bộ lọc CI và đường gọi động. Đếm hàm không phản ánh số ca tham số hóa hay lượt thật sự đạt.
+
+Rủi ro lịch sử trước khi đo lại
+
+| Rủi ro | Hệ quả | Phụ trách | Trạng thái |
+|---|---|---|---|
+| Bộ mặc định chỉ thu thập tệp theo mẫu `test_*.py`. 22 tệp phép thử khác (29 hàm test, gồm phép thử của AD-01) chỉ chạy khi gọi đích danh; `browser_strategy_provenance.py` và `browser_strategy_model_return.py` chưa có trong `ci.yml`. Đo lại ở lượt 128: 45 tệp `tests/browser_*.py`, trong đó 37 tệp thu thập được 60 phép thử (54 đạt, 4 bỏ qua, 2 lỗi (`browser_product_guide.py::test_guide_in_live_studio`; `browser_storyboard_workforce.py::test_staff_read_checked_content_handoff`)) và 8 tệp cần máy chủ đang chạy (`AMC_BROWSER_TEST_URL` lúc import). Đo lại ở lượt 113: 45 tệp `tests/browser_*.py`, trong đó 37 tệp thu thập được 56 phép thử và 8 tệp cần máy chủ đang chạy (`AMC_BROWSER_TEST_URL` lúc import); 4 phép thử bỏ qua trên nhánh lab. CI GitHub chạy từ lần đẩy ngày 24/12/2026 và đỏ ở hai job — ba lỗi đã biết của `AD-44`, một phép thử đòi ma trận giữ CRLF, một phép đo tương phản của trình duyệt; chưa sửa | Hành trình trình duyệt hỏng mà bộ mặc định vẫn xanh; chỉ phát hiện khi có người chạy đích danh | Vòng tự động (AD-38); chủ dự án (đẩy lần kế; sửa CI chưa xếp — theo yêu cầu ngày 24/12/2026 ưu tiên chức năng sản phẩm) | Mở |
 
 ### AD-33 · Kiểm chứng cơ chế vận hành
 
