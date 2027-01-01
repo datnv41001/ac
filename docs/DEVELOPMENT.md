@@ -73,6 +73,8 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 37. MS196 kiểm [QA từng bản WF-06](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. So các trạng thái đủ điều kiện, giữ lại và đã dùng. Kiểm bàn phím và bố cục thu gọn trên màn hình nhỏ.
 
+38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
+
 ## CI
 
 | Sự kiện | Phạm vi |

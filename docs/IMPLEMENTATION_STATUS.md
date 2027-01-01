@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS197 · AD-32 ngày 01/01/2027.** [WF-06](PILOT-WF06.md) đối chiếu bản giữ và bản sửa liền sau, trích đoạn, lệnh cấp lại, người duyệt và chi phí trước Sales. Chưa có quyền vận hành thật. Chưa nối chuỗi nhiều lần giữ QA liên tiếp.
+
 **MS196 · AD-32 ngày 01/01/2027.** [Phiếu QA WF-06](PILOT-WF06.md) đối chiếu 10 mục từng phiên bản trước khi bàn giao Sales và khi hậu kiểm. Lỗi nghiêm trọng chặn trong lab. Chưa tích hợp lệnh giao việc thật hoặc giao dịch bên ngoài.
 
 **MS195 · AD-32 ngày 31/12/2026.** [Phiếu WF-06](PILOT-WF06.md) kiểm lệnh mô phỏng, dự toán và tiền công cộng dồn theo từng bản. Hiển thị lý do dừng và mức vượt. Chưa có lệnh H801 hoặc cơ chế giữ ngân sách thật.

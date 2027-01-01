@@ -1,6 +1,32 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS196 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS197 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS197 · Từ lỗi QA đến bản sửa trước Sales
+
+Dùng Python trong môi trường phát triển. Chạy từ gốc checkout bằng Bash hoặc cmd.exe. Mẫu hoàn toàn mô phỏng, lưu bên ngoài Git.
+
+```sh
+python -X utf8 -m scripts.pilot_chain --example-repair --check-plan > ../du-toan-sua.json
+python -X utf8 -m scripts.pilot_chain --check-plan < ../du-toan-sua.json
+python -X utf8 -m scripts.pilot_chain --example-repair --check-handoff > ../ban-sua.json
+python -X utf8 -m scripts.pilot_chain --check-handoff --html < ../ban-sua.json > ../duyet-lai.html
+python -X utf8 -m scripts.pilot_chain --example-repair --require-qa > ../da-dung.json
+python -X utf8 -m scripts.pilot_chain --require-qa < ../da-dung.json
+```
+
+**Kết quả mẫu.** QA giữ bản 1 vì tiêu đề thiếu điều kiện sử dụng. Chi phí đã ghi là 8 phút và 8.500 đ. Chưa có bàn giao, phản hồi hay xác nhận dùng của Sales ở bản 1. Bản 2 bổ sung cụm “khi bàn giao ca”. Mở dòng **Sửa lỗi bản 1 → 2** trong báo cáo để xem từng lỗi. Đổi `recheck.resolutions[0].decision` của bản 2 thành `pending` để thử trường hợp bị giữ.
+
+| Bước | Bằng chứng cần kiểm |
+|---|---|
+| Giữ bản | Giữ nguyên `qa_form` có quyết định `hold` hoặc `revise` và danh sách `findings` theo thứ tự ban đầu. Mỗi lỗi ghi trường cần sửa, trích đoạn cũ trong `observed` và đoạn cần có trong `expected`. Dòng phí trỏ vào phiếu này. Bản bị giữ không có `handoff`, `sales` hay `use`. |
+| Cấp lại | Sau ghi phí, người duyệt nghiệp vụ của lệnh công việc ghi `repair_order` với quyết định `authorize_repair`, đúng bản cũ, mã phiếu cha, mã băm toàn phiếu và số bản tiếp theo. Dự toán và biên nhận Studio mới cùng trỏ tới lệnh sửa. |
+| Kiểm bản sửa | Chấm lại 10 mục. QA độc lập với người tạo ghi `recheck` sau khi khóa phiếu mới, trước hạn và trước bàn giao. Biên nhận gắn mã lệnh sửa, mã băm lệnh sửa, mã băm phiếu mới và đúng phiên bản. Mỗi dòng `resolutions` trỏ tới số thứ tự lỗi trên phiếu cũ (từ 1), đúng trường và mã bằng chứng riêng. |
+| Bàn giao | Chỉ khi toàn bộ lỗi được xác minh, bản sửa đạt QA, còn trong hạn mức, quyết định duyệt lại là `approved` và `handoff_ready=true`. Lúc hậu kiểm, `handoff.parent` phải trỏ vào `recheck.id`. Bản QA giữ vẫn có quyết định và chi phí gốc. |
+
+Mỗi lệnh và biên nhận có mã riêng, mốc có múi giờ và phiên bản đầy đủ. [Hàm tạo mã băm](../scripts/pilot_repair.py) dùng SHA-256 trên JSON UTF-8 sắp khóa, không khoảng trắng phân cách. Mã băm để đối chiếu dữ liệu, không xác thực người ký. Khi kiểm trích đoạn, công cụ chuẩn hóa kiểu chữ và khoảng trắng, kiểm đoạn cũ đã thay bằng đoạn mới trong chính trường đã sửa. Chỉ đổi nhật ký, trường khác hay siêu dữ liệu ẩn không đủ căn cứ.
+
+**Điều kiện dừng.** Mã 0 ở bước dự toán sửa cùng `repair_plan_ready=true` chỉ cho biết dự toán phù hợp. Lúc đó `qa_passed=false`. Cần kiểm riêng bằng `--check-handoff` trước Sales. Lỗi nguồn, lộ dữ liệu, thao tác không an toàn hay thiếu nghĩa vụ bắt buộc không được xử lý bằng lệnh sửa thông thường. Bản đã gửi Sales khi QA chưa đạt không thể hợp thức hóa hồi tố. MS197 kiểm từng cặp giữ và sửa liền nhau. Nếu bản sửa vẫn còn lỗi, tiếp tục giữ và lưu đủ hồ sơ. Đây là công cụ kiểm ngoại tuyến. Chưa có quyết định mở thử nghiệm H801 hoặc thay đổi quyền giao dịch.
 
 ## MS196 · Kiểm QA trước bàn giao Sales
 

@@ -8,6 +8,7 @@ from app.text_hygiene import comparable
 from .pilot_budget import _at, _digest, _identifier, _identity, _positive, _same_version, assess_budget, attach_demo_order
 from .pilot_evidence import COSTS, _invalid_constant, _unique
 from .pilot_qa import assess_form, attach_demo_forms, demo_sources
+from .pilot_repair import assess_repairs, attach_demo_repair
 
 SCOPE = ("tenant_id", "campaign_id", "case_id", "source_revision", "rfq_id", "rfq_revision", "rfq_receipt", "recipient")
 GUIDE = ("run_id", "document_id", "revision", "content_digest", "order_digest", "qa_receipt")
@@ -154,7 +155,9 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
         return _invalid({"editions"})
 
     # Partial presence must not silently downgrade a QA chain to the legacy receipt format.
-    strict = require_qa or check_handoff or any(isinstance(e, dict) and "qa_form" in e for e in editions)
+    strict = require_qa or check_handoff or any(
+        isinstance(e, dict) and {"qa_form", "repair_order", "recheck"}.intersection(e) for e in editions
+    )
     if strict and not editions:
         return _invalid({"qa_form"})
     errors = set()
@@ -214,32 +217,46 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
         if strict:
             form = receipt("qa_form", edition.get("qa_form"), handoff_parent)
             handoff_parent = form.get("id")
+        if "recheck" in edition:
+            if index == 1 or "repair_order" not in editions[index - 2]:
+                errors.add(prefix + "unexpected_recheck")
+            recheck = receipt("recheck", edition["recheck"], handoff_parent)
+            handoff_parent = recheck.get("id")
         if check_handoff and index == len(editions):
-            if set(edition) != {"guide", "estimate", "qa", "qa_form"}:
+            if set(edition) - {"recheck"} != {"guide", "estimate", "qa", "qa_form"}:
                 errors.add(prefix + "before_sales")
             continue
-        handoff = receipt("handoff", edition.get("handoff"), handoff_parent)
-        if handoff.get("recipient") != recipient:
-            errors.add(prefix + "handoff.recipient")
-        sales = receipt("sales", edition.get("sales"), handoff.get("id"))
-        if sales.get("actor") != recipient or not _identifier(sales.get("reason")):
-            errors.add(prefix + "sales")
-        returned = sales.get("decision") == "returned"
-        if returned:
-            if "use" in edition or (not check_plan and index == len(editions)):
-                errors.add(prefix + "returned")
-            prior_return = parent = sales.get("id")
+        held = "repair_order" in edition
+        if held:
+            if (set(edition) != {"guide", "estimate", "qa", "qa_form", "costs", "repair_order"}
+                    or (index == len(editions) and not check_plan)):
+                errors.add(prefix + "hold")
+            parent = handoff_parent
+            state = "held"
         else:
-            if check_plan or check_handoff or sales.get("decision") != "accepted" or index != len(editions):
-                errors.add(prefix + "sales.decision")
-            use = receipt("use", edition.get("use"), sales.get("id"))
-            if (use.get("actor") != recipient or use.get("confirmed") is not True
-                    or use.get("action") not in ("counter_guide", "quote_support", "product_explanation") or not _identifier(use.get("evidence_id"))
-                    or use.get("evidence_id") in seen):
-                errors.add(prefix + "use")
+            handoff = receipt("handoff", edition.get("handoff"), handoff_parent)
+            if handoff.get("recipient") != recipient:
+                errors.add(prefix + "handoff.recipient")
+            sales = receipt("sales", edition.get("sales"), handoff.get("id"))
+            if sales.get("actor") != recipient or not _identifier(sales.get("reason")):
+                errors.add(prefix + "sales")
+            returned = sales.get("decision") == "returned"
+            if returned:
+                if "use" in edition or (not check_plan and index == len(editions)):
+                    errors.add(prefix + "returned")
+                prior_return = parent = sales.get("id")
             else:
-                seen.add(use["evidence_id"])
-            parent = use.get("id")
+                if check_plan or check_handoff or sales.get("decision") != "accepted" or index != len(editions):
+                    errors.add(prefix + "sales.decision")
+                use = receipt("use", edition.get("use"), sales.get("id"))
+                if (use.get("actor") != recipient or use.get("confirmed") is not True
+                        or use.get("action") not in ("counter_guide", "quote_support", "product_explanation") or not _identifier(use.get("evidence_id"))
+                        or use.get("evidence_id") in seen):
+                    errors.add(prefix + "use")
+                else:
+                    seen.add(use["evidence_id"])
+                parent = use.get("id")
+            state = "returned" if returned else "used"
 
         charges = edition.get("costs")
         if not isinstance(charges, list) or not charges:
@@ -256,7 +273,10 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
                     errors.add(prefix + "costs." + key)
                 else:
                     totals[key] += amount
-        results.append(dict(revision=guide["revision"], state="returned" if returned else "used",
+        if held:
+            approval = receipt("repair_order", edition["repair_order"], handoff_parent)
+            prior_return = approval.get("id")
+        results.append(dict(revision=guide["revision"], state=state,
                             **totals, total_cost_vnd=sum(totals[k] for k in COSTS)))
     budget = None
     if not errors and (strict or require_order or check_plan or "order" in record or any("estimate" in e for e in editions)):
@@ -285,7 +305,17 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
     result = dict(complete=complete, sources_checked="sources" in record, errors=[], editions=results,
                   manual_minutes=manual, saved_minutes=manual - totals["work_minutes"] if complete else None, **totals)
     if strict:
-        passed = not any(r["issues"] for r in reviews)
+        try:
+            traces = assess_repairs(record, reviews, seen, deadline)
+        except ValueError as exc:
+            return _invalid({str(exc)})
+        if traces:
+            result["repairs"] = traces
+        pending = [r for r in reviews if r["issues"] and "resolved_by" not in r]
+        passed = not pending
+        if check_plan and traces and traces[-1]["status"] == "planned":
+            # Permission to estimate rework is separate from permission to hand off.
+            result["repair_plan_ready"] = pending == [reviews[-1]] and not budget["issues"]
         if not passed:
             result["saved_minutes"] = None
         result.update(qa_reviews=reviews, qa_passed=passed,
@@ -333,6 +363,7 @@ def demo_record(reference=None, *, rework=False, sales=None):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--example", action="store_true", help="Print a synthetic return and resubmission case.")
+    parser.add_argument("--example-repair", action="store_true", help="Print a simulated QA hold and its approved repair.")
     parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
     parser.add_argument("--require-order", action="store_true", help="Require an approved simulated work order.")
     parser.add_argument("--require-qa", action="store_true", help="Audit the ten-item form on every version with its source snapshots.")
@@ -341,12 +372,14 @@ def main():
     mode.add_argument("--check-plan", action="store_true", help="Check the next estimate before starting a version.")
     parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
     args = parser.parse_args()
-    if args.example:
+    if args.example or args.example_repair:
         example = demo_record(rework=True)
-        if args.require_qa or args.check_handoff:
+        if args.example_repair or args.require_qa or args.check_handoff:
             demo_sources(example, guide_reference)
             attach_demo_order(example, pending=args.check_plan)
             attach_demo_forms(example, before_sales=args.check_handoff)
+            if args.example_repair:
+                attach_demo_repair(example)
         elif args.require_sources:
             parser.error("Use --check-handoff or --require-qa for an example with simulated sources.")
         elif args.require_order or args.check_plan:
@@ -368,7 +401,8 @@ def main():
         print(render_report(result))
     else:
         print(json.dumps(result, indent=2))
-    return 1 if result["errors"] or result.get("budget", {}).get("issues") or result.get("qa_passed") is False else 0
+    qa_blocked = result.get("qa_passed") is False and not result.get("repair_plan_ready")
+    return 1 if result["errors"] or result.get("budget", {}).get("issues") or qa_blocked else 0
 
 
 if __name__ == "__main__":

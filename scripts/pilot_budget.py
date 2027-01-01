@@ -136,7 +136,8 @@ def assess_budget(record, rows, seen, participants):
         previous_time = _at(edition["costs"][-1]["at"])
         if previous_time >= deadline:
             raise ValueError(key + ".expired")
-        previous_revision, parent = guide["revision"], edition["sales"]["id"]
+        previous_revision = guide["revision"]
+        parent = edition["repair_order" if "repair_order" in edition else "sales"]["id"]
         minutes -= rows[index]["work_minutes"]
         vnd -= rows[index]["total_cost_vnd"]
         if minutes < 0:

@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS195](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS196](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS196 · AD-32 · WF-06** · datnv41001/ac e3e46a2cf55df854fdd7cbc16c72352dac8ecc97. §9, §38. Phiếu QA 10 mục trước Sales. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm đúng bản, HOLD, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi e3e46a2c. evidence/AD-32/MS196.
-
-**MS196** · 1ad2b0be10 tích hợp. Xem A–D.
+**MS197 · AD-32 · WF-06** · datnv41001/ac c1491d86573b9d4f5d2258acdd96322b35ba81ab. §9, §38. Truy lỗi QA và duyệt lại trước Sales. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm sửa, phí, UI và CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c1491d86. evidence/AD-32/MS197.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

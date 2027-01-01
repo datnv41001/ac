@@ -43,6 +43,34 @@ def budget_summary(budget, metric, money):
             f'<dl class="summary">{first}{balance}</dl>')
 
 
+def repair_summary(result, failures):
+    """Display revision numbers and fixed labels only, with a row per original finding."""
+    states = {"verified": "Đã duyệt lại", "open": "Chờ xác minh", "planned": "Đã lập kế hoạch",
+              "unrelated": "Còn tiêu chí chưa xử lý", "failed": "Bản sửa chưa đạt QA", "waiting": "Chờ duyệt lại"}
+    fields = {
+        "title": "Tiêu đề", "audience": "Đối tượng", "use_case": "Tình huống",
+        "steps": "Các bước", "limitations": "Điều kiện áp dụng", "wording": "Diễn đạt",
+        "cta": "Hành động tiếp theo", "choices": "Cách trình bày", "locale": "Ngôn ngữ",
+    }
+    parts = []
+    for trace in result.get("repairs", []):
+        findings = trace["findings"]
+        count = sum(f["verified"] is True for f in findings)
+        label = states[trace["status"]]
+        parts.append(
+            f'<details class="item"><summary>Sửa lỗi bản {trace["from_revision"]:d} → {trace["to_revision"]:d}'
+            f' · {label} · {count}/{len(findings)} lỗi đã xác minh</summary><dl>'
+        )
+        for fault in findings:
+            status = "Đã xác minh" if fault["verified"] is True else "Chưa xác minh"
+            parts.append(
+                f'<div><dt>Lỗi {fault["number"]:d} · {fields[fault["field"]]}</dt>'
+                f'<dd>{failures[fault["code"]]}<br>{status}</dd></div>'
+            )
+        parts.append("</dl></details>")
+    return "".join(parts)
+
+
 def qa_summary(result):
     """Show only verified numeric fields and fixed labels, never evidence or aliases."""
     reviews = result.get("qa_reviews")
@@ -66,17 +94,22 @@ def qa_summary(result):
         return "Chưa quan sát" if value is None else f"{value:d}/2"
 
     ready = result.get("handoff_ready")
-    failed = next((r for r in reviews if r["issues"]), None)
+    failed = next((r for r in reviews if r["issues"] and "resolved_by" not in r), None)
     label = "Có thể bàn giao Sales · Mô phỏng" if ready else "Đã đối chiếu phiếu QA"
-    if failed:
+    if result.get("repair_plan_ready"):
+        label = "Có thể lập kế hoạch sửa · Chưa bàn giao"
+    elif failed:
         label = f'Tạm giữ · Bản {failed["revision"]:d} · {reasons.get(failed["issues"][0], "Cần kiểm tra QA")}'
     elif ready is False:
         label = "Tạm giữ · Kiểm tra hạn mức"
     tone = ' data-tone="attention"' if failed or ready is False else ""
     parts = [f'<p class="state-chip"{tone}>{label}</p>']
+    parts.append(repair_summary(result, failures))
     for row in reviews:
         labels = [failures[code] for code in row["hard_failures"]]
         labels.extend(reasons[code] for code in row["issues"] if code != "critical")
+        if "resolved_by" in row:
+            labels = [f'Đã xử lý ở bản {row["resolved_by"]:d}']
         issues = " · ".join(labels)
         parts.append(f'<details class="item"><summary>QA bản {row["revision"]:d} · {issues or "10 mục"}</summary><dl>')
         for i, (name, qa, reader) in enumerate(zip(names, row["scores"], row["reader_scores"], strict=True), 1):
@@ -137,7 +170,7 @@ def render_report(result: dict) -> str:
         if result["editions"]:
             body += '<h2>Chi tiết từng phiên bản</h2>'
         for edition in result["editions"]:
-            status = {"returned": "Trả lại để sửa", "used": "Đã sử dụng"}[edition["state"]]
+            status = {"held": "QA giữ trước Sales", "returned": "Trả lại để sửa", "used": "Đã sử dụng"}[edition["state"]]
             details = (
                 metric("Thời gian làm", f'{edition["work_minutes"]:d} phút')
                 + metric("Chờ", f'{edition["wait_minutes"]:d} phút')

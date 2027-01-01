@@ -582,3 +582,238 @@ def test_cli_qa_modes_and_legacy_sources(monkeypatch, capsys):
     monkeypatch.setattr("sys.argv", ["pilot_chain", "--html"])
     monkeypatch.setattr("sys.stdin", StringIO(json.dumps(_from_sources())))
     assert main() == 0 and "Đã đối chiếu bản ghi Guide" in capsys.readouterr().out
+
+
+def _repair_record(before_sales=True):
+    from scripts.pilot_repair import attach_demo_repair
+
+    return attach_demo_repair(_qa_record(before_sales))
+
+
+def _bind_repair_forms(record):
+    from scripts.pilot_repair import form_digest
+
+    old, new = record["editions"]
+    old["repair_order"]["form_digest"] = form_digest(old["qa_form"])
+    new["recheck"]["form_digest"] = form_digest(new["qa_form"])
+    new["recheck"]["order_digest"] = form_digest(old["repair_order"])
+
+
+def test_verified_repair_retains_the_hold_and_charges_it_once():
+    from scripts.pilot_report import render_report
+
+    record = _repair_record()
+    original = deepcopy(record)
+    before = assess_chain(record, check_handoff=True)
+    assert record == original and before["handoff_ready"] and not before["complete"]
+    assert before["repairs"][0]["status"] == "verified"
+    assert before["qa_reviews"][0]["resolved_by"] == 2
+    assert before["qa_reviews"][0]["decision"] == "hold" and "critical" in before["qa_reviews"][0]["issues"]
+    assert before["editions"][0]["state"] == "held" and before["total_cost_vnd"] == 8500
+    assert before["budget"]["remaining_vnd"] == 21500 and before["saved_minutes"] is None
+    html = render_report(before)
+    assert "Có thể bàn giao" in html and "QA giữ trước Sales" in html and "Đã duyệt lại" in html
+    assert "demo-" not in html + json.dumps(before)
+    after = assess_chain(_repair_record(False), require_qa=True)
+    assert after["qa_passed"] and after["complete"] and after["total_cost_vnd"] == 28500
+    assert after["saved_minutes"] == 8
+
+
+@pytest.mark.parametrize("fault", ["wrong_field", "no_change", "incorrect_quote", "old_expected",
+                                   "new_hold", "over_budget", "missing", "expired", "duplicate_id", "false_approval"])
+def test_repair_cannot_be_closed_by_an_unrelated_edit_or_claim(fault):
+    record = _repair_record()
+    old, new = record["editions"]
+    issue = old["qa_form"]["findings"][0]
+    line = new["recheck"]["resolutions"][0]
+    if fault == "wrong_field":
+        issue["field"] = line["field"] = "cta"
+    elif fault == "no_change":
+        issue["field"] = line["field"] = "limitations"
+        new["qa_form"]["edits"]["changes"].append(dict(field="limitations", revision=2, reason="fake", kind="edit"))
+    elif fault == "incorrect_quote":
+        issue["observed"] = "private-not-original"
+    elif fault == "old_expected":
+        issue["expected"] = "thẻ mục lục"
+    elif fault == "new_hold":
+        new["qa_form"]["decision"] = "hold"
+    elif fault == "over_budget":
+        new["estimate"]["total_cost_vnd"] = 21501
+    elif fault == "expired":
+        new["recheck"]["at"] = record["order"]["terms"]["expires_at"]
+    elif fault == "duplicate_id":
+        new["recheck"]["id"] = old["costs"][0]["id"]
+    elif fault == "false_approval":
+        old["qa_form"]["decision"] = "approved"
+    _bind_repair_forms(record)
+    if fault == "missing":
+        del new["recheck"]
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and result["saved_minutes"] is None
+
+
+@pytest.mark.parametrize("code", ["source", "disclosure", "unsafe"])
+def test_ordinary_repair_cannot_clear_an_incident(code):
+    record = _repair_record()
+    record["editions"][0]["qa_form"]["findings"][0]["code"] = code
+    _bind_repair_forms(record)
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and result["errors"] == ["escalate"]
+
+
+def test_two_findings_of_same_kind_require_separate_evidence():
+    record = _repair_record()
+    old, new = record["editions"]
+    findings = old["qa_form"]["findings"]
+    findings.append(dict(findings[0], observed="Túi thẻ", expected="Cách xếp"))
+    _bind_repair_forms(record)
+    partial = assess_chain(record, check_handoff=True)
+    assert not partial["handoff_ready"]
+    assert [r["verified"] for r in partial["repairs"][0]["findings"]] == [True, False]
+    rows = new["recheck"]["resolutions"]
+    rows.append(dict(rows[0], finding=2))
+    assert not assess_chain(record, check_handoff=True)["handoff_ready"]
+    rows[-1]["evidence_id"] = "private-another"
+    assert assess_chain(record, check_handoff=True)["handoff_ready"]
+
+
+def test_sales_receipt_must_follow_reapproval_not_just_new_qa():
+    record = _repair_record(False)
+    new = record["editions"][-1]
+    new["handoff"]["parent"] = new["qa_form"]["id"]
+    assert assess_chain(record)["errors"]
+    new["handoff"]["parent"] = new["recheck"]["id"]
+    new["recheck"]["at"] = "2026-12-01T10:02:01+07:00"
+    assert assess_chain(record)["errors"]
+
+
+def test_repair_plan_is_separate_from_qa_clearance(monkeypatch, capsys):
+    from io import StringIO
+    from scripts.pilot_chain import main
+
+    for mode in ("--check-plan", "--check-handoff", "--require-qa"):
+        monkeypatch.setattr("sys.argv", ["pilot_chain", "--example-repair", mode])
+        assert main() == 0
+        data = capsys.readouterr().out
+        monkeypatch.setattr("sys.argv", ["pilot_chain", mode])
+        monkeypatch.setattr("sys.stdin", StringIO(data))
+        assert main() == 0
+        result = json.loads(capsys.readouterr().out)
+        if mode == "--check-plan":
+            assert result["repair_plan_ready"] and not result["qa_passed"] and not result["handoff_ready"]
+            assert result["repairs"][0]["status"] == "planned" and result["total_cost_vnd"] == 8500
+            record = json.loads(data)
+            record["plan"]["work_minutes"] = 23
+            assert not assess_chain(record, check_plan=True)["repair_plan_ready"]
+        else:
+            assert result["qa_passed"] and result["repairs"][0]["status"] == "verified"
+
+
+@pytest.mark.parametrize("stage", ["repair_order", "recheck"])
+@pytest.mark.parametrize("fault", ["early", "late", "no_zone", "scope", "actor", "replay", "parent", "decision"])
+def test_repair_receipts_bind_authority_scope_and_event_window(stage, fault):
+    record = _repair_record()
+    held, revised = record["editions"]
+    order = stage == "repair_order"
+    event = (held if order else revised)[stage]
+    if fault == "early":
+        prior = held["qa_form"] if order else revised["qa_form"]
+        event["at"] = (datetime.fromisoformat(prior["at"]) - timedelta(seconds=1)).isoformat()
+    elif fault == "late":
+        event["at"] = revised["qa"]["at"] if order else record["order"]["terms"]["expires_at"]
+    elif fault == "no_zone":
+        event["at"] = datetime.fromisoformat(event["at"]).replace(tzinfo=None).isoformat()
+    elif fault == "scope":
+        event["version"] = dict(event["version"], campaign_id="private-other")
+    elif fault == "actor":
+        event["actor"] = revised["qa"]["creator"]
+    elif fault == "replay":
+        event["id"] = held["qa"]["id"]
+    elif fault == "parent":
+        event["parent"] = held["qa"]["id"]
+    else:
+        event["decision"] = "rejected"
+    assert not assess_chain(record, check_handoff=True)["handoff_ready"]
+
+
+@pytest.mark.parametrize("key", ["handoff", "sales", "use"])
+def test_qa_hold_cannot_retroactively_validate_sales(key):
+    record = _repair_record()
+    record["editions"][0][key] = _qa_record(False)["editions"][1][key]
+    assert not assess_chain(record, check_handoff=True)["handoff_ready"]
+
+
+@pytest.mark.parametrize("fault", [
+    "wrong_order", "old_form", "new_form", "wrong_revision", "typed_revision", "missing", "duplicate",
+    "unknown_finding", "bool_finding", "other_field", "unverified", "receipt_replay", "evidence_replay",
+])
+def test_recheck_requires_all_original_findings_with_fresh_evidence(fault):
+    record = _repair_record()
+    held, revised = record["editions"]
+    check = revised["recheck"]
+    rows = check["resolutions"]
+    row = rows[0]
+    if fault == "wrong_order":
+        check["order_id"] = record["order"]["terms"]["id"]
+    elif fault == "old_form":
+        held["qa_form"]["findings"][0]["observed"] = "private-altered"
+    elif fault == "new_form":
+        revised["qa_form"]["reason"] = "private-altered"
+    elif fault == "wrong_revision":
+        held["repair_order"]["next_revision"] = revised["guide"]["revision"] + 1
+    elif fault == "typed_revision":
+        held["repair_order"]["next_revision"] = float(revised["guide"]["revision"])
+    elif fault == "missing":
+        rows.clear()
+    elif fault == "duplicate":
+        rows.append(dict(row, evidence_id="private-second"))
+    elif fault == "unknown_finding":
+        row["finding"] = len(held["qa_form"]["findings"]) + 1
+    elif fault == "bool_finding":
+        row["finding"] = True
+    elif fault == "other_field":
+        row["field"] = "cta"
+    elif fault == "unverified":
+        row["decision"] = "pending"
+    elif fault == "receipt_replay":
+        row["evidence_id"] = check["id"]
+    else:
+        row["evidence_id"] = held["qa_form"]["criteria"]["accuracy"]["evidence_id"]
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and "private-" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("issue", ["source", "obligations", "cta", "score", "missing", "timing", "stale_order", "retained"])
+def test_repair_never_waives_unrelated_issues_or_reuses_an_old_authorization(issue):
+    from scripts.pilot_repair import form_digest
+
+    record = _repair_record()
+    old, new = record["editions"]
+    form = old["qa_form"]
+    if issue in ("source", "cta"):
+        form["checks"][issue] = False
+    elif issue == "obligations":
+        form["checks"]["obligations"] = {}
+    elif issue in ("score", "missing"):
+        form["criteria"]["sequence"]["qa"] = 0 if issue == "score" else None
+    elif issue == "timing":
+        form["minutes"]["qa"] = 10
+    elif issue == "retained":
+        form["findings"][0]["observed"] = "thẻ mục lục"
+    else:
+        form["reason"] = "changed after approval"
+        old["repair_order"]["form_digest"] = form_digest(form)
+    if issue != "stale_order":
+        _bind_repair_forms(record)
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and not result["qa_passed"]
+
+
+def test_repair_verified_findings_do_not_override_a_reviewer_hold():
+    from scripts.pilot_report import render_report
+
+    record = _repair_record()
+    record["editions"][1]["recheck"]["decision"] = "hold"
+    result = assess_chain(record, check_handoff=True)
+    assert not result["handoff_ready"] and result["repairs"][0]["status"] == "waiting"
+    assert "Chờ duyệt lại" in render_report(result)

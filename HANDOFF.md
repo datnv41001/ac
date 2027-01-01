@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS197 · Truy lỗi và duyệt lại WF-06 · 01/01/2027
+
+[Kiểm bản sửa](docs/PILOT-WF06.md) bằng `--example-repair --check-handoff` để tạo mẫu, sau đó kiểm bằng `--check-handoff`. Dự toán sửa không cấp quyền gửi Sales. Chỉ dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 còn chờ giao việc.
+
 ## MS196 · QA trước Sales · 01/01/2027
 
 [Kiểm phiếu WF-06](docs/PILOT-WF06.md) bằng `--check-handoff` trước bàn giao và `--require-qa` sau sử dụng. Chỉ dùng dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 vẫn chờ giao việc.
