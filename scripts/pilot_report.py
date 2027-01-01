@@ -131,6 +131,21 @@ def qa_summary(result):
     return "".join(parts)
 
 
+def ledger_summary(result, metric, money):
+    """Show aggregate simulated charges without receipt or source identifiers."""
+    ledger = result.get("ledger06")
+    if not ledger:
+        return ""
+    status = "Khớp tổng Excel" if ledger["workbook_checked"] is True else "Chưa kiểm Excel"
+    return (
+        f'<details class="item"><summary>Sổ 06 · {ledger["lines"]:d} dòng khớp sổ JSON · {status}</summary><dl>'
+        + metric("QA giữ trước Sales", money(ledger["held_vnd"]))
+        + metric("Sales trả lại", money(ledger["returned_vnd"]))
+        + metric("Đã sử dụng", money(ledger["used_vnd"]))
+        + '</dl><p class="empty">Số liệu mô phỏng, không có giá trị phê duyệt thanh toán.</p></details>'
+    )
+
+
 def render_report(result: dict) -> str:
     """Render the checked pilot result offline. Never echo input fields or diagnostics."""
 
@@ -146,12 +161,35 @@ def render_report(result: dict) -> str:
             f'<p class="empty">Có {len(result["errors"])} lỗi cần xử lý. '
             "Tạm giữ. Kiểm tra phiên bản, phiếu QA, nguồn và lệnh giao việc.</p>"
         )
+        if any(code.startswith("ledger06.") for code in result["errors"]):
+            notice = {
+                "ledger06.empty": "Chưa có chi phí thực tế để đối chiếu.",
+                "ledger06.line": "Dòng chi phí thiếu hoặc thừa trường.",
+                "ledger06.work_minutes": "Kiểm số phút công.",
+                "ledger06.wait_minutes": "Kiểm thời gian chờ.",
+                "ledger06.human_cost_vnd": "Kiểm phí nhân công.",
+                "ledger06.compute_cost_vnd": "Kiểm phí tính toán.",
+                "ledger06.provider_cost_vnd": "Kiểm phí nhà cung cấp.",
+                "ledger06.workbook": "Kiểm tệp Excel, mẫu, căn cứ và số tiền.",
+                "ledger06.summary": "Kiểm hạn mức và các ô tổng hợp.",
+                "ledger06.order": "Kiểm lệnh công việc và cấu trúc sổ.",
+                "ledger06.missing": "Thiếu dòng chi phí.",
+                "ledger06.duplicate_or_unknown": "Có dòng trùng hoặc ngoài hồ sơ.",
+                "ledger06.binding": "Kiểm phiên bản và chứng từ.",
+            }.get(result["errors"][0], "Kiểm công, thời gian chờ và từng khoản chi.")
+            location = result.get("ledger_location")
+            if location:
+                line = f' · Dòng {location["line"]:d}' if location["line"] is not None else ""
+                notice = f'Bản {location["revision"]:d}{line} · {notice}'
+            body = ('<p class="state-chip" data-tone="attention">Tạm giữ · Sổ 06</p>'
+                    f'<p class="empty">{notice}</p>')
     else:
         level = "Chỉ đối chiếu phiếu mô phỏng"
         if result["sources_checked"]:
             level = "Đã đối chiếu bản ghi Guide và RFQ" if result.get("guides_checked", len(result["editions"])) else "Đã đối chiếu RFQ · Chưa có bản Guide"
         if "budget" in result:
             body = qa_summary(result) + budget_summary(result["budget"], metric, money)
+            body += ledger_summary(result, metric, money)
             if result["complete"] and result.get("qa_passed") is False:
                 level += " · Hậu kiểm QA không đạt"
             elif result["complete"]:

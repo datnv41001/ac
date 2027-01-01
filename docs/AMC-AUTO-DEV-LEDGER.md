@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS197](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS198](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS198 · AD-32 · WF-06** · datnv41001/ac 6cb1f955be988da6df0da51ca55853ad52523faf. §9, §38. Nối nhiều lần giữ QA trước Sales. Rà AD-29 và AD-38. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm sửa, phí, UI và CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi 6cb1f955. evidence/AD-32/MS198.
-
-**MS198** · 32d78379c3 tích hợp. Xem A–D.
+**MS199 · AD-32 · WF-06** · datnv41001/ac c971ca31294b49fedff039072631074eaf79a9cc. §9, §38. RevOps cần đối chiếu phí từng bản với bảng 06 sau MS198. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. So từng chứng từ, hạn mức và tổng bảng 06. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c971ca31. evidence/AD-32/MS199.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

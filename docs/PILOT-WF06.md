@@ -1,6 +1,38 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS198 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS199 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS199 · Đối chiếu chi phí WF-06 với sổ 06
+
+Chạy từ gốc kho trong Bash với dữ liệu giả. Lệnh đầu tạo ca mẫu. Lệnh thứ hai kiểm sổ JSON. Chỉ chạy lệnh cuối sau khi điền bản sao [mẫu 06](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) và lưu ngoài kho.
+
+```bash
+python -X utf8 -m scripts.pilot_chain --example-multi --require-ledger > ../wf06-199.json
+python -X utf8 -m scripts.pilot_chain --require-ledger < ../wf06-199.json
+python -X utf8 -m scripts.pilot_chain --workbook-06 ../06-demo.xlsx --html < ../wf06-199.json > ../wf06-199.html
+```
+
+Với dự toán sửa hoặc kiểm trước bàn giao, thêm cùng cờ `--check-plan` hoặc `--check-handoff` ở cả hai bước tạo và kiểm mẫu. Bản chưa bàn giao không có thực chi. Cần ít nhất một dòng phí của bản trước để đối chiếu.
+
+Ngoài ca mẫu, lập `ledger06` độc lập. Khi có trường này hoặc một trong hai cờ kiểm sổ, công cụ kiểm cả QA. `terms` phải khớp `order.terms`. Trong `lines`, mỗi chứng từ đã ghi ở mọi phiên bản có đúng một dòng gồm `cost_id` (mã chứng từ), `evidence_id`, `parent`, `version`, `work_minutes`, `wait_minutes`, `human_cost_vnd`, `compute_cost_vnd`, `provider_cost_vnd`. Không cộng dự toán. Nếu thiếu, trùng, thừa hoặc sai liên kết hay số liệu, đối chiếu thất bại.
+
+### Điền bản sao cho ca mẫu
+
+Giữ đúng một trang `Chi phí`, toàn bộ nhãn, công thức và `B4 = 90`. Tệp `.xlsx` tối đa 2.000.000 byte. Chỉ nhập các ô dưới đây. Dùng số nguyên không âm tối đa 15 chữ số và mã văn bản dài 1–256 ký tự, không có ký tự ẩn hoặc khoảng trắng ở hai đầu.
+
+| Ô | Cách điền |
+|---|---|
+| B3, B5, B6 | Mã lệnh và phiên bản dạng `id/order_revision`, trần phút từ 1 đến 90 và trần VND. Ca mẫu dùng `demo-order/1`, `30`, `30000`. |
+| C15:D24 | Ghi phút làm thực và VND/giờ trên cả 10 dòng. Ví dụ điền lần lượt `8` và `60000` ở dòng 17, `6` và `50000` ở dòng 21, `12` và `55000` ở dòng 22. Các dòng còn lại điền cả hai ô bằng `0`. |
+| E27:E31 | E29 gộp phí tính toán và nhà cung cấp, bằng `2500` trong ca mẫu. Bốn ô khác phải bằng `0`. |
+| G15:G24, G27:G31 | Điền mã căn cứ từng dòng, kể cả dòng bằng 0. B15:B24 và B27:B31 có thể để trống. |
+| A35:G35 | A35, D35, G35 cần mã tài sản, cơ sở phân bổ và mã chứng từ. Ví dụ dùng `demo-v1`, `khong-phan-bo`, `demo-35`. B35 và C35 phải bằng `0`. Giữ nguyên E35 và F35. |
+
+Công cụ bỏ qua kết quả công thức lưu sẵn và tự tính để so với bảy trường của `summary`. Ngoài B3, B5, B6 và E29, ca mẫu có `B7` = 26 phút làm, không tính chờ, `F15_F24` = 24.000 đ tiền công (tổng tích phút × đơn giá giờ chia 60 phải tròn đồng), `B8` = 26.500 đ tiền công cộng E29.
+
+Kết quả mẫu có 3 dòng, QA giữ 14.500 đ, Sales trả 0 đ và bản đã dùng 12.000 đ. Chỉ khi kiểm thêm tệp thành công mới có `workbook_checked: true`. Với lỗi `ledger06.workbook`, kiểm lại mẫu, các dòng bằng 0, mã căn cứ và bảy trường tổng hợp. Việc khớp số liệu không xác minh chứng từ gốc hay cho phép mở pilot.
+
+Số dòng trong `ledger_location` tính từ 1 theo thứ tự sổ JSON. Nếu thiếu hẳn chứng từ, chỉ báo phiên bản. Khi có sai lệch, dừng và ẩn số tiền, không in mã chứng từ. Cột G được kiểm có mã, chưa đối chiếu từng mã với `evidence_id`. Excel chỉ đối chiếu tổng, không phân biệt từng phiên bản. Công thức khác mẫu, công thức dùng chung do trình soạn thảo chuyển đổi, chi phí phân bổ và số thập phân không thuộc phạm vi nhập của MS199. Chỉ dùng bản sao cục bộ có nguồn tin cậy. Không mở dữ liệu thật.
 
 ## MS198 · Khi QA giữ bản sửa lần nữa
 

@@ -1091,3 +1091,200 @@ def test_sales_return_preserves_all_verified_repairs_through_use(regression):
     assert [r.get("resolved_by") for r in paid["qa_reviews"]] == [3, 3, None, None]
     assert paid["total_cost_vnd"] == 25500 and paid["budget"]["remaining_vnd"] == 4500
     assert paid["work_minutes"] == 25 and paid["saved_minutes"] == 10
+
+
+def _ledger_record():
+    from scripts.pilot_chain import MEASURES
+    from scripts.pilot_ledger import attach_demo_ledger
+    from scripts.pilot_multi import multi_demo
+
+    return attach_demo_ledger(multi_demo(_repair_record(False)), MEASURES)
+
+
+@pytest.mark.parametrize("mode", ["--require-qa", "--check-plan", "--check-handoff"])
+def test_ledger06_cli_uses_only_incurred_charges(monkeypatch, capsys, mode):
+    from io import StringIO
+    from scripts.pilot_chain import main
+
+    monkeypatch.setattr("sys.argv", ["pilot_chain", "--example-multi", "--require-ledger", mode])
+    assert main() == 0
+    data = json.loads(capsys.readouterr().out)
+    data["ledger06"]["lines"].reverse()
+    monkeypatch.setattr("sys.argv", ["pilot_chain", "--require-ledger", mode])
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(data)))
+    assert main() == 0
+    result = json.loads(capsys.readouterr().out)
+    used = mode == "--require-qa"
+    assert result["ledger06"] == dict(lines=3 if used else 2, workbook_checked=False, held_vnd=14500,
+                                      returned_vnd=0, used_vnd=12000 if used else 0)
+    assert result["total_cost_vnd"] == (26500 if used else 14500)
+    assert result["saved_minutes"] == (9 if used else None)
+    assert result["handoff_ready"] is (True if mode == "--check-handoff" else None)
+    data["ledger06"]["lines"].pop()
+    assert assess_chain(data, check_plan=mode == "--check-plan", check_handoff=mode == "--check-handoff")["errors"]
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(data)))
+    assert main() == 1
+    blocked = json.loads(capsys.readouterr().out)
+    assert blocked["errors"] == ["ledger06.missing"]
+    assert not blocked.get("repair_plan_ready") and not blocked.get("handoff_ready")
+
+
+def test_ledger06_checks_each_cost_line_and_keeps_a_sales_return():
+    from scripts.pilot_chain import MEASURES
+    from scripts.pilot_ledger import attach_demo_ledger
+
+    record = _returned_after_multi_hold(None)
+    edition = record["editions"][-1]
+    charge = edition["costs"][0]
+    extra = deepcopy(charge)
+    extra.update(id="more-4", evidence_id="basis-extra", human_cost_vnd=1000, work_minutes=1,
+                 wait_minutes=0, compute_cost_vnd=0)
+    charge.update(human_cost_vnd=4000, work_minutes=5)
+    edition["costs"].append(extra)
+    attach_demo_ledger(record, MEASURES)
+    record["ledger06"]["summary"].update(B7=25, F15_F24=22000, E29=3500, B8=25500)
+    result = assess_chain(record, require_ledger=True)
+    assert result["errors"] == []
+    assert result["ledger06"] == dict(lines=5, workbook_checked=False, held_vnd=14500, returned_vnd=5000, used_vnd=6000)
+    a, b = record["ledger06"]["lines"][-2:]
+    a["work_minutes"] += 1
+    b["work_minutes"] -= 1
+    assert assess_chain(record)["errors"] == ["ledger06.work_minutes"]
+
+
+def test_ledger06_cannot_clear_qa_and_hides_discrepancies():
+    from scripts.pilot_report import render_report
+
+    record = _ledger_record()
+    record["editions"][-1]["recheck"]["decision"] = "hold"
+    result = assess_chain(record)
+    assert result["ledger06"]["lines"] == 3 and not result["qa_passed"] and result["saved_minutes"] is None
+    record["ledger06"]["summary"]["B3"] = "private-<script>"
+    result = assess_chain(record)
+    html = render_report(result)
+    assert "Tạm giữ · Sổ 06" in html and "private-" not in html and "26.500" not in html
+    assert result["total_cost_vnd"] is None and result["saved_minutes"] is None
+
+
+def test_ledger06_workbook_is_additional_not_a_substitute(monkeypatch):
+    from scripts import pilot_sheet
+
+    record = _ledger_record()
+    assert assess_chain(record, workbook=pilot_sheet.TEMPLATE)["errors"] == ["ledger06.workbook"]
+    summary = record["ledger06"]["summary"].copy()
+    monkeypatch.setattr(pilot_sheet, "read_summary", lambda path: summary)
+    assert assess_chain(record, workbook="demo.xlsx")["ledger06"]["workbook_checked"] is True
+    summary["B8"] += 1
+    assert assess_chain(record, workbook="demo.xlsx")["errors"] == ["ledger06.workbook"]
+    del record["ledger06"]
+    assert assess_chain(record, workbook="demo.xlsx")["errors"] == ["ledger06.order"]
+
+
+def _assert_ledger_blocked(record):
+    result = assess_chain(record, require_ledger=True)
+    assert result["errors"]
+    assert result["total_cost_vnd"] is None and result["saved_minutes"] is None
+    assert "private-" not in json.dumps(result).casefold()
+
+
+@pytest.mark.parametrize("fault", [
+    "missing_ledger", "dropped_hold", "extra_copy", "replaced_by_copy", "swapped_ids",
+    "swapped_versions", "wrong_parent", "wrong_scope", "wrong_basis", "missing_zero",
+    "revision_bool", "minutes_float", "cost_bool", "wait_string", "wait_delta",
+    "human_between_versions", "work_between_versions", "compute_to_provider",
+])
+def test_ledger06_matches_every_receipt_even_with_unchanged_totals(fault):
+    record = _ledger_record()
+    ledger = record["ledger06"] = deepcopy(record["ledger06"])
+    lines = ledger["lines"]
+    first, middle, last = lines
+    if fault == "missing_ledger":
+        del record["ledger06"]
+    elif fault == "dropped_hold":
+        lines.pop(1)
+    elif fault == "extra_copy":
+        lines.append(deepcopy(middle))
+    elif fault == "replaced_by_copy":
+        lines[1] = deepcopy(first)
+    elif fault == "swapped_ids":
+        first["cost_id"], middle["cost_id"] = middle["cost_id"], first["cost_id"]
+    elif fault == "swapped_versions":
+        middle["version"], last["version"] = last["version"], middle["version"]
+    elif fault == "wrong_parent":
+        middle["parent"] = first["parent"]
+    elif fault == "wrong_scope":
+        middle["version"]["tenant_id"] = "private-tenant"
+    elif fault == "wrong_basis":
+        last["evidence_id"] = "private-other-basis"
+    elif fault == "missing_zero":
+        del middle["provider_cost_vnd"]
+    elif fault == "revision_bool":
+        first["version"]["revision"] = True
+    elif fault == "minutes_float":
+        middle["work_minutes"] = float(middle["work_minutes"])
+    elif fault == "cost_bool":
+        middle["provider_cost_vnd"] = False
+    elif fault == "wait_string":
+        first["wait_minutes"] = str(first["wait_minutes"])
+    elif fault == "wait_delta":
+        last["wait_minutes"] += 1
+    elif fault == "human_between_versions":
+        first["human_cost_vnd"] -= 1
+        middle["human_cost_vnd"] += 1
+    elif fault == "work_between_versions":
+        last["work_minutes"] -= 1
+        middle["work_minutes"] += 1
+    elif fault == "compute_to_provider":
+        middle["compute_cost_vnd"] -= 1
+        middle["provider_cost_vnd"] += 1
+    _assert_ledger_blocked(record)
+
+
+@pytest.mark.parametrize("cell", ["B3", "B5", "B6", "B7", "F15_F24", "E29", "B8", "missing", "float", "offset"])
+def test_ledger06_checks_summary_independently_of_matching_receipts(cell):
+    record = _ledger_record()
+    summary = record["ledger06"]["summary"]
+    if cell == "B3":
+        summary[cell] = "private-other-job"
+    elif cell == "missing":
+        del summary["E29"]
+    elif cell == "float":
+        summary["B8"] = float(summary["B8"])
+    elif cell == "offset":
+        summary["F15_F24"] -= 1
+        summary["E29"] += 1
+    else:
+        summary[cell] += 1
+    _assert_ledger_blocked(record)
+
+
+@pytest.mark.parametrize("key,value", [
+    ("id", "private-other-order"), ("order_revision", True),
+    ("order_revision", 2), ("limit_minutes", 31), ("limit_vnd", 30001),
+])
+def test_ledger06_requires_the_same_approved_terms(key, value):
+    record = _ledger_record()
+    ledger = record["ledger06"]
+    ledger["terms"] = dict(ledger["terms"], **{key: value})
+    if key in ("limit_minutes", "limit_vnd"):
+        ledger["summary"]["B5" if key == "limit_minutes" else "B6"] = value
+    _assert_ledger_blocked(record)
+
+
+@pytest.mark.parametrize("missing", [False, True])
+def test_ledger06_locates_receipt_by_id_even_when_sorted_differently(missing):
+    from scripts.pilot_report import render_report
+
+    record = _ledger_record()
+    lines = record["ledger06"]["lines"]
+    lines.reverse()
+    if missing:
+        lines.pop(0)
+    else:
+        lines[0]["human_cost_vnd"] -= 1
+        lines[1]["human_cost_vnd"] += 1
+    result = assess_chain(record)
+    assert result["ledger_location"] == dict(revision=3, line=None if missing else 1)
+    html = render_report(result)
+    assert ("Bản 3 · Thiếu" if missing else "Bản 3 · Dòng 1 · Kiểm phí nhân công") in html
+    assert "26.500" not in html and "demo-" not in html

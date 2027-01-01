@@ -7,6 +7,7 @@ import sys
 from app.text_hygiene import comparable
 from .pilot_budget import _at, _digest, _identifier, _identity, _positive, _same_version, assess_budget, attach_demo_order
 from .pilot_evidence import COSTS, _invalid_constant, _unique
+from .pilot_ledger import LedgerMismatch, attach_demo_ledger, reconcile
 from .pilot_qa import assess_form, attach_demo_forms, demo_sources
 from .pilot_repair import assess_repairs, attach_demo_repair
 
@@ -134,9 +135,19 @@ def _check_sources(sources, scope, editions, plan):
     return errors
 
 
-def assess_chain(record, *, require_sources=False, require_order=False, check_plan=False, require_qa=False, check_handoff=False):
+def assess_chain(record, *, require_sources=False, require_order=False, check_plan=False, require_qa=False, check_handoff=False,
+                 require_ledger=False, workbook=None):
     """Return an explicit negative verdict even when input validation stops early."""
+    if require_ledger or workbook is not None or (isinstance(record, dict) and "ledger06" in record):
+        require_ledger = require_qa = True
     result = _assess_chain(record, require_sources, require_order, check_plan, require_qa, check_handoff)
+    if require_ledger and not result["errors"]:
+        try:
+            result["ledger06"] = reconcile(record, result, MEASURES, workbook)
+        except ValueError as exc:
+            result = _invalid({str(exc)})
+            if isinstance(exc, LedgerMismatch):
+                result["ledger_location"] = exc.location
     if result["errors"] and (require_qa or check_handoff):
         result.update(qa_passed=False, handoff_ready=False if check_handoff else None)
     return result
@@ -370,6 +381,8 @@ def main():
     parser.add_argument("--example-repair", action="store_true", help="Print a simulated QA hold and its approved repair.")
     parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
     parser.add_argument("--require-order", action="store_true", help="Require an approved simulated work order.")
+    parser.add_argument("--require-ledger", action="store_true", help="Match every actual WF-06 receipt to the separate register.")
+    parser.add_argument("--workbook-06", metavar="FILE.xlsx", help="Also recalculate costs from a local filled copy of template 06.")
     parser.add_argument("--require-qa", action="store_true", help="Audit the ten-item form on every version with its source snapshots.")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--check-handoff", action="store_true", help="Check a QA candidate before Sales events exist.")
@@ -377,6 +390,8 @@ def main():
     parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
     args = parser.parse_args()
     if args.example or args.example_repair or args.example_multi:
+        if args.workbook_06 is not None or (args.require_ledger and not args.example_multi):
+            parser.error("Use --example-multi --require-ledger to generate a ledger. Check a workbook separately.")
         example = demo_record(rework=True)
         if args.example_multi:
             from .pilot_multi import multi_demo
@@ -401,6 +416,8 @@ def main():
             parser.error("Use --check-handoff or --require-qa for an example with simulated sources.")
         elif args.require_order or args.check_plan:
             attach_demo_order(example, pending=args.check_plan)
+        if args.require_ledger:
+            attach_demo_ledger(example, MEASURES)
         print(json.dumps(example, indent=2))
         return 0
     try:
@@ -412,7 +429,8 @@ def main():
         return 2
     result = assess_chain(record, require_sources=args.require_sources,
                           require_order=args.require_order, check_plan=args.check_plan,
-                          require_qa=args.require_qa, check_handoff=args.check_handoff)
+                          require_qa=args.require_qa, check_handoff=args.check_handoff,
+                          require_ledger=args.require_ledger, workbook=args.workbook_06)
     if args.html:
         from .pilot_report import render_report
         print(render_report(result))
