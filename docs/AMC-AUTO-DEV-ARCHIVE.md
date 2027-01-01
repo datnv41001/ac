@@ -685,6 +685,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS201 · V2-M06 | Kiểm độc lập từ bút toán. | Tách biến động tăng và giảm, hạ quyền ngay trong phiên. | Lab. | Điều phối |
 | 01/01/2027 | MS200 · WF-06 | Nối cột G với chứng từ. | Chặn mã lặp và đổi phân bổ dù tổng đúng. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS199 · WF-06 | So chứng từ với sổ 06. | Giữ phí ở bản phát sinh. Tách phí tính toán và nhà cung cấp trước khi đối chiếu khoản gộp. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS198 · WF-06 | Nối nhiều lần giữ liên tiếp. | Giữ bằng chứng, chống lặp lỗi và tính trùng phí. | Chờ pilot có quyền. | Điều phối |
@@ -966,6 +967,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS201 · V2-M06 | [Đặc tả](V2-M06-FORECAST.md) và [API](../app/revops_forecast.py) tại 69b33dc4 | Dùng bút toán gốc làm đối chứng. Không nhập mã ngoài. | Kiểm nhiều trang, dư khác 0 và thu hồi quyền. Lùi 69b33dc4. |
 | 01/01/2027 | MS200 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại b4506cc9 | Kiểm từng dòng và từng chứng từ. Không nhập mã ngoài. | Kiểm ô, mã trùng, phí gộp và công tách dòng. Lùi b4506cc9. |
 | 01/01/2027 | MS199 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại c971ca31 | Tính lại từ ô đầu vào. Không nhập mã ngoài. | Kiểm thiếu, trùng, lệch tiền và sai phiên bản. Lùi c971ca31. |
 | 01/01/2027 | MS198 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại 6cb1f955 | Giữ lịch sử và kiểm lại lỗi qua nhiều lần QA. Không nhập mã ngoài. | Kiểm lỗi mở, tái xuất và phí qua từng bản. Lùi 6cb1f955. |
@@ -1141,6 +1143,7 @@ Số đo nền:
 | MS180 · 30/12/2026 · e4d53cbeb2 | GitHub 7957e515 #477 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 285 tệp 2171 đạt 1200 bỏ qua. Sau 286 tệp 2176 đạt 1202 bỏ qua. Giữ 3371 kết quả cũ và 43 subtest. MS179 thiếu phân tích (red.xml). SQLite 64 đạt 15 bỏ qua. Bật PG 79 đạt gồm 2 ca PG mới. Giữ dự báo và biên nhận MS179 (legacy.xml). Ghi và đọc đồng thời (parallel.xml). Ruff, hai ma trận và JS đạt. Chromium web 17 đạt, screens 12 đạt. 18 mục, 36 ảnh. Phân tích 8 ảnh 320/390/820/1440 sáng tối, tương phản chữ mẫu thấp nhất 5.372. Một lượt tải 79 ms. 10 cấu hình browser_premium_ui trên PG. Xem evidence/AD-13/MS180/checks.json, dashboard.json, XML và logs/MS180-*. |
 | MS179 · 30/12/2026 · 30ca3b158e | GitHub 2671e8ed #476 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 283 tệp 2165 đạt 1197 bỏ qua. Sau 285 tệp 2171 đạt 1200 bỏ qua. Giữ 3362 kết quả cũ, 43 subtest. MS178 chưa có API lịch sử (red.xml). SQLite 59 đạt 13 bỏ qua. Bật PG 72 đạt gồm 3 ca PG mới. Giữ dự báo và biên nhận MS178 (legacy.xml). Lập và xét đồng thời, hai người đọc cùng bản cuối (parallel.xml). Ruff, hai ma trận và JS kiểm tĩnh đạt. Chromium web 16 đạt, screens 12 đạt. 18 mục điều hướng, 36 ảnh. Lịch sử 8 ảnh 320/390/820/1440 sáng tối, tương phản chữ mẫu thấp nhất 5.372. Một lượt đổi kỳ 282 ms, thử lại 328 ms. 10 cấu hình browser_premium_ui trên PG, xem dashboard.json. Xem evidence/AD-13/MS179/checks.json, XML và logs/MS179-*. |
 | MS178 · 30/12/2026 · 9da1d7a623 | GitHub 3e3d937b #475 đạt. pytest -q -p no:cacheprovider, 5 nhóm không trùng, tắt AMC_TEST_PG. Nền 281 tệp 2155 đạt 1194 bỏ qua. Sau 283 tệp 2165 đạt 1197 bỏ qua. Giữ 3349 kết quả cũ, 43 subtest. MS177 chưa có API dự báo (red.xml). SQLite 53 đạt 10 bỏ qua. Bật PG 63 đạt gồm 3 ca PG mới. Giữ chi phí và biên nhận MS177 (legacy.xml). Hai đề xuất đồng thời rồi hai quyết định trái chiều, mỗi cặp trả 200 và 409 (parallel.xml). Ruff, hai ma trận và JS kiểm tĩnh đạt. Chromium 19 đạt. Sửa vị trí cuộn 820 px và dịch 50 px ở 390 px trong CSS khi đang hồi quy. Kiểm lại 26 đạt và 10 cấu hình browser_premium_ui trên PG, xem dashboard.json. 64 ảnh web, 24 ảnh forecast 320/390/820/1440 sáng tối, tương phản chữ dự báo thấp nhất 5.372. Máy thử lập 125 ms, từ chối 203 ms, duyệt 219 ms. Xem evidence/AD-13/MS178/checks.json, XML và logs/MS178-*. |
+| MS201 · 01/01/2027 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 76af7d63211d135b252063867016e4d4640bbd780570751e95ce90e0d7eebd16 APPROVED. Đối chiếu phần còn lại và ba đơn trên hai sổ tháng, không đổi migration SQL hay quyền. evidence/AD-13/MS201. |
 | MS193 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 8a7c4e1a83565089036672dc741d4d481860c4534c026b933d8a22924ad1f1ec APPROVED. Xếp hạng ba đơn theo chênh lệch điều chỉnh, không đổi migration SQL hay quyền. evidence/AD-13/MS193. |
 | MS192 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 85f165b79459c039dfb51e34539fba9e963ae4f951c7de853712245cc42c3135 APPROVED. Xác định tháng biến động lớn nhất và đối chiếu bút toán, không đổi migration SQL hay quyền. evidence/AD-13/MS192. |
 | MS191 · 31/12/2026 · runtime | CPython 3.12.16. auto_runtime_lock.py check, append, check. 9151284c29d8831ee6f67c4889b9c140c0eb185725c63db69ff1a920af6ce643 APPROVED. Phân loại điều chỉnh hai kỳ và đối chiếu từng tháng, không đổi migration SQL hay quyền. evidence/AD-13/MS191. |
@@ -2904,3 +2907,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS199 · AD-32 · WF-06** · datnv41001/ac c971ca31294b49fedff039072631074eaf79a9cc. §9, §38. RevOps cần đối chiếu phí từng bản với bảng 06 sau MS198. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. So từng chứng từ, hạn mức và tổng bảng 06. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c971ca31. evidence/AD-32/MS199.
 
 **MS199** · 6c1e3a91ae tích hợp. Xem A–D.
+
+## Phiếu MS200
+
+**MS200 · AD-32 · WF-06** · datnv41001/ac b4506cc97cc3c7bcca6e9b4e8ddad10451a08eea. §9, §38. RevOps cần truy vết căn cứ cột G theo chứng từ WF-06 và kiểm kê hồ sơ L4–L6. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. Kiểm 16 căn cứ, chia công theo biên nhận và đối chiếu nhóm phí. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi b4506cc9. evidence/AD-32/MS200.
+
+**MS200** · a572682093 tích hợp. Xem A–D.

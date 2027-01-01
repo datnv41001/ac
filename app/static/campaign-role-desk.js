@@ -685,6 +685,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       const adjustmentNames={refund:'Hoàn tiền',cancellation:'Hủy đơn',
         correction_down:'Sửa giá giảm',correction_up:'Sửa giá tăng'};
 
+      let resetPeakOrders;
       function openTrace(item,trigger,host,prior,windowPair=null){
         const previous=body.querySelector('.trace-trigger[aria-expanded=true]');
         traceRequest?.abort();traceRequest=null;closeOrder();
@@ -1078,6 +1079,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         }
 
         function stale(){
+          resetPeakOrders?.();
           const restore=entries.contains(document.activeElement) || summaries.contains(document.activeElement);
           traceRequest?.abort();traceRequest=null;closeOrder();
           figures.replaceChildren();summaries.replaceChildren();entries.replaceChildren();next.hidden=true;
@@ -1106,6 +1108,7 @@ function createCampaignRoleDesk(api,mayLeave) {
               }
               if(item.net_vnd!==windowPair.impact.net_by_month_vnd[item.month])return stale();
               if(item.status!=='approved'){
+                resetPeakOrders?.();
                 panel.dataset.state='unavailable';
                 status.textContent='Tháng này chưa có dự báo được duyệt để xem bút toán.';
                 return;
@@ -1253,11 +1256,24 @@ function createCampaignRoleDesk(api,mayLeave) {
           data.orders.length!==Math.min(data.order_count,3) ||
           ![data.increase_vnd,data.decrease_vnd,data.other_delta_vnd].every(isWireAmount))return false;
         const gain=BigInt(data.increase_vnd),loss=BigInt(data.decrease_vnd);
-        const capacity=keys.map(k=>{
-          const months=pair.impact.adjustments[k].by_month_vnd;
-          const before=BigInt(months[peak.previous_month]),after=BigInt(months[peak.recent_month]);
-          return k==='correction_up'?[after,before]:[-before,-after];
-        });
+        // Rebuild each month's four signed groups, including orders with zero net change.
+        const months=[peak.previous_month,peak.recent_month];
+        const totals=months.map(()=>Object.fromEntries(keys.map(k=>[k,0n])));
+        function journal(groups){
+          if(!groups || Object.keys(groups).length!==2)return null;
+          const sums=[0n,0n];
+          for(const [index,month] of months.entries()){
+            const row=groups[month];
+            if(!row || Object.keys(row).length!==keys.length)return null;
+            for(const key of keys){
+              if(!isWireAmount(row[key]))return null;
+              const amount=BigInt(row[key]);
+              if(key==='correction_up'?amount<0n:amount>0n)return null;
+              totals[index][key]+=amount;sums[index]+=amount;
+            }
+          }
+          return sums;
+        }
         const seen=new Set();
         let positive=0n,negative=0n,limit=null,lastId='';
         for(const order of data.orders){
@@ -1268,16 +1284,20 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(!delta || BigInt(order.recent_vnd)-BigInt(order.previous_vnd)!==delta ||
             keys.reduce((sum,k)=>sum+BigInt(order.changes[k]),0n)!==delta ||
             (limit!==null && (amount>limit || (amount===limit && id<=lastId))))return false;
-          // Across all leaders, signed changes cannot consume more than either month's entire group.
-          for(const [i,key] of keys.entries()){
-            const value=BigInt(order.changes[key]),side=value<0n?1:0;
-            capacity[i][side]-=value<0n?-value:value;
-            if(capacity[i][side]<0n)return false;
-          }
+          const groups=order.by_month_vnd,sums=journal(groups);
+          if(!sums || sums[0]!==BigInt(order.previous_vnd) || sums[1]!==BigInt(order.recent_vnd) ||
+            keys.some(k=>BigInt(groups[months[1]][k])-BigInt(groups[months[0]][k])!==BigInt(order.changes[k])))return false;
           seen.add(id);lastId=id;limit=amount;
           if(delta>0n)positive+=delta;else negative+=delta;
         }
         const rest=BigInt(data.order_count-seen.size),up=gain-positive,down=negative-loss;
+        const remainder=data.other_by_month_vnd,sums=journal(remainder);
+        if(!sums || sums[1]-sums[0]!==BigInt(data.other_delta_vnd) ||
+          months.some((month,i)=>keys.some(k=>totals[i][k]!==BigInt(pair.impact.adjustments[k].by_month_vnd[month]))))return false;
+        // Opposite movements cannot exceed the remaining journal on either side.
+        let available=0n;
+        for(const k of keys)available+=k==='correction_up'?BigInt(remainder[months[1]][k]):-BigInt(remainder[months[0]][k]);
+        if(up>available)return false;
         // Each unseen order can contribute in only one direction, up to the third largest magnitude.
         const needed=n=>(n+limit-1n)/limit;
         return gain>=positive && loss<=negative && gain+loss===BigInt(peak.delta_vnd) &&
@@ -1329,10 +1349,22 @@ function createCampaignRoleDesk(api,mayLeave) {
                 if(order.changes[k])effect(item,label,order.changes[k]);
               }
             }
-            if(result.order_count>3)effect(content,(result.order_count-3)+' đơn còn lại',result.other_delta_vnd);
+            const groups=result.other_by_month_vnd;
+            const others=Object.entries(adjustmentNames).map(([k,label])=>
+              [label,BigInt(groups[peak.recent_month][k])-BigInt(groups[peak.previous_month][k])]);
+            if(result.order_count>3 || others.some(([,change])=>change)){
+              const rest=node(content,'details');
+              const head=node(node(rest,'summary'),'span');
+              node(head,'span','Phần còn lại');
+              node(head,'bdi',signedAmount(result.other_delta_vnd));
+              if(result.order_count>3)node(rest,'small',(result.order_count-3)+' đơn thay đổi tổng điều chỉnh');
+              for(const [label,change] of others)if(change)effect(rest,label,change);
+            }
           }catch(error){
             if(!live())return;
             if([401,403,404].includes(error.status))return denied();
+            // A trace may also include a comparison with a month in the invalidated pair.
+            if(error.status===409)body.querySelector('.trace-trigger[aria-expanded=true]')?.click();
             status.textContent=error.status===409?'Kiểm tra phê duyệt cả hai tháng và mở lại báo cáo.':
               'Chưa tải được đơn. Đóng và mở lại để thử lại.';
           }finally{
@@ -1418,9 +1450,9 @@ function createCampaignRoleDesk(api,mayLeave) {
           const line=node(section,'div');
           node(line,'span',adjustmentNames[key]);node(line,'span',signedAmount(delta));
         }
-        const resetOrders=peakOrders(section,pair,signedAmount);
+        resetPeakOrders=peakOrders(section,pair,signedAmount);
         const closePeak=()=>{
-          if(!details.open || !block.open)resetOrders();
+          if(!details.open || !block.open)resetPeakOrders();
           const trigger=section.querySelector('[aria-expanded=true]');
           if(trigger && (!details.open || !block.open))trigger.click();
         };

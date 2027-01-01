@@ -372,4 +372,24 @@ Ví dụ mô phỏng có đơn hủy ở kỳ trước đóng góp +450.000 đ v
 - Cần quyền tài chính và dự báo được duyệt của cả hai tháng. Sai mốc tương lai trả 422. Thiếu phê duyệt, thiếu cặp hoặc sổ thay đổi trả 409. Giao diện xóa xếp hạng khi đóng, kiểm lại chiến dịch, cặp, số cặp đồng hạng, snapshot, thứ tự, giới hạn theo nhóm, tổng tăng giảm và phần dư.
 - `orders` chứa tối đa ba dòng với `rfq_id`, `previous_vnd`, `recent_vnd`, `delta_vnd`, `changes`. Các trường `order_count`, `increase_vnd`, `decrease_vnd`, `other_delta_vnd` tính trên mọi đơn có chênh lệch. Quy tắc số lớn theo MS190. Dùng [heapq.nsmallest](https://docs.python.org/3/library/heapq.html#heapq.nsmallest) với khóa âm của trị tuyệt đối. Không đổi SQL hoặc quyền ghi. Lùi đồng bộ giao diện và API về MS192.
 
+### Đối chiếu phần còn lại
+
+Từ MS201, mở **Phần còn lại** để xem ngoài ba đơn đầu, nhóm nào làm thay đổi số tiền. Dấu cộng có thể là khoản hoàn giảm so với tháng trước. Số đơn chỉ đếm những đơn thay đổi tổng điều chỉnh. Đơn giữ nguyên tổng nhưng đổi nhóm vẫn góp vào hai sổ và có thể tạo ra phần còn lại bằng 0 đ.
+
+Ví dụ từ [phép thử đối chiếu từng trang](../tests/test_forecast_history.py) với dữ liệu mô phỏng, đơn vị đồng.
+
+| Đơn | Tháng trước trong cặp | Tháng gần hơn | Chênh lệch |
+|---|---:|---:|---:|
+| bravo | −20.000 | −330.000 | −310.000 |
+| alpha | −100.000 | +30.000 | +130.000 |
+| charlie | −40.000 | 0 | +40.000 |
+| Phần còn lại | +39.000 | +9.000 | −30.000 |
+| **Tổng điều chỉnh** | **−121.000** | **−291.000** | **−170.000** |
+
+Hai đơn ngoài bảng góp −40.000 và +10.000. Đơn còn lại hoàn 1.000 ở cả hai tháng. Tổng tăng 180.000 trừ tổng giảm 350.000 khớp chênh lệch −170.000.
+
+Phản hồi `peak-orders` bổ sung `orders[].by_month_vnd` và `other_by_month_vnd`. Mỗi sổ có đúng hai khóa tháng, mỗi tháng gồm `refund`, `cancellation`, `correction_up`, `correction_down`. Dấu tiền theo bút toán. Giao diện cộng từng nhóm từng tháng và đối chiếu với lịch sử trước khi hiển thị. Dữ liệu tổng hợp ngoài ba đơn đầu không chứa mã đơn. Không gọi thêm API.
+
+Khi sổ không còn khớp hoặc tháng chưa duyệt, giao diện đóng xếp hạng. Khi API báo cặp tháng đã đổi, giao diện đóng phần bút toán. Chọn **Xem báo cáo** để cập nhật. Sau thu hồi quyền, lần đọc kế tiếp kiểm lại quyền và gỡ báo cáo tài chính. Dữ liệu đã đọc trước đó không thể thu hồi từ thiết bị người xem. Lùi đồng bộ API và giao diện về MS200 nếu cần.
+
 [Kiểm API và phân trang](../tests/test_order_reductions.py) · [Ranh giới năm](../tests/test_reduction_math.py). Tham khảo so sánh kỳ của [WooCommerce](https://woocommerce.com/document/woocommerce-analytics/revenue-report/) và lịch tháng trước của [Microsoft Learn](https://learn.microsoft.com/en-us/dax/previousmonth-function-dax). Quy tắc duyệt và dấu tiền của AMC giữ nguyên.

@@ -178,7 +178,7 @@ def test_rank_peak_adjustments_by_order_with_offsets_ties_and_residual():
     def entry(order, amount, month=MONTH, kind="correction"):
         return dict(rfq_id=order, amount_vnd=amount, kind=kind, month=month)
 
-    book = [entry("unchanged", -10, "2026-07", "refund"), entry("unchanged", -10, kind="refund"),
+    book = [entry("unchanged", -10, "2026-07", "refund"), entry("unchanged", -10, kind="correction"),
             entry("a2", -20), entry("a1", 27), entry("a1", -7), entry("b0", 13), entry("b1", -9),
             entry("ignored", 700, kind="sale"), entry("ignored", -710, "2026-12")]
     result = _rank_adjustments(peak, book)
@@ -186,6 +186,10 @@ def test_rank_peak_adjustments_by_order_with_offsets_ties_and_residual():
     assert [(r["rfq_id"], r["delta_vnd"]) for r in result["orders"]] == [("a1", 20), ("a2", -20), ("b0", 13)]
     assert result["orders"][0]["changes"] == dict(refund=0, cancellation=0, correction_up=27, correction_down=-7)
     assert result["order_count"] == 4 and result["other_delta_vnd"] == -9
+    # The flat order moves categories. Its two movements belong in the residual journals.
+    assert result["other_by_month_vnd"] == {
+        "2026-07": dict(refund=-10, cancellation=0, correction_up=0, correction_down=0),
+        MONTH: dict(refund=0, cancellation=0, correction_up=0, correction_down=-19)}
     assert result["increase_vnd"] == 33 and result["decrease_vnd"] == -29
     with pytest.raises(HTTPException) as failure:
         _rank_adjustments(dict(peak, delta_vnd=5), book)

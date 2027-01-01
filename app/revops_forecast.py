@@ -482,7 +482,8 @@ def _rank_adjustments(peak, book):
     """One contribution per order, regardless of the number of movements or the sale month."""
     months = (peak["previous_month"], peak["recent_month"])
     grouped = {}
-    totals = [0, 0]
+    # Keep equal-net orders in both journals. They can still move between categories.
+    remainder = [dict.fromkeys(_ADJUSTMENT_KINDS, 0) for _ in months]
     for entry in book:
         if entry["kind"] == "sale" or entry["month"] not in months:
             continue
@@ -490,9 +491,10 @@ def _rank_adjustments(peak, book):
         order = entry["rfq_id"]
         if order not in grouped:
             grouped[order] = [dict.fromkeys(_ADJUSTMENT_KINDS, 0) for _ in months]
-        grouped[order][side][_movement_group(entry)] += entry["amount_vnd"]
-        totals[side] += entry["amount_vnd"]
-    if [_effect_value(n) for n in totals] != [peak["previous_vnd"], peak["recent_vnd"]]:
+        kind = _movement_group(entry)
+        grouped[order][side][kind] += entry["amount_vnd"]
+        remainder[side][kind] += entry["amount_vnd"]
+    if [_effect_value(sum(groups.values())) for groups in remainder] != [peak["previous_vnd"], peak["recent_vnd"]]:
         conflict("Tổng điều chỉnh theo đơn không khớp hai tháng.")
 
     changes = {key: sum(after.values()) - sum(before.values()) for key, (before, after) in grouped.items()}
@@ -503,12 +505,21 @@ def _rank_adjustments(peak, book):
     leaders = nsmallest(3, (key for key, delta in changes.items() if delta),
                         key=lambda key: (-abs(changes[key]), key))
     orders = []
+
+    def journals(values):
+        return {month: {k: _effect_value(v) for k, v in groups.items()}
+                for month, groups in zip(months, values, strict=True)}
+
     for key in leaders:
         before, after = grouped[key]
+        for rest, groups in zip(remainder, grouped[key], strict=True):
+            for kind, value in groups.items():
+                rest[kind] -= value
         orders.append(dict(rfq_id=key, previous_vnd=_effect_value(sum(before.values())),
                            recent_vnd=_effect_value(sum(after.values())), delta_vnd=_effect_value(changes[key]),
+                           by_month_vnd=journals(grouped[key]),
                            changes={k: _effect_value(after[k] - before[k]) for k in _ADJUSTMENT_KINDS}))
-    return dict(orders=orders, order_count=sum(bool(v) for v in changes.values()),
+    return dict(orders=orders, other_by_month_vnd=journals(remainder), order_count=sum(bool(v) for v in changes.values()),
                 increase_vnd=_effect_value(increases), decrease_vnd=_effect_value(decreases),
                 other_delta_vnd=_effect_value(increases + decreases - sum(changes[k] for k in leaders)))
 

@@ -19,7 +19,7 @@
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS185 · c70e414b25 · 2205 đạt, 1212 bỏ qua, 0 lỗi, 43 subtest. PG đạt riêng. Xem D. |
 | Bộ đầy đủ có PostgreSQL | Không suy từ số SQLite. Kiểm tra nhắm tới trên lab và tra từng biên nhận ở lưu trữ D. Không tính nhánh bị skip là đạt. |
-| Fingerprint runtime | CPython 3.12.16. MS193 8a7c4e1a8356 APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
+| Fingerprint runtime | CPython 3.12.16. MS201 76af7d63211d APPROVED. Chạy scripts/auto_runtime_lock.py check tại cây hiện hành. |
 | Lab | Chỉ amc-auto-pg và amc-auto-model khi được phép. Xác minh môi trường và quyền riêng trên máy nhận. Không lấy khóa từ lịch sử. |
 
 **Bộ đếm lượt của lịch.** Phiên làm việc với chủ dự án không tính. Mỗi lượt cập nhật đúng một loại khi kết thúc.
@@ -228,11 +228,9 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS199](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS200](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS200 · AD-32 · WF-06** · datnv41001/ac b4506cc97cc3c7bcca6e9b4e8ddad10451a08eea. §9, §38. RevOps cần truy vết căn cứ cột G theo chứng từ WF-06 và kiểm kê hồ sơ L4–L6. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. Kiểm 16 căn cứ, chia công theo biên nhận và đối chiếu nhóm phí. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi b4506cc9. evidence/AD-32/MS200.
-
-**MS200** · a572682093 tích hợp. Xem A–D.
+**MS201 · AD-13 · V2-M06** · datnv41001/ac 69b33dc439c19cb135f50ca5383a286cf49e3a8b. §9, §31, §38. RevOps cần đối chiếu ba đơn và số dư với bút toán hai tháng, chặn lộ số liệu sau thu hồi quyền. Điều phối ghi, nhóm đọc song song. Dữ liệu mô phỏng. Kiểm khớp từng nhóm và tổng có dấu, phân trang, hạ quyền cùng phiên, giao diện và CI PostgreSQL. Không đổi quyền, dữ liệu thật, SQL, model hay dịch vụ ngoài. Cập nhật hướng dẫn, sổ, A–D. Sai SHA, khóa, quyền thì dừng. Lùi 69b33dc4. evidence/AD-13/MS201.
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS201 · Đối chiếu điều chỉnh doanh thu · 01/01/2027
+
+Kiểm SHA và CI theo mục 0 [sổ điều hành](docs/AMC-AUTO-DEV-LEDGER.md). [V2-M06](docs/V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) đối chiếu từng nhóm theo tháng và kiểm lại quyền. H801 chờ lệnh. Việc kế là AD-51(a) đo thứ tự trường WF-03 bằng dữ liệu mô phỏng, giữ nguyên mô hình và tiêu chí nghiệm thu.
+
 ## MS200 · Chứng từ WF-06 và hồ sơ pilot · 01/01/2027
 
 Kiểm SHA, CI và mục 0 [sổ điều hành](docs/AMC-AUTO-DEV-LEDGER.md). [Kiểm kê AD-32](docs/PILOT-WF06.md#kiểm-kê) đã có kết quả. H801 vẫn chờ lệnh theo [XD-03](docs/AMC-DECISION-PACKAGES.md). Tiếp theo là AD-13 đối chiếu ba đơn đứng đầu cùng phần còn lại và kiểm thu hồi quyền tài chính giữa hai lần đọc.

@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from test_campaign_role_desk import change_fixture_membership
 from test_channel_editions import workforce as workforce_fixture
 from test_claim_desk import reader
 from test_revops import advance_month
@@ -297,6 +298,12 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 panel.locator("h4").press("Escape")
                 expect(buttons.last).to_be_focused()
 
+                ranking = peak.locator(".peak-orders")
+                heading = ranking.locator(":scope > summary")
+                orders = ranking.locator("details")
+                heading.press("Enter")
+                expect(orders).to_have_count(1)
+
                 def unapproved(route):
                     response = route.fetch()
                     body = response.json()
@@ -306,6 +313,8 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 page.route("**" + report + "/forecast/history?month=" + before, unapproved, times=1)
                 buttons.first.press("Enter")
                 expect(panel).to_have_attribute("data-state", "unavailable")
+                expect(orders).to_have_count(0)
+                expect(ranking).not_to_have_attribute("open", "")
                 expect(panel.locator("ol li")).to_have_count(0)
                 panel.locator("h4").press("Escape")
 
@@ -345,9 +354,14 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(pair).to_contain_text(last.strftime("%m/%Y"))
                 expect(pair).not_to_contain_text(running.strftime("%m/%Y"))
                 labels = pair.text_content()
-                ranking = peak.locator(".peak-orders")
-                heading = ranking.locator(":scope > summary")
-                orders = ranking.locator("details")
+                buttons.last.press("Enter")
+                expect(panel).to_have_attribute("data-state", "ready")
+                page.route("**" + report + "/forecast/peak-orders?*",
+                           lambda route: route.fulfill(status=409, json={"detail": "Đã đổi sổ."}), times=1)
+                heading.press("Enter")
+                expect(ranking.get_by_role("status")).to_contain_text("Kiểm tra phê duyệt")
+                expect(panel).to_have_count(0)
+                heading.press("Enter")
                 expect(orders).to_have_count(0)
                 with page.expect_response(lambda r: report + "/forecast/peak-orders?" in r.url) as loaded_orders:
                     heading.press("Enter")
@@ -370,7 +384,40 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                     trend.screenshot(path=out / f"periods-{width}-{theme}.png", animations="disabled")
                 heading.press("Enter")
                 expect(orders).to_have_count(0)
-                for problem in ("snapshot", "changes", "other", "duplicate", "split", "category"):
+
+                # Redistribute the same signed journals across four synthetic orders.
+                def four_orders(body):
+                    recent = last.strftime("%Y-%m")
+                    body["orders"] = []
+                    for name, cancel, down, up in [("a", -300_000, 0, 50_000), ("b", 0, -50_000, 0), ("c", 0, -30_000, 0)]:
+                        groups = dict(refund=0, cancellation=cancel, correction_up=up, correction_down=down)
+                        delta = sum(groups.values())
+                        body["orders"].append(dict(rfq_id=name, previous_vnd=0, recent_vnd=delta, delta_vnd=delta,
+                                                   changes=groups, by_month_vnd={before: dict.fromkeys(groups, 0), recent: groups}))
+                    body["other_by_month_vnd"][recent]["correction_down"] = -20_000
+                    body.update(order_count=4, other_delta_vnd=-20_000)
+                    return body
+
+                def with_remainder(route):
+                    response = route.fetch()
+                    route.fulfill(response=response, json=four_orders(response.json()))
+
+                page.route("**" + report + "/forecast/peak-orders?*", with_remainder, times=1)
+                heading.press("Enter")
+                expect(orders).to_have_count(4)
+                expect(orders.last.locator("summary bdi")).to_have_text("-20.000 đ")
+                orders.last.locator("summary").press("Space")
+                expect(orders.last.locator(".adjustment-row span")).to_have_text("Sửa giá giảm")
+                expect(orders.last.locator(".adjustment-row bdi")).to_have_text("-20.000 đ")
+                for width, theme in ((390, "dark"), (820, "light"), (1440, "dark")):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert pair.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    pair.screenshot(path=out / f"remainder-{width}-{theme}.png", animations="disabled")
+                heading.press("Enter")
+                expect(orders).to_have_count(0)
+                for problem in ("snapshot", "changes", "other", "duplicate", "split", "capacity", "category", "shift", "remainder"):
                     def invalid_order(route):
                         response = route.fetch()
                         body = response.json()
@@ -378,17 +425,23 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                             body["snapshot"] = "0" * 64
                         elif problem == "changes":
                             body["orders"][0]["changes"]["cancellation"] += 1
+                        elif problem == "shift":
+                            for key in ("previous_vnd", "recent_vnd"):
+                                body["orders"][0][key] += 1
+                        elif problem == "remainder":
+                            groups = body["other_by_month_vnd"][before]
+                            groups["refund"] -= 1
+                            groups["correction_up"] += 1
                         elif problem == "category":
                             changes = body["orders"][0]["changes"]
                             changes["cancellation"] -= 1
                             changes["correction_up"] += 1
-                        elif problem == "split":
-                            body["order_count"] = 4
-                            for key, value in (("minus", -10), ("plus", 10)):
-                                changes = dict(refund=value, cancellation=0, correction_up=0, correction_down=0)
-                                body["orders"].append(dict(rfq_id=key, previous_vnd=-max(value, 0), recent_vnd=min(value, 0),
-                                                           delta_vnd=value, changes=changes))
-                            body.update(increase_vnd=12, decrease_vnd=-350_012)
+                        elif problem in ("split", "capacity"):
+                            four_orders(body)
+                            if problem == "split":
+                                body.update(increase_vnd=1, decrease_vnd=-350_001)
+                            else:
+                                body.update(order_count=6, increase_vnd=10_001, decrease_vnd=-360_001)
                         elif problem == "duplicate":
                             body["order_count"] = 2
                             body["orders"].append(body["orders"][0])
@@ -467,6 +520,16 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 expect(orders.last.locator(".adjustment-row bdi")).to_have_text(["-10.000 đ", "-30.000 đ", "-20.000 đ"])
                 details.locator(":scope > summary").press("Space")
                 expect(orders).to_have_count(0)
+                details.locator(":scope > summary").press("Enter")
+                heading.press("Enter")
+                expect(orders).to_have_count(2)
+                change_fixture_membership(api, owner["tenant"], owner["id"], "viewer")
+                with page.expect_response(lambda r: report + "/forecast/trace?" in r.url) as lost:
+                    buttons.last.press("Enter")
+                assert lost.value.status == 404
+                expect(page.locator("#desk-notice")).to_contain_text("Không còn quyền xem báo cáo")
+                expect(box).to_have_count(0)
+                expect(page.locator("#desk-forecast")).to_have_count(0)
                 assert not errors, errors
                 (out / "metrics.json").write_text(json.dumps({
                     "browser": browser.version, "synthetic": True, "database": "SQLite",

@@ -585,6 +585,7 @@
   display: inline-flex; width: calc(100% - 2rem); vertical-align: middle; align-items: center; flex-wrap: wrap; gap: var(--amc-space-1); overflow-wrap: anywhere;
 }
 .peak-orders details > summary bdi { margin-inline-start: auto; }
+.peak-orders details[open] > summary { margin-bottom: var(--amc-space-2); }
 .peak-orders p:empty { display: none; }
 #desk-revops .peak-adjustment .trace-trigger { margin: 0; text-align: left; }
 .period-adjustments small { grid-column: 1 / -1; }

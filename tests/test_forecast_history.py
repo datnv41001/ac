@@ -283,3 +283,133 @@ def test_forecast_history_reconciles_signed_receipts_without_filling_missing_for
         assert denied.status_code == 409 and "sibling" not in denied.text
         if not extra:
             assert "duyệt" in denied.text
+
+
+def test_peak_orders_reconcile_top_three_and_signed_remainder_to_both_journals(api, agency, monkeypatch):
+    from test_campaign_role_desk import change_fixture_membership
+    from test_forecast_trace import approve, trace
+
+    walk = Walk(api, agency, CASES[0], monkeypatch)
+    walk.plan()
+    root, owner, admin = walk.root, walk.owner, walk.approver
+    initial = report(api, root, owner)["as_of"]
+    names = ("flat", "delta", "charlie", "alpha", "bravo", "echo")
+    for name in names:
+        walk.request(name, initial)
+
+    def adjust(name, revision, step, amount=None):
+        walk.send("sales", owner, rfq_id=name, expected_revision=revision, step=step, amount_vnd=amount,
+                  occurred_at=at.isoformat(), reason="Đối chiếu điều chỉnh theo đơn.")
+
+    # The first and seventh months align. Flat's identical refunds keep all twelve months measured.
+    months = []
+    at = datetime.fromisoformat(initial)
+    for index in range(12):
+        if index in (0, 6):
+            months.append(approve(api, root, owner, admin, 100_000)["month"])
+        at = advance_month(monkeypatch, at)
+        if index == 0:
+            for name in names[:-1]:
+                walk.serve(name, at.isoformat(), 350_000)
+            adjust("delta", 6, "correct", 390_000)
+            adjust("charlie", 6, "correct", 310_000)
+            adjust("alpha", 6, "refund", 100_000)
+            adjust("bravo", 6, "refund", 20_000)
+        if index == 6:
+            walk.serve("echo", at.isoformat(), 350_000)
+            adjust("alpha", 7, "refund", 10_000)
+            adjust("bravo", 7, "cancel")
+            adjust("alpha", 8, "correct", 390_000)
+            adjust("echo", 6, "correct", 360_000)
+        adjust("flat", 6 + index, "refund", 1_000)
+    selected = at.strftime("%Y-%m")
+    advance_month(monkeypatch, at)
+    query = dict(month=selected, compare_periods=True)
+    data = accepted(api.get(root + PATH, headers=admin["headers"], params=query))
+    pair = data["order_trend"]["comparison"]
+    peak = pair["impact"]["peak_adjustment"]
+    assert peak == dict(previous_month=months[0], recent_month=months[1], previous_vnd=-121_000,
+                        recent_vnd=-291_000, delta_vnd=-170_000, tie_count=1)
+
+    def journal(month):
+        first = page = trace(api, root, admin, month, limit=2)
+        entries = list(first["entries"])
+        assert first["next_offset"] is not None
+        while page["next_offset"] is not None:
+            page = trace(api, root, admin, month, limit=2, offset=page["next_offset"], snapshot=first["snapshot"])
+            assert page["snapshot"] == first["snapshot"]
+            entries.extend(page["entries"])
+        assert len({row["receipt_id"] for row in entries}) == len(entries) == first["entry_count"]
+        assert sum(row["amount_vnd"] for row in entries) == first["net_vnd"]
+        return [row for row in entries if row["kind"] != "sale"]
+
+    before, after = map(journal, months)
+    assert sum(row["amount_vnd"] for row in before) == peak["previous_vnd"]
+    assert sum(row["amount_vnd"] for row in after) == peak["recent_vnd"]
+
+    def amounts(entries, name):
+        changes = dict(refund=0, cancellation=0, correction_up=0, correction_down=0)
+        for row in entries:
+            if row["rfq_id"] == name:
+                kind, amount = row["kind"], row["amount_vnd"]
+                if kind == "correction":
+                    kind = "correction_up" if amount > 0 else "correction_down"
+                changes[kind] += amount
+        return changes
+
+    ranked = []
+    for name in {row["rfq_id"] for row in before + after}:
+        left, right = amounts(before, name), amounts(after, name)
+        changes = {key: right[key] - left[key] for key in left}
+        if delta := sum(changes.values()):
+            ranked.append(dict(rfq_id=name, previous_vnd=sum(left.values()), recent_vnd=sum(right.values()),
+                               delta_vnd=delta, changes=changes, by_month_vnd={months[0]: left, months[1]: right}))
+    ranked.sort(key=lambda row: (-abs(row["delta_vnd"]), row["rfq_id"]))
+    # Charlie wins the tie for third despite delta being posted first. The two omitted orders partially offset.
+    assert [(row["rfq_id"], row["delta_vnd"]) for row in ranked] == [
+        ("bravo", -310_000), ("alpha", 130_000), ("charlie", 40_000), ("delta", -40_000), ("echo", 10_000)]
+    ranking = dict(month=selected, snapshot=pair["peak_snapshot"])
+    response = api.get(root + PEAK_ORDERS, headers=admin["headers"], params=ranking)
+    assert "no-store" in response.headers["cache-control"]
+    detail = accepted(response)
+    assert detail["peak"] == peak and detail["snapshot"] == pair["peak_snapshot"]
+    assert detail["orders"] == ranked[:3] and detail["order_count"] == len(ranked)
+    deltas = [row["delta_vnd"] for row in ranked]
+    assert detail["increase_vnd"] == sum(v for v in deltas if v > 0) == 180_000
+    assert detail["decrease_vnd"] == sum(v for v in deltas if v < 0) == -350_000
+    assert detail["other_delta_vnd"] == sum(deltas[3:]) == -30_000
+    assert sum(row["delta_vnd"] for row in detail["orders"]) + detail["other_delta_vnd"] == peak["delta_vnd"]
+    others = {"flat", "delta", "echo"}
+    for month, rows in zip(months, (before, after), strict=True):
+        groups = detail["other_by_month_vnd"][month]
+        assert groups == {k: sum(amounts(rows, order)[k] for order in others) for k in groups}
+        for key in ("refund", "cancellation", "correction_up", "correction_down"):
+            total = groups[key] + sum(row["by_month_vnd"][month][key] for row in detail["orders"])
+            assert total == pair["impact"]["adjustments"][key]["by_month_vnd"][month]
+
+    # A still-valid journal snapshot is not a grant. Reuse the same credentials and URLs.
+    trace_path = "/revops/forecast/trace"
+    page = trace(api, root, admin, months[1])
+    receipt = page["entries"][0]["receipt_id"]
+    order = dict(month=months[1], receipt_id=receipt, snapshot=page["snapshot"])
+    assert accepted(api.get(root + trace_path + "/order", headers=admin["headers"], params=order))["rfq_id"] in names
+    change_fixture_membership(api, owner["tenant"], admin["id"], "viewer")
+    private = (receipt, page["snapshot"], ranking["snapshot"], "forecast", "net_vnd", "variance_vnd",
+               "order_trend", "rfq_id", "snapshot", "by_month_vnd", "bravo", "310000", "170000")
+
+    def denied():
+        for path, params in ((trace_path + "/order", order), (trace_path, dict(month=months[1])),
+                             (PEAK_ORDERS, ranking), (PATH, query)):
+            response = api.get(root + path, headers=admin["headers"], params=params)
+            assert response.status_code == 404, path
+            assert all(marker not in response.text for marker in private), path
+
+    denied()
+    grant(api, root + "/business-desk", owner, admin, "business_owner")
+    team = accepted(api.get(root + "/business-desk/business_owner/revops", headers=admin["headers"],
+                            params=dict(month=months[1])))
+    assert team["campaign_id"] == walk.cid and team["month"] == months[1]
+    assert set(team) == {"month", "status", "as_of", "won", "lost", "closed", "win_rate",
+                         "recommendations", "campaign_id", "synthetic", "feedback"}
+    assert all(marker not in str([team["feedback"], team["recommendations"]]) for marker in private)
+    denied()
