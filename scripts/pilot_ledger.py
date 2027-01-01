@@ -1,4 +1,5 @@
 """Reconcile a separate simulated register against already validated WF-06 receipts."""
+from .pilot_basis import reconcile_basis
 from .pilot_budget import _same_version
 
 
@@ -20,11 +21,11 @@ def _summary(terms, result):
     }
 
 
-def reconcile(record, result, measures, workbook=None):
+def reconcile(record, result, measures, workbook=None, *, require_basis=False):
     """Reject the whole statement on discrepancy, without echoing private identifiers or values."""
     ledger = record.get("ledger06")
     terms = record["order"]["terms"]
-    if (not isinstance(ledger, dict) or set(ledger) != {"terms", "lines", "summary"}
+    if (not isinstance(ledger, dict) or set(ledger) - {"rows"} != {"terms", "lines", "summary"}
             or not _same_version(ledger["terms"], terms) or not isinstance(ledger["lines"], list)):
         raise ValueError("ledger06.order")
     expected = {charge["id"]: charge for edition in record["editions"] for charge in edition.get("costs", [])}
@@ -47,15 +48,20 @@ def reconcile(record, result, measures, workbook=None):
         raise LedgerMismatch("missing", next(iter(expected.values())), None)
     if not _same_version(ledger["summary"], _summary(terms, result)):
         raise ValueError("ledger06.summary")
+    cells = None
     if workbook is not None:
-        from .pilot_sheet import read_summary
+        from .pilot_sheet import read_inputs
 
-        if not _same_version(read_summary(workbook), ledger["summary"]):
+        summary, cells = read_inputs(workbook)
+        if not _same_version(summary, ledger["summary"]):
             raise ValueError("ledger06.workbook")
     groups = {"held_vnd": 0, "returned_vnd": 0, "used_vnd": 0}
     for row in result["editions"]:
         groups[row["state"] + "_vnd"] += row["total_cost_vnd"]
-    return dict(lines=len(ledger["lines"]), workbook_checked=workbook is not None, **groups)
+    status = dict(lines=len(ledger["lines"]), workbook_checked=workbook is not None, **groups)
+    if require_basis or workbook is not None or "rows" in ledger:
+        status["basis"] = reconcile_basis(ledger, cells)
+    return status
 
 
 def attach_demo_ledger(record, measures):

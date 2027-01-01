@@ -8,7 +8,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 |---|---|---|
 | XD-01 | Sao lưu ngoài ổ đĩa | Đủ dữ liệu; chờ quyết |
 | XD-02 | Model mạnh hơn và phần cứng | Đủ số đo nền và giá của Anthropic, OpenAI, RunPod, Gemini (tra ngày 11/12/2026; AD-36 đóng ở mức L2); chờ chủ dự án quyết định |
-| XD-03 | Pilot nghiệp vụ | Chưa lập; chờ kiểm kê bộ pilot ở AD-32 |
+| XD-03 | Pilot nghiệp vụ | [XD-03](#xd-03--pilot-nghiệp-vụ-wf-06-tại-quầy) · Đã kiểm kê, chờ quyết định |
 | XD-04 | Tích hợp marketing (đầu nối thật) | Chưa lập; chờ thiết kế và phép thử sandbox ở AD-06 đến AD-09 |
 | XD-05 | Production | Chưa lập; chờ AD-16 đến AD-18 và đánh giá bảo mật độc lập |
 | XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
@@ -57,6 +57,24 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | [Danh mục tệp Qwen2.5-7B-Instruct-GGUF ở revision đã ghim](https://huggingface.co/api/models/Qwen/Qwen2.5-7B-Instruct-GGUF/tree/main?revision=bb5d59e06d9551d752d08b292a50eb208b07ab1f) | Kích thước tệp Q4_K_M | 4 683 073 632 byte | Giấy phép Apache-2.0 theo thẻ model |
 | [Danh mục tệp Qwen2.5-14B-Instruct-GGUF](https://huggingface.co/api/models/Qwen/Qwen2.5-14B-Instruct-GGUF/tree/main) | Kích thước tệp Q4_K_M | 8 988 110 496 byte | Đọc ở nhánh chính lúc 23:52, chưa ghim revision; chưa có trong `C3_STRONGER_ROLE.md` |
 | [ai.google.dev/gemini-api/docs/pricing](https://ai.google.dev/gemini-api/docs/pricing) | Gemini API, bậc trả tiền của tab Standard, USD mỗi 1M token | Gemini 4 Carbon: vào $4.00, ra $20.00, bậc miễn phí not available; Gemini 3.8 Flash: vào $0.75 through December 31, 2026. $1.50 starting January 1, 2027, ra $3.75 through December 31, 2026. $7.50 starting January 1, 2027, bậc miễn phí free of charge; Gemini 3.6 Flash: vào $0.75 through December 31, 2026. $1.50 starting January 1, 2027, ra $3.75 through December 31, 2026. $7.50 starting January 1, 2027, bậc miễn phí free of charge; Gemini 3.5 Flash-Lite: vào $0.30 (text / image / video / audio), ra $2.50, bậc miễn phí free of charge | Bảng nằm trong khối văn bản `noscript` của trang; trang ghi giá của một số model đổi từ 01/01/2027 |
+
+## XD-03 · Pilot nghiệp vụ WF-06 tại quầy
+
+**MS200 · AD-32 · Chờ chủ dự án quyết định.** H801 giữ `WORK_ORDER_PENDING`. Chưa cấp quyền tham gia, dùng dữ liệu hay chi tiền. Production và Commercial GA vẫn NO-GO.
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | Sales cần đối chiếu mẫu H801 và giải thích một thùng tại quầy. [Kiểm kê AD-32](PILOT-WF06.md#kiểm-kê) xác nhận có phiếu chấm 10 mục và mẫu chi phí 06. Bộ 00–05 đã tìm thấy thuộc WF-03. Chưa xác minh được bộ riêng đã duyệt cho H801. |
+| Vì sao quyền hiện tại không đủ | [Phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu) giới hạn ở lab, tối đa L3. Vòng tự động không thể giao việc cho người dùng, cấp quyền nguồn hay ký nhận thay nghiệp vụ. |
+| Phương án | A. Tiếp tục diễn tập. B. Xét một ca H801 với một bản hướng dẫn WF-06 và đối chứng thủ công. C. Xét nhiều ngành sau khi có kết quả ca đầu. |
+| Phương án đề xuất | Giữ A. Chỉ chuyển sang B khi có lệnh riêng đã duyệt. Chủ nghiệp vụ xác nhận nhu cầu, sản phẩm và lô, ca làm, hành động của Sales, người nhận và người nghiệm thu. |
+| Chi phí | [Đề xuất lịch sử AMC-MWU-FIRST](AMC-ROADMAP.md#danh-sách-ưu-tiên-lịch-sử-trước-ms147) nêu trần cộng gộp 90 phút và 600.000 VND. Đơn giá và hai trần chờ duyệt. Công, chi phí thực và mức tiết kiệm chưa đo. |
+| Rủi ro | Dùng sai lô hoặc nguồn hết hiệu lực, lộ dữ liệu, nhận nhầm bản, bỏ sót công kiểm nguồn và các lần sửa. |
+| Phạm vi quyền cần bổ sung | Chủ dự án duyệt người, dữ liệu, hạn và ngân sách. Chủ nguồn P1 duyệt phiên bản và quyền dùng. Chủ nghiệp vụ duyệt phạm vi. Ba người cùng xác nhận một bản lệnh, độc lập với người lập, QA và Sales. Lưu đồng ý tham gia và chứng từ ngoài Git. |
+| Tiêu chí nghiệm thu | Hoàn tất [phiếu 00–06](PILOT-WF06.md#phiếu-chuẩn-bị-0006). QA độc lập chấm đủ 10 mục, không còn lỗi chặn. Sales xác nhận đã dùng và người có thẩm quyền ký nhận đúng bản QA duyệt. RevOps đối chiếu phí từng bản với chứng từ và bảng 06. Lấy phút thủ công trừ tổng phút làm mọi lần thử, giữ số âm và ghi chờ riêng. |
+| Điều kiện dừng | Thiếu hoặc hết quyền, hết hạn, hết trần công hoặc tiền, dự toán vượt số dư, sai nguồn, lệch bản, lỗi chặn hoặc thiếu căn cứ chi phí. Đổi phạm vi hay trần phải trình duyệt lại. |
+| Rollback | Ngừng bàn giao, thu hồi bản thử và quyền tạm, quay về quy trình thủ công. Giữ lịch sử, lỗi và chi phí đã phát sinh để đối soát. |
+| Việc tiếp tục được khi chưa duyệt | Diễn tập với dữ liệu giả, thử tráo mã chứng từ khi tổng tiền không đổi và chuẩn bị đối chứng cùng loại việc cho từng ngành. |
 
 ## XD-06 · Nâng bản ghim có bản vá bảo mật và khóa gói bằng mã băm
 

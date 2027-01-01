@@ -5,6 +5,7 @@ from xml.etree import ElementTree as ET
 from zipfile import ZipFile, BadZipFile, ZIP_DEFLATED, ZIP_STORED
 from zlib import error as ZlibError
 
+from .pilot_basis import MAX_CELL, BasisMismatch, check_codes
 from .pilot_budget import _identifier
 
 TEMPLATE = Path(__file__).resolve().parents[1] / "docs/evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx"
@@ -22,7 +23,7 @@ def recalculate(cells):
 
     def number(key):
         n = cells.get(key)
-        if type(n) is not int or not 0 <= n <= 999_999_999_999_999:
+        if type(n) is not int or not 0 <= n <= MAX_CELL:
             raise ValueError("ledger06.number")
         return n
 
@@ -33,19 +34,20 @@ def recalculate(cells):
 
     if number("B4") != 90 or not 0 < number("B5") <= 90:
         raise ValueError("ledger06.limit")
+    for i in (*range(15, 25), *range(27, 32), 35):
+        required(f"G{i}")
+    check_codes(cells)
     minutes = labor = 0
     for i in range(15, 25):
-        required(f"G{i}")
         minutes += number(f"C{i}")
         labor += number(f"C{i}") * number(f"D{i}")
     if labor % 60:
         raise ValueError("ledger06.fraction")
     labor //= 60
     for i in range(27, 32):
-        required(f"G{i}")
         if number(f"E{i}") and i != 29:
             raise ValueError("ledger06.extra")
-    for key in ("A35", "D35", "G35"):
+    for key in ("A35", "D35"):
         required(key)
     if number("B35") or number("C35"):
         raise ValueError("ledger06.allocation")
@@ -124,6 +126,11 @@ def _load(path):
 
 
 def read_summary(path):
+    summary, _ = read_inputs(path)
+    return summary
+
+
+def read_inputs(path):
     """Accept a filled template, ignore cached formula values and never disclose input data."""
     try:
         reference, original = _load(TEMPLATE)
@@ -132,7 +139,10 @@ def read_summary(path):
         merged = {f"{col}{row}" for row in (1, 11, 13, 33, 37, 38, 39) for col in "BCDEFGH"}
         if formulas != original or any(cells.get(k) != v for k, v in reference.items() if k not in merged or k in cells):
             raise ValueError("ledger06.template")
-        return recalculate({k: v for k, v in cells.items() if k not in reference or k == "B4"})
+        inputs = {k: v for k, v in cells.items() if k not in reference or k == "B4"}
+        return recalculate(inputs), inputs
+    except BasisMismatch:
+        raise
     except (KeyError, IndexError, BadZipFile, ZlibError, ET.ParseError, ValueError, OSError,
             EOFError, RuntimeError, TypeError, LookupError, OverflowError) as exc:
         raise ValueError("ledger06.workbook") from exc

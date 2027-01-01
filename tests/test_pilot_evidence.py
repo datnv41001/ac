@@ -191,3 +191,11 @@ def test_sheet06_refuses_empty_template_and_invalid_archives_without_echo(tmp_pa
     for path in (TEMPLATE, invalid, tmp_path / "private-missing.xlsx", tmp_path):
         with pytest.raises(ValueError, match="^ledger06[.]workbook$"):
             read_summary(path)
+
+
+@pytest.mark.parametrize("code", ["demo-labor-15", "DEMO-LABOR-15"])
+def test_sheet06_duplicate_bases_cannot_credit_multiple_rows(code):
+    cells = _cells()
+    cells["G16"] = code
+    with pytest.raises(ValueError):
+        recalculate(cells)

@@ -684,6 +684,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS200 · WF-06 | Nối cột G với chứng từ. | Chặn mã lặp và đổi phân bổ dù tổng đúng. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS199 · WF-06 | So chứng từ với sổ 06. | Giữ phí ở bản phát sinh. Tách phí tính toán và nhà cung cấp trước khi đối chiếu khoản gộp. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS198 · WF-06 | Nối nhiều lần giữ liên tiếp. | Giữ bằng chứng, chống lặp lỗi và tính trùng phí. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS197 · WF-06 | Truy lỗi bản bị giữ tới quyết định duyệt lại. | Tách phí trước Sales, không xóa lỗi cũ. Chỉ đóng khi trường lỗi đổi và từng lỗi có bằng chứng mới. | Chờ pilot có quyền. | Điều phối |
@@ -964,6 +965,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS200 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại b4506cc9 | Kiểm từng dòng và từng chứng từ. Không nhập mã ngoài. | Kiểm ô, mã trùng, phí gộp và công tách dòng. Lùi b4506cc9. |
 | 01/01/2027 | MS199 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại c971ca31 | Tính lại từ ô đầu vào. Không nhập mã ngoài. | Kiểm thiếu, trùng, lệch tiền và sai phiên bản. Lùi c971ca31. |
 | 01/01/2027 | MS198 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại 6cb1f955 | Giữ lịch sử và kiểm lại lỗi qua nhiều lần QA. Không nhập mã ngoài. | Kiểm lỗi mở, tái xuất và phí qua từng bản. Lùi 6cb1f955. |
 | 01/01/2027 | MS197 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại c1491d86 | Bảo toàn phiếu gốc, quyết định cấp lại và kiểm độc lập theo từng lỗi. Không nhập mã ngoài. | Kiểm lỗi trùng loại, phiếu cũ, lệch nguồn, chi phí. Lùi c1491d86. |
@@ -2872,3 +2874,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 > | Lỗi 422 vẫn trả lại giá trị đã gửi cho chính người gửi (trường `input`) (lượt 144) | Mật khẩu gõ sai chỗ có thể hiện lại trên màn hình của chính người đó | Vòng tự động | Mở. AD-15 giữ IN_PROGRESS vì việc này |
 
 > | Server thật của lab đóng một số kết nối thay vì trả 500 khi một yêu cầu có thân gặp lỗi bất ngờ (6 trên 24 lần gửi, Windows) | Người dùng có thể thấy lỗi mạng thay vì thông báo lỗi; môi trường triển khai chưa đo | Vòng tự động (AD-53) | Mở từ lượt 00:46 ngày 12/12/2026; khi chốt M3 (lượt 01:00 ngày 13/12/2026) ghi chỗ chấp nhận kết nối bị ngắt của phép thử dòng 8 (`4c30f0e`) là ngoại lệ của tiêu chí (5): đóng AD-53 thì phép thử đó phải hết chỗ chấp nhận |
+
+## Phiếu MS199
+
+**MS199 · AD-32 · WF-06** · datnv41001/ac c971ca31294b49fedff039072631074eaf79a9cc. §9, §38. RevOps cần đối chiếu phí từng bản với bảng 06 sau MS198. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. So từng chứng từ, hạn mức và tổng bảng 06. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c971ca31. evidence/AD-32/MS199.
+
+**MS199** · 6c1e3a91ae tích hợp. Xem A–D.

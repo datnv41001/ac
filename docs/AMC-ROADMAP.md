@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS199 · Chuẩn bị thử nghiệm nghiệp vụ
+## MS200 · Chuẩn bị thử nghiệm nghiệp vụ
 
-**Mốc đã kiểm đến MS199.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS200.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -19,11 +19,13 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS199.** [Đối chiếu sổ 06](PILOT-WF06.md) theo từng chứng từ và từng bản trong JSON, tính lại tổng từ các ô đầu vào Excel. Khi lệch, dừng và chỉ ra dòng cần kiểm. Đã kiểm bằng mẫu gốc và dữ liệu XML giả lập trong bộ nhớ. Cần kiểm thêm bản điền lưu bằng Excel thực tế.
 
+**Kết quả MS200.** Đã hoàn thành [kiểm kê AD-32](PILOT-WF06.md#kiểm-kê) và kiểm phân bổ chi phí từng chứng từ theo căn cứ cột G trong lab. [XD-03](AMC-DECISION-PACKAGES.md) đã được chuẩn bị. H801 vẫn chờ lệnh.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
-| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau diễn tập MS199. Nối căn cứ từng dòng Excel với chứng từ từng phiên bản. | Phát hiện mã căn cứ bị đổi hoặc dùng lại khi số tiền vẫn khớp. |
+| Nghiệp vụ · XD-03 | Chuẩn bị đối chứng WF-06 cùng nhiệm vụ, kiểm bản điền Excel và rà [hồ sơ 00–06](PILOT-WF06.md). | Có người, nguồn, phạm vi và hạn mức được duyệt trước khi bắt đầu ca thật. |
 | AI · M2 | Phân tích ảnh hưởng của thứ tự trường (AD-51). Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
 | Kỹ thuật · AD-13 | Đối chiếu xếp hạng với bút toán, thử mất quyền tài chính và kiểm hồi quy trên PostgreSQL. | Tổng đóng góp khớp chênh lệch của cặp tháng, người mất quyền không xem được dữ liệu, có biên nhận kiểm thử và CI trên đúng SHA. |
 

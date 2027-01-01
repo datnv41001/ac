@@ -1169,12 +1169,11 @@ def test_ledger06_cannot_clear_qa_and_hides_discrepancies():
 def test_ledger06_workbook_is_additional_not_a_substitute(monkeypatch):
     from scripts import pilot_sheet
 
-    record = _ledger_record()
+    record = _basis_record()
     assert assess_chain(record, workbook=pilot_sheet.TEMPLATE)["errors"] == ["ledger06.workbook"]
-    summary = record["ledger06"]["summary"].copy()
-    monkeypatch.setattr(pilot_sheet, "read_summary", lambda path: summary)
+    cells = _workbook06_cells(monkeypatch, record)
     assert assess_chain(record, workbook="demo.xlsx")["ledger06"]["workbook_checked"] is True
-    summary["B8"] += 1
+    cells["E29"] += 1
     assert assess_chain(record, workbook="demo.xlsx")["errors"] == ["ledger06.workbook"]
     del record["ledger06"]
     assert assess_chain(record, workbook="demo.xlsx")["errors"] == ["ledger06.order"]
@@ -1288,3 +1287,284 @@ def test_ledger06_locates_receipt_by_id_even_when_sorted_differently(missing):
     html = render_report(result)
     assert ("Bản 3 · Thiếu" if missing else "Bản 3 · Dòng 1 · Kiểm phí nhân công") in html
     assert "26.500" not in html and "demo-" not in html
+
+
+def _basis_record():
+    from scripts.pilot_basis import attach_demo_basis
+
+    return attach_demo_basis(_ledger_record())
+
+
+@pytest.mark.parametrize("mode", ["--require-qa", "--check-plan", "--check-handoff"])
+def test_basis06_cli_keeps_estimates_out_and_links_active_receipts(monkeypatch, capsys, mode):
+    from io import StringIO
+    from scripts.pilot_chain import main
+
+    monkeypatch.setattr("sys.argv", ["pilot_chain", "--example-multi", "--require-basis", mode])
+    assert main() == 0
+    data = json.loads(capsys.readouterr().out)
+    monkeypatch.setattr("sys.argv", ["pilot_chain", "--require-basis", mode])
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(data)))
+    assert main() == 0
+    result = json.loads(capsys.readouterr().out)
+    expected = [{"revision": i, "cells": [address, "G29"]} for i, address in enumerate(["G17", "G21", "G22"], 1)]
+    assert result["ledger06"]["basis"] == (expected if mode == "--require-qa" else expected[:2])
+    rows = data["ledger06"]["rows"]
+    rows["G29"]["basis_id"] = rows["G17"]["basis_id"].upper()
+    monkeypatch.setattr("sys.stdin", StringIO(json.dumps(data)))
+    monkeypatch.setattr("sys.argv", ["pilot_chain", mode])
+    assert main() == 1  # Declared rows always opt in, even without the switch.
+    blocked = json.loads(capsys.readouterr().out)
+    assert blocked["errors"] == ["ledger06.basis"] and blocked["basis_cell"] == "G29"
+    assert not blocked.get("handoff_ready") and not blocked.get("repair_plan_ready")
+    assert blocked["saved_minutes"] is None and blocked["total_cost_vnd"] is None
+
+
+def test_basis06_zero_receipt_needs_a_single_explicit_link():
+    record = _basis_record()
+    edition = record["editions"][-1]
+    extra = deepcopy(edition["costs"][0])
+    extra.update(id="extra-3", evidence_id="extra-basis", work_minutes=0, wait_minutes=0, human_cost_vnd=0,
+                 compute_cost_vnd=0, provider_cost_vnd=0)
+    edition["costs"].append(extra)
+    ledger = record["ledger06"]
+    ledger["lines"].append(dict(ledger["lines"][-1], cost_id=extra["id"], evidence_id=extra["evidence_id"],
+                                work_minutes=0, wait_minutes=0, human_cost_vnd=0, compute_cost_vnd=0, provider_cost_vnd=0))
+    assert assess_chain(record)["errors"] == ["ledger06.allocation"]
+    ledger["rows"]["G24"]["minutes"]["extra-basis"] = 0
+    result = assess_chain(record)
+    assert not result["errors"] and result["ledger06"]["basis"][-1]["cells"] == ["G22", "G24", "G29"]
+    ledger["rows"]["G23"]["minutes"]["extra-basis"] = 0
+    assert assess_chain(record)["errors"] == ["ledger06.basis"]
+
+
+def test_basis06_allows_shared_rows_and_split_receipts_in_any_order():
+    record = _basis_record()
+    ledger = record["ledger06"]
+    rows = ledger["rows"]
+    first, second, last = ledger["lines"]
+    a, b = first["evidence_id"], second["evidence_id"]
+    # The second receipt earns 1,000 on the shared row and 4,000 on its own row.
+    rows["G17"]["minutes"] = {a: 8, b: 1}
+    rows["G21"].update(minutes={b: 5}, rate_vnd=48000)
+    # A provider-only receipt and a mixed receipt each appear exactly once in G29.
+    for index, line, provider in ((0, first, 500), (2, last, 400)):
+        for source in (record["editions"][index]["costs"][0], line):
+            source["compute_cost_vnd"] -= provider
+            source["provider_cost_vnd"] += provider
+    rows["G29"]["receipts"].reverse()
+    ledger["lines"].reverse()
+    ledger["rows"] = dict(reversed(list(rows.items())))
+    result = assess_chain(record, require_basis=True)
+    assert result["errors"] == [] and result["complete"]
+    assert (result["work_minutes"], result["total_cost_vnd"], result["saved_minutes"]) == (26, 26500, 9)
+    assert result["ledger06"]["workbook_checked"] is False
+    output = json.dumps(result)
+    assert all(row["basis_id"] not in output for row in rows.values())
+    assert all(line["evidence_id"] not in output for line in ledger["lines"])
+
+
+def test_basis06_accumulates_fractional_labor_per_receipt_before_comparison():
+    record = _basis_record()
+    ledger = record["ledger06"]
+    first = ledger["lines"][0]
+    key = first["evidence_id"]
+    # 7 * 59999 + 1 * 59947 = 60 * 7999. The implied hourly rate is 59992.5.
+    ledger["rows"]["G17"].update(minutes={key: 7}, rate_vnd=59999)
+    ledger["rows"]["G24"].update(minutes={key: 1}, rate_vnd=59947)
+    first["human_cost_vnd"] = record["editions"][0]["costs"][0]["human_cost_vnd"] = 7999
+    ledger["summary"].update(F15_F24=23999, B8=26499)
+    result = assess_chain(record, require_basis=True)
+    assert result["errors"] == []
+    assert (result["work_minutes"], result["human_cost_vnd"], result["total_cost_vnd"]) == (26, 23999, 26499)
+
+
+@pytest.mark.parametrize("fault", [
+    "absent", "missing_zero", "missing_allocation", "extra_row", "extra_field", "reused_basis",
+    "blank_basis", "bool_rate", "negative_rate", "float_minutes", "bool_minutes", "unknown_receipt",
+    "cost_id", "swap", "shift_minutes", "shift_vnd", "shift_fraction", "direct_missing",
+    "direct_duplicate", "direct_unknown", "direct_wrong_type", "direct_zero", "private_rate",
+])
+def test_basis06_rejects_unbound_or_misallocated_rows_without_disclosing_inputs(fault):
+    from scripts.pilot_report import render_report
+
+    record = _basis_record()
+    ledger = record["ledger06"]
+    rows = ledger["rows"]
+    first, second, _ = ledger["lines"]
+    a, b = first["evidence_id"], second["evidence_id"]
+    left, right = rows["G17"], rows["G21"]
+    direct = rows["G29"]["receipts"]
+    if fault == "absent":
+        del ledger["rows"]
+    elif fault == "missing_zero":
+        del rows["G27"]
+    elif fault == "missing_allocation":
+        del rows["G35"]
+    elif fault == "extra_row":
+        rows["G25"] = dict(basis_id="private-unknown")
+    elif fault == "extra_field":
+        rows["G31"]["notes"] = "private-note"
+    elif fault == "reused_basis":
+        rows["G35"]["basis_id"] = left["basis_id"]
+    elif fault == "blank_basis":
+        rows["G15"]["basis_id"] = " "
+    elif fault == "bool_rate":
+        rows["G15"]["rate_vnd"] = False
+    elif fault == "negative_rate":
+        rows["G15"]["rate_vnd"] = -1
+    elif fault == "float_minutes":
+        left["minutes"] = {a: 8.0}
+    elif fault == "bool_minutes":
+        left["minutes"] = {a: 7}
+        rows["G24"].update(minutes={a: True}, rate_vnd=60000)
+    elif fault == "unknown_receipt":
+        left["minutes"] = {"private-unrelated": 8}
+    elif fault == "cost_id":
+        left["minutes"] = {first["cost_id"]: 8}
+    elif fault == "swap":
+        left["minutes"], right["minutes"] = {b: 8}, {a: 6}
+    elif fault == "shift_minutes":
+        # Preserve each receipt's labor cost and total minutes across the workbook.
+        left.update(minutes={a: 10}, rate_vnd=48000)
+        right.update(minutes={b: 4}, rate_vnd=75000)
+    elif fault in ("shift_vnd", "shift_fraction"):
+        # Transfer 2 VND or 0.4 VND between receipts without changing total labor.
+        left["rate_vnd"] += 15 if fault == "shift_vnd" else 3
+        right["rate_vnd"] -= 20 if fault == "shift_vnd" else 4
+    elif fault == "direct_missing":
+        direct.pop()
+    elif fault == "direct_duplicate":
+        direct.append(direct[0])
+    elif fault == "direct_unknown":
+        direct[0] = "private-unrelated"
+    elif fault == "direct_wrong_type":
+        rows["G29"]["receipts"] = dict.fromkeys(direct)
+    elif fault == "direct_zero":
+        # Keep the direct total unchanged while leaving a zero-cost receipt in G29.
+        for index, line, delta in ((0, first, -500), (1, second, 500)):
+            record["editions"][index]["costs"][0]["compute_cost_vnd"] += delta
+            line["compute_cost_vnd"] += delta
+    elif fault == "private_rate":
+        left["rate_vnd"] = 98765431
+    result = assess_chain(record, require_basis=True)
+    assert result["errors"] and all(error.startswith("ledger06.") for error in result["errors"])
+    assert not result["complete"] and not result["qa_passed"]
+    assert result["total_cost_vnd"] is None and result["saved_minutes"] is None
+    output = json.dumps(result) + render_report(result)
+    assert all(value not in output for value in ("private-", "98765431", "98.765.431", "26.500", a, b))
+
+
+def _workbook06_cells(monkeypatch, record):
+    """Keep the reference template and all validation. Substitute only the filled copy."""
+    from scripts import pilot_sheet
+
+    ledger = record["ledger06"]
+    cells = {key: ledger["summary"][key] for key in ("B3", "B5", "B6", "E29")}
+    cells.update(A35="private-asset", B35=0, C35=0, D35="private-no-allocation",
+                 E27=0, E28=0, E30=0, E31=0)
+    for address, row in ledger["rows"].items():
+        cells[address] = row["basis_id"]
+        if "minutes" in row:
+            cells["C" + address[1:]] = sum(row["minutes"].values())
+            cells["D" + address[1:]] = row["rate_vnd"]
+
+    load = pilot_sheet._load
+    template = []
+
+    def load_copy(path):
+        if not template:
+            assert path == pilot_sheet.TEMPLATE
+            template.append(load(path))
+            return template[0]
+        assert path.name == "demo.xlsx"
+        reference, formulas = template.pop()
+        return reference | cells, formulas.copy()
+
+    monkeypatch.setattr(pilot_sheet, "_load", load_copy)
+    return cells
+
+
+def test_workbook06_accepts_exact_fractional_split(monkeypatch):
+    record = _basis_record()
+    rows = record["ledger06"]["rows"]
+    # Each row has fractional VND. The same receipt still totals exactly 8,000 VND.
+    evidence, = rows["G17"]["minutes"]
+    rows["G15"].update(minutes={evidence: 1}, rate_vnd=60007)
+    rows["G17"].update(minutes={evidence: 7}, rate_vnd=59999)
+    _workbook06_cells(monkeypatch, record)
+    result = assess_chain(record, workbook="demo.xlsx")
+    assert result["errors"] == [] and result["ledger06"]["workbook_checked"] is True
+    assert result["work_minutes"] == 26 and result["total_cost_vnd"] == 26500
+
+
+@pytest.mark.parametrize("fault", [
+    "none", "unknown", "duplicate", "swap", "zero", "direct", "allocation",
+    "minutes", "rates", "swap_inputs", "fraction_transfer", "missing_rows", "missing_row",
+])
+def test_workbook06_checks_basis_even_with_identical_totals(monkeypatch, fault):
+    from scripts.pilot_report import render_report
+
+    record = _basis_record()
+    ledger = record["ledger06"]
+    cells = _workbook06_cells(monkeypatch, record)
+    if fault == "unknown":
+        cells["G17"] = "private-unknown"
+    elif fault == "duplicate":
+        cells["G17"] = cells["G21"]
+    elif fault == "swap":
+        cells["G17"], cells["G21"] = cells["G21"], cells["G17"]
+    elif fault in ("zero", "direct", "allocation"):
+        cells[{"zero": "G27", "direct": "G29", "allocation": "G35"}[fault]] = "private-replacement"
+    elif fault == "minutes":
+        cells.update(C17=7, C21=5, C22=14)
+    elif fault == "rates":
+        cells.update(D17=60015, D21=49980)
+    elif fault == "swap_inputs":
+        cells.update(C17=6, D17=50000, C21=8, D21=60000)
+    elif fault == "fraction_transfer":
+        # Move 24/60 VND between receipts in both sources. Rounding would hide it.
+        cells.update(D17=60003, D21=49996)
+        ledger["rows"]["G17"]["rate_vnd"] = cells["D17"]
+        ledger["rows"]["G21"]["rate_vnd"] = cells["D21"]
+    elif fault == "missing_rows":
+        del ledger["rows"]
+    elif fault == "missing_row":
+        del ledger["rows"]["G15"]
+    assert sum(cells[f"C{i}"] for i in range(15, 25)) == 26
+    assert sum(cells[f"C{i}"] * cells[f"D{i}"] for i in range(15, 25)) == 24000 * 60
+    result = assess_chain(record, workbook="demo.xlsx")
+    if fault == "none":
+        assert result["errors"] == [] and result["ledger06"]["workbook_checked"] is True
+        return
+    assert result["errors"] and all(code.startswith("ledger06.") for code in result["errors"])
+    assert result["total_cost_vnd"] is None and result["saved_minutes"] is None
+    assert result["qa_passed"] is False and "ledger06" not in result
+    html = render_report(result)
+    output = json.dumps(result, ensure_ascii=False) + html
+    assert "private-" not in output and "26.500" not in html
+    for line in ledger["lines"]:
+        assert line["evidence_id"] not in output and line["cost_id"] not in output
+
+
+@pytest.mark.parametrize("field", ["B3", "B6", "E29"])
+def test_basis06_rejects_summary_inputs_that_cannot_fit_sheet(field):
+    from scripts.pilot_basis import reconcile_basis
+
+    ledger = _basis_record()["ledger06"]
+    ledger["summary"][field] = "a" * 257 if field == "B3" else 10**15
+    with pytest.raises(ValueError, match="ledger06.summary"):
+        reconcile_basis(ledger)
+
+
+def test_basis06_duplicate_code_reports_only_the_fixed_address():
+    from scripts.pilot_report import render_report
+
+    record = _basis_record()
+    rows = record["ledger06"]["rows"]
+    rows["G17"]["basis_id"] = "private-<script>"
+    rows["G35"]["basis_id"] = "PRIVATE-<SCRIPT>"
+    result = assess_chain(record)
+    assert result["basis_cell"] == "G35"
+    html = render_report(result)
+    assert "Ô G35" in html and "private-" not in html.lower() and "26.500" not in html

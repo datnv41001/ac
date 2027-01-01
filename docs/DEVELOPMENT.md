@@ -73,6 +73,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 37. MS196 kiểm [QA từng bản WF-06](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. So các trạng thái đủ điều kiện, giữ lại và đã dùng. Kiểm bàn phím và bố cục thu gọn trên màn hình nhỏ.
 
+41. MS200 kiểm căn cứ mỗi dòng bằng các phép thử MS199 và mẫu `--example-multi --require-basis`. Xem [WF-06](PILOT-WF06.md) để kiểm liên kết nhiều dòng, chi phí gộp và dữ liệu thiếu.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.

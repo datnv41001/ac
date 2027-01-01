@@ -1,20 +1,31 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS199 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS200 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
 
-## MS199 · Đối chiếu chi phí WF-06 với sổ 06
+## MS200 · Đối chiếu căn cứ của 16 dòng
+
+Mở **Sổ 06** để xem chi phí theo trạng thái và địa chỉ ô của từng bản. Bản 1 dùng G17 và G29, bản 2 dùng G21 và G29, bản 3 dùng G22 và G29 trong ví dụ. Chỉ in địa chỉ ô, không in mã căn cứ riêng tư.
+
+Sổ MS199 chỉ có `terms`, `lines`, `summary` vẫn kiểm được bằng `--require-ledger`. Để kiểm căn cứ, thêm `ledger06.rows` từ nguồn độc lập và dùng `--require-basis`. Công cụ luôn kiểm phần này nếu có. `--workbook-06` bắt buộc đủ `rows`, kể cả khi tổng tiền đã khớp.
+
+- Mỗi địa chỉ G15–G24, G27–G31 và G35 có một `basis_id` riêng. Khi kiểm bảng, từng mã phải trùng chính xác với ô tương ứng. Hai dòng không dùng chung mã, kể cả khác kiểu chữ hoặc khoảng trắng tương đương.
+- G15–G24 còn có `rate_vnd` là VND/giờ và `minutes` là bảng từ `evidence_id` đến số phút công. Tổng phút từng dòng phải khớp cột C, đơn giá khớp cột D. Một chứng từ được chia qua nhiều dòng, một dòng có thể chứa nhiều chứng từ. Cộng tích phút và đơn giá theo từng chứng từ trước khi so với 60 lần tiền công. Không làm tròn riêng từng dòng. Dòng trống dùng `{}`. Chứng từ chỉ ghi chờ hoặc toàn số 0 cần đúng một liên kết 0 phút.
+- G29 có thêm `receipts` liệt kê đúng một lần từng `evidence_id` phát sinh phí tính toán hoặc nhà cung cấp. Một dòng có thể gộp phí của nhiều bản. Các dòng chi khác và G35 chỉ có `basis_id`, kể cả khi bằng 0.
+- Thử đổi mã G35 thành mã G17 để xem lỗi `ledger06.basis`. Khi số phút hoặc tiền công trên chứng từ bị lệch, kiểm lỗi `ledger06.allocation`. Không tự tạo căn cứ còn thiếu. Nếu hai nguồn cùng bị sửa nhất quán, công cụ này không thể xác thực tính thật của chứng từ.
+
+### Chạy ví dụ WF-06 với sổ 06
 
 Chạy từ gốc kho trong Bash với dữ liệu giả. Lệnh đầu tạo ca mẫu. Lệnh thứ hai kiểm sổ JSON. Chỉ chạy lệnh cuối sau khi điền bản sao [mẫu 06](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) và lưu ngoài kho.
 
 ```bash
-python -X utf8 -m scripts.pilot_chain --example-multi --require-ledger > ../wf06-199.json
-python -X utf8 -m scripts.pilot_chain --require-ledger < ../wf06-199.json
-python -X utf8 -m scripts.pilot_chain --workbook-06 ../06-demo.xlsx --html < ../wf06-199.json > ../wf06-199.html
+python -X utf8 -m scripts.pilot_chain --example-multi --require-basis > ../wf06-200.json
+python -X utf8 -m scripts.pilot_chain --require-basis < ../wf06-200.json
+python -X utf8 -m scripts.pilot_chain --workbook-06 ../06-demo.xlsx --html < ../wf06-200.json > ../wf06-200.html
 ```
 
-Với dự toán sửa hoặc kiểm trước bàn giao, thêm cùng cờ `--check-plan` hoặc `--check-handoff` ở cả hai bước tạo và kiểm mẫu. Bản chưa bàn giao không có thực chi. Cần ít nhất một dòng phí của bản trước để đối chiếu.
+Với dự toán sửa hoặc kiểm trước bàn giao, thêm cùng cờ `--check-plan` hoặc `--check-handoff` ở cả hai bước tạo và kiểm mẫu. Bản đang chờ kiểm bàn giao chưa tính phí, các bản QA đã giữ vẫn tính phí. Cần ít nhất một dòng phí của bản trước để đối chiếu.
 
-Ngoài ca mẫu, lập `ledger06` độc lập. Khi có trường này hoặc một trong hai cờ kiểm sổ, công cụ kiểm cả QA. `terms` phải khớp `order.terms`. Trong `lines`, mỗi chứng từ đã ghi ở mọi phiên bản có đúng một dòng gồm `cost_id` (mã chứng từ), `evidence_id`, `parent`, `version`, `work_minutes`, `wait_minutes`, `human_cost_vnd`, `compute_cost_vnd`, `provider_cost_vnd`. Không cộng dự toán. Nếu thiếu, trùng, thừa hoặc sai liên kết hay số liệu, đối chiếu thất bại.
+Ngoài ca mẫu, lập `ledger06` độc lập. Khi có trường này hoặc cờ kiểm sổ, công cụ kiểm cả QA. `terms` phải khớp `order.terms`. Trong `lines`, mỗi chứng từ đã ghi ở mọi phiên bản có đúng một dòng gồm `cost_id` (mã chứng từ), `evidence_id`, `parent`, `version`, `work_minutes`, `wait_minutes`, `human_cost_vnd`, `compute_cost_vnd`, `provider_cost_vnd`. Không cộng dự toán. Nếu thiếu, trùng, thừa hoặc sai liên kết hay số liệu, đối chiếu thất bại.
 
 ### Điền bản sao cho ca mẫu
 
@@ -25,14 +36,14 @@ Giữ đúng một trang `Chi phí`, toàn bộ nhãn, công thức và `B4 = 90
 | B3, B5, B6 | Mã lệnh và phiên bản dạng `id/order_revision`, trần phút từ 1 đến 90 và trần VND. Ca mẫu dùng `demo-order/1`, `30`, `30000`. |
 | C15:D24 | Ghi phút làm thực và VND/giờ trên cả 10 dòng. Ví dụ điền lần lượt `8` và `60000` ở dòng 17, `6` và `50000` ở dòng 21, `12` và `55000` ở dòng 22. Các dòng còn lại điền cả hai ô bằng `0`. |
 | E27:E31 | E29 gộp phí tính toán và nhà cung cấp, bằng `2500` trong ca mẫu. Bốn ô khác phải bằng `0`. |
-| G15:G24, G27:G31 | Điền mã căn cứ từng dòng, kể cả dòng bằng 0. B15:B24 và B27:B31 có thể để trống. |
-| A35:G35 | A35, D35, G35 cần mã tài sản, cơ sở phân bổ và mã chứng từ. Ví dụ dùng `demo-v1`, `khong-phan-bo`, `demo-35`. B35 và C35 phải bằng `0`. Giữ nguyên E35 và F35. |
+| G15:G24, G27:G31 | Ca mẫu dùng `demo-row-15` ở G15, tương tự theo số dòng cho các ô còn lại, kể cả dòng bằng 0. B15:B24 và B27:B31 có thể để trống. |
+| A35:G35 | A35, D35, G35 cần mã tài sản, cơ sở phân bổ và mã chứng từ. Ví dụ dùng `demo-v1`, `khong-phan-bo`, `demo-row-35`. B35 và C35 phải bằng `0`. Giữ nguyên E35 và F35. |
 
 Công cụ bỏ qua kết quả công thức lưu sẵn và tự tính để so với bảy trường của `summary`. Ngoài B3, B5, B6 và E29, ca mẫu có `B7` = 26 phút làm, không tính chờ, `F15_F24` = 24.000 đ tiền công (tổng tích phút × đơn giá giờ chia 60 phải tròn đồng), `B8` = 26.500 đ tiền công cộng E29.
 
 Kết quả mẫu có 3 dòng, QA giữ 14.500 đ, Sales trả 0 đ và bản đã dùng 12.000 đ. Chỉ khi kiểm thêm tệp thành công mới có `workbook_checked: true`. Với lỗi `ledger06.workbook`, kiểm lại mẫu, các dòng bằng 0, mã căn cứ và bảy trường tổng hợp. Việc khớp số liệu không xác minh chứng từ gốc hay cho phép mở pilot.
 
-Số dòng trong `ledger_location` tính từ 1 theo thứ tự sổ JSON. Nếu thiếu hẳn chứng từ, chỉ báo phiên bản. Khi có sai lệch, dừng và ẩn số tiền, không in mã chứng từ. Cột G được kiểm có mã, chưa đối chiếu từng mã với `evidence_id`. Excel chỉ đối chiếu tổng, không phân biệt từng phiên bản. Công thức khác mẫu, công thức dùng chung do trình soạn thảo chuyển đổi, chi phí phân bổ và số thập phân không thuộc phạm vi nhập của MS199. Chỉ dùng bản sao cục bộ có nguồn tin cậy. Không mở dữ liệu thật.
+Số dòng trong `ledger_location` tính từ 1 theo thứ tự sổ JSON. Nếu thiếu hẳn chứng từ, chỉ báo phiên bản. Khi có sai lệch, dừng và ẩn số tiền, không in mã chứng từ. Công thức khác mẫu, công thức dùng chung do trình soạn thảo chuyển đổi, chi phí phân bổ và số thập phân không thuộc phạm vi nhập của MS200. Chỉ dùng bản sao cục bộ có nguồn tin cậy. Không mở dữ liệu thật.
 
 ## MS198 · Khi QA giữ bản sửa lần nữa
 
@@ -180,12 +191,19 @@ Khi có `sources`, công cụ luôn kiểm lại nội dung hiển thị, yêu c
 
 ## Kiểm kê
 
-| Tài liệu xác minh được | Công dụng và phần chưa xác nhận |
-|---|---|
-| [Phiếu chấm 10 mục](evaluation/guide-qualification/quality/RUBRIC.md) và [quy trình người đánh giá](evaluation/guide-qualification/quality/PRACTITIONER.md) | Chấm đúng phiên bản Guide. Cần người đánh giá được chỉ định, thiết bị và quan sát thực tế. |
-| [Bảng chi phí 06](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx), [ca tính mẫu](evaluation/mi-sprint01/cost/cost-tests.json), [manifest](evaluation/mi-sprint01/SPRINT-MANIFEST.json) | Có mẫu trống, chưa xác nhận bằng Excel desktop hoặc đơn giá thực tế. |
-| [Bộ 00–05 của WF-03](evaluation/mi-sprint01/r1/00-KE-HOACH.md) | Tài liệu rà soát WF-03. Chưa xác minh được bộ 00–05 riêng đã duyệt cho H801 trong cây tài liệu. |
-| [Phiếu đối chứng C3](../tests/evaluation/c3/pilot-form.json) | Mẫu giả lập có mốc thời gian và chi phí. Cần liên kết với lần dùng cụ thể của WF-06. |
+**MS200 · AD-32.** Đã đối chiếu các tệp trong Git với [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu). H801 vẫn ở trạng thái `WORK_ORDER_PENDING`. Bằng chứng mô phỏng chỉ dùng trong lab, tối đa L3. Production và Commercial GA vẫn NO-GO.
+
+| Mức và việc cần chuẩn bị | Tài liệu hiện có | Ai quyết định và còn thiếu gì |
+|---|---|---|
+| L4 · Bộ 00–06 | [00](evaluation/mi-sprint01/r1/00-KE-HOACH.md), [01](evaluation/mi-sprint01/r1/01-KIEM-KE.md), [02](evaluation/mi-sprint01/r1/02-NANG-LUC-VA-TAI-SU-DUNG.md), [03](evaluation/mi-sprint01/r1/03-WF03-STUDIO.md), [04](evaluation/mi-sprint01/r1/04-CHATGPT-QUALIFICATION.md) và [05](evaluation/mi-sprint01/r1/05-RESTORE.md) thuộc hồ sơ rà soát WF-03. [Bảng 06](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) là mẫu trống. Phiếu bên dưới dành cho đợt mới. | Chưa xác minh được bộ 00–05 riêng đã duyệt cho H801. Chủ nghiệp vụ xác nhận nhu cầu, lô hàng, ca làm và người nhận. Chủ nguồn cấp quyền P1. Cần trình chủ dự án duyệt lệnh, công và tiền theo [XD-03](AMC-DECISION-PACKAGES.md). |
+| L4 · Kịch bản đa ngành | [Lộ trình P09–P10](AMC-ROADMAP.md) nêu sản xuất B2B, dịch vụ theo lịch và thuê bao. | Chủ nghiệp vụ từng ngành chọn tình huống, đầu vào và việc Sales cần làm. Chưa có kết quả so sánh cùng loại việc giữa các ngành. |
+| L4 · Người dùng, người nghiệm thu và chất lượng | [Phân vai](evaluation/guide-qualification/quality/PRACTITIONER.md), [phiếu chấm 10 mục](evaluation/guide-qualification/quality/RUBRIC.md) và [mẫu lời mời](evaluation/department-study/PILOT-ABCD/INVITATION.md). | Chủ nghiệp vụ chỉ định người dùng và người nghiệm thu. QA độc lập chấm đúng bản, giữ lại mọi lỗi chặn. Cần Sales xác nhận lần dùng và người có thẩm quyền ký nhận cùng phiên bản. |
+| L4 · Công và chi phí toàn hành trình | [Phiếu C3](../tests/evaluation/c3/pilot-form.json), [ca tính mẫu](evaluation/mi-sprint01/cost/cost-tests.json), [danh mục tệp](evaluation/mi-sprint01/SPRINT-MANIFEST.json) và [công cụ WF-06](../scripts/pilot_chain.py). | Người quan sát lấy phút thủ công trừ tổng phút làm của mọi lần thử, giữ số âm và ghi chờ riêng. RevOps cần đơn giá đã duyệt, chứng từ kể cả lần sửa, chi phí phân bổ và bản điền lưu bằng Excel thực tế. |
+| L5 · Triển khai, hỗ trợ và bảo mật | [Máy chủ thử](SERVER.md), [hỗ trợ trong sandbox](SUPPORT-OPERATIONS.md), [mô hình đe dọa](AMC-THREAT-MODEL-STAGE3.md) và [cổng phát hành](SECURITY_AND_GA_BLOCKERS.md). | Chủ vận hành và bảo mật cần kiểm quyền, xử lý sự cố, tải, lỗi và chi phí kết xuất (R60-03). Chủ dự án quyết định triển khai riêng theo XD-05. |
+| L5 · Sao lưu, phục hồi và lùi bản | [Sao lưu mã nguồn](AMC-AUTO-DEV-BACKUP.md), [quyền sau phục hồi](evaluation/bounded-operations/RESTORE.md) và [hướng dẫn quay lui](SERVER.md). | Chủ vận hành cần diễn tập phục hồi dữ liệu độc lập và lùi bản. R71-01 còn mở. Trước khi cho chạy lại phải đối soát cả quyền bị rút từ sau mốc sao lưu tới lúc chuyển hệ thống. |
+| L6 · Giấy phép và giá trị thương mại | [Tình trạng giấy phép](../LICENSE-STATUS.md), [báo giá thử](COMMERCIAL-QUOTES.md) và [cách tính hiệu quả](PRODUCT_MISSION.md#chứng-minh-giá-trị-kinh-tế). | Chủ dự án và người phụ trách pháp lý rà quyền phân phối. RevOps so tổng chi phí trên mỗi việc được nhận với cách làm thủ công. Chưa có việc được nhận thì để trống tỷ số. Chủ dự án chọn phương án thương mại và quyết định phát hành riêng. |
+
+Trong khi chờ quyết định, có thể diễn tập bằng dữ liệu giả, kiểm lại liên kết chứng từ và chuẩn bị đối chứng từng ngành. Lưu hồ sơ cá nhân và chứng từ thật ngoài Git trong nơi được cấp quyền.
 
 ## Phiếu chuẩn bị 00–06
 

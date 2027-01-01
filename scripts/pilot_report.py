@@ -136,12 +136,18 @@ def ledger_summary(result, metric, money):
     ledger = result.get("ledger06")
     if not ledger:
         return ""
-    status = "Khớp tổng Excel" if ledger["workbook_checked"] is True else "Chưa kiểm Excel"
+    status = "Khớp 16 ô căn cứ Excel" if ledger["workbook_checked"] else "Chưa kiểm Excel"
+    trace = "".join(
+        metric(f'Bản {entry["revision"]:d}', ", ".join(entry["cells"])) for entry in ledger.get("basis", [])
+    )
+    if trace and not ledger["workbook_checked"]:
+        status = "Đã phân bổ · Chưa kiểm Excel"
     return (
         f'<details class="item"><summary>Sổ 06 · {ledger["lines"]:d} dòng khớp sổ JSON · {status}</summary><dl>'
         + metric("QA giữ trước Sales", money(ledger["held_vnd"]))
         + metric("Sales trả lại", money(ledger["returned_vnd"]))
         + metric("Đã sử dụng", money(ledger["used_vnd"]))
+        + trace
         + '</dl><p class="empty">Số liệu mô phỏng, không có giá trị phê duyệt thanh toán.</p></details>'
     )
 
@@ -163,6 +169,8 @@ def render_report(result: dict) -> str:
         )
         if any(code.startswith("ledger06.") for code in result["errors"]):
             notice = {
+                "ledger06.basis": "Kiểm mã căn cứ và phân bổ từng dòng.",
+                "ledger06.allocation": "Kiểm phút công và tiền công theo từng chứng từ.",
                 "ledger06.empty": "Chưa có chi phí thực tế để đối chiếu.",
                 "ledger06.line": "Dòng chi phí thiếu hoặc thừa trường.",
                 "ledger06.work_minutes": "Kiểm số phút công.",
@@ -177,6 +185,8 @@ def render_report(result: dict) -> str:
                 "ledger06.duplicate_or_unknown": "Có dòng trùng hoặc ngoài hồ sơ.",
                 "ledger06.binding": "Kiểm phiên bản và chứng từ.",
             }.get(result["errors"][0], "Kiểm công, thời gian chờ và từng khoản chi.")
+            if "basis_cell" in result:
+                notice = f'Ô {result["basis_cell"]} · {notice}'
             location = result.get("ledger_location")
             if location:
                 line = f' · Dòng {location["line"]:d}' if location["line"] is not None else ""

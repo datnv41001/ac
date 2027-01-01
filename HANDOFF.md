@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS200 · Chứng từ WF-06 và hồ sơ pilot · 01/01/2027
+
+Kiểm SHA, CI và mục 0 [sổ điều hành](docs/AMC-AUTO-DEV-LEDGER.md). [Kiểm kê AD-32](docs/PILOT-WF06.md#kiểm-kê) đã có kết quả. H801 vẫn chờ lệnh theo [XD-03](docs/AMC-DECISION-PACKAGES.md). Tiếp theo là AD-13 đối chiếu ba đơn đứng đầu cùng phần còn lại và kiểm thu hồi quyền tài chính giữa hai lần đọc.
+
 ## MS199 · Đối chiếu chi phí WF-06 · 01/01/2027
 
 Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. [WF-06](docs/PILOT-WF06.md) có mẫu `--example-multi --require-ledger`. Sổ JSON kiểm từng dòng. Excel kiểm tổng. Cần nối căn cứ cột G với từng chứng từ. H801 vẫn chờ lệnh.

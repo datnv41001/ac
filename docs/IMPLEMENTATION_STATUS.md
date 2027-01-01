@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS200 · 01/01/2027.** [WF-06](PILOT-WF06.md) kiểm căn cứ 16 dòng theo từng chứng từ. Đã đối chiếu hồ sơ L4–L6. AD-32 hoàn thành phần kiểm kê. Còn xác minh bằng Excel desktop và người dùng thật. [XD-03](AMC-DECISION-PACKAGES.md) chờ quyết định.
+
 **MS199 · 01/01/2027.** [WF-06](PILOT-WF06.md) kiểm sổ chi phí riêng theo từng bản QA và Sales, đối chiếu tổng với mẫu Excel 06. Dữ liệu giả lập. Còn liên kết mã căn cứ trong Excel, xác nhận người dùng và quyền mở H801.
 
 **MS198 · 01/01/2027.** [WF-06](PILOT-WF06.md) kiểm nhiều lần QA giữ, lỗi tái phát và phí từng bản trong lab. Còn đối chiếu sổ chi phí 06 và thử nghiệm có người nhận thật. AD-29 đã xác minh đường dẫn. AD-38 có [bảng kiểm kê](AMC-TEST-DISCOVERY.md), còn rủi ro thiếu cổng trình duyệt.
