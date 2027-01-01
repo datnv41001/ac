@@ -76,3 +76,61 @@ def test_request_digests_separate_the_messages_from_schema_and_settings():
     digests = [request_digests(body) for body in (base, same_prompt_new_schema, new_prompt)]
     assert digests[0]["input_digest"] == digests[1]["input_digest"] != digests[2]["input_digest"]
     assert len({digest["request_digest"] for digest in digests}) == 3 and request_digests(base) == digests[0]
+
+
+def test_order_evidence_keeps_old_receipts_unknown_and_counts_retry_attempts():
+    from scripts.strategy_stability import aggregate
+    from scripts.field_order import field_order
+
+    def ordered(*names):
+        schema = {"type": "object", "properties": {key: {} for key in names}, "required": ["a", "z"]}
+        return {"response_format": {"json_schema": {"name": SKILL, "schema": schema}}}
+
+    def observed(body, raw, reported):
+        return call(SKILL, "brief", "fixed", 0.5, reported=reported, raw_output=raw,
+                    field_order=field_order(body, raw), **request_digests(body))
+
+    direct, reverse = ordered("a", "z"), ordered("z", "a")
+    output = {"z": "private", "a": "private"}
+    runs = [returned(1, [observed(reverse, None, False), observed(reverse, output, True)]),
+            returned(2, [observed(direct, output, True)])]
+    summary = summarise(runs)
+    assert summary["agreement"]["request_versions"] == {SKILL: 1}
+    assert summary["agreement"]["identical_returns"]
+    assert summary["field_order"] == {"match": 1, "mismatch": 1, "unavailable": 1}
+    assert summary["request_order_versions"] == {SKILL: 2}
+    legacy = summarise([failed()])
+    assert legacy.pop("field_order") == {"match": 0, "mismatch": 0, "unavailable": 1}
+    legacy.pop("request_order_versions")
+    combined = aggregate([legacy, summary])
+    assert combined["field_order"] == {"match": 1, "mismatch": 1, "unavailable": 2}
+    assert combined["attempts"] == 4 and combined["failed_attempts"] == 2
+    assert combined["tokens"]["in"] == 2000
+    assert summarise([returned(3, [observed(direct, ["bad"], True)])])["field_order"]["unavailable"] == 1
+
+
+def test_nested_order_checks_each_array_item_and_preserves_only_positions():
+    import json
+    from scripts.field_order import field_order
+
+    child = {"type": "object", "properties": {"skill": {}, "identity": {}}}
+    schema = {"type": "object", "properties": {
+        "nodes": {"type": "array", "items": child},
+        "source_ids": {"type": "array", "items": {"type": "string", "enum": ["private"]}}}}
+    body = {"response_format": {"json_schema": {"schema": schema}}}
+    first = {"skill": "private", "identity": "private"}
+    raw = {"nodes": [first, dict(reversed(first.items()))], "source_ids": ["private"]}
+    check = field_order(body, raw)
+    assert check["status"] == "mismatch" and check["request"] == check["output"] == [0, 1]
+    assert len(check["nested"]) == 2
+    unavailable = field_order(body)
+    assert unavailable["status"] == "unavailable"
+    assert unavailable["nested"] == [{"path": [0, None], "request": [1, 0], "output": None}]
+    assert check["nested"][1] == {"path": [0, 1], "request": [1, 0], "output": [0, 1]}
+    assert all(marker not in json.dumps(check) for marker in ("private", "skill", "identity", "nodes", "source_ids"))
+    raw["nodes"][1] = first
+    assert field_order(body, raw)["status"] == "match"
+    raw["nodes"][1] = {"skill": "private"}
+    assert field_order(body, raw)["status"] == "mismatch"
+    assert field_order(body, {})["status"] == "mismatch"
+    assert field_order({}, {})["status"] == "unavailable"

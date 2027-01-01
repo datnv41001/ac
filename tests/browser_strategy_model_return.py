@@ -9,7 +9,7 @@ import json
 import os
 from dataclasses import replace
 from pathlib import Path
-from time import monotonic, sleep
+from time import monotonic
 from urllib.parse import urlsplit
 
 import httpx
@@ -19,15 +19,13 @@ from sqlalchemy import create_engine
 
 from agency_fixtures import account
 from app import c3_assets
-from app.pool_worker import report
-from app.workforce_gateway import GatewayError, infer
 from browser_strategy_provenance import PLAN, campaign_with_waiting_document, commission_path, production, save, studio
 from browser_workspace_journey import setup_approved_plan
 from knowledge_fixtures import accepted
 from pool_lab import Lab, Worker
 from scripts.fetch_workforce_model import DIGEST
 from scripts.provision_pool import route
-from scripts.strategy_stability import request_digests
+from strategy_measurement import drive
 
 ROOT = Path(__file__).resolve().parents[1]
 RUN = ("id", "state", "deliverable_id", "checkpoint_count", "budget_microusd", "reserved_microusd", "last_error", "journal")
@@ -69,43 +67,6 @@ def model_facts():
     return url, {"provider": "llama.cpp loopback", "model_sha256": digest, "build": props.get("build_info")}
 
 
-def drive(lab, run_id, attempts, call=infer):
-    """Take, infer and report until the run leaves the queue; every attempt is kept, failed or not.
-
-    ``call`` is the gateway's inference; a measuring journey may pass its own to keep the server's account of the call.
-    """
-    deadline = monotonic() + 300
-    while monotonic() < deadline and lab.states()[0] in ("queued", "running"):
-        if lab.consume() or lab.dispatch():
-            continue
-        job = None
-        for worker in lab.workers:
-            job = worker.take()
-            if job:
-                break
-        if not job:
-            sleep(0.1)
-            continue
-        assert job["run"] == run_id
-        entry = {"attempt_id": job["id"], "skill": job["body"]["response_format"]["json_schema"]["name"], "messages": job["body"]["messages"],
-                 **request_digests(job["body"])}
-        started = monotonic()
-        try:
-            result = call(lab.config, job["body"])
-            output, inputs, outputs = result[:3]
-            entry.update(input_tokens=inputs, output_tokens=outputs, raw_output=output, reported=True)
-            if len(result) > 3:
-                entry["server"] = result[3]
-            assert report(worker.conn, job, [output, inputs, outputs])
-        except GatewayError as exc:
-            entry["error"] = str(exc)
-            if exc.usage:
-                entry.update(input_tokens=exc.usage[1], output_tokens=exc.usage[2])
-            assert report(worker.conn, job, result=exc.usage, error=str(exc))
-        entry["seconds"] = round(monotonic() - started, 3)
-        attempts.append(entry)
-
-
 @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL"), reason="needs the pinned local model at AMC_LOCAL_MODEL_URL")
 @pytest.mark.parametrize("api", ["postgres"], indirect=True)
 def test_commissioned_strategy_run_produces_its_first_document_on_the_local_model(api):
@@ -143,6 +104,7 @@ def test_commissioned_strategy_run_produces_its_first_document_on_the_local_mode
         row = lab.owner.execute("select state,deliverable_id,checkpoints from workforce_runs where id=%s", (queued["id"],)).fetchone()
     finally:
         lab.close()
+        save(folder, "first-return-field-order.json", [attempt["field_order"] for attempt in attempts])
     run = next(item for item in after["runs"] if item["id"] == queued["id"])
     document = accepted(api.get(base + "/deliverables/" + run["deliverable_id"], headers=owner["headers"])) if run["deliverable_id"] else None
     save(folder, "first-return.json", {

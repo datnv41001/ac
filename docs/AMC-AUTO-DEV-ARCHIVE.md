@@ -686,6 +686,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS202 · WF-03 | Ghi vị trí trường riêng với mã băm chuẩn. | Phân biệt sai thứ tự và thiếu đầu ra. | Chưa cố định thứ tự. | Điều phối |
 | 01/01/2027 | MS201 · V2-M06 | Kiểm độc lập từ bút toán. | Tách biến động tăng và giảm, hạ quyền ngay trong phiên. | Lab. | Điều phối |
 | 01/01/2027 | MS200 · WF-06 | Nối cột G với chứng từ. | Chặn mã lặp và đổi phân bổ dù tổng đúng. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS199 · WF-06 | So chứng từ với sổ 06. | Giữ phí ở bản phát sinh. Tách phí tính toán và nhà cung cấp trước khi đối chiếu khoản gộp. | Chờ pilot có quyền. | Điều phối |
@@ -968,6 +969,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS202 · WF-03 | [PostgreSQL 16](https://www.postgresql.org/docs/16/datatype-json.html) và [phép đo](../scripts/strategy_stability.py) tại 10a263db | jsonb không giữ thứ tự khóa. Quan sát ngay tại lần gọi. Không thêm thư viện. | Kiểm dữ liệu mô phỏng và tương thích. Lùi 10a263db. |
 | 01/01/2027 | MS201 · V2-M06 | [Đặc tả](V2-M06-FORECAST.md) và [API](../app/revops_forecast.py) tại 69b33dc4 | Dùng bút toán gốc làm đối chứng. Không nhập mã ngoài. | Kiểm nhiều trang, dư khác 0 và thu hồi quyền. Lùi 69b33dc4. |
 | 01/01/2027 | MS200 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại b4506cc9 | Kiểm từng dòng và từng chứng từ. Không nhập mã ngoài. | Kiểm ô, mã trùng, phí gộp và công tách dòng. Lùi b4506cc9. |
 | 01/01/2027 | MS199 · WF-06 | [Mã tạo sổ](evaluation/mi-sprint01/cost/cost.mjs) và [mẫu](evaluation/mi-sprint01/cost/06-CHI-PHI.xlsx) tại c971ca31 | Tính lại từ ô đầu vào. Không nhập mã ngoài. | Kiểm thiếu, trùng, lệch tiền và sai phiên bản. Lùi c971ca31. |
@@ -2915,3 +2917,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS200 · AD-32 · WF-06** · datnv41001/ac b4506cc97cc3c7bcca6e9b4e8ddad10451a08eea. §9, §38. RevOps cần truy vết căn cứ cột G theo chứng từ WF-06 và kiểm kê hồ sơ L4–L6. Điều phối ghi. Đầu vào mô phỏng, đầu ra JSON và HTML. Kiểm 16 căn cứ, chia công theo biên nhận và đối chiếu nhóm phí. Dừng khi lệch dù tổng đúng. Không sửa Excel, API, quyền hay giao dịch. Kiểm pytest liên quan, giao diện, ví dụ, CI. Cập nhật sổ, lưu trữ và hướng dẫn. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi b4506cc9. evidence/AD-32/MS200.
 
 **MS200** · a572682093 tích hợp. Xem A–D.
+
+## Phiếu MS201
+
+**MS201 · AD-13 · V2-M06** · datnv41001/ac 69b33dc439c19cb135f50ca5383a286cf49e3a8b. §9, §31, §38. RevOps cần đối chiếu ba đơn và số dư với bút toán hai tháng, chặn lộ số liệu sau thu hồi quyền. Điều phối ghi, nhóm đọc song song. Dữ liệu mô phỏng. Kiểm khớp từng nhóm và tổng có dấu, phân trang, hạ quyền cùng phiên, giao diện và CI PostgreSQL. Không đổi quyền, dữ liệu thật, SQL, model hay dịch vụ ngoài. Cập nhật hướng dẫn, sổ, A–D. Sai SHA, khóa, quyền thì dừng. Lùi 69b33dc4. evidence/AD-13/MS201.
+
+**MS201** · 1d92cd8f54 tích hợp. Xem A–D.

@@ -47,6 +47,7 @@ jobs:
           export JWT_SECRET="$(openssl rand -hex 48)"
           python -m pytest -q -rs \
             tests/test_company_catalog.py tests/test_server_kit.py tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_revops_math.py tests/test_target_rules.py tests/test_capacity_math.py tests/test_qualification_rules.py tests/test_payment_rules.py tests/test_alternative_rules.py tests/test_complaint_rules.py tests/test_forecast_math.py tests/test_service_cost_math.py tests/test_revops_breakdown.py \
+            tests/test_model_replay.py tests/test_strategy_stability.py tests/test_holdout_brief.py tests/test_strategy_measurement.py \
             tests/test_edge_guard.py::test_every_launcher_leaves_the_forwarding_headers_to_the_application \
             tests/test_acceptance_matrix.py tests/test_workflow_matrix.py tests/test_body_identifier_inventory.py \
             tests/test_brand_kit.py::test_open_editor_withdrawal_sqlite \

@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS201 · Đối chiếu doanh thu và chuẩn bị thử nghiệm nghiệp vụ
+## MS202 · Kiểm độ ổn định của phép đo AI
 
-**Mốc đã kiểm đến MS201.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS202.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -23,13 +23,15 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS201.** [Ba đơn và phần còn lại](V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) khớp sổ phân trang theo bốn nhóm trên SQLite và PostgreSQL trong lab. Đã kiểm lại quyền trong cùng phiên.
 
+**Kết quả MS202.** AD-51(a) đã ghi [thứ tự trường WF-03](WF03-FIELD-ORDER.md). Thử đọc qua PostgreSQL cho thấy Research và Strategy đổi thứ tự dù mã băm chuẩn giống nhau. Mô phỏng này chưa đánh giá chất lượng mô hình.
+
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
 | Nghiệp vụ · XD-03 | Chuẩn bị đối chứng WF-06 cùng nhiệm vụ, kiểm bản điền Excel và rà [hồ sơ 00–06](PILOT-WF06.md). | Có người, nguồn, phạm vi và hạn mức được duyệt trước khi bắt đầu ca thật. |
-| AI · M2 | Phân tích ảnh hưởng của thứ tự trường (AD-51). Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
-| Kỹ thuật · AD-51(a) | Ghi thứ tự trường yêu cầu và đầu ra trong phép đo WF-03 và khi phát lại. | Phân biệt trường bị đảo thứ tự dù mã băm chuẩn giống nhau. Đánh dấu rõ biên nhận cũ thiếu thông tin. |
+| AI · M2 | Dùng kết quả AD-51(a) để quyết định có cố định thứ tự trường hay không. Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
+| Kỹ thuật · AD-39 | Đối chiếu kết quả bàn giao với đúng lần chạy, phiên bản gửi và lần duyệt QA. | Dùng hồ sơ mô phỏng để phân biệt khớp, sai và thiếu bằng chứng. Lần đo thật cần quyền riêng. |
 
 **Quyền thực hiện.** Theo mục 0 và 10 của sổ, một điều phối ghi cục bộ, các nhóm khác rà soát song song. Xác minh riêng quyền ghi từ xa, bảo vệ nhánh và ngân sách CI.
 **Mở pilot.** H801 vẫn chờ lệnh công việc. Chủ dự án cần duyệt phạm vi, người tham gia, dữ liệu và chi phí. Người có thẩm quyền nghiệp vụ xác nhận phiên bản thực sự được dùng.

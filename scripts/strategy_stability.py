@@ -15,6 +15,11 @@ import sys
 from collections import Counter
 from pathlib import Path
 
+if __package__:
+    from .field_order import order_counts
+else:
+    from field_order import order_counts
+
 OPEN_OUTCOME = "unresolved"  # a statement no specialist has resolved and no editor replaced
 
 
@@ -56,11 +61,27 @@ def summarise(runs):
     for run in done:
         outputs = {}
         for attempt in run.get("attempts") or []:
-            if attempt.get("raw_output"):
+            if isinstance(attempt.get("raw_output"), dict) and attempt["raw_output"]:
                 outputs[attempt["skill"]] = attempt["raw_output"]
         last.append({(skill, field): json.dumps(value, sort_keys=True, ensure_ascii=False) for skill, raw in outputs.items() for field, value in raw.items()})
     keys = sorted({key for fields in last for key in fields})
-    distinct = {f"{skill}.{field}": len({fields.get((skill, field)) for fields in last}) for skill, field in keys}
+    # A provider may put free text in an unexpected key. Mask all labels for that skill so
+    # re-serialization of raw_output cannot misalign indexes. Compare the original keys as before.
+    masked = set()
+    orders = {skill: set() for skill in skills}
+    for attempt in attempts:
+        measured = attempt.get("field_order")
+        if not isinstance(measured, dict):
+            continue
+        request, output = measured.get("request"), measured.get("output")
+        if isinstance(request, list) and all(type(i) is int for i in request):
+            orders[attempt["skill"]].add(tuple(request))
+        if isinstance(output, list) and -1 in output:
+            masked.add(attempt["skill"])
+    distinct = {}
+    for index, (skill, field) in enumerate(keys):
+        label = f"field_{index}" if skill in masked else field
+        distinct[f"{skill}.{label}"] = len({fields.get((skill, field)) for fields in last})
 
     def versions(key):
         return {skill: len({attempt.get(key) for attempt in attempts if attempt["skill"] == skill}) for skill in skills}
@@ -72,6 +93,8 @@ def summarise(runs):
         "completed": len(done),
         "completion_rate": _rate(len(done), len(runs)),
         "attempts": len(attempts),
+        "field_order": order_counts(attempts),
+        "request_order_versions": {skill: len(values) for skill, values in orders.items()},
         "failed_attempts": sum(1 for attempt in attempts if not attempt.get("reported")),
         "tokens": {
             "in": _tokens(attempts, "input_tokens"),
@@ -129,6 +152,11 @@ def aggregate(summaries):
     agreement = [summary["agreement"] for summary in summaries]
     return {
         "briefs": len(summaries),
+        "field_order": {
+            status: sum(summary.get("field_order", {"unavailable": summary["attempts"]}).get(status, 0)
+                        for summary in summaries)
+            for status in ("match", "mismatch", "unavailable")
+        },
         "runs": sum(summary["runs"] for summary in summaries),
         "completed": sum(summary["completed"] for summary in summaries),
         "completion_rate": _rate(sum(summary["completed"] for summary in summaries), sum(summary["runs"] for summary in summaries)),

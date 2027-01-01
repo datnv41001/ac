@@ -22,7 +22,8 @@ import pytest
 from agency_fixtures import account, create
 from app import c3_assets
 from app.workforce_gateway import GatewayError, infer
-from browser_strategy_model_return import RUN, PlanLab, drive, model_facts
+from browser_strategy_model_return import RUN, PlanLab, model_facts
+from strategy_measurement import drive, output_values
 from browser_strategy_provenance import commission_path, production, save, studio
 from campaign_planner_fixtures import prepare_inputs
 from holdout_brief import brief_case
@@ -114,7 +115,7 @@ def one_return(api, url, model, source, number, folder, call=infer, cache=""):
             facts["editorial_fields"] = sorted(f"{group}.{field}" for group in GROUPS for field in view["groups"][group]
                                                if view["groups"][group][field] == view["suggestions"][group][field])
             facts["staff_fields"] = sum(len(view["groups"][group]) for group in GROUPS)
-            facts["model_values_in_preview"] = sorted({value for attempt in facts["attempts"] for value in (attempt.get("raw_output") or {}).values()
+            facts["model_values_in_preview"] = sorted({value for attempt in facts["attempts"] for value in output_values(attempt)
                                                        if isinstance(value, str) and value in body})
     except Exception as error:
         facts["error"] = f"{type(error).__name__}: {error}"

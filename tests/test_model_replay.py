@@ -74,3 +74,124 @@ def test_replay_records_every_call_and_stops_at_a_failure():
     failed = replay(BODY, 3, "cold", post=refuse, no_cache=True)
     assert len(failed) == 1 and failed[0]["error"] == "OSError: HTTP 500: refused" and "content" not in failed[0]
     assert seen == [{**BODY, "cache_prompt": False}]
+
+
+def _ordered_request(*fields):
+    schema = {"type": "object", "required": sorted(fields),
+              "properties": {key: {"type": "string", "description": "schema-value"} for key in fields}}
+    return {**BODY, "response_format": {"type": "json_schema", "json_schema": {"name": "research", "schema": schema}}}
+
+
+def _text_answer(text):
+    return {**ANSWER, "choices": [{"message": {"content": text}, "finish_reason": "stop"}]}
+
+
+def test_replay_observes_actual_schema_order_even_when_the_canonical_digest_is_identical():
+    from scripts.strategy_stability import request_digests
+
+    first = _ordered_request("z", "a")
+    second = _ordered_request("a", "z")
+    assert request_digests(first) == request_digests(second)
+    seen = []
+    content = '{"z":"sample-value","a":"other-value"}'
+
+    def post(payload):
+        seen.append(json.dumps(payload, ensure_ascii=False))
+        return _text_answer(content)
+
+    expected = [json.dumps(body, ensure_ascii=False) for body in (first, second)]
+    match, mismatch = [replay(body, 1, "verbatim", post)[0] for body in (first, second)]
+    assert seen == expected
+    _assert_order(match, [1, 0], [1, 0], "match")
+    _assert_order(mismatch, [0, 1], [1, 0], "mismatch")
+    assert match["content"] == mismatch["content"] == content
+    assert match["variant"] == mismatch["variant"] == variant(content)
+
+
+def test_replay_records_each_return_independently_and_keeps_the_request_on_failure():
+    body = _ordered_request("z", "a")
+    contents = ['{"a":{"inner":"sample-value"},"z":[]}', '{"z":', '["sample-value"]', '{"z":1,"a":2}']
+    pending = iter(contents)
+    sent = []
+
+    def post(payload):
+        sent.append(json.dumps(payload))
+        text = next(pending, None)
+        if text is None:
+            raise OSError("refused")
+        return _text_answer(text)
+
+    expected = json.dumps({**body, "cache_prompt": False})
+    calls = replay(body, 6, "cold", post, no_cache=True)
+    assert sent == [expected] * 5 and "cache_prompt" not in body
+    assert [row["content"] for row in calls[:-1]] == contents
+    assert [row["variant"] for row in calls[:-1]] == list(map(variant, contents))
+    _assert_order(calls[0], [1, 0], [0, 1], "mismatch")
+    _assert_order(calls[1], [1, 0], None, "unavailable")
+    _assert_order(calls[2], [1, 0], None, "unavailable")
+    _assert_order(calls[3], [1, 0], [1, 0], "match")
+    _assert_order(calls[4], [1, 0], None, "unavailable")
+    assert calls[-1]["error"] == "OSError: refused" and "content" not in calls[-1]
+    totals = summarise(calls)["blocks"]["cold"]
+    assert (totals["calls"], totals["returned"], totals["returns"], totals["failed"]) == (5, 4, 4, 1)
+
+
+def test_replay_without_a_schema_cannot_infer_a_match_from_the_answer():
+    row = replay(BODY, 1, "legacy", post=lambda payload: ANSWER)[0]
+    assert row["field_order"]["request"] is None
+    assert row["field_order"]["status"] == "unavailable"
+
+
+def _assert_order(row, request, output, status):
+    order = row["field_order"]
+    assert (order["request"], order["output"], order["status"]) == (request, output, status)
+    saved = json.dumps(order)
+    for marker in ('"z"', '"a"', '"m"', "schema-value", "sample-value", "other-value", "inner", "unexpected-key", "brief"):
+        assert marker not in saved
+
+
+def test_replay_never_copies_unexpected_keys_or_values_into_order_metadata():
+    body = _ordered_request("z", "a", "m")
+    content = '{"z":"sample-value","unexpected-key":"other-value","m":0}'
+    row = replay(body, 1, "verbatim", post=lambda payload: _text_answer(content))[0]
+    _assert_order(row, [2, 0, 1], [2, -1, 1], "mismatch")
+
+
+def test_replay_rejects_null_content_and_never_credits_a_cut_short_answer():
+    body = _ordered_request("a")
+    broken = replay(body, 2, "invalid", lambda _: _text_answer(None))
+    assert len(broken) == 1 and "error" in broken[0]
+    assert broken[0]["output_tokens"] == 12 and broken[0]["prompt_tokens"] == 900
+    _assert_order(broken[0], [0], None, "unavailable")
+    answer = _text_answer('{"a":"valid"}')
+    answer["choices"][0]["finish_reason"] = "length"
+    short = replay(body, 1, "short", lambda _: answer)
+    _assert_order(short[0], [0], None, "unavailable")
+    assert short[0]["output_tokens"] == 12
+    assert summarise(short)["blocks"]["short"]["field_order"]["unavailable"] == 1
+
+
+def test_replay_cli_appends_without_changing_legacy_or_contacting_a_model(tmp_path, monkeypatch, capsys):
+    from scripts import model_replay
+
+    request = _ordered_request("z", "a")
+    saved, out = tmp_path / "saved.json", tmp_path / "calls.json"
+    saved.write_text(json.dumps({"bodies": [{"key": "case", "sent": request}]}), encoding="utf8")
+    old = call("block", 1, "legacy")
+    out.write_text(json.dumps([old]), encoding="utf8")
+    sent = []
+
+    def send(url, payload):
+        sent.append(payload)
+        return _text_answer('{"z":"sample-value","a":"other-value"}')
+
+    monkeypatch.setenv("AMC_LOCAL_MODEL_URL", "http://127.0.0.1:1")
+    monkeypatch.setattr(model_replay, "send", send)
+    monkeypatch.setattr(model_replay.sys, "argv", ["model_replay.py", "--bodies", str(saved), "--body", "case",
+                                                   "--block", "block", "--repeats", "1", "--no-cache", "--out", str(out)])
+    model_replay.main()
+    rows = json.loads(out.read_text(encoding="utf8"))
+    assert rows[0] == old and len(rows) == 2 and sent == [dict(request, cache_prompt=False)]
+    _assert_order(rows[1], [1, 0], [1, 0], "match")
+    assert summarise(rows)["field_order"] == {"match": 1, "mismatch": 0, "unavailable": 1}
+    assert json.loads(capsys.readouterr().out)["field_order"] == {"match": 1, "mismatch": 0, "unavailable": 0}

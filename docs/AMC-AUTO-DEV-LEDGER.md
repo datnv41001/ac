@@ -228,11 +228,27 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 [Phiếu MS165–MS172](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms165) lưu đối soát, phân bổ, quyền, điều phối, tư vấn, sau bán, RevOps và năng lực.
 
-[Phiếu MS173–MS200](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
+[Phiếu MS173–MS201](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms173).
 
-**MS201 · AD-13 · V2-M06** · datnv41001/ac 69b33dc439c19cb135f50ca5383a286cf49e3a8b. §9, §31, §38. RevOps cần đối chiếu ba đơn và số dư với bút toán hai tháng, chặn lộ số liệu sau thu hồi quyền. Điều phối ghi, nhóm đọc song song. Dữ liệu mô phỏng. Kiểm khớp từng nhóm và tổng có dấu, phân trang, hạ quyền cùng phiên, giao diện và CI PostgreSQL. Không đổi quyền, dữ liệu thật, SQL, model hay dịch vụ ngoài. Cập nhật hướng dẫn, sổ, A–D. Sai SHA, khóa, quyền thì dừng. Lùi 69b33dc4. evidence/AD-13/MS201.
+### AD-51 · WF-03 · MS202
 
-**MS201** · 1d92cd8f54 tích hợp. Xem A–D.
+| Trường | Nội dung |
+|---|---|
+| 1. Task ID | AD-51(a), ưu tiên 5, MS202. Điều phối ghi. |
+| 2. Background | AD-35 ghi nhận thay đổi khi đảo khóa. Mã băm chuẩn bỏ qua thứ tự. |
+| 3. Business objective | Nhóm AI và QA xác định thứ tự trường thực tế trước khi so độ ổn định giữa các lần đo. |
+| 4. Canonical references | V2 §27, §38. Mục 7 AD-51, AD-46 và AD-48. |
+| 5. Current baseline commit | datnv41001/ac 10a263db297251af49cba4c1fb095d563e0199b7 · CI #503. |
+| 6. Scope | Đo, phát lại, tổng hợp WF-03, kiểm ngoại tuyến và hướng dẫn. |
+| 7. Non-scope | Không sửa gateway, tiêu chí, nội dung gửi, thứ tự thật hoặc quyền. Phần (b) chờ chủ dự án. |
+| 8. Functional requirements | Ghi từng lần, so thứ tự kể cả trường con. Tách thiếu dữ liệu khỏi sai thứ tự. |
+| 9. Technical constraints | Giữ mã băm, chi phí và biên nhận cũ. Không dùng kết quả đọc từ jsonb để suy thứ tự cũ. |
+| 10. Acceptance criteria | Phát hiện đảo khóa dù mã băm giống nhau. Không đếm lỗi thiếu kết quả là khớp. |
+| 11. Test requirements | Mô phỏng thành công, sai thứ tự, lỗi, phát lại, tổng hợp cũ và mới, CLI, Ruff và CI. |
+| 12. Security requirements | Chỉ số mới không chứa tên khóa tùy ý, giá trị, nội dung yêu cầu, bí mật hay lỗi thô. |
+| 13. Dependencies | Python đã duyệt, dữ liệu mô phỏng và phép đo hiện có. |
+| 14. Budget | Không gọi model, không chi tiền. Thời lượng theo sổ. |
+| 15. Stop, rollback, handoff | Dừng nếu sai quyền, khóa hoặc SHA. Lùi công cụ về 10a263db. Xem evidence/AD-51/MS202 và A–D. |
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 

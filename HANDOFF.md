@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS202 · Thứ tự trường WF-03 · 01/01/2027
+
+Kiểm SHA và CI theo mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). AD-51(a) đã có [phép đo](docs/WF03-FIELD-ORDER.md) và kiểm mô phỏng. Phần (b) chờ chủ dự án. Mục tiêu kế là AD-39 đối chiếu mã lần chạy, phiên bản chia sẻ và lần duyệt QA trong biên nhận bàn giao. Giữ nguyên trạng thái lưu trong hệ thống. H801 còn chờ lệnh.
+
 ## MS201 · Đối chiếu điều chỉnh doanh thu · 01/01/2027
 
 Kiểm SHA và CI theo mục 0 [sổ điều hành](docs/AMC-AUTO-DEV-LEDGER.md). [V2-M06](docs/V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) đối chiếu từng nhóm theo tháng và kiểm lại quyền. H801 chờ lệnh. Việc kế là AD-51(a) đo thứ tự trường WF-03 bằng dữ liệu mô phỏng, giữ nguyên mô hình và tiêu chí nghiệm thu.

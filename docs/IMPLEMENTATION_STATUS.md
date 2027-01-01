@@ -1,5 +1,7 @@
 # Trạng thái hiện thực và nghiệm thu V1
 
+**MS202 · 01/01/2027.** [Đo thứ tự trường WF-03](WF03-FIELD-ORDER.md) trong hành trình và khi phát lại. Đã kiểm trên dữ liệu mô phỏng với PostgreSQL 16. AD-51(b) chờ quyết định. Giữ nguyên tiêu chí AD-46 và kết quả lịch sử.
+
 **MS201 · 01/01/2027.** [V2-M06](V2-M06-FORECAST.md#đối-chiếu-phần-còn-lại) kiểm từng nhóm của hai tháng, phần ngoài ba đơn và thu hồi quyền giữa hai lần đọc. Dữ liệu mô phỏng trong lab. Còn R71-01 và nghiệm thu nghiệp vụ.
 
 **MS200 · 01/01/2027.** [WF-06](PILOT-WF06.md) kiểm căn cứ 16 dòng theo từng chứng từ. Đã đối chiếu hồ sơ L4–L6. AD-32 hoàn thành phần kiểm kê. Còn xác minh bằng Excel desktop và người dùng thật. [XD-03](AMC-DECISION-PACKAGES.md) chờ quyết định.

@@ -19,7 +19,8 @@ from playwright.sync_api import expect, sync_playwright
 
 from agency_fixtures import account
 from app import c3_assets, c3_customer_assets
-from browser_strategy_model_return import ROOT, PlanLab, drive, model_facts
+from browser_strategy_model_return import ROOT, PlanLab, model_facts
+from strategy_measurement import drive, output_values
 from browser_strategy_provenance import campaign_with_waiting_document, commission_path, production, save, studio
 from browser_workspace_journey import setup_approved_plan
 from knowledge_fixtures import accepted
@@ -52,6 +53,7 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
         drive(lab, queued["id"], attempts)
     finally:
         lab.close()
+        save(folder, "qa-field-order.json", [attempt["field_order"] for attempt in attempts])
     run = next(item for item in production(api, owner, base, hanoi, active)["runs"] if item["id"] == queued["id"])
     assert run["state"] == "awaiting_qa" and run["deliverable_id"], (run["state"], run["last_error"])
     path = base + "/deliverables/" + run["deliverable_id"]
@@ -59,7 +61,7 @@ def test_unreviewed_strategy_document_stays_with_staff(api):
     view = accepted(api.get(path + "/studio", headers=author["headers"]))
     digest = document["qa_evidence"]["content_digest"]
     body = document["content"]["client_preview"]
-    model_values = sorted({value for attempt in attempts for value in (attempt.get("raw_output") or {}).values() if isinstance(value, str) and value})
+    model_values = sorted({value for attempt in attempts for value in output_values(attempt) if isinstance(value, str) and value})
 
     def customer_sees():
         return accepted(api.get(base + "/reviews", headers=recipient["headers"]))

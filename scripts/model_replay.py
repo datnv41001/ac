@@ -18,6 +18,11 @@ from time import monotonic
 from urllib.error import HTTPError, URLError
 from urllib.request import ProxyHandler, Request, build_opener
 
+if __package__:
+    from .field_order import field_order, order_counts
+else:
+    from field_order import field_order, order_counts
+
 
 def variant(content):
     """A short digest of one return, so returns are compared by their text."""
@@ -25,7 +30,7 @@ def variant(content):
 
 
 def request_payload(body, no_cache):
-    """The request as the application sent it, or the same request asking the server not to reuse its prompt cache."""
+    """Preserve the saved property order, optionally disabling prompt cache reuse."""
     return {**body, "cache_prompt": False} if no_cache else body
 
 
@@ -36,8 +41,10 @@ def gateway_payload(body, no_cache=False):
 
 def server_state(answer):
     """The server's own account of one call: how many prompt tokens it had to evaluate, how many it reused, how long each part took."""
-    usage, timings = answer.get("usage") or {}, answer.get("timings") or {}
-    return {"prompt_n": timings.get("prompt_n"), "cached_tokens": (usage.get("prompt_tokens_details") or {}).get("cached_tokens"),
+    usage = answer["usage"] if isinstance(answer.get("usage"), dict) else {}
+    timings = answer["timings"] if isinstance(answer.get("timings"), dict) else {}
+    details = usage.get("prompt_tokens_details")
+    return {"prompt_n": timings.get("prompt_n"), "cached_tokens": details.get("cached_tokens") if isinstance(details, dict) else None,
             "prompt_ms": timings.get("prompt_ms"), "predicted_ms": timings.get("predicted_ms"),
             "prompt_tokens": usage.get("prompt_tokens"), "output_tokens": usage.get("completion_tokens")}
 
@@ -48,18 +55,32 @@ def replay(body, repeats, block, post, no_cache=False):
     calls = []
     for index in range(1, repeats + 1):
         call = {"block": block, "index": index, "no_cache": no_cache}
+        answer = None
         started = monotonic()
         try:
             answer = post(payload)
             content = answer["choices"][0]["message"]["content"]
+            if not isinstance(content, str):
+                raise TypeError("expected model text")
         except (OSError, ValueError, KeyError, IndexError, TypeError) as error:
             call["error"] = f"{type(error).__name__}: {error}"[:300]
+            if isinstance(answer, dict):
+                call.update(usage=answer.get("usage") or {}, timings=answer.get("timings") or {}, **server_state(answer))
+            call["field_order"] = field_order(payload)
             calls.append(call)
             break
         call["seconds"] = round(monotonic() - started, 3)
         timings = answer.get("timings") or {}
         call.update(content=content, variant=variant(content), finish_reason=answer["choices"][0].get("finish_reason"), usage=answer.get("usage") or {}, timings=timings,
                     **server_state(answer))
+        # Preserve malformed and truncated text in the original return count, without crediting order.
+        output = None
+        if call["finish_reason"] == "stop":
+            try:
+                output = json.loads(content)
+            except (ValueError, RecursionError):
+                pass
+        call["field_order"] = field_order(payload, output)
         calls.append(call)
     return calls
 
@@ -80,8 +101,11 @@ def summarise(calls):
             "prompt_n": [call.get("prompt_n") for call in rows], "cached_tokens": [call.get("cached_tokens") for call in rows],
             "output_tokens": [call.get("output_tokens") for call in rows],
         }
-    return {"calls": len(calls), "returned": sum(block["returned"] for block in blocks.values()), "failed": sum(block["failed"] for block in blocks.values()),
-            "blocks": blocks}
+        if any("field_order" in row for row in rows):
+            blocks[name]["field_order"] = order_counts(rows)
+    return {"field_order": order_counts(calls), "calls": len(calls),
+            "returned": sum(block["returned"] for block in blocks.values()),
+            "failed": sum(block["failed"] for block in blocks.values()), "blocks": blocks}
 
 
 def send(url, payload, timeout=300):
