@@ -1,6 +1,22 @@
 # WF-06 · Chuẩn bị một lần đánh giá nghiệp vụ
 
-**MS197 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+**MS198 · AD-32 · Trong lab.** Chưa có lệnh công việc cho H801. Mẫu này dùng để chuẩn bị và diễn tập với dữ liệu giả. Không nhập hồ sơ khách hàng, danh tính, đơn giá nội bộ hoặc khóa vào Git. Xem [lộ trình](AMC-ROADMAP.md) và [phần K](AMC-MASTER-INSTRUCTIONS.md#k-kiểm-thử-đánh-giá-ai-và-nghiệm-thu).
+
+## MS198 · Khi QA giữ bản sửa lần nữa
+
+Bản 1 thiếu điều kiện ở tiêu đề. Bản 2 sửa tiêu đề nhưng QA giữ vì lời kêu gọi hành động chưa đúng. Bản 3 sửa nốt lỗi đó. Hai lần giữ đã tốn 14 phút và 14.500 đ. Bản 3 dự toán 12 phút và 12.000 đ. Chỉ sau khi xác nhận dùng và ghi phí, tổng thực tế mô phỏng mới là 26 phút và 26.500 đ.
+
+Trong Bash, tạo rồi kiểm từng thời điểm độc lập. Thêm `--html` vào lệnh bên phải để đọc báo cáo thay cho JSON.
+
+```bash
+python -X utf8 -m scripts.pilot_chain --example-multi --check-plan | python -X utf8 -m scripts.pilot_chain --check-plan
+python -X utf8 -m scripts.pilot_chain --example-multi --check-handoff | python -X utf8 -m scripts.pilot_chain --check-handoff
+python -X utf8 -m scripts.pilot_chain --example-multi --require-qa | python -X utf8 -m scripts.pilot_chain --require-qa
+```
+
+- Nếu tiếp tục giữ, `recheck.decision` là `hold`. Mỗi lỗi cũ cần bằng chứng mới, với `verified` nếu đã sửa hoặc `pending` kèm `carry_to` trỏ tới số lỗi trên phiếu kế (từ 1). Hai lỗi không được dùng chung một đích. Giữ nguyên mã lỗi, trường, nguồn, trích đoạn, nội dung quan sát và yêu cầu. Đoạn sai phải còn ở cả hai bản, đoạn yêu cầu chưa có.
+- Khi đó cả dòng phí và lệnh sửa mới trỏ tới `recheck.id`. Lệnh thêm `recheck_digest` tính trên toàn biên nhận. Chỉ lập dự toán nếu chuỗi đầy đủ và đủ hạn mức. Không cộng dự toán vào phí đã ghi.
+- Khi QA duyệt, các phiếu bị giữ cùng ghi nhận số bản giải quyết trong báo cáo. Các bản tiếp theo trong cùng lệnh phải giữ đoạn đã xác minh, kể cả sau khi Sales trả. Nếu lỗi quay lại, dừng đối chiếu với mã `regression`. Đây là so khớp văn bản, việc đổi cách diễn đạt cần QA đánh giá lại.
 
 ## MS197 · Từ lỗi QA đến bản sửa trước Sales
 

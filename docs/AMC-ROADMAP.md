@@ -1,8 +1,8 @@
 # AMC · Lộ trình phát triển và điểm tiếp quản
 
-## MS197 · Chuẩn bị thử nghiệm nghiệp vụ
+## MS198 · Chuẩn bị thử nghiệm nghiệp vụ
 
-**Mốc đã kiểm đến MS196.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
+**Mốc đã kiểm đến MS198.** M1 (truy nguồn và bàn giao) và M3 (kiểm an toàn) đạt L3 trong lab. M2 (năng lực AI) và nghiệm thu V2 còn mở.
 AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ điều hành](AMC-AUTO-DEV-LEDGER.md) ghi 4 đầu ra biên tập tĩnh đạt chuẩn AI, 0 đầu ra AI đạt chuẩn khi chạy và 0 đầu ra được doanh nghiệp tiếp nhận.
 
 **Vai trò của MS193.** MS192 xác định cặp tháng có chênh lệch điều chỉnh lớn nhất trong [báo cáo V2-M06](V2-M06-FORECAST.md). MS193 xếp hạng đơn đóng góp vào chênh lệch đó để người có quyền tài chính biết nên kiểm đơn nào trước. Việc đối soát với giao dịch thật vẫn cần nguồn được phép.
@@ -13,13 +13,15 @@ AD-13 đã liên kết đủ 24 quy trình V1 với bằng chứng lab. [Sổ đ
 
 **Kết quả MS196.** Kiểm phiếu QA từng bản, dừng trước Sales khi thiếu căn cứ hoặc còn lỗi nghiêm trọng. Lần dùng và tiếp nhận thực tế vẫn cần người có thẩm quyền.
 
-**Kết quả MS197.** Liên kết lỗi bản giữ, lệnh sửa, bản duyệt lại và chứng từ từng lỗi trong lab. Giữ riêng chi phí trước Sales. Cần nối các lần QA giữ liên tiếp khi sửa chưa đạt.
+**Kết quả MS197.** Liên kết lỗi bản giữ, lệnh sửa, bản duyệt lại và chứng từ từng lỗi trong lab. Giữ riêng chi phí trước Sales.
+
+**Kết quả MS198.** Theo dõi nhiều lần giữ, kiểm lỗi tái phát kể cả sau khi Sales trả bản và tách chi phí mỗi lần sửa. Xác minh 23 liên kết nghiên cứu và [kiểm kê phép thử ngoài mẫu](AMC-TEST-DISCOVERY.md). 50 tệp có hàm kiểm thử chưa thấy cổng CI.
 
 ### Ba việc đề xuất làm song song để chuẩn bị pilot
 
 | Nhóm | Việc có thể bắt đầu | Điều kiện hoàn tất |
 |---|---|---|
-| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau diễn tập MS197. Theo dõi nhiều lần QA giữ trước Sales. | Không làm mất lỗi cũ hoặc tính trùng phí khi bản sửa bị giữ lần nữa. |
+| Nghiệp vụ · AD-32 | Hoàn thiện [hồ sơ 00–06](PILOT-WF06.md) sau diễn tập MS198. Đối chiếu với sổ chi phí 06. | Khớp từng bản, phát hiện dòng thiếu, trùng hoặc sai số ngay cả khi tổng tiền khớp. |
 | AI · M2 | Phân tích ảnh hưởng của thứ tự trường (AD-51). Trình chủ dự án quyết định về đơn vị bán (AD-49), bộ nhớ đệm (AD-50) và ngân sách đo. | Sau phê duyệt, đo bộ đề đã chốt, lưu cả lỗi và chi phí, có kết luận độc lập theo tiêu chí đã chọn. |
 | Kỹ thuật · AD-13 | Đối chiếu xếp hạng với bút toán, thử mất quyền tài chính và kiểm hồi quy trên PostgreSQL. | Tổng đóng góp khớp chênh lệch của cặp tháng, người mất quyền không xem được dữ liệu, có biên nhận kiểm thử và CI trên đúng SHA. |
 

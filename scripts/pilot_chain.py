@@ -228,7 +228,7 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
             continue
         held = "repair_order" in edition
         if held:
-            if (set(edition) != {"guide", "estimate", "qa", "qa_form", "costs", "repair_order"}
+            if (set(edition) - {"recheck"} != {"guide", "estimate", "qa", "qa_form", "costs", "repair_order"}
                     or (index == len(editions) and not check_plan)):
                 errors.add(prefix + "hold")
             parent = handoff_parent
@@ -315,7 +315,10 @@ def _assess_chain(record, require_sources, require_order, check_plan, require_qa
         passed = not pending
         if check_plan and traces and traces[-1]["status"] == "planned":
             # Permission to estimate rework is separate from permission to hand off.
-            result["repair_plan_ready"] = pending == [reviews[-1]] and not budget["issues"]
+            start = len(editions) - 1
+            while start > 0 and "repair_order" in editions[start - 1]:
+                start -= 1
+            result["repair_plan_ready"] = pending == reviews[start:] and not budget["issues"]
         if not passed:
             result["saved_minutes"] = None
         result.update(qa_reviews=reviews, qa_passed=passed,
@@ -362,6 +365,7 @@ def demo_record(reference=None, *, rework=False, sales=None):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--example-multi", action="store_true", help="Simulate two successive holds and a third revision.")
     parser.add_argument("--example", action="store_true", help="Print a synthetic return and resubmission case.")
     parser.add_argument("--example-repair", action="store_true", help="Print a simulated QA hold and its approved repair.")
     parser.add_argument("--require-sources", action="store_true", help="Require independent Studio and RFQ snapshots.")
@@ -372,9 +376,22 @@ def main():
     mode.add_argument("--check-plan", action="store_true", help="Check the next estimate before starting a version.")
     parser.add_argument("--html", action="store_true", help="Print an offline report without source identifiers.")
     args = parser.parse_args()
-    if args.example or args.example_repair:
+    if args.example or args.example_repair or args.example_multi:
         example = demo_record(rework=True)
-        if args.example_repair or args.require_qa or args.check_handoff:
+        if args.example_multi:
+            from .pilot_multi import multi_demo
+
+            demo_sources(example, guide_reference)
+            attach_demo_order(example)
+            attach_demo_forms(example, before_sales=False)
+            multi_demo(attach_demo_repair(example))
+            if args.check_plan:
+                example["plan"] = example["editions"].pop()["estimate"]
+                example["sources"]["guides"].pop()
+            elif args.check_handoff:
+                for key in ("handoff", "sales", "use", "costs"):
+                    del example["editions"][-1][key]
+        elif args.example_repair or args.require_qa or args.check_handoff:
             demo_sources(example, guide_reference)
             attach_demo_order(example, pending=args.check_plan)
             attach_demo_forms(example, before_sales=args.check_handoff)

@@ -682,6 +682,7 @@ Quyết định quan trọng: việc quyết, lý do, phương án đã loại, 
 
 | Ngày | Việc quyết | Lý do | Phương án đã loại | Rủi ro còn lại | Người quyết |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS198 · WF-06 | Nối nhiều lần giữ liên tiếp. | Giữ bằng chứng, chống lặp lỗi và tính trùng phí. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS197 · WF-06 | Truy lỗi bản bị giữ tới quyết định duyệt lại. | Tách phí trước Sales, không xóa lỗi cũ. Chỉ đóng khi trường lỗi đổi và từng lỗi có bằng chứng mới. | Chờ pilot có quyền. | Điều phối |
 | 01/01/2027 | MS196 · WF-06 | Tách kiểm QA trước bàn giao khỏi xác nhận dùng. | Kiểm mọi bản kể cả bản trả sửa. Tách điểm QA và người đọc. Lỗi chặn giữ bản dù điểm cao. | Chờ pilot có quyền. | Điều phối |
 | 31/12/2026 | MS195 · WF-06 | Kiểm dự toán trước khi làm và thực ghi sau mỗi bản. | Giữ số dư âm khi vượt, dừng khi hết. Thiếu lệnh thì không đánh giá trần. | Chờ pilot có quyền. | Điều phối |
@@ -960,6 +961,7 @@ Mỗi nghiên cứu ghi: ngày, chủ đề, nguồn, ngày truy cập hay phiê
 
 | Ngày | Chủ đề | Nguồn | Độ tin cậy | Điều rút ra | Áp dụng |
 |---|---|---|---|---|---|
+| 01/01/2027 | MS198 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại 6cb1f955 | Giữ lịch sử và kiểm lại lỗi qua nhiều lần QA. Không nhập mã ngoài. | Kiểm lỗi mở, tái xuất và phí qua từng bản. Lùi 6cb1f955. |
 | 01/01/2027 | MS197 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại c1491d86 | Bảo toàn phiếu gốc, quyết định cấp lại và kiểm độc lập theo từng lỗi. Không nhập mã ngoài. | Kiểm lỗi trùng loại, phiếu cũ, lệch nguồn, chi phí. Lùi c1491d86. |
 | 01/01/2027 | MS196 · WF-06 | [Rubric](evaluation/guide-qualification/quality/RUBRIC.md) và [protocol](evaluation/guide-qualification/quality/PRACTITIONER.md) tại e3e46a2c | Giữ 8 quan sát, lịch sử sửa và thời gian, đối chiếu nguồn. Không nhập mã ngoài. | Kiểm trước bàn giao và đối soát lại. Lùi e3e46a2c. |
 | 31/12/2026 | MS195 · WF-06 | [Mẫu 06](evaluation/mi-sprint01/cost/cost.mjs) tại 2ee0f97c và PILOT-WF06 mục 00, 01, 06 | Áp dụng trần công 90 phút trong mẫu lab. Tách hết dư và vượt trần, cần căn cứ cho cả dòng 0 đ. Không nhập mã ngoài. | Kiểm lệnh, dự toán, tiền và công cộng dồn. Lùi 2ee0f97c. |
@@ -2786,3 +2788,9 @@ Bảng và nội dung G-18 ghi nhận đề xuất tại MS146. Chủ dự án �
 **MS196 · AD-32 · WF-06** · datnv41001/ac e3e46a2cf55df854fdd7cbc16c72352dac8ecc97. §9, §38. Phiếu QA 10 mục trước Sales. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm đúng bản, HOLD, UI, CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi e3e46a2c. evidence/AD-32/MS196.
 
 **MS196** · 1ad2b0be10 tích hợp. Xem A–D.
+
+## Phiếu MS197
+
+**MS197 · AD-32 · WF-06** · datnv41001/ac c1491d86573b9d4f5d2258acdd96322b35ba81ab. §9, §38. Truy lỗi QA và duyệt lại trước Sales. Điều phối ghi. Chủ dự án chọn kiểm liên quan. Kiểm sửa, phí, UI và CI. Lab, không model. Sai SHA, khóa, quyền thì dừng. Lùi c1491d86. evidence/AD-32/MS197.
+
+**MS197** · d7a715c199 tích hợp. Xem A–D.

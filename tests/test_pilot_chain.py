@@ -817,3 +817,277 @@ def test_repair_verified_findings_do_not_override_a_reviewer_hold():
     result = assess_chain(record, check_handoff=True)
     assert not result["handoff_ready"] and result["repairs"][0]["status"] == "waiting"
     assert "Chờ duyệt lại" in render_report(result)
+
+
+def _multi_record():
+    from scripts.pilot_multi import multi_demo
+
+    record = multi_demo(_repair_record(False))
+    for key in ("handoff", "sales", "use", "costs"):
+        del record["editions"][-1][key]
+    return record
+
+
+def _bind_multi(record):
+    from scripts.pilot_repair import form_digest
+
+    for held, revised in zip(record["editions"], record["editions"][1:]):
+        order, check = held["repair_order"], revised["recheck"]
+        order["form_digest"] = form_digest(held["qa_form"])
+        if "recheck" in held:
+            order["recheck_digest"] = form_digest(held["recheck"])
+        check.update(order_digest=form_digest(order), form_digest=form_digest(revised["qa_form"]))
+
+
+def test_successive_holds_only_close_as_a_block_after_final_approval():
+    from scripts.pilot_multi import multi_demo
+
+    record = _multi_record()
+    result = assess_chain(record, check_handoff=True)
+    assert result["handoff_ready"] and result["total_cost_vnd"] == 14500
+    assert [r["status"] for r in result["repairs"]] == ["continued", "verified"]
+    assert [r.get("resolved_by") for r in result["qa_reviews"]] == [3, 3, None]
+    record["editions"][-1]["recheck"]["decision"] = "hold"
+    blocked = assess_chain(record, check_handoff=True)
+    assert blocked["handoff_ready"] is False and not any("resolved_by" in r for r in blocked["qa_reviews"])
+    paid = assess_chain(multi_demo(_repair_record(False)), require_qa=True)
+    assert paid["qa_passed"] and paid["total_cost_vnd"] == 26500 and paid["work_minutes"] == 26
+    assert paid["budget"]["remaining_vnd"] == 3500
+    record["plan"] = record["editions"].pop()["estimate"]
+    record["sources"]["guides"].pop()
+    plan = assess_chain(record, check_plan=True)
+    assert plan["repair_plan_ready"] and not plan["qa_passed"] and plan["total_cost_vnd"] == 14500
+    record["plan"]["total_cost_vnd"] = 15501
+    assert not assess_chain(record, check_plan=True)["repair_plan_ready"]
+
+
+@pytest.mark.parametrize("fault", ["none", "lost", "redirect", "bool", "waived", "duplicate", "changed", "new_source", "excerpt", "already_fixed", "wrong_field", "false_fix"])
+def test_pending_finding_must_follow_the_same_failure_one_to_one(fault):
+    record = _multi_record()
+    first, middle, last = record["editions"]
+    issues = first["qa_form"]["findings"]
+    issues.append(deepcopy(middle["qa_form"]["findings"][0]))
+    answers = middle["recheck"]["resolutions"]
+    answers.append(dict(finding=2, decision="pending", carry_to=1, field="cta", evidence_id="carry-2"))
+    if fault == "lost":
+        answers.pop()
+    elif fault == "redirect":
+        answers[-1]["carry_to"] = 2
+    elif fault == "bool":
+        answers[-1]["carry_to"] = True
+    elif fault == "waived":
+        middle["recheck"]["decision"] = "approved"
+    elif fault == "duplicate":
+        issues.append(deepcopy(issues[-1]))
+        answers.append(dict(answers[-1], finding=3, evidence_id="carry-3"))
+    elif fault == "changed":
+        issues[-1]["expected"] = "Khác"
+    elif fault == "new_source":
+        issues[-1]["source"] = "P2"
+    elif fault == "excerpt":
+        issues[-1]["excerpt"] = "Khác"
+    elif fault == "already_fixed":
+        issues[-1]["expected"] = middle["qa_form"]["findings"][0]["expected"] = "Bàn giao túi"
+    elif fault == "wrong_field":
+        answers[-1]["field"] = "title"
+    elif fault == "false_fix":
+        answers[-1]["decision"] = "verified"
+        del answers[-1]["carry_to"]
+    _bind_multi(record)
+    result = assess_chain(record, check_handoff=True)
+    if fault == "none":
+        assert result["handoff_ready"] and result["repairs"][0]["findings"][1]["carry_to"] == 1
+    else:
+        assert result["errors"] and not result.get("handoff_ready")
+
+
+def test_later_approval_cannot_erase_a_regression_on_an_earlier_field():
+    from app.product_guide_runtime import preview
+    from app.revision_qa import content_digest
+
+    record = _multi_record()
+    last = record["editions"][-1]
+    view = record["sources"]["guides"][-1]
+    last["qa_form"]["edits"]["changes"].append(dict(field="title", kind="clarify", reason="Đổi tiêu đề", revision=3))
+    view["guide"]["title"] = "Túi thẻ mục lục"
+    rendered = preview(view["guide"])
+    digest = content_digest(rendered["title"], rendered["body"])
+    view["content_digest"] = last["guide"]["content_digest"] = digest
+    for key in ("qa", "qa_form", "recheck"):
+        last[key]["version"]["content_digest"] = digest
+    _bind_multi(record)
+    assert assess_chain(record, check_handoff=True)["errors"] == ["regression"]
+
+
+@pytest.mark.parametrize("fault", [
+    "missing_check", "missing_digest", "wrong_digest", "stale_check", "check_actor",
+    "check_before_qa", "check_after_costs", "order_actor", "order_before_costs", "order_after_estimate",
+    "wrong_order", "final_replay", "final_actor", "final_before_qa", "final_expired",
+])
+def test_second_hold_requires_fresh_recheck_and_authorized_next_order(fault):
+    from scripts.pilot_repair import form_digest
+
+    record = _multi_record()
+    first, middle, last = record["editions"]
+    check, order, final = middle["recheck"], middle["repair_order"], last["recheck"]
+
+    def offset(receipt, seconds):
+        return (datetime.fromisoformat(receipt["at"]) + timedelta(seconds=seconds)).isoformat()
+
+    if fault == "missing_check":
+        del middle["recheck"]
+    elif fault == "missing_digest":
+        del order["recheck_digest"]
+    elif fault == "wrong_digest":
+        order["recheck_digest"] = form_digest(middle["qa_form"])
+    elif fault == "stale_check":
+        check["id"] = "private-replaced"
+        for line in middle["costs"]:
+            line["parent"] = check["id"]
+        order["parent"] = check["id"]
+    elif fault == "check_actor":
+        check["actor"] = middle["qa"]["creator"]
+    elif fault == "check_before_qa":
+        check["at"] = offset(middle["qa_form"], -1)
+    elif fault == "check_after_costs":
+        check["at"] = offset(middle["costs"][0], 1)
+    elif fault == "order_actor":
+        order["actor"] = middle["qa"]["reviewer"]
+    elif fault == "order_before_costs":
+        order["at"] = offset(middle["costs"][-1], -1)
+    elif fault == "order_after_estimate":
+        order["at"] = offset(last["estimate"], 1)
+    elif fault == "wrong_order":
+        final["order_id"] = first["repair_order"]["id"]
+    elif fault == "final_replay":
+        final["id"] = check["id"]
+    elif fault == "final_actor":
+        final["actor"] = last["qa"]["creator"]
+    elif fault == "final_before_qa":
+        final["at"] = offset(last["qa_form"], -1)
+    else:
+        final["at"] = record["order"]["terms"]["expires_at"]
+    # Keep downstream digests consistent so the actor and clock cases test those rules.
+    if fault in ("check_actor", "check_before_qa", "check_after_costs"):
+        order["recheck_digest"] = form_digest(check)
+    final["order_digest"] = form_digest(order)
+    result = assess_chain(record, check_handoff=True)
+    assert not result.get("handoff_ready") and "private-" not in json.dumps(result)
+
+
+@pytest.mark.parametrize("fault", [
+    "absent", "empty", "duplicate", "receipt_replay", "basis_replay", "missing_basis",
+    "wrong_parent", "wrong_version", "missing_amount", "over_minutes", "over_vnd",
+])
+def test_second_hold_never_drops_replays_or_waives_costs(fault):
+    record = _multi_record()
+    first, middle, last = record["editions"]
+    line = middle["costs"][0]
+    if fault == "absent":
+        del middle["costs"]
+    elif fault == "empty":
+        middle["costs"].clear()
+    elif fault == "duplicate":
+        middle["costs"].insert(0, deepcopy(line))
+    elif fault == "receipt_replay":
+        line["id"] = first["costs"][0]["id"]
+    elif fault == "basis_replay":
+        line["evidence_id"] = first["costs"][0]["evidence_id"]
+    elif fault == "missing_basis":
+        del line["evidence_id"]
+    elif fault == "wrong_parent":
+        line["parent"] = first["qa_form"]["id"]
+    elif fault == "wrong_version":
+        line["version"] = deepcopy(first["costs"][0]["version"])
+    elif fault == "missing_amount":
+        del line["provider_cost_vnd"]
+    elif fault == "over_minutes":
+        last["estimate"]["work_minutes"] = record["order"]["terms"]["limit_minutes"] - sum(
+            c["work_minutes"] for item in (first, middle) for c in item["costs"]
+        ) + 1
+    else:
+        last["estimate"]["total_cost_vnd"] = record["order"]["terms"]["limit_vnd"] - sum(
+            c[k] for item in (first, middle) for c in item["costs"]
+            for k in ("human_cost_vnd", "compute_cost_vnd", "provider_cost_vnd")
+        ) + 1
+    result = assess_chain(record, check_handoff=True)
+    assert not result.get("handoff_ready")
+    if fault in ("over_minutes", "over_vnd"):
+        assert not result["errors"] and result["budget"]["issues"]
+    else:
+        assert result["errors"] and result["total_cost_vnd"] is None
+
+
+def _returned_after_multi_hold(regression):
+    from app.product_guide_runtime import preview
+    from app.revision_qa import content_digest
+    from scripts.pilot_chain import guide_reference
+    from scripts.pilot_multi import multi_demo
+
+    record = multi_demo(_repair_record(False))
+    third = record["editions"][-1]
+    fourth = deepcopy(third)
+    del fourth["recheck"], third["use"]
+    third["sales"].update(decision="returned", reason="Nêu rõ người nhận ca")
+    third["estimate"].update(work_minutes=5, total_cost_vnd=5000)
+    third["costs"][0].update(parent=third["sales"]["id"], work_minutes=5, human_cost_vnd=4000)
+
+    views = record["sources"]["guides"]
+    view = deepcopy(views[-1])
+    view["guide"]["audience"] = "Nhân viên quầy mẫu nhận ca"
+    fields = ["audience"]
+    if regression:
+        view["guide"][regression] = views[0]["guide"][regression]
+        fields.append(regression)
+    rendered = preview(view["guide"])
+    view.update(revision=4, qa_receipt="qa-4", order_review_receipt="qa-4",
+                content_digest=content_digest(rendered["title"], rendered["body"]))
+    fourth["guide"] = guide_reference(view)
+    version = record["scope"] | fourth["guide"]
+
+    def later(event):
+        return (datetime.fromisoformat(event["at"]) + timedelta(minutes=30)).isoformat()
+
+    parent = third["sales"]["id"]
+    estimate = fourth["estimate"]
+    estimate.update(id="estimate-4", revision=4, parent=parent, at=later(estimate),
+                    work_minutes=6, total_cost_vnd=6000)
+    for stage in ("qa", "qa_form", "handoff", "sales", "use", "cost"):
+        event = _receipt(fourth, stage)
+        event.update(id=f"{stage}-4", parent=parent, at=later(event), version=version.copy())
+        parent = event["id"]
+    form = fourth["qa_form"]
+    form["started_at"] = estimate["at"]
+    form["checks"]["obligations"]["purpose.1"] = "brief-4"
+    for key, item in form["criteria"].items():
+        item["evidence_id"] = f"item-4-{key}"
+    changes = [dict(field=field, kind="clarify", reason="Sửa theo phản hồi", revision=4) for field in fields]
+    form["edits"].update(from_revision=3, from_digest=third["guide"]["content_digest"], changes=changes)
+    fourth["sales"]["reason"] = "Đã nêu rõ người nhận ca"
+    fourth["use"]["evidence_id"] = "observed-4"
+    fourth["costs"][0].update(evidence_id="basis-4", work_minutes=6, human_cost_vnd=5000)
+    views.append(view)
+    record["editions"].append(fourth)
+    return record
+
+
+@pytest.mark.parametrize("regression", [None, "title", "cta"])
+def test_sales_return_preserves_all_verified_repairs_through_use(regression):
+    record = _returned_after_multi_hold(regression)
+    paid = assess_chain(record, require_qa=True)
+    for key in ("handoff", "sales", "use", "costs"):
+        del record["editions"][-1][key]
+    candidate = assess_chain(record, check_handoff=True)
+    if regression:
+        for result in (candidate, paid):
+            assert result["errors"] == ["regression"]
+            assert result["qa_passed"] is False and result["saved_minutes"] is None
+        assert candidate["handoff_ready"] is False
+        return
+    assert candidate["handoff_ready"] and candidate["total_cost_vnd"] == 19500
+    assert candidate["saved_minutes"] is None
+    assert paid["complete"] and paid["qa_passed"] and not paid["budget"]["issues"]
+    assert [r["state"] for r in paid["editions"]] == ["held", "held", "returned", "used"]
+    assert [r.get("resolved_by") for r in paid["qa_reviews"]] == [3, 3, None, None]
+    assert paid["total_cost_vnd"] == 25500 and paid["budget"]["remaining_vnd"] == 4500
+    assert paid["work_minutes"] == 25 and paid["saved_minutes"] == 10

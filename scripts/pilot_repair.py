@@ -54,7 +54,12 @@ def _resolutions(check, order, revised, deadline, seen, count):
         raise ValueError("recheck")
     answers = {}
     for row in check["resolutions"]:
-        if (not _exact(row, ("finding", "field", "evidence_id", "decision"))
+        keys = ("finding", "field", "evidence_id", "decision")
+        if isinstance(row, dict) and "carry_to" in row:
+            if "repair_order" not in revised or row.get("decision") != "pending" or not _positive(row["carry_to"]):
+                raise ValueError("carry_to")
+            keys += ("carry_to",)
+        if (not _exact(row, keys)
                 or not _positive(row["finding"]) or row["finding"] > count or row["finding"] in answers
                 or row["decision"] not in ("verified", "pending")
                 or not _identifier(row["evidence_id"]) or row["evidence_id"] in seen):
@@ -64,19 +69,52 @@ def _resolutions(check, order, revised, deadline, seen, count):
     return answers
 
 
+def _carry(finding, answer, revised, before, after, claimed):
+    """Require an explicit, unambiguous link to the same still-visible defect."""
+    target = answer.get("carry_to") if answer else None
+    rows = revised["qa_form"]["findings"]
+    if not target or target > len(rows) or target in claimed or answer["field"] != finding["field"]:
+        raise ValueError("carry_to")
+    successor = rows[target - 1]
+    observed = " ".join(_identity(finding["observed"]).split())
+    expected = " ".join(_identity(finding["expected"]).split())
+    texts = [_field_text(view["guide"], finding["field"]) for view in (before, after)]
+    if (any(finding[k] != successor[k] for k in ("code", "field", "source", "excerpt", "expected", "observed"))
+            or any(observed not in text or expected in text for text in texts)):
+        raise ValueError("carry_to")
+    claimed.add(target)
+    return target
+
+
+def _still_fixed(view, finding):
+    text = _field_text(view["guide"], finding["field"])
+    observed = " ".join(_identity(finding["observed"]).split())
+    expected = " ".join(_identity(finding["expected"]).split())
+    return expected in text and observed not in text.replace(expected, "")
+
+
 def assess_repairs(record, reviews, seen, deadline):
     """Only a held, unsent revision can be superseded. Preserve its issues and its costs."""
     traces = []
     editions = record["editions"]
     views = record["sources"]["guides"]
     owner = record["order"]["approvals"]["business"]["actor"]
+    # Close the whole unsent block together. A later passing form cannot waive earlier holds.
+    block, protected = [], []
     for i, held in enumerate(editions):
+        # Keep fixes under the same work order even after Sales returns a reviewed edition.
+        if any(not _still_fixed(views[i], f) for f in protected):
+            raise ValueError("regression")
         if "repair_order" not in held:
             continue
         form, order = held["qa_form"], held["repair_order"]
         revised = editions[i + 1] if i + 1 < len(editions) else None
         target = revised["estimate"] if revised else record["plan"]
         keys = ("id", "parent", "version", "at", "actor", "decision", "next_revision", "form_digest")
+        if block:
+            keys += ("recheck_digest",)
+            if order.get("recheck_digest") != form_digest(held["recheck"]):
+                raise ValueError("recheck_digest")
         if (form["decision"] not in ("hold", "revise") or not form["findings"]
                 or not _exact(order, keys) or order["actor"] != owner or order["decision"] != "authorize_repair"
                 or order["form_digest"] != form_digest(form) or not _positive(order["next_revision"])
@@ -91,12 +129,22 @@ def assess_repairs(record, reviews, seen, deadline):
         check = revised.get("recheck") if revised else None
         answers = _resolutions(check, order, revised, deadline, seen, len(form["findings"]))
         edits = {c["field"] for c in revised["qa_form"]["edits"]["changes"]} if revised else set()
+        continued = revised is not None and "repair_order" in revised
+        if continued and (not check or check["decision"] != "hold"):
+            raise ValueError("continued_hold")
+        block.append(i)
+        claimed = set()
         findings = []
         for number, finding in enumerate(form["findings"], 1):
             answer = answers.get(number)
             verified = bool(answer and answer["decision"] == "verified" and answer["field"] == finding["field"]
                             and _verified_fields(views[i], views[i + 1], finding, edits))
             findings.append(dict(number=number, code=finding["code"], field=finding["field"], verified=verified))
+            if continued:
+                if verified:
+                    protected.append(finding)
+                else:
+                    findings[-1]["carry_to"] = _carry(finding, answer, revised, views[i], views[i + 1], claimed)
         # Never waive an unrelated failed score just because a different field was fixed.
         affected = {f["field"] for f in findings}
         fields_by_score = ({"title", "use_case"}, {"steps", "choices"}, {"wording", "steps", "title"},
@@ -105,8 +153,12 @@ def assess_repairs(record, reviews, seen, deadline):
             score is None or (score == 0 and not affected.intersection(fields))
             for score, fields in zip(reviews[i]["scores"], fields_by_score, strict=True)
         )
+        if unresolved and continued:
+            raise ValueError("unrelated")
         if unresolved:
             status = "unrelated"
+        elif continued:
+            status = "continued"
         elif not revised:
             status = "planned"
         elif reviews[i + 1]["issues"]:
@@ -117,7 +169,11 @@ def assess_repairs(record, reviews, seen, deadline):
             status = "waiting"
         else:
             status = "verified"
-            reviews[i]["resolved_by"] = target["revision"]
+            protected.extend(form["findings"])
+            for index in block:
+                reviews[index]["resolved_by"] = target["revision"]
+        if not continued:
+            block.clear()
         traces.append(dict(from_revision=held["guide"]["revision"], to_revision=target["revision"],
                            status=status, findings=findings))
     return traces

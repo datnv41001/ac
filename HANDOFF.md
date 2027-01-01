@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS198 · Nhiều lần giữ QA · 01/01/2027
+
+Đọc mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md), kiểm SHA và CI. [WF-06](docs/PILOT-WF06.md) có mẫu `--example-multi` cho ba phiên bản. Đối chiếu từng lần giữ và hạn mức trước Sales. Xem [các tệp kiểm thử chưa thấy cổng chạy](docs/AMC-TEST-DISCOVERY.md). H801 vẫn chờ giao việc.
+
 ## MS197 · Truy lỗi và duyệt lại WF-06 · 01/01/2027
 
 [Kiểm bản sửa](docs/PILOT-WF06.md) bằng `--example-repair --check-handoff` để tạo mẫu, sau đó kiểm bằng `--check-handoff`. Dự toán sửa không cấp quyền gửi Sales. Chỉ dữ liệu mô phỏng. Kiểm SHA, CI và mục 0 của sổ. H801 còn chờ giao việc.

@@ -45,7 +45,7 @@ def budget_summary(budget, metric, money):
 
 def repair_summary(result, failures):
     """Display revision numbers and fixed labels only, with a row per original finding."""
-    states = {"verified": "Đã duyệt lại", "open": "Chờ xác minh", "planned": "Đã lập kế hoạch",
+    states = {"continued": "QA giữ bản sửa", "verified": "Đã duyệt lại", "open": "Chờ xác minh", "planned": "Đã lập kế hoạch",
               "unrelated": "Còn tiêu chí chưa xử lý", "failed": "Bản sửa chưa đạt QA", "waiting": "Chờ duyệt lại"}
     fields = {
         "title": "Tiêu đề", "audience": "Đối tượng", "use_case": "Tình huống",
@@ -63,6 +63,8 @@ def repair_summary(result, failures):
         )
         for fault in findings:
             status = "Đã xác minh" if fault["verified"] is True else "Chưa xác minh"
+            if "carry_to" in fault:
+                status = f'Chuyển sang lỗi {fault["carry_to"]:d} của bản {trace["to_revision"]:d}'
             parts.append(
                 f'<div><dt>Lỗi {fault["number"]:d} · {fields[fault["field"]]}</dt>'
                 f'<dd>{failures[fault["code"]]}<br>{status}</dd></div>'
@@ -94,7 +96,7 @@ def qa_summary(result):
         return "Chưa quan sát" if value is None else f"{value:d}/2"
 
     ready = result.get("handoff_ready")
-    failed = next((r for r in reviews if r["issues"] and "resolved_by" not in r), None)
+    failed = next((r for r in reversed(reviews) if r["issues"] and "resolved_by" not in r), None)
     label = "Có thể bàn giao Sales · Mô phỏng" if ready else "Đã đối chiếu phiếu QA"
     if result.get("repair_plan_ready"):
         label = "Có thể lập kế hoạch sửa · Chưa bàn giao"

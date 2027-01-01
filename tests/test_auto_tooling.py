@@ -345,3 +345,26 @@ def test_team_reservation_race_has_only_one_winner(tmp_path, monkeypatch):
     assert len(winners) == 1
     auto_lab.release(env, token, winners[0], "agent")
     assert auto_lab.run_end(env, token) == 0
+
+
+def test_discovery_inventory_respects_defaults_and_never_imports_modules(tmp_path, monkeypatch):
+    from scripts import test_discovery_inventory as audit
+
+    names = ["tests/test_default.py", "tests/default_test.py", "tests/a/browser_missing.py", "tests/browser_ok.py",
+             "tests/helper.py", audit.CUTOVER, audit.EDITION]
+    ci = tmp_path / ".github/workflows/ci.yml"
+    ci.parent.mkdir(parents=True)
+    ci.write_text("# tests/a/browser_missing.py\npytest tests/browser_ok.py::test_a\npython tests/check_studio_cutover.py --from-version 3\n")
+    for name in names[2:]:
+        p = tmp_path / name
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text("raise RuntimeError()\ndef test_a(): pass\nclass TestB:\n    async def test_b(self): pass\n")
+    (tmp_path / audit.CUTOVER).write_text(f"target = {audit.EDITION!r}")
+    (tmp_path / "tests/helper.py").write_text("def helper(): pass")
+    monkeypatch.setattr(audit.subprocess, "check_output", lambda *a, **kw: chr(0).join(names).encode())
+    rows = {name: (count, state, cmd) for name, count, state, cmd in audit.inventory(tmp_path)}
+    assert set(rows) == set(names[2:])
+    assert rows[names[2]][:2] == (2, "Chưa thấy")
+    assert rows[names[3]][:2] == (2, "Trực tiếp")
+    assert rows[names[4]] == (0, "—", "")
+    assert rows[audit.EDITION] == (2, "Gián tiếp", "python tests/check_studio_cutover.py --from-version 3")
