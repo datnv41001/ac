@@ -119,18 +119,25 @@ SCENARIOS = {
     "webhooks": "test_webhooks::test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing",
     "weekly_handover": "test_weekly_handover::test_late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts",
     "weekly_report": "test_weekly_report::test_an_approval_needs_the_saved_text_and_figures_that_still_hold",
-    "waits": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit",
 }
 
 # Tests that cannot run as twins. Their places are swept by another scenario or by hand.
 LEFT_OUT = {
+    "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit": "expects one job for two dispatches of the whole database; the first twin has left one",
     "test_wait_diagnostics::test_readonly_sql_and_partial_roster": "expects one job for two dispatches of the whole database; twins queue two",
     "test_wait_diagnostics::test_budget_busy_capacity_and_report_match_admission": "expects one job for two dispatches of the whole database; twins queue two",
     "test_sales_journey_reliability::test_scoped_rfq_from_marketing_to_sales_acceptance": "counts the commands of the whole table; twins write two",
 }
 
 # Their fixtures exist on PostgreSQL only.
-POSTGRES_ONLY = {"product_guide_mailbox", "product_guide_production", "research_instruction", "storyboard_distribution", "storyboard_editions", "waits"}
+POSTGRES_ONLY = {"product_guide_mailbox", "product_guide_production", "research_instruction", "storyboard_distribution", "storyboard_editions"}
+
+# Swept in memory only, besides the tests that name SQLite as their database themselves.
+NOT_ON_SERVER = {
+    "c3_content_gate": "its gate is the SQLite one",
+    "claim_sheets": "it skips itself on PostgreSQL",
+    "influence_execution_7": "it plants a rival write that the first question of the sweep sets off, and the server cannot take that back",
+}
 
 # Scenario: operation: places.
 SWEPT = {
@@ -820,14 +827,12 @@ SWEPT = {
     "review_list": {
         "GET /api/tenants/{tenant_id}/reviews": "query:cursor",
     },
-    "waits": {
-        "GET /api/tenants/{tenant_id}/workforce/runs/{rid}/wait-diagnostics": "path:rid path:tenant_id",
-    },
 }
 
 # A test written by hand sends the identifier of another scope to this place. Not each uses another organisation: the decisions of the business
 # desk name a record of another campaign, a visit belongs to another client or person of the same organisation, and the distribution of a
-# storyboard edition is another client's document, a package or distribution that exists nowhere, or asked for by a user from outside.
+# storyboard edition is another client's document, a package or distribution that exists nowhere, or asked for by a user from outside. The
+# wait diagnostics of a run are asked for by another client's contact and by a user of another organisation.
 BY_HAND = {
     "POST /api/tenants/{tenant_id}/actions/{action_id}/execute": {"path:tenant_id": "test_cross_tenant_resource_sweep::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources", "path:action_id": "test_cross_tenant_resource_sweep::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources"},
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": {"body:appointment_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign", "body:entity_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign", "body:rfq_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign"},
@@ -838,6 +843,7 @@ BY_HAND = {
     "POST /api/tenants/{tenant_id}/mcp/{invocation_id}": {"path:tenant_id": "test_tool_broker::test_the_address_of_another_tenant_or_invocation_is_refused_and_recorded_at_home", "path:invocation_id": "test_tool_broker::test_the_address_of_another_tenant_or_invocation_is_refused_and_recorded_at_home"},
     "POST /api/tenants/{tenant_id}/members": {"path:tenant_id": "test_body_identifier_misc::test_closed_member_route_refuses_before_looking_at_the_client_identifier", "body:client_id": "test_body_identifier_misc::test_closed_member_route_refuses_before_looking_at_the_client_identifier"},
     "POST /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition": {"body:distribution.distribution_id": "test_storyboard_distribution::test_storyboard_edition_names_only_its_own_distribution", "body:distribution.landing_did": "test_storyboard_distribution::test_storyboard_edition_names_only_its_own_distribution", "body:distribution.landing_pid": "test_storyboard_distribution::test_storyboard_edition_names_only_its_own_distribution"},
+    "GET /api/tenants/{tenant_id}/workforce/runs/{rid}/wait-diagnostics": {"path:tenant_id": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit", "path:rid": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit"},
 }
 
 # Place: (reason, (file, words of the code that were read for it)).

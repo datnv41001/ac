@@ -25,7 +25,7 @@ from sqlalchemy import event
 
 from agency_fixtures import postgres_api
 from app.main import app
-from identifier_scope_table import BY_HAND, LEFT_OUT, NAMED, POSTGRES_ONLY, REASONED, SCENARIOS, SWEPT
+from identifier_scope_table import BY_HAND, LEFT_OUT, NAMED, NOT_ON_SERVER, POSTGRES_ONLY, REASONED, SCENARIOS, SWEPT
 from route_inventory import OWN_KEYS, operations
 from test_client_decision_scope import bind_of
 from twin_sweep import Server, Twins
@@ -69,7 +69,7 @@ def test_every_place_that_can_name_a_record_is_swept_or_has_a_reason():
 
 
 def test_every_decision_points_at_something_that_exists():
-    assert set(SWEPT) == set(SCENARIOS) and set(POSTGRES_ONLY) <= set(SCENARIOS)
+    assert set(SWEPT) == set(SCENARIOS) and {*POSTGRES_ONLY, *NOT_ON_SERVER} <= set(SCENARIOS)
     assert {reason for rows in REASONED.values() for reason, _ in rows.values()} <= set(REASONS)
     assert not set(LEFT_OUT) & set(SCENARIOS.values())
     for test in sorted({*SCENARIOS.values(), *LEFT_OUT, *(test for rows in BY_HAND.values() for test in rows.values())}):
@@ -109,11 +109,21 @@ def arm(request):
         store.close()
 
 
-def as_twins(arm, test, wanted):
+def scenario_of(test):
     module, _, function = test.partition("::")
     module = importlib.import_module(module)
-    twins = Twins(arm[0], "tenant", wanted=wanted, most=1, store=arm[1])
-    return twins, lambda: twins.run(getattr(module, function), module)
+    return getattr(module, function), module
+
+
+def as_twins(arm, test, wanted):
+    twins = Twins(arm[0], "tenant", wanted=wanted, most=1, store=arm[1], alone=test in {SCENARIOS[code] for code in POSTGRES_ONLY})
+    return twins, lambda: twins.run(*scenario_of(test))
+
+
+def in_memory_only(code):
+    """A test that puts itself on SQLite, as its author wrote it, or one of NOT_ON_SERVER."""
+    marks = getattr(scenario_of(SCENARIOS[code])[0], "pytestmark", ())
+    return code in NOT_ON_SERVER or any(mark.name == "parametrize" and mark.args[0] == "api" and list(mark.args[1]) == ["sqlite"] for mark in marks)
 
 
 def clean(twins):
@@ -128,6 +138,8 @@ def clean(twins):
 def test_an_identifier_of_another_organisation_selects_nothing(arm, code):
     if code in POSTGRES_ONLY and not arm[1]:
         pytest.skip("The fixtures of this scenario exist on PostgreSQL only")
+    if arm[1] and in_memory_only(code):
+        pytest.skip("This scenario runs on SQLite only")
     promised = {(name, place) for name, found in SWEPT[code].items() for place in found.split()}
     twins, run = as_twins(arm, SCENARIOS[code], promised)
     run()

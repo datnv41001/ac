@@ -125,16 +125,17 @@ class Side:
 
 
 class Twins:
-    def __init__(self, client, mode="tenant", wanted=None, most=2, done=(), store=None):
+    def __init__(self, client, mode="tenant", wanted=None, most=2, done=(), store=None, alone=False):
         self.done = done
         self.client, self.mode, self.wanted, self.most, self.direct = client, mode, wanted, most, False
         self.find, self.found, self.problems, self.owner, self.pending, self.keys = finder(), {}, [], {}, [], set()
         self.accounts, self.turn, self.runs, self.seen_text = {"a": [], "b": []}, "a", {}, {}
         self.main, self.steps, self.partly, self.environment = None, 0, False, dict.fromkeys("ab", dict(os.environ))
         self.store, self.attacking = store or Memory(bind_of()), False
-        # On the server some scenarios run the dispatcher themselves, and it serves the whole database: each twin first does what follows from
-        # its request, before the other one's goes out. In memory both go out first, since a key B has used is then tried by A.
-        self.alone = isinstance(self.store, Server)
+        # A scenario that runs the dispatcher itself needs this: the dispatcher serves the whole database, so each twin first does what follows
+        # from its request, before the other one's goes out. Otherwise both go out first: a clock that a scenario moves is moved for both, and a
+        # key B has used is then tried by A.
+        self.alone = alone
 
     # ---- running
 
@@ -454,7 +455,7 @@ def arguments(function, module, api, closers, made=None, param=None):
     if made is None:
         made = {"api": api, "client": api}
         for name, value in vars(module).items():  # what the module does before each of its tests, asked for or not
-            if getattr(getattr(value, "_fixture_function_marker", None), "autouse", False):
+            if getattr(getattr(value, "_fixture_function_marker", None), "autouse", False) is True:
                 made[name] = fixture(name, module, api, closers, made, param)
     chosen, found = first_parameters(function), {}
     for name in inspect.signature(function).parameters:
