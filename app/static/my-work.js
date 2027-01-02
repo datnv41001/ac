@@ -40,7 +40,7 @@ function createMyWork(api,openDesk) {
       const title=names[row.kind](row);
       if(row.source) {
         const query=new URLSearchParams();
-        for(const key of ['brand','campaign','area'])if(row.source[key])query.set(key,row.source[key]);
+        for(const key of ['brand','campaign','area','week'])if(row.source[key])query.set(key,row.source[key]);
         const link=node(body,'a',title);
         link.href='#/'+row.source.screen+'?'+query;
         if(row.kind==='quote')link.addEventListener('click',event=>{

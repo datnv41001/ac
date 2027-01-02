@@ -101,9 +101,14 @@ def handovers(s, campaign_id):
             for row in sorted(rows, key=lambda r: (r["week"], r["revision"]), reverse=True)]
 
 
+def open_week(week, now):
+    """This week or the one before: only their handovers are made and shown on the screen."""
+    return 0 <= (aware(now).astimezone(ZONE).date() - date.fromisoformat(week)).days < 14
+
+
 def work_of(s, campaign_id, week):
     today, monday = aware(s.now()).astimezone(ZONE).date(), date.fromisoformat(week)
-    if not 0 <= (today - monday).days < 14:
+    if not open_week(week, s.now()):
         conflict("A handover is made for this week or the one before")
     plan = active_plan(s, campaign_id, revalidate=False)
     state = state_of(entries(s, campaign_id))

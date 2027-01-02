@@ -49,12 +49,13 @@ def _row(kind, why, source, campaign=None, deadline=None, **fields):
     return {"kind": kind, "why": why, "campaign": campaign and campaign.name, "deadline": deadline, **fields, "source": source}
 
 
-def _place(campaign, area=None, screen="campaigns"):
-    return {"screen": screen, "brand": campaign.brand_id, "campaign": campaign.id, **({"area": area} if area else {})}
+def _place(campaign, screen="campaigns", **more):
+    return {"screen": screen, "brand": campaign.brand_id, "campaign": campaign.id, **more}
 
 
 def _handovers(desk):
-    """Lines that name me and that I did not accept. Work named again in a newer week is taken there."""
+    """Lines that name me and that I did not accept, of the two weeks the screen of handovers opens. Work named again in a newer week is taken
+    there, and older work that is still late is on the list of this week, where an approver names somebody for it."""
     if not desk.worker:
         return []
     campaign_id = Record.result["campaign_id"].as_string()
@@ -64,12 +65,12 @@ def _handovers(desk):
     for campaign in (desk.campaigns[ident] for ident in mine.all() if ident in desk.campaigns):
         named = set()
         for handover in weekly_handover.handovers(desk.store(campaign.client_id, campaign.brand_id), campaign.id):
-            if handover["state"] != "current":
+            if handover["state"] != "current" or not weekly_handover.open_week(handover["week"], desk.now):
                 continue
             lines = [line for line in handover["lines"] if line["receiver_id"] == desk.me and not line["accepted_at"] and line["package_id"] not in named]
             named |= {line["package_id"] for line in handover["lines"]}
             if lines:
-                found.append(_row("handover", "receiver", _place(campaign), campaign, min(line["new_due"] for line in lines), id=handover["id"],
+                found.append(_row("handover", "receiver", _place(campaign, area="handover", week=handover["week"]), campaign, min(line["new_due"] for line in lines), id=handover["id"],
                                   week=handover["week"], packages=[line["package_id"] for line in lines]))
     return found
 

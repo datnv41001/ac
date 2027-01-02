@@ -123,7 +123,7 @@ class Requests:
             "occurred_at": datetime.now(timezone.utc).isoformat()} | fields))
 
 
-def test_two_members_read_two_lists_of_their_own_and_each_row_leaves_when_it_is_done(api, agency):
+def test_two_members_read_two_lists_of_their_own_and_each_row_leaves_when_it_is_done(api, agency, monkeypatch):
     week = Week(api, agency)
     owner, base, lan, minh = week.owner, week.base, week.editor, reader(api, agency[0], "editor")
     campaign = next(c for c in accepted(api.get(base + "/campaigns", headers=owner["headers"])) if c["id"] == week.plan["campaign_id"])
@@ -141,7 +141,7 @@ def test_two_members_read_two_lists_of_their_own_and_each_row_leaves_when_it_is_
     late, back = mine["items"]
     assert late == {"kind": "handover", "why": "receiver", "campaign": campaign["name"], "deadline": (today() + timedelta(days=2)).isoformat(),
                     "overdue": False, "id": handover["id"], "week": week.monday, "packages": ["landing", "seo"],
-                    "source": {"screen": "campaigns", "brand": campaign["brand_id"], "campaign": campaign["id"]}}
+                    "source": {"screen": "campaigns", "brand": campaign["brand_id"], "campaign": campaign["id"], "area": "handover", "week": week.monday}}
     assert (back["why"], back["subject"], back["id"], back["deadline"]) == ("last_editor", "Ảnh bìa tháng 1", banner.id, None)
     assert [row.get("packages") for row in theirs["items"]] == [["calendar"], None, None]
     told = theirs["items"][1]
@@ -152,6 +152,12 @@ def test_two_members_read_two_lists_of_their_own_and_each_row_leaves_when_it_is_
     # what a complaint says and what a customer wrote stays on its own screen
     assert "trầy" not in str(theirs) and "sai màu" not in str(mine)
 
+    # the screen opens this week and the one before: a handover nobody can reach any more is not counted as waiting
+    monday = datetime.fromisoformat(week.monday).replace(hour=12, tzinfo=timezone.utc)
+    for days, waits in ((13, True), (14, False)):
+        with monkeypatch.context() as patch:
+            patch.setattr(my_work, "clock", lambda db, at=monday + timedelta(days=days): at)
+            assert ("handover" in kinds(work(api, base, lan))) is waits
     accepted(week.accept(handover, lan))
     accepted(api.patch(banner.path + "/draft", headers=lan["headers"], json={"title": "Ảnh bìa tháng 1", "client_preview": "Bản hai"}))
     page.accept(complaint, minh)
@@ -298,11 +304,11 @@ def test_work_named_again_in_a_newer_week_is_one_row_and_a_passed_day_is_overdue
     helper = reader(api, week.owner, "editor")
     week.sandbox("delay_work_order", package_id="calendar", slip_days=1, reason="Chờ lịch quay")
     accepted(week.hand(accepted(week.work()), [week.line("calendar", days=1)]))
-    monkeypatch.setattr(my_work, "clock", lambda db: tick(db) + timedelta(days=30))
+    monkeypatch.setattr(my_work, "clock", lambda db: tick(db) + timedelta(days=7))
     [row] = work(api, week.base, week.editor)["items"]
     assert row["overdue"]
-    monkeypatch.setattr(Store, "now", lambda s: clock(s) + timedelta(days=28))
-    later = today() + timedelta(days=28)
+    monkeypatch.setattr(Store, "now", lambda s: clock(s) + timedelta(days=7))
+    later = today() + timedelta(days=7)
     now = accepted(week.work(week=(later - timedelta(days=later.weekday())).isoformat()))
     accepted(week.hand(now, [week.line(item["package_id"], helper, 40) for item in now["items"]]))
     assert kinds(work(api, week.base, week.editor)) == []

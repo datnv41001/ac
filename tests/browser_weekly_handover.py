@@ -300,7 +300,12 @@ def test_a_link_opens_the_week_and_the_waiting_part(desk):
     def follow(week):
         page.evaluate("hash => { location.hash = hash; }", f"#/campaigns?campaign={desk.cid}&area=handover&week={week}")
         return panel(page)
-    box = follow(desk.monday)
+    # the row of the person's own list leads to the button, in the week of the handover
+    row = page.locator("#my-work-list a").filter(has_text="Nhận bàn giao")
+    expect(row).to_have_count(1)
+    row.click()
+    box = panel(page)
+    expect(box.get_by_label("Tuần giao lại việc")).to_have_value(desk.monday)
     expect(box.get_by_role("button", name="Tôi nhận")).to_be_focused()
     page.keyboard.press("Enter")
     expect(box.locator("#handover-notice")).to_have_text("Bạn đã nhận phần việc của mình.")
