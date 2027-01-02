@@ -6,9 +6,10 @@ import pytest
 
 from app.revision_qa import content_digest
 from scripts.fetch_workforce_model import DIGEST
-from scripts.provenance_chain import PLAN_FIELDS, SIGNED_GROUPS, evaluate, from_evidence
+from scripts.provenance_chain import BUILD, IMAGE, PLAN_FIELDS, SIGNED_GROUPS, evaluate, from_evidence
 
-KNOWN_GAPS = {"delivered_text_traced_to_model", "run_state_reflects_result", "customer_can_open_plan"}
+KNOWN_GAPS = {"delivered_text_traced_to_model", "run_state_reflects_result", "customer_can_open_plan", "provenance_names_the_three_links",
+              "model_server_is_the_pinned_one"}
 
 
 def chain():
@@ -44,6 +45,106 @@ def test_consistent_chain_verifies_every_link_and_names_the_known_gaps():
     # The customer's record is the entry point: it names the document and the approved plan revision.
     assert links["review_names_document"]["left"][0] == "doc" and links["review_names_approved_plan"]["left"][0]["revision"] == 1
     assert links["delivered_text_traced_to_model"]["left"] == {"model_fields_replaced_by_editor": 6}
+
+
+def complete():
+    """The same chain with what the journey writes after the customer answered."""
+    facts = chain()
+    ev, db = facts["evidence"], facts["database"]
+    ev["model"]["server"] = {"build": BUILD, "image": IMAGE, "mounted_weights": DIGEST, "known_answer": {"recorded": "3f302d875e09", "returned": "3f302d875e09"}}
+    db["queue"]["receipt_id"], db["plan_approval"]["receipt_id"] = "queue-receipt", "approval-receipt"
+    db["entry"] = "approved"
+    db["entry_row"] = {"kind": "approved", "actor_id": "buyer", "review_id": "review", "digest": db["review"]["digest"], "note": "private-customer"}
+    plan = {field: db["plan"][field] for field in PLAN_FIELDS}
+    sent = {"review_id": "review", "version": 2, "revision": 3, "digest": db["review"]["digest"]}
+    ev["handoff"] = {"state": "customer_approved", "document": {"id": "doc"}, "run": {"id": "run"}, "sent": sent,
+                     "decision": {"kind": "approved", "by": {"id": "buyer"}, "review_id": "review", "digest": db["review"]["digest"],
+                                  "note": "private-customer", "current": True},
+                     "provenance": {"plan": {**plan, "approval": {"receipt": "approval-receipt"}},
+                                    "dispatch": {"receipt_id": "queue-receipt", **{key: db["queue"][key] for key in ("manifest_digest", "release_digest", "campaign_plan_digest")}},
+                                    "recipient_version": {"kind": "customer", **sent}}}
+    ev["customer_access"] = {"opened_plan": plan, "customer_review_http": 200, "customer_plan_http": 404, "agency_plan_http": 200}
+    return facts
+
+
+def test_a_complete_chain_leaves_only_the_text_of_the_model_and_the_decision_of_ad_40():
+    links = by_id(complete())
+    assert {name: link["status"] for name, link in links.items() if link["status"] != "verified"} == {
+        "delivered_text_traced_to_model": "missing", "customer_can_open_plan": "by_design"}
+
+
+@pytest.mark.parametrize("part,key,value,status", [
+    ("plan", "digest", "0" * 64, "mismatch"), ("plan", "revision", 2, "mismatch"), ("plan", "approval", {"receipt": "other"}, "mismatch"),
+    ("plan", "approval", None, "missing"), ("dispatch", "receipt_id", "other", "mismatch"), ("dispatch", "campaign_plan_digest", None, "missing"),
+    ("recipient_version", "digest", "0" * 64, "mismatch"), ("recipient_version", "version", 1, "mismatch"), ("recipient_version", "revision", 2, "mismatch")])
+def test_each_of_the_three_links_is_compared_with_its_stored_row(part, key, value, status):
+    facts = complete()
+    facts["evidence"]["handoff"]["provenance"][part][key] = value
+    assert by_id(facts)["provenance_names_the_three_links"]["status"] == status
+    facts["evidence"]["handoff"]["provenance"][part] = None
+    assert by_id(facts)["provenance_names_the_three_links"]["status"] == "missing"
+
+
+@pytest.mark.parametrize("key,value", [("kind", "rejected"), ("by", {"id": "someone"}), ("review_id", "v1"), ("note", "other words"), ("current", False)])
+def test_an_answer_that_is_not_the_customers_entry_mismatches(key, value):
+    facts = complete()
+    facts["evidence"]["handoff"]["decision"][key] = value
+    link = by_id(facts)["customer_answer_reaches_the_agency"]
+    assert link["status"] == "mismatch" and "private-customer" not in json.dumps(link)
+    facts["evidence"]["handoff"]["decision"] = None  # the customer answered and the agency is not told
+    assert by_id(facts)["customer_answer_reaches_the_agency"]["status"] == "mismatch"
+
+
+@pytest.mark.parametrize("access,status", [
+    ({"customer_plan_http": 200}, "mismatch"), ({"customer_plan_http": None}, "missing"), ({"opened_plan": None}, "missing"),
+    ({"opened_plan": {"id": "plan"}}, "mismatch"),
+    ({"customer_review_http": 404}, "mismatch"),  # a session that reads nothing proves nothing about the plan
+    ({"agency_plan_http": 404}, "mismatch"),  # a wrong address is refused to everybody
+])
+def test_the_refusal_of_the_plan_counts_as_decided_only_when_it_was_measured(access, status):
+    facts = complete()
+    facts["evidence"]["customer_access"].update(access)
+    assert by_id(facts)["customer_can_open_plan"]["status"] == status
+
+
+def test_only_own_text_of_the_model_in_the_customers_copy_traces_it():
+    facts = complete()
+    words, asked, composed = "So sánh hai loại tấm gỗ", "Tấm gỗ cho phòng thu", "Đặt quy cách trước biểu mẫu"
+    facts["evidence"]["attempts"] = [{"messages": [{"content": asked}], "raw_output": {"a": words, "b": asked, "c": composed, "source_ids": ["S1"]}}, {}, {}]
+    facts["evidence"]["suggestions"] = {"client_strategy": {"decision": composed}}
+
+    def link(preview):
+        facts["database"]["document"]["preview"] = preview
+        return by_id(facts)["delivered_text_traced_to_model"]
+
+    assert link("Chiến lược. " + asked + " " + composed)["status"] == "missing"  # the brief and the Studio said this without a model
+    assert link("Chiến lược.")["left"] == {"model_fields_replaced_by_editor": 6, "model_texts": 1, "model_texts_in_the_customers_copy": 0}
+    assert link("Chiến lược: so sánh hai  loại tấm gỗ.")["status"] == "verified"
+
+
+@pytest.mark.parametrize("change,status", [
+    ({"build": None}, "missing"), ({"build": "b1-other"}, "mismatch"), ({"image": "sha256:" + "0" * 64}, "mismatch"), ({"mounted_weights": "0" * 64}, "mismatch"),
+    ({"known_answer": None}, "missing"), ({"known_answer": {"recorded": "3f302d875e09", "returned": "000000000000"}}, "mismatch")])
+def test_weights_on_the_disk_do_not_make_another_server_the_pinned_model(change, status):
+    facts = complete()
+    facts["evidence"]["model"]["server"].update(change)
+    links = by_id(facts)
+    assert links["run_called_pinned_model"]["status"] == "verified"  # the file is there and the calls were made
+    assert links["model_server_is_the_pinned_one"]["status"] == status
+
+
+def test_a_fixture_has_no_weights_and_a_refused_attempt_is_kept():
+    facts = complete()
+    facts["evidence"]["model"] = {"provider": "fixture", "model_sha256": None}
+    links = by_id(facts)
+    assert links["run_called_pinned_model"]["status"] == links["model_server_is_the_pinned_one"]["status"] == "missing"
+    facts["evidence"]["model"] = {"model_sha256": "0" * 64}
+    assert by_id(facts)["run_called_pinned_model"]["status"] == "mismatch"
+    facts["evidence"]["model"] = {"model_sha256": DIGEST}
+    facts["evidence"]["attempts"].append({"error": "provider_or_format"})
+    assert by_id(facts)["run_called_pinned_model"]["status"] == "verified"
+    facts["evidence"]["attempts"].append({})
+    assert by_id(facts)["run_called_pinned_model"]["status"] == "mismatch"
 
 
 def test_changed_digest_fails_every_link_that_carries_it():
