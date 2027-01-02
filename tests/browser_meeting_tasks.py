@@ -211,6 +211,24 @@ def test_a_dropped_sentence_comes_back_a_lost_answer_keeps_the_notes_and_a_viewe
     press(lan, article.get_by_role("button", name="Lưu việc", exact=True))
     expect(article.get_by_role("heading")).to_have_text("Báo giá ghế")
 
+    # the words of the task stand earlier in the notes as well, after a letter outside the basic plane: only its own sentence is marked
+    paste(lan, "Khách chê lần trước xưởng in tờ rơi bị mờ 😀.\n\ufeffHai bên thống nhất.\n- in tờ rơi")
+    press(lan, block.locator("summary", has_text="Xem ghi chép"))
+    expect(block.locator("mark")).to_have_text("in tờ rơi")
+    assert block.locator("mark").evaluate("node => node.previousSibling.textContent").endswith("thống nhất.\n- ")
+    # an editor does not take over the task of a colleague, and takes back what they dropped themselves
+    article.locator("summary", has_text="Sửa việc").click()
+    expect(article.get_by_label("Người làm")).to_be_disabled()
+    expect(article).to_contain_text("Chỉ người làm hoặc người quản trị giao việc này cho người khác được.")
+    audit(lan, "fixed", tmp_path)
+    article.locator("summary", has_text="Sửa việc").click()
+    only.get_by_role("button", name="Bỏ", exact=True).click()
+    press(lan, article.get_by_role("button", name="Bỏ việc"))
+    expect(lan.locator("#meeting-tasks-notice")).to_contain_text("Đã bỏ «Báo giá ghế».")
+    lan.locator(".meeting-closed > summary").click()
+    press(lan, article.get_by_role("button", name="Mở lại"))
+    expect(lan.locator("#meeting-tasks-notice")).to_contain_text("Đã mở lại «Báo giá ghế».")
+
     viewer = screen(desk.viewer)
     expect(viewer.locator("#meeting-tasks-list").get_by_role("article")).to_contain_text("Báo giá ghế")
     expect(viewer.locator("#meeting-tasks-new")).to_be_hidden()

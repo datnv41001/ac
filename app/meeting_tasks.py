@@ -9,14 +9,17 @@ from typing import Annotated, Literal
 
 from fastapi import APIRouter, Depends
 from pydantic import Field, model_validator
+from sqlalchemy.orm import Session
 
 from . import input_rules, meeting_reading, post_board
 from .business_knowledge import reader, writer
+from .database import get_db
 from .knowledge_contracts import Input, Key, Ref
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import aware, canonical, conflict, digest, missing, stamp
 from .models import new_id
 from .period_report import ZONE
+from .security import current_user
 from .staff_directory import WORKERS, can_take_work, staff
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks", tags=["Meeting tasks"])
@@ -81,18 +84,38 @@ def tasks(s, task_id=None):
     return found
 
 
+def _workers(s):
+    return [row for row in staff(s.db, s.scope["tenant_id"]) if row["role"] in WORKERS]
+
+
 def _read(s, body):
-    """The reading of the notes, each proposal with the task it already became."""
+    """(reading of the notes, the colleagues it was read with). Long notes take a while, so this never runs while the brand is locked."""
+    if s.role not in WORKERS:
+        missing()
     if body.meeting_day > _today(s):
         conflict("The day of the meeting lies ahead")
-    people = [row for row in staff(s.db, s.scope["tenant_id"]) if row["role"] in WORKERS]
-    page = meeting_reading.read(body.text, body.meeting_day, people)
-    notes = digest(meeting_reading.same(body.text))
-    known = {meeting_reading.same(task["quote"]): task["task_id"] for task in tasks(s).values()
-             if task["notes_digest"] == notes or task["meeting_day"] == page["meeting_day"]}
+    people = _workers(s)
+    return meeting_reading.read(body.text, body.meeting_day, people), people
+
+
+def _known(s, body, page):
+    """Writes on each proposal the task it already became, and returns the digest of the notes.
+
+    A sentence may be cut in other pieces than last time, because a colleague came, left or changed a name. So a task also covers the
+    sentence it is a piece of, and the pieces of the sentence it was."""
+    same, notes = meeting_reading.same, digest(meeting_reading.same(body.text))
+    known = {same(task["quote"]): task["task_id"] for task in tasks(s).values() if task["notes_digest"] == notes or task["meeting_day"] == page["meeting_day"]}
+    exact = {same(item["quote"]) for item in page["items"]}
+    loose = [quote for quote in known if quote not in exact]
     for item in page["items"]:
-        item["task_id"] = known.get(meeting_reading.same(item["quote"]))
-    return page, notes
+        quote, sentence = same(item["quote"]), item.pop("sentence")
+        item["task_id"] = known.get(quote)
+        if item["task_id"] or not loose:
+            continue
+        around = f" {same(sentence)} "
+        item["task_id"] = next((known[old] for old in loose if f" {old} " in around and (f" {old} " in f" {quote} " or f" {quote} " in f" {old} ")
+                                and meeting_reading.part_of(sentence, old)), None)
+    return notes
 
 
 def _settled(s, body, meeting_day):
@@ -110,9 +133,9 @@ def _settled(s, body, meeting_day):
 @router.post("/readings")
 def read_notes(body: Notes, s=Depends(reader)):
     """For staff who may accept work. POST keeps the notes out of addresses and access logs; nothing is written."""
-    if s.role not in WORKERS:
-        missing()
-    return _read(s, body)[0]
+    page, _ = _read(s, body)
+    _known(s, body, page)
+    return page
 
 
 @router.get("")
@@ -121,9 +144,14 @@ def listed(s=Depends(reader)):
 
 
 @router.post("", status_code=201)
-def accept(body: Acceptance, s=Depends(writer)):
+def accept(tenant_id: str, client_id: str, brand_id: str, body: Acceptance, user=Depends(current_user), db: Session = Depends(get_db)):
+    page, people = _read(reader(tenant_id, client_id, brand_id, user, db), body)
+    s = writer(tenant_id, client_id, brand_id, user, db)  # from here on nobody else writes to the brand
+
     def make(at):
-        page, notes = _read(s, body)
+        if _workers(s) != people:
+            conflict("The notes do not hold this sentence; read them again")
+        notes = _known(s, body, page)
         item = next((item for item in page["items"] if item["quote"] == body.quote), None)
         if not item:
             conflict("The notes do not hold this sentence; read them again")
@@ -157,18 +185,22 @@ def edit(task_id: str, body: Edit, s=Depends(writer)):
         task = _current(s, task_id, body)
         if task["state"] != "open":
             conflict("The task is closed")
+        if body.person_id != task["person_id"] and not (s.approver or task["person_id"] in (None, s.actor)):
+            conflict("Only the person in charge or an administrator hands the task over")
         return {"task_id": task_id, "revision": task["revision"] + 1, **_settled(s, body, task["meeting_day"]), "by": s.actor, "at": stamp(at)}, "internal", None
     return s.command(STEP, body, make, target=task_id)
 
 
 @router.post("/{task_id}/steps")
 def move(task_id: str, body: Step, s=Depends(writer)):
-    """Done, dropped or open again: said by the person in charge or an administrator; the one who accepted it may take it back."""
+    """Done, dropped or open again: said by the person in charge or an administrator. The one who accepted it may drop it, and whoever
+    dropped it may take that back."""
     def make(at):
         task = _current(s, task_id, body)
         if task["state"] == body.to:
             conflict("The task is already there")
-        if not (s.approver or s.actor == task["person_id"] or body.to == "dropped" and s.actor == task["accepted_by"]):
+        if not (s.approver or s.actor == task["person_id"] or body.to == "dropped" and s.actor == task["accepted_by"]
+                or task["state"] == "dropped" and body.to == "open" and s.actor == task["by"]):
             conflict("Only the person in charge or an administrator closes a task")
         return {"task_id": task_id, "revision": task["revision"] + 1, "state": body.to, "by": s.actor, "at": stamp(at)}, "internal", None
     return s.command(STEP, body, make, target=task_id)

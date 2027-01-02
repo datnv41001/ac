@@ -2,6 +2,7 @@
 
 The notes, the people and the brands are made up. Everything after the reading goes through the API, on both databases."""
 import logging
+import random
 import time
 from datetime import date, datetime, timedelta, timezone
 from uuid import uuid4
@@ -9,6 +10,7 @@ from uuid import uuid4
 import pytest
 
 from agency_fixtures import account
+from app import meeting_reading
 from app.knowledge_models import KnowledgeCommand
 from app.knowledge_store import Store
 from app.meeting_reading import read
@@ -62,6 +64,37 @@ SAID = [
     ("Tuấn gửi danh sách khách.", None, [], None, []),
     ("- Gửi danh sách khách cho đại lý", None, [], None, []),
     ("chi Lan gui bao gia truoc ngay 15/1", "lan", [], "2027-01-14", []),
+    # two days are two, a weekday goes with its own date, and a date with two weekdays is asked about
+    ("Bình gửi mẫu thứ hai 04/01, thứ sáu 08/01.", "binh", [], None, ["2027-01-04", "2027-01-08"]),
+    ("Bình gửi mẫu 04/01 thứ hai, 08/01 thứ sáu.", "binh", [], None, ["2027-01-04", "2027-01-08"]),
+    ("Bình gửi mẫu thứ hai 05/01, thứ sáu 08/01.", "binh", [], None, ["2027-01-04", "2027-01-05", "2027-01-08"]),
+    ("Bình gửi báo giá hạn 5/1 hoặc 7/1.", "binh", [], None, ["2027-01-05", "2027-01-07"]),
+    ("Bình gửi báo giá, hạn 5/1, 7/1.", "binh", [], None, ["2027-01-05", "2027-01-07"]),
+    ("Bình gửi báo giá thứ sáu tuần này hoặc tuần sau.", "binh", [], None, ["2027-01-01"]),
+    ("Bình gửi báo giá hạn là 17h chiều thứ sáu, ngày 08/01.", "binh", [], "2027-01-08", []),
+    ("Bình gửi báo giá 3 ngày trước 15/1.", "binh", [], None, ["2027-01-15"]),
+    ("Bình gửi báo giá thứ sáu tuần sau nữa.", "binh", [], "2027-01-15", []),
+    # days of the moon and days that come back
+    ("Bình gửi báo giá ngày 28 Tết.", "binh", [], None, []),
+    ("Bình gửi báo giá trước ngày 10/1 âm lịch.", "binh", [], None, []),
+    ("Bình gửi báo giá thứ sáu 10/1 (âm).", "binh", [], None, []),
+    ("Bình gửi báo giá thứ sáu 31/2.", "binh", [], None, []),
+    ("Bình gửi báo giá mỗi thứ sáu.", "binh", [], None, ["2027-01-01"]),
+    ("Bình gửi báo giá thứ sáu hàng tuần.", "binh", [], None, ["2027-01-01"]),
+    ("Bình giao hàng ngày mai.", "binh", [], "2026-12-31", []),
+    # who asks and who is asked, one or the other, and a longer name than ours
+    ("Lan mời Bình viết bài.", None, ["lan", "binh"], None, []),
+    ("Lan đề nghị Bình gửi báo giá.", None, ["lan", "binh"], None, []),
+    ("Lan cần mời Tuấn viết bài.", None, ["lan"], None, []),
+    ("Giao Lan hoặc Bình gửi báo giá.", None, ["lan", "binh"], None, []),
+    ("Lan/Bình gửi báo giá.", None, ["lan", "binh"], None, []),
+    ("Giao Lan hoặc ai đó gửi báo giá.", None, ["lan"], None, []),
+    ("Chị Lan Phương gửi báo giá.", None, ["lan"], None, []),
+    ("Giao cho Lan Phương gửi báo giá.", None, ["lan"], None, []),
+    ("Chị Lan bên xưởng gửi báo giá.", None, ["lan"], None, []),
+    ("Lan Viết bài Zalo.", "lan", [], None, []),
+    ("Người phụ trách: Lan", "lan", [], None, []),
+    ("Lan không chỉ gửi báo giá mà còn gọi khách.", "lan", [], None, []),
 ]
 
 
@@ -79,6 +112,9 @@ APART = [
     ("Ai phụ trách gửi mẫu cho đại lý?", "question"), ("Bình gửi mẫu cho đại lý được không", "question"),
     ("Bình nên gửi mẫu trước thứ sáu.", "suggestion"), ("Có thể giao cho Bình gửi mẫu.", "suggestion"),
     ("Nếu khách đồng ý thì Bình gửi hợp đồng.", "condition"), ("Bình đã gửi báo giá hôm thứ hai.", "done"), ("- [x] Bình gửi báo giá", "done"),
+    ("Bình gửi báo giá trước thứ sáu à", "question"), ("Bình gửi báo giá trước thứ sáu hả anh.", "question"), ("Bình gửi báo giá trước thứ sáu chứ", "question"),
+    ("Bình gửi báo giá trước thứ sáu thì sao", "question"), ("Binh gui bao gia truoc thu sau ha", "question"), ("Ai gửi mẫu cho đại lý trước thứ sáu", "question"),
+    ("Bình xin rút khỏi việc gửi báo giá.", "negated"), ("Bình thôi phụ trách gian hàng.", "negated"), ("Bình bận, xin lỗi.", "negated"), ("Bình gửi báo giá rồi.", "done"),
 ]
 
 
@@ -105,6 +141,53 @@ Lan viết bài, Bình chụp ảnh trước thứ sáu này""", MET, STAFF)
         ("in tờ rơi", None, None, ["binh"], None), ("Dọn kho", None, None, [], None),
         ("Lan viết bài", None, "lan", [], None), ("Bình chụp ảnh trước thứ sáu này", None, "binh", [], "2026-12-31")]
     assert page["others"] == 3
+
+
+@pytest.mark.parametrize("words,taken_back", [
+    ("Bình gửi báo giá trước thứ sáu. Bình không nhận.", True), ("Bình gửi báo giá trước thứ sáu.\nNhưng Bình từ chối.", True),
+    ("Bình gửi báo giá trước thứ sáu, Bình không nhận.", True), ("Bình gửi báo giá trước thứ sáu. Anh Bình bận rồi.", True),
+    ("Bình gửi báo giá trước thứ sáu. Không nhận được đâu.", True), ("Bình gửi báo giá trước thứ sáu. Bình xin rút.", True),
+    ("Bình gửi báo giá trước thứ sáu.\nLan chụp ảnh.\nBình không nhận việc báo giá.", True),
+    ("Bình gửi báo giá trước thứ sáu. Bình không gọi khách.", False), ("Bình gửi báo giá trước thứ sáu. Lan không nhận.", False)])
+def test_a_short_refusal_right_after_takes_back_the_task_of_that_person_only(words, taken_back):
+    first = read(words, MET, STAFF)["items"][0]
+    assert first["quote"].startswith("Bình gửi báo giá trước thứ sáu")
+    assert (first["reason"], first["person_id"], first["due"]) == (("later", None, None) if taken_back else (None, "binh", "2026-12-31"))
+    other = [item for item in read(words, MET, STAFF)["items"] if item["quote"] == "Lan chụp ảnh."]
+    assert all((item["reason"], item["person_id"]) == (None, "lan") for item in other)
+
+
+PIECES = ["a, ", "a. ", ".", "Nam, ", "Nam và ", "Lan làm, ", "Nam không nhận. ", "15/1, ", "thứ hai 04/01, ", "20:", "hạn ", "trước ", "giao cho Nam ", "anh ", "ngày mai ", "- ", "# ", "1. ",
+          "- Nam gửi 15/1\n", "a\n", "3 ngày ", "không ", "ai ", "thì ", "; ", "và ", "x", "hoặc 5/1 ", "Nam Lan Mai Bình ", "chưa chốt:\n", "viết bài Zalo "]
+
+
+def timed(text):
+    start = time.perf_counter()
+    page = read(text[:20000], MET, STAFF)
+    assert all(page["text"][item["start"]:item["end"]] == item["quote"] for item in page["items"])
+    return time.perf_counter() - start
+
+
+def test_notes_of_any_shape_are_read_in_well_under_the_time_of_a_request():
+    """The limit is generous: each of these takes well under a second on a plain machine. A rule that grows too fast takes minutes."""
+    slow = {}
+    for piece in PIECES:
+        for text in (piece * 20000, ((piece * 600)[:590].rstrip() + ". ") * 40, "Bình gửi báo giá hạn " + (piece * 600)[:500] + " x 15/1."):
+            if (took := timed(text)) > 3:
+                slow[piece] = took
+    chance = random.Random(9)
+    for _ in range(15):
+        pieces = [chance.choice(PIECES) for _ in range(chance.randint(2, 5))]
+        if (took := timed((("".join(pieces) * 600)[:chance.randint(100, 590)].rstrip() + chance.choice((". ", "\n"))) * 200)) > 3:
+            slow[repr(pieces)] = took
+    assert not slow
+
+
+def test_the_place_of_a_sentence_is_told_even_when_its_words_stand_elsewhere_too():
+    notes = "Khách chê lần trước xưởng in tờ rơi bị mờ 😀.\r\n\ufeffHai bên \u0301thống  nhất.\n- in tờ rơi"
+    page = read(notes, MET, STAFF)
+    item, = page["items"]
+    assert item["quote"] == "in tờ rơi" and page["text"][item["start"]:] == "in tờ rơi" and page["text"].count("in tờ rơi") == 2
 
 
 def test_an_order_in_the_notes_is_only_text_and_long_notes_are_quick():
@@ -219,6 +302,92 @@ def test_the_same_notes_pasted_again_make_no_second_task(desk):
     later = MET + timedelta(days=1)
     accepted(desk.take(desk.lan, first["quote"] + "\nCuộc họp khác.", first["quote"], day=later))  # another meeting says it again
     assert len(desk.tasks()) == 2
+
+
+def test_the_same_notes_cut_in_other_pieces_make_no_second_task(desk):
+    """A name in small letters is known only while a colleague has it, so the pieces of this sentence change with the staff."""
+    notes = whole = "Lan viết bài, hùng chụp ảnh gian hàng."
+    assert [item["quote"] for item in desk.read(notes)["items"]] == [whole]
+    made = accepted(desk.take(desk.lan, notes, whole))
+    hung = reader(desk.api, desk.owner, "editor")
+    desk.name(hung, "Lý Hùng")
+    pieces = desk.read(notes)["items"]
+    assert [(item["quote"], item["task_id"]) for item in pieces] == [("Lan viết bài", made["task_id"]), ("hùng chụp ảnh gian hàng.", made["task_id"])]
+    assert [desk.take(desk.lan, notes, item["quote"]).status_code for item in pieces] == [409, 409] and len(desk.tasks()) == 1
+    # the other way: a piece was taken, and then the sentence is whole again
+    other, day = "Lan gửi mẫu, hùng gọi khách.", MET + timedelta(days=1)
+    piece = accepted(desk.take(desk.lan, other, "hùng gọi khách.", day=day))
+    desk.name(hung, "Lý Dũng")
+    item, = desk.read(other, day=day)["items"]
+    assert (item["quote"], item["task_id"]) == (other, piece["task_id"])
+    # a name with a capital cuts the sentence whether somebody has it or not
+    assert [item["quote"] for item in read("Lan viết bài, Hùng chụp ảnh.", MET, STAFF)["items"]] == ["Lan viết bài", "Hùng chụp ảnh."]
+
+
+def test_a_sign_at_the_end_makes_no_other_sentence_and_a_longer_one_is_another(desk):
+    made = accepted(desk.take(desk.lan, "Bình gửi báo giá cho khách"))
+    for text in ("Bình gửi báo giá cho khách.", "- [ ] Bình gửi  báo giá, cho khách!", "Bình gửi báo giá cho khách;"):
+        assert [item["task_id"] for item in desk.read(text)["items"]] == [made["task_id"]], text
+        assert desk.take(desk.lan, text, desk.read(text)["items"][0]["quote"]).status_code == 409
+    assert [item["task_id"] for item in desk.read("Bình gửi báo giá cho khách.\nBình gửi báo giá cho khách ở Huế.")["items"]] == [made["task_id"], None]
+
+
+def test_who_may_hand_over_close_and_take_back(desk):
+    accepted(desk.take(desk.owner, "Bình gửi báo giá cho khách."))
+    task, = desk.tasks()
+
+    def edit(who, task, **fields):
+        body = {"key": uuid4().hex, "expected_revision": task["revision"], "title": task["title"], "person_id": task["person_id"], "due": task["due"]} | fields
+        return desk.post(who, "/" + task["task_id"], body | {"unanswered": [name for name, field in (("person", "person_id"), ("due", "due")) if body[field] is None]})
+
+    for person in (desk.lan["id"], None):  # taking it over, or freeing it first, would be a way round «done»
+        refused = edit(desk.lan, task, person_id=person)
+        assert (refused.status_code, refused.json()["detail"]) == (409, "Only the person in charge or an administrator hands the task over")
+    accepted(edit(desk.lan, task, title="Báo giá ghế"))  # the words may be put right by any editor
+    accepted(edit(desk.binh, desk.tasks()[0], person_id=desk.lan["id"]))  # the person in charge hands it over
+    accepted(desk.step(desk.lan, desk.tasks()[0], "done"))
+
+    accepted(desk.take(desk.lan, "Cần in tờ rơi cho gian hàng.", person_id=None))
+    task = next(task for task in desk.tasks() if task["person_id"] is None)
+    accepted(desk.step(desk.lan, task, "dropped"))
+    task = next(task for task in desk.tasks() if task["person_id"] is None)
+    assert desk.step(desk.binh, task, "open").status_code == 409  # did not drop it
+    accepted(desk.step(desk.lan, task, "open"))
+    accepted(edit(desk.binh, next(task for task in desk.tasks() if task["person_id"] is None), person_id=desk.binh["id"]))  # nobody had it
+    assert [task["state"] for task in desk.tasks()].count("open") == 1
+
+
+def test_the_notes_are_read_before_the_brand_is_locked(desk, monkeypatch):
+    """A writing store holds the lock of the brand from its first moment, so nobody else could write while long notes are read."""
+    reading, opening, order = meeting_reading.read, Store.__init__, []
+
+    def read_first(*given):
+        order.append("read")
+        return reading(*given)
+
+    def opened(self, *given, write):
+        order.append("lock") if write else None
+        opening(self, *given, write=write)
+
+    monkeypatch.setattr(meeting_reading, "read", read_first)
+    monkeypatch.setattr(Store, "__init__", opened)
+    accepted(desk.take(desk.lan, "Bình gửi báo giá cho khách."))
+    assert order == ["read", "lock"]
+
+
+def test_notes_read_with_other_colleagues_than_now_are_read_again(desk, monkeypatch):
+    notes, reading, changed = "Bình gửi báo giá cho khách.", meeting_reading.read, []
+
+    def slow(*given):
+        page = reading(*given)
+        if not changed:
+            changed.append(desk.name(desk.binh, "Phạm Dũng"))
+        return page
+
+    monkeypatch.setattr(meeting_reading, "read", slow)
+    refused = desk.take(desk.lan, notes)
+    assert (refused.status_code, refused.json()["detail"]) == (409, "The notes do not hold this sentence; read them again")
+    accepted(desk.take(desk.lan, notes))
 
 
 def test_nothing_of_the_notes_is_kept_but_the_sentence_somebody_took(desk, caplog):

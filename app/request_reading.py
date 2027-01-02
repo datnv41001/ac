@@ -8,6 +8,7 @@ import unicodedata
 from calendar import monthrange
 from datetime import date, datetime, timedelta, timezone
 from decimal import Decimal
+from functools import lru_cache
 from typing import Annotated, NamedTuple
 
 from fastapi import APIRouter, Depends
@@ -39,9 +40,14 @@ FIELDS = {
 }
 
 
+@lru_cache(4096)
+def _bare(c):
+    return f if len(f := plain(c)) == 1 else c
+
+
 def fold(text):
     """Lower case without accents, one character for one character: a place in the result is the same place in the text."""
-    return "".join(f if len(f := plain(c)) == 1 else c for c in text)
+    return "".join(map(_bare, text))
 
 
 def unaccented(pattern):

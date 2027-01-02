@@ -11,7 +11,7 @@ function createMeetingTasks(api, mayLeave, cardMade) {
   const WEEKDAYS=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
   const said=[['changed since','Người khác vừa đổi việc này. Danh sách đã được đọc lại.'],['already a task','Câu này đã là một việc trong danh sách.'],['lies ahead','Ngày họp chưa tới. Hãy xem lại ngày họp.'],
     ['before the meeting','Hạn phải từ ngày họp trở đi.'],['do not hold','Tên đồng nghiệp hoặc ghi chép vừa đổi. Hãy bấm «Tìm việc» để đọc lại.'],['is closed','Việc đã đóng. Mở lại trước khi sửa.'],
-    ['in charge or','Chỉ người làm hoặc người quản trị đóng và mở lại được việc này.'],['post board','Việc này là một thẻ bài. Hãy làm ở Lịch biên tập.'],['already there','Việc đã ở trạng thái này.']];
+    ['hands the task','Chỉ người làm hoặc người quản trị giao việc này cho người khác được.'],['in charge or','Chỉ người làm hoặc người quản trị đóng và mở lại được việc này.'],['post board','Việc này là một thẻ bài. Hãy làm ở Lịch biên tập.'],['already there','Việc đã ở trạng thái này.']];
   let tenant='', role='', user='', brands=[], turn=0, asked=0, loaded='', left=0, today='';
   const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
   const button=(parent,text,cls,act)=>{const b=add(parent,'button',text,cls);b.type=act ? 'button' : 'submit';if(act)b.onclick=act;return b;};
@@ -124,14 +124,10 @@ function createMeetingTasks(api, mayLeave, cardMade) {
       +(page.others ? ' '+page.others+' câu khác không giống việc.' : '')+(page.too_long ? ' '+page.too_long+' câu quá dài nên chưa đọc. Hãy xuống dòng từng ý rồi tìm lại.' : '');
     if(page.items.length) {
       const look=add(result,'details');add(look,'summary','Xem ghi chép, câu giống việc được tô');
-      const words=add(look,'p',null,'meeting-notes'), text=notes.text.normalize('NFC').replace(/\r\n?/g,'\n').replace(/[^\S\n]+/g,' ');
+      const words=add(look,'p',null,'meeting-notes'), text=Array.from(page.text), part=(from,to)=>text.slice(from,to).join('');
       let at=0;
-      for(const item of work) {
-        const start=text.indexOf(item.quote,at);
-        if(start<0)continue;
-        words.append(text.slice(at,start));add(words,'mark',item.quote);at=start+item.quote.length;
-      }
-      words.append(text.slice(at));
+      for(const item of work){words.append(part(at,item.start));add(words,'mark',part(item.start,item.end));at=item.end;}  // the server says where, counted in characters
+      words.append(part(at));
     }
     work.forEach((item,n)=>{
       const slot=add(result,'section',null,'meeting-proposal'), name='Đề xuất '+(n+1)+' trên '+work.length;slot.setAttribute('aria-label',name);
@@ -189,13 +185,14 @@ function createMeetingTasks(api, mayLeave, cardMade) {
         if(now===turn)await load(done,true);
       } catch(e){if(now===turn)await load(problem(e),true);}
     });b.setAttribute('aria-label',text+': '+task.title);};
-    if(!open){if(mine)step('Mở lại','open','secondary','Đã mở lại «'+task.title+'».');return;}
+    if(!open){if(mine || task.state==='dropped' && task.by===user)step('Mở lại','open','secondary','Đã mở lại «'+task.title+'».');return;}
     if(mine)step('Đã xong','done','','Đã xong «'+task.title+'».');
     if(mine || task.accepted_by===user)step('Bỏ việc','dropped','secondary','Đã bỏ «'+task.title+'».');
     const more=add(box,'details'), summary=add(more,'summary','Sửa việc');summary.setAttribute('aria-label','Sửa việc: '+task.title);
     more.ontoggle=()=>{
       if(!more.open || more.querySelector('form'))return;
-      const edit=add(more,'form'), el=fields(edit,task,false), bar=add(edit,'div',null,'meeting-go');
+      const fixed=Boolean(task.person_id) && !mine, edit=add(more,'form'), el=fields(edit,{...task,person_note:fixed ? 'Chỉ người làm hoặc người quản trị giao việc này cho người khác được.' : ''},false), bar=add(edit,'div',null,'meeting-go');
+      el.person.disabled=fixed;
       decides(edit,el,bar,'Lưu việc',async(body,now)=>{
         const made=await api(url('/'+encodeURIComponent(task.task_id)),'POST',{...body,expected_revision:task.revision});
         if(now!==turn)return;
