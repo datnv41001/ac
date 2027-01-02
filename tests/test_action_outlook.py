@@ -1,15 +1,21 @@
 """Open points of the campaign screen: work the server would refuse now is not offered as ready, neither to a person nor to the local
 dispatcher, the reason is the one the execution gives, and people have names. A workspace without a plan is not an error, and every
 landing layout leads to its form from the top."""
+from contextlib import contextmanager
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
+from fastapi.security import HTTPAuthorizationCredentials
 from fastapi.testclient import TestClient
 import pytest
 
 from agency_fixtures import account, create, invite_member
 from app import c3_assets, landing_mobile
+from app.campaign_operations import append, entries
+from app.campaign_planner import campaign_store
+from app.database import get_db
 from app.main import app
+from app.security import current_user
 from campaign_planner_fixtures import CASES
 from knowledge_fixtures import accepted, call
 from test_channel_editions import commission, sqlite_channel
@@ -185,6 +191,26 @@ WALKS = {"ready": refused_work_is_not_offered, "reason": the_reason_is_the_one_o
 def test_refused_work_is_never_offered_and_people_have_names(api, workforce, monkeypatch, walk):
     doc, snap, plan, editor, *_ = sqlite_channel(api, workforce, monkeypatch, CASES[list(WALKS).index(walk) % len(CASES)])
     WALKS[walk](Gateway(api, workforce[3], workforce[0], doc, snap, plan, editor), monkeypatch)
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_an_old_record_without_a_target_digest_keeps_the_screen_open(api, workforce, monkeypatch):
+    """The journal keeps what earlier releases wrote. One incomplete record gets a reason; the rest of the screen still answers."""
+    doc, snap, plan, editor, *_ = sqlite_channel(api, workforce, monkeypatch, CASES[0])
+    desk = Gateway(api, workforce[3], workforce[0], doc, snap, plan, editor)
+    desk.authorized("whole", mode="scheduled")
+    token = HTTPAuthorizationCredentials(scheme="Bearer", credentials=desk.owner["headers"]["Authorization"].split(" ", 1)[1])
+    old = {"id": "old", "state": "authorized", "execution_mode": "scheduled", "plan_id": plan["id"], "attempts": 0, "cost_vnd": 0,
+           "deliverable_id": "gone", "asset_revision": 1, "asset_digest": "f" * 64, "authorized_by": desk.owner["id"],
+           "due_at": "2025-01-01T00:00:00+00:00", "target": {"contract": "sandbox-capability/1", "mode": "scheduled"}}
+    with contextmanager(app.dependency_overrides[get_db])() as db:
+        store = campaign_store(db, current_user(token, db), desk.owner["tenant"], plan["campaign_id"], write=True)
+        append(store, plan["campaign_id"], plan["id"], "authorize", "actions", "old", old, len(entries(store, plan["campaign_id"])) + 1,
+               "old-record", "d" * 64)
+        db.commit()
+    assert refusals(desk, "whole") == {}
+    assert refusals(desk, "old") == dict.fromkeys(("execute", "preview_action", "retarget_action"), "Knowledge resource not found")
+    assert Dispatcher(desk, monkeypatch).ready() == ["whole"]
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)

@@ -62,7 +62,7 @@ def outlook(store, user, campaign_id, state):
             if kind == "execute":
                 cmd = Execute(**named, preview_id=read["id"] if read and not dispatched else None)
             else:
-                cmd = (PreviewAction if kind == "preview_action" else DecideAction)(**named, target_digest=target["capability_digest"] if target else None, account_digest=account)
+                cmd = (PreviewAction if kind == "preview_action" else DecideAction)(**named, target_digest=(target or {}).get("capability_digest"), account_digest=account)
             spend_lock.require(cmd, state, plan, store, inspect=inspect)
             operations.action_command(cmd, state, plan, store, user, campaign_id, dispatched=dispatched and kind == "execute", inspect=inspect)
         except HTTPException as refused:

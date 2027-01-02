@@ -579,12 +579,15 @@
   gap: var(--amc-space-1); overflow-wrap: anywhere;
 }
 .peak-adjustment > strong { display: flex; flex-wrap: wrap; justify-content: space-between; }
-.peak-adjustment > div > span:last-child { text-align: end; }
+.peak-adjustment > div { padding-block: var(--amc-space-1); font-size: .875rem; color: var(--muted); }
+.peak-adjustment > div > span:last-child { text-align: end; color: var(--ink); font-weight: 600; }
+/* The two months are links with a full touch height; the kinds of change below them form their own group. */
+.peak-adjustment > div:has(button) { padding-block: 0; }
+.peak-adjustment > div:has(button) + div:not(:has(button)) { border-top: 1px solid var(--border); padding-top: var(--amc-space-2); }
 .peak-orders { margin-top: var(--amc-space-2); }
-.peak-orders details > summary > span {
-  display: inline-flex; width: calc(100% - 2rem); vertical-align: middle; align-items: center; flex-wrap: wrap; gap: var(--amc-space-1); overflow-wrap: anywhere;
-}
-.peak-orders details > summary bdi { margin-inline-start: auto; }
+.peak-orders details > summary { display: flow-root list-item; overflow-wrap: anywhere; }
+.peak-orders details > summary > span { display: contents; }
+.peak-orders details > summary bdi { float: right; margin-inline-start: var(--amc-space-2); }
 .peak-orders details[open] > summary { margin-bottom: var(--amc-space-2); }
 .peak-orders p:empty { display: none; }
 #desk-revops .peak-adjustment .trace-trigger { margin: 0; text-align: left; }

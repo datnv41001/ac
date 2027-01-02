@@ -192,6 +192,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 | Việc | Chủ sở hữu và phụ thuộc | Phạm vi và trạng thái | Cổng tiếp theo |
 |---|---|---|---|
 | AD-39 / Bàn giao | Sản phẩm và QA | MS212 5bef52318d kiểm hạn trùng và gửi lại giữa hai trang. | Chuỗi với mô hình đã ghim còn chờ. |
+| MS213 · 12 việc OPEN | Điều phối T12, sáu đội AI theo yêu cầu chủ dự án ngày 02/01/2027: upgrade (AD-41, AD-44, AD-45), tests (AD-37, AD-53), code (AD-22, AD-23), journeys (AD-30, AD-31), advice (AD-28, AD-52), release (AD-24) | Đang làm trong bản sao riêng từ cb3cdda4, chưa tích hợp. Lượt khác không nhận 12 mã này. AD-13, AD-15 và AD-39 vẫn do lượt thường làm. | Điều phối T12 soát chéo rồi tích hợp dưới khóa. |
 | P06 / SLA | Sales và QA | MS149 5dee1baccb tích hợp local | Tách thời gian từ giao đầu với lần giao hiện tại, chờ chính sách lịch và hạn. |
 | WF-07 | Marketing và QA | MS150 7e937451de tích hợp local | Đã kiểm sửa, duyệt lại, cổng khách và bàn giao Sales thử. |
 | WF-22 | Nền tảng, Knowledge và QA | MS154 318b387c6d tích hợp local | Đổi điều phối, cùng máy. Chưa mở quyền phục hồi. |
