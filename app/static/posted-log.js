@@ -101,8 +101,8 @@ function createPostedLog(api) {
   function draw() {
     view.replaceChildren();
     const nav=add(view,'div',null,'posted-actions');
-    button(nav,'Tuần trước','secondary',()=>go(later(data.week,-7)));add(nav,'strong','Tuần '+day(data.week)+' đến '+day(later(data.week,6)));
-    button(nav,'Tuần sau','secondary',()=>go(later(data.week,7)));
+    button(nav,'Lùi một tuần','secondary',()=>go(later(data.week,-7)));add(nav,'strong','Tuần '+day(data.week)+' đến '+day(later(data.week,6)));
+    button(nav,'Tới một tuần','secondary',()=>go(later(data.week,7)));
     const c=data.counts;
     add(view,'p',KINDS.map(([kind,name])=>name+': '+c[kind]).join(' · ')+(data.without_approval ? ' · Lên mà không có thẻ đã duyệt: '+data.without_approval : ''),'posted-total');
     for(const {channel,closed} of data.channels){

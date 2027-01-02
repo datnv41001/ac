@@ -37,7 +37,7 @@ def test_a_week_is_compared_with_what_went_out(api, desk, width, monkeypatch, tm
             block, notice, view = page.locator("#posted-log"), page.locator("#posted-notice"), page.locator("#posted-view")
             block.get_by_label("Thương hiệu của sổ").select_option(desk.brand)
             expect(view).to_contain_text("Chưa có bài nào trong sổ. Lập ở Ghi bài đã đăng.")
-            view.get_by_role("button", name="Tuần trước").click()
+            view.get_by_role("button", name="Lùi một tuần").click()
             expect(view).to_contain_text("Chưa biết: 2")
 
             block.locator("summary", has_text="Ghi bài đã đăng").focus()
