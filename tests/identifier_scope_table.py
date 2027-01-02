@@ -105,6 +105,7 @@ SCENARIOS = {
     "sales_planner_1": "test_sales_planner::test_handoff_keeps_signed_targets_but_disables_pending_work_and_independent_review_still_applies",
     "sales_planner_2": "test_sales_planner::test_only_managers_assign_eligible_staff_and_delegation_stays_inside_one_brand",
     "service_finance": "test_service_finance::test_service_cost_rework_and_the_unmeasured_amount_are_reconciled_per_customer",
+    "review_list": "identifier_scope_scenarios::opened_list",
     "skill_packages": "test_skill_packages::test_upgrade_rollback_and_replay_of_the_old_fixture",
     "storyboard_distribution": "test_storyboard_distribution::test_connected_distribution",
     "storyboard_editions": "test_storyboard_editions::test_offline_hook_experiment_and_editor_handoff",
@@ -118,6 +119,7 @@ SCENARIOS = {
     "webhooks": "test_webhooks::test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing",
     "weekly_handover": "test_weekly_handover::test_late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts",
     "weekly_report": "test_weekly_report::test_an_approval_needs_the_saved_text_and_figures_that_still_hold",
+    "waits": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit",
 }
 
 # Tests that cannot run as twins. Their places are swept by another scenario or by hand.
@@ -128,7 +130,7 @@ LEFT_OUT = {
 }
 
 # Their fixtures exist on PostgreSQL only.
-POSTGRES_ONLY = {"product_guide_mailbox", "product_guide_production", "research_instruction", "storyboard_distribution", "storyboard_editions"}
+POSTGRES_ONLY = {"product_guide_mailbox", "product_guide_production", "research_instruction", "storyboard_distribution", "storyboard_editions", "waits"}
 
 # Scenario: operation: places.
 SWEPT = {
@@ -815,12 +817,18 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": "body:assignee_id",
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/weekly-reports": "body:actions.owner_id body:key path:campaign_id path:tenant_id",
     },
+    "review_list": {
+        "GET /api/tenants/{tenant_id}/reviews": "query:cursor",
+    },
+    "waits": {
+        "GET /api/tenants/{tenant_id}/workforce/runs/{rid}/wait-diagnostics": "path:rid path:tenant_id",
+    },
 }
 
-# A test written by hand sends the identifier of another scope to this place.
+# A test written by hand sends the identifier of another scope to this place. Not each uses another organisation: the decisions of the business
+# desk name a record of another campaign, a visit belongs to another client or person of the same organisation, and the distribution of a
+# storyboard edition is another client's document, a package or distribution that exists nowhere, or asked for by a user from outside.
 BY_HAND = {
-    "GET /api/tenants/{tenant_id}/reviews": {"query:cursor": "test_review_lifecycle::test_cursor_large_shared_history"},
-    "GET /api/tenants/{tenant_id}/workforce/runs/{rid}/wait-diagnostics": {"path:tenant_id": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit", "path:rid": "test_wait_diagnostics::test_waits_are_scoped_read_only_and_coverage_is_explicit"},
     "POST /api/tenants/{tenant_id}/actions/{action_id}/execute": {"path:tenant_id": "test_cross_tenant_resource_sweep::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources", "path:action_id": "test_cross_tenant_resource_sweep::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources"},
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": {"body:appointment_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign", "body:entity_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign", "body:rfq_id": "test_business_desk_identifier_scope::test_decision_cannot_name_a_record_or_plan_of_another_campaign"},
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/strategy": {"path:tenant_id": "test_body_identifier_misc::test_closed_strategy_route_tells_a_campaign_of_another_tenant_from_nothing_else", "path:campaign_id": "test_body_identifier_misc::test_closed_strategy_route_tells_a_campaign_of_another_tenant_from_nothing_else"},

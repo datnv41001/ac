@@ -132,6 +132,9 @@ class Twins:
         self.accounts, self.turn, self.runs, self.seen_text = {"a": [], "b": []}, "a", {}, {}
         self.main, self.steps, self.partly, self.environment = None, 0, False, dict.fromkeys("ab", dict(os.environ))
         self.store, self.attacking = store or Memory(bind_of()), False
+        # On the server some scenarios run the dispatcher themselves, and it serves the whole database: each twin first does what follows from
+        # its request, before the other one's goes out. In memory both go out first, since a key B has used is then tried by A.
+        self.alone = isinstance(self.store, Server)
 
     # ---- running
 
@@ -205,6 +208,8 @@ class Twins:
             self.enter(side)
             answers[side] = request.sent(self.client)
             self.learn(side, answers[side])
+            if self.alone:
+                waiting[side] = self.resume(side, answers[side])
         if self.mode == "tenant" and (strange := [item for item, side in self.owner.items() if side == "b" and item in answers["a"].text]):
             self.problems.append((operation and operation.name, "own request", "leaked", answers["a"].status_code, strange, answers["a"].text[:300]))
         if answers["a"].status_code < 400:
@@ -217,8 +222,9 @@ class Twins:
         else:
             self.problems += [item for item in self.pending if item[2] == "leaked"]
         self.pending = []
-        for side in ("a", "b"):
-            waiting[side] = self.resume(side, answers[side])
+        if not self.alone:
+            for side in ("a", "b"):
+                waiting[side] = self.resume(side, answers[side])
 
     def learn(self, side, answer):
         """An identifier belongs to the twin it was first shown to."""

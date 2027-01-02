@@ -10,6 +10,7 @@ from agency_fixtures import account, create
 from c3_task_fixtures import INTENT
 from knowledge_fixtures import accepted, bundle, revision, scope
 from test_quarter_strategy import LAB, Desk
+from test_review_lifecycle import delivery  # noqa: F401
 
 
 def reads(api, agency):
@@ -105,3 +106,9 @@ def commission(api, agency):
     owner, base, ((contact, data), _) = agency
     brief = create(api, base + "/workforce/briefs", owner, {"campaign_id": sorted(data["campaigns"])[0], "recipient_id": contact["id"], "title": "What do we make?"})
     accepted(api.put(base + f"/workforce/briefs/{brief['id']}/task-submission", headers=contact["headers"], json=INTENT))
+
+
+def opened_list(api, delivery):  # noqa: F811
+    """The list of shared work, read on from one record of it."""
+    owner, base, *_, share, _ = delivery
+    accepted(api.get(base + "/reviews", headers=owner["headers"], params={"cursor": share()["id"]}))
