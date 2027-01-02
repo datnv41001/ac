@@ -238,6 +238,17 @@ def test_the_money_of_the_places_adds_up_to_the_net_revenue(api, agency):
     p.send("/corrections", **wrong)
     rows, after = whole()
     assert rows[there["id"]] == (2, 1, 1, 380) and rows[here["id"]] == (0, 0, 0, 0) and after == net
+    # B9: what the person typed is erased by two administrators; the form and every dong stay where they were.
+    leads = f"{base}/clients/{client}/leads"
+    form = accepted(api.post(leads + "/forms", headers=owner["headers"], json={
+        "key": uuid4().hex, "synthetic": True, "brand_id": brand, "form": "Biểu mẫu báo giá", "page": "/bao-gia", "received_at": ago(hours=1), "name": "Trần Thị Mai",
+        "phone": "0900 000 678", "email": None, "need": "Báo giá máy bơm", "consents": [], "place_id": here["id"]}))
+    counted, card = (p.read("/report"), *whole()), f"{leads}/{form['lead_id']}"
+    asked = accepted(api.post(card + "/erasures", headers=owner["headers"], json={"key": uuid4().hex, "expected_revision": 1, "scope": "person",
+                                                                                  "form_ids": [form["form_id"]], "reason": "Khách yêu cầu xóa"}))
+    accepted(api.post(f"{card}/erasures/{asked['id']}/decisions", headers=staff["headers"], json={"expected_revision": 1, "decision": "approve"}))
+    assert accepted(api.get(card, headers=owner["headers"]))["forms"][0]["contact"]["erased"]
+    assert (p.read("/report"), *whole()) == counted and counted[0]["total"]["forms"] == 1
     # Somebody without the right reads how many forms came in, never a request or money, also right after losing it.
     change_fixture_membership(api, owner["tenant"], staff["id"], "editor")
     for who in (editor, staff):

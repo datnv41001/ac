@@ -18,3 +18,8 @@
 .lead-decision{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.5rem;align-items:end;max-width:44rem;margin:.5rem 0}
 .lead-decision select,.lead-decision input{width:100%;min-width:0}
 .lead-decision button{justify-self:start}
+.lead-decision .lead-wide{grid-column:1/-1}
+.lead-decision .lead-check input{width:22px}
+.lead-decision fieldset{min-width:0;border:1px solid var(--border);border-radius:var(--amc-radius-inner)}
+.lead-head .lead-alert{flex:1 1 16rem;margin:0}
+.lead-erased{color:var(--muted)}

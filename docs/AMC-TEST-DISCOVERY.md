@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 231 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 109 tệp khai báo 198 hàm kiểm thử.
+Trong 232 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 110 tệp khai báo 200 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 103 | 187 |
+| Trực tiếp | 104 | 189 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -48,6 +48,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_channel_edition.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_channel_edition.py` |
 | `tests/browser_claim_sheets.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_claim_sheets.py` |
 | `tests/browser_commercial.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_commercial.py` |
+| `tests/browser_contact_erasure.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_contact_erasure.py` |
 | `tests/browser_contracts.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_contracts.py` |
 | `tests/browser_customer_assets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_customer_assets.py` |
 | `tests/browser_decision_screens.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_decision_screens.py` |

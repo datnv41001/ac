@@ -327,7 +327,8 @@ def test_two_people_cannot_reserve_the_same_number_at_once(api, monkeypatch):
 @pytest.mark.parametrize("text, refused", [
     ("Hẹn gọi lại 03/01/2027 09:30", False), ("Ngân sách 350.000.000 đồng", False), ("Từ 1/1/2027 đến 5-1-2027 8h30", False),
     ("Từ 01/01/2026-31/01/2026", False), ("350.000.000 - 500.000.000 đồng", False), ("Kỳ 09/2026 - 12/2026", False), ("350 000 000 đồng", False),
-    ("Chọn mẫu 3, 5, 7, 8, 9, 10, 11", False), ("Gọi 0912,345,678", True), ("Gọi 0912_345_678", True), ("Gọi 0912·345·678", True),
+    ("Chọn mẫu 3, 5, 7, 8, 9, 10, 11", False), ("Gọi 0912,345,678", True), ("Gọi 0912_345_678", True), ("Gọi 0912·345·678", True), ("Gọi 0912:345:678", True),
+    ("Giao 08:30 - 09:00 05/01/2027", False),
     ("Gọi 912 345 678", True), ("Gọi 0912/345/678", True), ("Gọi 03/01/2027 912345678", True), ("84.912.345.678 đồng", True), ("0301202709", True)])
 def test_a_day_or_an_amount_is_no_telephone_number(text, refused):
     from app.lead_desk import _open_text
