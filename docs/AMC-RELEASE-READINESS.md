@@ -28,14 +28,17 @@ L0 là mới có mô tả. L1 là có mã. L2 là phép thử đạt. L3 là đ�
 - **Bán hàng.** Nhận yêu cầu báo giá, tư vấn, lập báo giá và hợp đồng thử, giao Sales, dự báo và đối soát doanh thu giả lập.
 - **Theo dõi.** Xem báo cáo tuần, tiền đã chi, việc trễ và việc chờ chủ doanh nghiệp quyết.
 
+**Chưa làm được.** Chưa chỉ ra vì sao một quảng cáo kém, chỉ cho biết phương án nào tốt hơn. Chưa giúp chọn thị trường để mở rộng, chỉ giúp dịch nội dung.
+
 Không có bài nào được đăng, thư nào được gửi hoặc khoản tiền nào được chi. Bản gửi khách trong hành trình đã kiểm không có chữ nào do mô hình AI viết.
 
 ## Điều gì đang chặn phát hành
 
 1. **Chưa ai dùng thật.** Chưa có phiếu nghiệm thu nào của người làm nghề.
-2. **AI còn yếu.** Sáu vai trò AI đã chạy, các vai trò còn lại mới có mô tả. Bản nháp của mô hình trình diễn đều phải sửa.
+2. **AI còn yếu.** Sáu vai trò AI đã chạy, các vai trò còn lại mới có mô tả. Bản nháp của mô hình trình diễn đều phải sửa: 0/8 bản dùng được ngay, bản soạn theo quy tắc cố định đạt 2/8. Người chấm là agent AI.
 3. **An toàn chưa đủ.** Còn bản vá thư viện, khóa phòng thử trong kho mã, đánh giá bảo mật độc lập và cách tạm ngưng một doanh nghiệp.
 4. **Chưa phục hồi được dữ liệu thật.** Diễn tập mới dùng dữ liệu giả.
+   Trước mỗi lần nâng cấp thật, người vận hành phải báo giờ ngừng dịch vụ, dừng bản cũ, sao lưu cùng tệp `.env` và thử trước trên máy đích. Chưa ai thử trên máy đích. Xem [hướng dẫn máy chủ](SERVER.md).
 5. **Chưa có đường ra ngoài.** Kênh quảng cáo, mạng xã hội, thư, thanh toán và hóa đơn đều là giả lập.
 
 ## Việc cần chủ dự án quyết, theo thứ tự
@@ -72,7 +75,7 @@ Các cổng G-NT, G-HT, G-BM, G-VA, G-KH, G-PL, G-TN, G-PH, G-TAI, G-KT chặn v
 | G-TT | Thanh toán, hóa đơn, thuế thật | Chỉ có cổng thanh toán giả định và giá giả định. [Căn cứ](BILLING-OPERATIONS.md) | Chủ dự án · XD-04, chưa lập gói |
 | G-PL | Pháp lý và dữ liệu cá nhân | Chưa có thỏa thuận xử lý dữ liệu, thời hạn lưu, quy trình xóa và xuất, quyền nội dung, chữ ký có giá trị pháp lý. [Căn cứ](SECURITY_AND_GA_BLOCKERS.md) | Chủ dự án và pháp lý |
 | G-DN | Đăng nhập cho khách thật | Chưa có thư xác minh thật, khôi phục mật khẩu, MFA hoặc SSO. [Căn cứ](IDENTITY-SESSION-RECOVERY.md) | Chủ dự án · XD-05, chưa lập gói |
-| G-HT | Hạ tầng vận hành | Chưa có môi trường production, kho khóa, TLS, giám sát, trực sự cố. Chưa diễn tập nâng cấp ở môi trường đích. [Căn cứ](SECURITY_AND_GA_BLOCKERS.md) | Chủ dự án · XD-05, chưa lập gói |
+| G-HT | Hạ tầng vận hành | Chưa có môi trường production, kho khóa, TLS, giám sát, trực sự cố. Nâng lược đồ 26 lên 27 đã thử trong lab, chưa thử bằng Docker Compose trên máy đích. [Căn cứ](SECURITY_AND_GA_BLOCKERS.md) | Chủ dự án · XD-05, chưa lập gói |
 | G-PH | Phục hồi dữ liệu thật (R71-01) | Phục hồi bị khóa. Diễn tập mới dùng dữ liệu tổng hợp. [Căn cứ](evaluation/bounded-operations/RESTORE.md) | Chủ Knowledge, DBA, chủ dự án |
 | G-TAI | Chịu tải và kết xuất (R60-03) | Mới đạt mức đồng thời 1 và 2 trên dữ liệu tổng hợp. Mức 4 và 8, tiêm lỗi, SLO chưa đo. [Căn cứ](evaluation/bounded-operations/cloud-lab/renderer-phase-1/CERTIFICATE.md) | Hạ tầng |
 | G-BM | Đánh giá bảo mật độc lập | Mọi kiểm tra hiện có do cùng vòng phát triển làm. [Căn cứ](AMC-THREAT-MODEL-STAGE3.md) | Chủ dự án · XD-05, chưa lập gói |

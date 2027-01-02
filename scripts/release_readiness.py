@@ -51,7 +51,7 @@ GATES = {
     "G-PL": ("Pháp lý và dữ liệu cá nhân", "Chưa có thỏa thuận xử lý dữ liệu, thời hạn lưu, quy trình xóa và xuất, quyền nội dung, chữ ký có giá trị pháp lý.",
              "SECURITY_AND_GA_BLOCKERS.md", "Chủ dự án và pháp lý"),
     "G-DN": ("Đăng nhập cho khách thật", "Chưa có thư xác minh thật, khôi phục mật khẩu, MFA hoặc SSO.", "IDENTITY-SESSION-RECOVERY.md", "Chủ dự án · XD-05, chưa lập gói"),
-    "G-HT": ("Hạ tầng vận hành", "Chưa có môi trường production, kho khóa, TLS, giám sát, trực sự cố. Chưa diễn tập nâng cấp ở môi trường đích.",
+    "G-HT": ("Hạ tầng vận hành", "Chưa có môi trường production, kho khóa, TLS, giám sát, trực sự cố. Nâng lược đồ 26 lên 27 đã thử trong lab, chưa thử bằng Docker Compose trên máy đích.",
              "SECURITY_AND_GA_BLOCKERS.md", "Chủ dự án · XD-05, chưa lập gói"),
     "G-PH": ("Phục hồi dữ liệu thật (R71-01)", "Phục hồi bị khóa. Diễn tập mới dùng dữ liệu tổng hợp.", "evaluation/bounded-operations/RESTORE.md", "Chủ Knowledge, DBA, chủ dự án"),
     "G-TAI": ("Chịu tải và kết xuất (R60-03)", "Mới đạt mức đồng thời 1 và 2 trên dữ liệu tổng hợp. Mức 4 và 8, tiêm lỗi, SLO chưa đo.",
