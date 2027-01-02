@@ -44,3 +44,5 @@ Cuối mỗi vòng review sản phẩm, hoặc sau thay đổi cách chạy, ph�
 Yêu cầu AI giải thích sứ mệnh và người dùng, lần theo một hành trình qua kiến trúc và dữ liệu, xác định trạng thái hiện tại, nêu việc chưa xong, giải thích một quyết định, khởi chạy và kiểm thử trong dev, rồi chọn việc tiếp theo và bằng chứng cần thu. AI dẫn đường dẫn cụ thể cho mỗi câu trả lời. Người chấm đối chiếu câu trả lời với nguồn, đầu ra thật và SHA. Ghi kết quả từng mục, lệnh, lỗi và điều chưa thử vào hồ sơ evaluation. Nếu một mục sai vì thiếu thông tin, sửa tài liệu chính thức và thử lại bằng phiên sạch. Dùng mẫu [bàn giao PR](../.github/pull_request_template.md) để chuyển các điểm cần phản biện.
 
 [Theo dõi công nghệ, ngày 25/12/2026](research/TECHNOLOGY-WATCH-2026-12-25.md): những gì tìm được bên ngoài, phần đã áp dụng, phần chờ chủ dự án quyết, và nguồn.
+
+[Nghiên cứu AD-20 và hạng mục AD-21, ngày 02/01/2027](research/NGHIEN-CUU-AD20-2027-01.md): mười một phiếu có nguồn, phiếu hỏi cho phòng Marketing, trạng thái các đề xuất và quy trình xem lại.
