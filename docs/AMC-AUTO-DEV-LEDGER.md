@@ -12,8 +12,8 @@
 | HEAD của `main` | Đọc `git rev-parse HEAD` và nhật ký A, mã nguồn gần nhất ở biên nhận. Không dùng SHA nền làm HEAD hiện hành. |
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | Xem [bảng việc chung](AMC-WORK-BOARD.md), 66 việc sản phẩm. Ngoài bảng: AD-13 và AD-61 · IN_PROGRESS, mỗi việc còn một phần; xem mục 7. M2, H801 và V2 còn mở. |
-| Việc kế | Theo [bảng việc chung](AMC-WORK-BOARD.md): F1 (Codex) và C14 (Claude). Claude điều phối, ghép và đẩy main; Codex giao commit. Việc nền còn: AD-61 · phần còn thiếu ở mục 7. AD-13 chờ gói XD-10: lịch sao lưu, thời hạn giữ, người ký. Việc mới nhận mã từ AD-62. |
-| Lượt trước | MS218 · đóng AD-24, AD-44, AD-53 sau lượt 522. Trước đó MS216 (T13) và MS215 (T12). Xem A–D. |
+| Việc kế | Từ 22:00 ngày 02/01/2027 chỉ Claude làm, Codex tạm dừng theo yêu cầu của chủ dự án. Theo [bảng việc chung](AMC-WORK-BOARD.md), ưu tiên phần cần cho F6: B9 và A11, rồi A5. A3c chờ kế toán và đang chặn A3d, B7, F4, C11, F3, F5, F6. Việc nền còn: AD-61 · phần còn thiếu ở mục 7. AD-13 chờ gói XD-10: lịch sao lưu, thời hạn giữ, người ký. |
+| Lượt trước | MS223 · ghép B4, C8a và sửa lỗi kiểm chéo; main e8006b59. Trước đó MS219 đến MS222: các phiếu đầu của bảng việc chung. Xem A–D. |
 | Phụ thuộc | Đọc dòng AD-13, AD-61 ở mục 7, [RETENTION.md](evaluation/bounded-operations/RETENTION.md) và [XD-10](AMC-DECISION-PACKAGES.md). Giữ cổng mô hình. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
