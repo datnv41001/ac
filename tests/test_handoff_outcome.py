@@ -535,7 +535,7 @@ def test_handoffs_classify_an_unanswered_share_at_the_exact_deadline(api, review
     now = deadline
     check("customer_deadline_passed", "with_customer")
     url = desk.base + "/handoffs"
-    params = {"state": "with_customer", "cursor": "1:" + pending["id"]}
+    params = {"state": "with_customer", "cursor": "2:" + pending["id"]}
     assert api.get(url, headers=desk.editor["headers"], params=params).status_code == 422
     assert api.get(url, headers=desk.editor["headers"], params={"state": "not_a_state"}).status_code == 422
 
@@ -585,3 +585,57 @@ def test_handoffs_filter_returns_before_paging_and_stop_counting_the_old_decisio
     assert _feedback_page(api, desk, state="with_customer", limit=1) == {"items": [waiting], "more": False, "next": None}
     [remaining] = _feedback_page(api, desk, state=state)["items"]
     assert remaining["sent"]["review_id"] == second["id"]
+
+
+def test_handoffs_waiting_page_by_deadline_then_receipt_and_recheck_resends(api, agency, review_desk, monkeypatch):  # noqa: F811
+    desk = review_desk
+    title = "Bảng mẫu"
+    # Only the fixture's requested deadlines are controlled. The API writes all three receipts.
+    start = utcnow()
+    with monkeypatch.context() as deadlines:
+        deadlines.setattr("test_review_changes.utcnow", lambda: start)
+        early = desk.share(desk.draft((title, "Màu gạch nhạt.")))
+        deadlines.setattr("test_review_changes.utcnow", lambda: start + timedelta(hours=1))
+        left = desk.share(desk.draft((title, "Màu gạch đậm.")))
+        right = _other_feedback_document(api, agency, desk, title)
+    assert early["expires_at"] < left["expires_at"] == right["expires_at"]
+    tied = sorted([left["id"], right["id"]])
+    filters = {"state": "with_customer", "q": "bang mau"}
+
+    def ids(**params):
+        return [row["sent"]["review_id"] for row in _feedback_page(api, desk, **params)["items"]]
+
+    assert ids(**filters) == [early["id"], *tied]
+    assert ids(**filters, client_id=early["client_id"]) == [early["id"], left["id"]]
+    first = _feedback_page(api, desk, **filters, limit=1)
+    assert first["more"] and first["next"] == "2:" + early["id"]
+    assert [r["sent"]["review_id"] for r in first["items"]] == [early["id"]]
+    second = _feedback_page(api, desk, **filters, limit=1, cursor=first["next"])
+    assert second["more"] and second["next"] and [r["sent"]["review_id"] for r in second["items"]] == tied[:1]
+    last = _feedback_page(api, desk, **filters, limit=1, cursor=second["next"])
+    assert not last["more"] and last["next"] is None and [r["sent"]["review_id"] for r in last["items"]] == tied[1:]
+
+    endpoint = desk.base + "/handoffs"
+    params = {**filters, "cursor": first["next"]}
+    ordinary = _feedback_page(api, desk, q=filters["q"], limit=1)
+    assert ordinary["next"] == "1:" + ordinary["items"][0]["sent"]["review_id"]
+    for invalid in ({"q": filters["q"], "cursor": first["next"]}, {**filters, "cursor": ordinary["next"]}):
+        assert api.get(endpoint, headers=desk.editor["headers"], params=invalid).status_code == 422
+    for actor in (desk.alice, desk.bob, account(api, "OtherAgency")):
+        assert api.get(endpoint, headers=actor["headers"], params=params).status_code == 404
+    assert api.get(endpoint, headers=desk.editor["headers"], params={**params, "client_id": right["client_id"]}).status_code == 422
+    with monkeypatch.context() as deadline:
+        expires = handoff_outcome.as_utc(datetime.fromisoformat(early["expires_at"]))
+        deadline.setattr(handoff_outcome, "utcnow", lambda: expires)
+        assert api.get(endpoint, headers=desk.editor["headers"], params=params).status_code == 422
+        assert ids(**filters) == tied
+
+    accepted(desk.decide(desk.alice, early, "changes_requested", note="Cần bổ sung mã gạch."))
+    assert ids(**filters) == tied
+    resent = accepted(api.post(desk.base + "/reviews/" + early["id"] + "/resend", headers=desk.owner["headers"], json={
+        "expected_revision": 1, "digest": early["digest"], "expires_at": (start + timedelta(days=1)).isoformat(),
+        "message": "Mời xem lại mẫu.", "request_key": uuid4().hex}))
+    assert api.get(endpoint, headers=desk.editor["headers"], params=params).status_code == 422
+    assert ids(**filters) == [*tied, resent["id"]]
+    assert ids(**filters, cursor=second["next"]) == [tied[1], resent["id"]]
+    assert ids()[0] == resent["id"]  # Unfiltered history still lists the latest share first.

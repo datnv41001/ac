@@ -212,3 +212,101 @@ def test_filter_handoffs_by_current_response(api, agency, desk, monkeypatch, wid
                 expect(rows.locator(".state-chip")).to_have_text("Chờ khách quyết định")
         finally:
             browser.close()
+
+
+@SQLITE
+def test_waiting_handoffs_show_nearest_deadline_before_newer_shares(api, agency, desk, monkeypatch):  # noqa: F811
+    from datetime import datetime, timedelta
+    from uuid import uuid4
+
+    from app.models import utcnow
+
+    # Change only the deadline requested by the fixture. All receipts remain immutable.
+    with monkeypatch.context() as clock:
+        clock.setattr("test_review_changes.utcnow", lambda: utcnow() - timedelta(hours=2))
+        soon = desk.share(desk.draft(("Bảng màu phòng khách", "Ưu tiên tông màu sáng.")))
+    approved, middle, _ = seed_page(api, agency, desk)
+    later = desk.share(desk.draft(("Bảng màu sân vườn", "Ưu tiên tông màu ấm.")))
+    assert datetime.fromisoformat(soon["expires_at"]) < datetime.fromisoformat(middle["expires_at"]) < datetime.fromisoformat(later["expires_at"])
+    if folder := os.getenv("AMC_MS212_SCREENSHOTS"):
+        Path(folder).mkdir(parents=True, exist_ok=True)
+    tenant = desk.owner["tenant"]
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            with signed_in(browser, origin, desk.editor, tenant, "deliverables", 1440) as page:
+                root = page.locator("#handoff-desk")
+                rows = root.locator(".handoff-row")
+                status = root.locator("#handoff-status")
+                state = root.locator("#handoff-state")
+                more = root.get_by_role("button", name="Xem thêm bản giao")
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                for width in (1440, 820, 390):
+                    page.set_viewport_size({"width": width, "height": 900})
+                    if width != 1440:
+                        root.get_by_role("button", name="Xóa bộ lọc").press("Enter")
+                    expect(rows).to_have_count(100)
+                    expect(rows.first).to_have_attribute("data-document", later["deliverable_id"])
+                    expect(status).not_to_contain_text("Hạn gần nhất trước")
+                    start = perf_counter()
+                    with page.expect_response(lambda r: "/handoffs?" in r.url and "state=with_customer" in r.url) as result:
+                        state.select_option(label="Chờ khách")
+                    expect(status).to_contain_text("Hạn gần nhất trước")
+                    expect(rows).to_have_count(100)
+                    expect(rows.first).to_have_attribute("data-document", soon["deliverable_id"])
+                    elapsed = round((perf_counter() - start) * 1000)
+                    assert parse_qs(urlparse(result.value.url).query) == {"state": ["with_customer"]}
+                    expect(more).to_be_visible()
+                    if width == 1440:
+                        # The 100 identical B deadlines straddle the page boundary between the two A shares.
+                        cursor = result.value.json()["next"]
+                        with page.expect_response(lambda r: "/handoffs?" in r.url and "cursor=" in r.url) as following:
+                            more.press("Enter")
+                        assert parse_qs(urlparse(following.value.url).query) == {"state": ["with_customer"], "cursor": [cursor]}
+                        expect(rows).to_have_count(102)
+                        expect(rows.nth(100)).to_be_focused()
+                        expect(more).to_have_count(0)
+                        expect(status).to_contain_text("Hạn gần nhất trước")
+                        ids = rows.evaluate_all("nodes => nodes.map(node => node.dataset.document)")
+                        assert len(set(ids)) == 102 and approved["deliverable_id"] not in ids
+                        assert ids[0] == soon["deliverable_id"] and ids[-1] == later["deliverable_id"]
+                    # Keep both distinct deadlines visible in a compact screenshot.
+                    root.locator("#handoff-client").select_option(soon["client_id"])
+                    expect(rows).to_have_count(2)
+                    expect(rows.first).to_have_attribute("data-document", soon["deliverable_id"])
+                    expect(rows.last).to_have_attribute("data-document", later["deliverable_id"])
+                    assert rows.locator("time").evaluate_all("nodes => nodes.map(n => Date.parse(n.dateTime))") == [
+                        int(datetime.fromisoformat(r["expires_at"]).timestamp() * 1000) for r in (soon, later)]
+                    expect(status).to_contain_text("Hạn gần nhất trước")
+                    for theme in ("light", "dark"):
+                        page.emulate_media(color_scheme=theme)
+                        expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                        assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                        audit = contrast(page, "#handoff-desk", theme)
+                        assert not audit["failed"], audit["failed"]
+                        if folder:
+                            root.screenshot(path=Path(folder) / f"due-{width}-{theme}.png", animations="disabled")
+                    if folder:
+                        (Path(folder) / f"time-{width}.txt").write_text(str(elapsed), encoding="utf8")
+
+                # A second sender moves the first document past the cursor while the editor is reading.
+                root.get_by_label("Lọc theo khách hàng").select_option("")
+                expect(rows).to_have_count(100)
+                expect(rows.first).to_have_attribute("data-document", soon["deliverable_id"])
+                accepted(desk.decide(desk.alice, soon, "changes_requested", note="Thêm mã màu."))
+                accepted(api.post(desk.base + "/reviews/" + soon["id"] + "/resend", headers=desk.owner["headers"], json={
+                    "expected_revision": 1, "digest": soon["digest"], "expires_at": (utcnow() + timedelta(days=1)).isoformat(),
+                    "message": "Mời xem lại.", "request_key": uuid4().hex}))
+                more.press("Enter")
+                retry = root.get_by_role("button", name="Tìm lại", exact=True)
+                expect(retry).to_be_focused()
+                expect(rows).to_have_count(0)
+                retry.press("Enter")
+                expect(rows).to_have_count(100)
+                expect(state).to_have_value("with_customer")
+                more.press("Enter")
+                expect(rows).to_have_count(102)
+                expect(rows.last).to_have_attribute("data-document", soon["deliverable_id"])
+                expect(rows.last).to_contain_text("Đã gửi phiên bản 2")
+        finally:
+            browser.close()

@@ -52,6 +52,7 @@ jobs:
             'tests/test_handoff_outcome.py::test_handoffs_page_across_equal_timestamps_and_recheck_the_cursor_scope[sqlite]' \
             'tests/test_handoff_outcome.py::test_handoffs_classify_an_unanswered_share_at_the_exact_deadline[sqlite]' \
             'tests/test_handoff_outcome.py::test_handoffs_filter_returns_before_paging_and_stop_counting_the_old_decision_after_resend[sqlite]' \
+            'tests/test_handoff_outcome.py::test_handoffs_waiting_page_by_deadline_then_receipt_and_recheck_resends[sqlite]' \
             'tests/test_handoff_outcome.py::test_an_internal_guide_producer_is_excluded_before_handoff_search[sqlite]' \
             'tests/test_localization.py::test_handover_candidates_select_the_newest_translation_before_checking_who_may_send_it[sqlite]' \
             'tests/test_localization.py::test_handover_candidates_are_private_to_the_document_and_its_tenant_approvers[sqlite]' \
@@ -103,6 +104,7 @@ jobs:
             'tests/test_handoff_outcome.py::test_handoffs_page_across_equal_timestamps_and_recheck_the_cursor_scope[postgres]' \
             'tests/test_handoff_outcome.py::test_handoffs_classify_an_unanswered_share_at_the_exact_deadline[postgres]' \
             'tests/test_handoff_outcome.py::test_handoffs_filter_returns_before_paging_and_stop_counting_the_old_decision_after_resend[postgres]' \
+            'tests/test_handoff_outcome.py::test_handoffs_waiting_page_by_deadline_then_receipt_and_recheck_resends[postgres]' \
             'tests/test_localization.py::test_handover_candidates_recheck_the_approved_revision_and_the_brief[postgres]' \
             'tests/test_localization.py::test_translation_queue_keeps_identical_documents_separate_and_rechecks_the_latest_translation[postgres]' \
             'tests/test_tool_broker.py::test_ai_tool_queue_is_scoped_to_the_approver_client_and_tenant[postgres]' \

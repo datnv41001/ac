@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS212 · Ưu tiên hạn phản hồi · 02/01/2027
+
+Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Bản giao](docs/DEVELOPMENT.md#ưu-tiên-hạn-phản-hồi-ms212) xếp bản đang chờ theo hạn gần nhất trước khi phân trang. Tiếp AD-15. Kiểm việc che từ khóa và dữ liệu khách trong log, lỗi 422 và lỗi máy chủ khi tìm bản giao trên SQLite và PostgreSQL. Giữ cổng mô hình và quyền phát hành.
+
 ## MS211 · Hạn phản hồi theo khách · 02/01/2027
 
 Đối chiếu SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Bản giao](docs/DEVELOPMENT.md#hạn-phản-hồi-ms211) lọc bản khách trả sửa, quá hạn và còn chờ theo phiên bản hiện tại. Tiếp AD-39, ưu tiên hạn gần nhất trong nhóm chờ khách qua nhiều trang. Kiểm trùng hạn, đổi hạn khi gửi lại và quyền xem. Giữ cổng mô hình.

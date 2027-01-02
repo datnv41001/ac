@@ -3,7 +3,7 @@ revision. Everything is derived on read. The stored run state stays `awaiting_qa
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Query
-from sqlalchemy import and_, case, func, or_, select, text
+from sqlalchemy import and_, case, func, literal, or_, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_planner, product_guide_runtime, product_guide_studio
@@ -154,7 +154,7 @@ def handoffs(
     user: User = Depends(current_user),
     db: Session = Depends(get_db),
 ):
-    """One row per shared document. A cursor names the last receipt and its priority under these filters."""
+    """One row per shared document. Waiting receipts use earliest deadline first. Other views keep returns first, then newest shares."""
     member = staff(db, user, tenant_id)
     d, r, e, run = Deliverable, ClientReview, ReviewEntry, WorkforceRun
     if any("\x00" in value for value in (client_id, cursor, q) if value):
@@ -167,7 +167,14 @@ def handoffs(
     # Match the same title and preview as state() without hashing every candidate in Python.
     current = and_(d.status == "shared", d.title == r.title, d.content["client_preview"].as_string() == r.preview)
     returned = and_(e.kind.in_(("rejected", "changes_requested")), current)
-    priority = case((returned, 0), else_=1)
+    # Reserve a separate cursor rank for the deadline order. The same receipt
+    # can appear in the send history, but its neighbours there are different.
+    waiting = response_state == "with_customer"
+    priority = literal(2) if waiting else case((returned, 0), else_=1)
+    sort_at = r.expires_at if waiting else r.created_at
+
+    def ordering(rank, at, receipt):
+        return (at.asc(), receipt) if waiting else (rank, at.desc(), receipt)
 
     # Internal guides have no customer publication path (delivery.share).
     # Check the actual producer, using ix_workforce_deliverable, before even the accent fallback probe.
@@ -176,7 +183,7 @@ def handoffs(
         run.knowledge["registry"]["workflow"].as_string() == product_guide_runtime.RELEASE,
     ).exists()
     scope = (
-        select(d.id, priority.label("priority"), r.created_at.label("sent_at"), r.id.label("receipt"), e.kind.label("terminal")).select_from(d)
+        select(d.id, priority.label("priority"), sort_at.label("sort_at"), r.id.label("receipt"), e.kind.label("terminal")).select_from(d)
         .join(newest, newest.c.deliverable_id == d.id)
         .join(r, and_(r.tenant_id == d.tenant_id, r.deliverable_id == d.id, r.version == newest.c.version))
         .outerjoin(e, and_(e.tenant_id == r.tenant_id, e.review_id == r.id, e.kind != "comment"))
@@ -200,19 +207,20 @@ def handoffs(
     if cursor:
         # A resend or a move to the returned group invalidates the old position.
         rank, _, receipt = cursor.partition(":")
-        anchor = db.execute(scope.where(r.id == receipt, priority == int(rank))).one_or_none() if rank in ("0", "1") and receipt else None
+        anchor = db.execute(scope.where(r.id == receipt, priority == int(rank))).one_or_none() if rank in ("0", "1", "2") and receipt else None
         if anchor is None:
             raise HTTPException(422, "Cursor unavailable; refresh the list")
+        later = sort_at > anchor.sort_at if waiting else sort_at < anchor.sort_at
         scope = scope.where(or_(
             priority > anchor.priority,
-            and_(priority == anchor.priority, r.created_at < anchor.sent_at),
-            and_(priority == anchor.priority, r.created_at == anchor.sent_at, r.id > anchor.receipt),
+            and_(priority == anchor.priority, later),
+            and_(priority == anchor.priority, sort_at == anchor.sort_at, r.id > anchor.receipt),
         ))
     # Sort only keys. Load the working copies for the page and one more, not all matching versions.
-    page = scope.order_by(priority, r.created_at.desc(), r.id).limit(limit + 1).subquery()
+    page = scope.order_by(*ordering(priority, sort_at, r.id)).limit(limit + 1).subquery()
     rows = db.execute(
         select(d, page.c.priority, page.c.receipt, page.c.terminal).join(page, page.c.id == d.id).where(d.tenant_id == tenant_id)
-        .order_by(page.c.priority, page.c.sent_at.desc(), page.c.receipt)
+        .order_by(*ordering(page.c.priority, page.c.sort_at, page.c.receipt))
     ).all()
     documents = [row[0] for row in rows[:limit]]
     more = len(rows) > limit

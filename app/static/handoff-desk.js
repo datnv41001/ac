@@ -145,7 +145,15 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       chip.dataset.tone = tones[row.state] || 'attention';
       add(item, 'small', scope.document(row.document));
       if (byRun) add(item, 'p', 'Lượt chạy ' + row.run.id.slice(0, 8));
-      if (row.sent && !row.decision?.current) add(item, 'p', 'Đã gửi ' + version(row.sent) + ' lúc ' + when(row.sent.at) + ', hạn trả lời ' + when(row.sent.expires_at));
+      const byDeadline = !byRun && response === 'with_customer';
+      if (row.sent && !row.decision?.current) {
+        const sent = 'Đã gửi ' + version(row.sent) + ' lúc ' + when(row.sent.at);
+        if (byDeadline) {
+          const due = add(add(item, 'p'), 'strong', 'Hạn trả lời ');
+          add(due, 'time', when(row.sent.expires_at)).dateTime = row.sent.expires_at;
+          add(item, 'p', sent);
+        } else add(item, 'p', sent + ', hạn trả lời ' + when(row.sent.expires_at));
+      }
       const answer = row.decision;
       if (answer) {
         add(item, 'p', (answer.current ? '' : 'Lần trước: ') + decisions[answer.kind] + ' ' + version(answer) + ' lúc ' + when(answer.at)
@@ -153,7 +161,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
         if (answer.note) add(item, 'p', (answer.kind === 'approved' ? 'Ý kiến: ' : 'Lý do: ') + answer.note).className = 'handoff-reason';
       }
       if (row.returned && role==='viewer') add(item, 'p', 'Biên tập viên sửa theo phản hồi rồi gửi QA.');
-      if (next[row.state]) add(item, 'p', next[row.state]);
+      if (!byDeadline && next[row.state]) add(item, 'p', next[row.state]);
       if (byRun) continue;
       const actions = add(item, 'div');
       actions.className = 'handoff-actions';
@@ -244,6 +252,13 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       query = search.value.trim();
       return read();
     }
+    function restart() {
+      discard();
+      status.textContent = 'Danh sách đã thay đổi. Hãy tìm lại từ đầu.';
+      const retry = button(bottom, 'Tìm lại', start);
+      retry.className = 'secondary';
+      if (document.body.dataset.screen === 'deliverables') retry.focus();
+    }
     async function read(cursor, shared) {
       if (ticket !== request) return;
       if (!cursor) discard();
@@ -265,27 +280,23 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
         page = await (shared || api(url + (params.size ? '?' + params : '')));
       } catch (error) {
         if (!active()) return;
-        if (cursor && [401, 403, 404, 409, 422].includes(error.status)) {
-          discard();
-          status.textContent = 'Danh sách đã thay đổi. Hãy tìm lại từ đầu.';
-          button(bottom, 'Tìm lại', start).className = 'secondary';
-          return;
-        }
+        if (cursor && [401, 403, 404, 409, 422].includes(error.status)) return restart();
         status.textContent = 'Chưa tải được bản giao. Hãy thử lại.';
         button(bottom, 'Thử lại', () => read(cursor)).className = 'secondary';
         return;
       }
       if (!active()) return;
-      const fresh = [];
+      // A resend can move an earlier document past a still-valid cursor.
+      // Keeping the first row would leave its old receipt and deadline on screen.
       for (const row of page.items) {
-        if (seen.has(row.document.id)) continue;
+        if (seen.has(row.document.id)) return restart();
         seen.add(row.document.id);
-        fresh.push(row);
       }
       const previous = list.lastElementChild;
-      draw(list, fresh, tenant, role, false);
+      draw(list, page.items, tenant, role, false);
       status.textContent = seen.size ? 'Đang hiển thị ' + seen.size + ' bản giao.'
         : selected || response || query ? 'Không có bản giao phù hợp.' : 'Chưa có tài liệu nào được gửi cho khách.';
+      if (seen.size && response === 'with_customer') status.textContent += ' Hạn gần nhất trước.';
       if (page.more && page.next && page.next !== cursor) {
         const more = button(bottom, 'Xem thêm bản giao', () => read(page.next));
         more.id = 'handoff-more'; more.className = 'secondary';

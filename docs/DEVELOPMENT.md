@@ -85,6 +85,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 50. MS209 kiểm [phạm vi bản giao](#đúng-bản-giao-ms209). CI nhánh thêm sáu ca Chromium trên SQLite.
 51. MS210 kiểm [tìm phản hồi](#tìm-phản-hồi-ms210) qua API và trên Chromium với 101 tài liệu.
 52. MS211 kiểm [hạn phản hồi](#hạn-phản-hồi-ms211), bản được gửi lại và bộ lọc kết hợp.
+53. MS212 kiểm [thứ tự hạn phản hồi](#ưu-tiên-hạn-phản-hồi-ms212) và gửi lại khi đang chuyển trang.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -221,3 +222,22 @@ python -m pytest -q tests/browser_handoff_search.py tests/browser_run_again.py::
 ```
 
 Lùi đồng bộ máy chủ, giao diện và tệp ghi nhận môi trường về `a6ef4757` nếu cần. Không thay đổi cấu trúc dữ liệu.
+
+## Ưu tiên hạn phản hồi MS212
+
+Trong **Bản giao**, chọn **Chờ khách**. Hạn trả lời gần nhất đứng trước và được in đậm ngay trên giờ gửi. Có thể chọn một khách hoặc tìm theo từ khóa. **Xem thêm bản giao** tiếp tục theo thứ tự này. Các nhóm khác giữ thứ tự cũ.
+
+[GET handoffs](../app/handoff_outcome.py) với `state=with_customer` xếp hạn tăng dần, rồi mã biên nhận tăng dần khi trùng hạn. Cả hai khóa đều áp dụng trước khi giới hạn số dòng. Dùng nguyên giá trị `next` cho `cursor` cùng bộ lọc. Khi đổi bộ lọc hoặc nâng cấp từ MS211, bắt đầu lại ở trang đầu.
+
+Khi bản ở mốc chuyển trang hết hạn hoặc được gửi lại, mốc cũ bị từ chối. Nếu gửi lại khiến một tài liệu đã xem xuất hiện lần nữa ở trang sau, chọn **Tìm lại** để đọc từ đầu và giữ bộ lọc. Danh sách không tự cập nhật theo thời gian thực. Làm mới để nhận các thay đổi khác.
+
+Kiểm với dữ liệu giả, đặt `AMC_MS212_SCREENSHOTS` ngoài Git để thu sáu ảnh. Chỉ chạy dòng PostgreSQL trong lab đã cấu hình theo mục 5 của sổ.
+
+```bash
+python -m pytest -q tests/test_handoff_outcome.py -k '(handoffs_ or internal_guide_producer or every_other_end or only_the_staff) and sqlite'
+AMC_TEST_PG=1 python -m pytest -q tests/test_handoff_outcome.py -k '(handoffs_ or every_other_end) and postgres'
+python -m pytest -q tests/browser_handoff_search.py::test_waiting_handoffs_show_nearest_deadline_before_newer_shares tests/browser_handoff_search.py::test_filter_handoffs_by_current_response tests/test_interface_style.py
+python -m pytest -q tests/browser_handoff_search.py::test_waiting_handoffs_show_nearest_deadline_before_newer_shares tests/browser_handoff_search.py::test_find_customer_decision_beyond_a_hundred_documents tests/browser_run_again.py::test_a_refused_document_is_sent_again_from_the_desk -k 'waiting_handoffs or 390'
+```
+
+Nếu cần, lùi đồng bộ API, giao diện và tệp ghi nhận môi trường về `01535e19`. Không đổi cấu trúc dữ liệu.
