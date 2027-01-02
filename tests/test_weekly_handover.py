@@ -168,6 +168,39 @@ def test_work_nobody_reported_late_is_on_the_list_once_its_day_has_passed(api, a
     accepted(week.hand(work, [week.line(p, days=due) for p in days]))
 
 
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_work_named_again_in_a_newer_week_is_taken_there_and_no_longer_by_the_person_of_the_old_one(api, agency, monkeypatch):
+    week, clock = Week(api, agency), Store.now
+    helper = reader(api, week.owner, "editor")
+    week.sandbox("delay_work_order", package_id="landing", slip_days=1, reason="Nội dung duyệt trễ")
+    first = accepted(week.hand(accepted(week.work()), [week.line(p, days=9) for p in ("landing", "seo", "calendar")]))
+    monkeypatch.setattr(Store, "now", lambda s: clock(s) + timedelta(days=7))
+    next_week = (date.fromisoformat(week.monday) + timedelta(days=7)).isoformat()
+    week.sandbox("delay_work_order", package_id="calendar", slip_days=2, reason="Chờ lịch quay")
+    work = accepted(week.work(week=next_week))
+    late = {i["package_id"] for i in work["items"]}
+    assert late == {"calendar"}
+    second = accepted(week.hand(work, [week.line(p, helper, days=9) for p in late]))
+
+    def moved():
+        return {line["package_id"]: (line["moved_to"], bool(line["accepted_at"])) for line in accepted(week.listed())[1]["lines"]}
+    assert moved() == {p: (next_week if p in late else None, False) for p in ("landing", "seo", "calendar")}
+    taken = accepted(week.accept(first))  # what nobody named again is still theirs, and only that
+    assert set(taken["packages"]) == {"landing", "seo", "calendar"} - late
+    assert moved() == {p: (next_week if p in late else None, p not in late) for p in ("landing", "seo", "calendar")}
+    accepted(week.accept(second, helper))
+    assert all(line["accepted_at"] and not line["moved_to"] for line in accepted(week.listed())[0]["lines"])
+
+    # the newer week names everything: the old handover has nothing left to accept
+    week.sandbox("delay_work_order", package_id="landing", slip_days=1, reason="Trễ thêm")
+    work = accepted(week.work(week=next_week))
+    other = reader(api, week.owner, "editor")
+    assert {"landing", "seo", "calendar"} <= {i["package_id"] for i in work["items"]}
+    accepted(week.hand(work, [week.line(i["package_id"], other, days=30) for i in work["items"]]))
+    answer = week.accept(first)
+    assert (answer.status_code, answer.json()["detail"]) == (409, "This work was handed over again in a newer week")
+
+
 def test_a_unit_past_its_day_is_late_until_the_customer_side_accepted_it():
     from app.weekly_handover import items_of
 

@@ -63,12 +63,10 @@ def _handovers(desk):
         Record.tenant_id == desk.tenant, Record.operation == weekly_handover.HAND, cast(Record.result, Text).contains(desk.me)))
     found = []
     for campaign in (desk.campaigns[ident] for ident in mine.all() if ident in desk.campaigns):
-        named = set()
         for handover in weekly_handover.handovers(desk.store(campaign.client_id, campaign.brand_id), campaign.id):
             if handover["state"] != "current" or not weekly_handover.open_week(handover["week"], desk.now):
                 continue
-            lines = [line for line in handover["lines"] if line["receiver_id"] == desk.me and not line["accepted_at"] and line["package_id"] not in named]
-            named |= {line["package_id"] for line in handover["lines"]}
+            lines = [line for line in handover["lines"] if line["receiver_id"] == desk.me and not line["accepted_at"] and not line["moved_to"]]
             if lines:
                 found.append(_row("handover", "receiver", _place(campaign, area="handover", week=handover["week"]), campaign, min(line["new_due"] for line in lines), id=handover["id"],
                                   week=handover["week"], packages=[line["package_id"] for line in lines]))

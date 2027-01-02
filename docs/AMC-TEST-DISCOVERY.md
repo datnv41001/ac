@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 227 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 105 tệp khai báo 189 hàm kiểm thử.
+Trong 229 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 107 tệp khai báo 193 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 99 | 178 |
+| Trực tiếp | 101 | 182 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -42,9 +42,11 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_campaign_brief_pair.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_brief_pair.py` |
 | `tests/browser_campaign_engine.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_engine.py` |
 | `tests/browser_campaign_lab.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_lab.py` |
+| `tests/browser_case_split.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_case_split.py` |
 | `tests/browser_change_points.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_points.py` |
+| `tests/browser_change_sets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_sets.py` |
 | `tests/browser_channel_edition.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_channel_edition.py` |
-| `tests/browser_claim_sheets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_claim_sheets.py` |
+| `tests/browser_claim_sheets.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_claim_sheets.py` |
 | `tests/browser_commercial.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_commercial.py` |
 | `tests/browser_contracts.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_contracts.py` |
 | `tests/browser_customer_assets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_customer_assets.py` |
@@ -123,7 +125,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_unsaved_guard.py` | 14 | Trực tiếp | `python -m pytest -q -rs tests/browser_unsaved_guard.py` |
 | `tests/browser_variance.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_variance.py` |
 | `tests/browser_webhooks.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_webhooks.py` |
-| `tests/browser_weekly_handover.py` | 7 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_handover.py` |
+| `tests/browser_weekly_handover.py` | 8 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_handover.py` |
 | `tests/browser_weekly_report.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_report.py` |
 | `tests/browser_workspace_focus.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_focus.py` |
 | `tests/browser_workspace_journey.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_journey.py` |

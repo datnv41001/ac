@@ -236,7 +236,7 @@ SCREENS = {
     "WF-13": ("production-studios.js", "/mobile-check"),
     "WF-14": (None, "/contact-sequences"),
     "WF-15": ("influence-desk.js", "/influence/briefs"),
-    "WF-16": (None, "/case-splits"),
+    "WF-16": ("catalog.js", "/case-splits"),
     "WF-17": ("figure-snapshots.js", "/figures"),
     "WF-18": ("weekly-report.js", "/weekly-report"),
     "WF-19": ("optimization-questions.js", "/optimization-questions"),

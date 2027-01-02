@@ -4,3 +4,8 @@
 #claim-sheets .item-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--amc-space-2)}
 #claim-sheets-tools:not([hidden]){display:block;margin-block:var(--amc-space-3)}
 #claim-sheets-paper .lead-alert{max-width:52rem}
+/* Printed from the menu of the browser, nobody read the sources again: the sheet stays off the paper. */
+@media print{
+  body:not([data-weekly-print]) #claim-sheets-paper>*{display:none}
+  body:not([data-weekly-print]) #claim-sheets-paper:not(:empty)::before{content:"Hãy in bằng nút «In phiếu» để hệ thống kiểm lại hiệu lực của từng câu."}
+}

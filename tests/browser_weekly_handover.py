@@ -221,6 +221,23 @@ def test_of_two_approvers_one_hands_over_and_the_other_reads_again_and_loses_not
     expect(box.locator("fieldset .engine-error:visible")).to_have_count(1)
 
 
+def test_a_handover_made_between_the_two_reads_is_shown_before_it_can_be_replaced(desk):
+    desk.late()
+    page = desk.enter(desk.lead, route="#/overview")
+
+    def overtake(route):  # the list was read without it; a colleague hands over before the work is read
+        assert desk.hand(desk.work().json(), [desk.line(package, note="Của đồng nghiệp") for package in LATE]).status_code == 201
+        route.continue_()
+    page.route(WORK, overtake, times=1)
+    page.evaluate("hash => { location.hash = hash; }", f"#/campaigns?campaign={desk.cid}")
+    box = panel(page)
+    expect(box.get_by_role("heading", name="Bàn giao bản 1")).to_be_visible()
+    expect(box.locator(".handover-sheet")).to_contain_text("Của đồng nghiệp")
+    box.get_by_text("Giao lại việc còn mở", exact=True).click()
+    expect(box.get_by_role("button", name="Giao bản 2, thay bản 1")).to_be_visible()
+    expect(unit(box, "seo").get_by_label("Ghi chú")).to_have_value("Của đồng nghiệp")
+
+
 def test_a_lost_answer_keeps_the_text_and_the_second_try_makes_no_second_handover(desk):
     page = desk.late().enter(desk.owner)
     box = panel(page)

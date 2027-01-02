@@ -87,18 +87,25 @@ def items_of(units, rows, approved_on, monday, today):
 
 
 def handovers(s, campaign_id):
-    """Every handover of the campaign, the newest first, with the acceptance of each line."""
-    accepted, rows, newest = {}, [], {}
+    """Every handover of the campaign, the newest first, with the acceptance of each line. `moved_to` is the newer week whose handover in
+    force names the same work: it is taken there, and nobody accepts it here any more."""
+    accepted, rows, newest, named = {}, [], {}, {}
     for row in s.db.scalars(s.query(Record).where(Record.operation.in_((HAND, ACCEPT)), Record.result["campaign_id"].as_string() == campaign_id)):
         if row.operation == HAND:
             rows.append(row.result)
         else:
-            accepted[row.result["handover_id"], row.result["receiver_id"]] = row.result["accepted_at"]
+            accepted.update({(row.result["handover_id"], row.result["receiver_id"], package): row.result["accepted_at"] for package in row.result["packages"]})
     for row in rows:
         newest[row["week"]] = max(row["revision"], newest.get(row["week"], 0))
-    return [{**row, "state": "current" if row["revision"] == newest[row["week"]] else "replaced",
-             "lines": [{**line, "accepted_at": accepted.get((row["id"], line["receiver_id"]))} for line in row["lines"]]}
-            for row in sorted(rows, key=lambda r: (r["week"], r["revision"]), reverse=True)]
+    found = []
+    for row in sorted(rows, key=lambda r: (r["week"], r["revision"]), reverse=True):
+        current = row["revision"] == newest[row["week"]]
+        found.append({**row, "state": "current" if current else "replaced", "lines": [
+            {**line, "accepted_at": accepted.get((row["id"], line["receiver_id"], line["package_id"])),
+             "moved_to": week if (week := named.get(line["package_id"])) and week > row["week"] else None} for line in row["lines"]]})
+        if current:
+            named = {line["package_id"]: row["week"] for line in row["lines"]} | named
+    return found
 
 
 def open_week(week, now):
@@ -169,6 +176,9 @@ def accept(campaign_id: str, handover_id: str, body: Acceptance, s=Depends(_stor
             missing()
         if found["state"] != "current" or found["digest"] != body.digest:
             conflict("The handover changed; read it again")
+        mine = [line for line in mine if not line["moved_to"]]
+        if not mine:
+            conflict("This work was handed over again in a newer week")
         if mine[0]["accepted_at"]:
             conflict("You already accepted this handover")
         return {"campaign_id": campaign_id, "handover_id": handover_id, "digest": body.digest, "receiver_id": s.actor,

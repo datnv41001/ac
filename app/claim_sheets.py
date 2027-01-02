@@ -124,10 +124,22 @@ def view(store, sheet):
 @router.get("")
 def claim_sheets(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     store = sales_store(db, user, tenant_id, campaign_id)
+    known = {}
+
+    def holds(sheet):
+        """Every sentence of the sheet still rests on a source in force; each claim is looked up once for the whole list."""
+        for evidence in (e for c in sheet["claims"] for e in c["evidence"]):
+            ident = (evidence["claim"] or evidence["source"])["id"]
+            if ident not in known:
+                known[ident] = in_force(store, evidence)
+            if not known[ident]:
+                return False
+        return True
+
     rows = db.scalars(sheets(store, campaign_id).order_by(KnowledgeCommand.effective_at.desc(), KnowledgeCommand.id)).all()
     return [
         {**{k: r.result[k] for k in ("id", "deliverable_id", "title", "qa_revision", "content_digest")}, "claims": len(r.result["claims"]),
-         "issued_at": stamp(r.effective_at), "status": status(store, r.result)}
+         "issued_at": stamp(r.effective_at), "status": status(store, r.result), "in_force": holds(r.result)}
         for r in rows
     ]
 

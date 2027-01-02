@@ -203,7 +203,7 @@ def test_sales_reads_and_prints_the_basis_of_an_approved_text(api, lab, tmp_path
             # 6. The text is edited again: the sheet says that it is no longer the newest.
             desk.edit(desk.body.splitlines()[1])
             block.get_by_role("button", name="Tải lại").click()
-            expect(row.locator(".state-chip")).to_have_text("Đã có bản mới")
+            expect(row.locator(".state-chip")).to_have_text(["Đã có bản mới", "Có câu hết hiệu lực"])
             expect(sheet).to_contain_text("Trạng thái: Đã có bản mới")
 
             # 7. The role ends while the page is open: the block goes with it.
@@ -240,5 +240,81 @@ def test_sales_reads_and_prints_the_basis_of_an_approved_text(api, lab, tmp_path
             assert not guest.evaluate("performance.getEntriesByType('resource').some(e => e.name.endsWith('/claim-sheets'))")
             assert not errors, errors
             (out / "metrics.json").write_text(json.dumps({"synthetic": True, "browser": browser.version, "readings": readings}, indent=2), encoding="utf-8")
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+@pytest.mark.parametrize("lab", [COFFEE], indirect=True, ids=["coffee"])
+def test_the_sheet_on_the_screen_is_the_one_that_is_printed_and_an_old_form_hands_nothing_over(api, lab):  # noqa: F811
+    desk, _, _ = lab
+    cid, tenant = desk.campaign.rsplit("/", 1)[1], desk.owner["tenant"]
+    sales = desk.sales()
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def enter(actor, route):
+                page = browser.new_page(viewport={"width": 1440, "height": 900})
+                page.goto(f"{origin}/?workspace={tenant}#/{route}")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_label("Mật khẩu").press("Enter")
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                return page
+
+            def hand_over(text):
+                terms = desk.edit(text)
+                accepted(desk.review(terms))
+                return terms
+            first = hand_over(desk.body)
+            accepted(desk.issue(first))
+            second = hand_over(desk.body + "\n" + desk.layout)
+            approver = enter(desk.owner, "reviews")
+            work = approver.locator("#review-panel")
+            work.get_by_text("Soạn và bàn giao cho khách", exact=True).click()
+            work.get_by_label("Bản làm việc").select_option(desk.did)
+            hand = work.get_by_role("button", name="Giao căn cứ cho Sales")
+            hand.click()
+            expect(approver.locator("#notice")).to_contain_text("Đã giao căn cứ cho Sales.")
+            old, new = (f"Lần lưu {terms['expected_qa_revision']}" for terms in (first, second))
+
+            # The newer sheet does not arrive: the older one stays on the screen, and that one is printed.
+            page = enter(sales, f"campaigns?campaign={cid}")
+            block, paper = page.locator("#claim-sheets"), page.locator("#claim-sheets-paper")
+            rows = block.locator("#claim-sheets-list .item")
+            rows.filter(has_text=old).get_by_role("button").click()
+            expect(paper).to_contain_text(old)
+            latest = next(s["id"] for s in accepted(desk.get(desk.owner)) if s["qa_revision"] == second["expected_qa_revision"])
+            page.route("**/claim-sheets/" + latest, lambda route: route.abort(), times=1)
+            rows.filter(has_text=new).get_by_role("button").click()
+            expect(block.locator("#claim-sheets-notice")).to_contain_text("Chưa đọc được phiếu căn cứ.")
+            expect(paper).to_contain_text(old)
+            page.evaluate("window.printed = 0; window.print = () => { window.printed++; }; 0")
+            block.get_by_role("button", name="In phiếu").click()
+            page.wait_for_function("() => window.printed === 1")
+            expect(page.locator("#weekly-print")).to_contain_text(old)
+            expect(page.locator("#weekly-print")).not_to_contain_text(new)
+            page.evaluate("dispatchEvent(new Event('afterprint'))")
+            rows.filter(has_text=new).get_by_role("button").click()
+            expect(paper).to_contain_text(new)
+
+            # Printed from the menu of the browser the sources are not read again, so the sheet stays off the paper.
+            page.emulate_media(media="print")
+            expect(paper.locator("article")).to_be_hidden()
+            assert "In phiếu" in paper.evaluate("e => getComputedStyle(e, '::before').content")
+            page.emulate_media(media="screen")
+
+            # A source is withdrawn: the list says so before any sheet is opened.
+            expect(rows.get_by_text("Có câu hết hiệu lực")).to_have_count(0)
+            accepted(withdraw(api, desk.owner, desk.data))
+            block.get_by_role("button", name="Tải lại").click()
+            expect(rows.get_by_text("Có câu hết hiệu lực")).to_have_count(2)
+
+            # The form of a text that was edited since: the server finds the sheet made before, which is no success.
+            desk.edit(desk.body)
+            hand.click()
+            expect(approver.locator("#notice")).to_contain_text("Nội dung đã có bản mới")
+            assert len(accepted(desk.get(desk.owner))) == 2
         finally:
             browser.close()

@@ -6,7 +6,7 @@ function createClaimSheets(api) {
   const panel=by('claim-sheets'), where=by('claim-sheets-campaign'), notice=by('claim-sheets-notice'), list=by('claim-sheets-list');
   const tools=by('claim-sheets-tools'), paper=by('claim-sheets-paper');
   const STATES={current:'Đang dùng',superseded:'Đã có bản mới'}, KINDS={product:'sản phẩm',service:'dịch vụ',market:'thị trường'};
-  let tenant='', role='', actor='', campaigns=[], cid='', asked='', opened='', turn=0;
+  let tenant='', role='', actor='', campaigns=[], cid='', asked='', opened='', wanted='', turn=0;
   const node=(parent,tag,text,name)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(name)n.className=name;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid);
   const local={timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric'};
@@ -14,7 +14,7 @@ function createClaimSheets(api) {
   const campaignName=()=>campaigns.find(c=>c.id===cid)?.name||'';
   const withdrawn=sheet=>sheet.claims.some(c=>c.evidence.some(e=>!e.in_force));
 
-  function clear() {turn++;opened='';panel.hidden=tools.hidden=true;notice.textContent=where.textContent='';list.replaceChildren();paper.replaceChildren();}
+  function clear() {turn++;opened=wanted='';panel.hidden=tools.hidden=true;notice.textContent=where.textContent='';list.replaceChildren();paper.replaceChildren();}
   function choose(id) {clear();cid=id;if(id)void load();}
 
   function basis(item,evidence) {
@@ -73,13 +73,15 @@ function createClaimSheets(api) {
       node(about,'small','Giao ngày '+day(row.issued_at)+' · Lần lưu '+row.qa_revision);
       const chip=node(actions,'span',STATES[row.status],'state-chip');
       if(row.status!=='current')chip.dataset.tone='attention';
+      if(!row.in_force)node(actions,'span','Có câu hết hiệu lực','state-chip').dataset.tone='attention';
       const button=node(actions,'button','Mở phiếu','secondary');button.type='button';
       button.setAttribute('aria-label','Mở phiếu '+row.title+', giao ngày '+day(row.issued_at));
-      button.onclick=async()=>{opened=row.id;if(await load())paper.querySelector('article').focus();};
+      button.onclick=async()=>{wanted=row.id;if(await load())paper.querySelector('article').focus();};
     }
   }
   // Returns the open sheet as it stands now, or nothing. An answer that arrives after another choice is dropped.
-  async function load() {
+  // `opened` names the sheet on the screen; one that is only asked for takes its place when it has arrived.
+  async function load(id=wanted || opened) {
     const mine=++turn, late=()=>mine!==turn;
     notice.textContent='';
     try {
@@ -90,12 +92,14 @@ function createClaimSheets(api) {
       }
       panel.hidden=false;where.textContent='Chiến dịch: '+campaignName();
       const items=await api(root()+'/claim-sheets');
-      const sheet=!late() && items.some(row=>row.id===opened) ? await api(root()+'/claim-sheets/'+encodeURIComponent(opened)) : null;
+      const sheet=!late() && items.some(row=>row.id===id) ? await api(root()+'/claim-sheets/'+encodeURIComponent(id)) : null;
       if(late())return null;
+      wanted='';opened=id;
       rows(items);show(sheet);
       return sheet;
     } catch(error) {
       if(late())return null;
+      wanted='';
       if([401,403,404].includes(error.status))clear();
       else notice.textContent='Chưa đọc được phiếu căn cứ. '+error.message;
       return null;
@@ -103,7 +107,7 @@ function createClaimSheets(api) {
   }
   by('claim-sheets-reload').onclick=()=>load();
   by('claim-sheets-print').onclick=async()=>{
-    const sheet=await load();  // read again: a source may have been withdrawn since the sheet was opened
+    const sheet=await load(opened);  // read again: a source may have been withdrawn since the sheet was opened
     if(!sheet)return;
     if(withdrawn(sheet)){notice.textContent='Không in được vì có câu không còn hiệu lực. Hãy hỏi quản trị viên.';return;}
     printSheet(write(document.createElement('div'),sheet,new Date()));

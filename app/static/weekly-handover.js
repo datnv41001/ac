@@ -16,6 +16,7 @@ function createWeeklyHandover(api, mayLeave) {
     ['The new day cannot lie in the past','Có ngày mới đã qua. '],
     ['A handover is made for this week','Chỉ giao được việc của tuần này hoặc tuần trước. '],
     ['The handover changed','Bản bàn giao này đã được thay thế. Hãy đọc bản mới rồi nhận lại. '],
+    ['This work was handed over again','Việc này đã được giao lại ở tuần mới hơn. Hãy chọn tuần đó. '],
     ['You already accepted','Bạn đã nhận phần này rồi. '],
   ];
   let tenant='', role='', user='', campaigns=[], cid='', week='', list=null, work=null, form=null, rows=new Map(), planned=false, sending=false, epoch=0, place=0;
@@ -32,7 +33,7 @@ function createWeeklyHandover(api, mayLeave) {
   const weeks=()=>{const now=today(), monday=shift(now,-((new Date(now).getUTCDay()+6)%7));return [monday,shift(monday,-7)];};
   const approver=()=>role==='owner' || role==='admin';
   const campaign=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid), root=()=>campaign()+'/weekly-handovers';
-  const pending=handover=>handover.state==='current' ? handover.lines.filter(line=>line.receiver_id===user && !line.accepted_at) : [];
+  const pending=handover=>handover.state==='current' ? handover.lines.filter(line=>line.receiver_id===user && !line.accepted_at && !line.moved_to) : [];
   const typed=()=>[...rows.values()].some(row=>row.typed());
   const tell=text=>{notice.textContent=text.trim();notice.focus();};
 
@@ -179,8 +180,8 @@ function createWeeklyHandover(api, mayLeave) {
     for(const given of handover.lines) {
       const row=node(box,'div',null,'handover-row'), top=node(row,'div',null,'handover-head');
       node(top,'h5',unit(given.package_id));
-      const chip=node(top,'span',given.accepted_at ? 'Đã nhận '+moment(given.accepted_at) : 'Chưa nhận','state-chip');
-      if(current && !given.accepted_at)chip.dataset.tone='attention';
+      const chip=node(top,'span',given.accepted_at ? 'Đã nhận '+moment(given.accepted_at) : given.moved_to ? 'Đã giao lại ở tuần từ '+day(given.moved_to) : 'Chưa nhận','state-chip');
+      if(current && !given.accepted_at && !given.moved_to)chip.dataset.tone='attention';
       const what=node(row,'p','Người nhận: ');
       node(what,'strong',amcStaff.name(given.receiver_id));what.append('. Ngày mới: ');node(what,'strong',day(given.new_due));what.append('.');
       facts(row,handover.items.find(item=>item.package_id===given.package_id),local(Date.parse(handover.handed_at)));
@@ -240,6 +241,8 @@ function createWeeklyHandover(api, mayLeave) {
       planned=plan;
       const read=approver() && plan ? await api(root()+'/'+week+'/work') : null;
       if(turn!==epoch)return false;
+      // Somebody handed over between the two reads: «replaces number N» must never name a number this page does not show.
+      if(read && read.revision!==list.reduce((top,h)=>h.week===week ? Math.max(top,h.revision) : top,0))return load();
       work=read;notice.textContent='';
       if(work)drawWork();
       else if(!plan)workBox.replaceChildren(node(null,'p','Chiến dịch chưa có kế hoạch được duyệt nên chưa có việc để giao lại.','empty'));
