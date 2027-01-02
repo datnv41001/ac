@@ -23,7 +23,7 @@
 | Thành viên và khách đã bị gỡ quyền | Trưởng bộ phận, danh sách nhân sự | Người phục hồi ghi, trưởng bộ phận kiểm | Giữ khóa |
 | Chi phí AI, khoản thu, khoản hoàn | Chứng từ và cổng thanh toán | Người giữ sổ | Giữ nguyên khoản tạm giữ, không tự bù |
 
-Nhập lại mọi lời từ chối nhận tin trước khi có bất kỳ tin nào ra ngoài. Theo bản tin EY tháng 10/2026 (chưa đối chiếu văn bản gốc), Nghị định 330/2026/NĐ-CP phạt việc tiếp tục sau khi người ta đã rút đồng ý. Cần luật sư xác nhận.
+Nhập lại mọi lời từ chối nhận tin trước khi có bất kỳ tin nào ra ngoài. Nghị định 330/2026/NĐ-CP có mức phạt riêng cho việc không ngừng xử lý dữ liệu khi người ta đã rút đồng ý (Điều 45 khoản 1) và cho việc thực hiện yêu cầu rút chậm hạn (Điều 44 khoản 3). Nguồn: [toàn văn trên trang một công ty luật](https://yplawfirm.vn/van-ban/nghi-dinh-330-2026-nd-cp/), do đội nghiên cứu đọc ngày 02/01/2027. Cần luật sư xác nhận.
 
 ## 3. Mở lại theo ba bậc, mỗi bậc một chữ ký
 
