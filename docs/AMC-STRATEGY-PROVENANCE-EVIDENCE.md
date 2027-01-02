@@ -80,3 +80,47 @@ python scripts/provenance_chain.py --evidence "$EVIDENCE" --out "$RECEIPT" --sum
 ```
 
 Biên nhận đầy đủ và hồ sơ đầu vào có thể chứa thông tin riêng. Giữ ngoài Git. Mã thoát 1 báo có mâu thuẫn. Mã 0 vẫn có thể còn trường thiếu. Luôn xem số `missing` và từng mắt xích trước khi kết luận. Phép kiểm này không thay đổi quyền hoặc gửi tài liệu. Có thể lùi công cụ về MS202, giữ nguyên bằng chứng và kiểm thủ công ba trường vừa bổ sung.
+
+## Từ kế hoạch đã duyệt tới câu trả lời của khách (AD-39)
+
+Ngày 02/01/2027, mức L3 trong phòng lab, dữ liệu tổng hợp. Hành trình `tests/browser_strategy_chain.py` chạy trên PostgreSQL và Chromium, từ kế hoạch đã duyệt tới lúc khách duyệt bản gửi lần hai, rồi gọi công cụ kiểm chuỗi trên chính cơ sở dữ liệu đó.
+
+Trong các lần chạy này, khách không đọc câu nào do AI viết. Chuỗi cho thấy một kế hoạch đã duyệt đi qua mô hình đã ghim, QA, lần khách trả lại, bản sửa và lần khách duyệt, mỗi hồ sơ nêu đúng hồ sơ kế tiếp.
+
+### Đọc trạng thái nào
+
+Người dùng đọc kết quả của tài liệu: «Đã qua QA, chưa gửi khách», «Đang chờ khách», «Khách trả lại để sửa», «Khách đã duyệt». Danh sách lượt chạy ở Tổng quan và Đội ngũ AI hiện cùng chữ với màn bàn giao. Trước đây hai danh sách này vẫn ghi «Đã chuyển sang QA» sau khi khách đã trả lời.
+
+Trạng thái lưu `awaiting_qa` chỉ cho biết bộ xử lý đã giao xong bản nháp. Trạng thái này được giữ vì bộ xử lý, ràng buộc của migration 005 và màn sửa nội dung đang dùng. Công cụ kiểm chuỗi so kết quả của tài liệu, không so trạng thái lưu. `GET …/workforce/runs` trả `outcome` cạnh `state`.
+
+### Ai làm gì trong lần chạy thử
+
+Mô hình chỉ viết bản nháp. Người biên tập, người ký độc lập, người duyệt của agency và khách đều do kịch bản đóng vai. Mỗi bước trong `steps.json` ghi ai làm. Kịch bản thay những trường hệ thống không cho ký và giữ các trường còn lại. `draft-fields.json` ghi từng trường do ai viết, giữ hay thay và lý do. Kết quả này không đo công sức hay chất lượng biên tập.
+
+### Kết quả
+
+| Lần chạy | Mã nguồn | Đã kiểm | Thiếu | Lệch | Theo thiết kế | Trường mô hình viết, được giữ |
+|---|---|---|---|---|---|---|
+| Máy giả `tests/fixture_model.py` | 656d9245 | 15 | 3 | 0 | 1 | 7 viết, 0 giữ |
+| Mô hình đã ghim, lần 1 | a7d42585 | 17 | 1 | 0 | 1 | 7 viết, 1 giữ |
+| Mô hình đã ghim, lần 2 | a7d42585 | Dừng ở màn khách, chưa kiểm chuỗi | | | | 7 viết, 1 giữ |
+| Mô hình đã ghim, lần 3 | 7c33e538 | 17 | 1 | 0 | 1 | 7 viết, 1 giữ |
+
+Lần 2 dừng vì phép thử tìm một khối chữ, trong khi màn khách còn hiện phần thay đổi so với bản trước. Sản phẩm và mô hình không lỗi. Lần 3 đi hết chuỗi và có biên nhận, nhưng pytest ghi thêm một lỗi khi tắt máy chủ thử vì một kết nối trình duyệt bị ngắt. Máy chủ thử đã được sửa ở 656d9245 và kiểm lại với máy giả. Ba lần gửi cùng yêu cầu và nhận cùng kết quả ở cả ba vai. Các lần này chạy trước khi ghép thay đổi về thứ tự trường của AD-51.
+
+Với máy giả, hai mắt xích về mô hình đã ghim cũng thiếu, đúng như phải có. Mắt xích còn thiếu ở mọi lần chạy là `delivered_text_traced_to_model`.
+
+Với mô hình đã ghim, trường được giữ duy nhất là kênh, một chữ «web» đã có trong phạm vi được duyệt. Sáu trường bị thay vì không có căn cứ (năm trường) hoặc chỉ lặp lại tên sản phẩm (một trường). Mỗi lần chạy gọi mô hình bốn lượt: ba lượt viết bản nháp, một lượt gửi lại yêu cầu cũ đã biết kết quả.
+
+| Mắt xích mới hoặc đổi cách đo | Kiểm gì |
+|---|---|
+| `provenance_names_the_three_links` | Kế hoạch đã duyệt, biên nhận xếp việc và bản khách nhận trong khối nguồn gốc khớp hồ sơ đã lưu |
+| `customer_answer_reaches_the_agency` | Câu trả lời agency đọc được khớp mục khách đã ghi cho đúng phiên bản |
+| `model_server_is_the_pinned_one` | Bản dựng, mã ảnh container, mã băm trọng số đọc trong container và một yêu cầu cũ trả đúng kết quả đã lưu |
+| `delivered_text_traced_to_model` | Số đoạn do mô hình tự viết có trong bản khách nhận. Chữ chép từ brief hoặc trùng đề xuất của Studio không tính |
+| `customer_can_open_plan` | `by_design` khi khách mở được bản gửi, thấy đúng sáu trường công khai và địa chỉ kế hoạch trả 404 với khách, 200 với agency |
+
+### Giới hạn
+
+1. Bản khách nhận do Studio soạn từ dữ kiện đã duyệt, không lấy chữ từ bản nháp của mô hình. Vì vậy `delivered_text_traced_to_model` vẫn là `missing`. Chuỗi chứng minh nguồn gốc và bàn giao, không chứng minh mô hình viết được nội dung cho khách.
+2. Một kế hoạch, một ngành, một thị trường. Chưa có người dùng thật.

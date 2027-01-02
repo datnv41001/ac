@@ -253,6 +253,26 @@ python -m pytest -q tests/browser_handoff_search.py::test_waiting_handoffs_show_
 
 Nếu cần, lùi đồng bộ API, giao diện và tệp ghi nhận môi trường về `01535e19`. Không đổi cấu trúc dữ liệu.
 
+## Chuỗi từ kế hoạch tới câu trả lời của khách (AD-39)
+
+Cần PostgreSQL lab với cơ sở dữ liệu tên bắt đầu bằng `amc_test`, đã chạy migration, và Chromium. Hành trình tự nhập `catalog/research-strategy-v3.json` vào cơ sở dữ liệu đó. Mặc định dùng máy giả, không gọi mô hình.
+
+```sh
+AMC_TEST_PG=1 AMC_CHAIN_EVIDENCE="$EVIDENCE" python -m pytest -q -s tests/browser_strategy_chain.py
+```
+
+Chạy với mô hình đã ghim bằng cùng lệnh, thêm các biến sau. Mỗi lần gọi mô hình bốn lượt.
+
+| Biến | Giá trị |
+|---|---|
+| `AMC_CHAIN_MODEL` | `pinned` |
+| `AMC_LOCAL_MODEL_URL` | Địa chỉ loopback, kết thúc bằng `/v1` |
+| `AMC_EVAL_MODEL_FILE` | Tệp trọng số đã ghim |
+| `AMC_CHAIN_CONTAINER` | Tên container mô hình đang mở địa chỉ trên |
+| `AMC_CHAIN_KNOWN_ANSWER` | Tệp JSON có `key`, `variant`, `payload` của một yêu cầu đã lưu kết quả |
+
+Giữ thư mục bằng chứng ngoài Git. Cách đọc kết quả và giới hạn ở [bằng chứng truy nguồn](AMC-STRATEGY-PROVENANCE-EVIDENCE.md#từ-kế-hoạch-đã-duyệt-tới-câu-trả-lời-của-khách-ad-39).
+
 ## Đo truy vấn (AD-23)
 
 `tests/measure_queries.py` tạo một tổ chức giả lập qua API (tối đa 60 đến 100 bản ghi mỗi danh sách), đọc 49 danh sách và màn hình tính toán, rồi ghi số câu lệnh, thời gian và mã băm của câu trả lời. Hai bản mã đọc cùng một tệp SQLite nên so được trực tiếp. Số câu lệnh không phụ thuộc máy. Thời gian thì có.
