@@ -87,6 +87,10 @@ SCENARIOS = {
     "personal_brand_journey_1": "test_personal_brand_journey::test_a_complaint_about_the_person_is_taken_over_by_somebody_by_name",
     "personal_brand_journey_2": "test_personal_brand_journey::test_a_changed_claim_about_the_person_and_a_boast_without_a_fact_stop",
     "post_check": "test_post_check::test_a_platform_reminder_is_passed_by_an_administrator_with_a_reason_and_never_by_an_editor",
+    "posted_log_1": "test_posted_log::test_a_person_takes_the_card_the_machine_names_and_a_later_plan_rewrites_nothing",
+    "posted_log_2": "test_posted_log::test_a_wrong_entry_goes_with_its_reason_and_frees_its_link",
+    "posted_log_3": "test_posted_log::test_a_sample_week_has_the_four_kinds_and_says_unknown_until_it_is_closed",
+    "posted_log_4": "test_posted_log::test_a_file_is_read_line_by_line_and_saves_nothing",
     "post_board": "test_post_board::test_a_post_goes_from_an_idea_to_its_hour_through_the_approval_of_another_person",
     "personal_brand_journey_3": "test_personal_brand_journey::test_an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session",
     "product_guide_mailbox": "test_product_guide_mailbox::test_content_report_and_withdrawal_overlap",
@@ -596,6 +600,21 @@ SWEPT = {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/check": "path:brand_id path:card_id path:client_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/check-passes": "body:key path:brand_id path:card_id path:client_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/checks": "body:key path:brand_id path:card_id path:client_id path:tenant_id",
+    },
+    "posted_log_1": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log": "body:key path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log/{entry_id}/card": "body:card_id body:expected_card_id body:key path:brand_id path:client_id path:entry_id path:tenant_id",
+    },
+    "posted_log_2": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log/{entry_id}/end": "body:key path:brand_id path:client_id path:entry_id path:tenant_id",
+    },
+    "posted_log_3": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log": "body:entries.card_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log/weeks": "body:key path:brand_id path:client_id path:tenant_id",
+    },
+    "posted_log_4": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log/file": "path:brand_id path:client_id path:tenant_id",
     },
     "post_board": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": "path:brand_id path:client_id path:tenant_id",

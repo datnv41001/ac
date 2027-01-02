@@ -1,0 +1,21 @@
+/* Posts that went out (C2): places only, the look comes from the shared layers. */
+#posted-log{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+#posted-log[hidden]{display:none}
+#posted-log :is(button,select,input:not([type=checkbox]),summary){min-height:44px}
+#posted-view,#posted-import{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+#posted-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.75rem;max-width:56rem;align-items:end}
+#posted-form > button{justify-self:start}
+#posted-form :is(input,select){width:100%;min-width:0}
+.posted-actions{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:end}
+.posted-actions > :is(strong,span){align-self:center;min-width:0}
+.posted-actions label{flex:1 1 12rem;max-width:28rem;min-width:0;margin:0}
+.posted-actions :is(input,select){width:100%;min-width:0}
+.posted-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.posted-list li{display:block;min-width:0;overflow-wrap:anywhere}
+.posted-list :is(p,form,details){margin:.35rem 0}
+.posted-list a{display:inline-block;padding-block:.7rem;margin-inline-end:.75rem}
+#posted-log summary{padding-block:.7rem;cursor:pointer}
+.posted-check{display:flex;gap:.6rem;align-items:center;min-height:44px}
+.posted-total{font-weight:600}
+.posted-alert{padding:.6rem .8rem;border-radius:var(--amc-radius-inner);background:var(--warn-bg);overflow-wrap:anywhere}
+#posted-log .posted-alert :is(p,strong){margin:.2rem 0;color:var(--warn)}

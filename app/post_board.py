@@ -126,8 +126,12 @@ def _written(s, body, card, at):
 @router.get("")
 def board(s=Depends(reader)):
     """Every card without its text, which is read when a card is opened."""
+    from .posted_log import posted  # it reads the cards of this module
+
+    out = posted(s)
     return {"today": aware(s.now()).astimezone(ZONE).date().isoformat(),
-            "cards": [{**{k: v for k, v in card.items() if k != "text"}, "has_text": bool(card["text"])} for card in cards(s).values()]}
+            "cards": [{**{k: v for k, v in card.items() if k != "text"}, "has_text": bool(card["text"]), "posted_at": out.get(card["card_id"])}
+                      for card in cards(s).values()]}
 
 
 @router.get("/{card_id}")

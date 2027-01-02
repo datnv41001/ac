@@ -125,19 +125,19 @@ def lines(text, separator, most):
         raise NotCsv(f"Line {begin} is not valid CSV; check its quotation marks") from None
 
 
-def suggested(cells):
+def suggested(cells, known=KNOWN):
     """{column: field}. A heading that occurs twice, or two headings for one field, is left to the person."""
-    fields = [KNOWN.get(heading(cell)[0]) for cell in cells]
+    fields = [known.get(heading(cell)[0]) for cell in cells]
     return {n: field for n, field in enumerate(fields) if field and fields.count(field) == 1}
 
 
-def find_header(text):
+def find_header(text, known=KNOWN):
     hint = re.match(r'"?sep=([,;\t])"?\r?\n', text)
     best, problem = None, "There is no line of headings here"
     for candidate in [hint[1]] if hint else [",", ";", "\t"]:
         try:
             for number, cells in lines(text, candidate, HEAD):
-                score = len(suggested(cells)), len(cells)
+                score = len(suggested(cells, known)), len(cells)
                 if number > bool(hint) and (best is None or score > best[0]):
                     best = score, candidate, number, cells
         except NotCsv as wrong:  # a wrong separator breaks quoted cells

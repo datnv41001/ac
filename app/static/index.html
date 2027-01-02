@@ -29,6 +29,8 @@
   <script src="/static/post-board.js" defer></script>
   <link rel="stylesheet" href="/static/post-check.css">
   <script src="/static/post-check.js" defer></script>
+  <link rel="stylesheet" href="/static/posted-log.css">
+  <script src="/static/posted-log.js" defer></script>
   <link rel="stylesheet" href="/static/request-reader.css">
   <script src="/static/request-reader.js" defer></script>
   <link rel="stylesheet" href="/static/optimization-questions.css">
@@ -504,6 +506,19 @@
             <button type="button" role="tab" id="post-board-tab-week" data-tab="week" aria-controls="post-board-view" aria-selected="false" tabindex="-1">Lịch tuần</button>
           </div>
           <div id="post-board-view" role="tabpanel" aria-labelledby="post-board-tab-board"></div>
+        </section>
+        <section id="posted-log" data-screen="campaigns" class="panel" aria-labelledby="posted-log-title" hidden>
+          <h2 id="posted-log-title">Bài đã đăng</h2>
+          <p>So lịch biên tập với bài thực tế. Số liệu do người nhập, chưa kiểm trên kênh.</p>
+          <div class="posted-actions">
+            <label>Thương hiệu của sổ<select id="posted-brand"></select></label>
+            <label>Tính là trễ sau (phút)<input id="posted-late" data-unsaved="never" type="number" min="0" max="1440" step="1" value="60"></label>
+            <button type="button" id="posted-reload" class="secondary">Đọc lại</button>
+          </div>
+          <details id="posted-new"><summary>Ghi bài đã đăng</summary><form id="posted-form"></form></details>
+          <details id="posted-load"><summary>Nhập từ tệp CSV</summary><p>Cần cột Ngày đăng, Giờ đăng và Liên kết. Có thêm Kênh và Tiêu đề thì tốt.</p><label>Chọn tệp CSV<input id="posted-files" type="file" accept=".csv,text/csv"></label><div id="posted-import"></div></details>
+          <p id="posted-notice" role="status" aria-live="polite"></p>
+          <div id="posted-view"></div>
         </section>
         <section id="quarter-strategy" data-screen="campaigns" class="engine-card" aria-labelledby="quarter-title" hidden>
           <h3 id="quarter-title">Chiến lược quý</h3>

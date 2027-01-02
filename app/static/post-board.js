@@ -31,7 +31,7 @@ function createPostBoard(api, mayLeave) {
   const weekday=date=>new Date(date+'T00:00:00Z').getUTCDay(), monday=date=>later(date,-(weekday(date)+6)%7);
   const short=date=>date.slice(8,10)+'/'+date.slice(5,7), named=date=>WEEKDAYS[weekday(date)]+' '+short(date);
   const stamp=value=>new Date(value).toLocaleString('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',dateStyle:'short',timeStyle:'short'});
-  const late=c=>!['scheduled','dropped'].includes(c.state) && [c.due,day(c)].some(date=>date && date<today);
+  const late=c=>!c.posted_at && !['scheduled','dropped'].includes(c.state) && [c.due,day(c)].some(date=>date && date<today);
   const facts=c=>CHANNELS[c.channel]+(c.publish_at ? ' · đăng '+hour(c)+' '+named(day(c)) : ' · chưa có giờ đăng')+(c.due ? ' · hạn '+short(c.due) : '');
 
   function targets(c) {
@@ -85,6 +85,7 @@ function createPostBoard(api, mayLeave) {
     add(box,'p',inWeek && c.publish_at ? hour(c)+' · '+CHANNELS[c.channel] : facts(c));
     add(box,'p',amcStaff.name(c.person_id,'Chưa giao'));
     if(inWeek)add(box,'span',STATES[c.state],'state-chip');
+    if(c.posted_at)add(box,'span','Đã đăng '+c.posted_at.slice(11,16)+' '+short(c.posted_at),'state-chip'); // said in the log of posts (C2)
     if(late(c))add(box,'span','Quá hạn','state-chip').dataset.tone='attention';
     if(!writes())return;
     mover(box,c);
