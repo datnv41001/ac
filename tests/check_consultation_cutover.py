@@ -65,7 +65,7 @@ def run(container=None, physical_copy=False):
                 before = previous(query)
                 assert before["status"] == 200 and before["data"]["receipts"]
             old_marker, rows = history(active)
-            assert old_marker != "campaign-role-desk/10" and rows
+            assert old_marker != "campaign-role-desk/11" and rows
             assert not planning(active) and core(active) == 26
             refuse(STARTUP, ROOT, active, b"schema migrations")
             if physical_copy:
@@ -76,7 +76,7 @@ def run(container=None, physical_copy=False):
             for _ in range(2):
                 subprocess.run(PUBLISH, cwd=ROOT, env=active, check=True)
                 assert planning(active)
-                assert history(active) == ("campaign-role-desk/10", rows) and core(active) == TARGET
+                assert history(active) == ("campaign-role-desk/11", rows) and core(active) == TARGET
             # There is no order in which both releases start on one schema: the old one is refused from here on.
             refuse(STARTUP, old, active, b"schema migrations")
             refuse(PUBLISH, old, active, b"Unknown schema version")

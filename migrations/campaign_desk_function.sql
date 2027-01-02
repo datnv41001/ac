@@ -4,6 +4,7 @@ DECLARE
  q jsonb := doc::jsonb; t text:=q->>'tenant_id'; c text:=q->>'client_id'; b text:=q->>'brand_id'; cid text:=q->>'campaign_id';
  u text:=current_setting('amc.user_id',true); r text:=q->>'role'; subject text:=q->>'subject'; op text:=q->>'mode';
  grant_id text; sources jsonb; items jsonb; notes jsonb; replay jsonb; v jsonb; prior jsonb; seq integer; eligible boolean; allowed boolean; event jsonb;
+ open_plan text; running jsonb; said jsonb; moq jsonb; lacks jsonb;
 BEGIN
  IF amc_acl.valid_knowledge_append('campaign_role_desk',doc,proof) IS NOT TRUE
  OR amc_acl.knowledge_read(t,'internal') IS NOT TRUE OR q->>'actor' IS DISTINCT FROM u
@@ -80,8 +81,16 @@ BEGIN
  AND k.operation IN ('campaign_sandbox_v2','campaign_desk_feedback') AND k.result->>'campaign_id'=cid;
  -- Issue only a scoped reference and public claim identifiers. The caller checks current
  -- consent independently and reruns the public offer selector before a commercial decision.
- IF op='advice' THEN
-  IF r NOT IN ('sales_recipient','business_owner') OR NOT EXISTS(
+ -- `intake` asks the same of the plan in force before anybody records a new request (A11), and returns only what its form shows.
+ IF op IN ('advice','intake') THEN
+  IF op='intake' THEN
+   IF r NOT IN ('sales_recipient','marketing_operator') THEN RETURN NULL; END IF;
+   SELECT a.result->>'id' INTO open_plan FROM public.knowledge_commands a
+   WHERE (a.tenant_id,a.client_id,a.brand_id)=(t,c,b) AND a.operation='campaign_plan_approve'
+     AND a.visibility='restricted' AND a.result->>'campaign_id'=cid
+   ORDER BY (a.result->>'revision')::integer DESC LIMIT 1;
+   IF open_plan IS NULL THEN RETURN jsonb_build_object('state','no_plan'); END IF;
+  ELSIF r NOT IN ('sales_recipient','business_owner') OR NOT EXISTS(
     SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads'
       AND x#>>'{value,id}'=q->>'rfq_id'
       AND (x#>'{value,landing_source}' IS NOT NULL OR (
@@ -90,10 +99,14 @@ BEGIN
           AND x#>'{value,sales_accepted}'='true'::jsonb AND x#>>'{value,contact_purpose}'='quote_request'
           AND x#>>'{value,state}' IN ('accepted','quoted')))
       AND (x#>>'{value,assignee_id}'=u OR (r='business_owner' AND x#>>'{value,opportunity,status}'='draft'))
-  ) THEN RETURN NULL; END IF;
+  ) THEN RETURN NULL;
+  ELSE
+   SELECT x#>>'{value,plan_id}' INTO open_plan FROM jsonb_array_elements(items) x
+   WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id';
+  END IF;
   -- Profile writers lock the company before the brand. Never wait in reverse order.
   IF NOT pg_try_advisory_xact_lock_shared(hashtextextended('workspace-company:'||t||':'||c,1))
-    THEN RETURN NULL; END IF;
+    THEN RETURN CASE WHEN op='intake' THEN jsonb_build_object('state','busy') END; END IF;
   PERFORM 1 FROM public.campaigns WHERE (tenant_id,brand_id,id)=(t,b,cid) FOR SHARE;
   -- Match company_objectives.lock_subject before reading the latest decision.
   PERFORM pg_advisory_xact_lock_shared(hashtextextended('objective:'||t||':'||c||':'||obj.subject,3))
@@ -104,8 +117,7 @@ BEGIN
     AND EXISTS (SELECT FROM public.knowledge_commands k CROSS JOIN LATERAL jsonb_each(k.result::jsonb->'manifests') ref
                 WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_plan'
                   AND k.result->>'campaign_id'=cid AND ref.value->>'id'=snap.id
-                  AND k.result->>'id'=(SELECT x#>>'{value,plan_id}' FROM jsonb_array_elements(items) x
-                                      WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'));
+                  AND k.result->>'id'=open_plan);
   WITH head AS (
     -- Choose the most recently approved revision BEFORE comparing the RFQ or its sources.
     SELECT a.result::jsonb AS approval FROM public.knowledge_commands a
@@ -177,20 +189,30 @@ BEGIN
           AND coalesce((kr.data->>'valid_until')::timestamptz,'infinity'::timestamptz)>clock_timestamp()
       )
   )
-  SELECT jsonb_build_object('plan_id',plan->>'id','plan_digest',plan->>'digest',
+  SELECT CASE WHEN op='intake' THEN jsonb_build_object('state','ready',
+    'plan',jsonb_strip_nulls(jsonb_build_object('id',plan->'id','product_id',plan->'product_id','product',plan->'product',
+      'selling_unit',plan->'selling_unit','buyer_action',plan->'buyer_action','secondary_conversions',plan->'secondary_conversions',
+      'intake_contract',CASE WHEN jsonb_typeof(plan->'intake_contract')='object' THEN jsonb_build_object(
+        'action',plan#>'{intake_contract,action}','qualification',jsonb_build_object('minimum_order_quantities',
+        coalesce(plan#>'{intake_contract,qualification,minimum_order_quantities}','[]'::jsonb))) END)),
+    'taken',EXISTS(SELECT FROM public.knowledge_commands k WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b)
+      AND k.operation IN ('campaign_sandbox_v1','campaign_sandbox_v2') AND k.result->>'campaign_id'=cid
+      AND k.result->>'entity'='leads' AND k.result->>'entity_id'=q->>'rfq_id'))
+   ELSE jsonb_build_object('plan_id',plan->>'id','plan_digest',plan->>'digest',
     'intake_contract_digest',plan#>>'{intake_contract,digest}',
     'product_id',plan->>'product_id','selling_unit',plan->>'selling_unit',
     'claims',(SELECT jsonb_agg(DISTINCT kr.id)
               FROM checked JOIN public.knowledge_dependencies d ON d.snapshot_id=checked.id
               JOIN public.knowledge_revisions kr ON kr.id=d.revision_id
               WHERE (d.tenant_id,d.client_id,d.brand_id)=(t,c,b) AND (kr.tenant_id,kr.client_id,kr.brand_id)=(t,c,b)
-                AND kr.kind='claim' AND kr.visibility='public'))
+                AND kr.kind='claim' AND kr.visibility='public')) END
   INTO v FROM current_plan
   WHERE jsonb_typeof(plan->'manifests')='object' AND plan->'manifests'<>'{}'::jsonb
     AND (SELECT count(*) FROM checked)=(SELECT count(*) FROM jsonb_each(plan->'manifests'))
-    AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'
+    AND (op='intake' OR EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'
       AND x#>>'{value,plan_id}'=plan->>'id'
-      AND (x#>>'{value,landing_source,plan_digest}'=plan->>'digest' OR NOT ((x->'value') ? 'landing_source')));
+      AND (x#>>'{value,landing_source,plan_digest}'=plan->>'digest' OR NOT ((x->'value') ? 'landing_source'))));
+  IF op='intake' AND v IS NULL THEN RETURN jsonb_build_object('state','stale'); END IF;
   RETURN v;
  END IF;
  IF op='inspect' THEN
@@ -212,6 +234,69 @@ BEGIN
    RETURN jsonb_build_object('items',items,'feedback',notes,'sequence',seq,'replay',replay,'sources',coalesce(sources,'{}'::jsonb));
  END IF;
  v=q->'row'; event=v->'result';
+ -- A11. Sales and the coordinator record a request that did not exist: revision 1, nobody in charge, no money, no promise. Every fact
+ -- the writer could bend is computed again here: the plan, the product, the unit, what is missing and the state that follows from it.
+ IF v->>'operation'='campaign_sandbox_v2' AND event->>'kind'='rfq' THEN
+   IF op IS DISTINCT FROM 'append' OR r NOT IN ('sales_recipient','marketing_operator') OR replay IS NOT NULL
+   OR (q->>'prior_revision')::integer IS DISTINCT FROM 0
+   OR (v->>'tenant_id',v->>'client_id',v->>'brand_id',v->>'actor',v->>'visibility',v->>'key') IS DISTINCT FROM (t,c,b,u,'restricted'::text,q->>'key')
+   OR EXISTS(SELECT FROM public.knowledge_commands k WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b)
+      AND k.operation IN ('campaign_sandbox_v1','campaign_sandbox_v2') AND k.result->>'campaign_id'=cid
+      AND k.result->>'entity'='leads' AND k.result->>'entity_id'=event->>'entity_id')
+   THEN RAISE insufficient_privilege; END IF;
+   SELECT k.result::jsonb INTO running FROM (
+     SELECT a.result::jsonb AS signed FROM public.knowledge_commands a
+     WHERE (a.tenant_id,a.client_id,a.brand_id)=(t,c,b) AND a.operation='campaign_plan_approve'
+       AND a.visibility='restricted' AND a.result->>'campaign_id'=cid
+     ORDER BY (a.result->>'revision')::integer DESC LIMIT 1) latest
+   JOIN public.knowledge_commands k ON k.result->>'id'=signed->>'id' AND k.result->>'digest'=signed->>'digest'
+   WHERE (k.tenant_id,k.client_id,k.brand_id)=(t,c,b) AND k.operation='campaign_plan'
+     AND k.visibility='restricted' AND k.result->>'campaign_id'=cid;
+   prior:=event->'value'; said:=prior->'manual_consent';
+   moq:=CASE WHEN running#>>'{intake_contract,action}'='rfq'
+     THEN coalesce(running#>'{intake_contract,qualification,minimum_order_quantities}','[]'::jsonb) END;
+   IF (event-'value' = jsonb_build_object('id',v->'id','actor',u,'campaign_id',cid,'plan_id',running->'id','entity','leads',
+         'entity_id',event->'entity_id','recorded_at',event->'recorded_at','kind','rfq','desk_role',r,'step','record','sequence',seq,
+         'intake_writer','business-intake/1','origin','manual')
+     AND coalesce(event->>'entity_id','')<>''
+     -- Equality, so that no other field comes in: no assignee, deal, landing page or ticket.
+     AND prior-ARRAY['occurred_at','last_event_at','quantity','location','required_date','contact_purpose','channel','manual_consent',
+         'place_id','source_id','place_reason','minimum_order_quantities','missing','state']
+       = jsonb_build_object('id',event->'entity_id','revision',1,'plan_id',running->'id','session_id',NULL,
+         'product_id',running->'product_id','unit',running->'selling_unit','assignee_id',NULL,'gross_vnd',0,'refunded_vnd',0,
+         'sales_accepted',false,'quoted',false,'ordered',false,'confirmed',false,'feedback','[]'::jsonb)
+     AND jsonb_typeof(running->'selling_unit')='string'
+     AND prior->>'channel' IN ('phone','zalo','showroom','website','other','unknown')
+     AND (prior->>'occurred_at')::timestamptz<=clock_timestamp() AND prior->'last_event_at'=prior->'occurred_at'
+     AND prior->'minimum_order_quantities' IS NOT DISTINCT FROM moq
+     AND (prior->>'quantity' IS NULL OR prior->>'quantity' ~ '^[0-9]{1,12}([.][0-9]{1,3})?$')
+     AND (prior->>'required_date' IS NULL OR prior->>'required_date' ~ '^[0-9]{4}-[0-9]{2}-[0-9]{2}$')
+     AND prior->>'contact_purpose'=CASE WHEN prior ? 'manual_consent' THEN 'quote_request' ELSE 'none' END
+     AND (NOT prior ? 'manual_consent' OR said=jsonb_build_object('channel',said->'channel','given_at',said->'given_at',
+           'evidence',said->'evidence','version','v1','purpose','quote_request','granted',true)
+         AND said->>'channel' IN ('phone','message','showroom') AND btrim(said->>'evidence')<>''
+         AND (said->>'given_at')::timestamptz<=(prior->>'occurred_at')::timestamptz)
+     AND (NOT prior ?| ARRAY['place_id','source_id','place_reason']
+         OR prior->'source_id'='null'::jsonb AND prior->'place_reason'='null'::jsonb
+         AND EXISTS(SELECT FROM public.knowledge_commands k WHERE (k.tenant_id,k.client_id)=(t,c)
+             AND k.operation='intake_place' AND k.result->>'id'=prior->>'place_id')
+         AND NOT EXISTS(SELECT FROM public.knowledge_commands k WHERE (k.tenant_id,k.client_id)=(t,c)
+             AND k.operation='intake_place_end' AND k.result->>'id'=prior->>'place_id'))
+   ) IS NOT TRUE THEN RAISE insufficient_privilege; END IF;
+   lacks:=to_jsonb(array_remove(ARRAY[
+     CASE WHEN prior->>'quantity' IS NULL THEN 'quantity' END,
+     CASE WHEN coalesce(prior->>'location','')='' THEN 'location' END,
+     CASE WHEN prior->>'required_date' IS NULL THEN 'required_date' END,
+     CASE WHEN prior->>'contact_purpose'<>'quote_request' THEN 'permission_to_respond' END,
+     CASE WHEN jsonb_array_length(coalesce(moq,'[]'::jsonb))>1
+       OR jsonb_array_length(coalesce(moq,'[]'::jsonb))=1 AND (prior->>'quantity')::numeric<(moq->>0)::numeric
+       THEN 'commercial_moq' END],NULL));
+   IF prior->'missing' IS DISTINCT FROM lacks
+   OR prior->>'state' IS DISTINCT FROM CASE WHEN jsonb_array_length(lacks)=0 THEN 'qualified' ELSE 'received' END
+   THEN RAISE insufficient_privilege; END IF;
+   INSERT INTO public.knowledge_commands SELECT * FROM jsonb_populate_record(NULL::public.knowledge_commands,v);
+   RETURN event;
+ END IF;
  SELECT x->'value' INTO prior FROM jsonb_array_elements(items) x
  WHERE x->>'entity'=event->>'entity' AND x->'value'->>'id'=event->>'entity_id';
  allowed:=CASE WHEN v->>'operation'='campaign_desk_feedback' THEN r IN ('reviewer','business_owner')
@@ -307,4 +392,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/10';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/11';

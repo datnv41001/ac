@@ -49,6 +49,7 @@ PINNED = {
         "entity_id",
         "lines.product_id",
         "order_id",
+        "place_id",
         "plan_id",
         "request_id",
         "rfq_id",

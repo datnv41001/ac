@@ -11,6 +11,8 @@ function createCampaignRoleDesk(api,mayLeave) {
     reschedule:'Đổi lịch',cancel:'Hủy',complete:'Xác nhận hoàn thành',accept:'Tiếp nhận',reject:'Từ chối',
     review_feedback:'Gửi nhận xét',refer:'Giao tư vấn',consulting:'Đang tư vấn',awaiting_assignment:'Đủ điều kiện, chờ giao Sales',consultation:'Ghi nhận tư vấn'};
   let salesOptions=[], serviceOptions=null;
+  const reached={phone:'Điện thoại',zalo:'Zalo',showroom:'Cửa hàng',website:'Trang web',other:'Khác',unknown:'Chưa rõ'};
+  const sold={piece:'cái',box:'hộp',tonne:'tấn',service:'dịch vụ',machine:'máy',visit:'lượt',participant:'người',subscription_month:'tháng',subscription_year:'năm'};
   let tenant='', actor='', membership='', cid='', active='', epoch=0;
   const node=(parent,tag,text)=>{const n=document.createElement(tag); if(text!=null)n.textContent=text; parent.append(n);return n;};
   function field(form,label,type,options) {
@@ -2852,6 +2854,102 @@ function createCampaignRoleDesk(api,mayLeave) {
       node(box,'p','Hạn phản hồi Sales · '+(status[entry.deadline]||'Chưa rõ')+when).className='rfq-due';
     }
   }
+  /* A request by telephone, message or at the counter. It is saved with what the customer said, and waits for the coordinator. */
+  function newRequest(receipt) {
+    const box=node(controls,'details');
+    node(box,'summary','Ghi phiếu mới');
+    const body=node(box,'div');
+    box.id='rfq-new';
+    const said=node(controls,'p',receipt);said.id='rfq-new-notice';said.setAttribute('role','status');
+    const generation=epoch, path=root()+'/'+active;
+    let asked=false;
+    box.addEventListener('toggle',async()=>{
+      if(!box.open || asked)return;
+      asked=true;body.replaceChildren();
+      const wait=node(body,'p','Đang mở phiếu…');
+      try{
+        const found=await api(path+'/rfq-intake');
+        if(generation!==epoch)return;
+        wait.remove();
+        if(found.open)draw(found);
+        else {asked=false;node(body,'p',found.message).className='empty';}
+      }catch(error){
+        if(generation!==epoch)return;
+        asked=false;
+        if([401,403,404].includes(error.status)){await load();return;}
+        wait.textContent='Chưa mở được phiếu. Đóng lại rồi mở lần nữa.';
+      }
+    });
+    function draw({plan,places}){
+      const form=node(body,'form'), unit=sold[plan.unit]||plan.unit;
+      node(form,'strong','Mặt hàng · '+plan.product);
+      const channel=field(form,'Khách liên hệ qua',null,['unknown','phone','zalo','showroom','website','other'].map(key=>[key,reached[key]]));
+      const place=field(form,'Gặp khách ở đâu',null,[['','Chưa rõ nơi'],...places.map(p=>[p.id,p.code+' · '+p.name])]);
+      const at=field(form,'Lúc khách liên hệ (giờ Việt Nam)','datetime-local');
+      at.defaultValue=new Date(Date.now()+7*3600000).toISOString().slice(0,16);
+      at.addEventListener('input',()=>at.setCustomValidity(''));
+      const quantity=field(form,'Số lượng ('+unit+')','number');
+      const whole=!['m²','tonne','kg'].includes(plan.unit);
+      quantity.required=false;quantity.min=quantity.step=whole?'1':'0.001';
+      const location=field(form,'Nơi nhận hàng hoặc làm dịch vụ','text');
+      location.required=false;location.maxLength=200;
+      const day=field(form,'Ngày cần','date');day.required=false;
+      const answer=field(form,'Khách có đồng ý nhận báo giá không',null,[['','Chọn câu trả lời'],['yes','Có'],['no','Không, hoặc chưa hỏi']]);
+      answer.required=true;
+      const more=node(form,'div');
+      let by, words;
+      const through=()=>({phone:'phone',zalo:'message',showroom:'showroom'})[channel.value]||'';
+      answer.addEventListener('change',()=>{
+        more.replaceChildren();by=words=null;
+        if(answer.value==='no')node(more,'small','Phiếu được lưu để đếm. Chưa ai được gửi báo giá cho khách này.');
+        if(answer.value!=='yes')return;
+        by=field(more,'Khách đồng ý qua',null,[['','Chọn cách khách trả lời'],['phone','Điện thoại'],['message','Tin nhắn'],['showroom','Cửa hàng']]);
+        by.required=true;by.value=through();
+        words=field(more,'Khách nói gì','text');words.maxLength=200;words.pattern='.*\\S.*';
+      });
+      channel.addEventListener('change',()=>{if(by && !by.value)by.value=through();});
+      node(form,'small','Chưa biết thì để trống, bổ sung sau. Không ghi tên, số điện thoại hay email của khách ở đây. Liên hệ của khách nằm ở «Khách gửi biểu mẫu».');
+      const state=node(form,'p');state.id='rfq-form-notice';state.setAttribute('role','status');
+      let busy=false, previous='', request;
+      submit(form,'Lưu phiếu',async()=>{
+        if(busy || generation!==epoch)return;
+        const time=Date.parse(at.value+'+07:00');
+        if(!Number.isFinite(time) || time>Date.now()){
+          at.setCustomValidity('Chọn lúc khách đã liên hệ, không chọn giờ sắp tới.');
+          at.reportValidity();return;
+        }
+        const moment=new Date(time).toISOString();
+        const payload={kind:'rfq',plan_id:plan.id,occurred_at:moment,channel:channel.value,
+          ...(place.value?{place_id:place.value}:{}),...(quantity.value?{quantity:quantity.value}:{}),
+          ...(location.value.trim()?{location:location.value.trim()}:{}),...(day.value?{required_date:day.value}:{}),
+          ...(by?{manual_consent:{channel:by.value,given_at:moment,evidence:words.value.trim(),version:'v1'}}:{})};
+        const logical=JSON.stringify(payload);
+        // The same words sent again, after a lost answer or a second click, are the same request.
+        if(logical!==previous){previous=logical;request={...payload,request_id:crypto.randomUUID()};}
+        const save=form.querySelector('button[type=submit]');
+        busy=save.disabled=true;state.textContent='Đang lưu…';
+        try{
+          const {value}=await api(path+'/decisions','POST',request);
+          if(generation!==epoch)return;
+          const names={quantity:'số lượng',location:'nơi nhận',required_date:'ngày cần',commercial_moq:'số lượng theo mức đặt tối thiểu'};
+          const lacks=value.missing.map(key=>names[key]).filter(Boolean);
+          const note='Đã lưu phiếu '+value.id+'. '+(lacks.length?'Còn thiếu '+lacks.join(', ')+'. ':'')+
+            (value.contact_purpose==='quote_request'?'Phiếu đang chờ điều phối giao người phụ trách.':'Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.');
+          await load(note);
+          if(generation+1===epoch && document.activeElement===document.body)controls.querySelector('#rfq-new > summary')?.focus();
+        }catch(error){
+          if(generation!==epoch)return;
+          if([401,403,404].includes(error.status)){await load();return;}
+          state.textContent=error.status===422?'Xem lại các ô vừa ghi. Nơi nhận và lời khách không được có số điện thoại, email hay đường dẫn.':
+            error.message.startsWith('This place')?'Nơi gặp khách không mở vào lúc đó. Chọn nơi khác hoặc «Chưa rõ nơi».':
+            error.status===409?error.message:'Chưa lưu được phiếu. Bấm Lưu phiếu lần nữa, máy không tạo phiếu thứ hai.';
+        }finally{
+          busy=save.disabled=false;
+        }
+      });
+      channel.focus();
+    }
+  }
   function renderCase(x,wait,guide,task,assessment) {
     const value=x.value, card=node(cases,'article');card.className='panel';
     if(x.entity==='leads' && active==='service_assignee'){
@@ -2865,6 +2963,11 @@ function createCampaignRoleDesk(api,mayLeave) {
       const label=node(card,'span','Ghi theo lối cũ, không có văn bản báo giá.');
       label.className='state-chip';label.dataset.tone='attention';
       if(value.state==='ordered')node(card,'p','Quản trị viên xác nhận hoặc hủy đơn tại Tiếp nhận và bàn giao Sales, kèm lý do.');
+    }
+    if(x.entity==='leads' && value.channel){
+      const day=value.required_date?.split('-').reverse().join('/');
+      node(card,'p','Khách liên hệ qua · '+(reached[value.channel]||reached.unknown));
+      node(card,'p','Khách cần · '+(value.quantity?value.quantity+' '+(sold[value.unit]||value.unit):'chưa rõ số lượng')+' · '+(day?'ngày '+day:'chưa rõ ngày'));
     }
     if(value.intake){
       node(card,'strong','Phiếu khách đã gửi');
@@ -3245,7 +3348,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       notice.textContent=all?overview():(visible.size||'Không có')+' '+kind+' phù hợp.';
     }
   }
-  async function load() {
+  async function load(receipt='') {
     clear();if(!cid)return;
     const generation=epoch,path=root();notice.textContent='Đang tải bàn giao…';
     try {
@@ -3263,6 +3366,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         if(await allowRedraw()){active=next;load();}
       });
       const state=await api(path+'/'+active+'/inbox');if(generation!==epoch)return;
+      if(['sales_recipient','marketing_operator'].includes(active))newRequest(receipt);
       if(!access.may_manage && ['marketing_operator','business_owner'].includes(active))monthlyReport(false);
       showInbox(state);
     }catch(e){if(generation===epoch)notice.textContent=e.message;}

@@ -477,3 +477,133 @@ def test_sales_queue_priority_access_filter_and_draft(api, agency, tmp_path):
             (output / "metrics.json").write_text(json.dumps(metrics), encoding="utf-8")
         finally:
             browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_a_call_is_written_down_in_one_form(api, agency, monkeypatch, tmp_path):
+    from test_campaign_role_desk import Counter
+    from test_rfq_quotes import withdraw_stock
+
+    c = Counter(api, agency, monkeypatch)
+    place = c.place("SR-01")
+    output = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "new-request"
+    output.mkdir(parents=True, exist_ok=True)
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def workspace(actor):
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+                page.goto(origin + "/?workspace=" + c.owner["tenant"] + "#/campaigns")
+                login = page.locator("#login-form")
+                login.get_by_label("Email").fill(actor["email"])
+                login.get_by_label("Mật khẩu").fill(actor["password"])
+                login.get_by_label("Mật khẩu").press("Enter")
+                panel = page.locator("#campaign-role-desk")
+                panel.get_by_label("Chiến dịch bàn giao").select_option(c.cid)
+                return page, panel
+
+            page, panel = workspace(c.seller)
+            box, notice = panel.locator("#rfq-new"), panel.locator("#rfq-new-notice")
+            box.locator("summary").press("Enter")
+            channel, answer = box.get_by_label("Khách liên hệ qua"), box.get_by_label("Khách có đồng ý nhận báo giá không")
+            expect(channel).to_be_focused()
+            expect(box).to_contain_text("Mặt hàng · " + c.plan["product"])
+            # When, how many, where and by what day: no field takes a name or a telephone number.
+            assert box.locator("input").evaluate_all("all => all.map(e => e.type)") == ["datetime-local", "number", "text", "date"]
+            # A call about which only the channel is known: written by keyboard alone.
+            channel.press("ArrowDown")
+            expect(channel).to_have_value("phone")
+            answer.focus()
+            answer.press("End")
+            expect(box).to_contain_text("Phiếu được lưu để đếm.")
+            answer.press("Tab")
+            expect(box.get_by_role("button", name="Lưu phiếu")).to_be_focused()
+            page.keyboard.press("Enter")
+            expect(notice).to_contain_text("Còn thiếu số lượng, nơi nhận, ngày cần. Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.")
+            expect(box.locator("summary")).to_be_focused()
+            silent, = c.journal()
+            assert silent["value"]["channel"] == "phone" and silent["value"]["state"] == "received"
+
+            page.keyboard.press("Enter")
+            channel.select_option("zalo")
+            answer.select_option("yes")
+            through, words = box.get_by_label("Khách đồng ý qua"), box.get_by_label("Khách nói gì")
+            expect(through).to_have_value("message")
+            box.get_by_label("Gặp khách ở đâu").select_option(place["id"])
+            box.get_by_label("Số lượng (hộp)").fill("5")
+            box.get_by_label("Ngày cần").fill("2027-02-01")
+            words.fill("Khách nhắn cứ gửi giá cho năm hộp.")
+            where = box.get_by_label("Nơi nhận hàng hoặc làm dịch vụ")
+            where.fill("Kho số 2, gọi 0900 000 678")
+            save = box.get_by_role("button", name="Lưu phiếu")
+            save.click()
+            expect(box.locator("#rfq-form-notice")).to_contain_text("không được có số điện thoại")
+            expect(words).to_have_value("Khách nhắn cứ gửi giá cho năm hộp.")
+            assert len(c.journal()) == 1
+            where.fill("Kho số 2, khu thử nghiệm")
+            readings = []
+            for width, height in [(1440, 900), (820, 1000), (390, 844)]:
+                page.set_viewport_size({"width": width, "height": height})
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme, reduced_motion="reduce")
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                    assert box.evaluate("e => e.scrollWidth <= e.clientWidth + 1")
+                    assert box.locator("button,input,select,summary").evaluate_all("all => all.every(e => e.getBoundingClientRect().height >= 40)")
+                    audit = contrast(page, "#rfq-new", f"{width}-{theme}")
+                    assert not audit["failed"] and not audit["unresolved"], audit
+                    assert not no_motion(page)
+                    readings.append(dict(width=width, theme=theme, contrast=audit["minimum_ratio"]))
+                    box.screenshot(path=output / f"{width}-{theme}.png", animations="disabled")
+            save.dblclick()
+            expect(notice).to_contain_text("Phiếu đang chờ điều phối giao người phụ trách.")
+            made = c.journal()[1:]
+            assert len(made) == 1 and made[0]["value"]["state"] == "qualified" and made[0]["value"]["place_id"] == place["id"]
+            expect(panel.locator("#desk-cases article")).to_have_count(0)
+            notice.screenshot(path=output / "saved.png", animations="disabled")
+
+            # An answer that is lost on the way: the second attempt is the same request.
+            page.set_viewport_size({"width": 1440, "height": 900})
+            box.locator("summary").click()
+            answer.select_option("no")
+            lost = []
+
+            def lose(route):
+                lost.append(route.request.post_data_json["request_id"])
+                if len(lost) == 1:
+                    route.fetch()
+                    route.abort()
+                else:
+                    route.continue_()
+            page.route("**/sales_recipient/decisions", lose)
+            save.click()
+            expect(box.locator("#rfq-form-notice")).to_contain_text("máy không tạo phiếu thứ hai")
+            save.click()
+            expect(notice).to_contain_text("phiếu chỉ để đếm")
+            assert len(lost) == 2 and len(set(lost)) == 1 and len(c.journal()) == 3
+
+            # The coordinator reads what was said and gives it to somebody.
+            desk, board = workspace(c.operator)
+            card = board.locator("article").filter(has=desk.get_by_role("heading", name="Yêu cầu báo giá · " + made[0]["entity_id"]))
+            expect(card).to_contain_text("Khách liên hệ qua · Zalo")
+            expect(card).to_contain_text("Khách cần · 5 hộp · ngày 01/02/2027")
+            expect(card).not_to_contain_text("Khách nhắn cứ gửi giá")
+            card.screenshot(path=output / "coordinator.png", animations="disabled")
+            card.get_by_label("Người nhận").select_option(c.seller["id"])
+            card.get_by_role("button", name="Ghi nhận").click()
+            expect(card).to_contain_text("Đã phân công")
+
+            # A plan that lost its sources says why and shows no form.
+            withdraw_stock(c.api, c.owner, c.base, c.client, c.plan["scope"]["brand_id"])
+            page.reload()
+            login = page.locator("#login-form")
+            login.get_by_label("Email").fill(c.seller["email"])
+            login.get_by_label("Mật khẩu").fill(c.seller["password"])
+            login.get_by_label("Mật khẩu").press("Enter")
+            panel.get_by_label("Chiến dịch bàn giao").select_option(c.cid)
+            box.locator("summary").click()
+            expect(box).to_contain_text("Điều phối cần cập nhật kế hoạch trước khi ghi phiếu.")
+            expect(box.locator("form")).to_have_count(0)
+            (output / "metrics.json").write_text(json.dumps(dict(synthetic=True, readings=readings)), encoding="utf-8")
+        finally:
+            browser.close()

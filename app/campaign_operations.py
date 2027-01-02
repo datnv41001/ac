@@ -496,7 +496,7 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
     if isinstance(body, Sales) and body.response_due_at is None:
         payload.pop("response_due_at")
     if isinstance(body, (RFQ, SessionEvent)):  # the same for requests sent before they could name a place
-        payload = {k: v for k, v in payload.items() if v is not None or k not in ("place_id", "source_code")}
+        payload = {k: v for k, v in payload.items() if v is not None or k not in ("place_id", "source_code", "channel", "manual_consent")}
     if isinstance(body,Schedule) and body.target is None:
         payload.pop("target",None)  # Preserve retries of document schedules written by the earlier contract.
     if isinstance(body,Schedule) and body.ad_account is None:
