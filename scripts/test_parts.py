@@ -3,7 +3,7 @@
   AMC_TEST_PART=kept python -m pytest -p scripts.test_parts     the files whose rows or evidence later steps of `api-tests` read
   AMC_TEST_PART=1/3  python -m pytest -p scripts.test_parts     one of three parts of all the other files
 
-Nothing is divided without AMC_TEST_PART. A file is never split, and a new file lands in a part without anybody listing it."""
+ALONE lists the files that are in no part because a job of their own runs them. Nothing is divided without AMC_TEST_PART. A file is never split, and a new file lands in a part without anybody listing it."""
 from fnmatch import fnmatchcase
 import os
 from pathlib import Path
@@ -20,15 +20,20 @@ KEPT = (
 )
 
 
+# Its scenarios take longer than a part may; the job identifier-sweep divides them by AMC_SWEEP_PART.
+ALONE = ("test_identifier_scope_sweep.py",)
+
+
 def divide(files, part):
     """The files of one part, in the order of the names so that every job divides them alike."""
+    files = {file for file in files if Path(file).name not in ALONE}
     kept = {file for file in files if any(fnmatchcase(Path(file).name, pattern) for pattern in KEPT)}
     if part == "kept":
         return kept
     found = re.fullmatch(r"([1-9])/([1-9])", part)
     if not found or int(found[1]) > int(found[2]):
         raise ValueError(f"AMC_TEST_PART is 'kept' or a part such as 1/3, not {part!r}")
-    return set(sorted(set(files) - kept)[int(found[1]) - 1::int(found[2])])
+    return set(sorted(files - kept)[int(found[1]) - 1::int(found[2])])
 
 
 def pytest_collection_modifyitems(config, items):

@@ -56,7 +56,13 @@ def test_the_parts_of_the_suite_cover_every_file_once():
     names = subprocess.check_output(["git", "ls-files", "-z", "--", "tests/*.py"], cwd=test_risk.ROOT).decode().split("\0")
     files = {name for name in names if re.search(r"(^|/)(test_[^/]*|[^/]*_test)\.py$", name)}
     parts = [test_parts.divide(files, part) for part in ["kept", *re.search(r"part: \[(.*)\]", CI)[1].replace("'", "").split(", ")]]
-    assert set().union(*parts) == files and sum(map(len, parts)) == len(files) and all(parts)
+    alone = {name for name in files if Path(name).name in test_parts.ALONE}
+    assert set().union(*parts) == files - alone and sum(map(len, parts)) == len(files - alone) and all(parts)
+    # What no part holds has a job of its own in the full run, and that job covers all of its own parts.
+    job = CI.split("\n  identifier-sweep:\n", 1)[1].split("\n  upgrade-tests:\n", 1)[0]
+    assert len(alone) == len(test_parts.ALONE) == 1 and "if: *full_run" in job and f"{next(iter(alone))} --junitxml" in job and " -k " not in job
+    sweeps = re.search(r"sweep: \[(.*)\]", job)[1].replace("'", "").split(", ")
+    assert sweeps == [f"{n}/{len(sweeps)}" for n in range(1, len(sweeps) + 1)]
     for wrong in ("4/3", "0/3", "", "rest"):
         with pytest.raises(ValueError):
             test_parts.divide(files, wrong)

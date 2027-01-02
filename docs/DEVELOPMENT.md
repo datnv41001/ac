@@ -103,6 +103,7 @@ Bộ đầy đủ chia thành nhiều job song song. Mỗi job có PostgreSQL ri
 
 - `api-tests` chạy các tệp ghi bằng chứng, các hành trình trình duyệt cũ, phép đo ngắt kết nối và diễn tập phục hồi.
 - `api-parts` chạy phần còn lại của `tests/test_*.py`, chia ba phần bằng [`scripts/test_parts.py`](../scripts/test_parts.py).
+- `identifier-sweep` thử mã của tổ chức khác ở mọi chỗ có thể gọi tên một bản ghi, trên SQLite và PostgreSQL, chia bốn phần. Mỗi lần đẩy, `isolation` chỉ kiểm bảng phân loại và phép thử đối chứng của nó.
 - `upgrade-tests` chạy từng script nâng cấp trên cơ sở dữ liệu riêng. Một script lỗi không che script sau. Bảng kết quả nằm ở trang tóm tắt của lượt chạy, job vẫn đỏ.
 - `browser-screens` chạy thêm các tệp trình duyệt còn lại.
 

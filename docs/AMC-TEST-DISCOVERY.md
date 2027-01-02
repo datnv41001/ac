@@ -1,6 +1,6 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 213 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 96 tệp khai báo 170 hàm kiểm thử.
+Trong 216 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 96 tệp khai báo 170 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
@@ -218,6 +218,8 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/financial_upgrade_fixture.py` | 0 | — | — |
 | `tests/fixture_model.py` | 0 | — | — |
 | `tests/holdout_brief.py` | 0 | — | — |
+| `tests/identifier_scope_scenarios.py` | 0 | — | — |
+| `tests/identifier_scope_table.py` | 0 | — | — |
 | `tests/identity_fixtures.py` | 0 | — | — |
 | `tests/intake_previous_api.py` | 0 | — | — |
 | `tests/knowledge_fixtures.py` | 0 | — | — |
@@ -240,4 +242,5 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/strategy_measurement.py` | 0 | — | — |
 | `tests/strategy_runtime_fixtures.py` | 0 | — | — |
 | `tests/trade_fixtures.py` | 0 | — | — |
+| `tests/twin_sweep.py` | 0 | — | — |
 | `tests/workforce_compose_smoke.py` | 0 | Trực tiếp | `python tests/workforce_compose_smoke.py` |
