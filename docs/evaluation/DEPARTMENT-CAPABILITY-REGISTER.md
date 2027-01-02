@@ -1,5 +1,135 @@
 # Sổ năng lực phòng Marketing
 
+## Từng lượt gọi AI
+
+Phần này cho biết mỗi vai trò AI đang chạy làm được gì, giao cho ai và đã được thử đến đâu. Số liệu lấy từ bản phát hành, bản ghi lần chạy và [biên nhận phép thử](release-readiness/receipts.json). Cập nhật bằng `python scripts/capability_register.py --write`.
+
+- **L0:** vai trò chưa có adapter.
+- **L1:** có phép thử chưa đạt trong lần chạy đã ghi.
+- **L2:** mọi phép thử đều đạt.
+- **L3:** mọi phép thử đều đạt, có chạy trên PostgreSQL.
+
+L3 nói về phần mềm: câu trả lời trong phép thử được đặt sẵn. L3 không nói bài viết của mô hình dùng được. Chất lượng bài viết ở bảng «So với mốc tất định». Chưa có người làm nghề nào chấm.
+
+<!-- BEGIN AMC GENERATED CAPABILITY REGISTER -->
+Có 11 lượt gọi adapter ở 4 bản phát hành mới nhất. 6 trong 37 vai trò có adapter. Nhãn trong catalog: `specification_only` 37.
+
+#### Từng lượt gọi
+
+| Bản phát hành | Adapter · vai trò | Cách chạy | Đầu ra | Người nhận | Lần chạy đã ghi | Mức |
+|---|---|---|---|---|---|---|
+| WF-03/research-strategy-draft@3 | `director@4` · `ai-managing-director` | mô hình trong máy | Hai câu giao việc | Lượt research và strategy | 26 lượt, 25 đạt hợp đồng; 13251 token vào, 1051 ra. | L3 |
+| WF-03/research-strategy-draft@3 | `research@4` · `ai-market-researcher` | mô hình trong máy | Vấn đề của người mua, phân khúc, câu hỏi và bằng chứng cần tìm | Lượt strategy, rồi biên tập viên | 25 lượt, 25 đạt hợp đồng; 19916 token vào, 2314 ra. | L3 |
+| WF-03/research-strategy-draft@3 | `strategy@4` · `ai-marketing-strategist` | mô hình trong máy | Định vị, lý do, kênh, giả thuyết và cách đo | Biên tập viên sửa, người duyệt khác ký | 25 lượt, 25 đạt hợp đồng; 23828 token vào, 4093 ra. | L3 |
+| WF-06/product-use-guide@1 | `director@8` · `ai-managing-director` | quy tắc cố định | Giao đúng một việc cho content | Lượt content | 1 lượt, 1 đạt hợp đồng; 0 token. | L3 |
+| WF-06/product-use-guide@1 | `content@6` · `ai-copywriter-content-strategist` | mô hình trong máy | Chọn một trong hai tiêu đề và hai cách trình bày | Biên tập viên sửa, người duyệt khác ký | 2 lượt, 1 đạt hợp đồng; 220 token vào, 24 ra. Câu trả lời đặt sẵn, không phải mô hình. | L3 |
+| WF-08/video-storyboard@2 | `director@7` · `ai-managing-director` | quy tắc cố định | Phân việc theo yêu cầu đã ký | Lượt content | Chưa có lần chạy ghi lại. Cần chạy và lưu biên nhận của bản này. | L3 |
+| WF-08/video-storyboard@2 | `content@5` · `ai-copywriter-content-strategist` | quy tắc cố định | Lời thoại và chỉ dẫn quay theo nguồn | Lượt storyboard | Chưa có lần chạy ghi lại. Cần chạy và lưu biên nhận của bản này. | L3 |
+| WF-08/video-storyboard@2 | `storyboard@2` · `ai-video-storyboard` | quy tắc cố định | Bảng cảnh, phụ đề, phần yêu cầu đã đáp ứng | Người dựng sửa, người duyệt khác ký | Chưa có lần chạy ghi lại. Cần chạy và lưu biên nhận của bản này. | L3 |
+| WF-13/landing-seo-draft@6 | `director@4` · `ai-managing-director` | mô hình trong máy | Hai câu giao việc | Lượt content và seo | 25 lượt, 25 đạt hợp đồng; 12539 token vào, 865 ra. | L3 |
+| WF-13/landing-seo-draft@6 | `content@4` · `ai-copywriter-content-strategist` | mô hình trong máy | Tiêu đề, lợi ích, giá trị, lời kêu gọi | Lượt seo, rồi biên tập viên | 25 lượt, 25 đạt hợp đồng; 12229 token vào, 3347 ra. | L3 |
+| WF-13/landing-seo-draft@6 | `seo@5` · `ai-seo-geo-specialist` | mô hình trong máy | Ý định tìm kiếm, tiêu đề trang, mô tả | Biên tập viên sửa, người duyệt khác ký | 25 lượt, 25 đạt hợp đồng; 14491 token vào, 2893 ra. | L3 |
+
+Ba đợt chạy của WF-03 và WF-13 chỉ lưu số tổng trong `docs/evaluation/c3-product-v2/METRICS.json`. Chúng không nằm trong cột trên, kể cả các lần hỏng:
+
+| Đợt | Ca | Có bản nháp | Hỏng | Lượt gọi |
+|---|---|---|---|---|
+| Nghiên cứu giữ kín | 10 | 8 | 2 | 30 |
+| Khôi phục đơn vị | 20 | 19 | 1 | 60 |
+| Chạy thử | 2 | 2 | 0 | 7 |
+
+#### 15 mục của mỗi lượt gọi
+
+| Mục | Nơi ghi | Lượt gọi có ghi | Phép thử | Kết quả |
+|---|---|---|---|---|
+| vai trò | `role_id` | 11/11 | 6, ví dụ tests/test_registry.py::test_node_budget_receipt_refund_and_trace | đạt, có PostgreSQL |
+| mục tiêu | `objective` | 11/11 | 5, ví dụ tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
+| phạm vi trách nhiệm | `forbidden_actions` | 11/11 | 6, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
+| công cụ được phép | `tools` | 11/11 | 4, ví dụ tests/test_tool_broker.py::test_an_invocation_calls_only_the_approved_tools_of_its_role_and_every_call_is_recorded | đạt |
+| dữ liệu được phép truy cập | `release.knowledge_projection` | 11/11 | 4, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
+| đầu vào | `inputs` | 11/11 | 3, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
+| đầu ra | `outputs`, `output_schema` | 11/11 | 5, ví dụ tests/test_role_qa.py::test_labelled_role_findings | đạt, có PostgreSQL |
+| tiêu chí chất lượng | `success_criteria`, `qa_policy` | 11/11 | 3, ví dụ tests/test_c3_content_gate.py::test_content_contradictions_through_api | đạt, có PostgreSQL |
+| giới hạn ngân sách | `node_cap` | 11/11 | 5, ví dụ tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger | đạt, có PostgreSQL |
+| điều kiện thực thi | `predecessors`, `approval` | 11/11 | 4, ví dụ tests/test_wait_diagnostics.py::test_budget_busy_capacity_and_report_match_admission | đạt, có PostgreSQL |
+| điều kiện dừng | `max_attempts`, `timeout_seconds` | 11/11 | 5, ví dụ tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure | đạt, có PostgreSQL |
+| xử lý lỗi | `fallback` | 11/11 | 6, ví dụ tests/test_diamond.py::test_dag_timeout_retry_and_financial_fencing | đạt, có PostgreSQL |
+| lịch sử | `journal` | 11/11 | 6, ví dụ tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure | đạt, có PostgreSQL |
+| quy tắc phối hợp | `predecessors`, `release.required` | 11/11 | 6, ví dụ tests/test_diamond.py::test_diamond_join_and_sibling_isolation | đạt, có PostgreSQL |
+| chuyển giao nhiệm vụ | `owner`, `fallback` | 11/11 | 4, ví dụ tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
+
+| Bản phát hành | Adapter | Mục tiêu | Không được làm | Công cụ | Chờ lượt | Trần chi, micro USD | Dừng sau | Khi hỏng giao cho |
+|---|---|---|---|---|---|---|---|---|
+| WF-03/research-strategy-draft@3 | `director@4` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | không có | 1000 | 3 lần hoặc 300 giây | agency editor |
+| WF-03/research-strategy-draft@3 | `research@4` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | không có | 1000 | 3 lần hoặc 300 giây | agency editor |
+| WF-03/research-strategy-draft@3 | `strategy@4` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | research | 1000 | 3 lần hoặc 300 giây | agency editor |
+| WF-06/product-use-guide@1 | `director@8` | Organize the approved instructions as an internal product-page use guide. | external_write, publish, spend | không có | không có | 0 | 3 lần hoặc 300 giây | Content editor |
+| WF-06/product-use-guide@1 | `content@6` | Organize the approved instructions as an internal product-page use guide. | external_write, publish, spend | không có | không có | 1000 | 3 lần hoặc 300 giây | Content editor |
+| WF-08/video-storyboard@2 | `director@7` | Assign the signed brief to Content, then pass its verified handoff to Storyboard. | external_write, publish, spend | không có | không có | 0 | 3 lần hoặc 300 giây | agency creative editor |
+| WF-08/video-storyboard@2 | `content@5` | Prepare a source-bound vertical-social script and production direction. | external_write, publish, spend | không có | không có | 0 | 3 lần hoặc 300 giây | agency creative editor |
+| WF-08/video-storyboard@2 | `storyboard@2` | Build the storyboard from the verified Content handoff and record brief coverage. | external_write, publish, spend | không có | content | 0 | 3 lần hoặc 300 giây | agency creative editor |
+| WF-13/landing-seo-draft@6 | `director@4` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | không có | 1000 | 3 lần hoặc 300 giây | agency editor |
+| WF-13/landing-seo-draft@6 | `content@4` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | không có | 1000 | 3 lần hoặc 300 giây | agency editor |
+| WF-13/landing-seo-draft@6 | `seo@5` | Use this role's approved knowledge projection to prepare internal Marketing work | external_write, publish, spend | không có | content | 1000 | 3 lần hoặc 300 giây | agency editor |
+
+#### 16 mục hệ thống
+
+| Mục | Phép thử | Kết quả |
+|---|---|---|
+| điều phối tác vụ và workflow | 5, ví dụ tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure | đạt, có PostgreSQL |
+| chuyển giao giữa agent | 5, ví dụ tests/test_strategy_handoff_contract.py::test_recipient_receives_approved_wording_without_upstream_editorial_material | đạt, có PostgreSQL |
+| trí nhớ bền | 10, ví dụ tests/test_brief_knowledge.py::test_internal_brief_pins_selected_revisions_without_importing_source_data | đạt, có PostgreSQL |
+| truy xuất tri thức | 4, ví dụ tests/test_knowledge_permissions.py::test_second_qualified_approver | đạt, có PostgreSQL |
+| gọi công cụ | 4, ví dụ tests/test_department_dispatch_integration.py::test_dispatch_reviewed_channel_editions | đạt, có PostgreSQL |
+| đầu ra có cấu trúc | 11, ví dụ tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract | đạt, có PostgreSQL |
+| human-in-the-loop | 6, ví dụ tests/test_review_lifecycle.py::test_exact_version_and_independent_rights | đạt, có PostgreSQL |
+| đánh giá | 4, ví dụ tests/test_c3_content_gate.py::test_content_contradictions_through_api | đạt, có PostgreSQL |
+| retry | 4, ví dụ tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure | đạt, có PostgreSQL |
+| timeout | 4, ví dụ tests/test_node_leases.py::test_expired_worker_and_unsent_sibling | đạt, có PostgreSQL |
+| idempotency | 4, ví dụ tests/test_billing_payments.py::test_the_same_request_key_writes_once_and_other_content_is_a_conflict | đạt, có PostgreSQL |
+| hủy tác vụ | 5, ví dụ tests/test_campaign_operations.py::test_paid_reservation_stale_approval_and_retry_limits | đạt, có PostgreSQL |
+| audit log | 8, ví dụ tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none | đạt, có PostgreSQL |
+| theo dõi chi phí | 5, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
+| fallback và định tuyến mô hình | 11, ví dụ tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields | đạt |
+| quyền theo workspace | 5, ví dụ tests/test_business_workspace.py::test_staff_roles_tenant_client_and_private_draft | đạt, có PostgreSQL |
+
+#### So với mốc tất định
+
+| Workflow | Kết quả đã ghi | Nguồn | Còn thiếu |
+|---|---|---|---|
+| WF-03/research-strategy-draft | Chung với WF-13. Trên 8 brief có cả hai bản, 46/73 trường khác bản tất định. Lỗi cấu trúc tăng từ 0 lên 11. Hai agent chấm mù: 0/8 bản của mô hình và 2/8 bản tất định dùng được ngay. Lần đo sau: 24/24 bản phải sửa. | docs/evaluation/c3-product-v2/RESULTS.md, docs/AMC-AI-CAPABILITY-BENCHMARK-RESULTS.md | Mô hình đang ghim chưa hơn mốc tất định. Cần người làm Marketing chấm và một mô hình mạnh hơn. |
+| WF-13/landing-seo-draft | Cùng phép so sánh ở dòng WF-03. | docs/evaluation/c3-product-v2/RESULTS.md | Như WF-03. |
+| WF-08/video-storyboard | Không áp dụng: lượt gọi là quy tắc cố định, không có mô hình để so. | không có | Cần người dựng chấm bảng cảnh. |
+| WF-06/product-use-guide | Đã dựng sáu trang trên hai ca với câu trả lời đặt sẵn. Mặc định đáp ứng cả hai ca; một câu trả lời đúng hợp đồng vẫn thiếu đánh số mà brief yêu cầu. | docs/evaluation/guide-qualification/quality/results.json | Chưa có lượt gọi mô hình thật. Cần được phép chạy và người đọc thử. |
+
+#### Phép thử của từng lượt gọi
+
+| Bản phát hành | Adapter | Phép thử | Kết quả |
+|---|---|---|---|
+| WF-03/research-strategy-draft@3 | `director@4` | tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
+| WF-03/research-strategy-draft@3 | `research@4` | tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
+| WF-03/research-strategy-draft@3 | `research@4` | tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract | đạt |
+| WF-03/research-strategy-draft@3 | `strategy@4` | tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
+| WF-03/research-strategy-draft@3 | `strategy@4` | tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract | đạt |
+| WF-06/product-use-guide@1 | `director@8` | tests/test_product_guide_production.py::test_recipient_commissions_exactly_one_guide_and_edits_for_independent_qa | đạt, có PostgreSQL |
+| WF-06/product-use-guide@1 | `director@8` | tests/test_product_guide_runtime.py::test_director_routes_to_one_bound_specialist_without_inference | đạt |
+| WF-06/product-use-guide@1 | `content@6` | tests/test_product_guide_production.py::test_recipient_commissions_exactly_one_guide_and_edits_for_independent_qa | đạt, có PostgreSQL |
+| WF-06/product-use-guide@1 | `content@6` | tests/test_product_guide_runtime.py::test_content_reply_cannot_replace_source_or_inject_copy | đạt |
+| WF-08/video-storyboard@2 | `director@7` | tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa | đạt, có PostgreSQL |
+| WF-08/video-storyboard@2 | `content@5` | tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa | đạt, có PostgreSQL |
+| WF-08/video-storyboard@2 | `content@5` | tests/test_storyboard_brief.py::test_corrupt_handoff_stops_after_one_verified_attempt | đạt, có PostgreSQL |
+| WF-08/video-storyboard@2 | `storyboard@2` | tests/test_storyboard_brief.py::test_content_checkpoint_handoff_and_current_qa | đạt, có PostgreSQL |
+| WF-08/video-storyboard@2 | `storyboard@2` | tests/test_storyboard_brief.py::test_same_rfq_different_brief_and_tampered_predecessor | đạt |
+| WF-13/landing-seo-draft@6 | `director@4` | tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft | đạt, có PostgreSQL |
+| WF-13/landing-seo-draft@6 | `director@4` | tests/test_c3_skill_library.py::test_role_prompts_and_seven_asset_boundary | đạt |
+| WF-13/landing-seo-draft@6 | `content@4` | tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft | đạt, có PostgreSQL |
+| WF-13/landing-seo-draft@6 | `content@4` | tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract | đạt |
+| WF-13/landing-seo-draft@6 | `seo@5` | tests/test_c3_internal_worker.py::test_postgres_internal_task_to_editable_draft | đạt, có PostgreSQL |
+| WF-13/landing-seo-draft@6 | `seo@5` | tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract | đạt |
+<!-- END AMC GENERATED CAPABILITY REGISTER -->
+
+## Ghi chép theo vòng và theo năng lực
+
 **Bằng chứng vận hành Mailbox B.** Đã đo sáu ca thu hồi và bốn đối chứng tổng hợp trên `7695565d`. Kết quả chỉ tăng bằng chứng kỹ thuật cho Workforce, chưa thay đổi mức nghiệm thu công việc Marketing của khách hàng. [Receipt và disposition R71-01](bounded-operations/mailbox-b/REVIEW.md)
 
 **Marketing Operations sau #72.** Nhân viên tư vấn có thể bổ sung số lượng theo đơn vị mua trên inquiry cùng scope. Rev 5 đủ dữ kiện, rev 6 phân công, rev 7 Sales nhận; quote/order/revenue bằng 0 trong fixture. Kiểm lại điều kiện mua là quyết định nghiệp vụ có thể thực hiện ngay theo quyền. Nghiên cứu, thay creative, đề xuất và duyệt tối ưu có đầu vào và người chịu trách nhiệm riêng. Kết quả vận hành mới dừng ở preflight. [Nguồn và việc tiếp theo](bounded-operations/README.md)
@@ -63,18 +193,18 @@ Nghiệm thu chuyên môn của người hành nghề, quyền thực thi ra n�
 | WF-01 Lead-to-Client | Hợp đồng tiếp nhận lead trong sandbox | Proposal/SOW và chốt hợp đồng |
 | WF-02 Brand Onboarding | Kiểm thử hồ sơ, guideline, claim và revocation | Chủ thương hiệu xác nhận bàn giao |
 | WF-03 Audit & Research | Đầu ra chiến lược có manifest | Chuyên viên kiểm độ đại diện và độ mới |
-| WF-04 Annual/Quarter Strategy | Đặc tả; chiến lược từng campaign đã có nháp | Kế hoạch quý, forecast, phụ thuộc danh mục |
-| WF-05 Product Launch/GTM | Đặc tả | Phê duyệt battlecard và kế hoạch launch hoàn chỉnh |
+| WF-04 Annual/Quarter Strategy | Chiến lược quý có ba mức ngân sách và được người khác duyệt | Chiến lược theo năm, đối chiếu công suất thật |
+| WF-05 Product Launch/GTM | So sánh giá và định vị với đối thủ, bảng so sánh đã duyệt cho Sales | Theo dõi sau ra mắt |
 | WF-06 Campaign Factory | Sandbox kế hoạch, điều phối, biên nhận và bàn giao | Chi phí và thời gian trên campaign được nhận |
 | WF-07 Content Calendar | Đầu ra lịch theo mốc phê duyệt, nhóm và việc | Đối soát các mốc với công suất thật |
 | WF-08 Creative & Video | Studio giữ renderer và QA; nhánh sau #58 bổ sung nhiệm vụ storyboard chạy trên worker, đầu ra có timeline, VTT và nguồn. [Phạm vi và bản chạy](workforce-video/README.md) | Công việc tất định cho tiền kỳ nội bộ. Còn thiếu footage thật có quyền và nghiệm thu của người dựng. |
 | WF-09 Social Publishing | Đầu ra copy và mô phỏng hành động có receipt | Chờ quyền adapter và remote ID |
-| WF-10 Community & Reputation | Đặc tả | Moderation, nhạy cảm và escalation |
+| WF-10 Community & Reputation | Phân loại bình luận, nháp trả lời có người duyệt, khiếu nại có người nhận; mới có API | Màn hình làm việc; đọc và đăng bình luận thật |
 | WF-11 SEO/GEO | Đầu ra metadata và nội dung search | Crawl có quyền và đo hiệu quả |
 | WF-12 Ads Planning/Execution | Đầu ra kế hoạch, phân bổ, lệnh sandbox | QA Media và adapter chi tiêu có quyền |
 | WF-13 Landing/CRO | Sandbox landing/form trên nhánh sản xuất | Phê duyệt triển khai, thử nghiệm chuyển đổi thật |
 | WF-14 Lifecycle/CRM | Sandbox bàn giao theo consent | Chuỗi chăm sóc, opt-out và deliverability |
-| WF-15 PR/Influencer/Events | Đặc tả | Shortlist, quyền liên hệ, hợp đồng và đo |
+| WF-15 PR/Influencer/Events | Brief sự kiện và KOL có khách duyệt quyền, nhận định và lời nói | Liên hệ và ký hợp đồng thật |
 | WF-16 Ecommerce/Trade | Hợp đồng sản phẩm/điều kiện theo kênh | Feed, đối soát tồn và merchandising |
 | WF-17 Analytics Ingestion | Sandbox receipt có nguồn và cách ly | Ingest provider, dedup và xử lý trễ |
 | WF-18 Marketing Reporting | Đầu ra báo cáo từ trạng thái và chi phí đã ghi nhận | Đối soát với chứng từ bên nhận |
@@ -83,7 +213,7 @@ Nghiệm thu chuyên môn của người hành nghề, quyền thực thi ra n�
 | WF-21 Client Feedback & Change | Sandbox quyết định khách và snapshot độc lập | Kiểm thay đổi phạm vi hợp đồng/giá |
 | WF-22 Incident & Recovery | Kiểm thử rollback, archive, retry và thu hồi | Diễn tập vận hành SLA với người tiếp quản |
 | WF-23 Weekly/Monthly Operations | Đầu ra từng campaign và lịch phòng ban | Báo cáo liên kỳ nhiều khách và đối soát billing |
-| WF-24 Subscription Lifecycle | Đặc tả; sổ chi phí nội bộ có kiểm thử | Payment, entitlement, proration, refund và dunning |
+| WF-24 Subscription Lifecycle | Hồ sơ gói, thu, hoàn và đối soát với cổng thanh toán giả định | Cổng thanh toán và tiền thật |
 
 ### Tìm lại bằng chứng theo công việc
 
@@ -91,6 +221,6 @@ Nghiệm thu chuyên môn của người hành nghề, quyền thực thi ra n�
 - Nghiên cứu, ICP, Strategy, Brand, QA và Knowledge (WF-02, 03, 05, 21) đối chiếu [nghiên cứu công khai](../research/DEPARTMENT-PRODUCTION.md), [hồ sơ lần đầu và tiêu chí](department-study/RESULTS.md) và [ca lỗi theo câu](commercial-meaning/README.md).
 - Content, Social, SEO và Performance (WF-07, 09, 11, 12) có [hai bộ nội dung cùng phân bổ](commercial-meaning/outputs) và [giao diện đang chạy](commercial-meaning/screens/channels). Creative, Website và CRO (WF-08, 13) có [tệp thực, quyền, fingerprint và thử form](real-production/QUALIFICATION.md).
 - Automation, Service, CRM và Analytics (WF-01, 14, 17, 18, 20) đối chiếu [điều phối bốn nhóm](sandbox-operations/channel-dispatch.json), [bàn giao theo vai trò](campaign-role-desk) và [KPI/holdout](kpi-integrity/RESULTS.md).
-- E-commerce (WF-16) chỉ có phần dữ kiện và điều kiện đã ghim. WF-10, 15 và 24 chờ các gate trong bảng. [Bảng gốc 24 workflow](../PRODUCT_SPEC_V1.md)
+- E-commerce (WF-16) chỉ có phần dữ kiện và điều kiện đã ghim. WF-10, 15 và 24 có phép thử trong [bảng 24 workflow](../AMC-WORKFLOW-MATRIX.md). [Bảng gốc 24 workflow](../PRODUCT_SPEC_V1.md)
 
 Người tiếp quản mở [pilot đã đóng gói](department-study/PILOT.md), khóa brief và thứ tự mẫu trước khi gửi đúng ba vai trò. Hai brief tổng hợp dùng chung rubric cho bản thủ công, deterministic và model-assisted. Ghi thời gian làm rõ, sản xuất, sửa, QA, quyết định của Sales, từ chối, chi phí đầy đủ và tham chiếu phiên bản mỗi vai đã chấm. Chưa nhận phiếu người tham gia.
