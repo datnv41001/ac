@@ -127,6 +127,17 @@ def answer_link(answer, db):
         "note": (told.get("note"), kept.get("note")), "current": (told.get("current"), True)}, "the customer's entry compared with GET .../runs/{rid}/handoff")
 
 
+def asked_texts(value):
+    """Every text of a request as a reader sees it. The brief travels as JSON inside a message, where quotes and line breaks are escaped."""
+    if isinstance(value, str):
+        try:
+            inner = json.loads(value)
+        except ValueError:
+            inner = None
+        return asked_texts(inner) if isinstance(inner, (dict, list)) else [value]
+    return [text for item in (value.values() if isinstance(value, dict) else value if isinstance(value, list) else ()) for text in asked_texts(item)]
+
+
 def delivered_model_text(attempts, suggestions, preview):
     """(texts the model wrote itself, how many of them the customer reads). A text copied from the request, or equal to a suggestion the
     Studio composes without a model, is not the model's own."""
@@ -136,7 +147,7 @@ def delivered_model_text(attempts, suggestions, preview):
     composed = {flat(value) for fields in (suggestions or {}).values() for value in fields.values()}
     own = set()
     for attempt in attempts:
-        asked, output = flat(json.dumps(attempt.get("messages"), ensure_ascii=False)), attempt.get("raw_output")
+        asked, output = flat("\n".join(asked_texts(attempt.get("messages")))), attempt.get("raw_output")
         for value in output.values() if isinstance(output, dict) else ():
             if isinstance(value, str) and len(flat(value)) >= 12 and flat(value) not in asked and flat(value) not in composed:
                 own.add(flat(value))

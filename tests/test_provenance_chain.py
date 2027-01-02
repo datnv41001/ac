@@ -109,8 +109,8 @@ def test_the_refusal_of_the_plan_counts_as_decided_only_when_it_was_measured(acc
 
 def test_only_own_text_of_the_model_in_the_customers_copy_traces_it():
     facts = complete()
-    words, asked, composed = "So sánh hai loại tấm gỗ", "Tấm gỗ cho phòng thu", "Đặt quy cách trước biểu mẫu"
-    facts["evidence"]["attempts"] = [{"messages": [{"content": asked}], "raw_output": {"a": words, "b": asked, "c": composed, "source_ids": ["S1"]}}, {}, {}]
+    words, asked, composed = "So sánh hai loại tấm gỗ", 'Tấm gỗ "sồi trắng"\ncho phòng thu', "Đặt quy cách trước biểu mẫu"
+    facts["evidence"]["attempts"] = [{"messages": [{"content": json.dumps({"reference": {"product": asked}}, ensure_ascii=False)}], "raw_output": {"a": words, "b": asked, "c": composed, "source_ids": ["S1"]}}, {}, {}]
     facts["evidence"]["suggestions"] = {"client_strategy": {"decision": composed}}
 
     def link(preview):
