@@ -81,11 +81,11 @@ def as_utc(value):
     return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
 
 
-def status(review, events):
+def status(review, events, *, now=None):
     closed = next((e.kind for e in events if e.kind != "comment"), None)
     if closed:
         return closed
-    return "expired" if as_utc(review.expires_at) <= utcnow() else "pending"
+    return "expired" if as_utc(review.expires_at) <= (now or utcnow()) else "pending"
 
 
 def scope_query(db, member):

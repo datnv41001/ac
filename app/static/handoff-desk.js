@@ -1,6 +1,6 @@
 /* What the customer answered to each shared document: once on the handoff screen, once next to the runs. Values are written as text only. */
 function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, openReview, unsaved) {
-  let request = 0, scope, clients = [], selected = '', query = '';
+  let request = 0, scope, clients = [], selected = '', response = '', query = '';
   const typed = new Map(); // what a person wrote in a form, by the version it answers: a redraw puts it back
   const answered = ['customer_deadline_passed', 'returned_by_customer', 'share_cancelled'];
   const refusals = [
@@ -118,7 +118,14 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       if (ticket !== request || !form.isConnected) return; // another workspace or a redraw took the place
       form.dispatchEvent(new CustomEvent('amc-saved', {bubbles:true}));
       if (!await Promise.resolve(reload?.()).catch(() => false) && ticket === request) await show(tenant, role);
-      [...documentsHost.querySelectorAll('.handoff-row')].find(item => item.dataset.document === row.document.id)?.focus();
+      if (request !== ticket + 1 || document.body.dataset.screen !== 'deliverables') return;
+      const updated = [...documentsHost.querySelectorAll('.handoff-row')].find(item => item.dataset.document === row.document.id);
+      if (updated) updated.focus();
+      else if (response === 'returned_by_customer' || response === 'customer_deadline_passed') {
+        const status = documentsHost.querySelector('#handoff-status');
+        if (status) status.textContent = 'Đã gửi lại cho khách. ' + status.textContent;
+        documentsHost.querySelector('#handoff-state')?.focus();
+      }
     };
   }
   function heading(host, byRun) {
@@ -160,7 +167,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
   }
   function reset() {
     request++; typed.clear(); scope = null;
-    clients = []; selected = query = '';
+    clients = []; selected = response = query = '';
     for (const host of [documentsHost, runsHost]) { host.replaceChildren(); host.hidden = true; }
   }
 
@@ -192,6 +199,13 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       client.add(removed);
     }
     client.value = selected;
+    const state = add(add(filters, 'label', 'Trạng thái phản hồi'), 'select');
+    state.id = 'handoff-state';
+    state.add(new Option('Tất cả trạng thái', ''));
+    state.add(new Option('Khách trả sửa', 'returned_by_customer'));
+    state.add(new Option('Quá hạn', 'customer_deadline_passed'));
+    state.add(new Option('Chờ khách', 'with_customer'));
+    state.value = response;
     const search = add(add(filters, 'label', 'Tìm tiêu đề hoặc phản hồi'), 'input');
     search.id = 'handoff-search'; search.type = 'search'; search.maxLength = 160; search.autocomplete = 'off';
     search.value = query;
@@ -200,7 +214,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
     const apply = add(actions, 'button', 'Tìm bản giao');
     apply.id = 'handoff-apply'; apply.type = 'submit';
     const clear = button(actions, 'Xóa bộ lọc', () => {
-      client.value = search.value = '';
+      client.value = state.value = search.value = '';
       start();
     });
     clear.id = 'handoff-clear'; clear.className = 'secondary';
@@ -221,10 +235,12 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       if (ticket !== request) return;
       if (!allowed) {
         client.value = selected;
+        state.value = response;
         search.value = query;
         return;
       }
       selected = client.value;
+      response = state.value;
       query = search.value.trim();
       return read();
     }
@@ -241,6 +257,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       status.textContent = 'Đang tải bản giao…';
       const params = new URLSearchParams();
       if (selected) params.set('client_id', selected);
+      if (response) params.set('state', response);
       if (query) params.set('q', query);
       if (cursor) params.set('cursor', cursor);
       let page;
@@ -268,14 +285,14 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       const previous = list.lastElementChild;
       draw(list, fresh, tenant, role, false);
       status.textContent = seen.size ? 'Đang hiển thị ' + seen.size + ' bản giao.'
-        : selected || query ? 'Không có bản giao phù hợp.' : 'Chưa có tài liệu nào được gửi cho khách.';
+        : selected || response || query ? 'Không có bản giao phù hợp.' : 'Chưa có tài liệu nào được gửi cho khách.';
       if (page.more && page.next && page.next !== cursor) {
         const more = button(bottom, 'Xem thêm bản giao', () => read(page.next));
         more.id = 'handoff-more'; more.className = 'secondary';
       }
       if (cursor && previous && document.body.dataset.screen === 'deliverables') previous.nextElementSibling?.focus();
     }
-    client.onchange = start;
+    client.onchange = state.onchange = start;
     filters.onsubmit = event => { event.preventDefault(); start(); };
 
     // The runs panel always uses the unfiltered first page. Filtering cannot cancel its request.
@@ -295,7 +312,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       draw(runsHost, rows, tenant, role, true);
       if (page.more) add(runsHost, 'p', 'Chỉ hiện lượt chạy thuộc trang bản giao đầu tiên.');
     }
-    await Promise.all([runs(), read(null, selected || query ? null : first)]);
+    await Promise.all([runs(), read(null, selected || response || query ? null : first)]);
   }
   return {show, reset};
 }

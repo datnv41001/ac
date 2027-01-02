@@ -84,6 +84,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 49. MS208 kiểm [tác vụ chờ mô hình](#tác-vụ-chờ-mô-hình-ms208) và [phân quyền xem kết quả kinh doanh](AMC-UX-INVENTORY.md). CI nhánh thêm ba ca SQLite, một ca PostgreSQL và một hành trình Chromium.
 50. MS209 kiểm [phạm vi bản giao](#đúng-bản-giao-ms209). CI nhánh thêm sáu ca Chromium trên SQLite.
 51. MS210 kiểm [tìm phản hồi](#tìm-phản-hồi-ms210) qua API và trên Chromium với 101 tài liệu.
+52. MS211 kiểm [hạn phản hồi](#hạn-phản-hồi-ms211), bản được gửi lại và bộ lọc kết hợp.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -196,3 +197,27 @@ python -m pytest -q tests/browser_handoff_search.py tests/browser_handoff_outcom
 ```
 
 Kiểm nhánh PostgreSQL trong lab theo sổ mục 5. Với Chromium, đặt `AMC_MS210_SCREENSHOTS` trỏ ra ngoài Git để thu ảnh ở 390, 820 và 1440 px. Lùi đồng thời giao diện, máy chủ và tệp ghi nhận môi trường về `fcdb4078` nếu cần.
+
+## Hạn phản hồi MS211
+
+Trong **Bản giao**, chọn **Trạng thái phản hồi**. Kết quả cập nhật ngay và kết hợp với khách hàng, tiêu đề hoặc ý kiến đang tìm. Làm mới để cập nhật khi đến hạn. **Xóa bộ lọc** đặt lại cả ba trường.
+
+| Nhóm | Tham số `state` của [GET handoffs](../app/handoff_outcome.py) | Điều kiện ở lần gửi hiện tại |
+|---|---|---|
+| Khách trả sửa | `returned_by_customer` | Khách từ chối hoặc yêu cầu sửa. |
+| Quá hạn | `customer_deadline_passed` | Chưa có quyết định, đã đến hoặc qua hạn. |
+| Chờ khách | `with_customer` | Chưa có quyết định, vẫn còn hạn. |
+
+Bình luận giữ nguyên thời hạn. Khi gửi lại, bản mới chuyển sang **Chờ khách**. Ý kiến lần trước vẫn tìm được và có liên kết đến bản gốc. Bỏ tham số `state` để xem tất cả, kể cả bản đã duyệt, đã hủy hoặc đang sửa.
+
+Mỗi yêu cầu dùng một mốc UTC. Máy chủ áp dụng bộ lọc trước khi tìm không dấu và phân trang. Nếu nhận 409 do bản giao đổi giữa hai lần đọc hoặc 422 do con trỏ không còn hợp lệ, tìm lại từ trang đầu với cùng bộ lọc. Khi đổi bộ lọc, bỏ con trỏ cũ.
+
+Kiểm bằng dữ liệu giả, đặt `AMC_MS211_SCREENSHOTS` ngoài Git khi cần thu ảnh. Chỉ chạy dòng PostgreSQL trong lab đã cấu hình theo mục 5 của sổ.
+
+```bash
+python -m pytest -q tests/test_handoff_outcome.py -k '(handoffs_ or every_other_end or only_the_staff or customers_decision_reaches or unanswered_version or internal_guide_producer) and sqlite'
+AMC_TEST_PG=1 python -m pytest -q tests/test_handoff_outcome.py -k '(handoffs_ or every_other_end) and postgres'
+python -m pytest -q tests/browser_handoff_search.py tests/browser_run_again.py::test_a_refused_document_is_sent_again_from_the_desk tests/test_interface_style.py
+```
+
+Lùi đồng bộ máy chủ, giao diện và tệp ghi nhận môi trường về `a6ef4757` nếu cần. Không thay đổi cấu trúc dữ liệu.

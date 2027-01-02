@@ -128,3 +128,87 @@ def test_find_customer_decision_beyond_a_hundred_documents(api, agency, desk, wi
                 assert "review=" + first["id"] in page.url
         finally:
             browser.close()
+
+
+@SQLITE
+@pytest.mark.parametrize("width", [1440, 820, 390])
+def test_filter_handoffs_by_current_response(api, agency, desk, monkeypatch, width):  # noqa: F811
+    from datetime import datetime
+
+    title = "Bảng màu mùa xuân"
+    other = create(api, desk.base + "/deliverables", desk.editor, {
+        "title": title, "campaign_id": sorted(agency[2][1][1]["campaigns"])[0], "content": {"client_preview": "Bảng mẫu khác."}})
+    late = desk.share(desk.base + "/deliverables/" + other["id"])
+    back = desk.share(desk.draft((title, "Ưu tiên màu sáng.")))
+    note = "Bổ sung mẫu xanh cho phòng khách."
+    accepted(desk.decide(desk.alice, back, "changes_requested", note=note))
+    waiting = desk.share(desk.draft((title, "Ưu tiên màu ấm.")))
+    # Exactly one unanswered share is due. All three immutable receipts came through the API.
+    now = datetime.fromisoformat(late["expires_at"])
+    assert now < datetime.fromisoformat(waiting["expires_at"])
+    monkeypatch.setattr("app.handoff_outcome.utcnow", lambda: now)
+    monkeypatch.setattr("app.delivery.utcnow", lambda: now)
+    tenant = desk.owner["tenant"]
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            with signed_in(browser, origin, desk.editor, tenant, "deliverables", width) as page:
+                root = page.locator("#handoff-desk")
+                rows = root.locator(".handoff-row")
+                state = root.locator("#handoff-state")
+                customer = root.get_by_label("Lọc theo khách hàng")
+                search = root.get_by_label("Tìm tiêu đề hoặc phản hồi")
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                expect(rows).to_have_count(3)
+                expect(state).to_have_accessible_name("Trạng thái phản hồi")
+                expect(state).to_have_value("")
+                state.select_option("returned_by_customer")
+                expect(rows).to_have_count(1)
+                expect(rows).to_have_attribute("data-document", back["deliverable_id"])
+                expect(rows).to_contain_text(note)
+                customer.select_option(late["client_id"])
+                expect(root.get_by_role("status")).to_have_text("Không có bản giao phù hợp.")
+                expect(rows).to_have_count(0)
+                state.select_option("customer_deadline_passed")
+                expect(rows).to_have_attribute("data-document", late["deliverable_id"])
+                expect(rows.locator(".state-chip")).to_have_text("Quá hạn, khách chưa trả lời")
+                search.fill("mua xuan")
+                params = {"state": ["customer_deadline_passed"], "client_id": [late["client_id"]], "q": ["mua xuan"]}
+
+                def filtered(response):
+                    url = urlparse(response.url)
+                    return url.path == desk.base + "/handoffs" and parse_qs(url.query) == params
+
+                start = perf_counter()
+                with page.expect_response(filtered) as result:
+                    search.press("Enter")
+                assert result.value.ok
+                expect(rows).to_have_attribute("data-document", late["deliverable_id"])
+                elapsed = round((perf_counter() - start) * 1000)
+                with page.expect_response(filtered):
+                    page.locator("#refresh").press("Enter")
+                expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
+                expect(customer).to_have_value(late["client_id"])
+                expect(state).to_have_value("customer_deadline_passed")
+                expect(search).to_have_value("mua xuan")
+                expect(rows).to_have_attribute("data-document", late["deliverable_id"])
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth + 1")
+                    audit = contrast(page, "#handoff-desk", theme)
+                    assert not audit["failed"], audit["failed"]
+                    if folder := os.getenv("AMC_MS211_SCREENSHOTS"):
+                        Path(folder).mkdir(parents=True, exist_ok=True)
+                        root.screenshot(path=Path(folder) / f"state-{width}-{theme}.png", animations="disabled")
+                        (Path(folder) / f"time-{width}.txt").write_text(str(elapsed), encoding="utf8")
+                root.get_by_role("button", name="Xóa bộ lọc").press("Enter")
+                expect(rows).to_have_count(3)
+                for control in (customer, state, search):
+                    expect(control).to_have_value("")
+                state.select_option("with_customer")
+                expect(rows).to_have_count(1)
+                expect(rows).to_have_attribute("data-document", waiting["deliverable_id"])
+                expect(rows.locator(".state-chip")).to_have_text("Chờ khách quyết định")
+        finally:
+            browser.close()

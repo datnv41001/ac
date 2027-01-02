@@ -104,6 +104,11 @@ def test_a_refused_document_is_sent_again_from_the_desk(api, workforce, width): 
         # The desk can mount before the workspace removes its loading cover.
         expect(page.locator("#workspace")).not_to_have_attribute("data-loading", "true")
         expect(row).to_be_visible()
+        state = page.locator("#handoff-state")
+        if width == 390:
+            with page.expect_response(lambda r: "/handoffs?state=returned_by_customer" in r.url):
+                state.select_option("returned_by_customer")
+            expect(row).to_be_visible()
         press(page, row.get_by_text("Gửi lại đúng bản này", exact=True))
         deadline, message = row.get_by_label("Hạn trả lời mới"), row.get_by_label("Lời nhắn cho khách")
         send = row.get_by_role("button", name="Gửi lại cho khách")
@@ -116,6 +121,10 @@ def test_a_refused_document_is_sent_again_from_the_desk(api, workforce, width): 
         expect(stay).to_be_visible()
         stay.press("Enter")
         expect(search).to_have_value("")
+        state.select_option("with_customer")
+        expect(stay).to_be_visible()
+        stay.press("Enter")
+        expect(state).to_have_value("returned_by_customer" if width == 390 else "")
         expect(message).to_have_value("Giá ở trang hai. " + MARKUP)
         press(page, send)
         expect(row.get_by_role("alert")).to_have_text("Chưa gửi lại được. Hạn trả lời phải ở sau thời điểm này.")
@@ -135,9 +144,16 @@ def test_a_refused_document_is_sent_again_from_the_desk(api, workforce, width): 
         expect(message).to_have_value("Giá ở trang hai. " + MARKUP)
         deadline.fill((datetime.now() + timedelta(days=2)).strftime("%Y-%m-%dT%H:%M"))
         press(page, send)
+        if width == 390:
+            expect(page.locator("#handoff-status")).to_contain_text("Đã gửi lại cho khách.", timeout=20000)
+            expect(row).to_have_count(0)
+            expect(state).to_be_focused()
+            expect(state).to_have_value("returned_by_customer")
+            state.select_option("with_customer")
         expect(row.locator(".state-chip")).to_have_text("Chờ khách quyết định", timeout=20000)
         expect(row).to_contain_text("Đã gửi phiên bản 2 (lần lưu 1), cùng nội dung với phiên bản 1 lúc ")
-        expect(row).to_be_focused()
+        if width != 390:
+            expect(row).to_be_focused()
         expect(row.get_by_text("Gửi lại đúng bản này", exact=True)).to_have_count(0)
         expect(page.locator("#review-panel").get_by_role("button", name=first["title"], include_hidden=True)).to_have_count(2)  # the list of sendings was read again
         # The previous rejection belongs to v1 even after the agency sends v2.

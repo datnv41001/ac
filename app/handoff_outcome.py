@@ -1,5 +1,7 @@
 """What became of a document after it was shared (AD-39, AD-42): the state its run reached and the customer's decision, with who, when and which
 revision. Everything is derived on read. The stored run state stays `awaiting_qa`: the worker, the database checks and the storyboards rely on it."""
+from typing import Literal
+
 from fastapi import APIRouter, Depends, HTTPException, Query
 from sqlalchemy import and_, case, func, or_, select, text
 from sqlalchemy.orm import Session
@@ -10,7 +12,7 @@ from .delivery import PLAN_FIELDS, as_utc, not_found, status
 from .delivery_models import ClientReview, PortalGrant, ReviewEntry
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import Store, stamp
-from .models import AuditEvent, Client, Deliverable, User
+from .models import AuditEvent, Client, Deliverable, User, utcnow
 from .review_changes import DECIDED
 from .revision_qa import content_digest
 from .security import current_user, require_tenant
@@ -52,8 +54,9 @@ def emails(db, member):
     return dict(db.execute(select(User.id, User.email).join(PortalGrant, PortalGrant.user_id == User.id).where(PortalGrant.tenant_id == member.tenant_id)).all())
 
 
-def views(db, member, documents):
+def views(db, member, documents, *, now=None):
     """One row for each document, in the given order. A customer's decision on an earlier version stays readable, marked as not current."""
+    now = now or utcnow()
     ids = [doc.id for doc in documents]
     r, e = ClientReview, ReviewEntry
     # Only one entry of a version can close it. The stored previews stay out of the query.
@@ -78,7 +81,7 @@ def views(db, member, documents):
         digest = content_digest(doc.title, doc.content.get("client_preview", ""))
         versions = by_document.get(doc.id, [])
         last = versions[-1] if versions else None
-        reached = state(doc, digest, last and last.digest, last and status(last, [last] if last.kind else []))
+        reached = state(doc, digest, last and last.digest, last and status(last, [last] if last.kind else [], now=now))
         shared = reached in AFTER_SHARE.values()
 
         def revision(row):
@@ -144,6 +147,7 @@ def detail(db, user, member, doc, run):
 def handoffs(
     tenant_id: str,
     client_id: str | None = Query(None, min_length=1, max_length=36),
+    response_state: Literal["returned_by_customer", "customer_deadline_passed", "with_customer"] | None = Query(None, alias="state"),
     q: str = Query("", max_length=160),
     cursor: str | None = Query(None, min_length=1, max_length=38),
     limit: int = Query(PAGE, ge=1, le=PAGE),
@@ -159,7 +163,10 @@ def handoffs(
     if client_id:
         latest = latest.where(r.client_id == client_id)
     newest = latest.group_by(r.deliverable_id).subquery()
-    returned = and_(d.status == "shared", e.kind.in_(("rejected", "changes_requested")))
+    now = utcnow()
+    # Match the same title and preview as state() without hashing every candidate in Python.
+    current = and_(d.status == "shared", d.title == r.title, d.content["client_preview"].as_string() == r.preview)
+    returned = and_(e.kind.in_(("rejected", "changes_requested")), current)
     priority = case((returned, 0), else_=1)
 
     # Internal guides have no customer publication path (delivery.share).
@@ -169,12 +176,18 @@ def handoffs(
         run.knowledge["registry"]["workflow"].as_string() == product_guide_runtime.RELEASE,
     ).exists()
     scope = (
-        select(d.id, priority.label("priority"), r.created_at.label("sent_at"), r.id.label("receipt")).select_from(d)
+        select(d.id, priority.label("priority"), r.created_at.label("sent_at"), r.id.label("receipt"), e.kind.label("terminal")).select_from(d)
         .join(newest, newest.c.deliverable_id == d.id)
         .join(r, and_(r.tenant_id == d.tenant_id, r.deliverable_id == d.id, r.version == newest.c.version))
         .outerjoin(e, and_(e.tenant_id == r.tenant_id, e.review_id == r.id, e.kind != "comment"))
         .where(d.tenant_id == tenant_id, ~internal)
     )
+    if response_state == "returned_by_customer":
+        scope = scope.where(returned)
+    elif response_state:
+        # Only non-comment entries close a receipt. At the deadline it is already overdue.
+        deadline = r.expires_at <= now if response_state == "customer_deadline_passed" else r.expires_at > now
+        scope = scope.where(current, e.kind.is_(None), deadline)
     if q.strip():
         # Same decision as views(): the latest customer answer, even if a newer share is pending.
         # Apply the search to the selected note, never to the history before choosing the answer.
@@ -198,13 +211,23 @@ def handoffs(
     # Sort only keys. Load the working copies for the page and one more, not all matching versions.
     page = scope.order_by(priority, r.created_at.desc(), r.id).limit(limit + 1).subquery()
     rows = db.execute(
-        select(d, page.c.priority, page.c.receipt).join(page, page.c.id == d.id).where(d.tenant_id == tenant_id)
+        select(d, page.c.priority, page.c.receipt, page.c.terminal).join(page, page.c.id == d.id).where(d.tenant_id == tenant_id)
         .order_by(page.c.priority, page.c.sent_at.desc(), page.c.receipt)
     ).all()
     documents = [row[0] for row in rows[:limit]]
     more = len(rows) > limit
     next_key = f"{rows[limit - 1].priority}:{rows[limit - 1].receipt}" if more else None
-    return {"items": views(db, member, documents) if documents else [], "more": more, "next": next_key}
+    items = views(db, member, documents, now=now) if documents else []
+    # A resend or a decision can land between key selection and loading the history.
+    for row, item in zip(rows[:limit], items, strict=True):
+        decision = item["decision"]
+        answered = bool(decision and decision["review_id"] == row.receipt)
+        if (not item["sent"] or item["sent"]["review_id"] != row.receipt
+                or (row.terminal in DECIDED) != answered
+                or (row.priority == 0) != (item["state"] == "returned_by_customer")
+                or (response_state and item["state"] != response_state)):
+            raise HTTPException(409, "Handoff changed; refresh the list")
+    return {"items": items, "more": more, "next": next_key}
 
 
 @router.get("/deliverables/{did}/handoff")

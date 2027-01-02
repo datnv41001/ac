@@ -511,3 +511,77 @@ def test_an_internal_guide_producer_is_excluded_before_handoff_search(journey):
     for params in ({"q": shared["title"]}, {"client_id": shared["client_id"]}):
         assert accepted(j.api.get(j.base + "/handoffs", params=params, headers=j.editor["headers"])) == {"items": [], "more": False, "next": None}
     assert j.api.get(j.base + "/handoffs", params={"cursor": "1:" + shared["id"]}, headers=j.editor["headers"]).status_code == 422
+
+
+def test_handoffs_classify_an_unanswered_share_at_the_exact_deadline(api, review_desk, monkeypatch):  # noqa: F811
+    desk = review_desk
+    closed = desk.share(desk.draft(("Tài liệu đã duyệt", "Màu gỗ tự nhiên.")))
+    accepted(desk.decide(desk.alice, closed, "approved", note="Đồng ý mẫu này."))
+    pending = desk.share(desk.draft(("Tài liệu chờ duyệt", "Màu gạch nhạt.")))
+    accepted(desk.decide(desk.alice, pending, "comment", note="Đang đọc bản gửi."))
+    deadline = handoff_outcome.as_utc(datetime.fromisoformat(pending["expires_at"]))
+    now = deadline - timedelta(microseconds=1)
+    monkeypatch.setattr(handoff_outcome, "utcnow", lambda: now)
+
+    def check(wanted, excluded):
+        [item] = _feedback_page(api, desk, state=wanted)["items"]
+        assert item["sent"]["review_id"] == pending["id"] and item["state"] == wanted
+        assert item["decision"] is None
+        assert _feedback_page(api, desk, state=excluded) == {"items": [], "more": False, "next": None}
+        assert {r["sent"]["review_id"]: r["state"] for r in _feedback_page(api, desk)["items"]} == {
+            pending["id"]: wanted, closed["id"]: "customer_approved"}
+
+    check("with_customer", "customer_deadline_passed")
+    now = deadline
+    check("customer_deadline_passed", "with_customer")
+    url = desk.base + "/handoffs"
+    params = {"state": "with_customer", "cursor": "1:" + pending["id"]}
+    assert api.get(url, headers=desk.editor["headers"], params=params).status_code == 422
+    assert api.get(url, headers=desk.editor["headers"], params={"state": "not_a_state"}).status_code == 422
+
+    # Simulate an approval arriving between selecting keys and reading the current decision.
+    load_views = handoff_outcome.views
+
+    def just_approved(*args, **kwargs):
+        items = load_views(*args, **kwargs)
+        [item] = items
+        item.update(state="customer_approved", decision={"kind": "approved", "review_id": pending["id"]})
+        return items
+
+    now = deadline - timedelta(microseconds=1)
+    monkeypatch.setattr(handoff_outcome, "views", just_approved)
+    result = api.get(url, headers=desk.editor["headers"], params={"q": "Tài liệu chờ duyệt"})
+    assert result.status_code == 409
+
+
+def test_handoffs_filter_returns_before_paging_and_stop_counting_the_old_decision_after_resend(api, agency, review_desk):  # noqa: F811
+    desk = review_desk
+    first = desk.share(desk.draft(("Bảng mẫu", "Màu gạch.")))
+    second = _other_feedback_document(api, agency, desk, "Bảng mẫu")
+    accepted(desk.decide(desk.alice, first, "rejected", note="Thiếu mã gạch."))
+    accepted(desk.decide(desk.bob, second, "changes_requested", note="Thiếu mã gỗ."))
+    state = "returned_by_customer"
+    page = _feedback_page(api, desk, state=state, limit=1)
+    assert page["more"] and page["next"] and len(page["items"]) == 1
+    last = _feedback_page(api, desk, state=state, limit=1, cursor=page["next"])
+    assert not last["more"] and last["next"] is None and len(last["items"]) == 1
+    rows = page["items"] + last["items"]
+    assert {row["sent"]["review_id"] for row in rows} == {first["id"], second["id"]}
+    assert all(row["state"] == state and row["decision"]["by"]["email"] is None for row in rows)
+    endpoint = desk.base + "/handoffs"
+    assert api.get(endpoint, headers=desk.editor["headers"], params={"state": "with_customer", "cursor": page["next"]}).status_code == 422
+    for actor in (desk.alice, desk.bob, account(api, "OtherAgency")):
+        assert api.get(endpoint, headers=actor["headers"], params={"state": state}).status_code == 404
+    filters = {"client_id": first["client_id"], "q": "thieu ma", "limit": 1}
+    [mine] = _feedback_page(api, desk, state=state, **filters)["items"]
+    assert mine["sent"]["review_id"] == first["id"]
+    resent = accepted(api.post(desk.base + "/reviews/" + first["id"] + "/resend", headers=desk.owner["headers"], json={
+        "expected_revision": 1, "digest": first["digest"], "expires_at": (utcnow() + timedelta(days=1)).isoformat(),
+        "message": "Đề nghị xem lại.", "request_key": uuid4().hex}))
+    assert _feedback_page(api, desk, state=state, **filters) == {"items": [], "more": False, "next": None}
+    [waiting] = _feedback_page(api, desk, state="with_customer", **filters)["items"]
+    assert waiting["sent"]["review_id"] == resent["id"] and waiting["decision"]["review_id"] == first["id"]
+    assert not waiting["decision"]["current"] and waiting["returned"] is None
+    assert _feedback_page(api, desk, state="with_customer", limit=1) == {"items": [waiting], "more": False, "next": None}
+    [remaining] = _feedback_page(api, desk, state=state)["items"]
+    assert remaining["sent"]["review_id"] == second["id"]
