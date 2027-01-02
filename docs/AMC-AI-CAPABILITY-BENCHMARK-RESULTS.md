@@ -1,8 +1,24 @@
 # AMC AI Capability Benchmark · kết quả lượt đo WF-03 (AD-35)
 
+## Nói ngắn (cập nhật ngày 02/01/2027)
+
+Câu hỏi: model trình diễn có viết được bản nháp chiến lược dùng ngay không? Trả lời: chưa.
+
+- **Chưa dùng được ngay: 10/10 brief.** Brief nào cũng có bản nháp, và bản nào cũng phải sửa trước khi ký.
+- **Lỗi hay gặp: chép một câu vào nhiều ô.** Năm ô cần năm ý khác nhau (vấn đề của người mua, câu hỏi nghiên cứu, định vị, lý do, giả thuyết thử). Trên 10 brief, 26 trong 50 ô là câu khác nhau. Ở `seller-01` cả năm ô là một câu. Ở `inhouse-01` ô lý do viết bằng tiếng Anh.
+- **So với bản soạn sẵn không dùng AI:** theo phép rà của sản phẩm, bản của model có 18 lỗi ở 9/10 brief, bản soạn sẵn có 0 lỗi. Phép rà và bản soạn sẵn cùng nằm trong Studio, nên con số 0 gần như có sẵn. Tám trong 11 ô của bản soạn sẵn là một câu chung cho cả mười brief, chỉ thay tên. Số này chưa cho biết bản nào là marketing tốt hơn.
+- **Giá dịch vụ phải làm rõ trước:** 10/25 brief WF-03 của bộ holdout ghi giá theo «dịch vụ». Người làm chọn đúng đơn vị ghi trên thẻ giá, người thứ hai duyệt, rồi brief chạy bình thường. Lượt này chạy hai brief trong số đó.
+- **Chưa có người làm Marketing nào chấm các bản này.** Mọi số ở đây do máy đếm, trong phòng lab, trên một model 0,5 tỷ tham số dùng để trình diễn.
+
+Nên làm gì: dùng model này để thử đường đi của công việc, không dùng để viết bản giao. Lần đo kế tiếp nên dành cho model ứng viên thật, kèm người chấm.
+
+Mục 11 là số đo mới và cách đọc câu cổng. Mục 1 đến 10 giữ nguyên số của tháng 12/2026 để đối chiếu.
+
+## Nguồn số của mục 1 đến 10
+
 Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình diễn Qwen2.5-0.5B đã ghim (`scripts/fetch_workforce_model.py`); không có điểm của người làm Marketing. Mọi số dưới đây do script đọc từ `$W/evidence/AD-35/benchmark.json`, các tệp tóm tắt trong cùng thư mục, `$W/evidence/AD-48/summary.json`, `$W/evidence/AD-35/cold/comparison.json` và `$W/evidence/AD-35/cold/benchmark.json`; không số nào chép tay. Thiết kế ở `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md`.
 
-## 1. Kết luận
+## 1. Kết luận của tháng 12/2026
 
 1. Về kỹ thuật model làm trọn việc: 24/24 lần chạy tạo được bản đầu; 72 lượt gọi, 0 lượt lỗi.
 2. Không bản đầu nào dùng được ngay: 24/24 bản phải sửa trước khi ký (theo rà soát của sản phẩm).
@@ -10,7 +26,7 @@ Ngày 11/12/2026. Mức L3: đo trong phòng lab bằng máy, trên model trình
 4. Chi phí thấp và ổn định: mỗi brief khoảng 2 505 token vào, 336 token ra, 19,93 giây trên máy lab.
 5. Đầu vào đã tái lập được (AD-46), nhưng ở trạng thái mặc định của máy chủ cùng một đầu vào cho 2 bản trả về (8 cặp vai × brief trên 6/8 brief). Đo thẳng ở AD-48 (mục 8): sự đổi khác đến từ việc máy chủ mô hình dùng lại kết quả tính toán prompt đã lưu hay tính lại, không từ lấy mẫu.
 6. Ở trạng thái tham chiếu (tắt bộ nhớ đệm prompt) cổng của AD-46 đạt trên 3 brief holdout đo được: mỗi vai một phiên bản đầu vào và mô hình trả về y hệt ở cả ba lần; ở trạng thái mặc định cổng không đạt (1/3 brief có một phiên bản đầu vào ở cả ba vai). Cả 8 brief đo được ở trạng thái tham chiếu: 8/8 brief một phiên bản đầu vào ở cả ba vai và 8/8 brief mô hình trả về y hệt (trạng thái mặc định: 5/8 và 2/8); 24/24 bản đầu phải sửa ở cả hai trạng thái. Bảng ở mục 4.
-7. 2/5 brief holdout chọn đo không vào được quy trình: đơn giá dùng đơn vị bán «service», mà sản phẩm đòi đơn vị bán chính xác.
+7. 2/5 brief holdout chọn đo không vào được quy trình: đơn giá dùng đơn vị bán «service», mà sản phẩm đòi đơn vị bán chính xác. Đã giải quyết ngày 02/01/2027 (mục 11).
 
 ## 2. Cách đo
 
@@ -145,7 +161,7 @@ Hai lượt kiểm tra gửi bằng cùng hàm `send` của phép đo, chỉ kh�
 ## 9. Việc sinh ra từ lượt đo
 
 - AD-48: đã đo thẳng ở lượt 21:45; kết quả ở mục 8.
-- AD-49: 10/25 brief WF-03 của holdout không vào được quy trình vì đơn vị bán «service». Cần chủ dự án quyết: sửa bộ đề hay nới hợp đồng dữ kiện.
+- AD-49: 10/25 brief WF-03 của holdout không vào được quy trình vì đơn vị bán «service». Đã quyết ngày 02/01/2027: giữ bộ đề và giữ quy tắc đơn vị; brief đi qua bước làm rõ có sẵn của sản phẩm (`docs/business-profile/C3-UNIT-CLARIFICATION.md`). Hai brief còn thiếu đã đo ở mục 11.
 - AD-50: có bắt máy chủ không dùng bộ nhớ đệm prompt ở lần chạy nghiệm thu không. Lợi: cùng một yêu cầu cho cùng một đầu ra bất kể lịch sử máy chủ. Giá: mỗi lượt gọi chậm hơn khoảng hai giây. Đổi `app/workforce_gateway.py` là tệp đóng băng nên thuộc chủ dự án quyết.
 - AD-51: thứ tự các thuộc tính trong schema của yêu cầu đổi đầu ra của mô hình (mục 8), mà ứng dụng đang nhận thứ tự đó từ cách PostgreSQL sắp khóa, không từ một quyết định trong mã. Cần: hành trình đo ghi thứ tự trường của mỗi đầu ra và so với thứ tự trong yêu cầu; công cụ gửi lại gửi đúng thứ tự của ứng dụng; chủ dự án quyết có ghim thứ tự này tường minh ở nơi dựng schema hay không.
 
@@ -160,5 +176,64 @@ Hai lượt kiểm tra gửi bằng cùng hàm `send` của phép đo, chỉ kh�
 7. Phép đo trực tiếp gửi lại ba yêu cầu, mỗi trạng thái tối đa mười lượt, trong một phiên. Có đủ để nói «trong một trạng thái thì tất định»?
 8. Phép đo AD-48 so các đầu ra với một thân được tuần tự khác (mục 8), và đối chứng cho thân theo thứ tự khai báo chưa gửi lại được ở lượt 22:15. Phép đo cũng không ghi thời điểm của từng lượt gọi vào tệp bằng chứng (lấy từ thời điểm sửa của log). Có nên làm công cụ đó ghi đúng thứ tự và thời điểm trước khi dùng lại?
 9. Đầu ra của mô hình phụ thuộc thứ tự thuộc tính trong schema của yêu cầu, mà ứng dụng đang nhận thứ tự đó từ cách PostgreSQL sắp khóa. Nếu đổi nơi lưu trữ hoặc cách tuần tự thì đầu ra đổi mà không ai đổi trọng số hay lời dẫn. Có nên ghim thứ tự này tường minh (AD-51), và cổng «một phiên bản đầu vào» có phải kể cả thứ tự gửi không?
-10. Cổng chỉ đạt ở trạng thái tắt bộ nhớ đệm prompt, mà ứng dụng chạy ở trạng thái mặc định và AD-50 chưa quyết. «Đầu vào tái lập được» có được tính là đã chứng minh cho lần chạy thật của sản phẩm không?
-11. Ở trạng thái mặc định, 3 brief đóng băng (`v2-01`, `v2-03`, `v2-05`) có đúng một phiên bản đầu vào ở cả ba vai mà strategy vẫn cho hai đầu ra khác nhau trong ba lần chạy. Sản phẩm chạy ở trạng thái này, nên một lần chạy bất kỳ cho một trong nhiều tài liệu khả thi. Tài liệu đến tay người nhận có nên ghi điều đó không?
+10. Cổng chỉ đạt ở trạng thái tắt bộ nhớ đệm prompt, mà ứng dụng chạy ở trạng thái mặc định và AD-50 chưa quyết. «Đầu vào tái lập được» có được tính là đã chứng minh cho lần chạy thật của sản phẩm không? Cập nhật ngày 02/01/2027: máy chủ nay mở không dùng bộ nhớ đệm (AD-50), xem mục 11.
+11. Ở trạng thái mặc định, 3 brief đóng băng (`v2-01`, `v2-03`, `v2-05`) có đúng một phiên bản đầu vào ở cả ba vai mà strategy vẫn cho hai đầu ra khác nhau trong ba lần chạy. Sản phẩm chạy ở trạng thái này, nên một lần chạy bất kỳ cho một trong nhiều tài liệu khả thi. Tài liệu đến tay người nhận có nên ghi điều đó không? Cập nhật ngày 02/01/2027: máy chủ nay mở không dùng bộ nhớ đệm (AD-50), xem mục 11.
+
+## 11. Lượt đo ngày 02/01/2027: đủ mười brief
+
+Nguồn: `$W/evidence/AD-35/T13/` (`benchmark.json`, `table.json`, `replay-check.json`, `review-check.json`, `template-sameness.json`, các tệp `server-off/run-*.json`; script `combine.py`, `compare_review.py`, `template_sameness.py`). Mã đo: commit `eb46639d`. Mức L3 trong lab.
+
+**Điều kiện.** Cùng model và cùng bản dựng máy chủ với tháng 12. Máy chủ nay mở sẵn ở trạng thái không dùng lại bộ nhớ đệm prompt (AD-50), nên yêu cầu không cần thêm cờ. Lời gọi đi đúng đường của tiến trình làm việc trong sản phẩm (`system_guards.receive`). Mười lăm lần chạy, 45 lượt gọi, 0 lỗi, máy chủ dùng lại 0 token ở cả 45 lượt.
+
+**Vì sao ghép được với số cũ.**
+
+1. Ứng dụng hôm nay vẫn dựng đúng 24/24 yêu cầu của tám brief cũ, cùng digest và cùng thứ tự trường. Thứ tự trường của lượt cũ được suy ra: tệp cũ chỉ lưu câu trả lời, và máy chủ viết các trường theo thứ tự của yêu cầu.
+2. Với cùng câu trả lời, phép rà của sản phẩm hôm nay cho cùng kết quả ở 8/8 brief.
+3. Nhóm gateway gửi lại 24 yêu cầu đó tới máy chủ mới: 24/24 trả về đúng kết quả đã lưu (`$W/evidence/AD-50/T13/stored-24.json`).
+4. Ba brief của cổng được chạy lại hôm nay: 9/9 lần chạy có cùng yêu cầu, cùng văn bản và cùng kết quả rà với lượt tháng 12.
+
+**Mỗi brief một dòng.** Ba lần chạy của một brief cho ba văn bản y hệt ở 10/10 brief. Ba lần đó cho thấy kết quả lặp lại được, không phải ba mẫu độc lập. Vì vậy các số chất lượng tính theo brief, n = 10.
+
+| Brief | Bộ | Nhóm người | Ngày đo và cách tắt bộ nhớ đệm | Đơn vị đã làm rõ | Lỗi rà | Câu chưa giải quyết | Câu khác nhau trong năm ô | Ô trùng bản soạn sẵn | Token vào / ra |
+|---|---|---|---|---|---|---|---|---|---|
+| `v2-01` | đóng băng | seller | 11/12/2026, cờ trong yêu cầu | — | 1 | 5 | 4/5 | 5/11 | 2465 / 345 |
+| `v2-03` | đóng băng | materials | 11/12/2026, cờ trong yêu cầu | — | 3 | 4 | 3/5 | 5/11 | 2479 / 301 |
+| `v2-05` | đóng băng | service | 11/12/2026, cờ trong yêu cầu | — | 2 | 5 | 3/5 | 6/11 | 2488 / 312 |
+| `v2-07` | đóng băng | inhouse | 11/12/2026, cờ trong yêu cầu | — | 0 | 8 | 4/5 | 5/11 | 2477 / 382 |
+| `v2-09` | đóng băng | agency | 11/12/2026, cờ trong yêu cầu | — | 2 | 6 | 2/5 | 5/11 | 2478 / 316 |
+| `seller-01` | holdout | seller | 02/01/2027, cờ khi mở máy chủ | — | 3 | 5 | 1/5 | 5/11 | 2536 / 362 |
+| `materials-01` | holdout | materials | 02/01/2027, cờ khi mở máy chủ | — | 2 | 6 | 2/5 | 5/11 | 2531 / 334 |
+| `service-01` | holdout | service | 02/01/2027, cờ khi mở máy chủ | lượt | 2 | 5 | 2/5 | 6/11 | 2551 / 317 |
+| `inhouse-01` | holdout | inhouse | 02/01/2027, cờ khi mở máy chủ | người | 1 | 7 | 3/5 | 5/11 | 2582 / 338 |
+| `agency-01` | holdout | agency | 02/01/2027, cờ khi mở máy chủ | — | 2 | 4 | 2/5 | 5/11 | 2587 / 327 |
+
+Cộng mười brief: 18 lỗi rà (9 ở giả thuyết thử, 7 ở lý do, 2 ở định vị). Kết quả rà dẫn chứng: verified 71, editorial 42, chưa giải quyết 55, needs_correction 5, mâu thuẫn 1. Ô trùng bản soạn sẵn: 52/110. Cả 30 lần chạy: 75522 token vào, 10002 token ra, phí nhà cung cấp 0.
+
+**Hai brief mới.**
+
+- `service-01`: cả câu hỏi nghiên cứu, lý do và giả thuyết thử đều là «Khách có thể cần xác nhận thiết bị dân dụng trước khi quyết định».
+- `inhouse-01`: định vị là tên chỉ số «Yêu cầu đã xác nhận cho INH-101». Cách đo là một câu chép từ tiêu chí bàn giao: «Bàn giao thông tin đủ để người nhận thực hiện bước tiếp theo.» Lý do viết bằng tiếng Anh. Danh sách lỗi của phép rà không có dòng nào cho ô này; ô chỉ được xếp là «chưa giải quyết».
+- Cả hai đi qua bước làm rõ trước khi chạy: «117.000 VND/lượt» thành đơn vị lượt, «137.000 VND/người» thành đơn vị người. Giá, số lượng và điều kiện giữ nguyên. Thời gian của người ở bước này chưa đo.
+
+**Thời gian.** Hai ngày đo không ghép được: máy lab hôm nay chạy nhiều việc cùng lúc. Trung bình mỗi lượt gọi 5,566 giây ở năm brief của tháng 12 và 14,112 giây ở năm brief hôm nay.
+
+### Cách đọc câu cổng của AD-46
+
+Câu cổng giữ nguyên từng chữ: ba brief holdout đều cho một phiên bản đầu vào ở cả ba vai, F1 là dữ kiện mô tả, F2 là dữ kiện giá.
+
+| Trạng thái máy chủ | Kết quả |
+|---|---|
+| Mặc định, trước AD-50 | Chưa đạt, 1/3 brief |
+| Tắt bộ nhớ đệm bằng cờ trong yêu cầu, 11/12/2026 | Đạt, 3/3 brief |
+| Mở máy chủ không dùng bộ nhớ đệm (AD-50), đúng đường gọi của sản phẩm, 02/01/2027 | Đạt, 3/3 brief; tính cả `service-01` và `inhouse-01` thì 5/5 |
+
+Cách đọc đề xuất: câu cổng được xét ở trạng thái mà sản phẩm chạy, và kết quả luôn ghi kèm tên trạng thái. Lý do: đầu vào của vai strategy có chứa đầu ra của vai research, nên bộ nhớ đệm của máy chủ cũng làm đầu vào đổi. Trước AD-50, trạng thái của sản phẩm là mặc định, nên lúc đó câu cổng chưa đạt. Sau AD-50, trạng thái của sản phẩm là không dùng bộ nhớ đệm, nên câu cổng đạt. Nếu AD-50 bị hoàn nguyên thì kết quả trở lại chưa đạt.
+
+Câu cổng chỉ nói về đầu vào: cùng một brief thì các vai nhận cùng một yêu cầu. Câu này không nói bản nháp có tốt không. Việc model trả về cùng văn bản được in riêng, không tính vào câu cổng. Công cụ cũ gộp hai điều này; công cụ mới tách ra, và hai kết quả cũ tính lại vẫn như trước.
+
+### Còn thiếu
+
+- Người làm Marketing chấm bản nháp, và thời gian sửa của người.
+- Một model ứng viên thật để so.
+- Tám brief còn lại có đơn vị `service` chưa chạy. Thẻ giá của chúng ghi cùng hai kiểu đơn vị với hai brief đã chạy.
+- Mã đo `eb46639d` chưa có thay đổi của AD-51. Sau khi ghép mã, cần chạy lại phép so yêu cầu, không tốn lượt gọi: `AMC_BENCHMARK_REPLAY=<$W/evidence/AD-35/cold> AMC_BENCHMARK_EVIDENCE=<thư mục mới> pytest tests/browser_strategy_benchmark.py -k recorded_requests`.
