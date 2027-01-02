@@ -1,0 +1,37 @@
+{
+  "synthetic": true,
+  "from_month": "2025-01",
+  "to_month": "2025-02",
+  "sold_at": "2025-01-07T09:00:00+07:00",
+  "channels": {
+    "A": {"requests": 60, "cost_vnd": 6000000},
+    "B": {"requests": 20, "cost_vnd": 4000000}
+  },
+  "orders_vnd": {
+    "A-01": 30000000,
+    "A-02": 10000000,
+    "A-03": 10000000,
+    "A-04": 10000000,
+    "B-01": 12000000,
+    "B-02": 12000000,
+    "B-03": 12000000
+  },
+  "refund": {
+    "request_id": "REF-1",
+    "rfq_id": "A-01",
+    "amount_vnd": 24000000,
+    "occurred_at": "2025-01-31T17:10:00Z"
+  },
+  "variants": {
+    "lost_source": "B-03",
+    "replay": "REF-1",
+    "distinct_refunds": [
+      {"request_id": "REF-X", "amount_vnd": 12000000},
+      {"request_id": "REF-Y", "amount_vnd": 12000000}
+    ],
+    "same_order_id": {"rfq_id": "A-01", "other_brand_vnd": 170000, "other_tenant_vnd": 290000},
+    "withdrawal": {"keep": "KH-001", "withdraw": "KH-002"},
+    "repricing": {"approved_vnd": 12000000, "revised_vnd": 15500000},
+    "shared_phone": ["PROJECT-1", "PROJECT-2"]
+  }
+}
