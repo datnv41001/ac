@@ -8,6 +8,9 @@ Mức không ghi tay mà suy ra từ liên kết: «có» khi đầu ra và phé
 «một phần» khi có phép thử nhưng còn thiếu; «chưa có» khi không có phép thử nào. Mỗi liên kết phải là một hàm phép thử có thật.
 `beyond` nói bước nào của trình tự nằm ngoài các phép thử, nên «có» không đọc nhầm thành «chạy với khách thật».
 
+`SCREENS` nói người dùng làm đầu ra của dòng đó ở màn hình nào. Mức nói về phép thử; một dòng «có» mà chưa có màn hình thì người
+không lập trình vẫn chưa dùng được, nên hai con số luôn đứng cạnh nhau.
+
 Dùng (từ gốc của repo):
   python scripts/workflow_matrix.py --check    mã 0 khi khối trong tệp bằng khối mới sinh; không ghi gì
   python scripts/workflow_matrix.py --write    thay khối đứng giữa hai dấu
@@ -107,7 +110,7 @@ READ_LINKS = {
         "reply_drafts::an_objection_gets_a_draft_that_another_person_approves_and_that_is_never_sent",
         "reply_drafts::a_complaint_is_answered_only_by_the_owner_who_accepted_it "
         "community_desk::permitted_comments_are_classified_and_a_complaint_gets_an_owner_who_accepts_it",
-        "", "Người viết nháp, không phải mô hình; bản đã duyệt do người tự đăng, hệ thống không gửi."),
+        "", "Chưa có màn hình, chỉ dùng được qua API. Người viết nháp, không phải mô hình; bản đã duyệt do người tự đăng, hệ thống không gửi."),
     "WF-11": link(
         "page_proposals::url_bound_correction_needs_independent_review_of_the_same_page "
         "page_proposals::review_can_fix_a_unit_but_cannot_change_visible_content",
@@ -116,7 +119,7 @@ READ_LINKS = {
         "page_structured_data::equal_amounts_keep_their_currency_and_unit_together "
         "page_structured_data::a_matching_page_is_compared_per_sku_with_variants_apart_from_components "
         "page_structured_data::every_mismatch_is_listed_with_both_values page_structured_data::a_component_is_never_taken_for_a_variant_nor_the_reverse",
-        "", "Đọc website thật, xác minh nguồn giá bán, xử lý bảng giá phức tạp và ghi vào CMS."),
+        "", "Chưa có màn hình, chỉ dùng được qua API. Đọc website thật, xác minh nguồn giá bán, xử lý bảng giá phức tạp và ghi vào CMS."),
     "WF-12": link(
         "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked "
         "ad_accounts::work_booked_before_the_list_never_runs_silently_and_the_preview_shows_the_account",
@@ -135,7 +138,7 @@ READ_LINKS = {
         "contact_sequences::a_new_consent_does_not_bring_a_person_back_into_a_running_sequence "
         "contact_sequences::an_opt_out_during_a_sequence_holds_for_that_sequence_even_when_the_person_agrees_again "
         "contact_sequences::a_later_step_runs_on_its_day_and_leaves_out_who_left_while_it_waited",
-        "", "Liên hệ là mã tổng hợp; không gửi thật nên không đo được tỷ lệ tới nơi; opt-out do nhân viên ghi."),
+        "", "Chưa có màn hình, chỉ dùng được qua API. Liên hệ là mã tổng hợp; không gửi thật nên không đo được tỷ lệ tới nơi; opt-out do nhân viên ghi."),
     "WF-15": link(
         "influence::the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over "
         "influence_execution::an_event_task_is_overdue_only_as_read_and_the_client_only_reads",
@@ -146,7 +149,7 @@ READ_LINKS = {
         "case_split::cases_and_pieces_become_a_quantity_per_sku_and_an_unstated_figure_goes_to_catalog "
         "run143_together::the_set_on_the_page_and_the_case_that_is_split_are_one_catalog_record",
         "case_split::cases_and_pieces_become_a_quantity_per_sku_and_an_unstated_figure_goes_to_catalog",
-        "", "Tồn kho thật, kế hoạch khuyến mãi và đăng lên sàn."),
+        "", "Chưa có màn hình, chỉ dùng được qua API. Tồn kho thật, kế hoạch khuyến mãi và đăng lên sàn."),
     "WF-17": link(
         "figure_snapshots::a_file_is_kept_unchanged_counted_once_and_corrected_by_a_new_revision "
         "figure_snapshots::exports_of_ai_answers_have_a_ready_column_map",
@@ -203,7 +206,7 @@ READ_LINKS = {
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts weekly_handover::the_receiver_the_day_and_the_week_are_checked "
         "weekly_handover::work_nobody_reported_late_is_on_the_list_once_its_day_has_passed "
         "weekly_handover::a_unit_past_its_day_is_late_until_the_customer_side_accepted_it",
-        "", "Tình trạng hóa đơn và chi so với kế hoạch đọc ở màn khác; phiếu lập khi người duyệt yêu cầu, không chạy theo lịch."),
+        "", "Chưa có màn hình, chỉ dùng được qua API. Tình trạng hóa đơn và chi so với kế hoạch đọc ở màn khác; phiếu lập khi người duyệt yêu cầu, không chạy theo lịch."),
     "WF-24": link(
         "billing_callbacks::a_signed_callback_books_the_payment_and_the_refund_once_and_the_books_reconcile "
         "billing_callbacks::a_refund_recorded_by_hand_without_a_callback_is_named_until_the_provider_confirms_it",
@@ -213,6 +216,57 @@ READ_LINKS = {
         "",
         "Cổng thanh toán thật và tiền thật; việc ghi sổ tự động không cần người bấm; báo về thu thất bại và trả một phần."),
 }
+
+
+# The script under app/static that works on the row's output, and the part of the route it calls. None: only the API exists,
+# and the second value is the route no script may call yet; the sync test asks for this table to be changed when one does.
+SCREENS = {
+    "WF-01": ("lead-desk.js", "/leads"),
+    "WF-02": ("marketing-studio.js", "/brand-kit"),
+    "WF-03": ("icp-profile.js", "/icp"),
+    "WF-04": ("quarter-strategy.js", "/quarter-strategies"),
+    "WF-05": ("rival-prices.js", "/battlecards"),
+    "WF-06": ("campaign-engine.js", "/plans"),
+    "WF-07": ("campaign-engine.js", "/content-pack"),
+    "WF-08": ("storyboard-editor.js", "/storyboard-edition"),
+    "WF-09": ("campaign-engine.js", "/sandbox"),
+    "WF-10": (None, "/community"),
+    "WF-11": (None, "/page-proposals"),
+    "WF-12": ("ad-accounts.js", "/ad-accounts"),
+    "WF-13": ("production-studios.js", "/mobile-check"),
+    "WF-14": (None, "/contact-sequences"),
+    "WF-15": ("influence-desk.js", "/influence/briefs"),
+    "WF-16": (None, "/case-splits"),
+    "WF-17": ("figure-snapshots.js", "/figures"),
+    "WF-18": ("weekly-report.js", "/weekly-report"),
+    "WF-19": ("optimization-questions.js", "/optimization-questions"),
+    "WF-20": ("campaign-role-desk.js", "/inbox"),
+    "WF-21": ("reviews.js", "/changes"),
+    "WF-22": ("support-desk.js", "/support/incidents"),
+    "WF-23": (None, "/weekly-handovers"),
+    "WF-24": ("billing-callbacks.js", "/settle"),
+}
+
+
+def check_screens(screens=None):
+    """A named script is loaded by the page and calls a route that exists; a row without a screen has the route and no caller."""
+    screens = SCREENS if screens is None else screens
+    routes = "\n".join(line for path in sorted((ROOT / "app").glob("*.py")) for line in text_of(f"app/{path.name}").split("\n")
+                       if re.search(r"APIRouter\(|@router\.\w+\(", line))
+    scripts = {path.name: text_of(f"app/static/{path.name}") for path in sorted((ROOT / "app/static").glob("*.js"))}
+    page = text_of("app/static/index.html")
+    problems = [f"{code}: one screen entry per workflow" for code in sorted(set(READ_LINKS) ^ set(screens))]
+    for code, (script, route) in screens.items():
+        if route not in routes:
+            problems.append(f"{code}: no route holds {route}")
+        callers = [name for name, body in scripts.items() if route in body]
+        if script is None and callers:
+            problems.append(f"{code}: {callers[0]} calls {route}, so the row has a screen now")
+        if script is not None and (script not in callers or script not in page):
+            problems.append(f"{code}: {script} is not loaded or does not call {route}")
+    if problems:
+        raise ValueError("workflow screens:\n  " + "\n  ".join(problems))
+    return screens
 
 
 def workflows():
@@ -258,19 +312,22 @@ def check_links(links=None, files=None):
 
 
 def render():
-    tests, flows = check_links(), workflows()
+    tests, flows, screens = check_links(), workflows(), check_screens()
 
     def shown(nodes):
         return "<br>".join(node + (" (chỉ PostgreSQL)" if tests[node] else "") for node in nodes) or "—"
 
+    shows = sum(script is not None for script, _ in screens.values())
     levels = [level_of(READ_LINKS[f["id"]]) for f in flows]
-    out = [f"Nguồn: bảng «{HEADING[3:]}» của `{CHARTER}`. Mức của {len(flows)} workflow: " + ", ".join(f"{level} {levels.count(level)}" for level in LEVELS) + ".", "",
-           "| Workflow | Đầu ra (nguyên văn) | Phép thử đi qua đầu ra | Phép kiểm kế tiếp (nguyên văn) | Phép thử đi qua phép kiểm | Mức | Còn thiếu để lên «có» | Bước ngoài phép thử |",
-           "|---|---|---|---|---|---|---|---|"]
+    out = [f"Nguồn: bảng «{HEADING[3:]}» của `{CHARTER}`. Mức của {len(flows)} workflow: " + ", ".join(f"{level} {levels.count(level)}" for level in LEVELS) +
+           f" theo phép thử. {shows} trong {len(flows)} dòng có màn hình cho người dùng; {len(flows) - shows} dòng mới có API: " +
+           ", ".join(code for code, (script, _) in screens.items() if not script) + ".", "",
+           "| Workflow | Đầu ra (nguyên văn) | Phép thử đi qua đầu ra | Phép kiểm kế tiếp (nguyên văn) | Phép thử đi qua phép kiểm | Mức | Màn hình | Còn thiếu để lên «có» | Bước ngoài phép thử |",
+           "|---|---|---|---|---|---|---|---|---|"]
     for flow, level in zip(flows, levels):
         entry = READ_LINKS[flow["id"]]
         out.append("| " + " | ".join([f"{flow['id']} {cell(flow['name'])}", cell(flow["output"]), shown(entry["output"]), cell(flow["check"]), shown(entry["check"]),
-                                      level, cell(entry["missing"]), cell(entry["beyond"])]) + " |")
+                                      level, screens[flow["id"]][0] or "chưa có, chỉ API", cell(entry["missing"]), cell(entry["beyond"])]) + " |")
     return out
 
 
