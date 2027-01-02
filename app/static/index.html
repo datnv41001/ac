@@ -25,6 +25,8 @@
   <script src="/static/campaign-engine.js" defer></script>
   <link rel="stylesheet" href="/static/rival-prices.css">
   <script src="/static/rival-prices.js" defer></script>
+  <link rel="stylesheet" href="/static/post-board.css">
+  <script src="/static/post-board.js" defer></script>
   <link rel="stylesheet" href="/static/request-reader.css">
   <script src="/static/request-reader.js" defer></script>
   <link rel="stylesheet" href="/static/optimization-questions.css">
@@ -477,6 +479,25 @@
           </details>
         </section>
         <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Tạo khách hàng, thương hiệu và chiến dịch trong Thiết lập nghiệp vụ.</div></div>
+        <section id="post-board" data-screen="campaigns" class="panel" aria-labelledby="post-board-title" hidden>
+          <h2 id="post-board-title">Lịch biên tập</h2>
+          <p class="work-intro">Bài nào, kênh nào, ai làm, mấy giờ đăng. Mọi giờ là giờ Việt Nam. AMC không tự đăng bài.</p>
+          <div class="post-filters">
+            <label>Thương hiệu của lịch<select id="post-board-brand"></select></label>
+            <label>Lọc theo kênh<select id="post-board-channel"><option value="">Mọi kênh</option></select></label>
+            <label>Lọc theo người<select id="post-board-person"><option value="">Mọi người</option></select></label>
+            <button type="button" id="post-board-reload" class="secondary">Đọc lại</button>
+          </div>
+          <p id="post-board-empty" class="empty" hidden>Chưa có thương hiệu. Lập ở Thiết lập nghiệp vụ.</p>
+          <details id="post-board-new"><summary>Thêm bài</summary><form id="post-board-form"></form></details>
+          <p id="post-board-notice" role="status" aria-live="polite"></p>
+          <div id="post-board-card" role="group" aria-label="Bài đang mở" hidden></div>
+          <div id="post-board-tabs" role="tablist" aria-label="Cách xem lịch">
+            <button type="button" role="tab" id="post-board-tab-board" data-tab="board" aria-controls="post-board-view" aria-selected="true">Bảng</button>
+            <button type="button" role="tab" id="post-board-tab-week" data-tab="week" aria-controls="post-board-view" aria-selected="false" tabindex="-1">Lịch tuần</button>
+          </div>
+          <div id="post-board-view" role="tabpanel" aria-labelledby="post-board-tab-board"></div>
+        </section>
         <section id="quarter-strategy" data-screen="campaigns" class="engine-card" aria-labelledby="quarter-title" hidden>
           <h3 id="quarter-title">Chiến lược quý</h3>
           <p class="work-intro">Chỉ gắn kế hoạch với chiến lược đã duyệt.</p>

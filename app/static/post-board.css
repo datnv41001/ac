@@ -1,0 +1,44 @@
+/* The post board (C1): places only, the look comes from the shared layers. Three columns of states, seven days of a week; a narrow
+   screen stacks them, so nothing scrolls sideways. */
+#post-board{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+#post-board[hidden],#post-board-card[hidden],.post-alert[hidden]{display:none}
+#post-board :is(button,select,input,summary){min-height:44px}
+.post-filters{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end}
+.post-filters label{flex:1 1 12rem;max-width:20rem;min-width:0;margin:0}
+.post-filters select{width:100%}
+#post-board-tabs{display:flex;flex-wrap:wrap;gap:.5rem}
+#post-board-form,.post-edit form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(15rem,100%),1fr));gap:.75rem;max-width:56rem;align-items:start}
+:is(#post-board-form,.post-edit form) > :is(button,p,label:has(textarea)){grid-column:1/-1}
+:is(#post-board-form,.post-edit form) > button{justify-self:start}
+#post-board-view{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;min-width:0}
+.post-column{min-width:0;padding:.75rem;border:1px solid transparent;border-radius:var(--amc-radius-inner);background:var(--layer)}
+.post-column h3{margin:0 0 .5rem;font-size:1rem}
+.post-column p{margin:.2rem 0;color:var(--muted)}
+.post-column[data-today] h3{color:var(--accent)}
+.post-column.post-over{border-color:var(--accent);background:var(--sky-soft)}
+.post-tile{min-width:0;margin-block:.5rem;padding:.6rem;border:1px solid var(--border);border-radius:var(--amc-radius-inner);background:var(--paper);overflow-wrap:anywhere}
+.post-tile[draggable=true]{cursor:grab}
+.post-tile h4{margin:0}
+.post-tile .post-open{width:100%;padding:.35rem .75rem;text-align:start;white-space:normal;overflow-wrap:anywhere}
+.post-tile .state-chip{display:inline-block;margin:.25rem .25rem 0 0}
+.post-move form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;margin:.25rem 0 .5rem}
+.post-move label{flex:1 1 10rem;min-width:0;margin:0}
+.post-move :is(select,input){width:100%;min-width:0}
+.post-move summary{padding-block:.7rem;cursor:pointer}
+.post-tile summary{font-size:.875rem}
+.post-week{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.post-days{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem}
+#post-board-card{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem;padding:clamp(.9rem,2vw,1.4rem);border:1px solid var(--border);border-radius:var(--petal);overflow-wrap:anywhere}
+.post-head{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center}
+.post-head h3{flex:1 1 12rem;min-width:0;margin:0}
+.post-head :is(p,.post-move){flex:1 1 100%;margin:0}
+.post-head .post-move{max-width:36rem}
+.post-review form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;max-width:56rem}
+.post-review label{flex:1 1 100%}
+.post-text{display:block;max-width:72ch;margin:.5rem 0;padding:.75rem;border-radius:var(--amc-radius-inner);background:var(--layer);color:var(--ink);white-space:pre-wrap}
+.post-alert{display:grid;gap:.35rem;padding:.6rem .8rem;border-radius:var(--amc-radius-inner);background:var(--warn-bg)}
+#post-board .post-alert{color:var(--warn)}
+@media (min-width:700px){#post-board-view[data-view=board]{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (min-width:1100px){#post-board-view[data-view=board]{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (min-width:1280px){.post-days{grid-template-columns:repeat(7,minmax(0,1fr))}.post-days .post-column{padding:.4rem}.post-days .post-open{padding-inline:.5rem}}
+#post-board-view > .empty{grid-column:1/-1}
