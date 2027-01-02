@@ -50,6 +50,7 @@ ON_DEMAND = {
     "tests/browser_strategy_model_return.py": "Gọi mô hình cục bộ; cần tệp mô hình đã ghim",
     "tests/browser_strategy_qa_share.py": "Gọi mô hình cục bộ trước khi QA ký",
     "tests/browser_strategy_stability.py": "Gọi mô hình cục bộ nhiều lần; cần duyệt tài nguyên",
+    "tests/mailbox_retention_lab.py": "Đo theo đồng hồ thật khoảng 12 phút, cần vào container của PostgreSQL thử; luật đã có phép thử ở tests/test_mailbox_retention.py",
 }
 
 

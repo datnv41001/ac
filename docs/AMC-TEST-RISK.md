@@ -40,7 +40,7 @@ Không nhóm nào vào bộ mặc định: bộ này chạy trên SQLite và kh�
 | C · Cô lập tenant, khách hàng, danh tính, phiên | 2 | 4 | 2 | 0 | 0 |
 | K · Khóa, hàng đợi, worker, phục hồi dữ liệu | 1 | 1 | 0 | 1 | 0 |
 | D · Dữ liệu khách gửi, lỗi trả về, chữ đang gõ | 22 | 45 | 16 | 6 | 0 |
-| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 47 | 82 | 10 | 33 | 4 |
+| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 48 | 87 | 10 | 33 | 5 |
 
 Tệp chỉ chạy theo yêu cầu:
 
@@ -50,6 +50,7 @@ Tệp chỉ chạy theo yêu cầu:
 | `tests/browser_strategy_model_return.py` | Gọi mô hình cục bộ; cần tệp mô hình đã ghim |
 | `tests/browser_strategy_qa_share.py` | Gọi mô hình cục bộ trước khi QA ký |
 | `tests/browser_strategy_stability.py` | Gọi mô hình cục bộ nhiều lần; cần duyệt tài nguyên |
+| `tests/mailbox_retention_lab.py` | Đo theo đồng hồ thật khoảng 12 phút, cần vào container của PostgreSQL thử; luật đã có phép thử ở tests/test_mailbox_retention.py |
 
 Danh sách từng tệp và lệnh chạy: [AMC-TEST-DISCOVERY.md](AMC-TEST-DISCOVERY.md).
 

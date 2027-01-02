@@ -1,10 +1,10 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 209 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 94 tệp khai báo 164 hàm kiểm thử.
+Trong 209 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 94 tệp khai báo 167 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
-| Chưa thấy | 5 | 6 |
+| Chưa thấy | 5 | 9 |
 | Trực tiếp | 88 | 157 |
 | Gián tiếp | 1 | 1 |
 
@@ -18,8 +18,8 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 
 | Tệp | Hàm | CI | Lệnh cục bộ hoặc điểm vào |
 |---|---:|---|---|
-| `tests/browser_strategy_benchmark.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
-| `tests/browser_price_form.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_price_form.py` |
+| `tests/mailbox_retention_lab.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/mailbox_retention_lab.py` |
+| `tests/browser_strategy_benchmark.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
 | `tests/browser_strategy_model_return.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_model_return.py` |
 | `tests/browser_strategy_qa_share.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_qa_share.py` |
 | `tests/browser_strategy_stability.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_stability.py` |
