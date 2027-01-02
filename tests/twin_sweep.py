@@ -492,6 +492,7 @@ class PatchAll:
 
     def __init__(self, given):
         loaded = list(sys.modules.values())
+        self.given = [(name, value, getattr(home, name)) for home, name, value in given]
         self.patches = [patch.object(module, name, value) for home, name, value in given for real in [getattr(home, name)]
                         for module in loaded if getattr(module, name, None) is real]
 
@@ -502,6 +503,11 @@ class PatchAll:
     def __exit__(self, *_):
         for item in reversed(self.patches):
             item.stop()
+        # A module that the scenario itself was the first to import took our stand-in for the helper and would keep it, client and all.
+        for module in list(sys.modules.values()):
+            for name, value, real in self.given:
+                if getattr(module, "__dict__", {}).get(name) is value:
+                    setattr(module, name, real)
 
 
 def first_parameters(function):

@@ -15,21 +15,23 @@ import ast
 import importlib
 import os
 import re
+import sys
 from contextlib import contextmanager
 from pathlib import Path
-from types import SimpleNamespace
+from types import ModuleType, SimpleNamespace
 
 import pytest
 from anyio.from_thread import start_blocking_portal
 from fastapi.testclient import TestClient
 from sqlalchemy import event
 
+import agency_fixtures
 from agency_fixtures import postgres_api
 from app.main import app
 from identifier_scope_table import BY_HAND, LEFT_OUT, NAMED, NOT_ON_SERVER, POSTGRES_ONLY, REASONED, SCENARIOS, SWEPT
 from route_inventory import OWN_KEYS, operations
 from test_client_decision_scope import bind_of
-from twin_sweep import Replaced, Server, Twins
+from twin_sweep import PatchAll, Replaced, Server, Twins
 
 TESTS = Path(__file__).resolve().parent
 PART, _, PARTS = os.environ.get("AMC_SWEEP_PART", "1/1").partition("/")
@@ -101,6 +103,15 @@ def test_what_one_twin_replaces_is_its_own_and_nothing_of_it_stays_behind():
         assert (place.read, book["new"]) == ("b", "b")
         second.undo()
     assert (place.read, book) == ("real", {"kept": 1})
+
+
+def test_a_module_imported_during_a_scenario_gets_the_real_helpers_back(monkeypatch):
+    real, stand_in, late = agency_fixtures.account, object(), ModuleType("imported_late")
+    with PatchAll(((agency_fixtures, "account", stand_in),)):
+        late.account = agency_fixtures.account  # what `from agency_fixtures import account` does
+        monkeypatch.setitem(sys.modules, "imported_late", late)
+        assert late.account is stand_in
+    assert late.account is agency_fixtures.account is real
 
 
 @contextmanager
