@@ -95,9 +95,14 @@ def _local(moment):
     return moment.astimezone(ZONE).isoformat() if moment else None
 
 
-def _in_time(state, publish_at, at):
-    if state == "scheduled" and parse_time(publish_at) <= at:
-        conflict("A scheduled post goes out in the future")
+def _goes_out(s, card, at):
+    """What a scheduled post needs to be given its hour: a time ahead, and nothing that holds it (C5)."""
+    from .post_check import stop_held  # it reads the cards of this module
+
+    if card["state"] == "scheduled":
+        if parse_time(card["publish_at"]) <= at:
+            conflict("A scheduled post goes out in the future")
+        stop_held(s, card, at)
 
 
 def _written(s, body, card, at):
@@ -114,7 +119,7 @@ def _written(s, body, card, at):
     elif state == "scheduled" and not made["publish_at"]:
         state = "approved"  # the text is still the approved one, it only has no time any more
     elif made["publish_at"] != card["publish_at"]:
-        _in_time(state, made["publish_at"], at)
+        _goes_out(s, {**card, **made, "state": state}, at)
     return {"card_id": card["card_id"], "revision": card["revision"] + 1, "state": state, **made, "by": s.actor, "at": stamp(at)}
 
 
@@ -163,7 +168,7 @@ def move_card(card_id: str, body: Step, s=Depends(writer)):
             conflict("Only an approved post is scheduled")
         if state == "scheduled" and not publish_at:
             conflict("A scheduled post needs a time")
-        _in_time(state, publish_at, at)
+        _goes_out(s, {**card, "state": state, "publish_at": publish_at}, at)
         return {"card_id": card_id, "revision": card["revision"] + 1, "state": state, "publish_at": publish_at,
                 "by": s.actor, "at": stamp(at)}, "internal", None
     return s.command(STEP, body, make, target=card_id)

@@ -7,14 +7,15 @@ function createPostBoard(api, mayLeave) {
   const by=id=>document.getElementById(id);
   const root=by('post-board'), picker=by('post-board-brand'), channel=by('post-board-channel'), person=by('post-board-person'), fresh=by('post-board-new'),
     form=by('post-board-form'), notice=by('post-board-notice'), panel=by('post-board-card'), view=by('post-board-view'), tablist=by('post-board-tabs');
-  const tabs=[...tablist.querySelectorAll('[role=tab]')];
+  const tabs=[...tablist.querySelectorAll('[role=tab]')], check=createPostCheck(api);
   const STATES={idea:'Ý tưởng',writing:'Đang viết',waiting:'Chờ duyệt',approved:'Đã duyệt',scheduled:'Đã lên giờ',dropped:'Bỏ'};
   const CHANNELS={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',zalo:'Zalo',linkedin:'LinkedIn',website:'Trang web'};
   const WEEKDAYS=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
   const said=[['changed since','Người khác vừa đổi bài này. Danh sách đã được đọc lại, hãy xem rồi làm lại.'],['another person','Bạn viết bản này, nên một người khác phải duyệt.'],
     ['not waiting','Bài này không còn chờ duyệt.'],['without a text','Bài chưa có chữ nên chưa gửi duyệt được.'],['Only an approved','Chỉ bài đã được duyệt mới lên giờ được.'],
     ['needs a time','Thêm giờ đăng trước khi chuyển sang «Đã lên giờ».'],['in the future','Bài đã lên giờ cần giờ đăng ở phía trước. Hãy chọn giờ khác.'],
-    ['taken up again','Bài đã bỏ. Chuyển về «Ý tưởng» hoặc «Đang viết» trước khi sửa.'],['already there','Bài đã ở ô này.']];
+    ['taken up again','Bài đã bỏ. Chuyển về «Ý tưởng» hoặc «Đang viết» trước khi sửa.'],['already there','Bài đã ở ô này.'],
+    ['held by the checks','Bài đang bị giữ nên chưa lên giờ được. Mở bài và xem «Kiểm trước khi đăng» để biết chỗ cần sửa.']];
   let tenant='', role='', user='', brands=[], cards=[], today='', week='', tab='board', opened=null, edit=null, dragged=null, turn=0, asked=0, loaded='', built='';
   const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
   const button=(parent,text,cls,act)=>{const b=add(parent,'button',text,cls);b.type=act ? 'button' : 'submit';if(act)b.onclick=act;return b;};
@@ -164,6 +165,8 @@ function createPostBoard(api, mayLeave) {
     };
   }
 
+  /* The checks are worked out again whenever the card is read, for a record can change while the post does not (C5). */
+  function recheck() {check.show(panel.querySelector('.post-check'),url('/'+encodeURIComponent(opened.card_id)),role);}
   function closeCard() {opened=edit=null;panel.replaceChildren();panel.hidden=true;}
   async function openCard(id) {
     if(opened && !await mayLeave({within:panel}))return;
@@ -172,9 +175,9 @@ function createPostBoard(api, mayLeave) {
       const [c]=await Promise.all([api(url('/'+encodeURIComponent(id))),amcStaff.ready()]);
       if(mine!==turn)return;
       closeCard();panel.hidden=false;
-      add(panel,'div',null,'post-head');add(panel,'div',null,'post-review');
+      add(panel,'div',null,'post-head');add(panel,'div',null,'post-review');add(panel,'div',null,'post-check');
       if(writes())drawEdit(c);
-      adopt(c);
+      adopt(c);recheck();
       panel.querySelector('h3').focus();
     } catch(e){if(mine===turn)notice.textContent=problem(e);}
   }
@@ -289,7 +292,7 @@ function createPostBoard(api, mayLeave) {
       person.replaceChildren(new Option('Mọi người',''),...people.map(p=>new Option(amcStaff.name(p,'Chưa giao'),p || 'none')));
       person.value=[...person.options].some(o=>o.value===chosen) ? chosen : '';
       draw();
-      if(now && opened?.card_id===id && now.revision>opened.revision)adopt(now);
+      if(now && opened?.card_id===id){if(now.revision>opened.revision)adopt(now);recheck();}
       notice.textContent=message;
       if((focus || held) && !inPanel)focusCard(focus || held);
       else if(focus && !panel.contains(document.activeElement))panel.querySelector('h3')?.focus();
