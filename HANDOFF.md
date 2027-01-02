@@ -1,5 +1,9 @@
 # Tiếp quản AI Marketing & Sales Company · V2.0
 
+## MS210 · Tìm phản hồi theo khách · 02/01/2027
+
+Đối chiếu SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Bản giao](docs/DEVELOPMENT.md#tìm-phản-hồi-ms210) hỗ trợ chọn khách, tìm ý kiến quyết định và tiêu đề, tải tiếp sau 100 tài liệu. Tiếp AD-39, ưu tiên phân biệt việc khách trả sửa và việc chờ quá hạn theo từng khách. Kiểm ranh giới hết hạn, bản đã gửi lại, quyền xem và tải trang. Giữ cổng mô hình.
+
 ## MS209 · Đúng bản giao · 01/01/2027
 
 Kiểm SHA, CI và mục 0 của [sổ](docs/AMC-AUTO-DEV-LEDGER.md). [Phê duyệt và phản hồi](docs/DEVELOPMENT.md#đúng-bản-giao-ms209) phân biệt tài liệu trùng tên, giữ đúng bản sau tải lại. Tiếp AD-39, tìm phản hồi theo khách ngoài 100 tài liệu đầu tiên. Kiểm quyền với tài liệu hạn chế, thứ tự sau khi gửi lại và liên kết đến bản đã nhận phản hồi. Giữ cổng mô hình.

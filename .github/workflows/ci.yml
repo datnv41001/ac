@@ -48,6 +48,9 @@ jobs:
           python -m pytest -q -rs \
             tests/test_company_catalog.py tests/test_server_kit.py tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_revops_math.py tests/test_target_rules.py tests/test_capacity_math.py tests/test_qualification_rules.py tests/test_payment_rules.py tests/test_alternative_rules.py tests/test_complaint_rules.py tests/test_forecast_math.py tests/test_service_cost_math.py tests/test_revops_breakdown.py \
             'tests/test_handoff_outcome.py::test_every_other_end_of_a_shared_version_has_its_own_state[sqlite]' \
+            'tests/test_handoff_outcome.py::test_handoffs_searches_literal_titles_and_the_last_customer_decision_even_after_resending[sqlite]' \
+            'tests/test_handoff_outcome.py::test_handoffs_page_across_equal_timestamps_and_recheck_the_cursor_scope[sqlite]' \
+            'tests/test_handoff_outcome.py::test_an_internal_guide_producer_is_excluded_before_handoff_search[sqlite]' \
             'tests/test_localization.py::test_handover_candidates_select_the_newest_translation_before_checking_who_may_send_it[sqlite]' \
             'tests/test_localization.py::test_handover_candidates_are_private_to_the_document_and_its_tenant_approvers[sqlite]' \
             'tests/test_localization.py::test_handover_candidates_recheck_the_approved_revision_and_the_brief[sqlite]' \
@@ -94,6 +97,8 @@ jobs:
           export AMC_TEST_PG=1 PYTHONPATH=.
           python migrations/apply.py
           python -m pytest -q -rs 'tests/test_handoff_outcome.py::test_every_other_end_of_a_shared_version_has_its_own_state[postgres]' \
+            'tests/test_handoff_outcome.py::test_handoffs_searches_literal_titles_and_the_last_customer_decision_even_after_resending[postgres]' \
+            'tests/test_handoff_outcome.py::test_handoffs_page_across_equal_timestamps_and_recheck_the_cursor_scope[postgres]' \
             'tests/test_localization.py::test_handover_candidates_recheck_the_approved_revision_and_the_brief[postgres]' \
             'tests/test_localization.py::test_translation_queue_keeps_identical_documents_separate_and_rechecks_the_latest_translation[postgres]' \
             'tests/test_tool_broker.py::test_ai_tool_queue_is_scoped_to_the_approver_client_and_tenant[postgres]' \
@@ -138,7 +143,7 @@ jobs:
           export AMC_DESK_SCREENSHOTS="$RUNNER_TEMP/navigation-screens"
           export JWT_SECRET="$(openssl rand -hex 48)"
           python -m pytest -q -rs tests/browser_sales_targets.py tests/browser_sales_planner.py tests/browser_sales_capacity.py tests/browser_rfq_coordination.py tests/browser_rfq_qualification.py tests/browser_rfq_solution.py tests/browser_rfq_alternatives.py tests/browser_quote_payment.py tests/browser_rfq_support_queue.py tests/browser_rfq_complaints.py tests/browser_revops.py tests/browser_revops_reconciliation.py tests/browser_service_costs.py tests/browser_campaign_brief_pair.py \
-            tests/browser_review_scope.py tests/browser_translation_handover.py \
+            tests/browser_handoff_search.py tests/browser_review_scope.py tests/browser_translation_handover.py \
             tests/browser_owner_overview.py::test_owner_reopens_the_same_memory_link_after_a_manual_brand_change \
             tests/browser_model_routing.py::test_owner_model_waits_rechecks_the_brand_policy_and_a_completed_run \
             tests/browser_owner_overview.py::test_owner_approves_a_current_tool_proposal_for_the_selected_client \

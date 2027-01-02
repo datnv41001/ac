@@ -1,10 +1,10 @@
 """What became of a document after it was shared (AD-39, AD-42): the state its run reached and the customer's decision, with who, when and which
 revision. Everything is derived on read. The stored run state stays `awaiting_qa`: the worker, the database checks and the storyboards rely on it."""
-from fastapi import APIRouter, Depends
-from sqlalchemy import and_, case, func, select, text
+from fastapi import APIRouter, Depends, HTTPException, Query
+from sqlalchemy import and_, case, func, or_, select, text
 from sqlalchemy.orm import Session
 
-from . import campaign_planner, product_guide_studio
+from . import campaign_planner, product_guide_runtime, product_guide_studio
 from .database import get_db
 from .delivery import PLAN_FIELDS, as_utc, not_found, status
 from .delivery_models import ClientReview, PortalGrant, ReviewEntry
@@ -14,6 +14,7 @@ from .models import AuditEvent, Client, Deliverable, User
 from .review_changes import DECIDED
 from .revision_qa import content_digest
 from .security import current_user, require_tenant
+from .text_search import matches
 from .workforce_models import WorkforceRun
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}", tags=["Client delivery"])
@@ -68,11 +69,14 @@ def views(db, member, documents):
         events = db.execute(select(AuditEvent.subject_id, AuditEvent.details).where(
             AuditEvent.tenant_id == member.tenant_id, AuditEvent.event == "review.shared", AuditEvent.subject_id.in_([row.id for row in rows])))
         revisions = {subject: details.get("qa_revision") for subject, details in events}
+    by_document = {}
+    for row in rows:
+        by_document.setdefault(row.deliverable_id, []).append(row)
     known = emails(db, member)
     result = []
     for doc in documents:
         digest = content_digest(doc.title, doc.content.get("client_preview", ""))
-        versions = [row for row in rows if row.deliverable_id == doc.id]
+        versions = by_document.get(doc.id, [])
         last = versions[-1] if versions else None
         reached = state(doc, digest, last and last.digest, last and status(last, [last] if last.kind else []))
         shared = reached in AFTER_SHARE.values()
@@ -137,17 +141,70 @@ def detail(db, user, member, doc, run):
 
 
 @router.get("/handoffs")
-def handoffs(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
-    """Every document that was shared: first those the customer returned, then the last shared. `more` says that the list was cut."""
+def handoffs(
+    tenant_id: str,
+    client_id: str | None = Query(None, min_length=1, max_length=36),
+    q: str = Query("", max_length=160),
+    cursor: str | None = Query(None, min_length=1, max_length=38),
+    limit: int = Query(PAGE, ge=1, le=PAGE),
+    user: User = Depends(current_user),
+    db: Session = Depends(get_db),
+):
+    """One row per shared document. A cursor names the last receipt and its priority under these filters."""
     member = staff(db, user, tenant_id)
-    r, e = ClientReview, ReviewEntry
-    newest = select(r.deliverable_id, func.max(r.version).label("version")).where(r.tenant_id == tenant_id).group_by(r.deliverable_id).subquery()
-    returned = and_(Deliverable.status == "shared", e.kind.in_(("rejected", "changes_requested")))
-    rows = db.scalars(select(Deliverable).join(newest, newest.c.deliverable_id == Deliverable.id)
-                      .join(r, and_(r.deliverable_id == newest.c.deliverable_id, r.version == newest.c.version))
-                      .outerjoin(e, and_(e.review_id == r.id, e.kind != "comment")).where(Deliverable.tenant_id == tenant_id)
-                      .order_by(case((returned, 0), else_=1), r.created_at.desc(), r.id).limit(PAGE + 1)).all()
-    return {"items": views(db, member, rows[:PAGE]), "more": len(rows) > PAGE}
+    d, r, e, run = Deliverable, ClientReview, ReviewEntry, WorkforceRun
+    if any("\x00" in value for value in (client_id, cursor, q) if value):
+        raise HTTPException(422, "Invalid handoff filter")
+    latest = select(r.deliverable_id, func.max(r.version).label("version")).where(r.tenant_id == tenant_id)
+    if client_id:
+        latest = latest.where(r.client_id == client_id)
+    newest = latest.group_by(r.deliverable_id).subquery()
+    returned = and_(d.status == "shared", e.kind.in_(("rejected", "changes_requested")))
+    priority = case((returned, 0), else_=1)
+
+    # Internal guides have no customer publication path (delivery.share).
+    # Check the actual producer, using ix_workforce_deliverable, before even the accent fallback probe.
+    internal = select(run.id).where(
+        run.tenant_id == d.tenant_id, run.campaign_id == d.campaign_id, run.deliverable_id == d.id,
+        run.knowledge["registry"]["workflow"].as_string() == product_guide_runtime.RELEASE,
+    ).exists()
+    scope = (
+        select(d.id, priority.label("priority"), r.created_at.label("sent_at"), r.id.label("receipt")).select_from(d)
+        .join(newest, newest.c.deliverable_id == d.id)
+        .join(r, and_(r.tenant_id == d.tenant_id, r.deliverable_id == d.id, r.version == newest.c.version))
+        .outerjoin(e, and_(e.tenant_id == r.tenant_id, e.review_id == r.id, e.kind != "comment"))
+        .where(d.tenant_id == tenant_id, ~internal)
+    )
+    if q.strip():
+        # Same decision as views(): the latest customer answer, even if a newer share is pending.
+        # Apply the search to the selected note, never to the history before choosing the answer.
+        note = (
+            select(e.note).select_from(r).join(e, and_(e.tenant_id == r.tenant_id, e.review_id == r.id))
+            .where(r.tenant_id == d.tenant_id, r.deliverable_id == d.id, e.kind.in_(DECIDED))
+            .order_by(r.version.desc()).limit(1).correlate(d).scalar_subquery()
+        )
+        scope = scope.where(matches(db, scope, [d.title, note], q))
+    if cursor:
+        # A resend or a move to the returned group invalidates the old position.
+        rank, _, receipt = cursor.partition(":")
+        anchor = db.execute(scope.where(r.id == receipt, priority == int(rank))).one_or_none() if rank in ("0", "1") and receipt else None
+        if anchor is None:
+            raise HTTPException(422, "Cursor unavailable; refresh the list")
+        scope = scope.where(or_(
+            priority > anchor.priority,
+            and_(priority == anchor.priority, r.created_at < anchor.sent_at),
+            and_(priority == anchor.priority, r.created_at == anchor.sent_at, r.id > anchor.receipt),
+        ))
+    # Sort only keys. Load the working copies for the page and one more, not all matching versions.
+    page = scope.order_by(priority, r.created_at.desc(), r.id).limit(limit + 1).subquery()
+    rows = db.execute(
+        select(d, page.c.priority, page.c.receipt).join(page, page.c.id == d.id).where(d.tenant_id == tenant_id)
+        .order_by(page.c.priority, page.c.sent_at.desc(), page.c.receipt)
+    ).all()
+    documents = [row[0] for row in rows[:limit]]
+    more = len(rows) > limit
+    next_key = f"{rows[limit - 1].priority}:{rows[limit - 1].receipt}" if more else None
+    return {"items": views(db, member, documents) if documents else [], "more": more, "next": next_key}
 
 
 @router.get("/deliverables/{did}/handoff")

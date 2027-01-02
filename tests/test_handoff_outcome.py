@@ -26,6 +26,7 @@ from strategy_runtime_fixtures import INTENT, OBSERVATION, PRODUCT, SECOND_OBSER
 from test_channel_editions import lifecycle, sqlite_channel
 from test_claim_desk import reader
 from test_provenance_chain import chain
+from test_review_changes import desk as review_desk  # noqa: F401
 from test_strategy_runtime_handoff import terms
 from test_workforce import LOCAL, call_model, submit_and_start, workforce  # noqa: F401
 
@@ -144,7 +145,7 @@ def test_the_customers_decision_reaches_the_run_and_the_editor(journey):
         "customer_approved", None, "approved", 2, 2)
 
 
-def test_every_other_end_of_a_shared_version_has_its_own_state(journey, monkeypatch):
+def test_every_other_end_of_a_shared_version_has_its_own_state(journey):
     j = journey
     j.work()
     j.qa("rejected")
@@ -185,11 +186,9 @@ def test_every_other_end_of_a_shared_version_has_its_own_state(journey, monkeypa
     rows = j.desk()
     assert [(row["document"]["id"], row["state"]) for row in rows] == [(returned_doc.rsplit("/", 1)[1], "returned_by_customer"),
                                                                       (other["id"], "with_customer")]
-    monkeypatch.setattr(handoff_outcome, "PAGE", 1)  # a list that is cut says so, and what it keeps is the returned document
-    cut = accepted(j.api.get(j.base + "/handoffs", headers=j.owner["headers"]))
-    assert cut == {"items": rows[:1], "more": True}
-    monkeypatch.setattr(handoff_outcome, "PAGE", 2)
-    assert accepted(j.api.get(j.base + "/handoffs", headers=j.owner["headers"])) == {"items": rows, "more": False}
+    cut = accepted(j.api.get(j.base + "/handoffs?limit=1", headers=j.owner["headers"]))
+    assert cut == {"items": rows[:1], "more": True, "next": "0:" + rows[0]["sent"]["review_id"]}
+    assert accepted(j.api.get(j.base + "/handoffs?limit=2", headers=j.owner["headers"])) == {"items": rows, "more": False, "next": None}
     assert rows[1]["run"] is None and accepted(j.api.get(j.doc + "/handoff", headers=j.owner["headers"]))["provenance"]["dispatch"] is None
 
 
@@ -251,7 +250,7 @@ def test_only_the_staff_of_this_agency_read_the_handoff(journey):
     # The ids of this agency open nothing under another one, and unknown ids look the same.
     for path in ("/workforce/runs/" + j.run + "/handoff", "/deliverables/" + j.doc.rsplit("/", 1)[1] + "/handoff"):
         assert j.api.get(foreign + path, headers=stranger["headers"]).status_code == 404
-    assert accepted(j.api.get(foreign + "/handoffs", headers=stranger["headers"])) == {"items": [], "more": False}
+    assert accepted(j.api.get(foreign + "/handoffs", headers=stranger["headers"])) == {"items": [], "more": False, "next": None}
     assert j.api.get(j.root + "/runs/" + str(uuid4()) + "/handoff", headers=j.owner["headers"]).status_code == 404
 
 
@@ -395,3 +394,120 @@ def test_the_chain_checker_compares_the_answer_with_the_stored_decision(kind, st
     for wrong in ({"state": "awaiting_qa"}, {"document": {"id": "other"}}, {"sent": {"review_id": "review", "digest": "0" * 64}}):
         facts["evidence"]["handoff"] = answer | wrong
         assert link(facts) == "mismatch"
+
+
+def _feedback_page(api, desk, **params):
+    return accepted(api.get(desk.base + "/handoffs", headers=desk.editor["headers"], params=params))
+
+
+def _other_feedback_document(api, agency, desk, title):
+    campaign = sorted(agency[2][1][1]["campaigns"])[0]
+    doc = create(api, desk.base + "/deliverables", desk.editor, {
+        "campaign_id": campaign, "title": title, "content": {"client_preview": "Chọn gỗ cho phòng ngủ."}})
+    return desk.share(desk.base + "/deliverables/" + doc["id"])
+
+
+def test_handoffs_searches_literal_titles_and_the_last_customer_decision_even_after_resending(api, agency, review_desk):  # noqa: F811
+    desk = review_desk
+    title = "Bảng mẫu A_1"
+    path = desk.draft((title, "Chọn gạch cho phòng khách."))
+    first = desk.share(path)
+    accepted(desk.decide(desk.alice, first, "changes_requested", note="Sửa chiết khấu 25% cho đại lý."))
+    desk.edit(path, title, "Chọn gạch chống trơn cho phòng khách.")
+    latest = desk.share(path)
+    accepted(desk.decide(desk.alice, latest, "comment", note="Trao đổi nội bộ"))
+    other = _other_feedback_document(api, agency, desk, "Bảng mẫu AX1")
+    accepted(desk.decide(desk.bob, other, "approved", note="Đã xem 250 sản phẩm."))
+
+    def matches(**params):
+        page = _feedback_page(api, desk, **params)
+        assert page["more"] is False and page["next"] is None
+        return {row["document"]["id"] for row in page["items"]}
+
+    did = first["deliverable_id"]
+    assert matches(q="A_1") == matches(q="25%") == {did}
+    assert matches(q="Bảng mẫu") == {did, other["deliverable_id"]}
+    assert matches(client_id=other["client_id"], q="Bảng mẫu") == {other["deliverable_id"]}
+    assert matches(client_id=other["client_id"], q="25%") == matches(q="Trao đổi nội bộ") == set()
+    [found] = _feedback_page(api, desk, q="25%")["items"]
+    assert found["sent"]["review_id"] == latest["id"] and found["decision"]["review_id"] == first["id"]
+    assert not found["decision"]["current"] and found["state"] == "with_customer"
+    accepted(desk.decide(desk.alice, latest, "approved", note="Đúng màu đã chọn."))
+    assert matches(q="25%") == set()
+    assert matches(q="Đúng màu") == matches(q="dung MAU") == {did}
+    for params in ({"limit": 101}, {"limit": 0}, {"q": "x" * 161}, {"q": "a\x00b"}):
+        assert api.get(desk.base + "/handoffs", headers=desk.editor["headers"], params=params).status_code == 422
+
+
+def test_handoffs_page_across_equal_timestamps_and_recheck_the_cursor_scope(api, agency, review_desk):  # noqa: F811
+    from sqlalchemy import event
+
+    desk = review_desk
+    old = desk.share(desk.draft(("Tờ gấp", "Mẫu cần sửa.")))
+    accepted(desk.decide(desk.alice, old, "rejected", note="Thiếu mã sản phẩm."))
+    instant = utcnow()
+
+    def tie(mapper, connection, review):
+        review.created_at = instant
+
+    event.listen(ClientReview, "before_insert", tie)
+    try:
+        a = desk.share(desk.draft(("Bảng mẫu", "Mẫu thứ nhất.")))
+        b = _other_feedback_document(api, agency, desk, "Bảng mẫu")
+    finally:
+        event.remove(ClientReview, "before_insert", tie)
+    all_rows = _feedback_page(api, desk)["items"]
+    assert len(all_rows) == 3 and all_rows[0]["document"]["id"] == old["deliverable_id"]
+    assert all_rows[0]["state"] == "returned_by_customer"
+    assert all_rows[1]["sent"]["at"] == all_rows[2]["sent"]["at"]
+    assert {r["document"]["id"] for r in all_rows[1:]} == {a["deliverable_id"], b["deliverable_id"]}
+    page = _feedback_page(api, desk, limit=1)
+    for row in all_rows[:-1]:
+        assert page["items"] == [row] and page["more"] and page["next"]
+        page = _feedback_page(api, desk, limit=1, cursor=page["next"])
+    assert page == {"items": all_rows[-1:], "more": False, "next": None}
+    assert _feedback_page(api, desk, limit=1, q="Bảng mẫu")["items"] == all_rows[1:2]
+
+    endpoint = desk.base + "/handoffs"
+    cursor = "0:" + old["id"]
+    for params in ({"cursor": cursor, "client_id": b["client_id"]}, {"cursor": cursor, "q": "Bảng mẫu"}, {"cursor": str(uuid4())}):
+        assert api.get(endpoint, headers=desk.editor["headers"], params=params).status_code == 422
+    pending = next(review for review in (a, b) if review["id"] == all_rows[1]["sent"]["review_id"])
+    reader = desk.alice if pending is a else desk.bob
+    accepted(desk.decide(reader, pending, "changes_requested", note="Bổ sung kích thước."))
+    assert api.get(endpoint, headers=desk.editor["headers"], params={"cursor": "1:" + pending["id"]}).status_code == 422
+    outsider = account(api, "OtherAgency")
+    for actor in (desk.alice, desk.bob, outsider):
+        assert api.get(endpoint, headers=actor["headers"], params={"cursor": cursor}).status_code == 404
+    foreign = "/api/tenants/" + outsider["tenant"]
+    assert api.get(foreign + "/handoffs", headers=outsider["headers"], params={"cursor": cursor}).status_code == 422
+    away = create(api, foreign + "/clients", outsider, {"name": "Another client"})
+    for client_id in (away["id"], str(uuid4())):
+        assert _feedback_page(api, desk, client_id=client_id) == {"items": [], "more": False, "next": None}
+
+    revised = accepted(api.post(desk.base + "/reviews/" + old["id"] + "/resend", headers=desk.owner["headers"], json={
+        "expected_revision": 1, "digest": old["digest"], "expires_at": (utcnow() + timedelta(days=1)).isoformat(),
+        "message": "Đề nghị xem lại.", "request_key": uuid4().hex}))
+    assert api.get(endpoint, headers=desk.editor["headers"], params={"cursor": cursor}).status_code == 422
+    [again] = _feedback_page(api, desk, q="thieu ma")["items"]
+    assert again["sent"]["review_id"] == revised["id"] and again["decision"]["review_id"] == old["id"]
+
+
+@SQLITE
+def test_an_internal_guide_producer_is_excluded_before_handoff_search(journey):
+    from app.product_guide_runtime import RELEASE
+
+    j = journey
+    j.work()
+    j.qa()
+    shared = j.share()
+    assert j.desk(j.editor)
+    # Simulate a historical inconsistency on the disposable database only.
+    with Session(j.bind) as db:
+        run = db.get(WorkforceRun, j.run)
+        run.knowledge = {**run.knowledge, "registry": {"workflow": RELEASE}}
+        db.commit()
+    assert not j.desk(j.editor)
+    for params in ({"q": shared["title"]}, {"client_id": shared["client_id"]}):
+        assert accepted(j.api.get(j.base + "/handoffs", params=params, headers=j.editor["headers"])) == {"items": [], "more": False, "next": None}
+    assert j.api.get(j.base + "/handoffs", params={"cursor": "1:" + shared["id"]}, headers=j.editor["headers"]).status_code == 422

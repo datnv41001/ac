@@ -1,3 +1,16 @@
+#handoff-filters .handoff-actions > button { align-self: end; margin: 0; }
+#handoff-filters { display: grid; gap: var(--amc-space-2); align-items: end; }
+#handoff-filters label { min-width: 0; }
+#handoff-filters :is(input, select) { width: 100%; min-height: 44px; }
+#handoff-filters .handoff-actions { margin: 0; }
+@media (min-width: 760px) {
+  #handoff-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr); }
+  #handoff-filters .handoff-actions { grid-column: 1 / -1; }
+}
+@media (min-width: 1200px) {
+  #handoff-filters { grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr) auto; }
+  #handoff-filters .handoff-actions { grid-column: auto; }
+}
 .handoff-row { padding: .75rem 0; border-block-start: 1px solid var(--border, currentColor); overflow-wrap: anywhere; }
 .handoff-row h4 { margin: 0 0 .5rem; }
 .handoff-row p { margin: .35rem 0; }

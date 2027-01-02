@@ -164,7 +164,7 @@
   },async()=>!unsaved.unsaved().length && (await refresh(),true),id=>{
     screens.navigate('reviews');
     portal.open(id);
-  });
+  },unsaved);
   const accessPanel = createRecipientPanel($('recipient-panel'), api, msg, async tenantId => {
     invitation = null;
     document.body.classList.remove('invitation-entry');
@@ -608,7 +608,7 @@
         requestedBrand: document.body.dataset.screen==='knowledge' ? screens.params().get('brand') : null,
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',
         clients, brands
-      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh,scope),handoffDesk.show(tenantId,state.role,scope),weeklyReport.show(tenantId,state.role,campaigns,state.userId),
+      }), operations(), refreshWorkforce(tenantId),portal.show(deliverables,campaigns,refresh,scope),handoffDesk.show(tenantId,state.role,scope,clients),weeklyReport.show(tenantId,state.role,campaigns,state.userId),
         changePoints.show(tenantId,state.role,undefined,scope),
         accessPanel.show(tenantId, state.role, clients, brands, campaigns,membership.organization_name)]);
     } catch (error) {

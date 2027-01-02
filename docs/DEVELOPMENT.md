@@ -83,6 +83,7 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 48. MS207 kiểm [duyệt công cụ AI](#duyệt-công-cụ-ai-ms207). CI nhánh thêm hai ca trên cả SQLite và PostgreSQL cùng một hành trình Chromium.
 49. MS208 kiểm [tác vụ chờ mô hình](#tác-vụ-chờ-mô-hình-ms208) và [phân quyền xem kết quả kinh doanh](AMC-UX-INVENTORY.md). CI nhánh thêm ba ca SQLite, một ca PostgreSQL và một hành trình Chromium.
 50. MS209 kiểm [phạm vi bản giao](#đúng-bản-giao-ms209). CI nhánh thêm sáu ca Chromium trên SQLite.
+51. MS210 kiểm [tìm phản hồi](#tìm-phản-hồi-ms210) qua API và trên Chromium với 101 tài liệu.
 40. MS199 kiểm sổ 06 bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_pilot_evidence.py tests/test_interface_style.py`. [Hướng dẫn WF-06](PILOT-WF06.md) có ví dụ dữ liệu giả. Kiểm riêng sổ JSON bằng `--require-ledger` hoặc thêm bản Excel bằng `--workbook-06`.
 39. MS198 kiểm ba bản QA và vòng Sales trả lại bằng cùng bộ lệnh MS197. Xem [kiểm kê ngoài mẫu pytest](AMC-TEST-DISCOVERY.md). Kiểm bảng bằng `python scripts/test_discovery_inventory.py --check` và logic bằng `python -m pytest -q tests/test_auto_tooling.py -k discovery_inventory`.
 38. MS197 kiểm [lỗi QA và duyệt lại bản sửa](PILOT-WF06.md) bằng `python -m pytest -q tests/test_pilot_chain.py tests/test_interface_style.py`. Kiểm lỗi trùng loại, đoạn không đổi, biên nhận dùng lại, lệnh sai người, phí bản giữ và hậu kiểm.
@@ -170,7 +171,7 @@ Dưới `/api/tenants/{tenant_id}`, GET `/model-waits` nhận client_id và offs
 - **Phê duyệt**. Đối chiếu khách, thương hiệu, chiến dịch và mã bản trước khi mở hàng chờ. Người tạo và người sửa gần nhất cần một người khác duyệt. Đổi bản đã gửi sẽ đổi liên kết. Tải lại rồi đăng nhập bằng tài khoản còn quyền để xem đúng phiên bản.
 - **Bản giao**. Chọn **Xem bản đã gửi** để mở phiên bản mới nhất trên dòng. Nếu khách đã phản hồi bản cũ rồi agency gửi lại, chọn **Xem bản khách đã phản hồi** để đối chiếu. **Mở bản cần sửa** chọn đúng tài liệu làm việc và bỏ phần xem bản gửi trước.
 - **Khách nhận**. Mã bản trên cổng khách dùng để phân biệt các tài liệu trùng tên. Chỉ trả nội dung được chia sẻ theo quyền hiện hành. Một liên kết không cấp thêm quyền.
-- **Giới hạn**. Danh sách phiên bản dùng **Xem thêm bản bàn giao**. Phản hồi trên màn Bản giao mới liệt kê tối đa 100 tài liệu. Nhãn nội bộ phản ánh danh mục hiện tại, không khôi phục tên lịch sử.
+- **Giới hạn**. Danh sách phiên bản dùng **Xem thêm bản bàn giao**. Phản hồi trên màn Bản giao có [bộ lọc và phân trang](#tìm-phản-hồi-ms210). Nhãn nội bộ phản ánh danh mục hiện tại, không khôi phục tên lịch sử.
 
 Kiểm trong lab với dữ liệu giả. Chạy từ gốc repo trong môi trường đã cài phụ thuộc trình duyệt và Chromium.
 
@@ -179,3 +180,19 @@ python -m pytest -q tests/browser_review_scope.py tests/browser_handoff_outcome.
 ```
 
 Đặt `AMC_MS209_SCREENSHOTS` trỏ ra ngoài checkout nếu cần sáu ảnh và thời gian mở bản. Kiểm lại quyền khách, biên nhận và phản hồi trên cả SQLite và PostgreSQL theo quy trình lab của sổ mục 5. Không cần đổi dữ liệu hoặc cấu trúc bảng khi lùi giao diện về `67fb0b9b`.
+
+## Tìm phản hồi MS210
+
+Trong **Bản giao**, chọn khách. Nhập một phần tiêu đề hoặc ý kiến của khách rồi nhấn **Enter** hoặc **Tìm bản giao**. Có thể gõ tiếng Việt không dấu. Chọn **Xem thêm bản giao** ở cuối danh sách để đọc trang tiếp. **Xóa bộ lọc** trở về tất cả khách. Nút làm mới không gian làm việc giữ bộ lọc đã áp dụng và bắt đầu lại ở trang đầu.
+
+- Tìm trên tiêu đề hiện tại và ý kiến thuộc quyết định gần nhất của mỗi tài liệu (duyệt, từ chối hoặc yêu cầu sửa). Nếu gửi lại và còn chờ khách, vẫn tìm thấy ý kiến ở bản trước. Bình luận, bản nháp chưa gửi và các quyết định cũ hơn không thuộc phạm vi tìm kiếm.
+- Bản trả sửa được xếp trước, sau đó theo thời điểm gửi mới nhất. Khi có thay đổi ở trang khác, làm mới để cập nhật thứ tự. Bộ lọc chỉ áp dụng cho màn Bản giao. Phần kết quả của Đội ngũ AI vẫn theo trang đầu chung.
+- API nội bộ `GET /api/tenants/{tenant_id}/handoffs` nhận `client_id`, `q` tối đa 160 ký tự, `limit` từ 1 đến 100 (mặc định 100) và `cursor`. Dùng nguyên giá trị `next` khi `more` đúng. Giữ cùng bộ lọc. Khi hết trang, `next` là null. Nếu mốc bị gửi lại, đổi nhóm hoặc ra ngoài phạm vi, máy chủ trả 422. Bỏ con trỏ và tìm lại. Không đưa dữ liệu nhạy cảm vào từ khóa hoặc lưu chuỗi truy vấn vào nhật ký truy cập.
+- Chỉ nhân viên trong không gian làm việc được đọc. Loại bản nội bộ do quy trình hướng dẫn sản phẩm tạo trước khi tìm và phân trang. Giữ nguyên quyền xem địa chỉ người phản hồi và quyền gửi lại. Không có migration mới.
+
+```bash
+python -m pytest -q tests/test_handoff_outcome.py -k "handoffs_ or internal_guide_producer or every_other_end or only_the_staff or customers_decision_reaches"
+python -m pytest -q tests/browser_handoff_search.py tests/browser_handoff_outcome.py tests/browser_run_again.py::test_a_refused_document_is_sent_again_from_the_desk tests/browser_review_scope.py::test_same_title_and_version_keep_each_clients_review_and_feedback_separate tests/test_interface_style.py
+```
+
+Kiểm nhánh PostgreSQL trong lab theo sổ mục 5. Với Chromium, đặt `AMC_MS210_SCREENSHOTS` trỏ ra ngoài Git để thu ảnh ở 390, 820 và 1440 px. Lùi đồng thời giao diện, máy chủ và tệp ghi nhận môi trường về `fcdb4078` nếu cần.
