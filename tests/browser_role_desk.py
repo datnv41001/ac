@@ -230,6 +230,9 @@ def test_marketing_reads_sales_decisions_after_reload(api, agency, tmp_path):
                 text = card.get_by_label("Nhận xét và lý do")
                 text.fill(reason)
                 text.press("Tab")
+                if step == "reject":  # a request with an opportunity also asks for an optional group, between the reason and the button
+                    expect(card.get_by_label("Nhóm phản hồi cho Marketing")).to_be_focused()
+                    seller.keyboard.press("Tab")
                 expect(card.get_by_role("button", name="Ghi nhận")).to_be_focused()
                 seller.keyboard.press("Enter")
                 expect(card).to_contain_text(f"Lần cập nhật {version}")
