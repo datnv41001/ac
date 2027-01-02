@@ -97,7 +97,7 @@ def test_click_to_sales(api, workforce, monkeypatch, layout, qty, area, days, wi
             route.get_by_label("Chiến dịch bàn giao").select_option(plan["campaign_id"])
             assignment = route.locator("article").filter(has=manager.get_by_role("heading", name="Yêu cầu báo giá · "+ident))
             assignment.get_by_label("Thao tác").select_option("assign")
-            assignment.get_by_label("Mã người nhận").fill(seller["id"])
+            assignment.get_by_label("Người nhận").select_option(seller["id"])
             with manager.expect_response(lambda res: res.url.endswith("/marketing_operator/decisions") and res.request.method=="POST") as routed:
                 assignment.get_by_role("button",name="Ghi nhận").click()
             assert routed.value.ok

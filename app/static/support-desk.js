@@ -15,7 +15,7 @@ function createSupportDesk(api) {
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/support/incidents';
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-  const who=value=>value ? value.slice(0,8) : 'Chưa có';
+  const who=value=>amcStaff.author(value);
 
   function input(parent,label,kind) {
     const wrapper=node(parent,'label',label), el=node(wrapper,kind==='textarea'?'textarea':'input');
@@ -64,7 +64,7 @@ function createSupportDesk(api) {
 
   async function load() {
     const generation=epoch;
-    const found=await api(root());
+    const [found]=await Promise.all([api(root()),amcStaff.ready()]);
     if(generation!==epoch)return;
     rows=found;
     render();
@@ -89,7 +89,8 @@ function createSupportDesk(api) {
   function act(parent,incident,labelText,buttonTitle,action,payload) {
     const local=node(parent,'form');
     let text=null;
-    if(labelText){text=input(local,labelText,'text');text.maxLength=400;}
+    if(action==='owner')text=amcStaff.pick(local,labelText);
+    else if(labelText){text=input(local,labelText,'text');text.maxLength=400;}
     const button=node(local,'button',buttonTitle);button.type='submit';
     local.onsubmit=async event=>{
       event.preventDefault();
@@ -97,12 +98,17 @@ function createSupportDesk(api) {
       const generation=epoch;
       button.disabled=true;
       try {
-        await api(root()+'/'+encodeURIComponent(incident.id)+'/'+action,'POST',text?payload(text.value):{});
+        const sent=api(root()+'/'+encodeURIComponent(incident.id)+'/'+action,'POST',text?payload(text.value):{});
+        await (action==='owner' ? amcStaff.assign(sent) : sent);
         if(generation!==epoch)return;
         focus={id:incident.id,label:buttonTitle};
         notice.textContent='';
         await load();
-      } catch(e){if(generation===epoch){notice.textContent=e.message;button.disabled=false;}}
+      } catch(e){
+        if(generation!==epoch)return;
+        notice.textContent=e.message;button.disabled=false;
+        if(action==='owner' && e.status===404){focus={id:incident.id,label:buttonTitle};load().catch(()=>{});}
+      }
     };
   }
 
@@ -112,7 +118,7 @@ function createSupportDesk(api) {
     node(article,'p',labels[x.severity]+' · '+kinds[x.kind]+' · '+labels[x.status]+' · SLA: '+limits[x.sla.state]);
     node(article,'p','Báo lúc '+when(x.created_at)+' · Hạn tiếp nhận '+when(x.sla.acknowledge_due_at)+' · Hạn khôi phục '+when(x.sla.recover_due_at));
     node(article,'p',x.detail);
-    node(article,'p','Người báo: '+who(x.reporter_id)+' · Owner: '+who(x.owner_id));
+    node(article,'p','Người báo: '+who(x.reporter_id)+' · Owner: '+amcStaff.name(x.owner_id));
     if(x.conditions.length){
       const items=node(article,'ul');items.setAttribute('role','list');
       for(const c of x.conditions)node(items,'li',c.seq+'. '+c.requirement+' — '+(c.confirmed_by?'đã xác nhận bởi '+who(c.confirmed_by)+': '+c.note:'chưa xác nhận'));
@@ -123,7 +129,7 @@ function createSupportDesk(api) {
     for(const e of x.events)node(entries,'li',when(e.created_at)+' · '+events[e.kind]+' · '+who(e.actor_id)+(e.note?': '+e.note:''));
     const open=x.status!=='resolved', chief=role==='admin' || role==='owner', mine=x.owner_id===user, reported=x.reporter_id===user;
     const actions=node(article,'div',null,'support-actions');
-    if(open && chief)act(actions,x,'Giao cho (mã thành viên nội bộ)','Giao owner','owner',v=>({owner_id:v.trim()}));
+    if(open && chief)act(actions,x,'Giao cho đồng nghiệp','Giao owner','owner',v=>({owner_id:v}));
     if(open && mine && x.status==='open')act(actions,x,null,'Tiếp nhận','acknowledge',()=>({}));
     if(open && (chief || mine))act(actions,x,'Điều kiện khôi phục','Thêm điều kiện','conditions',v=>({requirement:v.trim()}));
     if(open && (chief || reported))for(const c of x.conditions.filter(c=>!c.confirmed_by))

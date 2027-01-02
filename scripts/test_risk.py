@@ -27,7 +27,7 @@ GROUPS = (
     ("T", "Tiền: hóa đơn, thu, chi, báo giá, dự báo", r"billing|revops|quote|payment|forecast|order_(?:trace|reductions|math)|ad_accounts|effect_preview|spend|price|budget|sales_|commercial|contracts|revision_rounds|service_cost|service_finance",
      "Sai số tiền, thu hai lần, chi vượt khóa",
      "Mỗi lần đẩy: các phép cốt lõi. Lượt đầy đủ: tất cả", "Khóa dòng và giao dịch đồng thời khác với SQLite"),
-    ("C", "Cô lập tenant, khách hàng, danh tính, phiên", r"isolation|identity|identifier|session|recipient|invitation|account_owner|cross_tenant|_scope|client_|reviewer|manifest_access|edge_guard|"
+    ("C", "Cô lập tenant, khách hàng, danh tính, phiên", r"isolation|identity|identifier|session|recipient|invitation|account_owner|staff_directory|staff_names|cross_tenant|_scope|client_|reviewer|manifest_access|edge_guard|"
      r"review_lifecycle|onboarding|workspace_switch|delivery",
      "Dữ liệu của tenant này lộ sang tenant khác",
      "Mỗi lần đẩy: các phép cốt lõi. Lượt đầy đủ: tất cả", "Row policy chỉ có trên PostgreSQL"),

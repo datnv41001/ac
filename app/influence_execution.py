@@ -18,7 +18,7 @@ from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
@@ -39,8 +39,9 @@ from .influence_execution_models import InfluenceScopeCheck as ScopeCheck
 from .influence_models import InfluenceItem as Item
 from .influence_models import InfluenceRevision as Revision
 from .knowledge_store import aware
-from .models import Membership, User, new_id
+from .models import User, new_id
 from .security import current_user, require_tenant
+from .staff_directory import can_take_work
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/influence/briefs", tags=["PR & Influence"])
 POLICY = "prospect-decision/1"
@@ -820,7 +821,6 @@ def record_contract(tenant_id: str, brief_id: str, agreement_id: str, body: Step
 
 
 # --- Part four: event tasks ---------------------------------------------------------------------------------------------------------
-STAFF = ("editor", "admin", "owner")
 
 
 class AddTask(BaseModel):
@@ -847,14 +847,8 @@ class FinishTask(BaseModel):
 
 
 def assignee_of(db, tenant_id, assignee_id):
-    """A staff member of this tenant, or 404 as for an id that exists nowhere. On PostgreSQL the membership of another
-    user is read through a function of the database: the row policy of memberships lets an editor read their own only."""
-    if db.get_bind().dialect.name == "postgresql":
-        found = db.scalar(text("SELECT amc_acl.influence_staff(:t, :u)"), {"t": tenant_id, "u": assignee_id})
-    else:
-        membership = db.get(Membership, {"tenant_id": tenant_id, "user_id": assignee_id})
-        found = membership is not None and membership.role in STAFF
-    if not found:
+    """A staff member of this tenant who can take work now, or 404 as for an id that exists nowhere."""
+    if not can_take_work(db, tenant_id, assignee_id):
         raise HTTPException(404, NOT_FOUND)
 
 

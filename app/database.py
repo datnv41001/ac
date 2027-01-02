@@ -226,6 +226,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.accounts_contract import accounts_installed
         if not accounts_installed(conn):
             raise RuntimeError("Run the migration publisher to install the customer accounts")
+        # The staff directory keeps its own version table; a partial install must not start.
+        from migrations.staff_contract import staff_installed
+        if not staff_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the staff directory")
         if not verify_identity:
             return
         from .access import set_context

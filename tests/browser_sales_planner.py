@@ -11,6 +11,7 @@ from agency_fixtures import api  # noqa: F401
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
 from test_sales_planner import Planning
+from staff_words import colleague
 
 # The manager controls are separate from every quarterly allocation sheet.
 MANAGER = "#quarter-board .sales-planner"
@@ -84,15 +85,17 @@ def test_manager_passes_the_brand_without_passing_approval_rights(api, tmp_path)
         timings[stage + "_ms"] = round((monotonic() - start) * 1000)
         return response.request.post_data_json
 
+    def called(actor):
+        return colleague(actor, "viewer" if actor is d.viewer else "editor")
+
     def assign(subject, revision, stage):
         if subject:
             manager.get_by_label("Người nhận quyền").select_option(subject["id"])
-            expect(manager.locator("option:checked")).to_contain_text(subject["id"])
-            expect(manager.locator("form small")).to_contain_text(subject["id"])
+            expect(manager.locator("option:checked")).to_have_text(called(subject))
             button = manager.locator("form button")
         else:
             manager.locator(".sales-revoke > summary").press("Enter")
-            expect(manager.locator(".sales-revoke")).to_contain_text(d.author["id"])
+            expect(manager.locator(".sales-revoke")).to_contain_text(called(d.author))
             button = manager.get_by_role("button", name="Xác nhận thu hồi")
         assert button.bounding_box()["height"] >= 44
         body = submit(owner, button, d.planner, stage)
@@ -103,9 +106,6 @@ def test_manager_passes_the_brand_without_passing_approval_rights(api, tmp_path)
     def planner(actor):
         page = workspace(actor)
         expect(page.locator(MANAGER)).to_have_count(0)
-        expect(page.locator(".sales-person code")).to_have_text(actor["id"])
-        page.get_by_role("button", name="Chọn mã để sao chép", exact=True).press("Enter")
-        assert page.evaluate("window.getSelection().toString()") == actor["id"]
         sheet = read(page)
         expect(sheet).to_contain_text("Bạn được giao lập chỉ tiêu")
         expect(sheet.locator(".sales-history")).to_have_count(0)
@@ -122,7 +122,7 @@ def test_manager_passes_the_brand_without_passing_approval_rights(api, tmp_path)
             expect(manager.locator("form button")).to_be_disabled()
             expect(manager).not_to_contain_text(d.viewer["email"])
             assign(d.viewer, 1, "assign")
-            expect(manager.locator(".sales-holder")).to_contain_text(d.viewer["id"])
+            expect(manager.locator(".sales-holder")).to_contain_text(called(d.viewer))
             capture(owner, "assigned", MANAGER)
 
             viewer, sheet, save = planner(d.viewer)
@@ -144,7 +144,7 @@ def test_manager_passes_the_brand_without_passing_approval_rights(api, tmp_path)
             sheet.locator(".sales-edit > summary").press("Enter")
             line.get_by_label("Khu vực").fill("Cần Thơ")
             assign(d.author, 2, "transfer")
-            expect(manager.locator(".sales-holder")).to_contain_text(d.author["id"])
+            expect(manager.locator(".sales-holder")).to_contain_text(called(d.author))
             submit(viewer, save, d.url, "stale", allowed=False)
             expect(viewer.locator(PANEL)).to_have_count(0)
             expect(viewer.locator("#quarter-board")).not_to_contain_text("Công ty An")
@@ -178,8 +178,8 @@ def test_manager_passes_the_brand_without_passing_approval_rights(api, tmp_path)
             expect(read(admin).locator(".sales-current")).to_contain_text("Hà Nội")
             expect(manager.locator(".sales-holder")).to_contain_text("Chưa giao")
             manager.locator(".sales-grants > summary").press("Enter")
-            expect(manager.locator(".sales-grants")).to_contain_text(d.viewer["id"])
-            expect(manager.locator(".sales-grants")).to_contain_text(d.author["id"])
+            expect(manager.locator(".sales-grants")).to_contain_text(called(d.viewer))
+            expect(manager.locator(".sales-grants")).to_contain_text(called(d.author))
             capture(owner, "revoked", MANAGER)
             review = read(owner)
             expect(review.locator(".sales-current")).to_contain_text("Hà Nội")

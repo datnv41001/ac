@@ -94,6 +94,8 @@
   createFigureSnapshots(api, () => ({tenant:state.tenantId, role:state.role}));
   createIcpProfile(api, () => ({tenant:state.tenantId, role:state.role}));
   const campaignLab = createCampaignLab(api);
+  amcStaff.connect(api);
+  const staffName = createStaffName(api);
   const quarterStrategy = createQuarterStrategy(api, keeps=>unsaved.mayLeave(keeps));
   const campaignEngine = createCampaignEngine(quarterStrategy.planApi, id=>{
     const params=screens.params();
@@ -140,7 +142,7 @@
   const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
     workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
   // refresh() draws the other panels again and leaves these forms as they are.
-  const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader';
+  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -505,6 +507,8 @@
       ? [...state.clients.map(c => c.name), ...state.brands.map(b => b.name)].join(' · ')
       : '';
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
+    amcStaff.scope(state.tenantId,state.role,state.userId);
+    staffName.scope(state.tenantId,state.role,state.userId);
     requestReader.scope(state.tenantId,state.role,state.campaigns,state.brands);
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId,manualRefresh);

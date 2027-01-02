@@ -35,6 +35,7 @@ from playwright.sync_api import Error, expect, sync_playwright
 from agency_fixtures import account, create, invite_member
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from staff_words import colleague
 
 PATH = "/influence/briefs"
 TITLE = "Autumn serum launch with three creators"
@@ -265,11 +266,11 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
             expect(first).to_contain_text("Phí như đã biết: " + OTHER_FEE)
             started = monotonic()
             confirm(reader, first).press("Enter")
-            expect(first).to_contain_text("Quyết định của khách: Chấp thuận bởi " + alice["id"][:8] + " lúc ")
+            expect(first).to_contain_text("Quyết định của khách: Chấp thuận bởi Tôi lúc ")
             expect(reader.locator("#influence-notice")).to_have_text("Đã ghi quyết định: Chấp thuận phiên bản 3 của ứng viên " + NAME)
             timing["steps"]["decide_to_list_ms"] = round((monotonic() - started) * 1000)
             audit(reader, first, "approved")
-            assert first.locator("ol li").all_inner_texts()[0].startswith("Quyết định 1 · Chấp thuận · trên phiên bản 3 · còn tính · bởi " + alice["id"][:8] + " lúc ")
+            assert first.locator("ol li").all_inner_texts()[0].startswith("Quyết định 1 · Chấp thuận · trên phiên bản 3 · còn tính · bởi Tôi lúc ")
 
             # 6. A second prospect is shortlisted by the API; the contact rejects it from the page and has to say why.
             made = create(api, place + "/prospects", editor, {"request_key": uuid4().hex, **OTHER})
@@ -291,7 +292,7 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
             assert form.get_by_label("Lý do từ chối").evaluate("el => el.required") is True
             form.get_by_label("Lý do từ chối").fill(REASON)
             confirm(reader, second).press("Enter")
-            expect(second).to_contain_text("Quyết định của khách: Từ chối bởi " + alice["id"][:8] + " lúc ")
+            expect(second).to_contain_text("Quyết định của khách: Từ chối bởi Tôi lúc ")
             reader.close()
 
             # 7. Staff record what happened outside on the approved prospect only: contacted, then agreed; the content is then fixed.
@@ -303,7 +304,7 @@ def test_staff_research_prospects_and_the_client_decides_on_what_they_read_throu
             first.get_by_role("button", name="Ghi đã liên hệ").press("Enter")
             expect(first).to_contain_text("Kết quả ngoài hệ thống: Đã liên hệ lúc ")
             timing["steps"]["contacted_to_list_ms"] = round((monotonic() - started) * 1000)
-            expect(first).to_contain_text("bởi " + editor["id"][:8])
+            expect(first).to_contain_text("bởi Tôi")
             expect(first).to_contain_text("Phiên bản: 4 ·")
             expect(first.get_by_role("button", name="Ghi đã liên hệ")).to_have_count(0)
             first.get_by_role("button", name="Ghi đã thỏa thuận").press("Enter")
@@ -424,7 +425,7 @@ def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, a
                 "Trích dẫn «sản phẩm bán chạy nhất thị trường» không có trong nội dung khách đã duyệt",
                 "Số liệu 37% không có trong nội dung khách đã duyệt"], first.inner_text()
             assert history(first) == ["Lần 1 · trên phiên bản 1 · Ngoài phạm vi · còn tính"], history(first)
-            assert "bởi " + editor["id"][:8] + " lúc " in first.locator(".influence-draft-checks ol li").text_content()
+            assert "bởi Tôi lúc " in first.locator(".influence-draft-checks ol li").text_content()
             expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
             expect(first.get_by_role("button", name="Kiểm phạm vi")).to_be_focused()
             audit(worker, first, "draft-outside")
@@ -452,7 +453,7 @@ def test_staff_write_drafts_and_the_check_stays_with_the_revision_it_read(api, a
             mark = first.get_by_role("button", name="Đánh dấu đã kiểm")
             expect(mark).to_be_enabled()
             mark.press("Enter")
-            expect(first).to_contain_text("Đã kiểm: phiên bản 2 bởi " + editor["id"][:8] + " lúc ")
+            expect(first).to_contain_text("Đã kiểm: phiên bản 2 bởi Tôi lúc ")
             expect(first.get_by_role("button", name="Đánh dấu đã kiểm")).to_have_count(0)
             expect(first.locator("h5")).to_be_focused()
             assert history(first) == ["Lần 2 · trên phiên bản 2 · Trong phạm vi · còn tính", "Lần 1 · trên phiên bản 1 · Ngoài phạm vi · không còn tính"], history(first)
@@ -642,7 +643,7 @@ def test_staff_record_an_agreement_line_and_the_client_approves_the_revision_the
             # 5. The contact reads the third revision and approves it; the form goes and the history names the revision.
             started = monotonic()
             confirm(seen).press("Enter")
-            expect(seen).to_contain_text("Duyệt của khách: Chấp thuận bởi " + alice["id"][:8] + " lúc ")
+            expect(seen).to_contain_text("Duyệt của khách: Chấp thuận bởi Tôi lúc ")
             timing["steps"]["approve_to_card_ms"] = round((monotonic() - started) * 1000)
             expect(seen.locator("form.influence-agreement-approve")).to_have_count(0)
             expect(seen.locator(".influence-agreement-approvals summary")).to_have_text("Lịch sử duyệt (1)")
@@ -775,13 +776,12 @@ def test_staff_plan_event_tasks_and_finish_them_from_the_page(api, agency, tmp_p
             expect(late.locator("h5")).to_have_text(WORK_LATE + " · Cần làm · quá hạn")
             expect(held(worker)).to_have_count(2)
 
-            # 3. The staff member in charge changes from the version read; the other staff member is named by their code.
+            # 3. The staff member in charge changes from the version read; the other staff member is chosen among the colleagues.
             reveal(first, ".influence-task-reassign")
             change = first.locator("form.influence-reassign")
-            change.get_by_label("Người phụ trách").select_option("other")
-            change.get_by_label("Mã nhân viên").fill(mate["id"])
+            change.get_by_label("Người phụ trách").select_option(mate["id"])
             change.get_by_role("button", name="Lưu người phụ trách").press("Enter")
-            expect(first).to_contain_text("Người phụ trách: mã " + mate["id"][:8])
+            expect(first).to_contain_text("Người phụ trách: " + colleague(mate, "editor"))
             expect(first).to_contain_text("Phiên bản: 2 ·")
             expect(worker.locator("#influence-notice")).to_have_text("Đã đổi người phụ trách của việc: " + WORK_TITLE)
             expect(first.locator("h5")).to_be_focused()
@@ -1005,7 +1005,7 @@ def test_staff_declare_outcomes_and_reconcile_one_with_a_receipt_from_the_page(a
             expect(quan.locator("h5")).to_have_text("Ứng viên: " + SECOND + " · Đã rút lại")
             timing["steps"]["withdraw_to_card_ms"] = round((monotonic() - started) * 1000)
             expect(quan).to_contain_text("Lý do: " + WITHDRAW_REASON)
-            expect(quan).to_contain_text("bởi " + editor["id"][:8])
+            expect(quan).to_contain_text("bởi Tôi")
             expect(quan).to_contain_text("Phiên bản: 2 ·")
             expect(quan.get_by_role("button")).to_have_count(0)
             expect(worker.locator("#influence-notice")).to_have_text("Đã rút lại kết quả đo: Ứng viên: " + SECOND)

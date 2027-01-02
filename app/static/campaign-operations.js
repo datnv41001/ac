@@ -46,9 +46,11 @@ function campaignOperationMessage(text) {
   ];
   return known.find(([start])=>String(text).startsWith(start))?.[1]||text;
 }
-// An address when the server may tell it, else the role; the founder of a workspace is its only owner.
+// The name the person gave themselves, else an address when the server may tell it, else the role; the founder of a workspace is its only owner.
 function campaignPerson(person,id,actor) {
   if(id===actor)return 'bạn';
+  const named=typeof amcStaff==='undefined' ? '' : amcStaff.named(id);
+  if(named)return named;
   if(person?.email)return person.email;
   const role={owner:'Chủ workspace',admin:'Quản trị viên',editor:'Biên tập viên',viewer:'Người xem'}[person?.role];
   return role==='Chủ workspace'?role:(role||'Người không còn trong workspace')+' (mã '+String(id).slice(0,8)+')';

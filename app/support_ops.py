@@ -13,8 +13,9 @@ from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import children, get_db
-from .models import AuditEvent, Client, Membership, User, new_id
+from .models import AuditEvent, Client, User, new_id
 from .security import current_user, require_tenant
+from .staff_directory import can_take_work
 from .support_desk import STAFF, clock, policy_for, record as record_incident_event, stamp, view as incident_view
 from .support_models import SupportIncident as Incident
 from .support_ops_models import SupportArticle as Article
@@ -312,13 +313,12 @@ def assign_ticket(tenant_id: str, ticket_id: str, body: AssignTicket, user: User
     ticket = fetch_ticket(db, membership, ticket_id, lock=True)
     if ticket.status == "closed":
         raise HTTPException(409, "A closed ticket is final")
-    assignee = db.get(Membership, {"tenant_id": tenant_id, "user_id": body.assignee_id})
-    if not assignee or assignee.role not in STAFF:
+    if not can_take_work(db, tenant_id, body.assignee_id):
         raise HTTPException(404, NOT_FOUND)
-    ticket.assignee_id = assignee.user_id
+    ticket.assignee_id = body.assignee_id
     ticket.updated_at = clock(db)
     db.flush()
-    audit(db, membership, user, "support.ticket_assigned", ticket, assignee_id=assignee.user_id)
+    audit(db, membership, user, "support.ticket_assigned", ticket, assignee_id=body.assignee_id)
     result = ticket_view(db, membership, ticket)
     db.commit()
     return result

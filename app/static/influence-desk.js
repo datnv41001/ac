@@ -29,7 +29,7 @@ function createInfluenceDesk(api) {
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const root=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/influence/briefs';
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
-  const who=value=>value ? value.slice(0,8) : 'Chưa có';
+  const who=value=>amcStaff.author(value);
   const refused=e=>'Không thực hiện được: '+e.message;
   const mayWrite=()=>writers.includes(role);
   const clientName=id=>{const found=clients.find(c=>c.id===id);return found ? found.name : 'mã '+(id || '').slice(0,8);};
@@ -83,7 +83,7 @@ function createInfluenceDesk(api) {
 
   async function load() {
     const generation=epoch;
-    const found=await api(root());
+    const [found]=await Promise.all([api(root()),amcStaff.ready()]);
     if(generation!==epoch)return;
     rows=found;
     render();
@@ -240,11 +240,10 @@ function createInfluenceDesk(api) {
     for(const a of agreed)agreementCard(book,brief,a,found);
     const work=node(body,'section',null,'influence-part');
     node(work,'h3','Việc của sự kiện');
-    const crew=people(brief,found,written,agreed,worked);
-    if(mayWrite())addTask(work,brief,crew);
+    if(mayWrite())addTask(work,brief);
     const board=node(work,'div',null,'influence-tasks');
     if(!worked.length)node(board,'p','Chưa có việc nào.','empty');
-    for(const t of worked)taskCard(board,brief,t,crew);
+    for(const t of worked)taskCard(board,brief,t);
     const gains=node(body,'section',null,'influence-part');
     node(gains,'h3','Đo lường kết quả');
     node(gains,'p','Tính lúc '+when(tally.summary.computed_at)+' · Đã đối soát: '+figures(tally.summary.reconciled)+' · Đã khai, chưa đối soát: '+figures(tally.summary.declared),'influence-outcome-totals');
@@ -583,50 +582,34 @@ function createInfluenceDesk(api) {
   }
 
   /* The fourth block of the execution panel (AD-60, part four): the event tasks of the brief. Whether a task is overdue is computed
-     by the server at the time of reading; a task is finished once and then takes no change. The page has no list of the staff of the
-     tenant, so the staff member in charge is chosen among the people this brief already names, or is named by their code. */
-  function people(brief,...groups) {
-    const ids=new Set([user]);
-    for(const rows of groups)for(const row of rows)ids.add(row.author_id);
-    for(const t of plans.get(brief.id) || [])ids.add(t.assignee_id);
-    return [...ids].filter(Boolean);
-  }
-  const crewName=id=>id===user ? 'Tôi' : 'mã '+(id || '').slice(0,8);
+     by the server at the time of reading; a task is finished once and then takes no change. The staff member in charge is chosen
+     from the list of colleagues. */
 
-  function inCharge(parent,ids) {
-    /* A select among the people the brief names, or the code of another staff member; the code is needed only when that is chosen. */
-    const pick=choose(parent,'Người phụ trách',[...ids.map(id=>[id,crewName(id)]),['other','Nhân viên khác (nhập mã)']]);
-    const wrapper=node(parent,'label','Mã nhân viên'), code=node(wrapper,'input');code.type='text';code.maxLength=36;code.required=false;code.pattern='[0-9a-fA-F-]{36}';
-    pick.addEventListener('change',()=>{code.required=pick.value==='other';});
-    return ()=>pick.value==='other' ? code.value.trim() : pick.value;
-  }
-
-  function addTask(parent,brief,ids) {
+  function addTask(parent,brief) {
     const local=node(parent,'form',null,'influence-task-add');
     const title=input(local,'Tên việc','text');title.maxLength=160;
     const due=input(local,'Hạn','datetime-local');
-    const read=inCharge(local,ids);
+    const crew=amcStaff.pick(local,'Người phụ trách');
     const button=node(local,'button','Thêm việc');button.type='submit';
-    node(parent,'p','Ô «Mã nhân viên» chỉ cần điền khi chọn «Nhân viên khác».','influence-draft-meta');
     let request='';
     local.oninput=()=>{if(!request)request=crypto.randomUUID();};
     local.onsubmit=async event=>{
       event.preventDefault();
       if(!local.reportValidity())return;
       /* The deadline is written in the time zone of the browser and sent with its offset from UTC. */
-      const body={title:title.value.trim(),deadline:new Date(due.value).toISOString().replace('Z','+00:00'),assignee_id:read(),request_key:request || crypto.randomUUID()};
+      const body={title:title.value.trim(),deadline:new Date(due.value).toISOString().replace('Z','+00:00'),assignee_id:crew.value,request_key:request || crypto.randomUUID()};
       /* The request key stays until the task is recorded, so sending the same form again does not make a second task. */
-      if(await sendRun(brief,null,button,()=>api(root()+'/'+encodeURIComponent(brief.id)+'/tasks','POST',body),'Đã thêm việc: '+body.title)){
+      if(await sendRun(brief,null,button,()=>amcStaff.assign(api(root()+'/'+encodeURIComponent(brief.id)+'/tasks','POST',body)),'Đã thêm việc: '+body.title)){
         request='';local.reset();
       }
     };
   }
 
-  function taskCard(board,brief,t,ids) {
+  function taskCard(board,brief,t) {
     const block=node(board,'article',null,'influence-task');block.dataset.id=t.id;block.dataset.status=t.status;block.dataset.overdue=String(t.overdue);
     const place=root()+'/'+encodeURIComponent(brief.id)+'/tasks/'+encodeURIComponent(t.id);
     const head=node(block,'h5',t.title+' · '+(t.status==='done' ? 'Đã hoàn thành' : 'Cần làm'+(t.overdue ? ' · quá hạn' : '')));head.tabIndex=-1;
-    node(block,'p','Người phụ trách: '+crewName(t.assignee_id)+' · Hạn: '+when(t.deadline));
+    node(block,'p','Người phụ trách: '+amcStaff.name(t.assignee_id)+' · Hạn: '+when(t.deadline));
     if(t.status==='done')node(block,'p','Hoàn thành lúc '+when(t.done_at)+' bởi '+who(t.done_by));
     node(block,'p','Phiên bản: '+t.version+' · Lập lúc '+when(t.created_at)+' bởi '+who(t.author_id)+' · sửa lần cuối '+when(t.updated_at),'influence-draft-meta');
     if(mayWrite() && t.status!=='done'){
@@ -635,12 +618,12 @@ function createInfluenceDesk(api) {
       const swap=node(actions,'details',null,'influence-task-reassign');
       node(swap,'summary','Đổi người phụ trách');
       const local=node(swap,'form',null,'influence-reassign');
-      const read=inCharge(local,ids);
+      const crew=amcStaff.pick(local,'Người phụ trách',{without:t.assignee_id});
       const save=node(local,'button','Lưu người phụ trách');save.type='submit';
       local.onsubmit=async event=>{
         event.preventDefault();
         if(!local.reportValidity())return;
-        await sendRun(brief,t,save,()=>api(place+'/assignee','PUT',{assignee_id:read(),expected_version:t.version}),'Đã đổi người phụ trách của việc: '+t.title);
+        await sendRun(brief,t,save,()=>amcStaff.assign(api(place+'/assignee','PUT',{assignee_id:crew.value,expected_version:t.version})),'Đã đổi người phụ trách của việc: '+t.title);
       };
       /* A task is finished once, from the version the page read. */
       const done=node(actions,'button','Ghi đã hoàn thành');done.type='button';

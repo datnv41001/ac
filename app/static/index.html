@@ -19,6 +19,7 @@
   <script src="/static/campaign-lab.js" defer></script>
   <link rel="stylesheet" href="/static/campaign-engine.css">
   <script src="/static/ad-accounts.js" defer></script>
+  <script src="/static/staff-picker.js" defer></script>
   <script src="/static/campaign-operations.js" defer></script>
   <script src="/static/run-again.js" defer></script>
   <script src="/static/campaign-engine.js" defer></script>
@@ -269,6 +270,14 @@
         </section>
         <section id="workforce-panel" data-screen="workforce" aria-label="Brief Marketing và tiến độ"></section>
         <section id="handoff-runs" data-screen="workforce" class="panel" aria-labelledby="handoff-runs-title" hidden></section>
+        <section id="staff-name" data-screen="account" class="panel" aria-labelledby="staff-name-title" hidden>
+          <h2 id="staff-name-title">Tên của bạn trong nhóm</h2>
+          <p class="work-intro">Đồng nghiệp chọn tên này khi giao việc cho bạn. Người của khách hàng không thấy tên này.</p>
+          <form id="staff-name-form"><label>Tên hiển thị<input id="staff-name-input" maxlength="60" autocomplete="name" aria-describedby="staff-name-seen"></label>
+            <p id="staff-name-seen"></p>
+            <button type="submit">Lưu tên</button></form>
+          <p id="staff-name-notice" role="status" aria-live="polite"></p>
+        </section>
         <section data-screen="account" id="recipient-panel" aria-label="Quyền khách hàng"></section>
         <section id="review-panel" data-screen="reviews" class="panel"></section>
         <section id="weekly-report-reader" data-screen="reviews" class="panel" aria-label="Báo cáo tuần" hidden></section>

@@ -19,6 +19,11 @@ function createCampaignRoleDesk(api,mayLeave) {
     else {el.type=type;el.required=true;}
     return el;
   }
+  function colleague(form,label,without='') {
+    const el=amcStaff.pick(form,label,{who:Object.keys(amcStaff.roles),without:without || ''});
+    node(form,'small','Người nhận phải được cấp vai trò trong chiến dịch này. Hệ thống kiểm tra lại khi ghi.');
+    return el;
+  }
   const campaignPath=()=>'/api/tenants/'+encodeURIComponent(tenant)+'/campaigns/'+encodeURIComponent(cid);
   const root=()=>campaignPath()+'/business-desk';
   function clear() {epoch++;salesOptions=[];serviceOptions=null;controls.replaceChildren();cases.replaceChildren();notice.textContent='';}
@@ -1749,13 +1754,13 @@ function createCampaignRoleDesk(api,mayLeave) {
 
   function manager(grants) {
     const group=node(controls,'details');node(group,'summary','Phân quyền theo chiến dịch');
-    const form=node(group,'form'),subject=field(form,'Mã thành viên nội bộ','text');
+    const form=node(group,'form'),subject=amcStaff.pick(form,'Đồng nghiệp',{who:Object.keys(amcStaff.roles)});
     const role=field(form,'Vai trò được giao',null,Object.entries(roles));
     const mode=field(form,'Thay đổi quyền',null,[['grant','Cấp quyền'],['withdraw','Thu hồi']]);
     const key=crypto.randomUUID();
     submit(form,'Lưu phân quyền',()=>{
-      const current=grants.find(g=>g.subject===subject.value.trim() && g.role===role.value);
-      post(form,root()+'/grants',{key,subject:subject.value.trim(),role:role.value,enabled:mode.value==='grant',expected_revision:current?.revision||0});
+      const current=grants.find(g=>g.subject===subject.value && g.role===role.value);
+      post(form,root()+'/grants',{key,subject:subject.value,role:role.value,enabled:mode.value==='grant',expected_revision:current?.revision||0});
     });
     for(const g of grants.filter(x=>x.effective))node(group,'p',roles[g.role]+' · '+campaignPerson(g.member,g.subject,actor));
   }
@@ -2478,7 +2483,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     assign(false);
 
     function assign(transfer){
-      // Only managers can enumerate members. Others enter the exact ID and the server verifies the grant.
+      // Managers choose among the people who hold the grant. Others choose a colleague, and the server verifies the grant.
       const eligible=serviceOptions?.filter(g=>!transfer || care.assignee_active===false || g.subject!==ticket.assignee_id);
       if(eligible && !eligible.length){
         if(!transfer || care.assignee_active===false)node(body,'p','Cần cấp quyền thực hiện dịch vụ trong chiến dịch trước khi giao.');
@@ -2491,14 +2496,14 @@ function createCampaignRoleDesk(api,mayLeave) {
         group.open=care.assignee_active===false;
       }
       const form=node(group,'form');
-      const recipient=field(form,options?'Người hỗ trợ':'Mã người hỗ trợ trong chiến dịch','text',options);
+      const recipient=options?field(form,'Người hỗ trợ',null,options):colleague(form,'Người hỗ trợ');
       recipient.required=true;
       if(transfer){
-        action('transfer','Giao lại phiếu',()=>({order_id:order,ticket_id:ticket.id,assignee_id:recipient.value.trim()}),form);
+        action('transfer','Giao lại phiếu',()=>({order_id:order,ticket_id:ticket.id,assignee_id:recipient.value}),form);
       }else{
         const topic=field(form,'Nội dung cần hỗ trợ',null,[['','Chọn nội dung'],...Object.entries(supportTopics)]);
         topic.required=true;
-        action('open','Giao phiếu hỗ trợ',()=>({order_id:order,assignee_id:recipient.value.trim(),topic:topic.value}),form);
+        action('open','Giao phiếu hỗ trợ',()=>({order_id:order,assignee_id:recipient.value,topic:topic.value}),form);
       }
     }
 
@@ -2616,7 +2621,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       node(status,'strong',stages[assessment.stage]);
       if(assessment.stage!=='review' || entry.next_step==='check_access')node(status,'p',criteria[assessment.reason]);
     }
-    const person=!entry.assignee_id?'Chưa phân công':entry.assignee_id===actor?'Bạn':'Mã thành viên '+entry.assignee_id;
+    const person=!entry.assignee_id?'Chưa phân công':entry.assignee_id===actor?'Bạn':amcStaff.name(entry.assignee_id);
     node(box,'p','Phụ trách · '+person);
     if(Array.isArray(entry.missing) && entry.missing.length){
       node(box,'p','Cần bổ sung hoặc xác minh · '+entry.missing.map(k=>missing[k]||'thông tin yêu cầu').join(', ')).className='rfq-gap';
@@ -2715,15 +2720,17 @@ function createCampaignRoleDesk(api,mayLeave) {
     let extra,reason,changes,due,factor;
     function update() {
       fields.replaceChildren();extra=null;reason=null;changes={};due=null;factor=null;
-      if(['refer','assign','reassign'].includes(step.value))extra=field(fields,'Mã người nhận có quyền trong chiến dịch','text');
-      if(x.entity==='leads' && value.state!=='consulting' && ['assign','reassign'].includes(step.value)){
-        const available=salesOptions.filter(g=>g.subject!==value.assignee_id);
-        if(available.length){
-          const list=node(fields,'datalist');list.id='sales-'+crypto.randomUUID();extra.setAttribute('list',list.id);
-          for(const g of available){
-            const option=node(list,'option');option.value=g.subject;option.label=campaignPerson(g.member,g.subject,actor);
-          }
-        }
+      const given=x.entity==='leads' && value.state!=='consulting' && ['assign','reassign'].includes(step.value);
+      if(['refer','assign','reassign'].includes(step.value)){
+        // The people who hold the sales grant when this person may read the grants; otherwise a colleague, checked by the server.
+        // The adviser of a request may also be the person who sells it; only a transfer needs somebody else.
+        const former=step.value==='reassign'?value.assignee_id:'';
+        const available=given?salesOptions.filter(g=>g.subject!==former):[];
+        extra=available.length?field(fields,'Người nhận',null,[['','Chọn người nhận'],...available.map(g=>[g.subject,campaignPerson(g.member,g.subject,actor)])]):
+          colleague(fields,'Người nhận',former);
+        extra.required=true;
+      }
+      if(given){
         due=field(fields,'Hạn phản hồi Sales theo giờ máy (tùy chọn)','datetime-local');due.required=false;
         if(value.response_due_at)node(fields,'small','Để trống để giữ hạn đã giao.');
       }
@@ -2753,7 +2760,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         for(const [name,input] of Object.entries(changes))if(input.value)payload[name]=input.value;
       } else {
         payload[kind==='sales'?'rfq_id':'appointment_id']=value.id;payload.step=step.value;
-        if(extra) {if(extra.type==='datetime-local')payload.confirmed_for=new Date(extra.value).toISOString();else payload.assignee_id=extra.value.trim();}
+        if(extra) {if(extra.type==='datetime-local')payload.confirmed_for=new Date(extra.value).toISOString();else payload.assignee_id=extra.value;}
         if(reason)payload[kind==='sales'?'reason':'feedback']=reason.value;
         if(due?.value)payload.response_due_at=new Date(due.value).toISOString();
         if(factor?.value)payload.outcome_factor=factor.value;
@@ -3014,7 +3021,7 @@ function createCampaignRoleDesk(api,mayLeave) {
     clear();if(!cid)return;
     const generation=epoch,path=root();notice.textContent='Đang tải bàn giao…';
     try {
-      const access=await api(path+'/access');if(generation!==epoch)return;
+      const [access]=await Promise.all([api(path+'/access'),amcStaff.ready()]);if(generation!==epoch)return;
       const grantList=access.may_manage?await api(path+'/grants'):[];if(generation!==epoch)return;
       if(access.may_manage){manager(grantList);openingForecast();monthlyReport(true);}
       salesOptions=grantList.filter(g=>g.role==='sales_recipient' && g.effective);

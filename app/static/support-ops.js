@@ -169,12 +169,6 @@ function createSupportOps(api) {
   }
 
   /* --- support tickets ---------------------------------------------------------------------------------------------------- */
-  function knownPeople() {
-    const people = new Map();
-    for (const t of tickets) for (const id of [t.reporter_id, t.assignee_id]) if (id && !people.has(id)) people.set(id, shortId(id));
-    return [...people].map(([id, text]) => [id, id === user ? 'Tôi (' + text + ')' : text]);
-  }
-
   function renderTickets() {
     const area = areas.tickets;
     const form = area.form;
@@ -209,11 +203,10 @@ function createSupportOps(api) {
       };
     }
     if (!tickets.length) node(area.list, 'p', 'Chưa có phiếu hỗ trợ nào.', 'empty');
-    const people = knownPeople();
     for (const t of tickets) {
       const meta = [(ticketStates[t.status] || t.status) + ' · Ưu tiên ' + (priorities[t.priority] || t.priority) + ' · Mở lúc ' + when(t.created_at)];
       if (!isClient()) meta.push((t.client_id ? 'Khách hàng: ' + (clients.find(c => c.id === t.client_id) || {name: shortId(t.client_id)}).name + ' · ' : '')
-        + 'Người mở: ' + (t.reporter_id === user ? 'Tôi' : shortId(t.reporter_id)) + ' · Người phụ trách: ' + (t.assignee_id ? (t.assignee_id === user ? 'Tôi' : shortId(t.assignee_id)) : 'chưa gán'));
+        + 'Người mở: ' + amcStaff.author(t.reporter_id) + ' · Người phụ trách: ' + amcStaff.name(t.assignee_id, 'chưa gán'));
       const item = card(area, t.id, t.title, meta);
       node(item, 'p', t.detail, 'support-body');
       if (t.escalated_incident_id) node(item, 'p', 'Đã nâng cấp thành sự cố ' + shortId(t.escalated_incident_id) + ' (xem ở «Hỗ trợ và sự cố»)', 'support-meta');
@@ -221,7 +214,7 @@ function createSupportOps(api) {
       node(replies, 'h5', 'Trao đổi (' + t.replies.length + ')');
       if (!t.replies.length) node(replies, 'p', 'Chưa có trao đổi.', 'empty');
       for (const r of t.replies) {
-        node(replies, 'p', '#' + r.seq + ' · ' + when(r.created_at) + (r.visibility === 'staff_only' ? ' · Ghi chú nội bộ' : ' · Công khai') + ' · ' + (r.author_id === user ? 'Tôi' : shortId(r.author_id)), 'support-reply-meta');
+        node(replies, 'p', '#' + r.seq + ' · ' + when(r.created_at) + (r.visibility === 'staff_only' ? ' · Ghi chú nội bộ' : ' · Công khai') + ' · ' + (isClient() ? (r.author_id === user ? 'Tôi' : shortId(r.author_id)) : amcStaff.author(r.author_id)), 'support-reply-meta');
         node(replies, 'p', r.body, 'support-reply');
       }
       let actions = null;
@@ -254,14 +247,14 @@ function createSupportOps(api) {
           const assign = node(steps(), 'details', null, 'support-assign');
           node(assign, 'summary', 'Gán người phụ trách');
           const aForm = node(assign, 'form');
-          const aSelect = select(aForm, 'Nhân viên phụ trách', 'assignee', people.length ? people : [['', 'Chưa có nhân viên nào trong danh sách phiếu']]);
-          aSelect.required = !!people.length;
+          const aSelect = amcStaff.pick(aForm, 'Nhân viên phụ trách');
+          aSelect.name = 'assignee';
           const aButton = node(aForm, 'button', 'Gán');
           aButton.type = 'submit';
           aForm.onsubmit = async event => {
             event.preventDefault();
             if (!aForm.reportValidity()) return;
-            await act(aButton, () => api(root() + '/tickets/' + encodeURIComponent(t.id) + '/assign', 'POST', {assignee_id: aSelect.value}), 'Đã gán người phụ trách: ' + t.title, t.id);
+            await act(aButton, () => amcStaff.assign(api(root() + '/tickets/' + encodeURIComponent(t.id) + '/assign', 'POST', {assignee_id: aSelect.value})), 'Đã gán người phụ trách: ' + t.title, t.id);
           };
           if (!t.escalated_incident_id) {
             const escalate = node(steps(), 'details', null, 'support-escalate');
@@ -342,7 +335,7 @@ function createSupportOps(api) {
     const generation = epoch;
     const [foundArticles, foundTickets, foundFlags] = await Promise.all([
       api(root() + '/articles'), api(root() + '/tickets'),
-      isClient() ? Promise.resolve([]) : api(root() + '/feature-flags')]);
+      isClient() ? Promise.resolve([]) : api(root() + '/feature-flags'), amcStaff.ready()]);
     if (generation !== epoch) return;
     articles = foundArticles; tickets = foundTickets; flags = foundFlags;
     renderArticles(); renderTickets(); renderFlags();

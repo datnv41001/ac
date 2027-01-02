@@ -17,6 +17,7 @@ from playwright.sync_api import Error, expect, sync_playwright
 from agency_fixtures import account, create, invite_member
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from staff_words import colleague
 
 PATH = "/support/incidents"
 TITLE = "Landing page shows last year's price"
@@ -113,7 +114,7 @@ def test_reporter_and_owner_close_an_incident_through_the_page(api, agency, tmp_
             expect(card).to_contain_text("P2 · quan trọng · Chất lượng · Mở · SLA: Trong hạn")
             expect(card).to_contain_text("Hạn tiếp nhận")
             expect(card).to_contain_text("Owner: Chưa có")
-            expect(card).to_contain_text("Người báo: " + alice["id"][:8])
+            expect(card).to_contain_text("Người báo: Tôi")
             expect(reporter.locator("#support-list")).not_to_contain_text(FOREIGN)
             expect(card.get_by_role("button")).to_have_count(0)
             expect(card.get_by_role("heading", name=TITLE)).to_be_focused()
@@ -124,10 +125,10 @@ def test_reporter_and_owner_close_an_incident_through_the_page(api, agency, tmp_
             manager = open_support(owner)
             expect(manager.locator("#support-list article")).to_have_count(2)
             card = incident(manager)
-            card.get_by_label("Giao cho (mã thành viên nội bộ)").fill(fixer["id"])
+            card.get_by_label("Giao cho đồng nghiệp").select_option(fixer["id"])
             started = monotonic()
             card.get_by_role("button", name="Giao owner").press("Enter")
-            expect(card).to_contain_text("Owner: " + fixer["id"][:8])
+            expect(card).to_contain_text("Owner: " + colleague(fixer, "editor"))
             timing["steps"]["owner_to_list_ms"] = round((monotonic() - started) * 1000)
             expect(card.get_by_role("button", name="Giao owner")).to_be_focused()
             manager.close()
@@ -153,7 +154,7 @@ def test_reporter_and_owner_close_an_incident_through_the_page(api, agency, tmp_
             card.get_by_label("Ghi chú xác nhận").fill(NOTE)
             started = monotonic()
             card.get_by_role("button", name="Xác nhận điều kiện 1").press("Enter")
-            expect(card).to_contain_text("đã xác nhận bởi " + alice["id"][:8] + ": " + NOTE)
+            expect(card).to_contain_text("đã xác nhận bởi Tôi: " + NOTE)
             timing["steps"]["confirm_to_list_ms"] = round((monotonic() - started) * 1000)
             expect(card.get_by_role("button")).to_have_count(0)
             reporter.close()

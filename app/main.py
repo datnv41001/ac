@@ -57,6 +57,7 @@ from .weekly_handover import router as weekly_handover_router
 from .weekly_report import check_approval as check_weekly_report, router as weekly_report_router
 from .optimization_questions import router as optimization_questions_router
 from .account_owner import router as account_owner_router
+from .staff_directory import router as staff_directory_router
 from .discovery_brief import router as discovery_router
 from .task_stop import router as task_stop_router
 from .evaluation_desk import router as evaluation_desk_router
@@ -165,6 +166,7 @@ app.include_router(weekly_handover_router)
 app.include_router(weekly_report_router)
 app.include_router(optimization_questions_router)
 app.include_router(account_owner_router)
+app.include_router(staff_directory_router)
 app.include_router(discovery_router)
 app.include_router(task_stop_router)
 app.include_router(evaluation_desk_router)
