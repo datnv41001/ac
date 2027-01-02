@@ -234,3 +234,40 @@ def test_ambiguous_or_restricted_catalog_sources_never_grant_a_transfer(api):
     publish_source(api, owner, path, "duplicate", SECOND)
     assert transfer(api, editor, path, ident).status_code == 409
     assert not listed(api, owner, path, "observations")
+
+
+def test_a_part_of_a_number_or_a_range_is_never_a_quote(api):
+    owner, path = setup_brand(api)
+    for line, cut, idea in (("Bán 1 250 000 đồng mỗi hộp", "250 000 đồng mỗi hộp", "Giá 250 000"), ("Doanh số –5% trong quý", "5% trong quý", "Tăng 5%"),
+                            ("Khách tăng 5-10% mỗi tháng", "Khách tăng 5", "Khách tăng 5"), ("Quỹ 15 triệu mỗi tháng", "Quỹ 15", "Quỹ 15")):
+        made = propose(api, owner, path, passage("Nhóm A", "Khảo sát", line) | {"excerpt": cut}, statement=idea)
+        assert made.status_code == 422 and "cắt mất" in made.text, line
+    for line, idea, status in (("Khách tăng 2-5% mỗi tháng", "Khách -5%", 422), ("Giai đoạn 2020-2021 bán chậm", "Năm 2021 bán chậm", 201),
+                               ("Quỹ 12 nghìn mỗi hộp", "Quỹ 12 tỷ", 422), ("Quỹ 12 nghìn mỗi hộp", "Quỹ 12 nghìn", 201), ("Doanh số −5% trong quý", "Giảm –5%", 201)):
+        assert propose(api, owner, path, passage("Nhóm A", "Khảo sát", line), statement=idea).status_code == status, (line, idea)
+
+
+def test_one_site_or_one_text_with_small_edits_is_one_source(api):
+    owner, path = setup_brand(api)
+    site, desk = (passage(host, title, text) for host, title, text in (
+        ("https://tin.example", "Bài một", "Có 12 cửa hàng muốn nhận hàng sớm."), ("kinhdoanh.tin.example", "Bài hai", "Chủ tiệm hỏi giờ giao buổi sáng.")))
+    edited = passage("Nhóm B", "Bản đăng lại", FIRST["excerpt"].upper().replace(".", "!"))
+    for pair in ((site, desk), (FIRST, edited)):
+        accepted(propose(api, owner, path, *pair))
+    assert [row["independent"] for row in ideas(api, owner, path)] == [1, 1]
+    accepted(propose(api, owner, path, passage("mot.com.vn", "Bài", FIRST["excerpt"]), passage("hai.com.vn", "Bài", SECOND["excerpt"])))
+    assert ideas(api, owner, path)[0]["independent"] == 2
+
+
+def test_a_source_given_twice_is_handed_over_once(api):
+    owner, path = setup_brand(api)
+    publish_source(api, owner, path, "survey", FIRST)
+    publish_source(api, owner, path, "interviews", SECOND)
+    ident = accepted(propose(api, owner, path, FIRST, FIRST, SECOND))["id"]
+    accepted(challenge(api, reader(api, owner, "editor"), path, ident))
+    assert len(accepted(transfer(api, owner, path, ident))["observations"]) == 2
+
+
+def test_an_invisible_mark_is_no_paragraph(api):
+    owner, path = setup_brand(api)
+    accepted(propose(api, owner, path, FIRST | {"text": "\ufeff\n" + FIRST["text"]}))

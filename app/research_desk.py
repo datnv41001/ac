@@ -24,7 +24,9 @@ router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{
                    tags=["Research desk"], dependencies=[Depends(no_cache)])
 IDEA, CHALLENGE, TRANSFER = "research_idea", "research_challenge", "research_transfer"
 Short = Annotated[str, Field(min_length=1, max_length=600), Stored]
-NUMBER = re.compile(r"[+−-]?\d+(?:[.,]\d+)*(?:\s*[%‰])?")
+_NUM = r"(?:(?<![\w%‰])[+−‑–-])?(?:(?<!\d)\d{1,3}(?: \d{3})+(?!\d)|\d+)(?:[.,]\d+)*(?:\s*(?:[%‰]|(?:nghìn|ngàn|triệu|tr|tỷ|tỉ|k)(?!\w)))?"  # 12 nghìn is not 12 tỷ
+NUMBER = re.compile(_NUM)
+SPAN = re.compile(rf"{_NUM}(?:\s*[‑–-]\s*{_NUM})*")  # a range is cut as little as a number
 
 
 class Source(Input):
@@ -48,7 +50,7 @@ class Challenge(Command):
 
 
 def _norm(value):
-    return " ".join(normalize("NFC", value).split())
+    return " ".join(normalize("NFC", value).replace("\ufeff", "").split())
 
 
 def _safe(value):
@@ -57,13 +59,13 @@ def _safe(value):
 
 def _numbers(value):
     """Compare whole numeric tokens. A decimal, a percentage and an unsigned count are different evidence."""
-    return {re.sub(r"\s+", "", token) for token in NUMBER.findall(value)}
+    return {re.sub(r"^[−‑–]", "-", re.sub(r"\s+", "", token.casefold())) for token in NUMBER.findall(value)}
 
 
 def _intact_quote(line, quote):
     # Compare positions, not just values. A nearby 5% must not let someone crop 15% to 5%.
     boundaries = set(range(len(line) + 1))
-    for token in NUMBER.finditer(line):
+    for token in SPAN.finditer(line):
         boundaries.difference_update(range(token.start() + 1, token.end()))
     start = line.find(quote)
     while start >= 0:
@@ -76,7 +78,7 @@ def _intact_quote(line, quote):
 def _source(src, today):
     if src.date > today:
         invalid("Ngày tài liệu không được ở tương lai.")
-    lines = [_norm(line) for line in re.split(r"\r\n?|\n", src.text) if line.strip()]
+    lines = [_norm(line) for line in re.split(r"\r\n?|\n", src.text) if _norm(line)]
     quote = _norm(src.excerpt)
     if src.paragraph > len(lines) or quote not in lines[src.paragraph - 1]:
         invalid("Câu trích không khớp đoạn đã chọn.")
@@ -88,7 +90,13 @@ def _source(src, today):
     if not _intact_quote(line, quote):
         invalid("Câu trích cắt mất một phần số liệu.")
     return dict(publisher=_safe(src.publisher), document=_safe(src.document), rights=_safe(src.rights),
-                date=src.date.isoformat(), digest=digest(whole), paragraph=src.paragraph, excerpt=_safe(quote))
+                date=src.date.isoformat(), digest=digest(whole), alike=digest(re.sub(r"\W+", "", whole.casefold())), paragraph=src.paragraph, excerpt=_safe(quote))
+
+
+def _publisher(value):
+    host = re.sub(r"^(?:https?://)?(?:www\.)?", "", value.casefold()).split("/")[0].strip().rstrip(".")
+    site = re.fullmatch(r"(?:[\w-]+\.)*?([\w-]+\.(?:(?:com|net|org|gov|edu|co)\.)?[a-z]{2,})(?::\d+)?", host)
+    return site[1] if site else host
 
 
 def _independent(sources):
@@ -97,8 +105,7 @@ def _independent(sources):
     for row in sources:
         publisher = row["publisher"]
         if HIDDEN not in publisher:
-            host = re.sub(r"^(?:https?://)?(?:www\.)?", "", publisher.casefold()).split("/")[0]
-            pairs.append((host.strip().rstrip("."), row["digest"]))
+            pairs.append((_publisher(publisher), row["alike"]))
     for size in range(len(pairs), 0, -1):
         for group in combinations(pairs, size):
             if len({p for p, _ in group if p}) == len({d for _, d in group}) == size:
@@ -214,7 +221,7 @@ def transfer(idea_id: str, body: Command, s=Depends(writer)):
         if not all(pins):
             conflict("Cần khớp từng câu trích với một mục nguồn đã duyệt còn hiệu lực.")
         ids = []
-        for row, entry in pins:
+        for row, entry in {(row.id, entry["locator"]): (row, entry) for row, entry in pins}.values():  # a source given twice is one
             # A publication date is not an observation date. Unknown dates keep Market in needs_review.
             obs = dict(id=new_id(), source_revision=row.id, source_digest=row.digest, locator=entry["locator"],
                        excerpt=entry["excerpt"], observed_at=None, fresh_days=1)
