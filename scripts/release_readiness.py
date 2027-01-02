@@ -14,7 +14,7 @@ L4 đến L6 cần bằng chứng bên ngoài (người có thẩm quyền, quy�
 Dùng (từ gốc của repo):
   python scripts/release_readiness.py --check | --write
   python scripts/release_readiness.py --receipt --pg full.xml --pg-commit SHA --pg-run "GitHub run …" [--sqlite a.xml b.xml --sqlite-commit SHA]
-      đọc junit XML của pytest, ghi kết quả từng phép thử liên kết vào RECEIPTS, rồi chạy --write. Tệp phép thử đã đổi sau commit
+      đọc junit XML của pytest, ghi kết quả từng hàm phép thử vào RECEIPTS, rồi chạy --write. Tệp phép thử đã đổi sau commit
       của lần chạy thì kết quả của lần đó không được tính cho tệp ấy.
 """
 import argparse
@@ -325,8 +325,10 @@ def changed_since(commit):
 
 
 def take_receipts(sqlite, pg, sqlite_commit, pg_commit, pg_run):
-    nodes = sorted({node for row in rows() for node in row["tests"]})
+    """Keep the result of every function of the runs, so a link added later to a matrix finds its result without another run."""
     light, heavy, marked = read_junit(sqlite), read_junit(pg), postgres_only()
+    linked = {node for row in rows() for node in row["tests"]}
+    nodes = sorted(linked | set(light) | set(heavy))
     stale = {"sqlite": changed_since(sqlite_commit), "pg": changed_since(pg_commit)}
     outcomes = {}
     for node in nodes:
@@ -340,14 +342,15 @@ def take_receipts(sqlite, pg, sqlite_commit, pg_commit, pg_run):
         outcomes[node] = one
 
     def said(key):
-        count = Counter(o.get(key, "chưa chạy") for o in outcomes.values())
+        count = Counter(outcomes[node].get(key, "chưa chạy") for node in linked)
         names = {"passed": "đạt", "skipped": "bỏ qua", "failed": "đỏ", "changed": "thuộc tệp đã đổi sau lần chạy"}
         return ", ".join(f"{n} {names.get(state, state)}" for state, n in sorted(count.items()))
     runs = [{"label": "Lần chạy không có PostgreSQL", "commit": sqlite_commit, "text": f"commit `{sqlite_commit[:8]}`, {said('sqlite')}"},
             {"label": "Lần chạy có PostgreSQL", "commit": pg_commit, "text": f"{pg_run}, commit `{pg_commit[:8]}`, {said('pg')}"}]
     target = ROOT / RECEIPTS
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps({"runs": runs, "outcomes": outcomes}, ensure_ascii=False, indent=1) + "\n", encoding="utf-8", newline="\n")
+    lines = ",\n".join(f"{json.dumps(node)}: {json.dumps(one)}" for node, one in outcomes.items())  # one function per line: a readable diff
+    target.write_text(f'{{"runs": {json.dumps(runs, ensure_ascii=False)},\n"outcomes": {{\n{lines}\n}}}}\n', encoding="utf-8", newline="\n")
 
 
 def main(argv):

@@ -15,7 +15,7 @@ Báo cáo của hạng mục AD-24, dành cho chủ dự án. Trang đầu để
 
 Có 12 module mà một phần chỉ dùng được qua API, chưa có màn hình: SAA-07, AGY-02, AGY-06, AGY-07, MKT-07, MKT-09, MKT-11, MKT-13, MKT-15, MKT-18, AIO-09, AIO-10.
 
-Căn cứ: 452 hàm phép thử. Lần chạy không có PostgreSQL: commit `cb3cdda4`, 452 chưa chạy. Lần chạy có PostgreSQL: GitHub 52921236448, commit `acea2964`, 21 thuộc tệp đã đổi sau lần chạy, 431 đạt.
+Căn cứ: 452 hàm phép thử. Lần chạy không có PostgreSQL: commit `c21dd638`, 452 chưa chạy. Lần chạy có PostgreSQL: GitHub 52921236448, commit `acea2964`, 21 thuộc tệp đã đổi sau lần chạy, 431 đạt.
 <!-- END AMC GENERATED READINESS SUMMARY -->
 
 L0 là mới có mô tả. L1 là có mã. L2 là phép thử đạt. L3 là đạt cả trên cơ sở dữ liệu PostgreSQL thử nghiệm. L4 cần người có thẩm quyền nghiệm thu. L5 cần quyết định cho chạy thật. L6 cần kết quả kinh doanh. Vòng phát triển này chỉ tạo được bằng chứng tới L3.
