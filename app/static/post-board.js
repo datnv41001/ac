@@ -7,9 +7,10 @@ function createPostBoard(api, mayLeave) {
   const by=id=>document.getElementById(id);
   const root=by('post-board'), picker=by('post-board-brand'), channel=by('post-board-channel'), person=by('post-board-person'), fresh=by('post-board-new'),
     form=by('post-board-form'), notice=by('post-board-notice'), panel=by('post-board-card'), view=by('post-board-view'), tablist=by('post-board-tabs');
-  const tabs=[...tablist.querySelectorAll('[role=tab]')], check=createPostCheck(api);
+  const tabs=[...tablist.querySelectorAll('[role=tab]')], check=createPostCheck(api), manual=createManualPost(api);
   const STATES={idea:'Ý tưởng',writing:'Đang viết',waiting:'Chờ duyệt',approved:'Đã duyệt',scheduled:'Đã lên giờ',dropped:'Bỏ'};
   const CHANNELS={facebook:'Facebook',instagram:'Instagram',tiktok:'TikTok',youtube:'YouTube',zalo:'Zalo',linkedin:'LinkedIn',website:'Trang web'};
+  const WAITS={due:'Tới giờ đăng',unconfirmed:'Chưa xác nhận'}; // a scheduled post without a link (D5)
   const WEEKDAYS=['Chủ nhật','Thứ hai','Thứ ba','Thứ tư','Thứ năm','Thứ sáu','Thứ bảy'];
   const said=[['changed since','Người khác vừa đổi bài này. Danh sách đã được đọc lại, hãy xem rồi làm lại.'],['another person','Bạn viết bản này, nên một người khác phải duyệt.'],
     ['not waiting','Bài này không còn chờ duyệt.'],['without a text','Bài chưa có chữ nên chưa gửi duyệt được.'],['Only an approved','Chỉ bài đã được duyệt mới lên giờ được.'],
@@ -85,7 +86,8 @@ function createPostBoard(api, mayLeave) {
     add(box,'p',inWeek && c.publish_at ? hour(c)+' · '+CHANNELS[c.channel] : facts(c));
     add(box,'p',amcStaff.name(c.person_id,'Chưa giao'));
     if(inWeek)add(box,'span',STATES[c.state],'state-chip');
-    if(c.posted_at)add(box,'span','Đã đăng '+c.posted_at.slice(11,16)+' '+short(c.posted_at),'state-chip'); // said in the log of posts (C2)
+    if(c.posted_at)add(box,'span','Đã đăng '+c.posted_at.slice(11,16)+' '+short(c.posted_at)+', theo lời khai','state-chip'); // said in the log of posts (C2)
+    if(WAITS[c.standing])add(box,'span',WAITS[c.standing],'state-chip').dataset.tone='attention';
     if(late(c))add(box,'span','Quá hạn','state-chip').dataset.tone='attention';
     if(!writes())return;
     mover(box,c);
@@ -167,7 +169,11 @@ function createPostBoard(api, mayLeave) {
   }
 
   /* The checks are worked out again whenever the card is read, for a record can change while the post does not (C5). */
-  function recheck() {check.show(panel.querySelector('.post-check'),url('/'+encodeURIComponent(opened.card_id)),role);}
+  function recheck() {
+    const place=url('/'+encodeURIComponent(opened.card_id));
+    check.show(panel.querySelector('.post-check'),place,role);
+    manual.show(panel.querySelector('.post-manual'),place,load);
+  }
   function closeCard() {opened=edit=null;panel.replaceChildren();panel.hidden=true;}
   async function openCard(id) {
     if(opened && !await mayLeave({within:panel}))return;
@@ -176,7 +182,7 @@ function createPostBoard(api, mayLeave) {
       const [c]=await Promise.all([api(url('/'+encodeURIComponent(id))),amcStaff.ready()]);
       if(mine!==turn)return;
       closeCard();panel.hidden=false;
-      add(panel,'div',null,'post-head');add(panel,'div',null,'post-review');add(panel,'div',null,'post-check');
+      add(panel,'div',null,'post-head');add(panel,'div',null,'post-manual').hidden=true;add(panel,'div',null,'post-review');add(panel,'div',null,'post-check');
       if(writes())drawEdit(c);
       adopt(c);recheck();
       panel.querySelector('h3').focus();
@@ -320,12 +326,22 @@ function createPostBoard(api, mayLeave) {
     buildForm();
     loaded='';show();
   }
+  async function pick(brand) {
+    if(opened && !await mayLeave({within:panel}))return false;
+    picker.value=picker.dataset.kept=brand;
+    clear();show();
+    return true;
+  }
+  /* A link names a brand, `area=post` and a card, and opens that card. */
+  async function follow(params) {
+    const brand=params.get('brand'), card=params.get('card');
+    if(root.hidden || params.get('area')!=='post' || !card || !brands.some(b=>b.id===brand))return;
+    if(picker.value===brand || await pick(brand))await openCard(card);
+  }
   picker.addEventListener('change',async()=>{
     const chosen=picker.value;
     picker.value=picker.dataset.kept;
-    if(opened && !await mayLeave({within:panel}))return;
-    picker.value=picker.dataset.kept=chosen;
-    clear();show();
+    await pick(chosen);
   });
   for(const [id,name] of Object.entries(CHANNELS))channel.add(new Option(name,id));
   for(const filter of [channel,person])filter.addEventListener('change',draw);
@@ -339,5 +355,5 @@ function createPostBoard(api, mayLeave) {
   });
   by('post-board-reload').addEventListener('click',()=>load('Đã đọc lại.'));
   new MutationObserver(show).observe(root,{attributes:true,attributeFilter:['class']});
-  return {scope};
+  return {scope,follow};
 }

@@ -82,6 +82,7 @@ SCENARIOS = {
     "onboarding": "test_onboarding::test_account_only_and_idempotent_workspace",
     "optimization_questions_1": "test_optimization_questions::test_the_other_answers_also_come_from_counted_visitors",
     "optimization_questions_2": "test_optimization_questions::test_the_terms_are_shown_first_and_nothing_can_be_eased",
+    "manual_post": "test_manual_post::test_the_hour_reminds_the_person_who_takes_the_approved_text_and_pastes_the_link",
     "my_work": "test_my_work::test_a_lost_right_on_one_customer_takes_its_rows_and_its_count_at_once",
     "owner_overview": "test_owner_overview::test_a_new_plan_a_failed_action_a_lost_approver_and_an_unpaid_invoice_are_named_with_their_source",
     "page_proposals_1": "test_page_proposals::test_url_bound_correction_needs_independent_review_of_the_same_page",
@@ -582,6 +583,11 @@ SWEPT = {
     },
     "optimization_questions_2": {
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/optimization-questions/{question_id}/withdrawal": "path:campaign_id path:question_id path:tenant_id",
+    },
+    "manual_post": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/manual-post": "path:brand_id path:card_id path:client_id path:tenant_id",
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/manual-post/text": "path:brand_id path:card_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/manual-post": "body:key path:brand_id path:card_id path:client_id path:tenant_id",
     },
     "my_work": {
         "GET /api/tenants/{tenant_id}/my-work": "path:tenant_id",
