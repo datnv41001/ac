@@ -21,6 +21,7 @@ from . import brand_kit, c3_boundaries, http_limits, redaction
 from . import api_reference, safe_errors
 from .knowledge_watch import router as knowledge_watch_router
 from .figure_snapshots import router as figure_snapshots_router
+from .store_orders import router as store_orders_router
 from .c3_evidence_review import router as content_evidence_router
 from .c3_studio_routes import router as studio_router
 from . import product_guide_studio
@@ -146,6 +147,7 @@ app.include_router(operations_router)
 app.include_router(knowledge_router)
 app.include_router(knowledge_watch_router)
 app.include_router(figure_snapshots_router)
+app.include_router(store_orders_router)
 app.include_router(marketing_projection_router)
 app.include_router(content_evidence_router)
 app.include_router(studio_router, dependencies=[Depends(edge_guard.start_limit)])

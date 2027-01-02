@@ -92,6 +92,7 @@
   const knowledge = createKnowledgePanel($('knowledge-panel'), api, refreshWorkforce);
   createKnowledgeWatch(api, () => ({tenant:state.tenantId, role:state.role}));
   createFigureSnapshots(api, () => ({tenant:state.tenantId, role:state.role}));
+  createStoreOrders(api, () => ({tenant:state.tenantId, role:state.role}));
   createIcpProfile(api, () => ({tenant:state.tenantId, role:state.role}));
   const campaignLab = createCampaignLab(api);
   amcStaff.connect(api);

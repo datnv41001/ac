@@ -5,8 +5,9 @@ from uuid import uuid4
 
 import pytest
 
-from app import c3_assets
+from app import c3_assets, intake_places
 from app.intake_places import ZONE
+from app.knowledge_store import stamp
 from campaign_planner_fixtures import CASES, prepare_inputs
 from knowledge_fixtures import accepted
 from sales_order_fixtures import ApprovedOrders, quote_facts
@@ -82,6 +83,14 @@ def test_an_ended_place_takes_nothing_new_and_keeps_what_it_had(desk):
     rows = p.rows()
     assert (rows[place["id"]]["forms"], rows[fair["id"]]["forms"], rows[None]["forms"]) == (1, 1, 0)
     assert desk.form(phone="0900 000 114").status_code == 201 and p.rows()[None]["forms"] == 1
+
+
+def test_only_a_record_that_carries_its_own_day_reaches_a_place_that_ended_later():
+    end = datetime(2026, 5, 20, 15, tzinfo=timezone.utc)
+    row = {"id": "p", "code": "SR-01", "starts_on": "2026-01-01", "ends_on": None, "end": {"at": stamp(end)}}
+    known = {"places": {"p": row}, "sources": {}}
+    for days, dated, reason in ((-1, True, None), (0, True, None), (1, True, "place_ended"), (-1, False, "place_ended")):
+        assert intake_places.resolve(known, end + timedelta(days=days), place_code="sr-01", dated=dated)["place_reason"] == reason
 
 
 def test_another_client_or_agency_finds_nothing(desk, api):

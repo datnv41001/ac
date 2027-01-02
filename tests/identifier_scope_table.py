@@ -119,6 +119,9 @@ SCENARIOS = {
     "service_finance": "test_service_finance::test_service_cost_rework_and_the_unmeasured_amount_are_reconciled_per_customer",
     "review_list": "identifier_scope_scenarios::opened_list",
     "skill_packages": "test_skill_packages::test_upgrade_rollback_and_replay_of_the_old_fixture",
+    "store_orders_1": "test_store_orders::test_a_wrong_reading_is_replaced_a_wrong_file_withdrawn_and_no_second_brand_takes_it",
+    "store_orders_2": "test_store_orders::test_orders_of_amc_are_met_by_code_and_equal_money_is_only_a_suspicion",
+    "store_orders_3": "test_store_orders::test_changed_content_counts_only_after_somebody_compared_it",
     "storyboard_distribution": "test_storyboard_distribution::test_connected_distribution",
     "storyboard_editions": "test_storyboard_editions::test_offline_hook_experiment_and_editor_handoff",
     "staff_directory": "test_staff_directory::test_every_staff_member_reads_all_colleagues_by_name_and_role_without_an_address",
@@ -818,6 +821,19 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/approvals": "body:proposal_id path:campaign_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/proposals": "path:campaign_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/skill-packages/{package}/rollbacks": "path:campaign_id path:tenant_id",
+    },
+    "store_orders_1": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders": "body:key body:replaces path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/check": "body:replaces path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/files/{file_id}/withdrawal": "body:key path:brand_id path:client_id path:file_id path:tenant_id",
+    },
+    "store_orders_2": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/matches": "body:campaign_id body:key body:rfq_id path:brand_id path:client_id path:tenant_id",
+    },
+    "store_orders_3": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/history": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/choices": "body:key path:brand_id path:client_id path:tenant_id",
     },
     "storyboard_distribution": {
         "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/inbox": "path:campaign_id path:tenant_id",

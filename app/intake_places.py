@@ -47,9 +47,15 @@ def day_of(moment):
     return aware(moment).astimezone(ZONE).date().isoformat()
 
 
-def refusal(place, moment):
+def _over(row, moment, dated):
+    """Whether a place or a code that somebody ended takes this. A person adds nothing to it any more; what a file dates by itself (`dated`)
+    still belongs to it up to the day it ended."""
+    return bool(row["end"]) and not (dated and day_of(moment) <= day_of(parse_time(row["end"]["at"])))
+
+
+def refusal(place, moment, dated=False):
     """Why this place takes no request that came in at this moment, or None. A fair that is over still takes yesterday's paper form."""
-    if place["end"]:
+    if _over(place, moment, dated):
         return "place_ended"
     day = day_of(moment)
     return "outside_dates" if day < place["starts_on"] or place["ends_on"] and day > place["ends_on"] else None
@@ -63,7 +69,7 @@ def pick(known, place_id, moment):
     return place
 
 
-def resolve(known, moment, *, place_code=None, source_code=None):
+def resolve(known, moment, *, place_code=None, source_code=None, dated=False):
     """What codes that came with a link or a file say: {"place_id", "source_id", "place_reason"}; never an error, always a reason when the place
     is unknown. The place named by itself counts before the place of the source."""
     def called(name, code):
@@ -72,7 +78,7 @@ def resolve(known, moment, *, place_code=None, source_code=None):
     if source_code:
         if not source:
             reason = "unknown_source"
-        elif source["end"]:
+        elif _over(source, moment, dated):
             source, reason = None, "source_revoked"
         elif source["place_id"]:
             place = place or known["places"][source["place_id"]]
@@ -81,7 +87,7 @@ def resolve(known, moment, *, place_code=None, source_code=None):
     if place_code and not called("places", place_code) and not place:
         reason = "unknown_place"
     if place:
-        reason = refusal(place, moment)
+        reason = refusal(place, moment, dated)
     return {"place_id": place["id"] if place and not reason else None, "source_id": source["id"] if source else None, "place_reason": reason}
 
 

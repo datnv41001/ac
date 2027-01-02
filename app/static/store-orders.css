@@ -1,0 +1,12 @@
+#store-orders ul{list-style:none;margin:0;padding:0}
+#store-orders li{border-top:1px solid var(--border);padding:8px 0;overflow-wrap:anywhere}
+#store-orders .store-line{display:block;font-weight:400;color:var(--muted)}
+#store-orders .store-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--amc-space-2) 20px}
+#store-orders .store-sums{margin-top:var(--amc-space-6)}
+#store-orders .store-ask{display:flex;flex-wrap:wrap;gap:8px;border-left:4px solid var(--accent);padding-left:12px;margin:12px 0}
+#store-orders .store-ask p{flex-basis:100%;margin:0}
+#store-orders .store-ask button{max-width:100%;height:auto;white-space:normal;text-align:left}
+#store-orders .store-tick{display:flex;gap:12px;align-items:center;min-height:var(--touch)}
+#store-orders .store-tick input{flex:none;width:24px;height:24px;margin:0}
+#store-orders-board h3{margin-top:28px}
+@media(max-width:640px){#store-orders .store-grid{grid-template-columns:minmax(0,1fr)}}
