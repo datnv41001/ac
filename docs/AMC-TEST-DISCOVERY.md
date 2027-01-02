@@ -4,8 +4,8 @@ Trong 213 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 96 tệp kh
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
-| Chưa thấy | 6 | 11 |
-| Trực tiếp | 89 | 158 |
+| Chưa thấy | 5 | 10 |
+| Trực tiếp | 90 | 159 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -20,7 +20,6 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 |---|---:|---|---|
 | `tests/mailbox_retention_lab.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/mailbox_retention_lab.py` |
 | `tests/browser_strategy_benchmark.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
-| `tests/browser_strategy_chain.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_chain.py` |
 | `tests/browser_strategy_model_return.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_model_return.py` |
 | `tests/browser_strategy_qa_share.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_qa_share.py` |
 | `tests/browser_strategy_stability.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_stability.py` |
@@ -106,6 +105,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_service_landing_edit.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_service_landing_edit.py` |
 | `tests/browser_spend_lock.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_spend_lock.py` |
 | `tests/browser_storyboard_workforce.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_storyboard_workforce.py` |
+| `tests/browser_strategy_chain.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_chain.py` |
 | `tests/browser_strategy_handoff.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_handoff.py` |
 | `tests/browser_strategy_provenance.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_provenance.py` |
 | `tests/browser_support_desk.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_support_desk.py` |

@@ -319,6 +319,7 @@ jobs:
           AMC_RFQ_BROWSER_EVIDENCE="$RUNNER_TEMP/rfq-evidence/browser" check python -m pytest -q tests/browser_rfq_card.py --junitxml="$RUNNER_TEMP/rfq-evidence/browser.xml"
           AMC_STRATEGY_UI_EVIDENCE="$RUNNER_TEMP/runtime-strategy/screens" check python -m pytest -q tests/browser_strategy_handoff.py --junitxml="$RUNNER_TEMP/runtime-strategy/browser.xml"
           check python -m pytest -q -rs tests/browser_strategy_provenance.py --junitxml="$RUNNER_TEMP/runtime-strategy/provenance.xml"
+          AMC_CHAIN_EVIDENCE="$RUNNER_TEMP/runtime-strategy/chain" check python -m pytest -q -rs tests/browser_strategy_chain.py --junitxml="$RUNNER_TEMP/runtime-strategy/chain.xml"
           AMC_RES_QA_SCREENS="$RUNNER_TEMP/runtime-strategy/research-instruction/screens" check python -m pytest -q tests/browser_research_instruction.py --junitxml="$RUNNER_TEMP/runtime-strategy/research-instruction/browser.xml"
           AMC_PRODUCT_GUIDE_SCREENS="$RUNNER_TEMP/product-guide/screens" AMC_GUIDE_ORDER_SCREENS="$RUNNER_TEMP/product-guide/qualification/screens" check python -m pytest -q tests/browser_product_guide.py tests/browser_product_guide_order.py --junitxml="$RUNNER_TEMP/product-guide/browser.xml"
           check python tests/measure_failed_answers.py --rounds 20 --out "$RUNNER_TEMP/failed-answers/linux-sqlite.json"
