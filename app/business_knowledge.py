@@ -45,7 +45,8 @@ def detail(revision_id: str, s=Depends(reader)):
 @router.get("/revisions")
 def revisions(kind: Kind, limit: int = Query(30, ge=1, le=100), s=Depends(reader)):
     rows = s.db.scalars(s.query(m.KnowledgeRevision).filter_by(kind=kind).order_by(m.KnowledgeRevision.created_at.desc(), m.KnowledgeRevision.id).limit(limit))
-    return [s.summary(row) for row in rows]
+    at = s.now()  # one moment for the whole list; PostgreSQL is asked for it
+    return [s.summary(row, at) for row in rows]
 
 
 @router.post("/revisions/{revision_id}/events")
