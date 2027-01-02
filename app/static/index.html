@@ -65,6 +65,8 @@
   <script src="/static/knowledge-watch.js" defer></script>
   <link rel="stylesheet" href="/static/figure-snapshots.css">
   <script src="/static/figure-snapshots.js" defer></script>
+  <link rel="stylesheet" href="/static/store-orders.css">
+  <script src="/static/store-orders.js" defer></script>
   <link rel="stylesheet" href="/static/icp-profile.css">
   <script src="/static/icp-profile.js" defer></script>
   <link rel="stylesheet" href="/static/marketing-studio.css">
@@ -277,6 +279,12 @@
           <p class="work-intro">Nhập CSV quảng cáo, web, tìm kiếm hoặc câu trả lời AI cho thương hiệu này. Tệp giữ nguyên, chỉ tính một lần.</p>
           <p id="figures-status" role="status" aria-live="polite"></p>
           <div id="figures-board"></div>
+        </section>
+        <section id="store-orders" data-screen="knowledge" class="knowledge" aria-labelledby="store-orders-title" hidden>
+          <header class="knowledge-heading"><h2 id="store-orders-title">Đơn từ cửa hàng</h2><button id="store-orders-reload" type="button" class="secondary">Tải lại</button></header>
+          <p class="work-intro">Nhập CSV đơn của cửa hàng. Đơn trùng bị bỏ, phần chưa khớp để riêng chờ bạn quyết.</p>
+          <p id="store-orders-notice" role="status" aria-live="polite"></p>
+          <div id="store-orders-board"></div>
         </section>
         <section id="operations-panel" data-screen="operations" class="panel hidden" aria-labelledby="operations-title">
           <header class="management-head"><h2 id="operations-title">Điều hành agency</h2><button type="button" id="operations-refresh" class="secondary">Cập nhật số liệu</button></header>
