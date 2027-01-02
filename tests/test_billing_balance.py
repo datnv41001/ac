@@ -29,7 +29,7 @@ from app.security import sign_actor
 PATH = "/billing"
 START = datetime(2026, 1, 5, 9, 0, tzinfo=timezone.utc)
 DAY = timedelta(days=1)
-FAR = "2027-01-01T00:00:00Z"
+FAR = "2100-01-01T00:00:00Z"  # PostgreSQL compares it with its own clock, which the test cannot set
 RAW_CREDIT = """INSERT INTO billing_credits (id, tenant_id, kind, amount_minor, invoice_id, credit_id, note, request_key, request_digest, created_by, created_at)
             VALUES (:id, :tenant, 'use', 1, :invoice, NULL, 'Written outside the API', :key, :digest, :actor, CURRENT_TIMESTAMP)"""
 
@@ -254,7 +254,7 @@ def test_a_credit_pays_the_open_invoices_in_order_and_within_the_balance(api, cl
     grant_body = {"kind": "grant", "amount_minor": 150000, "expires_at": FAR, "note": "Quà tặng", "request_key": key("grant")}
     granted = create(api, path + "/credits", owner, grant_body)
     assert (granted["kind"], granted["amount_minor"], granted["invoice_id"], granted["credit_id"], granted["expires_at"], granted["note"]) == (
-        "grant", 150000, None, None, "2027-01-01T00:00:00+00:00", "Quà tặng")
+        "grant", 150000, None, None, "2100-01-01T00:00:00+00:00", "Quà tặng")
     clock.forward(1)
     use_body = {"kind": "use", "amount_minor": 100000, "invoice_id": first["id"], "note": "Trả trước", "request_key": key("use")}
     used = create(api, path + "/credits", owner, use_body)
