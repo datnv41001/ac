@@ -100,20 +100,23 @@ def test_every_process_of_the_product_watches_what_it_prints():
 
 
 @pytest.mark.skipif(os.environ.get("AMC_TEST_PG") != "1", reason="Set AMC_TEST_PG=1 to run PostgreSQL acceptance tests")
-def test_the_dispatcher_prints_no_instruction_when_its_insert_fails(pool_lab):  # noqa: F811
-    """The real process, the real INSERT, and a refusal of PostgreSQL that quotes the row."""
+@pytest.mark.parametrize("watched", [True, False])
+def test_the_dispatcher_prints_no_instruction_when_its_insert_fails(pool_lab, watched):  # noqa: F811
+    """The real process, the real INSERT, and a refusal of PostgreSQL that quotes the row. Without the watch the same run shows all of it."""
     lab, login = pool_lab, None
     login = conninfo_to_dict(lab.logins[0][1])
     url = URL.create("postgresql+psycopg", login["user"], login["password"], login["host"], int(login["port"]), login["dbname"])
     lab.owner.execute("alter table amc_ops.attempts add constraint synthetic_refusal check (body is null) not valid")
     try:
-        status, told = output("-m", "app.pool_dispatch", env={"AMC_DISPATCH_URL": url.render_as_string(hide_password=False),
+        bare = "import runpy; from app import redaction; redaction.watch_process = lambda: None; runpy.run_module('app.pool_dispatch', run_name='__main__')"
+        status, told = output(*(("-m", "app.pool_dispatch") if watched else ("-c", bare)), env={"AMC_DISPATCH_URL": url.render_as_string(hide_password=False),
                                                               "AMC_WORKFORCE_PROVIDER": "local", "AMC_LOCAL_MODEL_URL": "http://localhost/v1"})
     finally:
         lab.owner.execute("alter table amc_ops.attempts drop constraint synthetic_refusal")
-    assert status == 1 and "sqlalchemy.exc.IntegrityError" in told and "sqlstate=23514" in told and "in dispatch" in told, told[-1500:].replace(login["password"], "?")
-    for text in ("Notebook", "notebook", "Failing row", "messages", "parameters", login["password"]):
-        assert text not in told, text
+    assert status == 1 and "sqlalchemy.exc.IntegrityError" in told and "in dispatch" in told and login["password"] not in told
+    assert not watched or "sqlstate=23514" in told
+    for text in ("Notebook", "notebook", "Failing row", "messages", "[parameters:", "[SQL:"):
+        assert (text in told) is not watched, text
 
 
 def test_the_database_server_logs_a_failed_statement_without_its_values():
