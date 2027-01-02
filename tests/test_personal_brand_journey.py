@@ -73,7 +73,8 @@ def expert(api):
     return Person(api)
 
 
-def test_an_expert_is_introduced_only_with_what_the_person_approved_and_gets_a_booked_session(expert):
+def test_an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session(expert):
+    """Two separate records: the brief about the person, and the campaign with its own approved claim. Nothing compares one with the other."""
     confirm = answer_the_questions(expert)
     brief = expert.about_the_person()
     for kind in ABOUT:

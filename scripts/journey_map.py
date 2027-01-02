@@ -41,7 +41,8 @@ UNANSWERED = {
 }
 
 TRADES = "trade_journeys::a_company_of_any_trade_goes_from_its_goal_to_a_result_in_its_own_words"
-QUESTIONS = "discovery_brief::a_brief_without_a_priority_one_fact_is_returned_and_a_complete_one_is_confirmed"
+QUESTIONS = "discovery_brief::no_plan_is_approved_against_a_returned_brief_or_after_its_time_of_use"
+MONTH = "owner_overview::the_owner_sees_money_work_customers_revenue_risks_and_decisions_of_a_month_on_one_screen"
 # Bước → đường dẫn của API. Đọc thân phép thử trước khi ghi vào đây.
 JOURNEYS = {
     "J01": journey(
@@ -58,7 +59,8 @@ JOURNEYS = {
         "WF-01 WF-13 WF-20", "AGY-01 MKT-12 MKT-13",
         {"gộp biểu mẫu thành khách tiềm năng": "/leads", "giao và nhận yêu cầu": "/business-desk"},
         "Nhân viên Sales được giao, nhận việc trước hạn phản hồi",
-        "Kế hoạch bán hàng mua ngay (bán lẻ trực tuyến) không nhận yêu cầu hay đơn hàng; chỉ đọc được số đơn từ tệp CSV. Chưa nối CRM ngoài.",
+        "Trong phép thử bốn ngành, phòng khám nhận lịch hẹn, phần mềm và xưởng mứt nhận yêu cầu báo giá. Tiệm áo bán mua ngay thì bị từ chối yêu cầu và "
+        "chỉ đọc số đơn từ tệp CSV. Chưa nối CRM ngoài.",
         TRADES + " lead_desk::two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
         "rfq_coordination::manual_coordination_tracks_deadline_ownership_and_grant_loss",
         "rfq_coordination::manual_intake_requires_permission_and_complete_details_before_routing",
@@ -70,7 +72,8 @@ JOURNEYS = {
         "Người duyệt thứ hai nhận đề xuất",
         "Chưa đọc tài khoản quảng cáo thật.",
         "optimization_questions::a_recommendation_waits_for_its_planned_day_and_visitors_and_a_second_person_accepts_it",
-        "optimization_questions::too_few_visitors_hold_and_an_easier_question_starts_over_as_one_that_cannot_be_compared",
+        "optimization_questions::the_other_answers_also_come_from_counted_visitors",
+        "optimization_questions::too_few_visitors_hold_and_an_easier_question_starts_over_as_one_that_cannot_be_compared "
         "figure_snapshots::what_the_file_leaves_open_is_asked_and_never_guessed",
         "optimization_questions::only_approvers_of_this_customer_reach_the_questions",
         "optimization_questions::a_recommendation_waits_for_its_planned_day_and_visitors_and_a_second_person_accepts_it"),
@@ -79,8 +82,8 @@ JOURNEYS = {
         {"người đó duyệt ảnh, nhận định và lời nói": "/influence/briefs", "trả lời bình luận và khiếu nại": "/community",
          "trả lời câu hỏi đầu vào": "/discovery"},
         "Chính người đó duyệt nội dung về mình; khiếu nại có người phụ trách nhận",
-        "Chưa có hồ sơ riêng cho một người (tiểu sử, giọng nói, chủ đề). Sản phẩm coi người đó như một khách hàng có thương hiệu.",
-        "personal_brand_journey::an_expert_is_introduced_only_with_what_the_person_approved_and_gets_a_booked_session",
+        "Hệ thống không tự đối chiếu nội dung chiến dịch với những gì người đó đã duyệt về mình. Chưa có hồ sơ riêng cho một người (tiểu sử, giọng nói, chủ đề). Sản phẩm coi người đó như một khách hàng có thương hiệu.",
+        "personal_brand_journey::an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session",
         "personal_brand_journey::a_changed_claim_about_the_person_and_a_boast_without_a_fact_stop",
         "personal_brand_journey::an_introduction_with_nothing_or_something_unapproved_is_not_handed_over",
         "personal_brand_journey::nobody_speaks_for_the_person",
@@ -116,15 +119,16 @@ JOURNEYS = {
         "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked",
         "quarter_strategy::a_plan_without_a_complete_primary_kpi_is_not_approved",
         "quarter_strategy::only_the_team_of_the_brand_reads_and_decides",
-        "quarter_strategy::a_quarter_strategy_is_approved_by_somebody_else_on_its_exact_revision"),
+        "quarter_strategy::a_quarter_strategy_is_approved_by_somebody_else_on_its_exact_revision "
+        "spend_lock::no_action_spends_before_its_forecast_cap_and_owner_are_locked"),
     "J08": journey(
         "WF-23 WF-18 WF-22", "SAA-09 AGY-06",
         {"màn chủ doanh nghiệp": "/owner-overview", "bàn giao việc trễ trong tuần": "/weekly-handovers"},
         "Người được giao bấm nhận việc với ngày hoàn thành mới",
         "Phiếu bàn giao tuần do người duyệt lập, không chạy theo lịch.",
-        "owner_overview::the_owner_sees_money_work_customers_revenue_risks_and_decisions_of_a_month_on_one_screen",
+        MONTH,
         "owner_overview::a_new_plan_a_failed_action_a_lost_approver_and_an_unpaid_invoice_are_named_with_their_source",
-        "weekly_handover::the_receiver_the_day_and_the_week_are_checked",
+        MONTH,
         "weekly_handover::only_approvers_hand_over_and_other_customers_and_tenants_reach_nothing "
         "owner_overview::only_the_owner_and_admins_of_the_tenant_read_it_and_a_customer_filter_stays_inside",
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts"),
@@ -134,15 +138,16 @@ JOURNEYS = {
         "Liên hệ của khách đặt hàng và ký; nhân viên viết phạm vi công việc",
         "Chữ ký là xác nhận trong hệ thống, chưa phải chữ ký số. Chưa thu tiền thật.",
         "quotes::a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order",
-        "commercial::a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision", QUESTIONS,
+        "commercial::a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision", QUESTIONS + " quotes::a_value_of_spaces_alone_is_an_invalid_body",
         "quotes::only_this_tenant_and_this_client_see_change_send_or_order_a_quote",
         "quotes::a_client_orders_a_sent_quote_and_a_staff_member_writes_the_statement_of_work_from_the_order"),
     "J10": journey(
         "WF-17 WF-18", "MKT-17 MKT-18 AGY-07",
-        {"báo cáo tuần": "/weekly-reports", "báo cáo theo tháng": "/period-report", "chi phí theo khách": "/service-finance"},
-        "Khách đọc báo cáo đã duyệt; người được giao nhận việc tiếp theo",
-        "Doanh thu chỉ có khi có biên nhận bán hàng hoặc tệp số liệu. Chưa đối chiếu sao kê ngân hàng.",
-        "weekly_report::a_customer_gets_one_weekly_report_that_is_approved_shared_and_revised_after_a_late_correction " + TRADES,
+        {"chi và doanh thu của tháng": "/owner-overview", "báo cáo tuần": "/weekly-reports",
+         "báo cáo theo tháng": "/period-report", "chi phí theo khách": "/service-finance"},
+        "Khách đọc báo cáo đã duyệt; báo cáo ghi tên người làm việc tiếp theo",
+        "Người được ghi tên chưa bấm nhận việc ngay trong báo cáo; thao tác nhận việc mới có ở phiếu bàn giao tuần (J08). Doanh thu chỉ có khi có biên nhận bán hàng hoặc tệp số liệu. Chưa đối chiếu sao kê ngân hàng.",
+        MONTH + " weekly_report::a_customer_gets_one_weekly_report_that_is_approved_shared_and_revised_after_a_late_correction",
         "period_report::a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it",
         "service_finance::service_cost_rework_and_the_unmeasured_amount_are_reconciled_per_customer "
         "period_report::the_report_states_its_boundary_and_refuses_a_range_it_cannot_measure",
