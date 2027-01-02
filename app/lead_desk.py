@@ -57,8 +57,12 @@ def mail_key(value):
     return _seen(value).casefold()
 
 
-NOT_A_PHONE = re.compile(r"(?<![\d/.-])(?:0?[1-9]|[12]\d|3[01])([/.-])(?:0?[1-9]|1[0-2])\1(?:19|20)\d\d(?:,? \d{1,2}[:h]\d\d)?(?![\d/.-]*\d)"
-                         r"|(?<![\d.,+])[1-9]\d{0,2}(?:([.,])\d{3})(?:\2\d{3})* ?(?:đồng|vnđ|vnd|đ|₫)(?!\w)", re.I)
+_MONTH = r"(?:0?[1-9]|1[0-2])"
+_DAY = "(?:" + "|".join(rf"(?:0?[1-9]|[12]\d|3[01]){sep}{_MONTH}{sep}(?:19|20)\d\d" for sep in ("/", r"\.", "-")) + r")(?:,? \d{1,2}[:h]\d\d)?"
+_AMOUNT = "(?:" + "|".join(rf"[1-9]\d{{0,2}}(?:{sep}\d{{3}})+" for sep in (r"\.", ",", " ")) + ")"
+_TO = r" ?[-\u2013] ?"
+NOT_A_PHONE = re.compile(rf"(?<![\d/.,+-])(?:(?:{_DAY}(?:{_TO}{_DAY})?|{_MONTH}/20\d\d(?:{_TO}{_MONTH}/20\d\d)?)(?![\d/.-]*\d)"
+                         rf"|{_AMOUNT}(?:{_TO}{_AMOUNT})? ?(?:đồng|vnđ|vnd|đ|₫)(?!\w))", re.I)
 
 
 def _open_text(value):
@@ -66,7 +70,7 @@ def _open_text(value):
     # Forms, places and audit reasons are visible to staff. Match phone_key's local
     # nine-digit spelling and slash separators too, without rejecting ordinary dates.
     # A day with its hour and an amount of money are no telephone number.
-    compact = re.sub(r"[\s().\-/\u2010-\u2015]", "", NOT_A_PHONE.sub("|", visible))
+    compact = re.sub(r"[\s().\-/\u2010-\u2015]|(?<=\d)[,_\u00b7](?=\d)", "", NOT_A_PHONE.sub("|", visible))
     phone = re.search(r"(?<!\d)(?:[35789]\d{8}|0\d{9,16}|84\d{9,10}|\+\d{8,15})(?!\d)", compact)
     if not visible or phone or redaction.mask(visible) != visible:
         raise ValueError("Everybody at the agency reads this field; leave telephone numbers, addresses and link parameters out")

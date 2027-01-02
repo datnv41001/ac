@@ -49,21 +49,24 @@ class History:
             if channel == "phone":
                 call = self.active(token, at)
                 retry = self.latest[token] + INTERVAL if token in self.latest else None
-                item.update(active=None, retry_at=stamp(retry) if retry and retry > at else None)
+                item.update(active=None, unfinished=None, retry_at=stamp(retry) if retry and retry > at else None)
                 if call:
-                    item["active"] = dict(id=call["call_id"], purpose=call["purpose"], expires_at=call["expires_at"],
-                                          can_finish=call["actor"] == actor and call["form_id"] == form["form_id"])
+                    item["active"] = dict(id=call["call_id"], purpose=call["purpose"], expires_at=call["expires_at"])
+                last = self.calls.get(token)
+                # A talk may take longer than the hold: its result is still asked for, or the 24 hours would never start.
+                if last and last["call_id"] not in self.finished and (last["actor"], last["form_id"]) == (actor, form["form_id"]):
+                    item["unfinished"] = last["call_id"]
         return result
 
 
-def _consent(leads, form, body, token, at):
+def _consent(leads, lead_id, form, body, token, at):
     consent = next((c for c in form["consents"] if c["purpose"] == body.purpose), None)
     if not consent or body.purpose in form["withdrawn"] or (consent.get("valid_until") and parse_time(consent["valid_until"]) <= at):
         conflict("Không có đồng ý còn hiệu lực cho mục đích này.")
     for lead in leads.values():
         for other in lead["forms"]:
             revoked = other["withdrawn"].get(body.purpose)
-            if other["match"].get(body.channel) == token and revoked and parse_time(revoked["at"]) >= parse_time(form["received_at"]):
+            if (lead["id"] == lead_id or other["match"].get(body.channel) == token) and revoked and parse_time(revoked["at"]) >= parse_time(form["received_at"]):
                 conflict("Khách đã rút đồng ý. Cần căn cứ mới đúng mục đích.")
 
 
@@ -91,7 +94,7 @@ def _open(s, lead_id, form, body, at):
                         occurred_at=at, details=dict(reason=body.reason, action=body.action, purpose=body.purpose, at=stamp(at),
                                                      form_id=body.form_id, channel=body.channel)))
     s.db.flush()
-    return row.result[body.channel]
+    return {"value": row.result[body.channel], "name": row.result["name"]}
 
 
 def decide(s, lead_id, body, read_leads):
@@ -123,13 +126,11 @@ def decide(s, lead_id, body, read_leads):
                 missing()
             if body.call_id in history.finished:
                 conflict("Lượt gọi đã có kết quả.")
-            if history.active(token, at) != call and body.outcome != "do_not_call":
-                conflict("Lượt giữ đã hết hạn.")
             item.update(call_id=body.call_id, outcome=body.outcome, purpose=call["purpose"])
             if body.outcome == "do_not_call":
                 item["block_id"] = new_id()
         else:
-            _consent(leads, form, body, token, at)
+            _consent(leads, lead_id, form, body, token, at)
             item["purpose"] = body.purpose
             if body.action == "lift":
                 if not block or block["block_id"] != body.block_id:
@@ -141,13 +142,16 @@ def decide(s, lead_id, body, read_leads):
                 if block:
                     conflict("Khách đã yêu cầu ngừng liên hệ.")
                 lift = history.lifts.get(token)
-                if lift and (lift["form_id"], lift["purpose"]) != (body.form_id, body.purpose):
+                if lift and (lift["form_id"], lift["purpose"]) != (body.form_id, body.purpose) and parse_time(form["received_at"]) <= parse_time(lift["at"]):
                     conflict("Chỉ được dùng căn cứ đã duyệt khi gỡ chặn.")
-                if body.channel == "phone" and (body.purpose == "newsletter" or (body.action == "view" and body.purpose == "offers")):
+                held = history.active(token, at)
+                mine = held and (held["actor"], held["form_id"], held["purpose"]) == (s.actor, body.form_id, body.purpose)
+                if body.channel == "phone" and (body.purpose == "newsletter" or (body.action == "view" and body.purpose == "offers" and not mine)):
                     conflict("Không thể mở số cho mục đích này. Gọi quảng cáo cần chuẩn bị lượt gọi.")
                 if body.action == "prepare":
                     _check_call(history, token, body.purpose, at)
-                    item.update(call_id=new_id(), expires_at=stamp(at + HOLD))
+                    close = at.astimezone(ZONE).replace(hour=CLOSE, minute=0, second=0, microsecond=0)
+                    item.update(call_id=new_id(), expires_at=stamp(min(at + HOLD, close) if body.purpose == "offers" else at + HOLD))
                 value = _open(s, lead_id, form, body, at)
         return item, "internal", None
 
@@ -157,5 +161,5 @@ def decide(s, lead_id, body, read_leads):
     if body.action in ("prepare", "view"):
         if value is None:
             conflict("Lượt này đã được ghi. Không mở lại liên hệ từ biên nhận cũ.")
-        answer["value"] = value
+        answer.update(value)
     return answer

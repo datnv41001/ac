@@ -148,11 +148,12 @@ function createLeadDesk(api) {
   },true);
   document.addEventListener('visibilitychange',()=>{if(document.hidden)hideContact();});
   window.addEventListener('pagehide',hideContact);
-  function reveal(panel,value) {
+  function reveal(panel,value,name) {
     if(!value || !panel.open || document.hidden || !shown())return;
     currentPanel=panel;
     const slot=panel.querySelector('[data-contact-value]');
     add(slot,'strong',value);
+    add(slot,'span',name);
     const close=add(slot,'button','Ẩn liên hệ','secondary');
     close.type='button';close.onclick=hideContact;
     conceal=setTimeout(hideContact,60000);
@@ -186,10 +187,11 @@ function createLeadDesk(api) {
       const {item,guard,channel}=choice, phone=channel==='phone';
       const options=lead.consents.filter(c=>c.form_id===item.id && purposes[c.purpose] && (!phone || c.purpose!=='newsletter'))
         .map(c=>[c.purpose,purposes[c.purpose]]);
-      const active=guard.active;
+      const active=guard.active, mine=active && active.id===guard.unfinished;
       if(guard.blocked)add(content,'p','Đã chặn liên hệ.','lead-alert');
       if(phone && guard.retry_at)add(content,'p','Mốc 24 giờ cho quảng cáo · '+localTime(guard.retry_at)+' (giờ Việt Nam)');
       if(active)add(content,'p','Đã giữ lượt · '+purposes[active.purpose]+' · đến '+localTime(active.expires_at)+' (giờ Việt Nam). Hết lượt, chọn Đọc lại.');
+      else if(guard.unfinished)add(content,'p','Lượt giữ đã hết. Nếu bạn đã gọi, hãy ghi kết quả.');
       const slot=add(content,'div',null,'review-buttons');
       slot.dataset.contactValue='';slot.setAttribute('aria-live','polite');
       const note=add(content,'p');
@@ -227,7 +229,7 @@ function createLeadDesk(api) {
             entry.dispatchEvent(new Event('amc-saved',{bubbles:true}));
             if(action==='view'){
               note.textContent=done;
-              if(ticket===contactTurn)reveal(panel,made.value);
+              if(ticket===contactTurn){note.focus();reveal(panel,made.value,made.name);}
               return;
             }
             const same=ticket===contactTurn && panel.open;
@@ -242,7 +244,7 @@ function createLeadDesk(api) {
             }
             if(!same || refresh!==contactTurn || mine+1!==turn || !shown() || document.hidden)return;
             const next=list.querySelector('[data-contact="'+CSS.escape(lead.id)+'"]');
-            if(next?.restoreContact(choice.id,done,made.call_id) && action==='prepare')reveal(next,made.value);
+            if(next?.restoreContact(choice.id,done,made.call_id) && action==='prepare')reveal(next,made.value,made.name);
           }catch(error){
             if(mine!==turn)return;
             if(error.status===409)request='';
@@ -259,16 +261,16 @@ function createLeadDesk(api) {
       const selected=()=>({purpose:purpose.value});
       if(!guard.blocked && purpose){
         const view=command('Xem liên hệ','view',selected,'Đã ghi nhận lượt xem.');
-        const update=()=>{view.hidden=phone && purpose.value==='offers';};
+        const update=()=>{view.hidden=phone && purpose.value==='offers' && !(mine && active.purpose==='offers');};
         purpose.onchange=()=>{hideContact();update();};
         update();
         if(phone && !active)command('Chuẩn bị gọi','prepare',selected,'Đã giữ lượt gọi thử.');
       }
-      if(records() && active?.can_finish){
+      if(records() && guard.unfinished){
         const outcome=choose(entry,'Kết quả cuộc gọi',[['','Chọn kết quả'],['reached','Đã liên lạc'],['no_answer','Không nghe máy'],
           ['do_not_call','Xin đừng gọi'],['reschedule','Xin đổi giờ hẹn']]);
         resultPicker=outcome;
-        command('Ghi kết quả','result',()=>({call_id:active.id,outcome:outcome.value}),'Đã ghi kết quả.');
+        command('Ghi kết quả','result',()=>({call_id:guard.unfinished,outcome:outcome.value}),'Đã ghi kết quả.');
       }
       if(!guard.blocked)command('Chặn liên hệ','block',()=>({}),'Đã chặn liên hệ.');
       else if(purpose && guard.block_id)command('Duyệt gỡ chặn','lift',()=>({...selected(),block_id:guard.block_id}),'Đã duyệt gỡ chặn.');
@@ -283,7 +285,7 @@ function createLeadDesk(api) {
       note.textContent=message;
       note.focus();
       const saved=choices.find(c=>c.id===id).guard;
-      return !saved.blocked && saved.active?.can_finish && saved.active.id===callId;
+      return !saved.blocked && saved.active?.id===callId && saved.unfinished===callId;
     };
     draw();
   }

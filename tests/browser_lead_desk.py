@@ -347,8 +347,11 @@ def test_owner_opens_only_for_a_reason_and_the_call_result_blocks_the_number(api
             view.press("Enter")
             number = panel.locator("[data-contact-value]")
             expect(number).to_contain_text(phone)
+            expect(number).to_contain_text(TILES["name"])
+            expect(panel.locator("[data-contact-notice]")).to_be_focused()
             panel.get_by_role("button", name="Ẩn liên hệ").press("Enter")
             expect(card).not_to_contain_text(phone)
+            expect(card).not_to_contain_text(TILES["name"])
             expect(panel.get_by_label("Kết quả cuộc gọi")).to_have_count(0)
 
             reason.fill("Xác nhận quy cách trong yêu cầu")

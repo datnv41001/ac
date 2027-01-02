@@ -255,6 +255,63 @@ def test_audit_failure_exposes_nothing_and_releases_the_hold(api, monkeypatch):
     assert not any(TILES["phones"][0] in json.dumps(v) for visibility, v in desk.journal() if visibility != "restricted")
 
 
+def test_a_result_after_the_hold_still_starts_the_24_hours(api, monkeypatch):
+    desk = Desk(api)
+    clock(monkeypatch, 10)
+    row = form(desk)
+    call = accepted(action(desk, row, "prepare", purpose="offers"))
+    assert call["name"] == TILES["name"] and state(desk, row)["unfinished"] == call["call_id"]
+    clock(monkeypatch, 10, 16)
+    guard = state(desk, row)
+    assert guard["active"] is None and guard["unfinished"] == call["call_id"]
+    accepted(action(desk, row, "result", call_id=call["call_id"], outcome="reached"))
+    assert state(desk, row)["unfinished"] is None
+    assert action(desk, row, "prepare", purpose="offers").status_code == 409
+    clock(monkeypatch, 10, 16, day=2)
+    accepted(action(desk, row, "prepare", purpose="offers"))
+
+
+def test_the_number_of_an_own_advertising_call_opens_again_while_it_is_held(api, monkeypatch):
+    desk = Desk(api)
+    admin = reader(api, desk.owner, "admin")
+    clock(monkeypatch, 16, 55)
+    row = form(desk)
+    call = accepted(action(desk, row, "prepare", purpose="offers"))
+    assert datetime.fromisoformat(call["expires_at"]) == local(17)  # the hold ends with the hours for advertising
+    assert action(desk, row, "view", admin, purpose="offers").status_code == 409
+    assert accepted(action(desk, row, "view", purpose="offers"))["value"] == TILES["phones"][0]
+    assert len(logs(desk, row)) == 2
+    clock(monkeypatch, 17)
+    assert action(desk, row, "view", purpose="offers").status_code == 409
+
+
+def test_a_form_after_the_lift_stands_for_itself(api, monkeypatch):
+    desk = Desk(api)
+    admin = reader(api, desk.owner, "admin")
+    clock(monkeypatch, 9)
+    old = form(desk)
+    block = accepted(action(desk, old, "block"))
+    clock(monkeypatch, 9, 5)
+    fresh = form(desk, 1, at=local(9, 4))
+    accepted(action(desk, fresh, "lift", admin, block_id=block["block_id"], purpose="offers"))
+    clock(monkeypatch, 9, day=3)
+    later = form(desk, 1, at=local(8, day=3))
+    assert action(desk, old, "view", purpose="quote_request").status_code == 409
+    accepted(action(desk, later, "view", purpose="quote_request"))
+    accepted(action(desk, later, "prepare", purpose="offers"))
+
+
+def test_a_withdrawal_counts_for_every_number_of_the_same_person(api, monkeypatch):
+    desk = Desk(api)
+    clock(monkeypatch, 10)
+    first = form(desk, email=TILES["mail"])
+    other = form(desk, 1, email=TILES["mail"], phone="0900 000 111")
+    assert first["lead_id"] == other["lead_id"]
+    accepted(desk.act(desk.lead(first["lead_id"]), "withdrawals", {"form_id": other["form_id"], "purpose": "offers"}, desk.owner))
+    assert action(desk, first, "prepare", purpose="offers").status_code == 409
+    accepted(action(desk, first, "view", purpose="quote_request"))
+
+
 @pytest.mark.parametrize("api", ["postgres"], indirect=True)
 def test_two_people_cannot_reserve_the_same_number_at_once(api, monkeypatch):
     desk = Desk(api)
@@ -269,6 +326,8 @@ def test_two_people_cannot_reserve_the_same_number_at_once(api, monkeypatch):
 
 @pytest.mark.parametrize("text, refused", [
     ("Hẹn gọi lại 03/01/2027 09:30", False), ("Ngân sách 350.000.000 đồng", False), ("Từ 1/1/2027 đến 5-1-2027 8h30", False),
+    ("Từ 01/01/2026-31/01/2026", False), ("350.000.000 - 500.000.000 đồng", False), ("Kỳ 09/2026 - 12/2026", False), ("350 000 000 đồng", False),
+    ("Chọn mẫu 3, 5, 7, 8, 9, 10, 11", False), ("Gọi 0912,345,678", True), ("Gọi 0912_345_678", True), ("Gọi 0912·345·678", True),
     ("Gọi 912 345 678", True), ("Gọi 0912/345/678", True), ("Gọi 03/01/2027 912345678", True), ("84.912.345.678 đồng", True), ("0301202709", True)])
 def test_a_day_or_an_amount_is_no_telephone_number(text, refused):
     from app.lead_desk import _open_text
