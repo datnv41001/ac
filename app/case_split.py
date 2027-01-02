@@ -9,8 +9,8 @@ from pydantic import Field, StrictInt
 from .business_knowledge import reader, writer
 from .knowledge_authority import eligible, invalid
 from .knowledge_contracts import Command, Input, Ref
-from .knowledge_models import KnowledgeCommand, KnowledgeRevision as Revision
-from .knowledge_store import conflict, restrictive, stamp
+from .knowledge_models import KnowledgeCommand, KnowledgeEvent, KnowledgeRevision as Revision
+from .knowledge_store import conflict, in_window, restrictive, stamp
 from .models import new_id
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/case-splits", tags=["Case splits"])
@@ -117,3 +117,20 @@ def catalog_questions(s=Depends(reader)):
         if gap:
             questions.append({**entry, "case": label(current) if current else entry["case"], "role": "catalog", "reason": gap[0], "skus": gap[1]})
     return {"questions": questions}
+
+
+@router.get("/options")
+def case_options(s=Depends(reader)):
+    """The currently approved revision can sit behind a newer draft. A later approval without a composition removes the case."""
+    latest = (s.query(KnowledgeEvent).with_only_columns(KnowledgeEvent.state)
+              .where(KnowledgeEvent.revision_id == Revision.id).order_by(KnowledgeEvent.sequence.desc())
+              .limit(1).correlate(Revision).scalar_subquery())
+    rows = s.query(Revision).where(Revision.kind.in_(("product", "variant")), latest == "approved")
+    seen, items, at = set(), [], s.now()
+    for row in s.db.scalars(rows.order_by(Revision.subject, Revision.revision.desc())):
+        if row.subject in seen or not in_window(row.data, at):
+            continue
+        seen.add(row.subject)
+        if composition := row.data.get("composition"):
+            items.append({**label(row), "kind": row.kind, "total_units": composition["total_units"]})
+    return {"items": items}

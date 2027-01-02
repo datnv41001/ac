@@ -28,6 +28,7 @@ from .c3_projection import router as marketing_projection_router
 from .claim_desk import router as claim_desk_router
 from .campaign_lab import replay as replay_campaign_lab
 from .campaign_planner import router as campaign_planner_router
+from .change_sets import router as change_sets_router
 from .campaign_operations import router as campaign_operations_router
 from .campaign_gtm import router as campaign_gtm_router
 from .rival_prices import router as rival_prices_router
@@ -167,6 +168,7 @@ app.include_router(owner_overview_router)
 app.include_router(my_work_router)
 app.include_router(weekly_handover_router)
 app.include_router(post_board_router)
+app.include_router(change_sets_router)
 app.include_router(weekly_report_router)
 app.include_router(optimization_questions_router)
 app.include_router(account_owner_router)

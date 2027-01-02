@@ -251,6 +251,7 @@ jobs:
             tests/browser_rfq_aftercare.py tests/browser_rfq_consultation.py tests/browser_rfq_handoff.py tests/browser_rfq_quotes.py \
             tests/browser_run_again.py tests/browser_seo_qualifiers.py tests/browser_weekly_report.py tests/browser_workspace_focus.py \
             tests/browser_weekly_handover.py tests/browser_post_board.py tests/browser_claim_sheets.py \
+            tests/browser_case_split.py tests/browser_change_sets.py \
             tests/browser_workspace_journey.py tests/browser_request_reading.py tests/browser_price_form.py
 
   server-kit:

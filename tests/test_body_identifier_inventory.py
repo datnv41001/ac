@@ -70,6 +70,9 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/gtm/positionings": (
         "manifest_id",
     ),
+    "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets": (
+        "items.target_id",
+    ),
     "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/engine/plans": (
         "intake_fields.id",
         "manifest_ids",

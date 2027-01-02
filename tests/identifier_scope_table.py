@@ -83,6 +83,8 @@ SCENARIOS = {
     "page_proposals_2": "test_page_proposals::test_only_scoped_staff_can_review_and_a_decision_is_final",
     "personal_brand_journey_1": "test_personal_brand_journey::test_a_complaint_about_the_person_is_taken_over_by_somebody_by_name",
     "personal_brand_journey_2": "test_personal_brand_journey::test_a_changed_claim_about_the_person_and_a_boast_without_a_fact_stop",
+    "change_sets": "test_change_sets::test_only_accepted_items_are_saved_and_undo_appends_one_revision_without_approval",
+    "case_options": "test_case_split::test_picker_shows_only_visible_approved_cases_even_behind_a_draft",
     "post_board": "test_post_board::test_a_post_goes_from_an_idea_to_its_hour_through_the_approval_of_another_person",
     "personal_brand_journey_3": "test_personal_brand_journey::test_an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session",
     "product_guide_mailbox": "test_product_guide_mailbox::test_content_report_and_withdrawal_overlap",
@@ -571,6 +573,15 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/permissions": "body:key path:brand_id path:client_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/replies/{comment_id}": "body:key path:brand_id path:client_id path:comment_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/replies/{comment_id}/decisions": "body:key path:brand_id path:client_id path:comment_id path:tenant_id",
+    },
+    "change_sets": {
+        "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets": "path:campaign_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets": "body:items.target_id body:key path:campaign_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets/{set_id}/decisions": "body:key path:campaign_id path:set_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets/{set_id}/undo": "body:key path:campaign_id path:set_id path:tenant_id",
+    },
+    "case_options": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/case-splits/options": "path:brand_id path:client_id path:tenant_id",
     },
     "post_board": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": "path:brand_id path:client_id path:tenant_id",

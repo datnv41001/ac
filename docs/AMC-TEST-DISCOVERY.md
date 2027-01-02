@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 223 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 101 tệp khai báo 184 hàm kiểm thử.
+Trong 225 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 103 tệp khai báo 186 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 95 | 173 |
+| Trực tiếp | 97 | 175 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -42,7 +42,9 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_campaign_brief_pair.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_brief_pair.py` |
 | `tests/browser_campaign_engine.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_engine.py` |
 | `tests/browser_campaign_lab.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_lab.py` |
+| `tests/browser_case_split.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_case_split.py` |
 | `tests/browser_change_points.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_points.py` |
+| `tests/browser_change_sets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_sets.py` |
 | `tests/browser_channel_edition.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_channel_edition.py` |
 | `tests/browser_claim_sheets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_claim_sheets.py` |
 | `tests/browser_commercial.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_commercial.py` |

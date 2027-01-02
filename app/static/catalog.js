@@ -302,7 +302,24 @@ function createCatalogPane(root, api) {
     pager.setAttribute('aria-label', 'Trang danh mục');
     details = el('section');
     details.className = 'catalog-detail';
-    root.append(tools, message, list, pager, details);
+    const split = createCaseSplit({
+      el, guard, api, canWrite, signal: controller.signal, brand,
+      route: path.replace(/\/catalog$/, '/case-splits'),
+      openItem: async (id) => {
+        const target = await get(path + '/items/' + encodeURIComponent(id));
+        if (!selected(life)) return;
+        kindSelect.value = target.kind;
+        typedSearch.value = target.code || target.sku || '';
+        await reload(true);
+        if (!selected(life)) return;
+        await inspect(id);
+        if (selected(life)) {
+          details.tabIndex = -1;
+          details.focus();
+        }
+      },
+    });
+    root.append(split, tools, message, list, pager, details);
     await reload(true);
     const key = sessionStorage.getItem(actorKey + '/pending');
     if (!key || !selected(life)) return;

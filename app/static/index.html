@@ -58,6 +58,7 @@
   <link rel="stylesheet" href="/static/webhook-desk.css">
   <script src="/static/webhook-desk.js" defer></script>
   <script src="/static/case-composition.js" defer></script>
+  <script src="/static/case-split.js" defer></script>
   <script src="/static/catalog.js" defer></script>
   <script src="/static/marketing-brief.js" defer></script>
   <script src="/static/knowledge.js" defer></script>
@@ -105,6 +106,7 @@
   <link rel="preload" href="/static/vendor/be-vietnam-pro/BeVietnamPro-Bold.ttf" as="font" type="font/ttf" crossorigin>
   <link rel="stylesheet" href="/static/amc-brand.css">
   <script src="/static/change-points.js" defer></script>
+  <script src="/static/change-sets.js" defer></script>
   <script src="/static/app.js" defer></script>
 </head>
 <body>
@@ -571,6 +573,13 @@
         </section>
         <div data-screen="deliverables" class="section-head"><div><h2>Bản giao</h2></div></div>
         <div data-screen="deliverables" class="delivery-layout"><section class="panel"><h3>Tài liệu bàn giao</h3><div id="deliverables-list" class="empty">Chưa có tài liệu.</div></section><section class="panel"><h3>Yêu cầu thực thi bên ngoài</h3><div id="actions-list" class="empty">Chưa có yêu cầu hành động.</div><details><summary>Phạm vi thực thi</summary><p>Đăng bài, gửi email và thay đổi ngân sách cần được duyệt. Gọi API thực tế chưa được bật.</p></details></section></div>
+        <section id="change-sets" data-screen="deliverables" class="panel" aria-labelledby="change-sets-title" hidden>
+          <h2 id="change-sets-title">Thay đổi chờ duyệt</h2>
+          <label>Chiến dịch cần duyệt<select id="change-sets-campaign"></select></label>
+          <button id="change-sets-reload" type="button" class="secondary">Tải lại</button>
+          <p id="change-sets-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="change-sets-content"></div>
+        </section>
         <section id="translation-desk" data-screen="deliverables" class="panel" aria-labelledby="translation-title" hidden>
           <h2 id="translation-title">Bàn giao bản dịch</h2>
           <div class="translation-picker">
