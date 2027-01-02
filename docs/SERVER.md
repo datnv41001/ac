@@ -62,3 +62,77 @@ python scripts/start_server.py --status
 - **Lỗi trước khi dựng ảnh**. Kiểm tra Docker đang chạy, quyền truy cập, cổng 8000 và tệp ẩn. Trên Linux, kiểm tra chủ sở hữu và chỉ cho phép người vận hành đọc, ghi .env (quyền 600). Nếu thiếu khóa của dữ liệu cũ, khôi phục đúng `.env` gốc. Không tạo khóa thay thế.
 - **Lỗi tải ảnh, migration hoặc API**. Kiểm tra mạng, dung lượng và trạng thái từng container bằng `ps -a`. Nếu vừa khởi động, chờ rồi chạy `--status` lại. Nếu `migrate` thất bại, dừng API và kiểm tra riêng lỗi migration trước khi tiếp tục. Không chạy lại cài mới trên volume đã tạo.
 - **Quay lui**. Dừng dịch vụ, giữ nguyên `amc-local_postgres_data` và `amc-local_dev_mailbox`. Không dùng `down -v` hoặc xóa volume. Khi cần về phiên bản cũ, khôi phục bản sao lưu đã kiểm chứng cùng khóa và mã nguồn tương ứng trong môi trường cô lập. Chỉ chuyển lại sau khi đối soát dữ liệu phát sinh và thử đăng nhập. Nếu chưa có bản sao phù hợp, giữ nguyên hiện trạng để điều tra.
+
+## 6. Nâng từ lược đồ 26 lên 27
+
+Lần nâng này **phải ngừng dịch vụ**. Không có thứ tự nào để hai bản cùng khởi động trên một cơ sở dữ liệu. Nếu project Docker đang dùng không tên `amc-local`, thay tên đó trong các lệnh dưới.
+
+| Mã | Lược đồ nhận được | Khi gặp lược đồ kia |
+| --- | --- | --- |
+| Bản cũ (lược đồ 26) | 25 hoặc 26 | Không khởi động trên 27. Lệnh migration cũ cũng từ chối 27. |
+| Bản mới (lược đồ 27) | 27 | Không khởi động trên 26. |
+
+Migration không tự ngắt API cũ đang chạy. API đó vẫn ghi được trên lược đồ 27 nhưng không ghi kế hoạch chiến dịch vào bản chia sẻ cho khách, và không khởi động lại được. Vì vậy phải dừng bản cũ trước.
+
+### Thứ tự nâng
+
+1. **Ngừng nhận việc.** Báo người dùng, đóng đường truy cập. Chờ việc AI đang chạy kết thúc.
+2. **Dừng bản cũ.** Dừng bộ điều phối và worker trước, API sau. Nếu dùng nhóm worker riêng, xem [POOL-RUNBOOK](POOL-RUNBOOK.md). Lệnh đếm kết nối phải trả về 0.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml --profile workforce stop worker
+   docker compose -p amc-local -f compose.yaml stop api
+   docker compose -p amc-local -f compose.yaml exec db psql -U amc -d amc -Atc "SELECT count(*) FROM pg_stat_activity WHERE datname='amc' AND usename<>'amc'"
+   ```
+
+3. **Sao lưu.** Làm sau khi dừng để không mất thay đổi cuối. Ghi lại commit đang dùng. Cất bản sao cùng `.env` của nó ở nơi an toàn.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml exec db pg_dump -U amc -Fc -f /tmp/amc-v26.dump amc
+   docker compose -p amc-local -f compose.yaml cp db:/tmp/amc-v26.dump amc-v26.dump
+   ```
+
+4. **Chạy migration** bằng mã mới, giữ nguyên `.env`. Dòng cuối phải là `AMC schema version 27 ready`. Nếu lỗi, toàn bộ thay đổi được hoàn lại và lược đồ vẫn là 26. Khi đó giữ API dừng và tìm nguyên nhân.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml build migrate api worker
+   docker compose -p amc-local -f compose.yaml run --rm migrate
+   ```
+
+5. **Kiểm bản mới khi chưa mở cho người dùng.** Cả `db` và `api` phải `healthy`. Đăng nhập và mở lại một bản đã chia sẻ trước khi nâng.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml up -d api
+   python scripts/start_server.py --status
+   ```
+
+6. **Mở lại.** Khởi động worker, rồi mở đường truy cập.
+
+### Đường lùi
+
+Không sửa tay số lược đồ. Đường lùi là bản sao lưu ở bước 3 cùng mã cũ và `.env` cũ. Mọi thay đổi sau bước 3 không có trong bản sao, nên quyết định lùi trước khi mở lại cho người dùng.
+
+1. Dừng worker và API mới.
+2. Giữ cơ sở dữ liệu 27 dưới tên khác, rồi khôi phục bản sao vào cơ sở dữ liệu mới.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml exec db psql -U amc -d postgres -c "ALTER DATABASE amc RENAME TO amc_v27"
+   docker compose -p amc-local -f compose.yaml exec db createdb -U amc -T template0 amc
+   docker compose -p amc-local -f compose.yaml exec db pg_restore -U amc --single-transaction --exit-on-error -d amc /tmp/amc-v26.dump
+   ```
+
+3. Trở lại commit cũ và dựng lại ảnh `migrate` và `api`. Đặt `AMC_SESSION_GENERATION` mới trong `.env` (64 ký tự hex ngẫu nhiên), rồi chạy lệnh dưới. Mọi người phải đăng nhập lại; quyền đã thu hồi sau bản sao cần được thu hồi lại.
+
+   ```sh
+   docker compose -p amc-local -f compose.yaml run --rm migrate python migrations/apply.py --identity-operation restore-fence
+   ```
+
+4. Khởi động API cũ bằng `docker compose -p amc-local -f compose.yaml up -d api`, kiểm đăng nhập, rồi mới mở lại.
+
+### Đã kiểm trong phòng lab
+
+Ngày 02/01/2027, PostgreSQL 16.16, dữ liệu giả lập. Chưa chạy bằng Docker Compose hay trên máy chủ thật.
+
+- Các lệnh cơ sở dữ liệu của mục này chạy đúng thứ tự trên, với bản cuối cùng trước lược đồ 27. Mỗi bản từ chối lược đồ của bản kia. Bản cũ khởi động lại được trên bản sao đã khôi phục. Dòng ghi sau khi sao lưu chỉ còn ở `amc_v27`.
+- [Phép thử 26 → 27 → lùi](../tests/check_consultation_cutover.py): biên nhận cũ giữ nguyên, phiên đăng nhập trước khi sao lưu nhận mã 401 sau `restore-fence`.
+- [Phép thử bản cũ đang chạy](../tests/test_production_studios.py): API cũ còn chạy vẫn ghi được trên lược đồ 27.
