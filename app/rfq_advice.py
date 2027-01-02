@@ -24,15 +24,23 @@ QUESTIONS = {
 def bound_plan(desk, value):
     """Bind a single visible RFQ to the current approved plan and its evidence."""
     rid = value["id"]
-    src = value["landing_source"]
+    src = value.get("landing_source")
     intake = value.get("intake") or {}
     plan = desk.procedure("advice", rfq_id=rid) if desk.store.postgres else sqlite_plan(desk.store, desk.cid)
     if not plan:
         return None
+    if (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"]):
+        return None
+    if not src:
+        # A manual inquiry is scoped by the immutable plan id, never a fabricated web package.
+        if (value.get("quote_source", "manual") == "manual" and value.get("sales_accepted") is True
+                and value.get("contact_purpose") == "quote_request" and value.get("state") in {"accepted", "quoted"}
+                and not any(k in value for k in ("landing_source", "landing_digest", "intake")) and plan.get("plan_digest")):
+            return plan
+        return None
     expected = {**desk.store.scope, "campaign_id": desk.cid, "plan_id": value["plan_id"],
                 "plan_digest": plan["plan_digest"], "intake_contract_digest": plan["intake_contract_digest"]}
     if (any(v is None or src.get(k) != v for k, v in expected.items())
-            or (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"])
             or intake.get("contract_digest") != plan["intake_contract_digest"]
             or src.get("package_digest") != value["landing_digest"]):
         return None
@@ -91,8 +99,8 @@ def verify(desk, user, body, prior, state, event):
     step = getattr(body, "step", body.kind)
     if step == "consultation" and any(mask(s) != s for s in (body.note, body.location or "")):
         conflict("Bỏ thông tin liên hệ hoặc dữ liệu nhạy cảm khỏi ghi chú và địa điểm tư vấn.")
-    if step in {"quote", "order"} and prior.get("landing_source"):
-        conflict("Dùng bản báo giá có phê duyệt trong cơ hội Sales.")
+    if step in {"quote", "order"}:
+        conflict("Dùng Cơ hội và báo giá để lập, duyệt và chốt đúng phiên bản.")
     if step != "consultation" or not prior.get("landing_source"):
         if body.advice_digest is not None:
             conflict("Gợi ý chỉ áp dụng khi tư vấn phiếu trang đích.")

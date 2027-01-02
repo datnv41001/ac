@@ -10,6 +10,7 @@ from app import revops
 from campaign_planner_fixtures import CASES
 from identity_fixtures import invite_member
 from knowledge_fixtures import accepted
+from sales_order_fixtures import ApprovedOrders, quote_facts
 from test_contact_sequences import Lifecycle
 from test_lead_desk import Desk
 from test_period_report import ZERO, approved
@@ -38,15 +39,17 @@ def source_state(data, plan_id):
 
 
 def sell(api, owner, customer, scope, campaign, data, orders):
-    root, plan = approved(api, owner, customer, {**scope, "campaigns": {campaign}}, CASES[0])
+    root, plan = approved(api, owner, customer, {**scope, "campaigns": {campaign}}, CASES[0], fact_list=quote_facts(CASES[0]))
+    sales = ApprovedOrders(api, root, owner, plan)
     send = sandbox_sender(api, root, plan)
     for ref, amount in orders.items():
         send("rfq", owner, rfq_id=ref, product_id=plan["product_id"], unit=plan["selling_unit"], quantity="500",
              location="Factory", required_date="2025-02-28", contact_purpose="quote_request", occurred_at=data["sold_at"])
-        steps = [("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Stock available"}),
-                 ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": amount})]
-        for revision, (step, fields) in enumerate(steps, 1):
-            send("sales", owner, rfq_id=ref, expected_revision=revision, step=step, occurred_at=data["sold_at"], **fields)
+        common = dict(rfq_id=ref, occurred_at=data["sold_at"])
+        send("sales", owner, **common, expected_revision=1, step="assign", assignee_id=owner["id"])
+        send("sales", owner, **common, expected_revision=2, step="accept", reason="Stock available")
+        sales.win(ref, amount, data["sold_at"])
+        send("sales", owner, **common, expected_revision=6, step="confirm", amount_vnd=amount)
     return root + "/period-report", plan["id"], send
 
 
@@ -54,7 +57,7 @@ def read(api, path, owner, data):
     return api.get(path, headers=owner["headers"], params={key: data[key] for key in ("from_month", "to_month")})
 
 
-def refund(send, owner, event, revision=6):
+def refund(send, owner, event, revision=7):
     return send("sales", owner, key=event["request_id"], rfq_id=event["rfq_id"], expected_revision=revision,
                 step="refund", occurred_at=event["occurred_at"], amount_vnd=event["amount_vnd"], reason="Partial return")
 
@@ -67,7 +70,7 @@ def test_reference_book(api, agency, reference, scenario):
     variants = reference["variants"]
     event = reference["refund"]
     if scenario == "distinct_refunds":
-        receipts = [refund(send, owner, event | part, rev) for rev, part in enumerate(variants[scenario], 6)]
+        receipts = [refund(send, owner, event | part, rev) for rev, part in enumerate(variants[scenario], 7)]
         assert len({r["id"] for r in receipts}) == 2
     else:
         receipts = [refund(send, owner, event)]

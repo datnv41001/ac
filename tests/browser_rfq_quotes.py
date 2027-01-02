@@ -1,4 +1,5 @@
-"""V2-W04. Independent approval, revised pricing and a second RFQ with withdrawn stock."""
+"""Independent approval, revised pricing, manual consent and a second landing RFQ with withdrawn stock."""
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
 from test_channel_editions import workforce as workforce_fixture
-from test_rfq_quotes import OWNER, SALES, sqlite_quotes, stop_stock
+from test_rfq_quotes import OWNER, SALES, accept_manual, sqlite_quotes, stop_stock
 from test_sales_journey_reliability import grant
 
 workforce = workforce_fixture
@@ -41,8 +42,12 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 section.screenshot(path=out / f"{label}.png", animations="disabled")
 
     def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
-        desk = base + "/campaigns/" + plan["campaign_id"] + "/business-desk"
+        root = base + "/campaigns/" + plan["campaign_id"]
+        desk = root + "/business-desk"
         a, b = first["entity_id"], second["entity_id"]
+        manual = accept_manual(api, root, plan, owner, operator, sales, "manual-counter")["id"]
+        consent_time = (datetime.now(timezone.utc) - timedelta(minutes=3)).replace(second=0, microsecond=0)
+        summary_text = "Khách đồng ý nhận báo giá cho năm hộp tại quầy."
 
         def selector(rid):
             return f'#desk-cases details.rfq-quote[data-rfq="{rid}"]'
@@ -85,6 +90,13 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
             body = response.request.post_data_json
             assert (body["kind"], body["step"], body["rfq_id"]) == ("quotation", step, rid)
             assert body.get("quote_digest") == digest
+            if rid == manual and step == "draft":
+                assert body["manual_consent"] == {
+                    "channel": "showroom", "version": "v1", "evidence": summary_text,
+                    "given_at": consent_time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                }
+            else:
+                assert "manual_consent" not in body
             if state == "conflict":
                 assert response.status == 409
                 expect(section.get_by_role("status")).to_contain_text("Đọc lại bàn giao")
@@ -160,6 +172,34 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 assert won["id"] == draft["id"] and won["reason"] == win
                 expect(request.locator("button")).to_have_count(0)
 
+                counter = read(seller, manual, "open")
+                form = counter.locator('form[data-step="draft"]')
+                channel = form.get_by_label("Kênh xác nhận")
+                when = form.get_by_label("Thời điểm đồng ý")
+                evidence = form.get_by_label("Tóm tắt lời khách")
+                expect(form.locator(":invalid")).to_have_count(3)
+                form.get_by_role("button", name=save).press("Enter")
+                expect(channel).to_be_focused()
+                channel.select_option("showroom")
+                local = consent_time.astimezone(timezone(timedelta(hours=7)))
+                when.fill(local.strftime("%Y-%m-%dT%H:%M"))
+                evidence.fill("   ")
+                expect(form.locator(":invalid")).to_have_count(1)
+                evidence.fill(summary_text)
+                capture(seller, "manual-consent", selector(manual))
+                proposal = decide(seller, manual, "draft", save, "draft", "manual_draft")
+                expect(channel).to_have_count(0)
+                expect(counter).to_contain_text("Đồng ý nhận báo giá · Cửa hàng")
+                version, = proposal["versions"]
+                assert version["amount_vnd"] == 2_150_000
+                manual_review = read(manager, manual, "draft", refresh=True)
+                expect(manual_review).not_to_contain_text(summary_text)
+                decide(manager, manual, "approve", "Duyệt bản 1", "approved", "manual_approve", version["digest"])
+                read(seller, manual, "approved", refresh=True)
+                counter.get_by_label("Lý do chốt đơn").fill("Khách đồng ý phương án tại quầy.")
+                decide(seller, manual, "win", "Ghi nhận chốt đơn", "won", "manual_win", version["digest"])
+                expect(counter.locator("button")).to_have_count(0)
+
                 other = read(seller, b, "open")
                 pending = decide(seller, b, "draft", save, "draft", "second")
                 assert pending["id"] != won["id"]
@@ -183,6 +223,7 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 enter(seller, sales)
                 read(seller, a, "won")
                 read(seller, b, "lost")
+                read(seller, manual, "won")
                 expect(request).to_contain_text(win)
                 expect(request).not_to_contain_text(loss)
                 expect(other).to_contain_text(loss)

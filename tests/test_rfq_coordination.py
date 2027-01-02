@@ -76,7 +76,7 @@ def test_manual_coordination_tracks_deadline_ownership_and_grant_loss(api, agenc
     take = transition(plan["id"], a, "accept", 3, reason="Đã kiểm đủ dữ liệu")
     assert api.post(f"{desk}/{SALES}/decisions", headers=sales["headers"], json=take).status_code == 404
     accepted(api.post(f"{desk}/{SALES}/decisions", headers=alternate["headers"], json=take))
-    assert rows(api, desk, alternate)[a]["next_step"] == "follow_up"
+    assert rows(api, desk, alternate)[a]["next_step"] == "draft_quote"
     revoke(api, desk, owner, sales)
     assert rows(api, desk, operator, ROUTE)[b]["next_step"] == "reassign"
     revoke(api, desk, owner, alternate)

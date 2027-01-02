@@ -55,7 +55,8 @@ def test_scoped_rfq_pipeline_idempotency_and_commission_identity(api, agency):
     campaign_row = next(c for c in accepted(api.get(base + "/campaigns", headers=owner["headers"])) if c["id"] == campaign)
     brand = campaign_row["brand_id"]
     case = CASES[1]
-    snaps, _ = prepare_inputs(api, owner, customer, next(iter(a["clients"])), brand, campaign, case, workflows=(c3_assets.LANDING,))
+    from sales_order_fixtures import ApprovedOrders, quote_facts
+    snaps, _ = prepare_inputs(api, owner, customer, next(iter(a["clients"])), brand, campaign, case, workflows=(c3_assets.LANDING,), fact_list=quote_facts(case))
     root = base + "/campaigns/" + campaign
     path = root + "/sandbox"
     planner = root + "/engine/plans"
@@ -108,11 +109,11 @@ def test_scoped_rfq_pipeline_idempotency_and_commission_identity(api, agency):
                     occurred_at=datetime.now(timezone.utc).isoformat(), **fields)
     sales("assign",2,assignee_id=staff["id"])
     sales("accept",3,reason="Sales can quote with this machine count")
-    sales("quote",4)
-    sales("order",5)
-    sales("confirm",6,amount_vnd=500)
-    sales("refund",7,amount_vnd=700,reason="Invalid refund",code=409)
-    sales("refund",7,amount_vnd=100,reason="Partial refund of approved order")
+    sales("quote", 4, code=409)
+    ApprovedOrders(api, root, owner, first, seller=staff).win(lead["rfq_id"], 500, datetime.now(timezone.utc).isoformat(), revision=4)
+    sales("confirm",7,amount_vnd=500)
+    sales("refund",8,amount_vnd=700,reason="Invalid refund",code=409)
+    sales("refund",8,amount_vnd=100,reason="Partial refund of approved order")
     stats = view()["report"]
     assert (stats["rfqs"], stats["confirmed_revenue_vnd"], stats["unattributed_revenue_vnd"]) == (1,400,400)
     assert stats["attributed_revenue_vnd"] == stats["simulated_spend_vnd"] == 0
@@ -129,7 +130,7 @@ def test_scoped_rfq_pipeline_idempotency_and_commission_identity(api, agency):
     assert len(view()["work_units"]) == 2 * len(ids)
     # An old plan cannot schedule new production, but cancelling an existing confirmed order still reconciles.
     send("rfq", **{**lead,"rfq_id":"obsolete"}, code=409)
-    sales("cancel",8,reason="Buyer cancelled the confirmed order")
+    sales("cancel",9,reason="Buyer cancelled the confirmed order")
     stable = view()
     assert stable["report"]["confirmed_revenue_vnd"] == 0 and stable["report"]["cancelled_orders"] == 1
     assert len({r["id"] for r in stable["receipts"]}) == len(stable["receipts"])

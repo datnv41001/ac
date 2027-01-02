@@ -74,7 +74,10 @@ class Company:
         return {"id": draft["id"], "digest": draft["digest"]}
 
     def propose(self, code=None, **more):
-        snaps, _ = prepare_inputs(self.api, self.owner, self.contact, self.client, self.brand, self.campaign, self.trade, workflows=(c3_assets.LANDING,))
+        from sales_order_fixtures import quote_facts
+        facts = quote_facts(self.trade) if self.trade["buyer_action"] == "rfq" else None
+        snaps, _ = prepare_inputs(self.api, self.owner, self.contact, self.client, self.brand, self.campaign, self.trade,
+                                  workflows=(c3_assets.LANDING,), fact_list=facts)
         return self.post(self.owner, self.root + "/engine/plans", code, key=uuid4().hex, expected_revision=0, manifest_ids=[s["id"] for s in snaps],
                          duration_days=14, budget_vnd=300_000, **more)
 
@@ -125,9 +128,11 @@ def a_request_becomes_money(company, plan):
     company.send(plan, "rfq", 409, **ask | {"unit": "box"})
     company.send(plan, "rfq", **ask)
     seller = company.approver
-    for revision, (step, extra) in enumerate((("assign", {"assignee_id": seller["id"]}), ("accept", {"reason": "Đủ thông tin để báo giá"}), ("quote", {}),
-                                              ("order", {}), ("confirm", {"amount_vnd": t["money"]})), start=1):
-        company.send(plan, "sales", actor=seller, rfq_id=name, expected_revision=revision, step=step, **extra)
+    from sales_order_fixtures import ApprovedOrders
+    company.send(plan, "sales", actor=seller, rfq_id=name, expected_revision=1, step="assign", assignee_id=seller["id"])
+    company.send(plan, "sales", actor=seller, rfq_id=name, expected_revision=2, step="accept", reason="Đủ thông tin để báo giá")
+    ApprovedOrders(company.api, company.root, company.owner, plan, seller=seller).win(name, t["money"], now())
+    company.send(plan, "sales", actor=seller, rfq_id=name, expected_revision=6, step="confirm", amount_vnd=t["money"])
     view = company.get(company.owner, company.root + "/sandbox")
     assert (view["report"]["rfqs"], view["report"]["confirmed_revenue_vnd"]) == (1, t["money"])
 

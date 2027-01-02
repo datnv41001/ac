@@ -2,7 +2,7 @@
 week they happened, what is not measured and why, every statement with its number and source, exceptions, and the next actions with owner and
 day; it is approved by revision and shared; a late correction makes a new revision that says what changed.»
 
-Orders are written through the sandbox commands with times in several ended weeks, two of them on either side of midnight in Viet Nam. One
+Historical orders are settled through the sandbox API in several ended weeks, two of them on either side of midnight in Viet Nam. One
 approver saves the report, another approves that revision, the customer reads it in the portal; then an order of that week is corrected late.
 """
 from contextlib import closing
@@ -19,6 +19,7 @@ from app.database import get_db
 from app.models import User
 from campaign_planner_fixtures import CASES
 from knowledge_fixtures import accepted
+from sales_order_fixtures import legacy_order
 from test_campaign_role_desk import change_fixture_membership
 from test_claim_desk import reader
 from test_owner_overview import Walk
@@ -68,9 +69,8 @@ class Desk:
         self.ask(name, asked)
         self.sales(name, 1, "assign", asked, assignee_id=self.owner["id"])
         self.sales(name, 2, "accept", asked, reason="Còn hàng")
-        self.sales(name, 3, "quote", asked)
-        self.sales(name, 4, "order", asked)
-        return self.sales(name, 5, "confirm", confirmed, amount_vnd=amount)["id"]
+        legacy_order(self.owner, self.plan, name, asked)
+        return self.sales(name, 5, "confirm", confirmed, amount_vnd=amount, reason="Đối chiếu đơn cũ")["id"]
 
     def read(self, back, who=None, code=200, root=None):
         answer = self.api.get(f"{root or self.root}/weekly-reports/{monday(back)}", headers=(who or self.owner)["headers"])

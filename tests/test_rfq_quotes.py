@@ -1,4 +1,4 @@
-"""V2-W04. A landing RFQ can become one order only on the latest approved quotation."""
+"""V2-W04. Manual and landing RFQs use independent, evidence-bound quotation review."""
 
 from uuid import uuid4
 
@@ -9,10 +9,11 @@ from c3_fixtures import withdraw
 from knowledge_fixtures import accepted
 from test_channel_editions import commission, lifecycle, sqlite_channel, workforce as workforce_fixture
 from test_claim_desk import reader
+from test_period_report import approved as approved_plan
 from test_registry import PG, pool as pool_fixture
 from test_rfq_consultation import CASE, ROUTE, SALES, stocked_facts, stop_consent, tiered_facts
 from test_rfq_lead_links import make_inquiries
-from test_sales_journey_reliability import grant, transition
+from test_sales_journey_reliability import grant, instant, transition
 from test_studio_postgres import agency_draft
 
 pool, workforce = pool_fixture, workforce_fixture
@@ -21,11 +22,29 @@ OWNER = "business_owner"
 
 def stop_stock(api, owner, base, inquiry):
     scope = inquiry["value"]["landing_source"]
-    path = base + "/clients/" + scope["client_id"] + "/brands/" + scope["brand_id"] + "/knowledge"
+    return withdraw_stock(api, owner, base, scope["client_id"], scope["brand_id"])
+
+
+def withdraw_stock(api, owner, base, client_id, brand_id):
+    path = base + "/clients/" + client_id + "/brands/" + brand_id + "/knowledge"
     rows = accepted(api.get(path + "/revisions?kind=source", headers=owner["headers"]))
     stock, = [row for row in rows if row["subject"] == "source-2"]
     assert stock["visibility"] == "restricted" and stock["state"] == "approved"
     return accepted(withdraw(api, owner, {"path": path}, stock))
+
+
+def accept_manual(api, root, plan, owner, operator, sales, rid):
+    """Record a request without a web visit, then route it through real campaign grants."""
+    at = instant()
+    data = dict(kind="rfq", request_id=uuid4().hex, plan_id=plan["id"], rfq_id=rid, product_id=plan["product_id"],
+                unit=plan["selling_unit"], quantity="5", location="Kho thử nghiệm", required_date=at[:10],
+                contact_purpose="quote_request", occurred_at=at)
+    accepted(api.post(root + "/sandbox/commands", headers=owner["headers"], json=data))
+    desk = root + "/business-desk/"
+    assign = transition(plan["id"], rid, "assign", 1, assignee_id=sales["id"])
+    accepted(api.post(desk + ROUTE + "/decisions", headers=operator["headers"], json=assign))
+    take = transition(plan["id"], rid, "accept", 2, reason="Đã kiểm tra nhu cầu năm hộp.")
+    return accepted(api.post(desk + SALES + "/decisions", headers=sales["headers"], json=take))["value"]
 
 
 def quote_journey(api, base, owner, buyer, other, doc, snap, plan, editor, inspect):
@@ -56,6 +75,84 @@ def sqlite_quotes(api, workforce, monkeypatch, inspect, evidence=stocked_facts):
     doc, snap, plan, editor, other, _ = sqlite_channel(api, workforce, monkeypatch, CASE)
     owner, buyer, _, base, *_ = workforce
     quote_journey(api, base, owner, buyer, other, doc, snap, plan, editor, inspect)
+
+
+def test_manual_quotes_require_consent_and_current_evidence(api, agency, monkeypatch):
+    """Live grants, approved commercial inputs and two independent requests. No landing or form."""
+    owner, base, ((buyer, scope), _) = agency
+    monkeypatch.setattr("campaign_planner_fixtures.facts", lambda _: stocked_facts())
+    root, plan = approved_plan(api, owner, buyer, scope, CASE)
+    desk = root + "/business-desk"
+    operator, sales, other, service = (reader(api, owner, "viewer") for _ in range(4))
+    for actor, role in ((operator, ROUTE), (sales, SALES), (owner, OWNER), (sales, OWNER), (service, "service_assignee")):
+        grant(api, desk, owner, actor, role)
+    sibling, = scope["campaigns"] - {plan["campaign_id"]}
+    grant(api, f"{base}/campaigns/{sibling}/business-desk", owner, other, SALES)
+
+    def post(actor, role, body):
+        return api.post(f"{desk}/{role}/decisions", headers=actor["headers"], json=body)
+
+    def quote(rid, step, rev, **fields):
+        return transition(plan["id"], rid, step, rev, kind="quotation", **fields)
+
+    def approve_manual(rid, channel):
+        row = accept_manual(api, root, plan, owner, operator, sales, rid)
+        assert row["quote_source"] == "manual" and row["opportunity"]["status"] == "open"
+        assert "manual_consent" not in row
+        consent = dict(channel=channel, given_at=instant(), version="v1", evidence="Khách đồng ý nhận giá cho năm hộp.")
+        draft = quote(rid, "draft", 3, manual_consent=consent)
+        if channel == "phone":
+            assert post(other, SALES, draft).status_code == 404
+            assert post(sales, SALES, quote(rid, "draft", 3)).status_code == 409
+            for change in ({"channel": "web"}, {"evidence": " "}, {"version": "v0"}, {"evidence": "Gọi 0900 000 681"}):
+                invalid = quote(rid, "draft", 3, manual_consent=consent | change)
+                assert post(sales, SALES, invalid).status_code == 422
+            future = consent | {"given_at": "2099-01-01T00:00:00Z"}
+            assert post(sales, SALES, quote(rid, "draft", 3, manual_consent=future)).status_code == 409
+        receipt = accepted(post(sales, SALES, draft))
+        assert accepted(post(sales, SALES, draft)) == receipt
+        changed = draft | {"manual_consent": consent | {"channel": "showroom"}}
+        assert post(sales, SALES, changed).status_code == 409
+        saved = receipt["value"]
+        assert not {"landing_source", "landing_digest", "intake"} & saved.keys()
+        assert saved["opportunity"]["id"] == row["opportunity"]["id"]
+        proof = saved["manual_consent"]
+        assert proof["granted"] is True and proof["purpose"] == "quote_request"
+        assert all(proof[key] == consent[key] for key in ("channel", "version", "evidence"))
+        version, = saved["opportunity"]["versions"]
+        assert "package_digest" not in version and len(version["manual_consent_digest"]) == 64
+        assert (version["plan_id"], version["plan_digest"]) == (plan["id"], plan["digest"])
+        assert version["terms"]["ready"] and version["amount_vnd"] == 2_150_000
+        assert version["terms"]["stock"]["status"] == "available" and version["terms"]["payment"]["policy_digest"]
+        cmd = quote(rid, "approve", 4, quote_digest=version["digest"])
+        assert post(sales, OWNER, cmd).status_code == 409
+        approved = accepted(post(owner, OWNER, cmd))["value"]
+        assert approved["opportunity"]["status"] == "approved" and approved["manual_consent"] == proof
+        return quote(rid, "win", 5, quote_digest=version["digest"], reason="Khách đặt năm hộp.")
+
+    a, b = "manual-phone", "manual-message"
+    win = approve_manual(a, "phone")
+    won = accepted(post(sales, SALES, win))["value"]
+    assert won["state"] == "ordered" and won["opportunity"]["order_amount_vnd"] == 2_150_000
+    settle = transition(plan["id"], a, "confirm", 6, amount_vnd=2_150_000)
+    path = root + "/sandbox/commands"
+    assert api.post(path, headers=owner["headers"], json=settle | {"amount_vnd": 2_150_001}).status_code == 409
+    confirmed = accepted(api.post(path, headers=owner["headers"], json=settle))["value"]
+    assert confirmed["confirmed"] and confirmed["gross_vnd"] == 2_150_000
+    care = transition(plan["id"], a, "open", 7, kind="aftercare", order_id=won["opportunity"]["order_id"],
+                      topic="delivery", assignee_id=service["id"])
+    assert post(owner, OWNER, care).status_code == 409
+
+    stale = approve_manual(b, "message")
+    campaign, = [c for c in accepted(api.get(base + "/campaigns", headers=owner["headers"])) if c["id"] == plan["campaign_id"]]
+    withdraw_stock(api, owner, base, next(iter(scope["clients"])), campaign["brand_id"])
+    assert post(sales, SALES, stale).status_code == 409
+    revised = accepted(post(sales, SALES, quote(b, "draft", 5)))["value"]
+    latest = revised["opportunity"]["versions"][-1]
+    assert not latest["terms"]["ready"] and "stock" in latest["terms"]["missing"]
+    assert post(owner, OWNER, quote(b, "approve", 6, quote_digest=latest["digest"])).status_code == 409
+    report = accepted(api.get(root + "/sandbox", headers=owner["headers"]))["report"]
+    assert (report["orders"], report["confirmed_revenue_vnd"]) == (1, 2_150_000)
 
 
 def check_quotes(api, owner, operator, sales, alternate, base, plan, first, second):

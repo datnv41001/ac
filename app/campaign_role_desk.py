@@ -286,7 +286,11 @@ def visible_decision(role, record):
     if role == "service_assignee":
         fields = ("id", "plan_id", "revision", "state", "support")
         return {**record, "value": {k: value[k] for k in fields}}
+    if role in {"sales_recipient", "business_owner"} and "actor" not in record:
+        value = crm.legacy_projection(value)
     hidden = {"nurture_receipt", "support_grant", "complaint_reporter", "complaint_review_grant"}
+    if role not in {"sales_recipient", "business_owner"}:
+        hidden.add("manual_consent")
     if role != "business_owner":
         hidden.add("support")
     elif "complaint" in (value.get("support") or {}):
@@ -327,7 +331,7 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
-                elif (role in {"sales_recipient", "business_owner"} and value.get("landing_source")
+                elif (role in {"sales_recipient", "business_owner"} and (value.get("landing_source") or value.get("quote_source") == "manual")
                       and (value.get("opportunity") or {}).get("status") in {"draft", "approved"}):
                     item["quote_review"] = rfq_quotes.review(desk, value)
         eligible = cache(desk.eligible)  # Request-local only. Re-read grants on every refresh.
@@ -372,6 +376,8 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     desk=Desk(db,user,tenant_id,campaign_id,role,write=True)
     key="desk:"+digest(canonical([campaign_id,body.request_id]))
     payload = body.model_dump(mode="json")
+    if isinstance(body, rfq_quotes.Quotation) and body.manual_consent is None:
+        payload.pop("manual_consent")  # Keep the fingerprint of existing quotation requests.
     if isinstance(body, (Sales, rfq_quotes.Quotation)) and body.outcome_factor is None:
         payload.pop("outcome_factor")  # Preserve fingerprints of unclassified and historical decisions.
     if isinstance(body, Sales) and body.response_due_at is None:
@@ -425,6 +431,9 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
             value = rfq_quotes.decide(desk, body, prior, event)
         elif isinstance(body, (Sales, Consultation)):
             rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
+            if (isinstance(body, Sales) and body.step == "cancel" and prior["state"] == "ordered"
+                    and crm.without_document(prior)):
+                conflict("Quản trị viên cần ghi rõ lý do hủy đơn cũ trong sổ chiến dịch.")
             rfq_advice.verify(desk, user, body, prior, state, event)
             _,_,value=crm.observation(body,state_slice,plan,desk.store,recipient=desk.eligible,coordinator=role in ROUTING)
         else:

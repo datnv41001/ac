@@ -11,6 +11,7 @@ from agency_fixtures import agency, api  # noqa: F401 -- genuine, separated clie
 from browser_c3_content_gate import client, local_api  # noqa: F401 -- file-backed browser database
 from campaign_planner_fixtures import CASES, prepare_inputs
 from knowledge_fixtures import accepted
+from sales_order_fixtures import ApprovedOrders, quote_facts
 from app import c3_assets
 from c3_browser_themes import capture_themes
 
@@ -109,7 +110,7 @@ def test_pending_plan_and_settlement_from_previous_revision(api, agency, tmp_pat
     cid = next(iter(scope["campaigns"]))
     campaign = next(c for c in accepted(api.get(base + "/campaigns", headers=owner["headers"])) if c["id"] == cid)
     case = CASES[0]
-    snaps, _ = prepare_inputs(api, owner, customer, next(iter(scope["clients"])), campaign["brand_id"], cid, case)
+    snaps, _ = prepare_inputs(api, owner, customer, next(iter(scope["clients"])), campaign["brand_id"], cid, case, fact_list=quote_facts(case))
     root = base + "/campaigns/" + cid
     def propose(workflow, rev, days):
         snap = next(s for s in snaps if s["workflow"] == workflow)
@@ -128,9 +129,10 @@ def test_pending_plan_and_settlement_from_previous_revision(api, agency, tmp_pat
     rfq = "historical-rfq"
     event("rfq",rfq_id=rfq,product_id=first["product_id"],unit=first["selling_unit"],quantity="3",
           location="Synthetic depot",required_date=(when.date()+timedelta(days=8)).isoformat(),contact_purpose="quote_request")
-    for rev,(step,fields) in enumerate((("assign",{"assignee_id":owner["id"]}),("accept",{"reason":"Synthetic complete request"}),
-                                         ("quote",{}),("order",{}),("confirm",{"amount_vnd":90000})), start=1):
-        event("sales",rfq_id=rfq,expected_revision=rev,step=step,**fields)
+    event("sales", rfq_id=rfq, expected_revision=1, step="assign", assignee_id=owner["id"])
+    event("sales", rfq_id=rfq, expected_revision=2, step="accept", reason="Synthetic complete request")
+    ApprovedOrders(api, root, owner, first).win(rfq, 90_000, when.isoformat(), revision=3)
+    event("sales", rfq_id=rfq, expected_revision=6, step="confirm", amount_vnd=90_000)
     # The model journey covers creation from signed C3 deliverables. This fixture specifically exercises
     # cancelling persisted legacy work in the UI, so seed one outstanding schedule without running a model here.
     db_engine = create_engine("sqlite:///" + (tmp_path / "knowledge.sqlite").as_posix())

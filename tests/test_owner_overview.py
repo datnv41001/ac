@@ -19,6 +19,7 @@ from app.knowledge_store import Store, aware
 from app.workforce_models import WorkforceRun
 from campaign_planner_fixtures import CASES, prepare_inputs
 from knowledge_fixtures import accepted
+from sales_order_fixtures import legacy_order
 from test_billing_invoicing import rate_of
 from test_campaign_role_desk import change_fixture_membership
 from test_channel_editions import lifecycle, sqlite_channel
@@ -98,9 +99,12 @@ class Walk:
     def serve(self, name, at, amount):
         """The order is confirmed, or the visit is done. A visit records no money."""
         if self.case["buyer_action"] == "rfq":
-            for revision, (step, extra) in enumerate((("assign", {"assignee_id": self.owner["id"]}), ("accept", {"reason": "Còn hàng"}),
-                                                      ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": amount})), start=1):
-                self.send("sales", self.owner, rfq_id=name, expected_revision=revision, step=step, occurred_at=at, **extra)
+            # Forecast history includes corrections to pre-quotation sales.
+            common = dict(rfq_id=name, occurred_at=at)
+            self.send("sales", self.owner, **common, expected_revision=1, step="assign", assignee_id=self.owner["id"])
+            self.send("sales", self.owner, **common, expected_revision=2, step="accept", reason="Còn hàng")
+            legacy_order(self.owner, self.approved, name, at)
+            self.send("sales", self.owner, **common, expected_revision=5, step="confirm", amount_vnd=amount, reason="Đối chiếu đơn cũ")
         else:
             for revision, (step, extra) in enumerate((("confirm", {"confirmed_for": at}), ("assign", {"assignee_id": self.owner["id"]}),
                                                       ("complete", {"feedback": "Đã kiểm tra"})), start=1):

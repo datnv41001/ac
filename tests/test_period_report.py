@@ -1,6 +1,6 @@
 """MKT-18 · Reporting & Intelligence — «Mỗi nhận định có số liệu và giới hạn. Hoàn tiền xuất hiện đúng kỳ.»
 
-Orders of two industries are confirmed, refunded, corrected and cancelled through the sandbox commands with occurrence times in
+Historical orders of two industries are confirmed, refunded, corrected and cancelled through the sandbox API with times in
 several months, some of them on either side of midnight in Viet Nam. The report is read after each step: money counts in the month
 it happened, the month of the sale keeps its figures and names the later change. Both databases walk the whole flow.
 """
@@ -14,6 +14,7 @@ from agency_fixtures import account
 from app import c3_assets
 from campaign_planner_fixtures import CASES, prepare_inputs
 from knowledge_fixtures import accepted
+from sales_order_fixtures import legacy_order
 from test_campaign_role_desk import change_fixture_membership
 from test_claim_desk import reader
 
@@ -21,12 +22,12 @@ ZERO = {"sales_vnd": 0, "corrections_vnd": 0, "refunds_vnd": 0, "cancellations_v
 UNMEASURED = dict.fromkeys(ZERO)
 
 
-def approved(api, owner, customer, scope, case):
+def approved(api, owner, customer, scope, case, *, fact_list=None):
     """One approved plan that takes quote requests, in the first campaign of the customer."""
     campaign = next(c for c in accepted(api.get("/api/tenants/" + owner["tenant"] + "/campaigns", headers=owner["headers"]))
                     if c["id"] in scope["campaigns"])
     [snap], _ = prepare_inputs(api, owner, customer, next(iter(scope["clients"])), campaign["brand_id"], campaign["id"], case,
-                               workflows=(c3_assets.LANDING,))
+                               workflows=(c3_assets.LANDING,), fact_list=fact_list)
     root = "/api/tenants/" + owner["tenant"] + "/campaigns/" + campaign["id"]
     plan = accepted(api.post(root + "/engine/plans", headers=owner["headers"], json={
         "key": uuid4().hex, "expected_revision": 0, "manifest_ids": [snap["id"]], "duration_days": 14, "budget_vnd": 50000,
@@ -55,9 +56,8 @@ def test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_name
              required_date="2026-03-01", contact_purpose="quote_request", occurred_at=opened)
         sales(rfq, 1, "assign", opened, assignee_id=owner["id"])
         sales(rfq, 2, "accept", opened, reason="Stock is available")
-        sales(rfq, 3, "quote", opened)
-        sales(rfq, 4, "order", opened)
-        return sales(rfq, 5, "confirm", confirmed, amount_vnd=amount)
+        legacy_order(owner, plan, rfq, opened)
+        return sales(rfq, 5, "confirm", confirmed, amount_vnd=amount, reason="Matched against the historic order.")
 
     def report(first="2025-10", last="2026-02"):
         return accepted(api.get(root + "/period-report", headers=owner["headers"], params={"from_month": first, "to_month": last}))

@@ -2,6 +2,8 @@
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
+from sales_order_fixtures import legacy_order
+
 
 def exercise(api, base, owner, plan, landing_doc, terms, customer, *, approver, review_id=None):
     url = base + "/campaigns/" + plan["campaign_id"] + "/sandbox"
@@ -68,9 +70,10 @@ def exercise(api, base, owner, plan, landing_doc, terms, customer, *, approver, 
     sale("confirm", 1, amount_vnd=100000, status=409)
     sale("assign", 1, assignee_id=approver["id"])
     sale("accept", 2, reason="Synthetic request contains the quantity and delivery window for quotation.")
-    sale("quote", 3)
-    sale("order", 4)
-    sale("confirm", 5, amount_vnd=180000)
+    # Corrections to the historical amount are allowed only on orders predating signed quotations.
+    for _, event in legacy_order(owner, plan, ref, now(), actor=approver).values():
+        receipt_log.append({"id": event["id"], "kind": "sales", "entity_id": ref, "status": event["value"]["state"]})
+    sale("confirm", 5, amount_vnd=180000, reason="Matched against the historic order.")
     sale("refund", 6, amount_vnd=30000, reason="Synthetic partial refund after order confirmation.")
     sale("correct", 7, amount_vnd=160000, reason="Reconciled order amount from the synthetic Sales document.")
     assert report()["report"]["attributed_revenue_vnd"] == 130000
