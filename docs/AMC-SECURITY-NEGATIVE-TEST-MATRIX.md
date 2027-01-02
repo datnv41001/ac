@@ -263,3 +263,30 @@ Phần này chỉ thêm dòng cho bốn module của giai đoạn 3 (hỗ trợ 
 
 Mỗi `tệp::hàm` ở trên do script đối chiếu với mã nguồn lúc lập; để kiểm lại sau khi mã đổi: liệt kê lại các hàm `test_*` của tệp được dẫn và tìm tên hàm. Khi AD-05 thêm phép thử thì cập nhật ma trận ở đây, ghi thêm dòng mới thay vì sửa dòng cũ, và nêu lượt cùng commit.
 
+## Dòng thêm ngày 02/01/2027 (AD-15 và AD-61 phần năm)
+
+Phần này chỉ thêm dòng, không sửa các dòng ở trên. Mọi con số lấy từ mã và từ lần chạy trong lab (mức L3), dữ liệu tổng hợp.
+
+| Commit | Dòng yêu cầu | Phép thử | SQLite | PostgreSQL lab | Điều được kiểm |
+|---|---|---|---|---|---|
+| `8c28d24c` | 3 | `tests/test_identifier_scope_sweep.py::test_every_place_that_can_name_a_record_is_swept_or_has_a_reason` | đạt | không theo nhánh cơ sở dữ liệu | Danh mục đọc từ mã: 443 thao tác, trong đó 426 thao tác có 1350 chỗ nêu được tên một bản ghi (đường dẫn, tham số, thân yêu cầu). 1259 chỗ do phép quét gửi thử, 21 chỗ có phép thử viết tay nêu tên, 70 chỗ có lý do viết ra kèm dòng mã. Route mới hoặc trường mới làm phép thử đỏ |
+| `8c28d24c` | 3 | `tests/test_identifier_scope_sweep.py::test_an_identifier_of_another_organisation_selects_nothing` | đạt: 110 kịch bản | đạt: 104 kịch bản | Hai tổ chức làm cùng một việc, cùng lúc, trong một cơ sở dữ liệu. Trước mỗi yêu cầu của tổ chức A, từng mã được thay bằng mã thật của tổ chức B ở đúng chỗ đó: câu trả lời phải giống hệt câu trả lời cho một mã không ai có, không lộ gì của B và không bảng nào đổi (trừ hai bảng đếm số lần thử). Yêu cầu của chính A chạy ngay sau đó là phép đối chứng |
+| `8c28d24c` | 3 | `tests/test_identifier_scope_sweep.py::test_the_sweep_sees_a_missing_scope_filter` | đạt | bỏ qua | Gỡ điều kiện lọc theo tổ chức trong bộ nhớ thì phép quét báo lộ dữ liệu; cùng kịch bản với điều kiện còn nguyên thì không báo gì |
+| `41b64b0a` | 8 | `tests/test_private_values_sweep.py::test_no_route_writes_what_it_was_sent_into_its_refusal_or_the_log` | đạt | đạt | Tên, số điện thoại, thư điện tử và chuỗi giống token gửi vào đường dẫn, tham số và thân của mọi route, qua máy chủ thật có nhật ký truy cập: không giá trị nào có trong câu từ chối hay trong nhật ký |
+| `41b64b0a` | 8 | `tests/test_private_values_sweep.py::test_every_route_that_fails_answers_and_logs_without_the_values` | đạt | đạt | Mỗi route bị làm hỏng từ bên trong: câu trả lời lỗi và nhật ký không mang giá trị đã gửi. Năm route không vào được theo cách này, ghi tên trong tệp phép thử |
+| `41b64b0a` | 8 | `tests/test_private_values_sweep.py::test_looking_for_a_handoff_leaves_no_search_word_anywhere` | đạt | đạt | Từ khóa tìm bàn giao (tên hoặc số điện thoại của khách) không nằm lại ở câu từ chối, lỗi máy chủ hay nhật ký |
+| `41b64b0a`, `80220e99`, `d9a0f792` | 8 | `tests/test_worker_output_hygiene.py::test_the_dispatcher_prints_no_instruction_when_its_insert_fails` | bỏ qua | đạt | Khi cơ sở dữ liệu từ chối một dòng, tiến trình phân việc không in lời dẫn hay dữ kiện của khách; tắt lớp che thì phép thử thấy được giá trị |
+| `5188c412` | 8 | `tests/test_worker_output_hygiene.py::test_the_database_server_logs_a_failed_statement_without_its_values` | đạt (đọc tệp cấu hình) | không theo nhánh cơ sở dữ liệu | Cấu hình PostgreSQL của `compose.yaml` không ghi dòng dữ liệu, giá trị và câu lệnh khi một câu lệnh hỏng |
+
+Lệnh của dòng 3: `python -m pytest tests/test_identifier_scope_sweep.py`; thêm `AMC_TEST_PG=1` cho PostgreSQL và `AMC_SWEEP_PART=1/4` … `4/4` để chia phần. Lần chạy cuối trên `8c28d24c`: SQLite 110 kịch bản đạt, 5 kịch bản chỉ có trên PostgreSQL bỏ qua; PostgreSQL 104 đạt, 11 chỉ có trên SQLite bỏ qua.
+
+Hai lớp chặn được thử riêng trên PostgreSQL với một kịch bản (`tests/test_contracts.py`, `$W/evidence/AD-61/T13/postgres-four-arms.txt`): chỉ gỡ điều kiện lọc của ứng dụng, hoặc chỉ tắt chính sách dòng, thì không lộ gì; gỡ cả hai thì yêu cầu của tổ chức này chấm dứt được hợp đồng của tổ chức kia và phép quét báo đỏ.
+
+Còn thiếu của dòng 3:
+
+- Khách khác trong cùng tổ chức: phép quét này chưa chứng minh. Mới chạy thử 13 kịch bản, chưa phân loại xong phần nhân viên được phép làm cho mọi khách.
+- Trên PostgreSQL có 1016 chỗ được quét. 136 chỗ thuộc 11 kịch bản chỉ chạy trên SQLite, và 107 khóa lệnh do người gọi tự đặt chỉ thử được trên SQLite, nơi trạng thái trả lại được.
+- 70 chỗ dựa vào lý do đọc từ mã, không có yêu cầu nào gửi thử. Một số phép thử viết tay dùng khách, chiến dịch hoặc người khác thay cho mã của tổ chức khác; bảng ghi rõ.
+- Cách đọc dòng 3 là đề xuất G-9 (phương án B), còn chờ chủ dự án.
+
+Còn thiếu của dòng 8: khi sai kiểu dữ liệu, dòng lỗi đầu tiên của PostgreSQL vẫn trích giá trị; chưa chạy thử `docker compose up` với cấu hình mới.
