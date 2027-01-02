@@ -25,6 +25,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
   const decisions = {approved:'Khách đã duyệt', changes_requested:'Khách yêu cầu sửa', rejected:'Khách từ chối'};
   const next = {
     with_customer:'Việc tiếp theo: chờ khách trả lời.', customer_deadline_passed:'Việc tiếp theo: liên hệ khách, rồi quản trị viên gửi lại đúng bản này. Nếu cần sửa nội dung thì sửa và gửi QA.',
+    returned_by_customer:'Việc tiếp theo: sửa theo lý do của khách, gửi QA, rồi gửi khách bản mới.',
     customer_approved:'Việc tiếp theo: dùng đúng bản này để dàn trang hoặc đăng. Nếu sửa nội dung thì phải gửi khách duyệt lại.',
     share_cancelled:'Việc tiếp theo: quản trị viên gửi lại đúng bản này, hoặc sửa nội dung và gửi QA.', editing:'Việc tiếp theo: hoàn tất bản sửa rồi gửi QA.',
     returned_by_qa:'Việc tiếp theo: sửa theo ghi chú của QA.', awaiting_qa:'Việc tiếp theo: chờ người QA độc lập.',
@@ -167,7 +168,7 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
         if (answer.note) add(item, 'p', (answer.kind === 'approved' ? 'Ý kiến: ' : 'Lý do: ') + answer.note).className = 'handoff-reason';
       }
       if (row.returned && role==='viewer') add(item, 'p', 'Biên tập viên sửa theo phản hồi rồi gửi QA.');
-      if (!byDeadline && next[row.state]) add(item, 'p', next[row.state]);
+      else if (!byDeadline && next[row.state]) add(item, 'p', next[row.state]);
       if (byRun) continue;
       const actions = add(item, 'div');
       actions.className = 'handoff-actions';

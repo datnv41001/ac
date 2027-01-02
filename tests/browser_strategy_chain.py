@@ -226,7 +226,7 @@ def test_from_the_approved_plan_to_the_customers_answer_and_back(api, tmp_path):
             assert listed() == ("awaiting_qa", "returned_by_customer")
             save(folder / "returned", "shared.json", {"response": first})
             save(folder / "returned", "handoff.json", {"response": handoff()})
-            agency_reads("returned", "Khách trả lại để sửa", "Lý do: " + REASON, "Mở bản cần sửa", first)
+            agency_reads("returned", "Khách trả lại để sửa", "Lý do: " + REASON, "sửa theo lý do của khách, gửi QA, rồi gửi khách bản mới", first)
 
             # The approved price line stands in the staff part of the draft; the customer asked for it, so the editor puts it in their copy.
             price = next(line for line in draft["suggestions"]["research"]["evidence"].splitlines() if line.startswith("Giá tham khảo: "))

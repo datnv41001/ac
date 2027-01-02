@@ -78,6 +78,9 @@ def test_the_answer_of_the_customer_reaches_the_editor(api, workforce, width):  
                     expect(row.locator(".state-chip")).to_have_text("Khách trả lại để sửa")
                     expect(row.get_by_text("Lý do: " + REASON, exact=True)).to_be_visible()
                     expect(row).to_contain_text("Khách từ chối phiên bản 1 (lần lưu 1) lúc ")
+                    expect(row.get_by_text("Việc tiếp theo: sửa theo lý do của khách, gửi QA, rồi gửi khách bản mới.", exact=True)).to_be_visible()
+                    seen, repair = (row.get_by_role("button", name=name, exact=True).bounding_box() for name in ("Xem bản đã gửi", "Mở bản cần sửa"))
+                    assert seen["height"] == repair["height"]
                     expect(row).to_contain_text("Client A")
                     expect(row.locator("img")).to_have_count(0)
                 origin_of = row.locator("summary")
