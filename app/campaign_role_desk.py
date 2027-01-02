@@ -8,10 +8,10 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
+from . import quote_sheet, rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
-from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
+from .campaign_operations_contracts import AdviceDigest, AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
 from .campaign_planner import campaign_store
 from .database import get_db
 from .knowledge_contracts import Input
@@ -286,7 +286,11 @@ def visible_decision(role, record):
     if role == "service_assignee":
         fields = ("id", "plan_id", "revision", "state", "support")
         return {**record, "value": {k: value[k] for k in fields}}
+    if role in {"sales_recipient", "business_owner"} and "actor" not in record:
+        value = crm.legacy_projection(value)
     hidden = {"nurture_receipt", "support_grant", "complaint_reporter", "complaint_review_grant"}
+    if role not in {"sales_recipient", "business_owner"}:
+        hidden.add("manual_consent")
     if role != "business_owner":
         hidden.add("support")
     elif "complaint" in (value.get("support") or {}):
@@ -327,7 +331,7 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
                 if value.get("landing_source") and (value["id"] in stopped or value["id"] not in state["sources"]):
                     item["quote_blocked"] = True
                     item["identity_review"]["reason"] = "no_quote_permission"
-                elif (role in {"sales_recipient", "business_owner"} and value.get("landing_source")
+                elif (role in {"sales_recipient", "business_owner"} and (value.get("landing_source") or value.get("quote_source") == "manual")
                       and (value.get("opportunity") or {}).get("status") in {"draft", "approved"}):
                     item["quote_review"] = rfq_quotes.review(desk, value)
         eligible = cache(desk.eligible)  # Request-local only. Re-read grants on every refresh.
@@ -345,6 +349,29 @@ def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
         if item["entity"] == "leads" and item["value"]["id"] == rfq_id and item["value"]["assignee_id"] == user.id:
             return rfq_advice.advice(desk, user, item["value"], state["sources"])
     missing()
+
+
+@router.get("/sales_recipient/rfqs/{rfq_id}/quote-items", dependencies=[Depends(no_cache)])
+def sales_quote_items(tenant_id: str, campaign_id: str, rfq_id: str,
+                      user: User = Depends(current_user), db: Session = Depends(get_db)):
+    from . import quote_lines
+
+    desk = Desk(db, user, tenant_id, campaign_id, "sales_recipient", write=False)
+    value = quote_sheet.assigned_request(desk, user, rfq_id)
+    if (value["state"] not in {"accepted", "quoted"} or value.get("ordered")
+            or value.get("contact_purpose") != "quote_request" or value.get("sales_accepted") is not True):
+        conflict("Chọn yêu cầu đã được Sales tiếp nhận và còn mở.")
+    plan = rfq_advice.bound_plan(desk, value)
+    if not plan:
+        conflict("Kế hoạch đã thay đổi. Kiểm tra lại căn cứ trước khi thêm mặt hàng.")
+    return {"items": quote_lines.options(desk.store, plan, value)}
+
+
+@router.get("/sales_recipient/rfqs/{rfq_id}/quote-sheet", dependencies=[Depends(no_cache)])
+def sales_quote_sheet(tenant_id: str, campaign_id: str, rfq_id: str, quote_digest: AdviceDigest,
+                      user: User = Depends(current_user), db: Session = Depends(get_db)):
+    desk = Desk(db, user, tenant_id, campaign_id, "sales_recipient", write=False)
+    return quote_sheet.read_quote_sheet(desk, user, rfq_id, quote_digest)
 
 
 def permitted(role,cmd):
@@ -372,6 +399,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     desk=Desk(db,user,tenant_id,campaign_id,role,write=True)
     key="desk:"+digest(canonical([campaign_id,body.request_id]))
     payload = body.model_dump(mode="json")
+    if isinstance(body, rfq_quotes.Quotation) and body.manual_consent is None:
+        payload.pop("manual_consent")  # Keep the fingerprint of existing quotation requests.
+    if isinstance(body, rfq_quotes.Quotation) and body.lines is None:
+        payload.pop("lines")  # Do not alter the request hash of a historical single-item quote.
     if isinstance(body, (Sales, rfq_quotes.Quotation)) and body.outcome_factor is None:
         payload.pop("outcome_factor")  # Preserve fingerprints of unclassified and historical decisions.
     if isinstance(body, Sales) and body.response_due_at is None:
@@ -425,6 +456,9 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
             value = rfq_quotes.decide(desk, body, prior, event)
         elif isinstance(body, (Sales, Consultation)):
             rfq_permission.check(desk.store, user, campaign_id, body, prior, state["sources"])
+            if (isinstance(body, Sales) and body.step == "cancel" and prior["state"] == "ordered"
+                    and crm.without_document(prior)):
+                conflict("Quản trị viên cần ghi rõ lý do hủy đơn cũ trong sổ chiến dịch.")
             rfq_advice.verify(desk, user, body, prior, state, event)
             _,_,value=crm.observation(body,state_slice,plan,desk.store,recipient=desk.eligible,coordinator=role in ROUTING)
         else:

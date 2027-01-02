@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from sales_order_fixtures import legacy_order
 from test_campaign_role_desk import change_fixture_membership
 from test_channel_editions import workforce as workforce_fixture
 from test_claim_desk import reader
@@ -250,12 +251,14 @@ def test_closed_forecast_variance_rejects_inconsistent_totals(api, workforce, mo
                 send("rfq", owner, rfq_id="extra", product_id=plan["product_id"], unit=plan["selling_unit"],
                      quantity="5", location="Xưởng", occurred_at=last.isoformat(), contact_purpose="quote_request",
                      required_date=(last + timedelta(days=14)).date().isoformat())
-                steps = [("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"}),
-                         ("quote", {}), ("order", {}), ("confirm", {"amount_vnd": 350_000}),
+                for rev, (step, fields) in enumerate([("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"})], 1):
+                    send("sales", owner, rfq_id="extra", step=step, expected_revision=rev, occurred_at=last.isoformat(), **fields)
+                legacy_order(owner, plan, "extra", last.isoformat(), revision=3)
+                steps = [("confirm", {"amount_vnd": 350_000, "reason": "Đã đối chiếu đơn cũ."}),
                          ("correct", {"amount_vnd": 400_000, "reason": "Sửa tăng."}),
                          ("correct", {"amount_vnd": 300_000, "reason": "Sửa giảm."}),
                          ("cancel", {"reason": "Hủy đơn."})]
-                for revision, (step, fields) in enumerate(steps, 1):
+                for revision, (step, fields) in enumerate(steps, 5):
                     send("sales", owner, rfq_id="extra", step=step, expected_revision=revision, occurred_at=last.isoformat(), **fields)
                 running = advance_month(clock, last)
                 select("2000-01")

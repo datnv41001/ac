@@ -10,6 +10,7 @@ from playwright.sync_api import expect, sync_playwright
 
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from sales_order_fixtures import legacy_order
 from test_channel_editions import workforce as workforce_fixture
 from test_claim_desk import reader
 from test_revops import advance_month
@@ -619,18 +620,24 @@ def test_trace_opens_only_the_selected_month_and_checks_every_receipt(api, workf
                 requested = send("rfq", owner, rfq_id="extra", product_id=plan["product_id"], unit=plan["selling_unit"],
                                  quantity="5", location="Xưởng", occurred_at=month_at, required_date="2027-06-01", contact_purpose="quote_request")
                 assert not requested["value"]["missing"]
-                steps = [("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"}), ("quote", {}),
-                         ("order", {}), ("confirm", {"amount_vnd": 350_000}),
-                         ("correct", {"amount_vnd": 400_000, "reason": "Sửa tăng."}),
-                         ("correct", {"amount_vnd": 300_000, "reason": "Sửa giảm."})]
-                for revision, (step, fields) in enumerate(steps, 1):
-                    send("sales", owner, rfq_id="extra", expected_revision=revision, step=step, occurred_at=month_at, **fields)
+
+                def confirm_old_order(rid, at):
+                    for rev, (step, fields) in enumerate([("assign", {"assignee_id": owner["id"]}), ("accept", {"reason": "Còn hàng"})], 1):
+                        send("sales", owner, rfq_id=rid, expected_revision=rev, step=step, occurred_at=at, **fields)
+                    legacy_order(owner, plan, rid, at, revision=3)
+                    send("sales", owner, rfq_id=rid, expected_revision=5, step="confirm", occurred_at=at,
+                         amount_vnd=350_000, reason="Đã đối chiếu đơn cũ.")
+
+                confirm_old_order("extra", month_at)
+                for revision, amount, reason in [(6, 400_000, "Sửa tăng."), (7, 300_000, "Sửa giảm.")]:
+                    send("sales", owner, rfq_id="extra", expected_revision=revision, step="correct", occurred_at=month_at,
+                         amount_vnd=amount, reason=reason)
                 inspect_adjustments(page, browser, panel, toggle, trigger(many), out.parent / "adjustments")
                 # A backdated sale and cancellation preserve both monthly nets. The old pair is still stale.
                 send("rfq", owner, rfq_id="prior-late", product_id=plan["product_id"], unit=plan["selling_unit"],
                      quantity="5", location="Xưởng", occurred_at=earlier, required_date="2027-06-01", contact_purpose="quote_request")
-                for revision, (step, fields) in enumerate(steps[:5] + [("cancel", {"reason": "Hủy đơn."})], 1):
-                    send("sales", owner, rfq_id="prior-late", expected_revision=revision, step=step, occurred_at=earlier, **fields)
+                confirm_old_order("prior-late", earlier)
+                send("sales", owner, rfq_id="prior-late", expected_revision=6, step="cancel", occurred_at=earlier, reason="Hủy đơn.")
                 lines.first.locator("summary").tap()
                 with page.expect_response(lambda r: order_path in r.url) as stale:
                     lines.first.locator(".order-trigger").tap()

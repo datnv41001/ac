@@ -1,16 +1,39 @@
-"""Internal quotations for accepted landing RFQs. No delivery, reservation or billing."""
+"""Internal quotations for accepted landing and manual RFQs. No delivery, reservation or billing."""
 from fractions import Fraction
 from typing import Literal
 
 from fastapi import HTTPException
+from pydantic import Field, ValidationError, field_validator
 
-from . import knowledge_models as m, quote_payment, rfq_advice
+from . import knowledge_models as m, quote_lines, quote_payment, rfq_advice
 from .commercial_scope import commercial_basis, same_placement
 from .knowledge_authority import check_assertion
 from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, OutcomeFactor, Positive
+from .input_rules import Moment
+from .knowledge_contracts import Input
 from .knowledge_store import aware, canonical, conflict, digest, parse_time, stamp
 from .redaction import mask
 from .models import new_id
+from .text_hygiene import comparable
+
+
+class ManualConsent(Input):
+    channel: Literal["phone", "message", "showroom"]
+    given_at: Moment
+    evidence: Note
+    version: Literal["v1"]
+
+    @field_validator("evidence")
+    @classmethod
+    def safe_summary(cls, text):
+        if not comparable(text).strip() or mask(text) != text:
+            raise ValueError("Tóm tắt lời đồng ý, bỏ thông tin liên hệ và dữ liệu nhạy cảm.")
+        return text
+
+
+class RecordedConsent(ManualConsent):
+    purpose: Literal["quote_request"]
+    granted: Literal[True]
 
 
 class Quotation(Observation):
@@ -22,6 +45,8 @@ class Quotation(Observation):
     quote_digest: AdviceDigest | None = None
     reason: Note | None = None
     outcome_factor: OutcomeFactor | None = None
+    manual_consent: ManualConsent | None = None
+    lines: list[quote_lines.Line] | None = Field(default=None, min_length=1, max_length=50)
 
 
 def open_opportunity():
@@ -38,9 +63,24 @@ def signature(desk, value, proposal):
     return digest(canonical(["rfq-quote/2", desk.store.scope, desk.cid, value["id"], value["opportunity"]["id"], proposal]))
 
 
+def manual(value):
+    # A damaged landing receipt must never be reclassified as a request typed by Sales.
+    return (value.get("quote_source", "manual") == "manual"
+            and not any(k in value for k in ("landing_source", "landing_digest", "intake")))
+
+
 def consented(value):
+    if value.get("sales_accepted") is not True or value.get("contact_purpose") != "quote_request":
+        return False
+    if manual(value):
+        try:
+            consent = RecordedConsent.model_validate(value.get("manual_consent"))
+            return (value.get("quote_source") == "manual" and value["manual_consent"]["granted"] is True
+                    and consent.given_at <= parse_time(value["last_event_at"]))
+        except (ValidationError, ValueError, KeyError, AttributeError, TypeError):
+            return False
     consent = (value.get("intake") or {}).get("consent")
-    return (value.get("sales_accepted") is True and value.get("contact_purpose") == "quote_request"
+    return (bool(value.get("landing_source")) and value.get("quote_source") != "manual" and "manual_consent" not in value
             and consent == {"purpose": "quote_request", "granted": True} and consent["granted"] is True)
 
 
@@ -61,9 +101,14 @@ def review(desk, value):
     # A pre-upgrade version remains readable, but cannot acquire today's policy or grant retroactively.
     proposal = {k: v for k, v in latest.items() if k not in {"digest", "approval"}}
     if (not latest.get("seller_grant_digest") or latest.get("digest") != signature(desk, value, proposal)
-            or latest["quantity"] != value["quantity"] or latest["unit"] != value["unit"]
-            or latest["package_digest"] != value["landing_digest"]
-            or latest["plan_digest"] != value["landing_source"]["plan_digest"]):
+            or latest["quantity"] != value["quantity"] or latest["unit"] != value["unit"]):
+        return result("redraft")
+    if manual(value):
+        if (latest.get("plan_id") != value["plan_id"]
+                or latest.get("manual_consent_digest") != digest(canonical(value["manual_consent"]))):
+            return result("redraft")
+    elif (latest["package_digest"] != value["landing_digest"]
+          or latest["plan_digest"] != value["landing_source"]["plan_digest"]):
         return result("redraft")
     if latest["author_id"] != seller or seller_grant(desk, seller) != latest["seller_grant_digest"]:
         return result("authority_changed")
@@ -80,9 +125,16 @@ def review(desk, value):
     # After approval only the assigned Sales user can act on the result.
     if not draft and desk.role == "business_owner":
         return result("ready")
-    current = terms(desk.store, rfq_advice.bound_plan(desk, value), value)
-    if not current["ready"] or current != latest["terms"]:
+    plan = rfq_advice.bound_plan(desk, value)
+    if not plan or plan["plan_digest"] != latest["plan_digest"]:
         return result("redraft")
+    if "lines" in latest:
+        if not quote_lines.current(desk.store, plan, value, latest):
+            return result("redraft")
+    else:
+        current = terms(desk.store, plan, value)
+        if not current["ready"] or current != latest["terms"]:
+            return result("redraft")
     if draft:
         if desk.actor == seller or desk.role != "business_owner":
             return result("independent_review")
@@ -94,9 +146,8 @@ def decide(desk, body, prior, event):
     """Called inside the same transaction as the original consent and revision check."""
     seller = prior.get("assignee_id")
     step = body.step
-    if (not prior.get("landing_source") or prior["missing"] or prior["ordered"]
-            or prior["state"] not in {"accepted", "quoted"} or not consented(prior)):
-        conflict("Cần phiếu trang đích đã được Sales nhận và còn quyền báo giá.")
+    if prior["missing"] or prior["ordered"] or prior["state"] not in {"accepted", "quoted"}:
+        conflict("Cần phiếu đầy đủ đã được Sales nhận và chưa đặt hàng.")
     if body.occurred_at < parse_time(prior["last_event_at"]) or body.occurred_at > aware(desk.store.now()):
         conflict("Thời điểm xử lý cơ hội không hợp lệ.")
     if step == "approve":
@@ -104,8 +155,22 @@ def decide(desk, body, prior, event):
             conflict("Cần người duyệt độc lập và nhân viên Sales còn quyền.")
     elif seller != desk.actor:
         conflict("Chỉ Sales đang phụ trách mới được xử lý cơ hội.")
+    if body.manual_consent is not None:
+        if (not manual(prior) or step != "draft" or "manual_consent" in prior
+                or (prior.get("opportunity") or {}).get("versions")):
+            conflict("Chỉ ghi đồng ý ở bản nháp đầu tiên của phiếu nhập tay.")
+        grant = body.manual_consent
+        if grant.given_at > body.occurred_at:
+            conflict("Thời điểm đồng ý phải trước hoặc đúng lúc lập báo giá.")
+        proof = dict(channel=grant.channel, given_at=stamp(grant.given_at), evidence=grant.evidence, version=grant.version,
+                     purpose="quote_request", granted=True)
+        prior = dict(prior, manual_consent=proof, quote_source="manual", last_event_at=stamp(body.occurred_at))
+    if not consented(prior):
+        conflict("Cần phiếu đã được Sales nhận và có sự đồng ý nhận báo giá.")
     if body.amount_vnd is not None and (step != "draft" or not body.amount_vnd):
         conflict("Chỉ đề xuất tổng tiền dương khi lập bản báo giá.")
+    if body.lines is not None and (step != "draft" or body.amount_vnd is not None):
+        conflict("Chỉ đề xuất giá theo từng dòng khi lập bản nháp. Hệ thống tự cộng tổng.")
     if (step in {"approve", "win"}) != (body.quote_digest is not None):
         conflict("Chỉ dùng mã bản báo giá khi duyệt hoặc ghi thắng.")
     if step in {"win", "lose"}:
@@ -123,13 +188,25 @@ def decide(desk, body, prior, event):
         pin = seller_grant(desk, seller)
         if not pin:
             conflict("Quyền lập báo giá đã thay đổi.")
-        current = terms(desk.store, rfq_advice.bound_plan(desk, prior), prior)
+        plan = rfq_advice.bound_plan(desk, prior)
         proposal = {
             "number": len(versions) + 1, "author_id": desk.actor, "seller_grant_digest": pin, "created_at": event["recorded_at"],
-            "quantity": prior["quantity"], "unit": prior["unit"], "terms": current,
-            "amount_vnd": body.amount_vnd if body.amount_vnd is not None else current["amount_vnd"],
-            "plan_digest": prior["landing_source"]["plan_digest"], "package_digest": prior["landing_digest"],
+            "quantity": prior["quantity"], "unit": prior["unit"],
         }
+        if body.lines is not None:
+            proposal.update(quote_lines.build(desk.store, plan, prior, body.lines))
+            proposal["previous_quantity"] = prior["quantity"]
+            state["quantity"] = proposal["quantity"] = proposal["lines"][0]["quantity"]
+        else:
+            if latest and "lines" in latest:
+                conflict("Gửi đầy đủ các dòng của bản báo giá mới.")
+            current = terms(desk.store, plan, prior)
+            proposal.update(terms=current, amount_vnd=body.amount_vnd if body.amount_vnd is not None else current["amount_vnd"])
+        if manual(prior):
+            proposal.update(plan_id=prior["plan_id"], plan_digest=plan["plan_digest"] if plan else None,
+                            manual_consent_digest=digest(canonical(prior["manual_consent"])))
+        else:
+            proposal.update(plan_digest=prior["landing_source"]["plan_digest"], package_digest=prior["landing_digest"])
         version = {**proposal, "digest": signature(desk, state, proposal), "approval": None}
         opportunity.update(status="draft", versions=[*versions, version])
         state["state"] = "accepted"  # Keep the historical quoted flag for funnel reporting.
@@ -171,8 +248,13 @@ def terms(store, plan, value):
     src = value.get("landing_source") or {}
     if (not plan or not plan.get("claims") or not value.get("quantity") or value.get("missing")
             or (plan["plan_id"], plan["product_id"], plan["selling_unit"]) != (value["plan_id"], value["product_id"], value["unit"])
-            or not plan["plan_digest"] or src.get("plan_digest") != plan["plan_digest"]
-            or not plan["intake_contract_digest"] or src.get("intake_contract_digest") != plan["intake_contract_digest"]):
+            or not plan["plan_digest"]):
+        return empty
+    if manual(value):
+        if not consented(value):
+            return empty
+    elif (src.get("plan_digest") != plan["plan_digest"] or not plan["intake_contract_digest"]
+          or src.get("intake_contract_digest") != plan["intake_contract_digest"]):
         return empty
     quantity = Fraction(value["quantity"])
     if quantity <= 0:
@@ -186,6 +268,12 @@ def terms(store, plan, value):
     if ((place.get("variant") or place["product"]) != value["product_id"]
             or any(not same_placement(place, row.data["assertion"]["placement"]) for row in rows)):
         return empty
+    return declared_terms(store, rows, value, quantity)
+
+
+def declared_terms(store, rows, value, quantity):
+    """Resolve the exact commercial declarations after verifying their placement and authority."""
+    revision = m.KnowledgeRevision
     now = store.now()
 
     def resolve(category, key):

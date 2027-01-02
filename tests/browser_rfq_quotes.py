@@ -1,4 +1,5 @@
-"""V2-W04. Independent approval, revised pricing and a second RFQ with withdrawn stock."""
+"""Independent approval, revised pricing, manual consent and a second landing RFQ with withdrawn stock."""
+from datetime import datetime, timedelta, timezone
 import json
 import os
 from pathlib import Path
@@ -10,7 +11,8 @@ from playwright.sync_api import expect, sync_playwright
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
 from test_channel_editions import workforce as workforce_fixture
-from test_rfq_quotes import OWNER, SALES, sqlite_quotes, stop_stock
+from test_rfq_quote_lines import add_product
+from test_rfq_quotes import OWNER, SALES, accept_manual, sqlite_quotes, stop_stock
 from test_sales_journey_reliability import grant
 
 workforce = workforce_fixture
@@ -41,8 +43,12 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 section.screenshot(path=out / f"{label}.png", animations="disabled")
 
     def inspect(api, owner, operator, sales, alternate, base, plan, first, second):
-        desk = base + "/campaigns/" + plan["campaign_id"] + "/business-desk"
+        root = base + "/campaigns/" + plan["campaign_id"]
+        desk = root + "/business-desk"
         a, b = first["entity_id"], second["entity_id"]
+        manual = accept_manual(api, root, plan, owner, operator, sales, "manual-counter")["id"]
+        consent_time = (datetime.now(timezone.utc) - timedelta(minutes=3)).replace(second=0, microsecond=0)
+        summary_text = "Khách đồng ý nhận báo giá cho năm hộp tại quầy."
 
         def selector(rid):
             return f'#desk-cases details.rfq-quote[data-rfq="{rid}"]'
@@ -85,6 +91,16 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
             body = response.request.post_data_json
             assert (body["kind"], body["step"], body["rfq_id"]) == ("quotation", step, rid)
             assert body.get("quote_digest") == digest
+            if rid == manual and step == "draft":
+                assert "amount_vnd" not in body and len(body["lines"]) == 3
+                assert body["lines"][0] == {"product_id": plan["product_id"], "unit": plan["selling_unit"], "quantity": "5"}
+                assert body["lines"][1]["amount_vnd"] == 160_000
+                assert body["manual_consent"] == {
+                    "channel": "showroom", "version": "v1", "evidence": summary_text,
+                    "given_at": consent_time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
+                }
+            else:
+                assert "manual_consent" not in body
             if state == "conflict":
                 assert response.status == 409
                 expect(section.get_by_role("status")).to_contain_text("Đọc lại bàn giao")
@@ -113,10 +129,21 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
 
                 seller = workspace(sales)
                 request = read(seller, a, "open")
+                print_name = "In báo giá"
+                print_button = request.get_by_role("button", name=print_name, exact=True)
+                seller.evaluate("""() => {
+                    window.papers = [];
+                    window.print = () => {
+                        const paper = document.querySelector('#rfq-print');
+                        const shown = [...document.body.children].filter(el => el.getClientRects().length).map(el => el.id);
+                        window.papers.push({shown, text: paper.innerText});
+                    };
+                }""")
                 expect(seller.locator('#desk-cases option:is([value="quote"],[value="order"])')).to_have_count(0)
                 save = "Lưu bản báo giá"
                 draft = decide(seller, a, "draft", save, "draft", "draft")
                 v1, = draft["versions"]
+                expect(print_button).to_have_count(0)
                 expect(request).to_contain_text("2.150.000 VND")
                 expect(request.locator('form[data-step="approve"]')).to_have_count(0)
                 grant(api, desk, owner, sales, OWNER)
@@ -136,6 +163,19 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 expect(role).to_have_value(SALES)
                 read(seller, a, "approved")
                 expect(request.get_by_label("Lý do chốt đơn")).to_be_visible()
+                # Reject an otherwise successful response that expired while travelling to the browser.
+                def expired(route):
+                    response = route.fetch()
+                    assert response.ok
+                    route.fulfill(response=response, json=response.json() | {"valid_until": "2000-01-01T00:00:00Z"})
+
+                sheet_path = desk + "/" + SALES + "/rfqs/" + a + "/quote-sheet?quote_digest="
+                seller.route("**" + sheet_path + v1["digest"], expired, times=1)
+                print_button.press("Enter")
+                expect(request.get_by_role("status")).to_contain_text("Đọc lại bàn giao")
+                expect(request.locator('form[data-step="win"] button')).to_be_disabled()
+                assert seller.evaluate("window.papers.length") == 0
+                expect(seller.locator("#rfq-print")).to_have_count(0)
                 request.get_by_label("Tổng đề xuất (VND)").fill("2100000")
                 revised = decide(seller, a, "draft", save, "draft", "revise")
                 assert revised["id"] == draft["id"]
@@ -152,13 +192,90 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 expect(review.locator(".rfq-versions li").first).to_contain_text("Đã thay thế")
                 capture(manager, "approve-revised", selector(a))
                 decide(manager, a, "approve", "Duyệt bản 2", "approved", "approve_v2", v2["digest"])
+                expect(review.get_by_role("button", name=print_name, exact=True)).to_have_count(0)
                 read(seller, a, "approved", refresh=True)
+                seller.emulate_media(media="print")
+                for n in (1, 2):
+                    with seller.expect_response(lambda r: r.url.endswith(sheet_path + v2["digest"])) as checked:
+                        print_button.press("Enter")
+                    assert checked.value.ok and checked.value.request.method == "GET"
+                    seller.wait_for_function("n => window.papers.length === n", arg=n)
+                    paper = seller.evaluate("window.papers.at(-1)")
+                    assert paper["shown"] == ["rfq-print"]
+                    assert all(word in paper["text"] for word in (
+                        "Bản thử, chưa gửi khách", "Kính gửi", v2["digest"][:12], "Bản 2", "2.100.000 VND",
+                        "2.150.000 VND", "-50.000 VND", "430.000 VND", "Chưa giữ hàng, chưa hẹn ngày giao.",
+                        checked.value.json()["product"], checked.value.json()["payment"]))
+                    assert not any(private in paper["text"] for private in (v2["digest"], sales["id"], owner["id"], a, "PRIVATE_SYNTHETIC"))
+                    expect(seller.locator("#rfq-print")).to_have_count(0)
+                    assert seller.evaluate("!document.body.hasAttribute('data-rfq-print')")
+                seller.emulate_media(media="screen")
                 win = "Khách xác nhận phương án điều chỉnh."
                 request.get_by_label("Lý do chốt đơn").fill(win)
                 capture(seller, "close-sale", selector(a))
                 won = decide(seller, a, "win", "Ghi nhận chốt đơn", "won", "win", v2["digest"])
                 assert won["id"] == draft["id"] and won["reason"] == win
                 expect(request.locator("button")).to_have_count(0)
+
+                counter = read(seller, manual, "open")
+                form = counter.locator('form[data-step="draft"]')
+                channel = form.get_by_label("Kênh xác nhận")
+                when = form.get_by_label("Thời điểm đồng ý")
+                evidence = form.get_by_label("Tóm tắt lời khách")
+                expect(form.locator(":invalid")).to_have_count(3)
+                form.get_by_role("button", name=save).press("Enter")
+                expect(channel).to_be_focused()
+                channel.select_option("showroom")
+                local = consent_time.astimezone(timezone(timedelta(hours=7)))
+                when.fill(local.strftime("%Y-%m-%dT%H:%M"))
+                evidence.fill("   ")
+                expect(form.locator(":invalid")).to_have_count(1)
+                evidence.fill(summary_text)
+                capture(seller, "manual-consent", selector(manual))
+                scoped = plan | {"scope": first["value"]["landing_source"]}
+                additional = [add_product(api, owner, base, scoped, sku=sku, name=name, price=price)
+                              for sku, name, price in (("GLUE-2", "Keo dán", 100_000), ("TRIM-3", "Nẹp viền", 150_000))]
+                form.get_by_role("button", name="Sửa số lượng hoặc thêm mặt hàng").press("Enter")
+                rows = form.locator(".rfq-line-input")
+                expect(rows).to_have_count(1)
+                expect(form.get_by_label("Tổng đề xuất (VND)")).to_have_count(0)
+                for _ in additional:
+                    form.get_by_role("button", name="Thêm dòng", exact=True).press("Enter")
+                expect(rows).to_have_count(3)
+                for row in (rows.nth(1), rows.nth(2)):
+                    row.get_by_label("Mặt hàng").select_option(label="Keo dán · box")
+                    row.get_by_label("Số lượng").fill("2")
+                expect(form.locator("select:invalid")).to_have_count(1)
+                rows.nth(2).get_by_label("Mặt hàng").select_option(label="Nẹp viền · box")
+                rows.nth(1).get_by_label("Thành tiền đề xuất").fill("160000")
+                expect(form.locator(":invalid")).to_have_count(0)
+                capture(seller, "manual-lines", selector(manual))
+                proposal = decide(seller, manual, "draft", save, "draft", "manual_draft")
+                expect(channel).to_have_count(0)
+                expect(counter).to_contain_text("Đồng ý nhận báo giá · Cửa hàng")
+                version, = proposal["versions"]
+                assert version["amount_vnd"] == 2_610_000
+                assert [line["product_id"] for line in version["lines"]] == [plan["product_id"], *(item["product_id"] for item in additional)]
+                manual_review = read(manager, manual, "draft", refresh=True)
+                expect(manual_review.locator(".rfq-line")).to_have_count(3)
+                expect(manual_review.locator(".rfq-line").nth(1)).to_contain_text("Keo dán · 160.000 VND")
+                expect(manual_review).not_to_contain_text(summary_text)
+                decide(manager, manual, "approve", "Duyệt bản 1", "approved", "manual_approve", version["digest"])
+                read(seller, manual, "approved", refresh=True)
+                seller.emulate_media(media="print")
+                manual_path = desk + "/" + SALES + "/rfqs/" + manual + "/quote-sheet?quote_digest="
+                with seller.expect_response(lambda r: r.url.endswith(manual_path + version["digest"])) as loaded:
+                    counter.get_by_role("button", name=print_name, exact=True).press("Enter")
+                assert loaded.value.ok and len(loaded.value.json()["lines"]) == 3
+                seller.wait_for_function("n => window.papers.length === n", arg=3)
+                printed = seller.evaluate("window.papers.at(-1)")
+                assert printed["shown"] == ["rfq-print"]
+                assert all(part in printed["text"] for part in ("Dòng 2 · Keo dán", "Dòng 3 · Nẹp viền", "2.610.000 VND", "160.000 VND"))
+                assert summary_text not in printed["text"]
+                seller.emulate_media(media="screen")
+                counter.get_by_label("Lý do chốt đơn").fill("Khách đồng ý phương án tại quầy.")
+                decide(seller, manual, "win", "Ghi nhận chốt đơn", "won", "manual_win", version["digest"])
+                expect(counter.locator("button")).to_have_count(0)
 
                 other = read(seller, b, "open")
                 pending = decide(seller, b, "draft", save, "draft", "second")
@@ -183,6 +300,7 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 enter(seller, sales)
                 read(seller, a, "won")
                 read(seller, b, "lost")
+                read(seller, manual, "won")
                 expect(request).to_contain_text(win)
                 expect(request).not_to_contain_text(loss)
                 expect(other).to_contain_text(loss)

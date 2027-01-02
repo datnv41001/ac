@@ -15,11 +15,29 @@ DETAIL_UNITS = {
 FROM = {
     "refer": {"received"}, "assign": {"qualified","awaiting_assignment"}, "reassign": {"assigned", "consulting"}, "accept": {"assigned"},
     "reject": {"received", "qualified", "consulting", "assigned", "accepted", "quoted"},
-    "quote": {"accepted"}, "order": {"quoted"}, "confirm": {"ordered"}, "refund": {"confirmed"},
+    "confirm": {"ordered"}, "refund": {"confirmed"},
     "cancel": {"consulting", "awaiting_assignment", "assigned", "accepted", "quoted", "ordered", "confirmed"}, "correct": {"confirmed"},
 }
-STATES = {"assign": "assigned", "reassign":"assigned", "accept": "accepted", "reject": "rejected", "quote": "quoted",
-          "order": "ordered", "confirm": "confirmed", "refund": "confirmed", "cancel": "cancelled", "correct": "confirmed"}
+STATES = {"assign": "assigned", "reassign":"assigned", "accept": "accepted", "reject": "rejected",
+          "confirm": "confirmed", "refund": "confirmed", "cancel": "cancelled", "correct": "confirmed"}
+
+
+def without_document(value):
+    """A manual milestone that predates versioned quotes. Never infer this after role redaction."""
+    from .rfq_quotes import manual
+    return bool((value.get("quoted") or value.get("ordered")) and manual(value)
+                and not (value.get("opportunity") or {}).get("versions"))
+
+
+def legacy_projection(value):
+    """For a scoped GET only. Keep stored receipts and idempotent command replies unchanged."""
+    from .rfq_quotes import manual
+    public = dict(value)
+    if without_document(value):
+        public["legacy_label"] = "Ghi theo lối cũ, không có văn bản báo giá"
+    if value.get("state") in {"accepted", "quoted"} and manual(value):
+        public["quote_source"] = "manual"
+    return public
 
 
 def quantity_fields(cmd, unit):
@@ -101,6 +119,9 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         row["missing"] = missing_fields(row)
         row["state"] = "received" if row["missing"] else "qualified"
         return "leads", cmd.rfq_id, row
+    # Existing request keys replay before observation. No new event may mint an undocumented order.
+    if cmd.step in {"quote", "order"}:
+        conflict("Dùng Cơ hội và báo giá để lập, duyệt và chốt đúng phiên bản.")
     if cmd.outcome_factor is not None and (cmd.step != "reject" or not row.get("opportunity")):
         conflict("Chỉ phân loại lý do từ chối khi đã có cơ hội.")
     if row["state"] not in FROM[cmd.step] or cmd.occurred_at < parse_time(row["last_event_at"]):
@@ -131,15 +152,22 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
         conflict("Assignee is only set by the assignment command")
     if cmd.step in {"reject", "cancel", "correct", "refund", "accept","reassign"} and not cmd.reason:
         conflict("Record the Sales feedback or correction reason")
-    if cmd.reason and (row.get("opportunity") or (row.get("landing_source") and cmd.step == "reject")):
+    legacy_order = row["state"] == "ordered" and without_document(row)
+    if legacy_order and cmd.step in {"confirm", "cancel"}:
+        # Only an administrator using the settlement path, never a delegated campaign role.
+        if coordinator is not None or not store.approver or not cmd.reason:
+            conflict("Quản trị viên cần ghi lý do khi xác nhận hoặc hủy đơn cũ thiếu văn bản báo giá.")
+    if cmd.reason and (legacy_order or row.get("opportunity") or (row.get("landing_source") and cmd.step == "reject")):
         from .redaction import mask
         if not cmd.reason.strip() or mask(cmd.reason) != cmd.reason:
             conflict("Ghi lý do xử lý cơ hội, bỏ thông tin liên hệ.")
     if cmd.reason:
         row["feedback"] = [*row["feedback"], {"step": cmd.step, "text": cmd.reason, "actor": store.actor}]
-    if row.get("landing_source") and cmd.step == "accept":
+    if cmd.step == "accept":
         from .rfq_quotes import open_opportunity
         row["opportunity"] = open_opportunity()
+        if not any(k in row for k in ("landing_source", "landing_digest", "intake")):
+            row["quote_source"] = "manual"
     if deal := row.get("opportunity"):
         if cmd.step in {"reject", "cancel"}:
             if cmd.outcome_factor is not None:
@@ -148,7 +176,9 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
                 deal = {**deal, "won_reason": deal["reason"], "won_at": deal["closed_at"], "won_by": deal["closed_by"]}
             row["opportunity"] = {**deal, "status": "lost" if cmd.step == "reject" else "cancelled",
                                   "reason": cmd.reason.strip(), "closed_by": store.actor, "closed_at": stamp(cmd.occurred_at)}
-        if cmd.step in {"confirm", "correct"} and deal.get("order_amount_vnd") != cmd.amount_vnd:
+        # Historical manual orders have no version. Never let them override a signed quote.
+        if (cmd.step in {"confirm", "correct"} and (row.get("landing_source") or deal.get("versions") or deal.get("status") == "won")
+                and deal.get("order_amount_vnd") != cmd.amount_vnd):
             conflict("Số tiền xác nhận phải khớp bản báo giá đã duyệt.")
     if cmd.step in ("confirm", "correct", "refund"):
         if not cmd.amount_vnd or (cmd.step == "correct" and cmd.amount_vnd < row["refunded_vnd"]):
@@ -161,8 +191,8 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
             row["gross_vnd"] = cmd.amount_vnd
     elif cmd.amount_vnd is not None:
         conflict("Amounts are recorded at order confirmation, correction or refund")
-    if cmd.step in ("accept", "quote", "order", "confirm"):
-        row[{"accept": "sales_accepted", "quote": "quoted", "order": "ordered", "confirm": "confirmed"}[cmd.step]] = True
+    if cmd.step in ("accept", "confirm"):
+        row[{"accept": "sales_accepted", "confirm": "confirmed"}[cmd.step]] = True
     consulting = cmd.step=="refer" or (cmd.step=="reassign" and row["state"]=="consulting")
     row.update(state="consulting" if consulting else STATES[cmd.step], last_event_at=stamp(cmd.occurred_at))
     return "leads", cmd.rfq_id, row
@@ -172,6 +202,7 @@ def reconcile(state):
     from .campaign_operations_appointments import summary as appointment_summary
     leads, actions, sessions = state["leads"].values(), state["actions"], state["sessions"]
     confirmed = [lead for lead in leads if lead["confirmed"] and lead["state"] != "cancelled"]
+    undocumented = [lead for lead in leads if without_document(lead)]
     def attribution(lead):
         # Resolve delayed session intake at report time, with plan and occurrence-time checks.
         session = sessions.get(lead["session_id"])
@@ -190,6 +221,8 @@ def reconcile(state):
             "visitors": len({s["visitor"] for s in sessions.values()}), "sessions": len(sessions),
             "rfqs": len(leads), "qualified_leads": sum(not r["missing"] for r in leads),
             "sales_accepted": sum(r["sales_accepted"] for r in leads), "quotations": sum(r["quoted"] for r in leads),
+            "quotations_without_document": sum(r["quoted"] for r in undocumented),
+            "orders_without_document": sum(r["ordered"] for r in undocumented),
             "orders": sum(r["ordered"] for r in leads), "confirmed_orders": len(confirmed),
             "cancelled_orders": sum(r["ordered"] and r["state"] == "cancelled" for r in leads),
             "refunds_vnd": sum(r["refunded_vnd"] for r in leads), "missing_attribution": sum(not attribution(r) for r in leads),

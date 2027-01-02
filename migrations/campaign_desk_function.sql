@@ -83,7 +83,12 @@ BEGIN
  IF op='advice' THEN
   IF r NOT IN ('sales_recipient','business_owner') OR NOT EXISTS(
     SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads'
-      AND x#>>'{value,id}'=q->>'rfq_id' AND x#>'{value,landing_source}' IS NOT NULL
+      AND x#>>'{value,id}'=q->>'rfq_id'
+      AND (x#>'{value,landing_source}' IS NOT NULL OR (
+          NOT ((x->'value') ?| ARRAY['landing_source','landing_digest','intake'])
+          AND coalesce(x#>>'{value,quote_source}','manual')='manual'
+          AND x#>'{value,sales_accepted}'='true'::jsonb AND x#>>'{value,contact_purpose}'='quote_request'
+          AND x#>>'{value,state}' IN ('accepted','quoted')))
       AND (x#>>'{value,assignee_id}'=u OR (r='business_owner' AND x#>>'{value,opportunity,status}'='draft'))
   ) THEN RETURN NULL; END IF;
   -- Profile writers lock the company before the brand. Never wait in reverse order.
@@ -184,7 +189,8 @@ BEGIN
   WHERE jsonb_typeof(plan->'manifests')='object' AND plan->'manifests'<>'{}'::jsonb
     AND (SELECT count(*) FROM checked)=(SELECT count(*) FROM jsonb_each(plan->'manifests'))
     AND EXISTS(SELECT FROM jsonb_array_elements(items) x WHERE x->>'entity'='leads' AND x#>>'{value,id}'=q->>'rfq_id'
-      AND x#>>'{value,plan_id}'=plan->>'id' AND x#>>'{value,landing_source,plan_digest}'=plan->>'digest');
+      AND x#>>'{value,plan_id}'=plan->>'id'
+      AND (x#>>'{value,landing_source,plan_digest}'=plan->>'digest' OR NOT ((x->'value') ? 'landing_source')));
   RETURN v;
  END IF;
  IF op='inspect' THEN
@@ -210,9 +216,11 @@ BEGIN
  WHERE x->>'entity'=event->>'entity' AND x->'value'->>'id'=event->>'entity_id';
  allowed:=CASE WHEN v->>'operation'='campaign_desk_feedback' THEN r IN ('reviewer','business_owner')
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='sales'
-     THEN NOT (prior ? 'landing_source' AND event->>'step' IN ('quote','order'))
+     THEN event->>'step' NOT IN ('quote','order')
+       AND NOT (event->>'step'='cancel' AND prior->>'state'='ordered'
+                AND NOT (prior ? 'landing_source') AND coalesce(prior#>'{opportunity,versions}','[]'::jsonb)='[]'::jsonb)
        AND (r IN ('marketing_operator','business_owner') AND event->>'step' IN ('refer','assign','reassign','cancel')
-        OR r='sales_recipient' AND event->>'step' IN ('accept','reject','quote','order'))
+        OR r='sales_recipient' AND event->>'step' IN ('accept','reject'))
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='aftercare'
      THEN q->>'aftercare'='1' AND prior ? 'landing_source'
        AND (r='marketing_operator' AND event->>'step'='nurture' AND prior->>'state'='rejected'
@@ -262,7 +270,21 @@ BEGIN
                    AND prior#>>'{support,status}'='open'
                    AND event#>'{value,support}'=(prior->'support'||'{"status":"resolved"}'::jsonb)))
    WHEN v->>'operation'='campaign_sandbox_v2' AND event->>'entity'='leads' AND event->>'kind'='quotation'
-     THEN prior ? 'landing_source' AND prior->>'state' IN ('accepted','quoted')
+     THEN prior->>'state' IN ('accepted','quoted') AND (
+       (prior ? 'landing_source' AND NOT ((event->'value') ? 'manual_consent'))
+       OR (NOT (prior ?| ARRAY['landing_source','landing_digest','intake'])
+           AND NOT ((event->'value') ?| ARRAY['landing_source','landing_digest','intake'])
+           AND event#>>'{value,plan_id}'=prior->>'plan_id'
+           AND prior->>'contact_purpose'='quote_request' AND prior->'sales_accepted'='true'::jsonb
+           AND event#>>'{value,quote_source}'='manual'
+           AND event#>>'{value,manual_consent,purpose}'='quote_request'
+           AND event#>'{value,manual_consent,granted}'='true'::jsonb
+           AND event#>>'{value,manual_consent,version}'='v1'
+           AND event#>>'{value,manual_consent,channel}' IN ('phone','message','showroom')
+           AND btrim(event#>>'{value,manual_consent,evidence}')<>''
+           AND event#>>'{value,manual_consent,given_at}' IS NOT NULL
+           AND ((event->>'step'='draft' AND NOT (prior ? 'manual_consent'))
+             OR event#>'{value,manual_consent}'=prior->'manual_consent')))
        AND ((r='sales_recipient' AND prior->>'assignee_id'=u AND event->>'step' IN ('draft','win','lose'))
          OR (r='business_owner' AND prior->>'assignee_id'<>u AND event->>'step'='approve'
              AND prior#>>'{opportunity,status}'='draft'))
@@ -285,4 +307,4 @@ BEGIN
 END $$;
 REVOKE ALL ON FUNCTION amc_acl.campaign_desk(text,text) FROM PUBLIC;
 GRANT EXECUTE ON FUNCTION amc_acl.campaign_desk(text,text) TO amc_runtime;
-COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/9';
+COMMENT ON FUNCTION amc_acl.campaign_desk(text,text) IS 'campaign-role-desk/10';

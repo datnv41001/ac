@@ -1,5 +1,5 @@
 """Current next steps for visible RFQs. No ownership changes or commercial decisions on read."""
-from . import rfq_qualification
+from . import campaign_operations_crm as crm, rfq_qualification
 from .knowledge_store import aware, parse_time, stamp
 
 ROUTING = {"received": "refer", "qualified": "assign", "awaiting_assignment": "assign"}
@@ -39,7 +39,9 @@ def next_step(value, role, eligible):
     if not subject or not eligible(subject, "sales_recipient"):
         # Commercial acceptance has already happened. The CRM no longer permits reassignment.
         return "check_access", subject
-    if not value.get("landing_source"):
+    if crm.without_document(value):
+        return "draft_quote", subject
+    if not value.get("landing_source") and value.get("quote_source") != "manual":
         return "follow_up", subject
     if state == "quoted":
         return "verify_outcome", subject

@@ -297,6 +297,9 @@ function createCampaignEngine(api,readArea,writeArea) {
       } else line(parent,'Phiên','',String(quoteReport.sessions));
       for(const [key,text] of [['rfqs','Yêu cầu báo giá'],['qualified_leads','Đủ điều kiện'],['sales_accepted','Sales tiếp nhận'],
         ['quotations','Báo giá'],['confirmed_orders','Đơn xác nhận'],['cancelled_orders','Đơn hủy']])line(parent,text,'',String(quoteReport[key]));
+      for(const [key,title] of [['quotations_without_document','Báo giá thiếu văn bản'],['orders_without_document','Đơn thiếu văn bản']]){
+        if(Number.isSafeInteger(quoteReport[key]))line(parent,title,'Ghi theo lối cũ',String(quoteReport[key]));
+      }
       line(parent,'Doanh thu sau điều chỉnh','Số liệu sandbox',money(quoteReport.confirmed_revenue_vnd));
       line(parent,'Có nguồn chiến dịch','',money(quoteReport.attributed_revenue_vnd));
       line(parent,'Thiếu nguồn','',money(quoteReport.unattributed_revenue_vnd));
@@ -484,6 +487,11 @@ function createCampaignEngine(api,readArea,writeArea) {
     }
     for(const lead of ops.leads) {
       const summary=details(sales,lead.id+' · '+label(lead.state));
+      const legacy=(lead.quoted || lead.ordered) && !lead.landing_source && !lead.opportunity?.versions?.length;
+      const pending=legacy && lead.state==='ordered';
+      if(legacy)add(summary,'span','Ghi theo lối cũ, không có văn bản báo giá.','state-chip').dataset.tone='attention';
+      const commercial=['accepted','quoted'].includes(lead.state);
+      if(commercial)add(summary,'p','Sales xử lý tại Cơ hội và báo giá trong bàn giao chiến dịch.');
       add(summary,'p',[lead.quantity,lead.unit,lead.location,lead.required_date].filter(Boolean).join(' · '));
       if(lead.details)add(summary,'p',Object.entries(lead.details).filter(([k,v])=>k!=='schema_id' && v).map(([,v])=>v).join(' · '));
       for(const item of lead.feedback || [])add(summary,'p',item.text);
@@ -496,16 +504,22 @@ function createCampaignEngine(api,readArea,writeArea) {
         command(form,'Lưu thông tin bổ sung',()=>sandbox(originatingPlan,{kind:'complete_rfq',rfq_id:lead.id,expected_revision:lead.revision,
           quantity:qty.value,location:place.value,required_date:when.value,contact_purpose:consent.checked?'quote_request':'none'}),{form:true});
       }
-      const steps=({received:['reject'],qualified:['assign','reject'],awaiting_assignment:['assign'],assigned:['accept','reject','cancel'],accepted:['quote','reject','cancel'],
-        quoted:['order','reject','cancel'],ordered:['confirm','cancel'],confirmed:['refund','correct','cancel']})[lead.state]||[];
+      const steps=({received:['reject'],qualified:['assign','reject'],awaiting_assignment:['assign'],assigned:['accept','reject','cancel'],accepted:['reject','cancel'],
+        quoted:['reject','cancel'],ordered:['confirm','cancel'],confirmed:['refund','correct','cancel']})[lead.state]||[];
       if(!steps.length)continue;
-      const names={assign:'Nhận phụ trách',accept:'Sales tiếp nhận',reject:'Từ chối',quote:'Ghi nhận báo giá',order:'Ghi nhận đơn',
+      const names={assign:'Nhận phụ trách',accept:'Sales tiếp nhận',reject:'Từ chối',
         confirm:'Xác nhận doanh thu',refund:'Ghi hoàn tiền',correct:'Đính chính số tiền',cancel:'Ghi nhận hủy'};
-      const form=add(summary,'form'),step=pick(form,'Bước Sales',steps.map(s=>[s,names[s]]));
-      const note=field(form,'Phản hồi của Sales','text','',false),amount=field(form,'Số tiền khi xác nhận hoặc điều chỉnh (VND)','number','',false);
+      const choices=steps.map(s=>[s,names[s]]);
+      if(pending || commercial)choices.unshift(['','Chọn thao tác']);
+      const form=add(summary,'form'),step=pick(form,'Bước Sales',choices);
+      step.required=true;
+      const note=field(form,pending?'Lý do xác nhận hoặc hủy đơn':'Phản hồi của Sales','text','',!!pending);
+      if(pending){note.pattern='.*\\S.*';note.maxLength=480;}
+      const amount=field(form,'Số tiền khi xác nhận hoặc điều chỉnh (VND)','number','',false);
+      if(pending)step.addEventListener('change',()=>{amount.required=step.value==='confirm';});
       amount.min=1;let observed;
       command(form,'Lưu quyết định Sales',()=>sandbox(originatingPlan,{kind:'sales',rfq_id:lead.id,expected_revision:lead.revision,
-        occurred_at:observed??=new Date().toISOString(),step:step.value,...(note.value?{reason:note.value}:{}),
+        occurred_at:observed??=new Date().toISOString(),step:step.value,...(note.value.trim()?{reason:note.value.trim()}:{}),
         ...(step.value==='assign'?{assignee_id:actor}:{}),...(['confirm','correct','refund'].includes(step.value)?{amount_vnd:amount.valueAsNumber}:{})}),{form:true});
     }
     return {actions,sales};

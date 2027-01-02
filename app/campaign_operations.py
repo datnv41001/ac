@@ -14,7 +14,7 @@ from .c3_reviewer import active_approver
 from .campaign_burn import summarize_burn
 from .campaign_operations_contracts import Appointment, AppointmentDecision, ActionTarget, CompleteRFQ, CostClose, DecideAction, Execute, Labor, DelayWorkOrder, NameAccount, Optimization, PreviewAction, ProposeSpendLock, ApproveSpendLock, ReconcileCost, RetargetAction, RFQ, Sales, SandboxCommand, Schedule, SessionEvent
 from . import campaign_operations_appointments as appointments, campaign_operations_capabilities as capabilities, campaign_operations_cost as costs
-from .campaign_operations_crm import observation, reconcile, secondary_rfq_funnel
+from .campaign_operations_crm import legacy_projection, observation, reconcile, secondary_rfq_funnel
 from .campaign_planner import active_plan, campaign_store, history
 from .campaign_planner_pack import compose_assets
 from .database import get_db
@@ -439,7 +439,9 @@ def view(tenant_id: str, campaign_id: str, user: User = Depends(current_user), d
     from .business_intake import funnel
     intake_funnel = funnel(selected, state)
     work_schedule, fits = work_order_delay.schedule(state, selected) if selected else (None, None)
-    return {"synthetic": True, "campaign_id": campaign_id, **{k: list(v.values()) for k, v in state.items()}, "report": report,
+    shown = {k: list(v.values()) for k, v in state.items()}
+    shown["leads"] = [legacy_projection(row) for row in shown["leads"]]
+    return {"synthetic": True, "campaign_id": campaign_id, **shown, "report": report,
             "burn": summarize_burn(selected, list(state["actions"].values()), units),
             "optimization": {**optimization(evidence), **optimization_questions.HOLD, "evidence": evidence}, "requested_units": len(units), "business_accepted_units": accepted,
             "recorded_allocated_cost_vnd": sum(v for v in allocated if v is not None) if any(v is not None for v in allocated) else None,
@@ -535,8 +537,7 @@ def apply_command(tenant_id, campaign_id, body, user, db, *, dispatched=False):
                 conflict("Use the current campaign handoff to record this decision")
             rfq_permission.check(store, user, campaign_id, body, state["leads"].get(body.rfq_id, {}),
                                  rfq_permission.originals(rows, {body.rfq_id}))
-            if (isinstance(body, Sales) and body.step in {"quote", "order"}
-                    and state["leads"].get(body.rfq_id, {}).get("landing_source")):
+            if isinstance(body, Sales) and body.step in {"quote", "order"}:
                 conflict("Use a versioned quotation and independent review on the Sales desk")
         kind, ident, value = observation(body, state, plan, store)
     elif isinstance(body, Optimization):
