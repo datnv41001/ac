@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 198 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 89 tệp khai báo 146 hàm kiểm thử.
+Trong 202 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 92 tệp khai báo 160 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
-| Chưa thấy | 50 | 97 |
-| Trực tiếp | 38 | 48 |
+| Chưa thấy | 4 | 4 |
+| Trực tiếp | 87 | 155 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -18,99 +18,102 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 
 | Tệp | Hàm | CI | Lệnh cục bộ hoặc điểm vào |
 |---|---:|---|---|
-| `tests/browser_unsaved_guard.py` | 14 | Chưa thấy | `python -m pytest -q -rs tests/browser_unsaved_guard.py` |
-| `tests/browser_billing.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/browser_billing.py` |
-| `tests/browser_influence_execution.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/browser_influence_execution.py` |
-| `tests/browser_lead_desk.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/browser_lead_desk.py` |
-| `tests/browser_open_points.py` | 4 | Chưa thấy | `python -m pytest -q -rs tests/browser_open_points.py` |
-| `tests/browser_decision_screens.py` | 3 | Chưa thấy | `python -m pytest -q -rs tests/browser_decision_screens.py` |
-| `tests/browser_icp_profile.py` | 3 | Chưa thấy | `python -m pytest -q -rs tests/browser_icp_profile.py` |
-| `tests/browser_run_again.py` | 3 | Chưa thấy | `python -m pytest -q -rs tests/browser_run_again.py` |
-| `tests/browser_brand_memory.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_brand_memory.py` |
-| `tests/browser_contracts.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_contracts.py` |
-| `tests/browser_effect_preview.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_effect_preview.py` |
-| `tests/browser_error_reference.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_error_reference.py` |
-| `tests/browser_optimization_questions.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_optimization_questions.py` |
-| `tests/browser_quotes.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_quotes.py` |
-| `tests/browser_safe_errors.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_safe_errors.py` |
-| `tests/browser_seo_qualifiers.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_seo_qualifiers.py` |
-| `tests/browser_strategy_provenance.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_provenance.py` |
-| `tests/browser_support_ops.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_support_ops.py` |
-| `tests/browser_webhooks.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_webhooks.py` |
-| `tests/browser_workspace_focus.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_workspace_focus.py` |
-| `tests/browser_workspace_journey.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_workspace_journey.py` |
-| `tests/browser_ad_accounts.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_ad_accounts.py` |
-| `tests/browser_billing_callbacks.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_billing_callbacks.py` |
-| `tests/browser_brand_kit.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_brand_kit.py` |
-| `tests/browser_change_points.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_change_points.py` |
-| `tests/browser_commercial.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_commercial.py` |
-| `tests/browser_edge_guard.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_edge_guard.py` |
-| `tests/browser_figure_snapshots.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_figure_snapshots.py` |
-| `tests/browser_handoff_outcome.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_handoff_outcome.py` |
-| `tests/browser_hidden_characters.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_hidden_characters.py` |
-| `tests/browser_http_limits.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_http_limits.py` |
-| `tests/browser_influence.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_influence.py` |
-| `tests/browser_knowledge_watch.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_knowledge_watch.py` |
-| `tests/browser_moc_rfq_to_sales.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_moc_rfq_to_sales.py` |
-| `tests/browser_model_routing.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_model_routing.py` |
-| `tests/browser_owner_overview.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_owner_overview.py` |
-| `tests/browser_quarter_strategy.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_quarter_strategy.py` |
-| `tests/browser_revision_rounds.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_revision_rounds.py` |
-| `tests/browser_rfq_aftercare.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_rfq_aftercare.py` |
-| `tests/browser_rfq_consultation.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_rfq_consultation.py` |
-| `tests/browser_rfq_handoff.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_rfq_handoff.py` |
-| `tests/browser_rfq_quotes.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_rfq_quotes.py` |
-| `tests/browser_rival_prices.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_rival_prices.py` |
-| `tests/browser_spend_lock.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_spend_lock.py` |
 | `tests/browser_strategy_benchmark.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
 | `tests/browser_strategy_model_return.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_model_return.py` |
 | `tests/browser_strategy_qa_share.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_qa_share.py` |
 | `tests/browser_strategy_stability.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_stability.py` |
-| `tests/browser_support_desk.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_support_desk.py` |
-| `tests/browser_weekly_report.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_weekly_report.py` |
 
 ## Đã thấy cổng CI
 
 | Tệp | Hàm | CI | Lệnh cục bộ hoặc điểm vào |
 |---|---:|---|---|
+| `tests/browser_ad_accounts.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_ad_accounts.py` |
 | `tests/browser_amc_entry.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_amc_entry.py` |
 | `tests/browser_amc_screens.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_amc_screens.py` |
 | `tests/browser_amc_workspace.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_amc_workspace.py` |
 | `tests/browser_auth_startup.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_auth_startup.py` |
+| `tests/browser_billing.py` | 5 | Trực tiếp | `python -m pytest -q -rs tests/browser_billing.py` |
+| `tests/browser_billing_callbacks.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_billing_callbacks.py` |
+| `tests/browser_brand_kit.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_brand_kit.py` |
+| `tests/browser_brand_memory.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_brand_memory.py` |
 | `tests/browser_c3_clarification.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_c3_clarification.py` |
 | `tests/browser_c3_content_gate.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_c3_content_gate.py` |
 | `tests/browser_campaign_brief_pair.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_brief_pair.py` |
 | `tests/browser_campaign_engine.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_engine.py` |
 | `tests/browser_campaign_lab.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_lab.py` |
+| `tests/browser_change_points.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_points.py` |
 | `tests/browser_channel_edition.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_channel_edition.py` |
+| `tests/browser_commercial.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_commercial.py` |
+| `tests/browser_contracts.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_contracts.py` |
 | `tests/browser_customer_assets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_customer_assets.py` |
+| `tests/browser_decision_screens.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_decision_screens.py` |
+| `tests/browser_edge_guard.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_edge_guard.py` |
+| `tests/browser_effect_preview.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_effect_preview.py` |
+| `tests/browser_error_reference.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_error_reference.py` |
+| `tests/browser_figure_snapshots.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_figure_snapshots.py` |
 | `tests/browser_forecast.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_forecast.py` |
 | `tests/browser_forecast_history.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_forecast_history.py` |
+| `tests/browser_handoff_outcome.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_handoff_outcome.py` |
+| `tests/browser_handoff_search.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_handoff_search.py` |
+| `tests/browser_hidden_characters.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_hidden_characters.py` |
+| `tests/browser_http_limits.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_http_limits.py` |
+| `tests/browser_icp_profile.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_icp_profile.py` |
+| `tests/browser_influence.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_influence.py` |
+| `tests/browser_influence_execution.py` | 5 | Trực tiếp | `python -m pytest -q -rs tests/browser_influence_execution.py` |
+| `tests/browser_knowledge_watch.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_knowledge_watch.py` |
+| `tests/browser_lead_desk.py` | 5 | Trực tiếp | `python -m pytest -q -rs tests/browser_lead_desk.py` |
 | `tests/browser_marketing_studio.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_marketing_studio.py` |
+| `tests/browser_moc_rfq_to_sales.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_moc_rfq_to_sales.py` |
+| `tests/browser_model_routing.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_model_routing.py` |
+| `tests/browser_open_points.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_open_points.py` |
+| `tests/browser_optimization_questions.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_optimization_questions.py` |
+| `tests/browser_owner_overview.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_owner_overview.py` |
 | `tests/browser_product_guide.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide.py` |
 | `tests/browser_product_guide_order.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide_order.py` |
 | `tests/browser_production_studios.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_production_studios.py` |
+| `tests/browser_quarter_strategy.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_quarter_strategy.py` |
 | `tests/browser_quote_payment.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_quote_payment.py` |
+| `tests/browser_quotes.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_quotes.py` |
 | `tests/browser_research_instruction.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_research_instruction.py` |
+| `tests/browser_review_scope.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_review_scope.py` |
+| `tests/browser_revision_rounds.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_revision_rounds.py` |
 | `tests/browser_revops.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_revops.py` |
 | `tests/browser_revops_reconciliation.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_revops_reconciliation.py` |
+| `tests/browser_rfq_aftercare.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_aftercare.py` |
 | `tests/browser_rfq_alternatives.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_alternatives.py` |
 | `tests/browser_rfq_card.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_card.py` |
 | `tests/browser_rfq_complaints.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_complaints.py` |
+| `tests/browser_rfq_consultation.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_consultation.py` |
 | `tests/browser_rfq_coordination.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_coordination.py` |
+| `tests/browser_rfq_handoff.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_handoff.py` |
 | `tests/browser_rfq_qualification.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_qualification.py` |
+| `tests/browser_rfq_quotes.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_quotes.py` |
 | `tests/browser_rfq_solution.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_solution.py` |
 | `tests/browser_rfq_support_queue.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rfq_support_queue.py` |
+| `tests/browser_rival_prices.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_rival_prices.py` |
 | `tests/browser_role_desk.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_role_desk.py` |
+| `tests/browser_run_again.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_run_again.py` |
+| `tests/browser_safe_errors.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_safe_errors.py` |
 | `tests/browser_sales_capacity.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_sales_capacity.py` |
 | `tests/browser_sales_planner.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_sales_planner.py` |
 | `tests/browser_sales_targets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_sales_targets.py` |
+| `tests/browser_seo_qualifiers.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_seo_qualifiers.py` |
 | `tests/browser_service_costs.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_service_costs.py` |
 | `tests/browser_service_landing_edit.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_service_landing_edit.py` |
+| `tests/browser_spend_lock.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_spend_lock.py` |
 | `tests/browser_storyboard_workforce.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_storyboard_workforce.py` |
 | `tests/browser_strategy_handoff.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_handoff.py` |
+| `tests/browser_strategy_provenance.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_provenance.py` |
+| `tests/browser_support_desk.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_support_desk.py` |
+| `tests/browser_support_ops.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_support_ops.py` |
 | `tests/browser_trace.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_trace.py` |
+| `tests/browser_translation_handover.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_translation_handover.py` |
+| `tests/browser_unsaved_guard.py` | 14 | Trực tiếp | `python -m pytest -q -rs tests/browser_unsaved_guard.py` |
 | `tests/browser_variance.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_variance.py` |
+| `tests/browser_webhooks.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_webhooks.py` |
+| `tests/browser_weekly_report.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_report.py` |
+| `tests/browser_workspace_focus.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_focus.py` |
+| `tests/browser_workspace_journey.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_journey.py` |
 | `tests/check_edition_actions.py` | 1 | Gián tiếp | `python tests/check_studio_cutover.py --from-version 3` |
 
 ## Script và tệp hỗ trợ
@@ -224,5 +227,6 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/registry_upgrade_fixture.py` | 0 | — | — |
 | `tests/rolling_upgrade.py` | 0 | — | — |
 | `tests/screen_navigation.py` | 0 | — | — |
+| `tests/strategy_measurement.py` | 0 | — | — |
 | `tests/strategy_runtime_fixtures.py` | 0 | — | — |
 | `tests/workforce_compose_smoke.py` | 0 | Trực tiếp | `python tests/workforce_compose_smoke.py` |
