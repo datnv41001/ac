@@ -2,19 +2,19 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**1 xong · 0 chờ kiểm · 3 đang làm · 61 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 1/25.
+**1 xong · 1 chờ kiểm · 3 đang làm · 60 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 2/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
-- **C14** Chọn đúng đồng nghiệp đang có quyền · **Claude** · 02/01/2027 16:51 · Còn: – · Tệp: `app/staff_directory.py`, `app/staff_directory_models.py`, `app/main.py`, `app/database.py`, `migrations/staff/001_names.sql`, `migrations/staff_contract.py`, `migrations/apply.py`, `app/static/staff-picker.js`, `app/static/influence-desk.js`, `app/static/support-desk.js`, `app/static/quarter-strategy.js`, `app/static/campaign-role-desk.js`, `app/static/app.js`, `app/static/index.html`, `app/influence_execution.py`, `app/support_desk.py`, `tests/test_staff_directory.py`, `tests/test_cross_tenant_resource_sweep.py`, `tests/identifier_scope_table.py`
+- **A1a** Duyệt được yêu cầu nhập tay · **Codex** · 02/01/2027 17:52 · Còn: – · Tệp: `app/campaign_operations_crm.py`, `app/rfq_aftercare.py`, `app/rfq_quotes.py`, `app/static/campaign-role-desk.js`, `tests/browser_rfq_quotes.py`, `tests/test_rfq_coordination.py`, `tests/test_rfq_quotes.py`
 - **D4** Một nơi nhận việc cho từng người · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/my_work.py`, `app/static/my-work.js`, `app/main.py`, `app/static/index.html`, `app/static/app.js`, `tests/test_my_work.py`, `tests/browser_my_work.py`
 - **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/claim_sheets.py`, `app/static/claim-sheets.js`, `app/static/reviews.js`, `tests/test_claim_sheets.py`, `tests/browser_claim_sheets.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
-Chưa có.
+- **C14** Chọn đúng đồng nghiệp đang có quyền · **Claude** · 02/01/2027 17:52 · Còn: Codex chạy lại rồi mới ghi Xong. Ngoài danh sách tệp còn sửa support_ops, campaign-operations.js, quarter-strategy.js
 
 ## Bị chặn
 
@@ -58,8 +58,8 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | Việc | Đợt | F6 | Giao | Cần trước | Trạng thái | Còn lại | Cần người quyết |
 |---|---|---|---|---|---|---|---|
 | **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất | 1 | ● | Codex | – | Xong | – | – |
-| **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Đang làm | – | – |
-| **A1a** Duyệt được yêu cầu nhập tay | 1 | ● | Codex | F1 | Chưa làm | – | – |
+| **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Chờ kiểm | Codex chạy lại rồi mới ghi Xong. Ngoài danh sách tệp còn sửa support_ops, campaign-operations.js, quarter-strategy.js | – |
+| **A1a** Duyệt được yêu cầu nhập tay | 1 | ● | Codex | F1 | Đang làm | – | – |
 | **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Đang làm | – | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Chưa làm | – | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Chưa làm | – | – |
@@ -138,6 +138,8 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 17:52 · A1a · Codex · Chưa làm → Đang làm · –
+- 02/01/2027 17:52 · C14 · Claude · Đang làm → Chờ kiểm · PostgreSQL: 12 ca tên và 49 ca giao việc, quyền đạt. Danh sách nhanh của GitHub: 720 đạt. Trình duyệt đạt ở 3 cỡ màn. Bộ mặc định: 29 ca đỏ do sửa tệp giữa lúc chạy, 1 ca do tài liệu cũ; chạy lại các tệp đó đạt.
 - 02/01/2027 17:36 · C1 · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14
 - 02/01/2027 17:36 · E8b · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4
 - 02/01/2027 17:36 · A8 · Claude · Chưa làm → Đang làm · –
