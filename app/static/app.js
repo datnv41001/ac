@@ -105,6 +105,7 @@
   const claimSheets = createClaimSheets(api);
   const rivalPrices = createRivalPrices(api);
   const postBoard = createPostBoard(api, options=>unsaved.mayLeave(options));
+  const postedLog = createPostedLog(api);
   const brandMemory = createBrandMemory(api, options=>unsaved.mayLeave(options), board=>unsaved.hasPending(board));
   const optimizationQuestions = createOptimizationQuestions(api);
   const weeklyHandover = createWeeklyHandover(api, options=>unsaved.mayLeave(options));
@@ -533,6 +534,7 @@
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId,manualRefresh);
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it
     postBoard.scope(state.tenantId,state.role,state.brands,state.userId);
+    postedLog.scope(state.tenantId,state.role,state.brands,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     supportOps.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
