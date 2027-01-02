@@ -308,6 +308,7 @@ def test_work_named_again_in_a_newer_week_is_one_row_and_a_passed_day_is_overdue
     [row] = work(api, week.base, week.editor)["items"]
     assert row["overdue"]
     monkeypatch.setattr(Store, "now", lambda s: clock(s) + timedelta(days=7))
+    week.sandbox("delay_work_order", package_id="calendar", slip_days=2, reason="Lại chờ lịch quay")
     later = today() + timedelta(days=7)
     now = accepted(week.work(week=(later - timedelta(days=later.weekday())).isoformat()))
     accepted(week.hand(now, [week.line(item["package_id"], helper, 40) for item in now["items"]]))

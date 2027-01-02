@@ -37,10 +37,10 @@ Không nhóm nào vào bộ mặc định: bộ này chạy trên SQLite và kh�
 |---|---:|---:|---:|---:|---:|
 | Q · Quyền trên nguồn tri thức, registry, phê duyệt | 1 | 1 | 0 | 1 | 0 |
 | T · Tiền: hóa đơn, thu, chi, báo giá, dự báo | 21 | 30 | 19 | 2 | 0 |
-| C · Cô lập tenant, khách hàng, danh tính, phiên | 3 | 5 | 3 | 0 | 0 |
+| C · Cô lập tenant, khách hàng, danh tính, phiên | 4 | 6 | 4 | 0 | 0 |
 | K · Khóa, hàng đợi, worker, phục hồi dữ liệu | 1 | 1 | 0 | 1 | 0 |
 | D · Dữ liệu khách gửi, lỗi trả về, chữ đang gõ | 22 | 45 | 16 | 6 | 0 |
-| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 49 | 89 | 10 | 34 | 5 |
+| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 51 | 100 | 10 | 36 | 5 |
 
 Tệp chỉ chạy theo yêu cầu:
 

@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 218 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 97 tệp khai báo 171 hàm kiểm thử.
+Trong 221 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 100 tệp khai báo 183 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 91 | 160 |
+| Trực tiếp | 94 | 172 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -66,9 +66,11 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_marketing_studio.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_marketing_studio.py` |
 | `tests/browser_moc_rfq_to_sales.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_moc_rfq_to_sales.py` |
 | `tests/browser_model_routing.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_model_routing.py` |
+| `tests/browser_my_work.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_my_work.py` |
 | `tests/browser_open_points.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_open_points.py` |
 | `tests/browser_optimization_questions.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_optimization_questions.py` |
 | `tests/browser_owner_overview.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_owner_overview.py` |
+| `tests/browser_post_board.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_post_board.py` |
 | `tests/browser_price_form.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_price_form.py` |
 | `tests/browser_product_guide.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide.py` |
 | `tests/browser_product_guide_order.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide_order.py` |
@@ -116,6 +118,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_unsaved_guard.py` | 14 | Trực tiếp | `python -m pytest -q -rs tests/browser_unsaved_guard.py` |
 | `tests/browser_variance.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_variance.py` |
 | `tests/browser_webhooks.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_webhooks.py` |
+| `tests/browser_weekly_handover.py` | 7 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_handover.py` |
 | `tests/browser_weekly_report.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_weekly_report.py` |
 | `tests/browser_workspace_focus.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_focus.py` |
 | `tests/browser_workspace_journey.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_workspace_journey.py` |

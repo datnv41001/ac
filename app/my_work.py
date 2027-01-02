@@ -55,7 +55,7 @@ def _place(campaign, screen="campaigns", **more):
 
 def _handovers(desk):
     """Lines that name me and that I did not accept, of the two weeks the screen of handovers opens. Work named again in a newer week is taken
-    there, and older work that is still late is on the list of this week, where an approver names somebody for it."""
+    there, and older work is on the list of this week again once its day has passed, where an approver names somebody for it."""
     if not desk.worker:
         return []
     campaign_id = Record.result["campaign_id"].as_string()
