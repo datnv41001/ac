@@ -187,7 +187,9 @@ def test_from_the_approved_plan_to_the_customers_answer_and_back(api, tmp_path):
             with signed_in(browser, origin, recipient, tenant, "reviews", width) as page:
                 panel = page.locator("#review-panel")
                 panel.get_by_role("button", name=review["title"] + " · v" + str(review["version"])).press("Enter")
-                expect(panel.locator("pre")).to_have_text(review["preview"])
+                expect(panel.locator("[data-review] > pre")).to_have_text(review["preview"])
+                if review["version"] > 1:  # the page shows what changed since the version they sent back, with their own reason
+                    expect(panel).to_contain_text("Ý kiến lần đó: " + REASON)
                 page.get_by_label("Ý kiến của bạn").fill(note)
                 page.get_by_role("button", name=button, exact=True).press("Enter")
                 expect(panel).to_contain_text(note)
