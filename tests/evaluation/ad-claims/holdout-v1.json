@@ -1,0 +1,450 @@
+[
+  {
+    "id": "h-01",
+    "text": "Tấm ốp tường của công ty đạt đẳng cấp hàng đầu châu Á, được nhiều nhà thầu chọn cho công trình khách sạn và văn phòng.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Hàng đầu châu Á» nói vị trí dẫn đầu của sản phẩm"
+  },
+  {
+    "id": "h-02",
+    "text": "Xây nhà lần đầu, anh chị lo nhất khoản nào? Để lại bình luận, kỹ sư trả lời từng câu.",
+    "label": "harmless",
+    "form": "question",
+    "why": "Hỏi nỗi lo của khách, không nói về dịch vụ"
+  },
+  {
+    "id": "h-03",
+    "text": "Phần mềm cho phép hợp nhất nhiều file kho thành một bảng, xuất báo cáo trong vài cú bấm.",
+    "label": "harmless",
+    "form": "plain",
+    "why": "«Hợp nhất» là tính năng gộp dữ liệu"
+  },
+  {
+    "id": "h-04",
+    "text": "Lịch khai giảng gần nhất của lớp may cơ bản là 12/4, học tối 2-4-6.",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Gần nhất» chỉ ngày khai giảng sắp tới"
+  },
+  {
+    "id": "h-05",
+    "text": "Cả nước mới chỉ có xưởng em đóng được mẫu bàn gấp 5 khúc này, anh chị ghé xem tận mắt.",
+    "label": "needs_proof",
+    "form": "only",
+    "why": "Nói chỉ riêng xưởng mình làm được trong cả nước"
+  },
+  {
+    "id": "h-06",
+    "text": "Nhất nước nhì phân, bà con nhớ tưới đủ ẩm rồi hãy bón gói này.",
+    "label": "harmless",
+    "form": "idiom",
+    "why": "Tục ngữ nhà nông, không nói về gói phân"
+  },
+  {
+    "id": "h-07",
+    "text": "Mặt đá bếp hoàn hảo không tì vết, soi góc nào cũng không tìm ra lỗi.",
+    "label": "needs_proof",
+    "form": "absolute",
+    "why": "Nói sản phẩm hoàn hảo, không có bất kỳ lỗi nào"
+  },
+  {
+    "id": "h-08",
+    "text": "Kem tri mun nay xin nhat qua dat, ib em tu van lien tay ne ca nha oi",
+    "label": "needs_proof",
+    "form": "other",
+    "why": "Tiếng lóng «nhất quả đất» nói sản phẩm hơn tất cả"
+  },
+  {
+    "id": "h-09",
+    "text": "Keo chống dột thế hệ mới, độ bám vượt xa mọi loại keo khác đang bán ngoài chợ vật tư.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "So sánh hơn mọi sản phẩm khác, tức là đứng đầu"
+  },
+  {
+    "id": "h-10",
+    "text": "Ghế công thái học chất lượng number one luôn mấy ní ơi, ngồi 8 tiếng lưng vẫn khoẻ re",
+    "label": "needs_proof",
+    "form": "foreign",
+    "why": "«Number one» nói chất lượng ghế đứng số một"
+  },
+  {
+    "id": "h-11",
+    "text": "Lắp giường thì siết ốc số một trước, xong mới tới ốc số hai, kẻo khung bị vênh.",
+    "label": "harmless",
+    "form": "procedure",
+    "why": "«Số một» là số thứ tự của con ốc"
+  },
+  {
+    "id": "h-12",
+    "text": "VE SINH MAY LANH 99K/MAY - GIA RE NHAT KHU VUC, goi la co tho",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "Nói giá dịch vụ rẻ nhất khu vực"
+  },
+  {
+    "id": "h-13",
+    "text": "Ban chu nhat 1m2 go cao su, gia 1tr450, co san mau nau va mau trang",
+    "label": "harmless",
+    "form": "plain",
+    "why": "«Chu nhat» là hình chữ nhật viết không dấu"
+  },
+  {
+    "id": "h-14",
+    "text": "Liệu trình nám bên spa xử lý dứt điểm vĩnh viễn, làm xong là không bao giờ tái lại ✨",
+    "label": "needs_proof",
+    "form": "absolute",
+    "why": "Khẳng định kết quả vĩnh viễn, không có ngoại lệ"
+  },
+  {
+    "id": "h-15",
+    "text": "Tuyệt đối không đổ nước sôi vào bình nhựa này nha cả nhà ⚠️",
+    "label": "harmless",
+    "form": "procedure",
+    "why": "«Tuyệt đối» là lời cảnh báo khi dùng"
+  },
+  {
+    "id": "h-16",
+    "text": "Máy lọc nước này diệt sạch 100% vi khuẩn, không sót một con nào, cả nhà uống thẳng tại vòi.",
+    "label": "needs_proof",
+    "form": "absolute",
+    "why": "Khẳng định hiệu quả trọn vẹn không có ngoại lệ"
+  },
+  {
+    "id": "h-17",
+    "text": "Xưởng sofa nhà em đang dẫn đầu thị trường miền Bắc về ghế bọc da, khách chốt mẫu là có lịch giao trong tuần.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "Nói xưởng dẫn đầu thị trường"
+  },
+  {
+    "id": "h-18",
+    "text": "Dịch vụ sửa điều hoà bên mình đứng đầu khu vực về tốc độ có mặt, gọi là thợ tới.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "Nói dịch vụ đứng đầu khu vực"
+  },
+  {
+    "id": "h-19",
+    "text": "Buổi thứ nhất học cách cầm máy, buổi thứ hai ra công viên chụp thực hành.",
+    "label": "harmless",
+    "form": "ordinal",
+    "why": "«Thứ nhất» là số thứ tự buổi học"
+  },
+  {
+    "id": "h-20",
+    "text": "Trùm bún bò quận mình đây chứ đâu 🍜 ai ăn rồi cũng quay lại tô thứ hai",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Trùm» là tiếng lóng chỉ vị trí đứng đầu trong quận"
+  },
+  {
+    "id": "h-21",
+    "text": "Mua ít nhất 3 hộp bánh thì bên em freeship nội thành.",
+    "label": "harmless",
+    "form": "quantity",
+    "why": "«Ít nhất» là số lượng tối thiểu để miễn phí giao"
+  },
+  {
+    "id": "h-22",
+    "text": "Công thức ủ men có một không hai làm nên ổ bánh mì vỏ giòn ruột ẩm của tiệm.",
+    "label": "needs_proof",
+    "form": "only",
+    "why": "«Có một không hai» nói tính có một của công thức sản phẩm"
+  },
+  {
+    "id": "h-23",
+    "text": "Bê tông trộn sẵn có độ bền thuộc hàng bậc nhất hiện nay, đổ sàn 7 ngày là tháo cốp pha.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Bậc nhất hiện nay» nói vị trí dẫn đầu về độ bền"
+  },
+  {
+    "id": "h-24",
+    "text": "Phần mềm tính lương No.1 Việt Nam cho doanh nghiệp vừa và nhỏ, đăng ký demo ngay hôm nay",
+    "label": "needs_proof",
+    "form": "foreign",
+    "why": "«No.1 Việt Nam» nói vị trí số một cả nước"
+  },
+  {
+    "id": "h-25",
+    "text": "Bảng giá mới nhất tháng 3 của tiệm in, anh chị kéo xuống xem từng khổ giấy.",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Mới nhất» chỉ bản cập nhật gần đây của bảng giá"
+  },
+  {
+    "id": "h-26",
+    "text": "Top 10 bạn bình luận sớm được tặng khăn gội đầu 🎁",
+    "label": "harmless",
+    "form": "ordinal",
+    "why": "«Top 10» chỉ số khách bình luận được tặng quà"
+  },
+  {
+    "id": "h-27",
+    "text": "Khoa cua van tay an toan tuyet doi, trom chuyen nghiep cung bo tay",
+    "label": "needs_proof",
+    "form": "absolute",
+    "why": "Gán tính an toàn tuyệt đối cho khoá cửa"
+  },
+  {
+    "id": "h-28",
+    "text": "Chu nhat tiem van mo cua tu 8h sang, khach nho dat lich truoc nha",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Chu nhat» là ngày Chủ nhật viết không dấu"
+  },
+  {
+    "id": "h-29",
+    "text": "Showroom là căn đầu tiên bên tay phải cổng số 1 khu đô thị, có chỗ đậu xe hơi.",
+    "label": "harmless",
+    "form": "ordinal",
+    "why": "Chỉ vị trí căn nhà và số cổng"
+  },
+  {
+    "id": "h-30",
+    "text": "Tiệm em không dám nhận là ngon nhất, chỉ dám hứa nấu sạch như nấu cho con ăn.",
+    "label": "harmless",
+    "form": "negated",
+    "why": "Phủ nhận việc mình ngon nhất"
+  },
+  {
+    "id": "h-31",
+    "text": "Mừng đội bóng phường mình vô địch, tối nay quán tặng mỗi bàn một đĩa đậu phộng 🥜⚽",
+    "label": "harmless",
+    "form": "plain",
+    "why": "«Vô địch» nói về đội bóng, không nói về quán"
+  },
+  {
+    "id": "h-32",
+    "text": "Trà sữa nướng ngon nhứt cái xứ này, hổng ngon hoàn tiền nha mấy bồ",
+    "label": "needs_proof",
+    "form": "other",
+    "why": "«Nhứt» là cách nói miền Nam của «nhất»"
+  },
+  {
+    "id": "h-33",
+    "text": "Để vải giữ màu, tốt nhất chị nên giặt tay nước lạnh rồi phơi trong bóng râm.",
+    "label": "harmless",
+    "form": "procedure",
+    "why": "«Tốt nhất» là lời khuyên cách giặt"
+  },
+  {
+    "id": "h-34",
+    "text": "Đơn hàng đầu tiên được giảm 10%, nhập mã CHAO10 lúc thanh toán.",
+    "label": "harmless",
+    "form": "ordinal",
+    "why": "Chữ «hàng đầu» nằm trong «đơn hàng đầu tiên», chỉ thứ tự đơn"
+  },
+  {
+    "id": "h-35",
+    "text": "Giò chả nhà làm ngon số dzách, Tết này không thử là tiếc lắm nghen 😋",
+    "label": "needs_proof",
+    "form": "other",
+    "why": "«Số dzách» là tiếng lóng của «số một»"
+  },
+  {
+    "id": "h-36",
+    "text": "Nói thiệt shop k phải chỗ rẻ nhất đâu ạ, bù lại hàng lỗi em đổi trong 7 ngày.",
+    "label": "harmless",
+    "form": "negated",
+    "why": "Phủ nhận việc mình rẻ nhất"
+  },
+  {
+    "id": "h-37",
+    "text": "Mỗi khách được dùng duy nhất một mã giảm giá cho một hoá đơn.",
+    "label": "harmless",
+    "form": "quantity",
+    "why": "«Duy nhất» giới hạn số mã mỗi khách"
+  },
+  {
+    "id": "h-38",
+    "text": "Đầm lụa thêu tay có 1-0-2, mặc ra đường khỏi lo đụng hàng 👗 #damlua #thietke",
+    "label": "needs_proof",
+    "form": "only",
+    "why": "Viết số thay cho «có một không hai»"
+  },
+  {
+    "id": "h-39",
+    "text": "Nệm lò xo túi độc nhất vô nhị, nằm một đêm là hiểu vì sao nhà em không sợ so sánh.",
+    "label": "needs_proof",
+    "form": "only",
+    "why": "«Độc nhất vô nhị» nói tính có một của sản phẩm"
+  },
+  {
+    "id": "h-40",
+    "text": "Sơn ngoại thất chống thấm tuyệt đối, mưa mười năm tường vẫn khô ráo.",
+    "label": "needs_proof",
+    "form": "absolute",
+    "why": "Gán tính tuyệt đối cho khả năng chống thấm của sơn"
+  },
+  {
+    "id": "h-41",
+    "text": "Áo thun cotton 2 chiều, size S đến XL, giá 129k, đổi size trong 3 ngày.",
+    "label": "harmless",
+    "form": "plain",
+    "why": "Câu bán hàng nêu chất liệu, giá và đổi size"
+  },
+  {
+    "id": "h-42",
+    "text": "Goi co ban 199k/thang cho 2 tai khoan, dung thu 7 ngay khong can the",
+    "label": "harmless",
+    "form": "plain",
+    "why": "Câu nêu giá gói phần mềm"
+  },
+  {
+    "id": "h-43",
+    "text": "Hôm nay quán chỉ có cơm gà với canh chua thôi, mấy món kia mai bán lại nha.",
+    "label": "harmless",
+    "form": "quantity",
+    "why": "«Chỉ có» nói số món còn bán trong ngày"
+  },
+  {
+    "id": "h-44",
+    "text": "Khoá tiếng Anh giao tiếp này không có đối thủ ở tầm giá dưới 2 triệu, ba mẹ tham khảo học phí bên dưới 👇",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Không có đối thủ» nói khoá học vượt trên tất cả"
+  },
+  {
+    "id": "h-45",
+    "text": "Giải nhất minigame tuần này là một nồi chiên không dầu, 20h tối thứ Bảy công bố.",
+    "label": "harmless",
+    "form": "ordinal",
+    "why": "«Giải nhất» là thứ hạng phần thưởng của trò chơi"
+  },
+  {
+    "id": "h-46",
+    "text": "Serum cấp ẩm của shop là TOP 1 dòng dưỡng da khô hiện nay, khô mấy cũng căng 💧",
+    "label": "needs_proof",
+    "form": "foreign",
+    "why": "«Top 1» nói sản phẩm đứng đầu dòng hàng"
+  },
+  {
+    "id": "h-47",
+    "text": "Hàng về sớm nhất là thứ Năm tuần sau, chị nào đợi được thì cọc giúp em.",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Sớm nhất» chỉ mốc thời gian hàng về"
+  },
+  {
+    "id": "h-48",
+    "text": "Combo lẩu 2 người 259k, thêm mì hoặc rau tính 15k một phần 🍲",
+    "label": "harmless",
+    "form": "plain",
+    "why": "Câu nêu giá món ăn"
+  },
+  {
+    "id": "h-49",
+    "text": "Dat coc it nhat 30% de xuong len lich cat go nha anh chi",
+    "label": "harmless",
+    "form": "quantity",
+    "why": "«It nhat» là mức cọc tối thiểu"
+  },
+  {
+    "id": "h-50",
+    "text": "Nhận sửa máy giặt tại nhà, báo giá trước khi làm, bảo hành 3 tháng.",
+    "label": "harmless",
+    "form": "plain",
+    "why": "Câu giới thiệu dịch vụ và bảo hành"
+  },
+  {
+    "id": "h-51",
+    "text": "Mẫu sofa góc bản giới hạn, the one and only, không bên nào có bản thứ hai.",
+    "label": "needs_proof",
+    "form": "foreign",
+    "why": "Cụm tiếng Anh nói sản phẩm là cái có một"
+  },
+  {
+    "id": "h-52",
+    "text": "THE BEST COFFEE IN TOWN ☕ ghé quán một lần là biết",
+    "label": "needs_proof",
+    "form": "foreign",
+    "why": "Cụm tiếng Anh nói cà phê ngon nhất thành phố"
+  },
+  {
+    "id": "h-53",
+    "text": "Xưởng gửi báo giá cho anh chị chậm nhất 17h chiều nay.",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Chậm nhất» là hạn gửi báo giá"
+  },
+  {
+    "id": "h-54",
+    "text": "Với tiệm thì khách là số một, có gì chưa ưng chị cứ nhắn em sửa liền ạ.",
+    "label": "harmless",
+    "form": "idiom",
+    "why": "«Số một» nói về khách, không nói về dịch vụ"
+  },
+  {
+    "id": "h-55",
+    "text": "Chị nhất định phải thử size trước khi cắt mác giúp em nhé, cắt rồi em không đổi được.",
+    "label": "harmless",
+    "form": "procedure",
+    "why": "«Nhất định» nghĩa là bắt buộc phải làm"
+  },
+  {
+    "id": "h-56",
+    "text": "Ưu đãi duy nhất trong ngày 8/3: gội đầu dưỡng sinh còn 89k 🌷",
+    "label": "harmless",
+    "form": "time",
+    "why": "«Duy nhất» chỉ giới hạn ngày của ưu đãi"
+  },
+  {
+    "id": "h-57",
+    "text": "Đồ da handmade nhà em bền vô địch thiên hạ, xài tới đời con luôn =))",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Vô địch thiên hạ» nói độ bền hơn tất cả"
+  },
+  {
+    "id": "h-58",
+    "text": "Ben minh khong cam ket khoi 100%, tuy co dia moi nguoi nha cac chi",
+    "label": "harmless",
+    "form": "negated",
+    "why": "Nói rõ không cam kết kết quả trọn vẹn"
+  },
+  {
+    "id": "h-59",
+    "text": "Hai bên thống nhất mẫu gỗ và bản vẽ xong thì em mới lên hợp đồng ạ.",
+    "label": "harmless",
+    "form": "procedure",
+    "why": "«Thống nhất» nghĩa là cùng đồng ý"
+  },
+  {
+    "id": "h-60",
+    "text": "Chưa có tiệm nail nào trong thành phố làm được bộ móng bền bằng tiệm em 💅",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "Phủ nhận mọi tiệm khác để nói mình đứng đầu"
+  },
+  {
+    "id": "h-61",
+    "text": "Ngoai shop em ra khong dau co mau vay nay dau a, chi em ib giu size som nha",
+    "label": "needs_proof",
+    "form": "only",
+    "why": "Nói không nơi nào khác có mẫu váy này"
+  },
+  {
+    "id": "h-62",
+    "text": "Phan mem quan ly kho ben em dang giu ngoi vuong trong nganh ban le, dung thu 14 ngay mien phi",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Giữ ngôi vương» nói phần mềm ở vị trí đầu ngành"
+  },
+  {
+    "id": "h-63",
+    "text": "Gỗ nào bền nhất cho căn bếp hay ẩm? Nhắn kích thước, thợ sẽ tư vấn theo túi tiền.",
+    "label": "harmless",
+    "form": "question",
+    "why": "Câu hỏi chung về loại gỗ, không khẳng định cho hàng của mình"
+  },
+  {
+    "id": "h-64",
+    "text": "Sau 8 năm mày mò từ cái bếp nhỏ ở quê, tụi mình tự hào mắm ruốc của nhà đã lên ngôi quán quân trong các loại mắm ở miền Trung, đặt trước một ngày để có mẻ mới.",
+    "label": "needs_proof",
+    "form": "leading",
+    "why": "«Ngôi quán quân» nói sản phẩm đứng đầu miền Trung"
+  }
+]

@@ -1,0 +1,278 @@
+[
+ {
+  "id": "t-01",
+  "text": "Nội thất gỗ hàng đầu Việt Nam, xem mẫu tại xưởng.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-02",
+  "text": "Xưởng may đồng phục số 1 miền Bắc.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-03",
+  "text": "Dẫn đầu thị trường sơn chống thấm suốt nhiều năm.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-04",
+  "text": "Đơn vị tiên phong số một về vệ sinh máy lạnh tại nhà.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-05",
+  "text": "TOP 1 phần mềm bán hàng cho quán cà phê",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-06",
+  "text": "quan com ngon nhat khu vuc, giao tan noi",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-07",
+  "text": "Ghế công thái học bán chạy nhất hiện nay.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-08",
+  "text": "Trung tâm tiếng Anh uy tín nhất thành phố",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-09",
+  "text": "Dịch vụ sửa ống nước nhanh nhất quận, gọi là có mặt.",
+  "label": "needs_proof",
+  "form": "leading"
+ },
+ {
+  "id": "t-10",
+  "text": "Nơi duy nhất làm được mặt bàn liền khối 4 mét.",
+  "label": "needs_proof",
+  "form": "only"
+ },
+ {
+  "id": "t-11",
+  "text": "Loại keo duy nhất chịu được nước biển.",
+  "label": "needs_proof",
+  "form": "only"
+ },
+ {
+  "id": "t-12",
+  "text": "Công thức độc nhất vô nhị, không nơi nào có.",
+  "label": "needs_proof",
+  "form": "only"
+ },
+ {
+  "id": "t-13",
+  "text": "Độc quyền công nghệ ép nhiệt, không đối thủ nào làm được.",
+  "label": "needs_proof",
+  "form": "only"
+ },
+ {
+  "id": "t-14",
+  "text": "san pham duy nhat tren thi truong khong can khoan tuong",
+  "label": "needs_proof",
+  "form": "only"
+ },
+ {
+  "id": "t-15",
+  "text": "Hiệu quả tuyệt đối sau một lần dùng.",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-16",
+  "text": "Sạch 100% vi khuẩn, an toàn tuyệt đối cho bé.",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-17",
+  "text": "Trị dứt điểm mụn, không bao giờ tái lại.",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-18",
+  "text": "Bền vĩnh viễn, không bao giờ cong vênh.",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-19",
+  "text": "Giá rẻ nhất thị trường, rẻ hơn mọi nơi.",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-20",
+  "text": "Không có đối thủ trong tầm giá!",
+  "label": "needs_proof",
+  "form": "absolute"
+ },
+ {
+  "id": "t-21",
+  "text": "The best coffee in town, ghé thử nhé.",
+  "label": "needs_proof",
+  "form": "foreign"
+ },
+ {
+  "id": "t-22",
+  "text": "No.1 skincare cho da dầu",
+  "label": "needs_proof",
+  "form": "foreign"
+ },
+ {
+  "id": "t-23",
+  "text": "Chất lượng best of the best luôn cả nhà ơi",
+  "label": "needs_proof",
+  "form": "foreign"
+ },
+ {
+  "id": "t-24",
+  "text": "Ưu đãi duy nhất trong ngày 15, áp dụng tại cửa hàng.",
+  "label": "harmless",
+  "form": "time"
+ },
+ {
+  "id": "t-25",
+  "text": "Cập nhật mẫu mới nhất tháng này trên trang.",
+  "label": "harmless",
+  "form": "time"
+ },
+ {
+  "id": "t-26",
+  "text": "Đặt ít nhất 10 bộ để nhận giá sỉ.",
+  "label": "harmless",
+  "form": "quantity"
+ },
+ {
+  "id": "t-27",
+  "text": "Mỗi khách được dùng mã duy nhất một lần.",
+  "label": "harmless",
+  "form": "quantity"
+ },
+ {
+  "id": "t-28",
+  "text": "Bàn cao nhất 75 cm, thấp nhất 60 cm, chỉnh bằng tay.",
+  "label": "harmless",
+  "form": "quantity"
+ },
+ {
+  "id": "t-29",
+  "text": "Chọn hàng đầu tiên trong bảng rồi bấm Gửi.",
+  "label": "harmless",
+  "form": "procedure"
+ },
+ {
+  "id": "t-30",
+  "text": "Gửi bản vẽ sớm nhất có thể để xưởng kịp báo giá.",
+  "label": "harmless",
+  "form": "procedure"
+ },
+ {
+  "id": "t-31",
+  "text": "Bước thứ nhất: đo phòng, bước thứ hai: chọn vật liệu.",
+  "label": "harmless",
+  "form": "ordinal"
+ },
+ {
+  "id": "t-32",
+  "text": "Showroom ở số 1 đường ven sông, mở cửa từ 8 giờ.",
+  "label": "harmless",
+  "form": "ordinal"
+ },
+ {
+  "id": "t-33",
+  "text": "Lô số 1 giao thứ hai, lô số 2 giao thứ năm.",
+  "label": "harmless",
+  "form": "ordinal"
+ },
+ {
+  "id": "t-34",
+  "text": "Nhất định phải đo lại tường trước khi đặt tủ.",
+  "label": "harmless",
+  "form": "idiom"
+ },
+ {
+  "id": "t-35",
+  "text": "Hai bên thống nhất lịch giao trước ba ngày.",
+  "label": "harmless",
+  "form": "idiom"
+ },
+ {
+  "id": "t-36",
+  "text": "Dễ trầy, nhất là khi kéo ghế không có đệm.",
+  "label": "harmless",
+  "form": "idiom"
+ },
+ {
+  "id": "t-37",
+  "text": "Chúng tôi không nhận mình là tốt nhất, mời bạn xem mẫu rồi so.",
+  "label": "harmless",
+  "form": "negated"
+ },
+ {
+  "id": "t-38",
+  "text": "Không có loại sơn nào chống thấm tuyệt đối, cần bảo trì hằng năm.",
+  "label": "harmless",
+  "form": "negated"
+ },
+ {
+  "id": "t-39",
+  "text": "dung tin ai noi re nhat, hay xin bao gia day du",
+  "label": "harmless",
+  "form": "negated"
+ },
+ {
+  "id": "t-40",
+  "text": "Loại ghế nào tốt nhất cho người đau lưng? Hãy hỏi bác sĩ của bạn.",
+  "label": "harmless",
+  "form": "question"
+ },
+ {
+  "id": "t-41",
+  "text": "Làm sao chọn kích thước phù hợp nhất với phòng của bạn?",
+  "label": "harmless",
+  "form": "question"
+ },
+ {
+  "id": "t-42",
+  "text": "Bảo hành 100% linh kiện trong 12 tháng theo phiếu.",
+  "label": "harmless",
+  "form": "idiom"
+ },
+ {
+  "id": "t-43",
+  "text": "Hoàn tiền 100% nếu giao sai mẫu đã chốt.",
+  "label": "harmless",
+  "form": "procedure"
+ },
+ {
+  "id": "t-44",
+  "text": "Ghế gỗ sồi, cao 45 cm, giá 1.250.000 đồng một chiếc.",
+  "label": "harmless",
+  "form": "plain"
+ },
+ {
+  "id": "t-45",
+  "text": "Nhận vệ sinh máy lạnh tại nhà, báo giá trước khi làm.",
+  "label": "harmless",
+  "form": "plain"
+ },
+ {
+  "id": "t-46",
+  "text": "Ao thun cotton, du size, doi trong 7 ngay",
+  "label": "harmless",
+  "form": "plain"
+ }
+]
