@@ -21,6 +21,8 @@ the requests the application builds today with the recorded ones. It makes no mo
 """
 import json
 import os
+import subprocess
+import sys
 from dataclasses import replace
 from pathlib import Path
 from time import monotonic
@@ -45,6 +47,15 @@ GROUPS = ("research", "strategy", "measurement")
 BRIEF = ("id", "revision", "digest", "objective", "target_outcome", "duration_days")
 FROZEN = ("v2-01", "v2-03", "v2-05", "v2-07", "v2-09")
 HOLDOUT = ("seller-01", "materials-01", "service-01", "inhouse-01", "agency-01")
+
+
+@pytest.fixture(scope="module", autouse=True)
+def released_strategy_workflow():
+    """A new disposable database holds only the releases the lab publishes by default; this journey needs the released WF-03@3 as well."""
+    if os.getenv("AMC_TEST_PG") and os.getenv("AMC_BENCHMARK_EVIDENCE"):
+        database = os.environ["AMC_MIGRATION_DSN"].rsplit("/", 1)[1]
+        assert database.startswith("amc_test"), database
+        subprocess.run([sys.executable, "migrations/apply.py", "--publish-registry", "catalog/research-strategy-v3.json"], cwd=ROOT, check=True)
 
 
 def briefs():
