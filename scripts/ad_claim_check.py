@@ -7,7 +7,11 @@ One AI wrote the sentences, the labels and the candidate rule. The numbers compa
   python -X utf8 scripts/ad_claim_check.py holdout
 
 The rule in use is app/workforce_evidence.py (frozen). The candidate below lives here only: no screen and no check of the product uses it.
-The labels were committed before the candidate (5c846fbb). The held-out part was written by a separate agent that had not seen any rule."""
+The labels were committed before the candidate (5c846fbb, then ddaf4411, 41 seconds apart): Git shows the order, not what the author had in mind.
+The held-out part was written by a separate agent told to open no other file; that is our statement, nobody else can check it. The team
+ran it once and kept the result; the reviewer repeated it unchanged and got the same totals. By now it is a regression check, not unseen data.
+Known limit, left as it is because the held-out part has been seen: of each pattern only the first hit in a sentence is read, so a denied hit
+hides a later one ("không phải tốt nhất, nhưng bền nhất")."""
 import argparse
 import json
 from pathlib import Path
