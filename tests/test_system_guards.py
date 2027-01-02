@@ -4,6 +4,7 @@ event has a time and nobody changes or deletes it.
 The replies come from a loopback HTTP server that stands in for the model endpoint, so the real client code reads them. No model runs."""
 
 import json
+import os
 import re
 from contextlib import closing, contextmanager
 from dataclasses import replace
@@ -12,7 +13,9 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from threading import Thread
+from types import SimpleNamespace
 
+import psycopg
 import pytest
 from sqlalchemy import create_engine, text
 from sqlalchemy.exc import DBAPIError
@@ -20,6 +23,7 @@ from sqlalchemy.orm import Session
 
 from agency_fixtures import account, create
 from identity_fixtures import invite_member
+from app import dynamic_plan, registry_adapters
 from app.access import set_context
 from app.database import engine, get_db, prepare_database
 from app.main import app
@@ -27,7 +31,7 @@ from app.models import AuditEvent
 from app.pool_worker import run_job
 from app.production_landing import produce
 from app.system_guards import receive
-from app.workforce_gateway import CORE, GatewayError
+from app.workforce_gateway import CORE, GatewayError, infer
 from app.workforce_worker import process_one
 from test_workforce import LOCAL, call_model, make_due, submit_and_start, workforce as workforce  # noqa: F401
 
@@ -98,6 +102,78 @@ def test_runaway_nesting_is_refused_and_unusual_valid_text_is_not():
     fine = {"plan": "Giá < 90.000 đ \U0001f4d3\n C:\\u0000", "source_ids": ["S1"]}
     with endpoint(lambda body: json.dumps(fine)) as config:
         assert receive(config, REQUEST) == (fine, 90, 36)
+
+
+def asked(properties, name="c3_skills_strategy"):
+    schema = {"type": "object", "properties": properties, "required": list(properties), "additionalProperties": False}
+    return {"messages": [], "max_tokens": 640, "response_format": {"type": "json_schema", "json_schema": {"name": name, "strict": True, "schema": schema}}}
+
+
+STRATEGY = {  # as the skill author wrote them, with one nested object and one list of objects
+    "positioning": {"type": "string"}, "rationale": {"type": "string"}, "channel_choice": {"type": "string"},
+    "steps": {"type": "array", "items": {"type": "object", "properties": {"measure": {"type": "string"}, "act": {"type": "string"}, "aim": {"type": "string"}}}},
+    "owner": {"type": "object", "properties": {"role": {"type": "string"}, "day": {"type": "string"}}},
+    "source_ids": {"type": "array", "items": {"type": "string", "enum": ["S2", "S1"]}},
+}
+SETTLED = ["owner", "steps", "rationale", "source_ids", "positioning", "channel_choice"]  # name length, then name: as jsonb gave it until now
+
+
+def turned(value):
+    """The same JSON with every object written in the opposite order; lists keep theirs."""
+    if isinstance(value, dict):
+        return {key: turned(value[key]) for key in reversed(value)}
+    return [turned(item) for item in value] if isinstance(value, list) else value
+
+
+def test_the_order_of_the_fields_the_model_fills_is_decided_in_the_code_and_not_by_the_storage():
+    """AD-51: two stored copies of one request differ only in the order of their keys, and the model is asked the same thing."""
+    written, sent = asked(STRATEGY), []
+
+    def answer(body):
+        sent.append(body["response_format"]["json_schema"]["schema"]["properties"])
+        return GOOD
+
+    with endpoint(answer) as config:
+        for body in (written, turned(written), json.loads(json.dumps(written, sort_keys=True))):
+            before = json.dumps(body)
+            receive(config, body)
+            assert json.dumps(body) == before  # the stored envelope, its digest and its cost stay as they were
+    assert [list(fields) for fields in sent] == [SETTLED] * 3
+    assert [[list(fields["steps"]["items"]["properties"]), list(fields["owner"]["properties"])] for fields in sent] == [[["act", "aim", "measure"], ["day", "role"]]] * 3
+    assert sent[0] == sent[1] == sent[2] == STRATEGY and sent[1]["source_ids"]["items"]["enum"] == ["S2", "S1"]
+
+
+def released_requests():
+    """The schema of every released role as its author wrote it, and the real request of the planner, whose tasks the frozen gateway orders itself."""
+    run = SimpleNamespace(knowledge={"sources": {"brand": {"excerpt": "fact"}}, "required_outputs": ["content", "seo"]}, checkpoints=[], plan=[], journal=[])
+    return [dynamic_plan.planner_body(run, "local"), *(asked({}, "released") | {"response_format": {"type": "json_schema", "json_schema": {
+        "name": name, "schema": registry_adapters.output_schema(adapter)}}} for name, adapter in registry_adapters.runtimes().items())]
+
+
+def test_the_settled_order_changes_no_request_that_the_pool_reads_from_postgresql():
+    """What the gateway sent for a stored request until AD-51 and what it sends now are the same bytes, for every released role."""
+    if not os.getenv("AMC_TEST_PG"):
+        pytest.skip("needs PostgreSQL")
+    with psycopg.connect(os.environ["AMC_MIGRATION_DSN"]) as conn:
+        stored = [conn.execute("select %s::jsonb", (json.dumps(body),)).fetchone()[0] for body in (asked(STRATEGY), *released_requests())]
+    print("requests compared:", len(stored))
+    assert len(stored) > 20
+    sent = []
+    with endpoint(lambda body: sent.append(json.dumps(body["response_format"])) or GOOD) as config:
+        for body in stored:
+            infer(config, json.loads(json.dumps(body)))
+            receive(config, body)
+    assert sent[::2] == sent[1::2]
+
+
+def test_the_planner_still_writes_the_identity_of_a_task_before_its_parents():
+    """The frozen gateway orders the tasks of a plan by `required`; the settled order must not undo that."""
+    task = {"key": {"type": "string"}, "skill_type": {"type": "string"}, "parents": {"type": "array", "items": {"type": "string"}}, "assignment": {"type": "string"}}
+    sent = []
+    plan = asked({"nodes": {"type": "array", "items": {"type": "object", "properties": task, "required": list(task)}}}, "planner")
+    with endpoint(lambda body: sent.append(body) or GOOD) as config:
+        receive(config, turned(plan) | {"response_format": turned(plan["response_format"])})
+    assert list(sent[0]["response_format"]["json_schema"]["schema"]["properties"]["nodes"]["items"]["properties"]) == list(task)
 
 
 def test_the_pool_worker_reports_an_unusable_reply_instead_of_stopping():

@@ -78,7 +78,7 @@ def test_every_model_server_of_the_project_starts_without_memory_of_earlier_call
 
 def test_a_model_server_started_with_other_settings_is_not_reused(tmp_path, monkeypatch):
     target = tmp_path / "lab.env"
-    auto_lab.write(target, auto_lab.secrets_of(target), {})
+    target.write_text("", encoding="utf-8")
     image, command = auto_lab.model_service()
     old = {"Config": {"Image": image, "Cmd": [part for part in command if part != "--no-cache-prompt"]}, "State": {"Running": True}}
     monkeypatch.setattr(auto_lab.subprocess, "run", lambda *args, **kwargs: None)
@@ -104,6 +104,28 @@ def test_a_reader_of_the_env_file_never_sees_half_of_it(tmp_path, monkeypatch):
     auto_lab.write(target, kept, {"PG_PORT": "6543"})
     assert seen == [(target, before, before.replace("5432", "6543"))] and target.read_text(encoding="utf-8") == seen[0][2]
     assert [path.name for path in tmp_path.iterdir()] == ["lab.env"]
+
+
+def test_an_open_reader_delays_the_env_file_and_does_not_stop_it(tmp_path, monkeypatch):
+    target = tmp_path / "lab.env"
+    kept = auto_lab.secrets_of(target)
+    auto_lab.write(target, kept, {"PG_PORT": "5432"})
+    readers, waits, replace = [target.open(encoding="utf-8")], [], os.replace
+
+    def refused_while_open(source, destination):  # what Windows does, on every system
+        if not readers[-1].closed:
+            raise PermissionError(5, "Access is denied")
+        replace(source, destination)
+
+    monkeypatch.setattr(auto_lab.os, "replace", refused_while_open)
+    monkeypatch.setattr(auto_lab.time, "sleep", lambda seconds: waits.append(seconds) or (len(waits) == 3 and readers[0].close()))
+    auto_lab.write(target, kept, {"PG_PORT": "6543"})
+    assert len(waits) == 3 and auto_lab.read(target)["PG_PORT"] == "6543"
+    with target.open(encoding="utf-8") as reader:
+        readers.append(reader)
+        with pytest.raises(PermissionError):
+            auto_lab.write(target, kept, {"PG_PORT": "7654"})
+    assert auto_lab.read(target)["PG_PORT"] == "6543" and [path.name for path in tmp_path.iterdir()] == ["lab.env"]
 
 
 def test_same_named_container_without_the_lab_label_is_untouched(monkeypatch):

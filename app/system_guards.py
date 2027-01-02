@@ -7,6 +7,10 @@ screens set textContent, and the landing page escapes every value.
 
 Before that it refuses an address that is not loopback, see `model_routing`: every reply of the product comes through here.
 
+Model request: the model fills the fields of a schema in the order the request lists them, and another order gives another draft.
+`settled` writes that order down here. It is the order PostgreSQL's jsonb happened to give until AD-51, so no draft changed, and it no
+longer depends on where or how a request was stored. Digests sort the keys, so they do not see it. See docs/WF03-FIELD-ORDER.md.
+
 Audit log: PostgreSQL gives the runtime login SELECT and INSERT on audit_events and nothing else. The triggers give a SQLite file the
 same rule. They need no migration: SQLite creates them at every start."""
 
@@ -22,6 +26,21 @@ from .workforce_gateway import GatewayError, infer
 NUL = re.compile(r"(?<!\\)(?:\\\\)*\\u0000")  # the escape itself, not a written backslash followed by "u0000"
 
 
+def settled(schema):
+    """A copy of a JSON schema with the properties of every object ordered by the length of their name, then by the name itself."""
+    if isinstance(schema, list):
+        return [settled(item) for item in schema]
+    if not isinstance(schema, dict):
+        return schema
+    result = {}
+    for key, value in schema.items():  # everything but the fields keeps its place
+        if key == "properties":
+            result[key] = {name: settled(value[name]) for name in sorted(value, key=lambda name: (len(name.encode()), name.encode()))}
+        else:
+            result[key] = settled(value)
+    return result
+
+
 def receive(config, body):
     """One reply of the model with its usage, or a GatewayError; the usage of a refused reply is kept."""
     from .model_routing import address_refusal
@@ -29,7 +48,7 @@ def receive(config, body):
         raise GatewayError(refused)
     usage = None
     try:
-        raw, inputs, outputs = infer(config, body)
+        raw, inputs, outputs = infer(config, {**body, "response_format": settled(body["response_format"])})
         usage = (None, inputs, outputs)
         written = json.dumps(raw, ensure_ascii=False, allow_nan=False)
         written.encode("utf-8")

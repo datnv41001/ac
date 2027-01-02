@@ -123,7 +123,14 @@ def write(target, kept, address):
     staged = target.with_name(f"{target.name}.{os.getpid()}.new")
     try:
         staged.write_text(lines, encoding="utf-8", newline="\n")
-        os.replace(staged, target)
+        for left in range(20, -1, -1):
+            try:
+                os.replace(staged, target)
+                break
+            except PermissionError:  # Windows refuses while a reader has the file open, which lasts a moment
+                if not left:
+                    raise
+                time.sleep(0.1)
     finally:
         staged.unlink(missing_ok=True)
 
