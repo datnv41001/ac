@@ -18,9 +18,10 @@ from .database import get_db
 from .knowledge_contracts import Input, Key, Ref
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import aware, canonical, conflict, digest, missing, parse_time, stamp
-from .models import Membership, User, new_id
+from .models import User, new_id
 from .period_report import ZONE
 from .security import current_user
+from .staff_directory import can_take_work
 from .work_order_delay import schedule
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/weekly-handovers", tags=["Weekly handover"])
@@ -143,8 +144,7 @@ def hand_over(campaign_id: str, body: Handover, s=Depends(_store(True, True))):
         if sorted(named) != sorted(needed):
             conflict("Name every open unit of the week exactly once: " + ", ".join(needed))
         for line in body.lines:
-            member = s.db.get(Membership, {"tenant_id": s.scope["tenant_id"], "user_id": line.receiver_id})
-            if not member or member.role not in ("owner", "admin", "editor"):
+            if not can_take_work(s.db, s.scope["tenant_id"], line.receiver_id):
                 conflict("The receiver is a member of staff who may write")
             if date.fromisoformat(line.new_due) < today:
                 conflict("The new day cannot lie in the past")

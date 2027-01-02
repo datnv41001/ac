@@ -206,7 +206,7 @@ READ_LINKS = {
         "weekly_handover::late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts weekly_handover::the_receiver_the_day_and_the_week_are_checked "
         "weekly_handover::work_nobody_reported_late_is_on_the_list_once_its_day_has_passed "
         "weekly_handover::a_unit_past_its_day_is_late_until_the_customer_side_accepted_it",
-        "", "Chưa có màn hình, chỉ dùng được qua API. Tình trạng hóa đơn và chi so với kế hoạch đọc ở màn khác; phiếu lập khi người duyệt yêu cầu, không chạy theo lịch."),
+        "", "Tình trạng hóa đơn và chi so với kế hoạch đọc ở màn khác; phiếu lập khi người duyệt yêu cầu, không chạy theo lịch."),
     "WF-24": link(
         "billing_callbacks::a_signed_callback_books_the_payment_and_the_refund_once_and_the_books_reconcile "
         "billing_callbacks::a_refund_recorded_by_hand_without_a_callback_is_named_until_the_provider_confirms_it",
@@ -243,7 +243,7 @@ SCREENS = {
     "WF-20": ("campaign-role-desk.js", "/inbox"),
     "WF-21": ("reviews.js", "/changes"),
     "WF-22": ("support-desk.js", "/support/incidents"),
-    "WF-23": (None, "/weekly-handovers"),
+    "WF-23": ("weekly-handover.js", "/weekly-handovers"),
     "WF-24": ("billing-callbacks.js", "/settle"),
 }
 

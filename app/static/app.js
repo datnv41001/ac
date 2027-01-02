@@ -105,6 +105,7 @@
   const rivalPrices = createRivalPrices(api);
   const brandMemory = createBrandMemory(api, options=>unsaved.mayLeave(options), board=>unsaved.hasPending(board));
   const optimizationQuestions = createOptimizationQuestions(api);
+  const weeklyHandover = createWeeklyHandover(api, options=>unsaved.mayLeave(options));
   const supportDesk = createSupportDesk(api);
   const supportOps = createSupportOps(api);
   const commercialDesk = createCommercialDesk(api);
@@ -127,6 +128,7 @@
     if(campaign)campaignEngine.openPlan(campaign.id,focus ? params.get('area') : null);
     if(campaign)brandMemory.follow(campaign.id,focus && params.get('area')==='memory');
     if(campaign)optimizationQuestions.follow(campaign.id);
+    if(focus)void weeklyHandover.follow(params);
   }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
@@ -148,7 +150,7 @@
     pick.focus();
   });
   // refresh() draws the other panels again and leaves these forms as they are.
-  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader';
+  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader,#weekly-handover';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -522,6 +524,7 @@
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);
+    weeklyHandover.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // every member of staff reads it
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId,manualRefresh);
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it

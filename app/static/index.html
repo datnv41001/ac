@@ -90,6 +90,8 @@
   <script src="/static/handoff-desk.js" defer></script>
   <link rel="stylesheet" href="/static/weekly-report.css">
   <script src="/static/weekly-report.js" defer></script>
+  <link rel="stylesheet" href="/static/weekly-handover.css">
+  <script src="/static/weekly-handover.js" defer></script>
   <link rel="stylesheet" href="/static/unsaved-guard.css">
   <script src="/static/unsaved-guard.js" defer></script>
   <link rel="stylesheet" href="/static/change-points.css">
@@ -499,6 +501,15 @@
           <div id="rival-board"></div>
         </section>
         <section id="weekly-report" data-screen="campaigns" class="panel" aria-label="Báo cáo tuần cho khách" hidden></section>
+        <section id="weekly-handover" data-screen="campaigns" class="engine-card" aria-labelledby="handover-title" tabindex="-1" hidden>
+          <h3 id="handover-title">Giao lại việc tồn trong tuần</h3>
+          <p class="work-intro">Việc trễ, bị trả lại hoặc phải làm lại có người nhận và ngày mới. Ngày hứa ban đầu vẫn được giữ.</p>
+          <div class="handover-bar"><label>Chiến dịch giao lại việc<select id="handover-campaign"></select></label><label>Tuần giao lại việc<select id="handover-week"></select></label></div>
+          <button id="handover-reload" type="button" class="secondary">Tải lại</button>
+          <p id="handover-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="handover-work"></div>
+          <div id="handover-list"></div>
+        </section>
         <section id="optimization-questions" data-screen="campaigns" class="engine-card" aria-labelledby="questions-title" hidden>
           <h3 id="questions-title">Giữ, đổi, dừng hay thử nghiệm</h3>
           <p class="work-intro">Đặt câu hỏi trước khi có số liệu. Đến hạn, xem lý do tạm dừng tại HOLD.</p>

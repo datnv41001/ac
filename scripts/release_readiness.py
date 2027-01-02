@@ -124,7 +124,7 @@ ROWS = {
     "WF-09": ("G-KN", "", ""), "WF-10": ("G-KN", "", "community"), "WF-11": ("G-KN", "", "page-check page-proposals"), "WF-12": ("G-KN", "", ""),
     "WF-13": ("G-KN", "", ""), "WF-14": ("G-KN G-PL", "", "contact-sequences"), "WF-15": ("G-PL", "", ""), "WF-16": ("G-KN", "", "case-splits"),
     "WF-17": ("G-KN", "", ""), "WF-18": ("G-KN", "", ""), "WF-19": ("G-KN", "", ""), "WF-20": ("G-KN G-PL", "", ""),
-    "WF-21": ("", "", ""), "WF-22": ("G-PH G-HT", "", ""), "WF-23": ("", "", "weekly-handovers"), "WF-24": ("G-TT", "", ""),
+    "WF-21": ("", "", ""), "WF-22": ("G-PH G-HT", "", ""), "WF-23": ("", "", ""), "WF-24": ("G-TT", "", ""),
 }
 
 # Tests that walk the one piece of work each bound role really receives. The replies in them are fixed by the test, not written by a model.

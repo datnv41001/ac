@@ -28,7 +28,7 @@ Chưa sửa vì cần thay đổi lớn:
 ## Bản đồ
 
 <!-- BEGIN AMC GENERATED JOURNEY MAP -->
-Mức của 10 hành trình: L1 2, L2 5, L3 3.
+Mức của 10 hành trình: L1 2, L2 4, L3 4.
 
 | Hành trình | Workflow · module | Người tiếp quản | Mức | Còn thiếu |
 |---|---|---|---|---|
@@ -39,7 +39,7 @@ Mức của 10 hành trình: L1 2, L2 5, L3 3.
 | J05 Tôi muốn sản xuất nội dung đa kênh. | WF-07, WF-08, WF-09 · MKT-07, MKT-08, MKT-09 | Biên tập viên đọc quyết định của khách trên đúng phiên bản | L3 | Chưa đăng lên kênh thật. Hình và video do bộ dựng tất định vẽ. |
 | J06 Tôi muốn mở rộng thị trường. | WF-03, WF-07 · MKT-20, MKT-01 | Người duyệt nhận bản dịch còn đủ giá, đơn vị và điều kiện | L1 | Sản phẩm giúp đưa nội dung sang ngôn ngữ khác, chưa giúp chọn thị trường nào để mở rộng. Chỉ có tiếng Việt và tiếng Anh. Nghiên cứu thị trường mới do người làm và nhập nguồn. |
 | J07 Tôi muốn xây dựng kế hoạch marketing theo ngân sách. | WF-04, WF-12 · MKT-05, MKT-10, MKT-19 | Người duyệt khác ký chiến lược và trần chi | L3 | Tiền trong lab là tiền mô phỏng. Chưa nối tài khoản quảng cáo thật. |
-| J08 Tôi muốn quản lý cả phòng marketing. | WF-23, WF-18, WF-22 · SAA-09, AGY-06 | Người được giao bấm nhận việc với ngày hoàn thành mới | L2 | Phiếu bàn giao tuần do người duyệt lập, không chạy theo lịch. Chỉ có API, chưa có màn hình: bàn giao việc trễ trong tuần. |
+| J08 Tôi muốn quản lý cả phòng marketing. | WF-23, WF-18, WF-22 · SAA-09, AGY-06 | Người được giao bấm nhận việc với ngày hoàn thành mới | L3 | Phiếu bàn giao tuần do người duyệt lập, không chạy theo lịch. |
 | J09 Tôi muốn thuê AMC thực hiện một công việc marketing. | WF-01, WF-21, WF-24 · AGY-02, AGY-03, AGY-04 | Liên hệ của khách đặt hàng và ký; nhân viên viết phạm vi công việc | L2 | Chữ ký là xác nhận trong hệ thống, chưa phải chữ ký số. Chưa thu tiền thật. Chỉ có API, chưa có màn hình: trả lời câu hỏi đầu vào. |
 | J10 Tôi muốn biết tiền marketing đã mang lại kết quả gì. | WF-17, WF-18 · MKT-17, MKT-18, AGY-07 | Khách đọc báo cáo đã duyệt; báo cáo ghi tên người làm việc tiếp theo | L2 | Người được ghi tên chưa bấm nhận việc ngay trong báo cáo; thao tác nhận việc mới có ở phiếu bàn giao tuần (J08). Doanh thu chỉ có khi có biên nhận bán hàng hoặc tệp số liệu. Chưa đối chiếu sao kê ngân hàng. Chỉ có API, chưa có màn hình: báo cáo theo tháng; chi phí theo khách. |
 

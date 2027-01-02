@@ -1,0 +1,17 @@
+/* The weekly handover: where its parts stand. Colours, corners and letters come from the shared sheets. */
+#weekly-handover{min-width:0;overflow-wrap:anywhere}
+.handover-bar{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:12px}
+.handover-bar label{flex:1 1 16rem;min-width:0}
+#weekly-handover :is(select,input,textarea,button){min-height:44px}
+#weekly-handover form>button{justify-self:start}
+#weekly-handover :is(h4,h5){margin:0}
+.handover-line{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 12px;min-width:0;margin:0;padding:12px 0 16px;border:0;border-top:1px solid var(--border)}
+.handover-line legend{float:left;grid-column:1/-1;padding:0;font-weight:600}
+.handover-line :is(.handover-facts,label:last-of-type,.engine-error){grid-column:1/-1}
+#weekly-handover .engine-error[hidden]{display:none}
+.handover-sheet{margin-top:16px}
+.handover-head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.handover-row{padding:12px 0;border-top:1px solid var(--border)}
+#weekly-handover .handover-row p,.handover-facts p{margin:4px 0 0}
+.handover-mine{padding-top:12px;border-top:1px solid var(--border)}
+@media(max-width:700px){.handover-line{grid-template-columns:minmax(0,1fr)}}

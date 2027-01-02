@@ -3,9 +3,11 @@
 A late input and rework are recorded with the sandbox commands of an approved plan. The approver reads the work of the week, names who
 takes each open unit and its new day, and the person named accepts. The list is derived from the journal, so it cannot be left out.
 """
+from concurrent.futures import ThreadPoolExecutor
 from datetime import date, datetime, timedelta, timezone
 from uuid import uuid4
 
+from fastapi.testclient import TestClient
 import pytest
 
 from agency_fixtures import account
@@ -134,6 +136,22 @@ def test_only_approvers_hand_over_and_other_customers_and_tenants_reach_nothing(
     assert week.hand(work, lines, root=elsewhere).status_code == 409
     assert api.post(f"{elsewhere}/weekly-handovers/{handover['id']}/accept", headers=week.editor["headers"],
                     json={"key": uuid4().hex, "digest": handover["digest"]}).status_code == 404
+
+
+def test_two_approvers_or_two_windows_of_the_receiver_at_the_same_moment_write_once(api, agency):
+    week = Week(api, agency)
+    week.sandbox("delay_work_order", package_id="calendar", slip_days=1, reason="Chờ lịch quay")
+    work, lead = accepted(week.work()), reader(api, week.owner, "admin")
+
+    def together(send, calls):
+        with ThreadPoolExecutor(len(calls)) as pool:  # the SQLite arm holds one connection, so it takes them in turn
+            return list((map if isinstance(api, TestClient) else pool.map)(send, calls))
+    answers = together(lambda who: week.hand(work, [week.line("calendar")], who), [week.owner, lead] * 2)
+    assert sorted(a.status_code for a in answers) == [201, 409, 409, 409], [a.text for a in answers]
+    [handover] = accepted(week.listed())
+    answers = together(lambda _: week.accept(handover), range(4))
+    assert sorted(a.status_code for a in answers) == [200, 409, 409, 409], [a.text for a in answers]
+    assert accepted(week.listed())[0]["lines"][0]["accepted_at"]
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
