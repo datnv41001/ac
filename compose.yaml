@@ -85,7 +85,8 @@ services:
   model:
     profiles: ["local-model"]
     image: ghcr.io/ggml-org/llama.cpp:server@sha256:20db01dc9a92bff54a5b9fe4078caa52be6a0c1fa73859c6449e25b9cb67f998
-    command: ["-m", "/models/workforce.gguf", "--alias", "amc-local", "--host", "0.0.0.0", "--port", "8080", "-c", "8192", "-np", "1"]
+    # The two cache flags keep earlier calls out of the next answer (AD-50); drop them to get the faster, history-dependent server back.
+    command: ["-m", "/models/workforce.gguf", "--alias", "amc-local", "--host", "0.0.0.0", "--port", "8080", "-c", "8192", "-np", "1", "--no-cache-prompt", "--cache-ram", "0", "--no-ui", "--no-slots"]
     volumes:
       - ./models:/models:ro
 

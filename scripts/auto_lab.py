@@ -119,7 +119,13 @@ def secrets_of(target):
 def write(target, kept, address):
     model = {MODEL_URL: f"http://127.0.0.1:{port('model')}/v1"} if running("model") else {}
     lines = "".join(f"{key}={value}\n" for key, value in {**kept, **address, **model}.items())
-    target.write_text(lines, encoding="utf-8", newline="\n")
+    # Another run may source this file at any moment, so it changes in one step.
+    staged = target.with_name(f"{target.name}.{os.getpid()}.new")
+    try:
+        staged.write_text(lines, encoding="utf-8", newline="\n")
+        os.replace(staged, target)
+    finally:
+        staged.unlink(missing_ok=True)
 
 
 def up(path):
@@ -193,7 +199,10 @@ def model_up(path):
     subprocess.run([sys.executable, "scripts/fetch_workforce_model.py"], cwd=ROOT, check=True)
     image, command = model_service()
     name = LAB["model"][0]
-    if not container("model"):
+    found = container("model")
+    if found and (found["Config"]["Image"], found["Config"]["Cmd"]) != (image, command):
+        raise RuntimeError(f"{name} runs with other settings than compose.yaml; run model-down first, when nobody uses it")
+    if not found:
         docker(
             "run", "--detach", "--rm", "--name", name, "--label", LABEL, "-p", "127.0.0.1::8080",
             "--volume", f"{ROOT / 'models'}:/models:ro", image, *command,

@@ -5,6 +5,7 @@ import hmac
 import json
 import os
 from pathlib import Path
+import re
 import subprocess
 import sys
 import time
@@ -61,6 +62,48 @@ def test_model_service_comes_from_the_pinned_compose_definition():
     image, command = auto_lab.model_service()
     assert image.startswith("ghcr.io/ggml-org/llama.cpp:server@sha256:")
     assert command[:2] == ["-m", "/models/workforce.gguf"] and "--host" in command
+
+
+REPEATABLE = ("--no-cache-prompt", "--cache-ram 0")  # nothing of an earlier call may reach the next one
+
+
+def test_every_model_server_of_the_project_starts_without_memory_of_earlier_calls():
+    """AD-50: the same request gives the same output whatever the server did before. The CI override replaces the whole command."""
+    _, command = auto_lab.model_service()
+    parallel = (ROOT / "tests/compose_parallel_model.yaml").read_text(encoding="utf-8")
+    for line in (" ".join(command), " ".join(re.findall(r'"([^"]*)"', parallel))):
+        assert all(flag in line for flag in (*REPEATABLE, "--no-ui")), line
+    assert "--no-slots" in command  # the override keeps --slots: tests/parallel_model_smoke.py watches both slots
+
+
+def test_a_model_server_started_with_other_settings_is_not_reused(tmp_path, monkeypatch):
+    target = tmp_path / "lab.env"
+    auto_lab.write(target, auto_lab.secrets_of(target), {})
+    image, command = auto_lab.model_service()
+    old = {"Config": {"Image": image, "Cmd": [part for part in command if part != "--no-cache-prompt"]}, "State": {"Running": True}}
+    monkeypatch.setattr(auto_lab.subprocess, "run", lambda *args, **kwargs: None)
+    monkeypatch.setattr(auto_lab, "container", lambda kind: old)
+    monkeypatch.setattr(auto_lab, "port", lambda kind: pytest.fail("an old server must not be used"))
+    with pytest.raises(RuntimeError, match="other settings.*model-down"):
+        auto_lab.model_up(target)
+    assert auto_lab.MODEL_URL not in auto_lab.read(target)
+
+
+def test_a_reader_of_the_env_file_never_sees_half_of_it(tmp_path, monkeypatch):
+    target = tmp_path / "lab.env"
+    kept = auto_lab.secrets_of(target)
+    auto_lab.write(target, kept, {"PG_PORT": "5432"})
+    before, seen = target.read_text(encoding="utf-8"), []
+    replace = os.replace
+
+    def watched(source, destination):
+        seen.append((Path(destination), target.read_text(encoding="utf-8"), Path(source).read_text(encoding="utf-8")))
+        replace(source, destination)
+
+    monkeypatch.setattr(auto_lab.os, "replace", watched)
+    auto_lab.write(target, kept, {"PG_PORT": "6543"})
+    assert seen == [(target, before, before.replace("5432", "6543"))] and target.read_text(encoding="utf-8") == seen[0][2]
+    assert [path.name for path in tmp_path.iterdir()] == ["lab.env"]
 
 
 def test_same_named_container_without_the_lab_label_is_untouched(monkeypatch):
