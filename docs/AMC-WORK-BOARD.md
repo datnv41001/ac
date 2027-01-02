@@ -64,7 +64,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Chưa làm | Đã giao trên codex/F1, ba691378. Chặn lệnh cũ, giữ biên nhận. Hàm PostgreSQL v10 giữ 387 bản ghi khi nâng cấp. Chờ ghép và kiểm chéo. | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Chưa làm | Đã giao trên codex/F1, 169aa890. Hai CSDL, phân quyền, in thử Chromium và giao diện đạt 21 phép kiểm. Chờ ghép sau A1b. | – |
 | **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chưa làm | – | – |
-| **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | – | Luật sư, trước khi dùng với khách thật |
+| **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | Chờ B1 và kiểm chéo A2 để nối quyền liên hệ theo đúng nơi nhận yêu cầu. | Luật sư, trước khi dùng với khách thật |
 | **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14 | – |
 | **A11** Ghi nhanh yêu cầu từ điện thoại, tin nhắn, cửa hàng | 2 | ● | Codex | A1b, B1, B4, C1 | Chưa làm | – | – |
 | **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chưa làm | – | – |
@@ -72,9 +72,9 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chưa làm | – | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
 | **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Đang làm | – | – |
-| **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Chưa làm | Đang chuẩn bị báo giá nhiều dòng trên codex/F1 sau A2. Chưa bàn giao. | – |
+| **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Chưa làm | Đã giao trên codex/F1, 4dadb18b. Ba dòng qua SQLite, PostgreSQL và Chromium. Đã kiểm tách tổ chức và thu hồi nguồn. Chờ ghép sau A2. | – |
 | **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chưa làm | Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4 | – |
-| **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | – | Kế toán: thuế suất, cách làm tròn |
+| **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | Đang làm trên codex/F1, ea149306. 13 phép kiểm tính thử đạt. Còn phân quyền, lưu phiên bản, duyệt, tích hợp bảng giá và in. Cần bộ số đối chiếu từ kế toán. | Kế toán: thuế suất, cách làm tròn |
 | **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chưa làm | – | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
 | **B7** Biết tiền về từ đâu và khoản nào chưa xác định | 4 | ● | Codex | B8, A11, C2, A3d | Chưa làm | – | – |
@@ -138,6 +138,9 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 17:52 · B4 · điều phối · Chưa làm → Chưa làm · Chờ B1 và kiểm chéo A2 để nối quyền liên hệ theo đúng nơi nhận yêu cầu.
+- 02/01/2027 17:52 · A3c · điều phối · Chưa làm → Chưa làm · Đang làm trên codex/F1, ea149306. 13 phép kiểm tính thử đạt. Còn phân quyền, lưu phiên bản, duyệt, tích hợp bảng giá và in. Cần bộ số đối chiếu từ kế toán.
+- 02/01/2027 17:52 · A3a · điều phối · Chưa làm → Chưa làm · Đã giao trên codex/F1, 4dadb18b. Ba dòng qua SQLite, PostgreSQL và Chromium. Đã kiểm tách tổ chức và thu hồi nguồn. Chờ ghép sau A2.
 - 02/01/2027 17:40 · A3a · điều phối · Chưa làm → Chưa làm · Đang chuẩn bị báo giá nhiều dòng trên codex/F1 sau A2. Chưa bàn giao.
 - 02/01/2027 17:40 · A2 · điều phối · Chưa làm → Chưa làm · Đã giao trên codex/F1, 169aa890. Hai CSDL, phân quyền, in thử Chromium và giao diện đạt 21 phép kiểm. Chờ ghép sau A1b.
 - 02/01/2027 17:40 · A1b · điều phối · Chưa làm → Chưa làm · Đã giao trên codex/F1, ba691378. Chặn lệnh cũ, giữ biên nhận. Hàm PostgreSQL v10 giữ 387 bản ghi khi nâng cấp. Chờ ghép và kiểm chéo.
