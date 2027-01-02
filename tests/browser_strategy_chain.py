@@ -18,6 +18,7 @@ from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
+import psycopg
 import pytest
 from playwright.sync_api import expect, sync_playwright
 
@@ -30,6 +31,7 @@ from browser_strategy_provenance import campaign_with_waiting_document, commissi
 from browser_workspace_journey import setup_approved_plan
 from fixture_model import fixture_model
 from knowledge_fixtures import accepted
+from migrations.apply import publish_registry
 from scripts.model_replay import send, variant
 from scripts.provenance_chain import PLAN_FIELDS, evaluate, from_database, from_evidence
 from strategy_measurement import drive
@@ -57,11 +59,12 @@ def chosen_model():
 
     # The container must be the one that publishes the address this run asks.
     assert docker("port", container, "8080/tcp").splitlines()[0].rsplit(":", 1)[1] == url.rsplit(":", 1)[1].split("/")[0]
+    weights = docker("exec", container, "sha256sum", "/models/workforce.gguf").split()[0]  # reads the whole file, so before any timed call
     returned = send(url, known["payload"])
     yield url, {**facts, "server": {
         "build": facts["build"], "image": docker("inspect", "--format", "{{.Config.Image}}", container).rpartition("@")[2],
         "command": json.loads(docker("inspect", "--format", "{{json .Config.Cmd}}", container)),
-        "mounted_weights": docker("exec", container, "sha256sum", "/models/workforce.gguf").split()[0],
+        "mounted_weights": weights,
         "known_answer": {"request": known["key"], "recorded": known["variant"], "returned": variant(returned["choices"][0]["message"]["content"])}}}
 
 
@@ -87,6 +90,9 @@ def test_from_the_approved_plan_to_the_customers_answer_and_back(api, tmp_path):
     client, brand = studio(api, base, owner, author, recipient, "Nội thất Mộc")
     campaign, _ = campaign_with_waiting_document(api, base, owner, author, brand, recipient, "Phòng thu Hà Nội")
     release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
+    with psycopg.connect(os.environ["AMC_MIGRATION_DSN"]) as db:  # the reviewed file of the repository, into this run's own database only
+        assert db.info.dbname.startswith("amc_test")
+        publish_registry(db, release)
     accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
     accepted(api.put(base + "/workforce/registry/" + campaign["id"], headers=owner["headers"], json={
         "action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
