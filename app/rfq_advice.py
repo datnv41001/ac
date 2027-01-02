@@ -5,6 +5,7 @@ from fastapi import HTTPException
 from sqlalchemy import select
 
 from . import knowledge_models as m, rfq_alternatives, rfq_permission, rfq_solution
+from .business_intake import words
 from .company_objectives import check_company_reference
 from .knowledge_contracts import Target
 from .knowledge_store import canonical, conflict, digest, in_window
@@ -14,8 +15,6 @@ from .workspace_records import WorkspaceRecord
 
 QUESTIONS = {
     "quantity": "Anh/chị muốn đặt bao nhiêu theo đơn vị bán?",
-    "location": "Anh/chị muốn nhận hàng ở khu vực nào?",
-    "required_date": "Anh/chị cần hàng vào ngày nào?",
     "commercial_moq": "Anh/chị có thể điều chỉnh số lượng để đáp ứng mức đặt tối thiểu không?",
     "budget": "Anh/chị muốn cân nhắc trong khoảng ngân sách nào?",
     "decision_maker": "Ai sẽ cùng xem xét và phê duyệt phương án?",
@@ -58,7 +57,8 @@ def advice(desk, user, value, sources, *, writing=False):
         return result
     # A new command already checked consent under the client lock. Never trust the browser's copy.
     keys = [*value["missing"], "budget", "decision_maker"]
-    result.update(state="source_unavailable", questions=[{"key": k, "text": QUESTIONS[k], "required": k in value["missing"]} for k in keys if k in QUESTIONS])
+    asked = QUESTIONS | {k: words(value["unit"])[k] for k in ("location", "required_date")}
+    result.update(state="source_unavailable", questions=[{"key": k, "text": asked[k], "required": k in value["missing"]} for k in keys if k in asked])
     if not src:
         return result
     plan = bound_plan(desk, value)

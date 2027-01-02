@@ -5,6 +5,7 @@ import unicodedata
 from fastapi import HTTPException
 
 from . import knowledge_models as m
+from .business_intake import words
 from .campaign_operations_crm import DISCRETE_UNITS
 from .commercial_scope import same_placement
 from .knowledge_authority import check_assertion
@@ -117,10 +118,10 @@ def draft(store, plan, value, unit):
                   "Nếu nhu cầu hoặc nguồn thay đổi, lập bản mới để duyệt lại."]
     else:
         mode = "review_terms"
-        script = (f"Anh/chị xác nhận giúp tôi nhu cầu {quantity} {unit}, nơi nhận và ngày cần hàng. "
+        script = (f"Anh/chị xác nhận giúp tôi nhu cầu {quantity} {unit}, {words(value["unit"])["confirm"]}. "
                   "Tôi sẽ kiểm tra điều kiện cung ứng trước khi trình phương án.")
         reference = estimate(store, plan, value, price_digest)
-        checks = ["Xác minh nơi nhận và lịch giao với bộ phận phụ trách."]
+        checks = [words(value["unit"])["check"]]
         if value["state"] == "assigned":
             checks.append("Tiếp nhận phiếu trước khi lập báo giá.")
         elif not reference:

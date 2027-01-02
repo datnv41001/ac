@@ -138,7 +138,9 @@ def compose_assets(plan):
     cta = action_label(action, plan["locale"], offer)
     channels_text = ", ".join(channels)
     copy = {
-        "social": ("Nội dung mạng xã hội", f"{buyer} đang cân nhắc {offer}? {cta} để trao đổi nhu cầu về sản phẩm và điều kiện áp dụng."),
+        "social": ("Nội dung mạng xã hội", f"{buyer} đang cân nhắc {offer}? " + (
+            f"Xem điều kiện áp dụng trước khi mua. {cta}." if action == "purchase" else
+            f"{cta} để trao đổi nhu cầu về sản phẩm và điều kiện áp dụng.")),
         "ad": ("Nội dung quảng cáo", f"{offer} dành cho {buyer}. {cta}."),
         "creative_brief": (
             "Brief sản xuất hình ảnh",
@@ -153,7 +155,8 @@ def compose_assets(plan):
     }
     if not vi:
         copy = {
-            "social": ("Social post", f"Is {offer} on your shortlist? {cta} to discuss the requirements and terms for {buyer}."),
+            "social": ("Social post", f"Is {offer} on your shortlist? " + (
+                f"Check the applicable terms before you buy. {cta}." if action == "purchase" else f"{cta} to discuss the requirements and terms for {buyer}.")),
             "ad": ("Ad copy", f"{offer} for {buyer}. {cta}."),
             "creative_brief": (
                 "Creative brief",

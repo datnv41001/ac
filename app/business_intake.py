@@ -1,5 +1,6 @@
 """Plan-approved synthetic buyer intake. The issued schema travels with the page and CRM receipt."""
 from decimal import Decimal
+from math import ceil
 import re
 import unicodedata
 from typing import Annotated, Literal
@@ -24,6 +25,17 @@ LABELS = {
     "site": ("địa điểm", "location"), "receiving_shift": ("ca nhận hàng cần quan sát", "receiving shift to observe"),
     "preferred_time": ("khung giờ mong muốn", "preferred time"),
 }
+# Only goods travel to an area and arrive on a day. What is used over time, or done for people, is asked for in its own words.
+WORDS = {
+    "use": {"destination": ("nơi sử dụng", "place of use"), "need_date": ("thời điểm bắt đầu sử dụng", "start date"),
+            "location": "Anh/chị sẽ sử dụng ở đâu?", "required_date": "Anh/chị muốn bắt đầu sử dụng từ ngày nào?",
+            "confirm": "nơi sử dụng và ngày bắt đầu sử dụng", "check": "Xác minh nơi sử dụng và ngày bắt đầu với bộ phận phụ trách."},
+    "work": {"destination": ("nơi thực hiện", "place of the service"), "need_date": ("thời điểm thực hiện", "service date"),
+             "location": "Anh/chị muốn thực hiện ở đâu?", "required_date": "Anh/chị muốn thực hiện vào ngày nào?",
+             "confirm": "nơi và ngày thực hiện", "check": "Xác minh nơi và lịch thực hiện với bộ phận phụ trách."},
+    "goods": {"location": "Anh/chị muốn nhận hàng ở khu vực nào?", "required_date": "Anh/chị cần hàng vào ngày nào?",
+              "confirm": "nơi nhận và ngày cần hàng", "check": "Xác minh nơi nhận và lịch giao với bộ phận phụ trách."},
+}
 LOCATIONS = (("north", "Cơ sở thử A", "Test site A"), ("south", "Cơ sở thử B", "Test site B"))
 DAYS = (("2", "Sau hai ngày", "In two days"), ("7", "Sau một tuần", "In one week"))
 SHIFTS = (("morning", "Ca sáng", "Morning shift"), ("evening", "Ca chiều", "Evening shift"), ("night", "Ca đêm", "Night shift"))
@@ -42,17 +54,23 @@ BUYER_REQUEST = re.compile(
 )
 
 
+def words(unit):
+    """How to ask about a place and a day for what is sold by this unit."""
+    return WORDS["use" if unit in {"subscription_month", "subscription_year"} else "work" if unit in {"participant", "service", "visit"} else "goods"]
+
+
 def submitted_fields(intent, *, strict=False):
     lookup = {label: key for key, names in LABELS.items() for label in names}
+    lookup |= {label: key for asked in WORDS.values() for key in ("destination", "need_date") for label in asked.get(key, ())}
     result = []
     for item in intent.get("requirements", []):
-        words = unicodedata.normalize("NFC", item).casefold().strip().rstrip(".")
-        match = re.search(r"(?:^|, | và | and )(?:ghi|cung cấp|gửi kèm|include|provide) (.+)$", words)
+        said = unicodedata.normalize("NFC", item).casefold().strip().rstrip(".")
+        match = re.search(r"(?:^|, | và | and )(?:ghi|cung cấp|gửi kèm|include|provide) (.+)$", said)
         if match:
             values = re.split(r",\s*| và | and ", match[1])
             if all(value in lookup for value in values):
                 result.extend(lookup[value] for value in values)
-            elif strict and BUYER_REQUEST.search(words[:match.start()]):
+            elif strict and BUYER_REQUEST.search(said[:match.start()]):
                 conflict("The buyer request includes an unsupported intake field. Clarify the brief before approving a plan")
     return list(dict.fromkeys(result))
 
@@ -70,10 +88,12 @@ def issue(plan, projection, selection, source):
     if (not set(ids) <= allowed or len(set(mappings)) != len(ids)
             or not set(brief_fields) <= {f.id for f in chosen if f.required} or not any(f.required for f in chosen)):
         conflict("Choose distinct fields for this buyer journey and retain the required fields from the brief")
+    thresholds = {Decimal(str(f["price"]["moq"])) for f in projection["facts"]
+                  if f.get("price") and f["price"].get("moq") is not None and f["price"]["unit"] == unit}
     fields = []
     for choice in chosen:
         target, options = FIELDS[choice.id]
-        field = {"id": choice.id, "required": choice.required, "label": LABELS[choice.id][0 if vi else 1],
+        field = {"id": choice.id, "required": choice.required, "label": words(unit).get(choice.id, LABELS[choice.id])[0 if vi else 1],
                  "maps_to": target, "type": "enum" if options else "integer"}
         if options:
             field["options"] = [{"value": value, "label": local if vi else en} for value, local, en in options]
@@ -81,10 +101,9 @@ def issue(plan, projection, selection, source):
             unit_label = c3_assets.lexicon(plan["locale"])["units"].get(unit, unit)
             if vi and unit in {"service", "visit"}:
                 unit_label = {"service": "dịch vụ", "visit": "lượt"}[unit]
-            field.update(unit=unit, unit_label=unit_label, minimum=1, maximum=100)
+            # A hundred times the smallest order, so that a buyer can always reach it.
+            field.update(unit=unit, unit_label=unit_label, minimum=1, maximum=100 * max([1, *map(ceil, thresholds)]))
         fields.append(field)
-    thresholds = {Decimal(str(f["price"]["moq"])) for f in projection["facts"]
-                  if f.get("price") and f["price"].get("moq") is not None and f["price"]["unit"] == unit}
     value = {
         "version": "business-intake/1", "revision": plan["revision"], "action": action, "locale": plan["locale"],
         "plan_id": plan["id"], "subject": plan["product_id"], "unit": unit, "fields": fields,

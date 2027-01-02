@@ -49,7 +49,8 @@ def compose(plan, projection):
         short = cta if action == "appointment" and platform_length(cta) <= 30 else tr("Gửi yêu cầu hẹn", "Request an appointment")
     else:
         ask = tr("Điều kiện nào áp dụng?", "Which terms apply?")
-        lead = tr("Xem điều kiện cho lựa chọn của bạn trước khi gửi yêu cầu.", "Check the conditions for your selection before submitting.")
+        lead = (tr("Xem điều kiện cho lựa chọn của bạn trước khi mua.", "Check the conditions for your selection before you buy.") if action == "purchase" else
+                tr("Xem điều kiện cho lựa chọn của bạn trước khi gửi yêu cầu.", "Check the conditions for your selection before submitting."))
         short = tr("Xem điều kiện", "Check the terms")
     contract = plan.get("intake_contract")
     fields = [f["id"] for f in contract["fields"]] if contract else submitted_fields(projection["task_intent"])
