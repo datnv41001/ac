@@ -101,7 +101,7 @@ ROWS = {
     "MKT-12": ("G-KN", "Trang công khai và thử nghiệm A/B.", ""),
     "MKT-13": ("G-KN G-PL", "Gửi tin chăm sóc thật.", "contact-sequences"),
     "MKT-14": ("G-PL", "Liên hệ KOL và ký hợp đồng diễn ra ngoài hệ thống.", ""),
-    "MKT-15": ("G-KN", "Tồn kho và đơn hàng từ sàn.", "case-splits"),
+    "MKT-15": ("G-KN", "Tồn kho. Đọc đơn tự động từ sàn; hiện nhập bằng tệp CSV.", ""),
     "MKT-16": ("G-KN", "Lấy số liệu tự động. Hiện nhập bằng tệp CSV.", ""),
     "MKT-17": ("G-KN", "Số liệu thật từ nền tảng.", ""),
     "MKT-18": ("G-KN", "Đối chiếu ERP. Cách cộng hoàn tiền của đơn đã hủy chờ chủ dự án.", "period-report"),
@@ -122,7 +122,7 @@ ROWS = {
     "WF-01": ("G-PL", "", ""), "WF-02": ("G-PL", "", ""), "WF-03": ("G-MH", "", ""), "WF-04": ("G-MH", "", ""),
     "WF-05": ("G-KN", "", ""), "WF-06": ("G-MH G-KN", "", ""), "WF-07": ("G-MH G-KN", "", ""), "WF-08": ("G-TAI G-PL", "", ""),
     "WF-09": ("G-KN", "", ""), "WF-10": ("G-KN", "", "community"), "WF-11": ("G-KN", "", "page-check page-proposals"), "WF-12": ("G-KN", "", ""),
-    "WF-13": ("G-KN", "", ""), "WF-14": ("G-KN G-PL", "", "contact-sequences"), "WF-15": ("G-PL", "", ""), "WF-16": ("G-KN", "", "case-splits"),
+    "WF-13": ("G-KN", "", ""), "WF-14": ("G-KN G-PL", "", "contact-sequences"), "WF-15": ("G-PL", "", ""), "WF-16": ("G-KN", "", ""),
     "WF-17": ("G-KN", "", ""), "WF-18": ("G-KN", "", ""), "WF-19": ("G-KN", "", ""), "WF-20": ("G-KN G-PL", "", ""),
     "WF-21": ("", "", ""), "WF-22": ("G-PH G-HT", "", ""), "WF-23": ("", "", ""), "WF-24": ("G-TT", "", ""),
 }
