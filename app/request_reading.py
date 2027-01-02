@@ -363,7 +363,8 @@ def channels_of(sentences):
             refuse = was_refused if chained else bool(s.has(NEGATED, last_part(before)))
             (refused if refuse else wanted).append(name)
             unsure |= not refuse and bool(past(s, m.start()) or s.has(OWNED, last_part(before)) or s.has(FAILING, s.text[m.end():]))
-            spots.append(Spot(s, *m.span()))
+            no = refuse and not chained and s.regex(NEGATED).search(before, m.start() - len(last_part(before)))
+            spots.append(Spot(s, no.start() if no else m.start(), m.end()))  # «không chạy TikTok» is quoted as a whole
             last, was_refused = m.end(), refuse
     if not spots:
         return None
@@ -379,25 +380,42 @@ def channels_of(sentences):
 
 # --- phrases ----------------------------------------------------------------------------------------------------------------------------
 PERSON = (r"người|khách|chị em|anh em|các mẹ|mẹ|bố mẹ|phụ nữ|phái nữ|nam giới|nữ|học sinh|sinh viên|phụ huynh|doanh nghiệp|nhà thầu|chủ|dân|gia đình|hộ|giới trẻ"
-          r"|nhân viên|công nhân|trẻ em|cặp đôi|cô dâu|bạn trẻ|các bạn|đại lý|nhà hàng|khách sạn|công ty|bác sĩ|giáo viên|kế toán|bé|trẻ|(?:các|những) (?!sản phẩm|mặt hàng|dòng|dịch vụ|kênh|món|mẫu|chiến dịch|bài)[^\W\d]+")
+          r"|nhân viên|công nhân|trẻ em|cặp đôi|cô dâu|bạn trẻ|các bạn|đại lý|nhà hàng|khách sạn|công ty|bác sĩ|giáo viên|kế toán|bé|trẻ|bà nội trợ|nội trợ|ông bà|vợ chồng|tài xế|thợ|nông dân|du khách|cư dân|trường học|bệnh viện|văn phòng|(?:các|những) (?!sản phẩm|mặt hàng|dòng|dịch vụ|kênh|món|mẫu|chiến dịch|bài)[^\W\d]+")
 AGE_AT = Words(r"^(?:,? ?(?:từ |trên |dưới |khoảng )?\d{1,2}(?: ?(?:-|đến|tới) ?\d{1,2})? (?:tháng )?tuổi)(?!\w)", whole=False)
-STOP = Words(rf"[,;:()\n]|[.!?…]+(?=\s|$)| [-–—] |(?<!\w)(?:cho|dành cho|nhắm|hướng|để|nhằm|trong|với|trên|qua|ở|tại|khu vực|quanh|từ|dưới|đến|tới|trước|vào|bằng"
-             r"|ngân sách|kinh phí|chi phí|giá|mà|nhưng|thì|sẽ|sắp|tối đa|khoảng|dịp|này|hiện|(?<!giặt )là|tôi|mình|em|ạ|nhé|nha|khai trương|ra mắt|mở|chạy|bán|quảng cáo|phải|mỗi|đang|đã|không|chưa|muốn|cần|có"
+STOP = Words(rf"[,;:()\n]|[.!?…]+(?=\s|$)| [-–—] |(?<!\w)(?:cho|dành cho|nhắm|hướng|để(?! bàn)|nhằm|trong|với|trên|qua|ở(?! xã hội| ghép)|tại|khu vực|quanh|từ|dưới|đến|tới|trước|vào|bằng"
+             r"|(?<!quản lý )(?:ngân sách|kinh phí|chi phí)|giá|mà|nhưng|thì|sẽ|sắp|tối đa|khoảng|dịp|này|hiện|(?<!giặt )(?<!bàn )là|tôi|(?<!một )mình|(?<!trẻ )(?<!chị )(?<!anh )(?<!các )(?<!đàn )em(?! bé)|ạ|nhé|nha|khai trương|ra mắt|mở|chạy|bán|quảng cáo|phải|mỗi|đang|đã|không|chưa|muốn|cần|có"
              r"|của (?:tôi|mình|em|chúng tôi|bên|quán|shop|nhà)|và (?:muốn|cần|chạy|có|tôi|mình)|hàng (?:tháng|tuần|ngày)|tháng \d+"
              rf"|{NUM} ?(?:{SCALES}|đồng|{UNITS}|tuổi|khách|đơn))(?!\w)", whole=False)
-AUDIENCE = Words(r"(?<!\w)(?:(?:dành cho|nhắm (?:đến|tới|vào)|hướng (?:đến|tới)|tiếp cận|phục vụ|đối tượng(?: khách(?: hàng)?)?(?: chính| mục tiêu)?(?: là|:)?"
-                 rf"|khách(?: hàng)?(?: mục tiêu| chính| chủ yếu| tiềm năng| của (?:tôi|em|mình|bên em|chúng tôi))*(?: là| gồm|:)) |(?:cho|từ) (?=(?:{PERSON})(?!\w))|(?=khách (?:nam|nữ|đoàn|nước ngoài|gia đình|trẻ|văn phòng|lẻ|sỉ)(?!\w)))", whole=False)
-PRODUCT = Words(r"(?<!\w)(?:(?:ra mắt|khai trương|quảng bá|giới thiệu|mở bán|bán|quảng cáo|tiếp thị|tuyển sinh|kinh doanh|sản xuất|chuyên)(?: cho| về| được \d+ đơn)?"
-                r"(?: (?:sản phẩm|mặt hàng|dòng|mẫu))?|(?:sản phẩm|mặt hàng)(?: chính)?(?: là|:)?) ", whole=False)
+# A stop is clear when what follows can only be another part. «nhà | ở xã hội», «quạt | để bàn», «giày | chạy bộ» may be cut in the
+# middle, so those fields are marked for a look.
+CLEAR_STOP = Words(rf"^ *(?:$|[,;:()\n.!?…»”\"]|[-–—] |(?:cho|dành cho|nhắm|nhằm|khu vực|quanh|dịp|tối đa|nhưng|mà|sẽ|sắp|này|ạ|nhé|nha|mỗi)(?!\w)|(?:tới|đến) (?:{PERSON})(?!\w)"
+                   rf"|(?:trong|với|từ|đến|tới|trước|vào|khoảng|dưới|giá|chạy|ngân sách|kinh phí|chi phí)(?: (?:khoảng|tầm|vòng|hết|ngày|cuối|ngân sách|giá|kinh phí|chi phí|tiền|từ|trong|dưới|tối đa|là|quảng cáo))*:?"
+                   rf" (?:\d|tháng|(?:{DIGIT}) (?:{UNITS})|tết|lễ|hè|mùa)"
+                   r"|(?:qua|trên|chạy|bằng)(?: (?:kênh|quảng cáo|mạng|nền tảng|trang|ads))* (?:facebook|fb|fanpage|tiktok|zalo|google|youtube|instagram|shopee|lazada|email|web|website|mạng|báo|tờ rơi)"
+                   r"|của (?:tôi|mình|em|chúng tôi|bên|quán|shop|nhà)|và (?:muốn|cần|chạy|có|tôi|mình)|tháng \d|hướng (?:đến|tới)"
+                   rf"|{NUM} ?(?:{SCALES}|đồng|khách|đơn)(?!\w))", whole=False)
+AT_PLACE = Words(r"^ (?:ở|tại) ", whole=False)
+AUDIENCE = Words(r"(?<!\w)(?:(?:dành cho|nhắm (?:đến|tới|vào)|hướng (?:đến|tới)|tiếp cận|phục vụ|tập trung(?: vào)?(?= (?:phụ nữ|nam giới|sinh viên|học sinh|phụ huynh|người|doanh nghiệp|gia đình|nhóm|khách))|đối tượng(?: khách(?: hàng)?)?(?: chính| mục tiêu)?(?: là|:)?"
+                 rf"|khách(?: hàng)?(?: mục tiêu| chính| chủ yếu| tiềm năng| của (?:tôi|em|mình|bên em|chúng tôi))*(?: là| gồm|:)) |(?:cho|từ) (?=(?:{PERSON})(?!\w))|(?:tới|đến) (?=(?!khách|nhà hàng|khách sạn)(?:{PERSON})(?!\w))|(?=khách (?:nam|nữ|đoàn|du lịch|nước ngoài|gia đình|trẻ|văn phòng|lẻ|sỉ)(?!\w)))", whole=False)
+# What is counted when it is sold. A pure measure stays out of the product: «300 kg cà phê». Any other counting word stays in it, since
+# «túi xách», «thùng rác» or «bộ phát wifi» would be cut in the middle: «bán 200 bộ bàn ghế» is a sale of «bộ bàn ghế».
+MEASURE = r"cái|chiếc|kg|ký|kí|tạ(?! tay)|tấn|suất|lô|lít|mét|cuốn|quyển|đôi"
+PIECE = MEASURE + (r"|bộ|cân(?! điện)|hộp|phần(?! mềm)|khóa|khoá|căn|thùng|chai|lọ|hũ|gói|túi|bao(?! cao su)|ly|cốc|cặp|con|cây|bó|bình|tuýp|quả|trái|tấm|viên")
+QUANTITY = rf"(?:\d{{1,3}}(?:[.,]\d{{3}})+|\d+) ?(?!(?:{SCALES}|đồng|đ|vnđ|%|{UNITS}|đơn|khách|lượt)(?!\w)|[\d.,%])(?!(?:{PIECE})(?:$|[,.;!?]| (?:trong|mỗi|một|với|từ|đến|trước|trên|qua|tháng|ngày|tuần)(?!\w)))(?:(?:{MEASURE}) )?"
+PRODUCT = Words(rf"(?<!\w)(?:(?:bán|thanh lý) (?:được |hết |thêm |ra )?{QUANTITY}(?=[^\W\d])|(?:ra mắt|khai trương|quảng bá|giới thiệu|mở bán|thanh lý|bán(?: sỉ| lẻ| buôn)?|quảng cáo|tiếp thị|tuyển sinh|kinh doanh|sản xuất|chuyên)(?: cho| về| được \d+ đơn)?"
+                r"(?: (?:sản phẩm|mặt hàng|dòng|mẫu))? |(?:sản phẩm|mặt hàng)(?: chính)?(?: là|:)? )", whole=False)
+# «bán bàn ghế cho quán cà phê»: the shop is the buyer, unless it is the writer's own.
+SOLD_TO = Words(r"(?<!\w)(?:bán|cung cấp|phân phối)(?! hàng)(?: (?!cho )[\w.,]+){1,8} cho (?=(?:tiệm|quán|cửa hàng|shop|xưởng|phòng khám|trung tâm|salon|spa|phòng tập)(?!\w)(?! (?:của )?(?:tôi|mình|em|nhà)(?!\w)))", whole=False)
 SERVICE = Words(r"(?<!\w)(?=(?:dịch vụ|khóa học|khoá học|lớp|khóa|khoá) )", whole=False)
 PLACE = Words(r"(?<!\w)(?=(?:tiệm|quán|cửa hàng|shop|xưởng|phòng khám|trung tâm|nhà hàng|công ty|spa|phòng tập|salon|homestay|khách sạn) )", whole=False)
 SELLER = Words(r"^(?:tiệm|quán|cửa hàng|shop|xưởng|phòng khám|trung tâm|công ty|salon|spa|nhà hàng|phòng tập|chi nhánh)(?!\w)", whole=False)
 NO_PRODUCT = Words(r"^(?:(?:không|chưa|được|thêm|nhiều|hàng|hiệu quả|hơn|ra|online|sỉ|lẻ|chạy|của|đến|khách|nhanh|chậm|tốt|hết|lại|mỗi|và|ngày|tháng|tuần|hôm|facebook|google|tiktok|zalo"
                    rf"|{PERSON})(?!\w)|\d|(?:mới|sản phẩm|dịch vụ|khóa|khoá|khóa học|lớp|lớp học|tiệm|quán|shop|công ty|trung tâm)$)", whole=False)
+ONLY_PLACE = Words(r"^\w+(?: hàng| khám| tâm| ty| tập| sạn)?$", whole=False)
 REGION = Words(r"(?<!\w)(?:ở|tại|quanh|khu vực:?|địa bàn:?)(?: khu vực| quanh| địa bàn)? ", whole=False)
 ADMIN = Words(r"^(?:quận|huyện|phường|thành phố|tp|tỉnh|miền|xã|thị trấn|thị xã|toàn quốc|cả nước)(?!\w)", whole=False)
 NATIONWIDE = Words(r"toàn quốc|cả nước")
-NO_REGION = Words(r"^(?:nhà|đâu|đây|đó|sao|ngoài|mức|chỗ|cửa hàng|quán|tiệm|shop|công ty|facebook|google|tiktok|zalo|website|web|kênh|giai đoạn|lứa|độ|lớp)(?!\w)", whole=False)
+NO_REGION = Words(r"^(?:xã hội|nhà(?! trang)|trên|trong|đâu|đây|đó|sao|ngoài|mức|chỗ|cửa hàng|quán|tiệm|shop|công ty|facebook|google|tiktok|zalo|website|web|kênh|giai đoạn|lứa|độ|lớp)(?!\w)", whole=False)
 
 
 # These words may also go on describing: «gia đình có trẻ nhỏ», «bánh không đường». The phrase keeps them and is marked for a look.
@@ -407,7 +425,8 @@ HANGING = Words(r"(?: (?:có|không|chưa|đang|đã|cần|muốn|bằng|từ))+
 
 def phrase(s, at, goes_on=True):
     """The words from `at` up to the word that starts another part of the sentence; an age belongs to the people before it."""
-    end = at
+    first = re.compile(r"\w*").match(s.text, at).end()
+    end = at if s.marked and not s.raw[at:at + 1].isupper() else first  # the first word of a name is no stop: «Cần Thơ», and «da nang» without accents
     while m := s.regex(STOP).search(s.text, end):
         end = m.start()
         more = s.regex(AGE_AT).match(s.text[end:]) or goes_on and end > at and s.regex(ON).match(s.text[end:])
@@ -428,12 +447,20 @@ def goes_on(spot):
     return any(spot.sentence.regex(ON).match(inside[m.end():]) for m in re.finditer(" ", inside) if not spot.sentence.regex(AGE_AT).match(inside[m.end():]))
 
 
+def is_open(spot):
+    """The phrase goes on, or stops at a word that may belong to it."""
+    s, rest = spot.sentence, spot.sentence.text[spot.end:]
+    place = s.regex(AT_PLACE).match(rest)
+    named = place and (s.raw[spot.end + place.end():][:1].isupper() or s.has(ADMIN, rest[place.end():]))
+    return goes_on(spot) or not (named or s.has(CLEAR_STOP, rest))
+
+
 def phrases(sentences, words, refuse=None, goes_on=True):
     found = [phrase(s, m.end(), goes_on) for s in sentences for m in s.all(words)]
     return [spot for spot in found if spot and not (refuse and spot.sentence.has(refuse, spot.sentence.text[spot.start:spot.end]))]
 
 
-def one_phrase(spots, used, doubt=goes_on):
+def one_phrase(spots, used, doubt=is_open):
     """A phrase inside another is the same one. A short unused piece behind a comma may still belong to it, so it is pointed out."""
     spots = [spot for spot in spots if not any(len(o.words) > len(spot.words) and fold(spot.words) in fold(o.words) for o in spots)]
     if not spots:
@@ -456,8 +483,8 @@ GOALS = tuple((label, action, Words(words)) for label, action, words in (  # the
     ("nhận yêu cầu báo giá", "rfq", r"(?:yêu cầu|xin|nhận|hỏi|lấy) báo giá|hỏi giá"),
     ("có thông tin khách quan tâm", None, r"khách(?: hàng)? tiềm năng|để lại (?:số|thông tin|liên hệ)|leads?"),
     ("khách đặt lịch", "appointment", r"đặt (?:lịch|hẹn|chỗ|bàn)|lịch hẹn|(?:tăng|thêm|nhiều) lịch|hẹn khám|đăng ký khám"),
-    ("khách đăng ký", "registration", r"tuyển sinh|đăng ký(?! khám| kinh doanh| mẫu)|ghi danh|thêm học viên"),
-    ("bán được hàng", None, r"bán (?:được|thêm|nhiều|chạy|hết)|đơn hàng|(?:ra|chốt|có|thêm|tăng|nhiều) đơn|\d+ đơn|(?:tăng|đẩy)(?: [^\W\d]+)? (?:doanh số|doanh thu)|xả hàng"),
+    ("khách đăng ký", "registration", r"tuyển sinh|đăng ký(?! khám| kinh doanh| mẫu)|ghi danh|(?:thêm|\d+) học viên"),
+    ("bán được hàng", None, r"bán (?:được|thêm|nhiều|chạy|hết)|đơn hàng|(?:(?<=muốn )|(?<=cần )|(?<=mong )|(?<=phải )|(?<=định ))(?:bán|thanh lý) \d+(?! ?(?:nghìn|ngàn|k|triệu|tr|củ|tỷ|tỉ|đồng)(?!\w)|[\d.,%])|(?:ra|chốt|có|thêm|tăng|nhiều) đơn|\d+ đơn|(?:tăng|đẩy)(?: [^\W\d]+)? (?:doanh số|doanh thu)|xả hàng"),
     ("khách mua ngay", "purchase", r"đặt hàng|mua (?:online|trực tuyến|ngay)|thanh toán"),
     ("khách xin mẫu thử", "sample_request", r"(?:xin|nhận|gửi|đăng ký) mẫu(?: thử)?|dùng thử"),
     ("nhiều người biết đến", None, r"nhận biết|được biết(?: đến| tới)?|nhiều(?: [^\W\d]+){1,4} biết(?: đến| tới)?|độ phủ|phủ sóng"),
@@ -469,6 +496,7 @@ OPENING = Words(r"^(?:\s|(?:dạ|xin chào|chào|(?:năm|tháng|tuần) (?:nay|n
 WHY = Words(r"vì sao|tại sao|sao (?:lại |mà )?(?:không|chưa|ít)|do đâu")
 TARGET = Words(r"(?:\d{1,3}(?:[.,]\d{3})+|\d+) ?(?:khách(?: hàng)?(?: mới| tiềm năng)?|đơn(?: hàng)?|học viên(?: mới)?|lịch hẹn|lượt (?:đặt(?: hàng| lịch| chỗ| bàn)?|đăng ký|xem|khách|mua)"
                r"|yêu cầu báo giá|leads?|người đăng ký)(?: ?(?:mỗi |một |/ ?)(?:ngày|tuần|tháng))?")
+SALE = Words(rf"(?<!\w)(?:bán|thanh lý) (?:được |hết |thêm |ra )?(?P<q>(?:\d{{1,3}}(?:[.,]\d{{3}})+|\d+) ?(?:{PIECE}))(?!\w)", whole=False)
 HAVE_NOW = Words(r"(?<!\w)(?:đang|hiện|đã|mới|chỉ|sẵn|trước)(?: [^\W\d]+){0,3} ?$", whole=False)
 WANT = Words(r"muốn|cần|mục tiêu|đạt|kiếm|tăng|thêm|mong|phải có|kỳ vọng")
 PERCENT = Words(r"(?<!\w)(?:tăng|thêm)(?: [^\W\d]+){0,3} \d+ ?(?:%|phần trăm(?!\w))", whole=False)
@@ -509,6 +537,11 @@ def target_of(sentences):
             if not s.has(HAVE_NOW, last_part(s.text[:m.start()])) and not past(s, m.start()):
                 spots.append(Spot(s, *m.span()))
                 sure &= bool(s.has(WANT, s.text[:m.start()]))
+        for m in s.all(SALE) if not s.has(WHY) else ():
+            before = last_part(s.text[:m.start()])
+            if not s.has(HAVE_NOW, before) and not past(s, m.start()):
+                spots.append(Spot(s, *m.span("q")))
+                sure &= bool(s.has(WANT, before))
         for m in s.all(PERCENT):
             spots.append(Spot(s, *m.span()))
             share = True
@@ -521,12 +554,44 @@ def target_of(sentences):
 
 
 # --- the whole request -------------------------------------------------------------------------------------------------------------------
-GREETING = Words(r"^\W*(?:dạ|xin chào|chào|cảm ơn|cám ơn|alo|hello)(?!\w)", whole=False)
-
-
 # «Xưởng mộc ở Bình Dương» says where the seller is; the buyers may be elsewhere.
 AT_SELLER = Words(r"(?<!\w)(?:tiệm|quán|cửa hàng|shop|xưởng|nhà máy|phòng khám|nha khoa|trung tâm|trường|công ty|salon|spa|nhà hàng|phòng tập|phòng gym|chi nhánh|kho|dự án|homestay|khách sạn|resort|căn hộ|nhà phố)"
                   r"(?: (?!cho |khách |người |để )\w+){0,6} (?:ở|tại|quanh|khu vực) ?$", whole=False)
+
+
+# Words that say nothing by themselves: they join parts or name a field. A piece with any other word that no field quotes is listed.
+JOINING = ("tôi|mình|em|anh|chị|bên em|bên mình|bên tôi|bên|chúng tôi|chúng mình|nhà mình|bạn|ạ|nhé|nha|nhỉ|ơi|dạ|thôi|luôn|xin chào|chào|cảm ơn|cám ơn|alo|hello|xin|giúp|nhờ|hãy|và|hoặc|hay|cùng|với"
+           "|là|thì|mà|nhưng|nếu|để|có thể|có|được|đang|đã|sẽ|sắp|vừa|cũng|rất|muốn|cần|mong|định|phải|chạy|trong|trên|qua|từ|đến|tới|vào|bằng|của|nên")
+FILLER = (JOINING + "|cho|dành|ở|tại|quanh|chỉ|này|nay|giờ|hiện tại|hiện|không quá|tối đa|nhiều nhất|khoảng|tầm|cỡ|chừng|dưới|gần|thêm|một|mỗi|các|những|trước|hết"
+          "|ngân sách|kinh phí|chi phí|budget|tổng|tiền|bỏ ra|dự chi|chi|trần|đầu tư|quảng cáo|marketing|truyền thông|ads|đăng|làm|vòng|kéo dài|thời gian|ngày|tuần|tháng|quý|năm|dịp|kênh|ưu tiên"
+          "|khu vực|địa bàn|khách hàng|khách|đối tượng|sản phẩm|mặt hàng|dịch vụ|bán|giới thiệu|quảng bá|mục tiêu|kế hoạch|chiến dịch|đợt|shop|cửa hàng|quán|tiệm|công ty|cty|mở|kéo|phí|rao|tập trung|chủ yếu|bán sỉ|bán lẻ|bán buôn|thanh lý")
+TRAILING = "cho|ở|tại|quanh|và|hoặc|với|trong|trên|qua|của|là|mà|thì|để|muốn|cần|ngân sách|tôi|mình|em|ạ|nhé|nha|thôi"  # «quy định» and «tiếng Anh» keep their last word
+JOININGS, FILLERS, TRAILINGS = Words(JOINING), Words(FILLER), Words(TRAILING)
+PLACING = Words(r"^(?:cho|dành cho|ở|tại|quanh|khu vực)(?!\w)", whole=False)
+PIECES, TOKEN = re.compile(r"(?:[^,;:()\n.!?…]|[.,:](?=\w))+"), re.compile(r"[^\s«»“”\"]+")
+
+
+def without(s, tokens, words):
+    """The tokens that say more than `words`."""
+    plain = {i for m in s.regex(words).finditer(s.text, tokens[0].start(), tokens[-1].end()) for i in range(*m.span())} if tokens else ()
+    return [w for w in tokens if any(s.raw[i].isalnum() and i not in plain for i in range(*w.span()))]
+
+
+def left_over(s, quoted, goal):
+    """The pieces of a sentence that no field quotes and that say something. The goal is shown as written, so inside it only a group or a
+    place that got no field of its own is pointed out."""
+    for piece in PIECES.finditer(s.raw):
+        runs = [[]]
+        for w in TOKEN.finditer(s.raw, *piece.span()):
+            if any(spot.meets(s, *w.span()) for spot in quoted):
+                runs.append([])
+            else:
+                runs[-1].append(w)
+        for run in runs:
+            if without(s, run, FILLERS):
+                start, end = without(s, run, JOININGS)[0].start(), without(s, run, TRAILINGS)[-1].end()
+                if not any(spot.meets(s, start, end) for spot in goal) or s.has(PLACING, s.text[start:end]):
+                    yield s.raw[start:end].strip(" -–—.,:")
 
 
 def place_is_plain(spot):
@@ -554,16 +619,19 @@ def read(text, today, brands=()):
     if found["region"] and any(spot.sentence.has(AT_SELLER, spot.sentence.text[:spot.start]) for spot in found["region"].spots):
         found["region"] = found["region"]._replace(note="Đây là nơi bạn bán. Khách của bạn cũng ở khu vực này chứ?")
     found["audience"] = one_phrase(phrases(sentences, AUDIENCE), others)
+    buyers = phrases(sentences, SOLD_TO, goes_on=False)
+    if not found["audience"] and buyers:
+        found["audience"] = one_phrase(buyers, others)._replace(sure=False, note="Đây là nơi sẽ mua hàng của bạn, đúng không?")
     goods = one_phrase(phrases(sentences, PRODUCT, NO_PRODUCT) + phrases(sentences, SERVICE, NO_PRODUCT), others)
-    shop = None if goods else one_phrase(phrases(sentences, PLACE, NO_PRODUCT, False), others)
+    buying = found["audience"].spots if found["audience"] else []
+    shops = [spot for spot in phrases(sentences, PLACE, ONLY_PLACE, False) if not any(b.meets(spot.sentence, spot.start, spot.end) for b in buying)]
+    shop = None if goods else one_phrase(shops, others)
     if shop or goods and goods.spots[0].sentence.has(SELLER, goods.spots[0].sentence.text[goods.spots[0].start:]):
         goods = (shop or goods)._replace(sure=False, note="Đây là nơi bán. Bạn muốn giới thiệu món hoặc dịch vụ nào?")
     found["product"] = goods
-    taken, unread = used(), []
-    for s in sentences:
-        for m in re.finditer(r"[^,]+(?:,(?=\d)[^,]+)*", s.raw):
-            if len(m[0].split()) > 1 and not s.has(GREETING, s.text[m.start():m.end()]) and not any(spot.meets(s, *m.span()) for spot in taken):
-                unread.append(m[0].strip(" .!?;…"))
+    goal = found["goal"].spots if found["goal"] else []
+    quoted = [spot for name, value in found.items() if value and name != "goal" for spot in value.spots]
+    unread = [words for s in sentences for words in left_over(s, quoted, goal)]
     whole = name_words(text)
     named = [key for key, name in brands if len(words := name_words(name)) > 4 and words in whole]
     fields = []
@@ -571,9 +639,9 @@ def read(text, today, brands=()):
         value = found[name]
         fields.append({"id": name, "label": label, "needed": needed, "question": question, "who": who,
                        "state": "missing" if not value else "read" if value.sure else "check", "value": value.value if value else "",
-                       "quotes": listed(spot.words for spot in value.spots)[:4] if value else [], "note": value.note if value else None})
+                       "quotes": listed(spot.words for spot in value.spots) if value else [], "note": value.note if value else None})
     return {"version": VERSION, "read_on": today.isoformat(), "fields": fields, "buyer_action": action,
-            "brand_id": named[0] if len(named) == 1 else None, "unread": unread[:10],
+            "brand_id": named[0] if len(named) == 1 else None, "unread": listed(unread),
             "hint": "diagnosis" if any(s.has(WHY) for s in sentences) else None}
 
 

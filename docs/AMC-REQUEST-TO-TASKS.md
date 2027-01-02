@@ -80,7 +80,7 @@ Không thêm mục điều hướng. Một khối ở đầu màn **Chiến dị
 
 - Một ô văn bản, nút chính duy nhất **Đọc yêu cầu**.
 - Sau khi đọc: mỗi ý một ô sửa được, kèm nhãn **Đã đọc**, **Cần xem lại** hoặc **Còn thiếu**, dòng «Từ lời bạn viết: …» và câu hỏi nếu thiếu. Ô không bắt buộc ghi **Chưa nêu**. Sửa rồi thì nhãn thành **Bạn đã sửa**.
-- «Những ý chưa dùng tới» liệt kê phần hệ thống không đọc được.
+- «Những ý chưa dùng tới» liệt kê mọi phần lời viết chưa vào ô nào, trừ các từ nối như «mình», «muốn», «ngân sách».
 - Nút phụ **Điền vào phiếu tạo chiến dịch**. Với doanh nghiệp tự làm đã có chiến dịch, thêm **Điền vào phiếu giao việc Marketing**.
 - Hành động của người mua chỉ được điền khi lời viết nói rõ, ví dụ «đặt lịch». Không nói thì để trống cho người dùng chọn.
 
@@ -160,10 +160,20 @@ Người có quyền soạn viết một đoạn, xem từng ý hệ thống đ�
 
 | Kiểm | Kết quả |
 |---|---|
-| Bộ câu, `tests/request_reading_cases.py` | 77 câu của nhiều ngành, có câu không dấu và tiếng lóng. 190 giá trị ghi «Đã đọc» đã so từng câu. 121 giá trị ghi «Cần xem lại» đều có lý do. |
-| Câu mới, chưa dùng khi viết quy tắc | Lượt thử cuối có 14 câu, 33 giá trị ghi «Đã đọc», 1 giá trị sai: «hạn chế Facebook» bị đọc thành kênh muốn chạy. Đã sửa và đưa vào bộ câu. |
+| Bộ câu, `tests/request_reading_cases.py` | 145 câu của nhiều ngành, có câu không dấu và tiếng lóng. 377 giá trị ghi «Đã đọc» đã so từng câu. 202 giá trị ghi «Cần xem lại» đều có lý do. |
+| Không mất chữ | `test_no_word_is_lost` chạy trên cả 145 câu: mỗi từ phải nằm trong chữ gốc của một ô, trong «Những ý chưa dùng tới», hoặc trong danh sách từ nối của riêng phép thử. |
+| Câu mới, lượt chạy đầu | Xem bảng dưới. Cả hai lượt không có giá trị sai nào ghi «Đã đọc». |
 | API và quyền | `tests/test_request_reading.py`: người ngoài, người chỉ xem và khách của agency nhận 404; không dòng nào được ghi; chữ không lọt vào lỗi hay nhật ký. |
 | Trình duyệt | `tests/browser_request_reading.py`: đi hết bằng bàn phím ở 1440, 820 và 390 px. Ảnh sáng và tối ở `evidence/AD-28/T12/`. |
 | Trần của kế hoạch | Kế hoạch vượt hai giới hạn bị từ chối, kiểm ở `tests/test_campaign_commission.py` có từ trước. |
+
+Mỗi lượt có mười câu mới, chạy đúng một lần trước khi sửa quy tắc. Mỗi lượt có 61 ý mà lời viết thật sự nêu, người viết quy tắc tự đối chiếu.
+
+| Lượt | Ngành | Đúng | Bỏ trống | Sai |
+|---|---|---:|---:|---:|
+| 1, trên `65687d23` | Xe đạp, nha khoa, may mặc, nhà hàng, dạy tiếng, điện máy, phần mềm, mỹ phẩm, du lịch, nhà đất | 42 | 16 | 3, đều ghi «Cần xem lại» |
+| 2, sau khi sửa ba lỗi | Bánh, pilates, cá cảnh, chụp ảnh cưới, cơ khí, dạy bơi, đệm, máy tính cũ, spa, rau sạch | 45 | 14 | 2, đều ghi «Cần xem lại» |
+
+Năm giá trị sai cùng một loại: tên nơi bán bị đưa vào ô sản phẩm. Sau mỗi lượt, một số ý bỏ trống đã được bổ sung và các câu được đưa vào bộ câu, nên hai lượt này không còn là câu mới. Trước đó, một câu mới từng có giá trị sai ghi «Đã đọc»: «hạn chế Facebook» bị đọc thành kênh muốn chạy. Người điều phối cũng tìm ra một: «quần áo trẻ em» bị cắt thành «quần áo trẻ». Cả hai đã sửa.
 
 **Giới hạn.** Bộ câu do đội phát triển tự viết, chưa có câu của người dùng thật. Câu lạ vẫn có thể bị đọc sai dù ghi «Đã đọc», nên người dùng phải xem lại từng ô trước khi bấm. Bản đọc chưa được lưu. Khách của agency chưa dùng được. Chưa có đề xuất hướng làm.

@@ -1,5 +1,6 @@
 """A request in plain words is read into fields by fixed rules (AD-28): what is called «read» is right, nothing is stored, nobody else may ask."""
 import logging
+import re
 import time
 from datetime import date
 from uuid import uuid4
@@ -10,7 +11,7 @@ from sqlalchemy import func, select
 from agency_fixtures import account, api, create  # noqa: F401
 from app.database import engine
 from app.models import Base
-from app.request_reading import FIELDS, read
+from app.request_reading import FIELDS, fold, read
 from identity_fixtures import invite_member
 from request_reading_cases import CASES
 
@@ -30,6 +31,34 @@ def test_only_what_the_words_say_is_called_read(text, right):
         assert bool(item["quotes"]) == (item["state"] != "missing")
         assert item["state"] != "check" or item["note"]  # a doubt always says what it is
         assert item["state"] != "missing" or item["value"] == "" and item["question"] and item["who"]
+
+
+# The words a sentence may lose without losing a meaning. This list is the test's own: a longer list in the app does not make it pass.
+SAYS_NOTHING = set("""tôi mình em anh chị bên chúng nhà bạn ạ nhé nha ơi dạ thôi luôn xin chào cảm cám ơn giúp nhờ hãy và hoặc hay cùng với là thì mà nhưng nếu để có thể được
+    đang đã sẽ sắp vừa cũng rất chỉ này nay giờ hiện tại muốn cần mong định phải không quá tối đa nhiều nhất khoảng tầm cỡ chừng dưới gần ngân sách kinh chi phí budget tổng tiền bỏ ra dự trần đầu tư
+    quảng cáo marketing truyền thông ads chạy đăng làm trong vòng kéo dài thời gian mỗi một ngày tuần tháng quý năm từ đến tới trước hết vào dịp kênh qua trên bằng ưu tiên cho dành ở quanh khu vực địa
+    bàn của các những khách hàng đối tượng sản phẩm mặt dịch vụ bán giới thiệu bá mục tiêu kế hoạch chiến dịch đợt thêm nên shop cửa quán tiệm công ty cty mở rao tập trung chủ yếu sỉ lẻ buôn thanh lý""".split())
+
+
+@pytest.mark.parametrize("text", [text for text, _ in CASES])
+def test_no_word_is_lost(text):
+    """Every word is quoted by a field, listed as not used, or says nothing by itself."""
+    answer, seen = read(text, TODAY), set()
+    for words in [quote for item in answer["fields"] for quote in item["quotes"]] + answer["unread"]:
+        assert words in text
+        for m in re.finditer(re.escape(words), text):
+            seen.update(range(*m.span()))
+    empty = SAYS_NOTHING | ({fold(word) for word in SAYS_NOTHING} if text.isascii() else set())
+    lost = [m[0] for m in re.finditer(r"\w+", text) if not seen.intersection(range(*m.span())) and m[0].lower() not in empty]
+    assert not lost
+
+
+@pytest.mark.parametrize("text, lost", [
+    ("Năm ngoái mình chi 100 triệu mà không hiệu quả, năm nay muốn bán 200 bộ bàn ghế cho quán cà phê với 30 triệu", "Năm ngoái mình chi 100 triệu mà không hiệu quả"),
+    ("Bán sữa rửa mặt cho da dầu, muốn có 200 đơn", "cho da dầu"),
+    ("Giao hàng trong 2 ngày, bảo hành 12 tháng", "bảo hành 12 tháng")])
+def test_an_unused_part_is_shown_in_the_users_words(text, lost):
+    assert lost in read(text, TODAY)["unread"]
 
 
 @pytest.mark.parametrize("text, name, value, note", [
