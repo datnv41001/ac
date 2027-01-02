@@ -11,7 +11,7 @@ python scripts/init_env.py
 docker compose -p amc-dev up -d --build db migrate api
 python scripts/init_pool.py --project amc-dev
 python scripts/fetch_workforce_model.py
-docker compose -p amc-dev --env-file .env --env-file .env.pool -f compose.yaml -f compose.pool.yaml --profile local-model up -d --build model dispatcher worker-one worker-two
+docker compose -p amc-dev --env-file .env --env-file .env.pool -f compose.yaml -f compose.pool.yaml --profile local-model up -d --build model dispatcher mailbox-retention worker-one worker-two
 ```
 
 Script init_pool ghi ba mật khẩu riêng vào .env.pool và cấp LOGIN bằng service migrate. Chuyển mã và tài liệu qua Git. Khi di chuyển cả volume, khôi phục database, role PostgreSQL và tệp bí mật tương ứng qua kênh riêng. Với database mới, tạo bộ mật khẩu mới. Gateway pool dùng Qwen trên mạng nội bộ Compose. Mỗi worker chỉ nhận DSN của chính nó.
@@ -79,6 +79,19 @@ python -m pytest -q tests/test_pool_dispatch.py::test_offline_worker_and_cutover
 ## Khôi phục
 
 Để tạm dừng việc mới, dừng dispatcher. Worker đang suy luận có thể báo kết quả đến khi lease hết hạn. Khởi động lại dispatcher để ghi kết quả, thu hồi lease hết hạn và tiếp tục giới hạn ba lần thử. Khi chuyển về legacy, tạm dừng enqueue, chờ pool xử lý xong các run còn mở, đối soát khoản chưa xác nhận, đặt enabled=false, rồi chạy worker legacy cho run mới. Giữ schema v10 để bảo toàn ledger và snapshot. Rollback toàn database dùng bản backup đã thử khôi phục và cùng phiên bản ứng dụng, sau khi xuất bằng chứng phát sinh kể từ backup.
+
+## Dừng dispatcher mà không giữ văn bản thô
+
+Dispatcher xóa bản yêu cầu và câu trả lời thô của một lượt khi đóng lượt đó. Khi dừng dispatcher, để nguyên `mailbox-retention` chạy. Dịch vụ này không phát việc. Nó xóa văn bản của lượt đã quá hạn giữ 60 giây, kiểm mỗi 30 giây, và giữ lại hai số đếm token để dispatcher ghi chi phí khi quay lại. Dừng cả hai thì văn bản nằm lại đến khi một trong hai chạy lại.
+
+```sh
+docker compose -p amc-dev --env-file .env --env-file .env.pool -f compose.yaml -f compose.pool.yaml stop dispatcher
+docker compose -p amc-dev --env-file .env --env-file .env.pool -f compose.yaml -f compose.pool.yaml run --rm --no-deps mailbox-retention python -m app.mailbox_retention --once
+```
+
+Lệnh thứ hai chạy một lần rồi in bốn số. `with_text` là số lượt còn văn bản, kể cả lượt còn hạn. `longest_past_lease_seconds` lớn hơn 90 và `busy` khác 0 nghĩa là có phiên khác đang giữ dòng đó. Tìm phiên ấy trước khi chạy lại. Mỗi dòng bị giữ làm một lượt kiểm chậm thêm tối đa 5 giây. [Số đo và giới hạn](evaluation/bounded-operations/RETENTION.md)
+
+Dịch vụ dùng chung login với dispatcher và chỉ nối khi kiểm. Nếu đúng lúc đó có người xem lý do chờ việc, màn hình có thể ghi chưa rõ trạng thái điều phối. Tải lại là hết.
 
 ## Nghiệm thu
 

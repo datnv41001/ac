@@ -24,6 +24,12 @@ def query(db, sql, **params):
 
 def lock_scheduler(db):
     query(db, "select pg_advisory_xact_lock(4197832742)")
+    # A session that keeps one run or member locked delays that run, not every agency behind it.
+    query(db, "set local lock_timeout='1s'")
+
+
+def lock_refused(exc):
+    return getattr(exc.orig, "sqlstate", None) == "55P03"
 
 
 def dispatch(bind, config):
@@ -56,6 +62,12 @@ def dispatch(bind, config):
                             run = db.get(WorkforceRun, rid)
                             offer = node_attempts.Offer(rid, token, body, run.journal[-1]["reserved_microusd"], run.ready_at, run.attempts)
                 except PermissionError:
+                    continue
+                except OperationalError as exc:
+                    if not lock_refused(exc):
+                        raise
+                    change.rollback()
+                    db.expire_all()
                     continue
                 if not offer:
                     continue
@@ -146,7 +158,7 @@ def consume(bind, config, *, worker_names=None):
         for row in pending_reports(db, worker_names):
             token = str(row["id"])
             scope = Scope(*(row[k] for k in ("tenant", "client", "brand", "campaign", "operator")))
-            live_report = False
+            live_report, retired = False, None
             if row["status"] == "reported":
                 # A simultaneous human change can hold Knowledge's scope lock before the
                 # scheduler lock. Defer consumption instead of reversing that lock order.
@@ -154,7 +166,7 @@ def consume(bind, config, *, worker_names=None):
                     with db.begin_nested():
                         live_report = query(db, "select amc_ops.fence(:id)", id=token).scalar()
                 except OperationalError as exc:
-                    if getattr(exc.orig, "sqlstate", None) != "55P03":
+                    if not lock_refused(exc):
                         raise
                     continue
             if live_report and row["node_id"]:
@@ -162,6 +174,14 @@ def consume(bind, config, *, worker_names=None):
                 binding = run.knowledge.get("registry")
                 if binding and not resolve(binding["contracts"][row["skill"]]):
                     # Preserve the reported output for a peer that owns this version's validator and QA.
+                    continue
+            if not live_report:
+                try:
+                    with db.begin_nested():
+                        retired = query(db, "select amc_ops.retire(:id)", id=token).scalar()
+                except OperationalError as exc:
+                    if not lock_refused(exc):
+                        raise
                     continue
             break
         else:
@@ -192,7 +212,7 @@ def consume(bind, config, *, worker_names=None):
                 if outcome == "ok":
                     query(db, "update amc_ops.tasks set done=true where run=:run and step=:step", run=row["run"], step=row["step"])
         if outcome == "lease_expired":
-            outcome = query(db, "select amc_ops.retire(:id)", id=token).scalar()
+            outcome = retired or query(db, "select amc_ops.retire(:id)", id=token).scalar()
             if outcome == "guide_authority_changed" and row["status"] == "reported":
                 result = row["result"]
                 if isinstance(result, list) and len(result) == 3:
@@ -203,6 +223,9 @@ def consume(bind, config, *, worker_names=None):
                             if any(type(value) is not int or value != 0 for value in result[1:]):
                                 raise GatewayError("invalid_usage")
                             cost = 0
+                        elif row["body"].get("cleared_at"):
+                            # app.mailbox_retention checked both counts before it cleared the envelope.
+                            cost = priced.price(result[1], result[2])
                         else:
                             cost = measured_cost(priced, row["body"], result[1], result[2])
                     except GatewayError:
@@ -245,7 +268,13 @@ def main():
             with bind.begin() as conn:
                 scheduler_telemetry.dispatcher_heartbeat(conn,config)
             next_heartbeat = time.monotonic()+3
-        if not consume(bind, config) and not dispatch(bind, config):
+        try:
+            busy = consume(bind, config) or dispatch(bind, config)
+        except OperationalError as exc:
+            if not lock_refused(exc):
+                raise
+            busy = False
+        if not busy:
             time.sleep(0.5)
 
 

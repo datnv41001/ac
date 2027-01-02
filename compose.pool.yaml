@@ -24,6 +24,16 @@ services:
     environment:
       <<: *model-settings
       AMC_DISPATCH_URL: ${AMC_DISPATCH_URL:?set dedicated dispatcher URL}
+  # Keeps running when the dispatcher is stopped: clears the text of expired jobs, hands out no work.
+  mailbox-retention:
+    build: .
+    command: ["python", "-m", "app.mailbox_retention"]
+    restart: unless-stopped
+    depends_on:
+      migrate:
+        condition: service_completed_successfully
+    environment:
+      AMC_DISPATCH_URL: ${AMC_DISPATCH_URL:?set dedicated dispatcher URL}
   worker-one:
     <<: *pool-worker
     environment:
