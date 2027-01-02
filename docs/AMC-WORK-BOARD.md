@@ -2,19 +2,20 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**1 xong · 1 chờ kiểm · 3 đang làm · 60 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 2/25.
+**1 xong · 4 chờ kiểm · 1 đang làm · 59 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 5/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
 - **A1a** Duyệt được yêu cầu nhập tay · **Codex** · 02/01/2027 17:52 · Còn: – · Tệp: `app/campaign_operations_crm.py`, `app/rfq_aftercare.py`, `app/rfq_quotes.py`, `app/static/campaign-role-desk.js`, `tests/browser_rfq_quotes.py`, `tests/test_rfq_coordination.py`, `tests/test_rfq_quotes.py`
-- **D4** Một nơi nhận việc cho từng người · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/my_work.py`, `app/static/my-work.js`, `app/main.py`, `app/static/index.html`, `app/static/app.js`, `tests/test_my_work.py`, `tests/browser_my_work.py`
-- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/claim_sheets.py`, `app/static/claim-sheets.js`, `app/static/reviews.js`, `tests/test_claim_sheets.py`, `tests/browser_claim_sheets.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
 - **C14** Chọn đúng đồng nghiệp đang có quyền · **Claude** · 02/01/2027 17:52 · Còn: Codex chạy lại rồi mới ghi Xong. Ngoài danh sách tệp còn sửa support_ops, campaign-operations.js, quarter-strategy.js
+- **D4** Một nơi nhận việc cho từng người · **Claude** · 02/01/2027 18:24 · Còn: Mới bước 1. Số cuộc gọi bán hàng chờ A5. Khiếu nại chưa có màn nên dòng đó không bấm mở được
+- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 18:24 · Còn: Danh sách phiếu chưa báo nguồn bị rút, mở phiếu mới thấy. Ctrl+P của trình duyệt không kiểm lại hiệu lực
+- **E8b** Giao lại việc tồn của tuần trước · **Claude** · 02/01/2027 18:24 · Còn: Lý do khách trả lại chưa hiện vì API chưa có
 
 ## Bị chặn
 
@@ -60,20 +61,20 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất | 1 | ● | Codex | – | Xong | – | – |
 | **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Chờ kiểm | Codex chạy lại rồi mới ghi Xong. Ngoài danh sách tệp còn sửa support_ops, campaign-operations.js, quarter-strategy.js | – |
 | **A1a** Duyệt được yêu cầu nhập tay | 1 | ● | Codex | F1 | Đang làm | – | – |
-| **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Đang làm | – | Chỉ khi gửi nhắc ra ngoài |
+| **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Chờ kiểm | Mới bước 1. Số cuộc gọi bán hàng chờ A5. Khiếu nại chưa có màn nên dòng đó không bấm mở được | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Chưa làm | – | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Chưa làm | – | – |
 | **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chưa làm | – | – |
 | **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | – | Luật sư, trước khi dùng với khách thật |
-| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14 | – |
+| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | Mã đã có trên main, commit 35c7f911: 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Không sửa campaign-engine.js. Còn chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2 | – |
 | **A11** Ghi nhanh yêu cầu từ điện thoại, tin nhắn, cửa hàng | 2 | ● | Codex | A1b, B1, B4, C1 | Chưa làm | – | – |
 | **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chưa làm | – | – |
 | **A5** Biết ai cần trả lời và khi nào | 2 | ● | Codex | A11, D4, B4 | Chưa làm | – | Số ngày coi là «nóng» |
 | **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chưa làm | – | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
-| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Đang làm | – | – |
+| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Danh sách phiếu chưa báo nguồn bị rút, mở phiếu mới thấy. Ctrl+P của trình duyệt không kiểm lại hiệu lực | – |
 | **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Chưa làm | – | – |
-| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chưa làm | Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4 | – |
+| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chờ kiểm | Lý do khách trả lại chưa hiện vì API chưa có | – |
 | **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | – | Kế toán: thuế suất, cách làm tròn |
 | **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chưa làm | – | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
@@ -138,6 +139,11 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 18:24 · C1 · điều phối · Chưa làm → Chưa làm · Mã đã có trên main, commit 35c7f911: 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Không sửa campaign-engine.js. Còn chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2
+- 02/01/2027 18:24 · E8b · Claude · Đang làm → Chờ kiểm · 10 ca máy chủ trên SQLite và PostgreSQL đạt, 7 ca trình duyệt đạt. Việc chờ bạn mở đúng phiếu và đúng tuần.
+- 02/01/2027 18:24 · E8b · Claude · Chưa làm → Đang làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4
+- 02/01/2027 18:24 · A8 · Claude · Đang làm → Chờ kiểm · 8 ca PostgreSQL đạt, trình duyệt và bản in đạt. Nguồn hạn chế không lọt vào phiếu: có phép giữ.
+- 02/01/2027 18:24 · D4 · Claude · Đang làm → Chờ kiểm · 14 ca SQLite và 13 ca PostgreSQL đạt, trình duyệt đạt ở 3 cỡ màn, sáng và tối. Bộ mặc định: 3418 đạt, 0 lỗi.
 - 02/01/2027 17:52 · A1a · Codex · Chưa làm → Đang làm · –
 - 02/01/2027 17:52 · C14 · Claude · Đang làm → Chờ kiểm · PostgreSQL: 12 ca tên và 49 ca giao việc, quyền đạt. Danh sách nhanh của GitHub: 720 đạt. Trình duyệt đạt ở 3 cỡ màn. Bộ mặc định: 29 ca đỏ do sửa tệp giữa lúc chạy, 1 ca do tài liệu cũ; chạy lại các tệp đó đạt.
 - 02/01/2027 17:36 · C1 · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14
