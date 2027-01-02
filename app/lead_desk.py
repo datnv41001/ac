@@ -2,8 +2,8 @@
 
 Forms are put together by a telephone number or a mail address, never by a name, and only inside one customer of one agency. A person can
 take a form out again or put it with another lead. A form, its consents and every decision are append-only records of the journal; the
-leads are worked out from them at every read, so nothing is merged or lost. What a person typed about themselves lies in a restricted
-record: every desk reads a masked copy. Whether the scope is signed is asked from the statement of work itself, so a new price ends it."""
+leads are worked out from them at every read, so nothing is merged or lost. What a person typed about themselves lies outside the journal
+(lead_contacts) and can be erased there: every desk reads a masked copy. Whether the scope is signed is asked from the statement of work itself, so a new price ends it."""
 import hmac
 import re
 import unicodedata
@@ -14,12 +14,12 @@ from pydantic import AfterValidator, BeforeValidator, EmailStr, Field, model_val
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from . import commercial, contact_guard, intake_places, redaction
+from . import commercial, contact_guard, intake_places, lead_contacts, redaction
 from .claim_desk import no_cache
 from .commercial_models import SowDocument
 from .contact_sequences import Digest, Moment
 from .database import get_db
-from .input_rules import Offset
+from .input_rules import Day, Offset
 from .knowledge_contracts import Input, Key, Ref
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import Store, canonical, conflict, digest, missing, parse_time, stamp
@@ -31,7 +31,7 @@ from .text_search import exact, plain
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/leads", tags=["Leads"])
 FORM, PLACE, SCOPE, ONBOARD, WITHDRAW = OPS = ("lead_form", "lead_place", "lead_scope", "lead_onboarding", "lead_withdraw")
-CONTACT, HIDDEN = "lead_contact", "•••"
+HIDDEN = "•••"
 LIMITS = ["Synthetic people only; nobody is written to or called from here.",
           "Forms are put together by telephone number or mail address, never by name; a person can take them apart."]
 
@@ -111,6 +111,7 @@ class Form(Input):
     consents: Annotated[list[Consent], Field(max_length=5)]
     place_id: Ref | None = None
     source_code: intake_places.Carried | None = None
+    keep_until: Day | None = None  # the last day the contact is wanted; after it the desk reminds, and a person decides
 
     @model_validator(mode="after")
     def usable(self):
@@ -120,6 +121,8 @@ class Form(Input):
             raise ValueError("A form names each purpose once")
         if any(c.valid_until and parse_time(c.valid_until) <= parse_time(self.received_at) for c in self.consents):
             raise ValueError("Consent must expire after receipt")
+        if self.keep_until and self.keep_until.isoformat() < intake_places.day_of(parse_time(self.received_at)):
+            raise ValueError("A contact is kept at least until the day it arrived")
         return self
 
 
@@ -152,6 +155,23 @@ class ContactAction(Change):
 class Withdrawal(Change):
     form_id: Ref
     purpose: Purpose
+
+
+class ErasureRequest(Change):
+    scope: Literal["forms", "person"]  # the named forms, or everything the card still holds about the person
+    form_ids: Annotated[list[Ref], Field(min_length=1, max_length=100)]
+    reason: Open
+
+    @model_validator(mode="after")
+    def once(self):
+        if len(set(self.form_ids)) != len(self.form_ids):
+            raise ValueError("Name each form once")
+        return self
+
+
+class ErasureDecision(Input):
+    expected_revision: Whole
+    decision: Literal["approve", "reject", "withdraw"]
 
 
 class Placement(Change):
@@ -288,9 +308,10 @@ def _current_candidates(form, leads):
         f["match"].get(kind) == value for f in leads[key]["forms"] for kind, value in form["match"].items())]
 
 
-def _show(s, leads, chosen):
+def _show(s, leads, chosen, book=None):
     """The chain of each lead as one record: forms, consents, statement of work and onboarding as they stand now."""
     history, at = contact_guard.History(s), s.now()
+    book = (book or lead_contacts.Book(s)).read(chosen)
     shown, sows, moved = [], s.sows(chosen), intake_places.moves(s)
     for lead in chosen:
         scope, opened, state = None, lead["onboarding"], "new"
@@ -304,7 +325,7 @@ def _show(s, leads, chosen):
                 stands = "signoff_needed" if not sow["effective"] else "in_force" if same else "terms_changed"
                 opened, state = {**_public(opened), "state": stands}, {"in_force": "onboarding", "terms_changed": "confirm_onboarding"}.get(stands, state)
         forms = [{"id": f["form_id"], **{k: f[k] for k in ("brand_id", "form", "page", "received_at", "matched_on", "differs_on", "by")},
-                  "contact": f["contact"], "guard": history.summary(f, s.actor, at), "candidates": _current_candidates(f, leads),
+                  **dict(zip(("contact", "erasure"), book.show(f))), "guard": history.summary(f, s.actor, at), "candidates": _current_candidates(f, leads),
                   **intake_places.now_at(f, moved=moved.get(("form", None, f["form_id"]), ())),
                   "place_moves": [{k: m[k] for k in ("from", "to", "reason", "by", "at")} for m in moved.get(("form", None, f["form_id"]), ())]} for f in lead["forms"]]
         consents, withdrawals = [], []
@@ -317,7 +338,7 @@ def _show(s, leads, chosen):
                 elif not consent.get("valid_until") or parse_time(consent["valid_until"]) > at:
                     consents.append({**origin, **consent})
         shown.append({"id": lead["id"], "revision": lead["revision"], "state": state, "forms": forms, "placements": lead["placements"],
-                      "consents": consents, "withdrawals": withdrawals,
+                      "consents": consents, "withdrawals": withdrawals, "erasures": book.of(lead),
                       "candidates": sorted({c for f in forms for c in f["candidates"]}), "scope": scope, "onboarding": opened})
     return shown
 
@@ -339,10 +360,14 @@ def writer(tenant_id: str, client_id: str, user=Depends(current_user), db: Sessi
 
 
 @router.get("")
-def listed(s=Depends(reader), limit: Annotated[int, Query(ge=1, le=100)] = 50, offset: Offset = 0):
+def listed(s=Depends(reader), limit: Annotated[int, Query(ge=1, le=100)] = 50, offset: Offset = 0, only: Literal["erasure"] | None = None):
+    """`only=erasure`: the cards with a request that waits or a contact past its day. The machine reminds; it erases nothing by itself."""
     leads, _ = _leads(s)
-    newest = sorted(leads.values(), key=lambda lead: -lead["revision"])
-    return {"synthetic": True, "limits": LIMITS, "total": len(leads), "leads": _show(s, leads, newest[offset:offset + limit])}
+    book = lead_contacts.Book(s)
+    newest = sorted((lead for lead in leads.values() if not only or book.needs_a_look(lead)), key=lambda lead: -lead["revision"])
+    return {"synthetic": True, "limits": LIMITS, "total": len(newest), "leads": _show(s, leads, newest[offset:offset + limit], book),
+            "erasure": {"waiting": len({q["id"] for q in book.waiting.values()}), "overdue": len(book.overdue - set(book.waiting)),
+                        "administrators": [row["id"] for row in lead_contacts.administrators(s)]}}
 
 
 @router.get("/{lead_id}")
@@ -356,13 +381,25 @@ def contact(lead_id: str, body: ContactAction, s=Depends(writer)):
     return contact_guard.decide(s, lead_id, body, _leads)
 
 
+@router.post("/{lead_id}/erasures", status_code=201, dependencies=[Depends(no_cache)])
+def ask_erasure(lead_id: str, body: ErasureRequest, s=Depends(writer)):
+    return lead_contacts.ask(s, lead_id, body, _leads)
+
+
+@router.post("/{lead_id}/erasures/{request_id}/decisions", dependencies=[Depends(no_cache)])
+def decide_erasure(lead_id: str, request_id: str, body: ErasureDecision, s=Depends(writer)):
+    return lead_contacts.decide(s, lead_id, request_id, body, _leads)
+
+
 @router.post("/forms", status_code=201)
 def record(tenant_id: str, client_id: str, body: Form, user=Depends(current_user), db: Session = Depends(get_db)):
     s = Desk(db, user, tenant_id, client_id, body.brand_id, write=True)
-    if not s.approver:  # the contact goes into a restricted record, which only an approver may write
+    if not s.approver:  # only an approver may write a contact
         missing()
+    masked = None
 
     def make(at):
+        nonlocal masked
         if parse_time(body.received_at) > at:
             conflict("A form cannot arrive in the future")
         leads, count = _leads(s)
@@ -372,13 +409,14 @@ def record(tenant_id: str, client_id: str, body: Form, user=Depends(current_user
         where = intake_places.named(s, body, parse_time(body.received_at))
         match = {k: s.keyed(k, v) for k, v in (("phone", body.phone and phone_key(body.phone)), ("email", body.email and mail_key(body.email))) if v}
         lead_id, matched, differs, candidates = _place(leads, match)
-        form_id = new_id()
-        s.insert(Record, "restricted", operation=CONTACT, actor=s.actor, key="lead-contact:" + form_id, request_digest=s.keyed("contact", form_id), snapshot_id=None,
-                 effective_at=at, queued_at=None, result={"form_id": form_id, **body.model_dump(include={"name", "phone", "email", "need"})})
+        form_id, masked = new_id(), _masked(body)
+        lead_contacts.save(s, form_id, body, masked, at)
         return {"n": count + 1, "form_id": form_id, "lead_id": lead_id or new_id(), "joined": bool(lead_id), "matched_on": sorted(matched), "differs_on": differs,
-                "candidates": candidates, "match": match, "request_key": request, "contact": _masked(body), "by": s.actor, "at": stamp(at), **where,
+                "candidates": candidates, "match": match, "request_key": request, "by": s.actor, "at": stamp(at), **where,
                 **body.model_dump(include={"brand_id", "form", "page", "received_at", "consents"})}, "internal", None
-    return _public(s.command(FORM, body, make, fingerprint_input=s.keyed("form", {k: v for k, v in body.model_dump(mode="json").items() if v is not None or k not in ("place_id", "source_code")})))
+    done = s.command(FORM, body, make, fingerprint_input=s.keyed("form", {k: v for k, v in body.model_dump(mode="json").items()
+                                                                         if v is not None or k not in ("place_id", "source_code", "keep_until")}))
+    return {**_public(done), "contact": masked or lead_contacts.Book(s).read([{"forms": [done]}]).show(done)[0]}
 
 
 @router.post("/{lead_id}/withdrawals", status_code=201)

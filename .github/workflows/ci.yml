@@ -182,7 +182,7 @@ jobs:
           source tests/ci/checks.sh
           export AMC_DEV_MAILBOX_DIR="$RUNNER_TEMP/isolation-mail"
           check python -m pytest -q -rs --junitxml="$RUNNER_TEMP/isolation/regression.xml" \
-            tests/test_client_isolation.py tests/test_cross_tenant_resource_sweep.py tests/test_account_owner.py tests/test_staff_directory.py tests/test_identity_quota.py \
+            tests/test_client_isolation.py tests/test_cross_tenant_resource_sweep.py tests/test_account_owner.py tests/test_staff_directory.py tests/test_contact_erasure.py tests/test_identity_quota.py \
             tests/test_my_work.py \
             tests/test_device_sessions.py tests/test_verified_identity.py tests/test_recipient_lifecycle.py tests/test_recipients.py \
             tests/test_review_lifecycle.py tests/test_error_response_hygiene.py tests/test_workspace_switch.py \
@@ -232,7 +232,7 @@ jobs:
           python -m pytest -q -rs --durations=0 --durations-min=5 \
             tests/browser_billing.py tests/browser_billing_callbacks.py tests/browser_commercial.py tests/browser_contracts.py tests/browser_quotes.py \
             tests/browser_revision_rounds.py tests/browser_spend_lock.py tests/browser_effect_preview.py tests/browser_ad_accounts.py \
-            tests/browser_rival_prices.py tests/browser_lead_desk.py tests/browser_support_desk.py tests/browser_staff_names.py tests/browser_support_ops.py \
+            tests/browser_rival_prices.py tests/browser_lead_desk.py tests/browser_contact_erasure.py tests/browser_support_desk.py tests/browser_staff_names.py tests/browser_support_ops.py \
             tests/browser_my_work.py \
             tests/browser_webhooks.py tests/browser_error_reference.py tests/browser_safe_errors.py tests/browser_http_limits.py \
             tests/browser_edge_guard.py tests/browser_unsaved_guard.py tests/browser_handoff_outcome.py

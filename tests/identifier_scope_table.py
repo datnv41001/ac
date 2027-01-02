@@ -71,6 +71,7 @@ SCENARIOS = {
     "intake_places_1": "test_intake_places::test_two_dealers_share_one_post_with_two_codes_and_two_rows",
     "intake_places_2": "test_intake_places::test_a_correction_keeps_the_old_place_and_moves_no_total",
     "intake_places_3": "test_intake_places::test_the_money_of_the_places_adds_up_to_the_net_revenue",
+    "contact_erasure": "test_contact_erasure::test_exactly_the_named_forms_are_erased_and_the_card_still_counts_them",
     "contact_guard": "test_contact_guard::test_lift_requires_a_new_consent_then_opening_a_contact_and_calling_are_separate",
     "lead_desk": "test_lead_desk::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
     "localization_1": "test_localization::test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_translation",
@@ -525,6 +526,10 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": "body:place_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/corrections": "body:campaign_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/sources/{source_id}/end": "body:key path:client_id path:source_id path:tenant_id",
+    },
+    "contact_erasure": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/erasures": "body:form_ids body:key path:client_id path:lead_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/erasures/{request_id}/decisions": "path:client_id path:lead_id path:request_id path:tenant_id",
     },
     "contact_guard": {
         "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/contact": "body:block_id body:call_id body:form_id body:key path:client_id path:lead_id path:tenant_id",

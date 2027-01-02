@@ -324,6 +324,9 @@ PINNED = {
         "call_id",
         "form_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/erasures": (
+        "form_ids",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/onboarding": (
         "brand_id",
     ),

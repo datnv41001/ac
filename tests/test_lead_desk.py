@@ -278,8 +278,9 @@ def test_people_without_the_right_see_no_contact_and_cannot_record_one(api):
         assert contact["masked"] and contact["phone"].endswith("678") and "gạch lát sân" in contact["need"]
     contact = desk.lead(sent["lead_id"])["forms"][0]["contact"]
     assert (contact["masked"], contact["name"], contact["phone"], contact["email"]) == (True, "T. T. M.", "••• 678", "M•••@•••")
-    # In the journal only a restricted record holds the contact, so row security keeps it from everybody else too.
-    assert [seen for seen, result in desk.journal() if TILES["mail"].lower() in json.dumps(result).lower()] == ["restricted"]
+    # The journal, which nobody can change, holds neither the contact nor its masked copy (B9: tests/test_contact_erasure.py).
+    kept = json.dumps([result for _, result in desk.journal()], ensure_ascii=False).lower()
+    assert sent["form_id"] in kept and not [word for word in (*raw, "•••", "t. t. m.", "gạch lát sân") if word.lower() in kept]
     # Neither the answer to the form nor the record shows the digest it was matched on.
     assert "match" not in json.dumps([sent, desk.lead(sent["lead_id"])]).replace("matched_on", "")
     lead = desk.lead(sent["lead_id"])

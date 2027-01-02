@@ -230,6 +230,10 @@ def prepare_database(bind, *, verify_identity=True):
         from migrations.staff_contract import staff_installed
         if not staff_installed(conn):
             raise RuntimeError("Run the migration publisher to install the staff directory")
+        # The contact store of the lead desk keeps its own version table; a partial install must not start.
+        from migrations.lead_contacts_contract import lead_contacts_installed
+        if not lead_contacts_installed(conn):
+            raise RuntimeError("Run the migration publisher to install the contact store")
         if not verify_identity:
             return
         from .access import set_context

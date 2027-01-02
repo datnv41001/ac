@@ -1,4 +1,5 @@
 /* Lead desk (WF-01): each person who wrote in is one card with every form and consent, the statement of work and the onboarding.
+   What a person typed can be erased: one administrator asks, another one decides. The form stays on its card and in every count.
    Matching happens on the server; here a person corrects it. Every card is masked. Individual contact access requires a separate audited request.
    Every text is written with textContent. A redrawn list keeps what somebody has typed but not saved. */
 function createLeadDesk(api) {
@@ -12,7 +13,7 @@ function createLeadDesk(api) {
     ['statement of work changed','Hợp đồng vừa có bản mới. Hãy bấm «Đọc lại» và xem bản hiện tại.'],['is linked','Khách này không còn gắn với hợp đồng nào.'],['has not signed','Khách chưa ký bản hiện tại của hợp đồng.'],
     ['already belongs','Hợp đồng này đã gắn với một khách khác trong danh sách.'],['already has a statement','Khách này đã có hợp đồng. Hãy chuyển biểu mẫu của khách kia sang đây.'],
     ['already recorded','Biểu mẫu này đã được ghi trước đó.'],['in the future','Thời điểm gửi không thể ở tương lai.']];
-  let tenant='', role='', user='', clients=[], brands=[], leads=[], sows=[], turn=0, built='', loaded='', wanted=1;
+  let tenant='', role='', user='', clients=[], brands=[], leads=[], sows=[], turn=0, built='', loaded='', wanted=1, deciders=[], onlyErasure=false;
   const add=(parent,tag,text,cls)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(cls)n.className=cls;parent.append(n);return n;};
   const when=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short'});
   const money=(amount,currency)=>{const [whole,cents]=amount.split('.');return whole.replace(/\B(?=(\d{3})+(?!\d))/g,'.')+(cents==='00'?'':','+cents)+' '+currency;};
@@ -20,7 +21,10 @@ function createLeadDesk(api) {
   const writes=()=>['editor','admin','owner'].includes(role), records=()=>['admin','owner'].includes(role);
   const ofClient=()=>brands.filter(b=>b.client_id===picker.value);
   const brandName=id=>brands.find(b=>b.id===id)?.name || 'thương hiệu khác';
-  const personName=lead=>lead.forms[0].contact.name;
+  const GONE='Đã xóa thông tin';
+  const known=lead=>lead.forms.find(f=>!f.contact.erased)?.contact;
+  const personName=lead=>known(lead)?.name || GONE;
+  const day=value=>value.split('-').reverse().join('/');
   const problem=error=>said.find(([part])=>error.message.includes(part))?.[1] || (error.status===422
     ? 'Chưa lưu được. Kiểm tra số điện thoại và địa chỉ thư; tên biểu mẫu, trang, lời đồng ý và lý do không được chứa số điện thoại, địa chỉ thư hay phần sau dấu hỏi của đường dẫn.'
     : [401,403,404].includes(error.status) ? 'Bạn không có quyền làm việc này, hoặc mục này không còn.' : 'Không thực hiện được: '+error.message);
@@ -52,6 +56,7 @@ function createLeadDesk(api) {
     const source=field(form,'Tên biểu mẫu','input',{required:true,maxLength:200,placeholder:'Biểu mẫu báo giá'});
     const page=field(form,'Trang có biểu mẫu','input',{required:true,maxLength:200,placeholder:'/bao-gia'});
     const at=field(form,'Khách gửi lúc','input',{type:'datetime-local',required:true});
+    const keep=field(form,'Giữ thông tin liên hệ đến ngày (nếu có)','input',{type:'date'});
     const place=choose(form,'Khách tới từ nơi nào',[['','Chưa rõ nơi']]), code=field(form,'Mã nguồn trên liên kết (không bắt buộc)','input',{maxLength:200,autocomplete:'off'});
     place.required=false;place.dataset.places='';
     const agreed=add(form,'fieldset');add(agreed,'legend','Khách đồng ý cho dùng thông tin để');
@@ -72,7 +77,7 @@ function createLeadDesk(api) {
       try{
         const made=await api(url('/forms'),'POST',{key:request,synthetic:true,brand_id:brand.value,form:source.value,page:page.value,received_at:new Date(at.value).toISOString(),
           name:name.value,phone:phone.value.trim() || null,email:email.value.trim() || null,need:need.value,consents:ticked.map(b=>({purpose:b.value,wording:wording.value,...(expires.value?{valid_until:new Date(expires.value).toISOString()}:{})})),
-          ...(place.value ? {place_id:place.value} : {}),...(code.value.trim() ? {source_code:code.value.trim()} : {})});
+          ...(keep.value ? {keep_until:keep.value} : {}),...(place.value ? {place_id:place.value} : {}),...(code.value.trim() ? {source_code:code.value.trim()} : {})});
         if(mine!==turn)return;
         request='';form.reset();
         await load(made.joined ? 'Đã thêm biểu mẫu vào khách đã có, vì trùng '+made.matched_on.map(k=>kinds[k]).join(' và ')+'.'
@@ -110,8 +115,15 @@ function createLeadDesk(api) {
     const li=add(parent,'li'), c=item.contact;
     add(li,'strong','Phiếu '+(lead.forms.indexOf(item)+1)+' · '+item.form+' · '+item.page);
     add(li,'p',when(item.received_at)+' · '+brandName(item.brand_id));
-    add(li,'p',[c.name,c.phone,c.email].filter(Boolean).join(' · '));
-    add(li,'p','Cần: '+c.need);
+    if(c.erased){
+      const e=item.erasure, held=Object.keys(kinds).filter(k=>item.guard[k]?.blocked).map(k=>kinds[k]);
+      add(li,'p',GONE+(e.at ? ' lúc '+when(e.at)+' · Người duyệt: '+amcStaff.author(e.by) : '')+'. Phiếu vẫn được đếm trong báo cáo.','lead-erased');
+      if(held.length)add(li,'p','Vẫn chặn liên hệ theo '+held.join(' và ')+' của phiếu này, kể cả khi nhập lại.','lead-alert');
+    }else{
+      add(li,'p',[c.name,c.phone,c.email].filter(Boolean).join(' · '));
+      add(li,'p','Cần: '+c.need);
+      if(item.erasure.keep_until)add(li,'p',(item.erasure.overdue ? 'Đã quá ngày giữ thông tin: ' : 'Giữ thông tin đến: ')+day(item.erasure.keep_until),item.erasure.overdue ? 'lead-alert' : '');
+    }
     add(li,'p',where.described(item));
     for(const move of item.place_moves)add(li,'p','Đã đổi nơi lúc '+when(move.at)+': '+where.described({place_id:move.from,place_reason:'not_named'})+' → '+where.described({place_id:move.to,place_reason:'set_by_person'})+'. '+move.reason);
     if(where.decides()){
@@ -125,7 +137,7 @@ function createLeadDesk(api) {
     const more=add(li,'details');more.open=waits;add(more,'summary',waits ? 'Ai đã gửi biểu mẫu này?' : only ? 'Cùng người với một khách khác?' : 'Không phải cùng một người?');
     decision(more,lead,'placements','Lưu',box=>{
       const first=others.filter(l=>item.candidates.includes(l.id)), rest=others.filter(l=>!first.includes(l));
-      const named=[...first,...rest].map(l=>[l.id,'Cùng người với '+personName(l)+' ('+l.forms.length+' biểu mẫu, '+(l.forms[0].contact.phone || l.forms[0].contact.email)+')']);
+      const named=[...first,...rest].map(l=>[l.id,'Cùng người với '+personName(l)+' ('+l.forms.length+' biểu mẫu, '+(known(l)?.phone || known(l)?.email || 'không còn thông tin liên hệ')+')']);
       return [choose(box,'Biểu mẫu này là của',[...(waits && !only ? [[lead.id,'Đúng người ở thẻ này, giữ nguyên']] : []),
         ...(only && !waits ? [] : [['',only ? 'Người khác, để riêng' : 'Người khác, tách thành khách mới']]),...named]),
         field(box,'Vì sao','input',{required:true,maxLength:200,placeholder:'Đừng ghi tên hay số của khách'})];
@@ -290,6 +302,88 @@ function createLeadDesk(api) {
     draw();
   }
 
+  /* Erasing what a person typed. One administrator asks with a reason, another one decides; nothing here erases by itself. */
+  function erasing(box,lead) {
+    if(!records())return;
+    const open=lead.erasures.filter(q=>!q.decision), number=id=>lead.forms.findIndex(f=>f.id===id)+1;
+    const late=lead.forms.some(f=>f.erasure.overdue), free=lead.forms.filter(f=>f.erasure.state==='kept'), old=lead.forms.filter(f=>f.erasure.state==='old');
+    const numbers=ids=>ids.map(number).filter(Boolean).join(', ');
+    const panel=add(box,'details');
+    panel.dataset.erasure=lead.id;panel.open=open.length>0;
+    add(panel,'summary','Xóa thông tin khách'+(open.length ? ' · đang chờ duyệt' : late ? ' · có phiếu quá ngày giữ' : ''));
+    add(panel,'p','Xóa hẳn tên, số điện thoại, địa chỉ thư và nhu cầu. Vẫn giữ số đếm, nơi nhận, lời đồng ý và lệnh chặn liên hệ. Để lệnh chặn còn tác dụng, hệ thống giữ một mã đối chiếu không đọc ra số hay thư.');
+    add(panel,'p','Các bản sao lưu vẫn còn thông tin này cho đến khi hết hạn lưu.');
+    async function send(form,button,route,body,done) {
+      const mine=turn;
+      button.disabled=true;
+      try{
+        await api(url('/'+encodeURIComponent(lead.id)+'/erasures'+route),'POST',{expected_revision:lead.revision,...body});
+        if(mine===turn){form.reset();await load(done,lead.id);}
+      }catch(error){
+        if(mine!==turn)return;
+        button.disabled=false;
+        const words=error.status===409 && !error.message.includes('changed since') ? error.message : problem(error);
+        if(error.message.includes('changed since')){await load(words,lead.id);return;}
+        let note=form.querySelector('[role=alert]');
+        if(!note){note=add(form,'p',null,'lead-alert');note.setAttribute('role','alert');}
+        note.textContent=words;button.focus();
+      }
+    }
+    for(const q of open){
+      const own=q.asked_by===user, others=deciders.filter(id=>id!==q.asked_by);
+      const part=add(panel,'form',null,'lead-decision');
+      part.dataset.request=q.id;
+      add(part,'p',(q.scope==='person' ? 'Đề nghị xóa thông tin của cả khách, phiếu ' : 'Đề nghị xóa thông tin của phiếu ')+numbers(q.form_ids)+' · '+amcStaff.author(q.asked_by)+' · '+when(q.asked_at)+'. Căn cứ: '+q.reason,'lead-wide');
+      if(own)add(part,'p',others.length ? 'Cần một người khác duyệt: '+others.map(id=>amcStaff.author(id)).join(', ')+'.' : 'Chưa có quản trị viên thứ hai để duyệt. Hãy mời thêm một người vào nhóm.','lead-wide');
+      const pick=choose(part,'Quyết định',own ? [['','Chọn'],['withdraw','Rút đề nghị']] : [['','Chọn'],['approve','Đồng ý xóa, không lấy lại được'],['reject','Không xóa']]);
+      const button=add(part,'button','Ghi quyết định','secondary');button.type='submit';
+      part.onsubmit=event=>{
+        event.preventDefault();
+        if(part.reportValidity())send(part,button,'/'+encodeURIComponent(q.id)+'/decisions',{decision:pick.value},
+          {approve:'Đã xóa thông tin. Phiếu vẫn được đếm trong báo cáo.',reject:'Đã ghi: không xóa.',withdraw:'Đã rút đề nghị xóa.'}[pick.value]);
+      };
+    }
+    if(old.length)add(panel,'p','Phiếu '+numbers(old.map(f=>f.id))+' ghi từ trước, nằm trong nhật ký không sửa được. Chưa xóa được theo cách này.');
+    if(free.length){
+      if(!deciders.some(id=>id!==user))add(panel,'p','Chưa có quản trị viên thứ hai để duyệt. Hãy mời thêm một người vào nhóm.','lead-alert');
+      const ask=add(panel,'form',null,'lead-decision'), whole=!open.length && !old.length && free.length>1;
+      ask.dataset.ask=lead.id;
+      const scope=choose(ask,'Xóa thông tin ở',[['forms','Phiếu được chọn bên dưới'],...(whole ? [['person','Cả khách này, mọi phiếu trên thẻ']] : [])]);
+      const group=add(ask,'fieldset',null,'lead-wide');add(group,'legend','Chọn phiếu');
+      const boxes=free.map(f=>{const label=add(group,'label',null,'lead-check'), tick=add(label,'input');tick.type='checkbox';tick.value=f.id;
+        add(label,'span','Phiếu '+number(f.id)+' · '+f.form+' · '+when(f.received_at)+(f.erasure.overdue ? ' · quá ngày giữ' : ''));return tick;});
+      const reason=field(ask,'Căn cứ','input',{required:true,maxLength:200,autocomplete:'off',placeholder:'Ví dụ: khách gửi yêu cầu ngày 02/01'});
+      const button=add(ask,'button','Đề nghị xóa','secondary');button.type='submit';
+      const fits=()=>boxes[0].setCustomValidity(scope.value==='person' || boxes.some(b=>b.checked) ? '' : 'Chọn ít nhất một phiếu');
+      scope.onchange=()=>{group.hidden=scope.value==='person';};
+      let request='';
+      ask.oninput=()=>{request='';fits();};
+      ask.restoreDraft=draft=>{scope.value=[...scope.options].some(o=>o.value===draft.scope) ? draft.scope : 'forms';reason.value=draft.reason;
+        for(const b of boxes)b.checked=draft.ticked.includes(b.value);scope.onchange();panel.open=true;};
+      ask.draft=()=>({id:lead.id,scope:scope.value,reason:reason.value,ticked:boxes.filter(b=>b.checked).map(b=>b.value)});
+      ask.onsubmit=event=>{
+        event.preventDefault();fits();
+        if(!ask.reportValidity())return;
+        request=request || crypto.randomUUID();
+        send(ask,button,'',{key:request,scope:scope.value,form_ids:scope.value==='person' ? free.map(f=>f.id) : boxes.filter(b=>b.checked).map(b=>b.value),reason:reason.value},
+          'Đã gửi đề nghị xóa. Chưa xóa gì cho đến khi một quản trị viên khác duyệt.');
+      };
+    }
+    const past=lead.erasures.filter(q=>q.decision), ends={approved:'Đã xóa',rejected:'Không xóa',withdrawn:'Đã rút đề nghị'};
+    for(const q of past)add(panel,'p',ends[q.decision]+' · phiếu '+numbers(q.form_ids)+' · '+when(q.decided_at)+' · '+amcStaff.author(q.decided_by)+'. Căn cứ: '+q.reason);
+  }
+  /* The machine only reminds: how many requests wait and how many contacts are past their day, with a way to see just those cards. */
+  function reminder(found) {
+    if(!records() || !found.waiting && !found.overdue && !onlyErasure)return;
+    const line=add(list,'div',null,'lead-head');
+    line.dataset.reminder='';
+    add(line,'p',[found.waiting ? found.waiting+' đề nghị xóa chờ duyệt' : '',found.overdue ? found.overdue+' phiếu đã quá ngày giữ thông tin' : ''].filter(Boolean).join(' · ')
+      +(found.waiting || found.overdue ? '. Hệ thống chỉ nhắc, không tự xóa.' : 'Không còn thẻ nào cần xem về việc xóa thông tin.'),found.waiting || found.overdue ? 'lead-alert' : '');
+    const button=add(line,'button',onlyErasure ? 'Hiện tất cả khách' : 'Chỉ xem các thẻ này','secondary');
+    button.type='button';
+    button.onclick=async()=>{onlyErasure=!onlyErasure;wanted=1;await load(onlyErasure ? 'Đang chỉ hiện các thẻ cần xem về việc xóa thông tin.' : 'Đang hiện tất cả khách.');list.querySelector('[data-reminder] button')?.focus();};
+  }
+
   function card(lead) {
     const box=add(list,'article',null,'item lead-card');box.dataset.id=lead.id;
     const head=add(box,'h3',personName(lead)), [text,tone]=steps[lead.state];
@@ -318,6 +412,7 @@ function createLeadDesk(api) {
       for(const c of lead.withdrawals)add(lines,'li','Đã rút · '+source(c)+' · Ghi nhận lúc '+when(c.at));
     }
     contacts(box,lead);
+    erasing(box,lead);
     add(box,'h4','Hợp đồng phạm vi công việc');
     const s=lead.scope;
     if(s){
@@ -371,20 +466,22 @@ function createLeadDesk(api) {
       let part, read=0;
       do{
         if(mine!==turn)return;
-        part=await api(url('?limit=100&offset='+read));read+=part.leads.length;
+        part=await api(url('?limit=100&offset='+read+(onlyErasure ? '&only=erasure' : '')));read+=part.leads.length;
         for(const lead of part.leads)seen.set(lead.id,lead);  // a form that came in between moves the pages, so one lead may be read twice
       }while(part.leads.length && wanted>read && part.total>read);
-      await where.load(said);
+      await Promise.all([where.load(said),amcStaff.ready()]);
       if(mine!==turn)return;
       const places=form.querySelector('[data-places]'), picked=places?.value;
       if(places){places.replaceChildren(...intakeChoices(where.places()).map(([id,name])=>new Option(name,id)));if([...places.options].some(o=>o.value===picked))places.value=picked;}
-      const drafts=typed();
-      leads=[...seen.values()];sows=contracts;list.replaceChildren();
-      if(!leads.length)add(list,'p','Chưa có ai gửi biểu mẫu cho khách hàng này.','empty');
+      const drafts=typed(), asks=[...list.querySelectorAll('[data-ask]')].map(f=>f.draft()).filter(d=>d.reason);
+      leads=[...seen.values()];sows=contracts;deciders=part.erasure.administrators;list.replaceChildren();
+      reminder(part.erasure);
+      if(!leads.length && !onlyErasure)add(list,'p','Chưa có ai gửi biểu mẫu cho khách hàng này.','empty');
       for(const lead of leads)card(lead);
       for(const id of open){const first=list.querySelector('[data-id="'+CSS.escape(id)+'"] details');if(first)first.open=true;}
       for(const el of list.querySelectorAll('details[data-consents]'))el.open=consents.has(el.dataset.consents);
       restore(drafts);
+      for(const draft of asks)list.querySelector('[data-ask="'+CSS.escape(draft.id)+'"]')?.restoreDraft(draft);
       if(part.total>read){
         add(list,'p','Đang hiện '+leads.length+' khách mới nhất trong '+part.total+'.');
         const more=add(list,'button','Hiện khách cũ hơn','secondary');more.type='button';
@@ -397,7 +494,7 @@ function createLeadDesk(api) {
     }catch(error){if(mine===turn){loaded='';notice.textContent=problem(error);}}
     if(mine===turn)list.removeAttribute('aria-busy');
   }
-  function clear() {hideContact();where.clear();turn++;wanted=1;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
+  function clear() {hideContact();where.clear();turn++;wanted=1;onlyErasure=false;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
   const shown=()=>!root.hidden && !root.classList.contains('screen-off');
   function show() {if(!shown())hideContact();where.scope(tenant,role,root.hidden ? '' : picker.value,ofClient());if(shown() && loaded!==[tenant,user,role,picker.value].join('|'))load();}
 

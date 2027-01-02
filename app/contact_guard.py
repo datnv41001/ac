@@ -1,6 +1,7 @@
 """B4 · Per-customer contact safeguards for synthetic forms. No call, message or provider integration."""
 from datetime import timedelta
 
+from . import lead_contacts
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import aware, conflict, missing, parse_time, stamp
 from .models import AuditEvent, new_id
@@ -86,15 +87,20 @@ def _check_call(history, token, purpose, at):
 
 
 def _open(s, lead_id, form, body, at):
-    row = s.db.scalar(s.query(Record).filter_by(operation="lead_contact").where(
-        Record.result["form_id"].as_string() == body.form_id))
-    if not row or row.brand_id != form["brand_id"] or not row.result.get(body.channel):
+    if "contact" in form:  # recorded before the contacts left the journal
+        row = s.db.scalar(s.query(Record).filter_by(operation="lead_contact", brand_id=form["brand_id"]).where(
+            Record.result["form_id"].as_string() == body.form_id))
+        kept = row.result if row else missing()
+    else:
+        row = lead_contacts.full(s, form)
+        kept = {k: getattr(row, k) for k in lead_contacts.FIELDS}
+    if not kept.get(body.channel):
         missing()
     s.db.add(AuditEvent(tenant_id=s.scope["tenant_id"], user_id=s.actor, subject_id=lead_id, event="lead.contact_opened",
                         occurred_at=at, details=dict(reason=body.reason, action=body.action, purpose=body.purpose, at=stamp(at),
                                                      form_id=body.form_id, channel=body.channel)))
     s.db.flush()
-    return {"value": row.result[body.channel], "name": row.result["name"]}
+    return {"value": kept[body.channel], "name": kept["name"]}
 
 
 def decide(s, lead_id, body, read_leads):

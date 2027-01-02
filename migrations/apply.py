@@ -279,6 +279,11 @@ def migrate(dsn: str, runtime_password: str | None = None):
             conn.execute((HERE / "staff" / "001_names.sql").read_text(encoding="utf-8"))
         if conn.execute("SELECT version FROM amc_acl.staff_versions ORDER BY version").fetchall() != [(1,)]:
             raise ValueError("Unsupported staff directory schema version")
+        # The contact store of the lead desk is an independent line with its own version table, like the staff directory.
+        if not conn.execute("SELECT to_regclass('amc_acl.lead_contact_versions')").fetchone()[0]:
+            conn.execute((HERE / "lead_contacts" / "001_store.sql").read_text(encoding="utf-8"))
+        if conn.execute("SELECT version FROM amc_acl.lead_contact_versions ORDER BY version").fetchall() != [(1,)]:
+            raise ValueError("Unsupported contact store schema version")
 
 
 def install_device_sessions(conn, material):
