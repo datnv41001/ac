@@ -49,7 +49,7 @@ WRITTEN_UNIT = {"subscription_month": "month", "subscription_year": "year"}
 MILLIONS = re.compile(r"(?<![\w.,])(\d{1,3})(?:tr(\d{1,3})(?:k|nghìn|ngàn)?| ?(?:triệu|tr) (?:(\d{1,3}) ?(?:k|nghìn|ngàn)|(rưỡi)))(?:(?!\w)|(?=đ))", re.I)
 CLAUSE = re.compile(r"[.!?;,](?=\s)|\n")
 SENTENCE = re.compile(r"[.!?](?=\s)|\n")
-NO_PROMOTION = re.compile(r"(?<!\w)(?:đã hết|đã kết thúc|(?:không|chưa) (?:có|còn|áp dụng))(?: \w+){0,2} $", re.I)
+NO_PROMOTION = re.compile(r"(?<!\w)(?:(?:đã hết|đã kết thúc|(?:không|chưa) (?:có|còn|áp dụng))(?: \w+){0,2}|không|(?<!sắp )(?<!kẻo )(?<!khi )(?<!chưa )hết) $", re.I)
 BULLET = re.compile(r"(?:[-•*+–]|\d{1,2}[.)]) ?")
 PRICE_CUE = re.compile(word("giá") + r"(?! trị)", re.I)
 SHORT_CUE = re.compile(word("chỉ|còn|sale|giảm|từ|mỗi|với"), re.I)
@@ -160,7 +160,7 @@ class Text:
     def _listed(self, end):
         """The goods of the lines right under a promotion that ends its line, as far as those lines are a list."""
         found, here = [], self.text.find("\n", end)
-        if here < 0 or self.text[end:here].strip(" .!?:"):
+        if here < 0 or re.search(r"\w", self.text[end:here]):
             return []
         while here >= 0:
             first, here = here + 1, self.text.find("\n", here + 1)
@@ -173,7 +173,9 @@ class Text:
     def promoted(self):
         """{goods: (words, whether the text says so)}. A promotion is meant for the goods of its own part of the sentence, then for those of the
         sentence, of the list under it, and at last for the nearest ones. All the others it may be meant for, which a person decides."""
-        found, ends, spoken = {}, [m.start() for m in SENTENCE.finditer(self.text)], False
+        found, ends = {}, [m.start() for m in SENTENCE.finditer(self.text)]
+        told = [self.clause(m.start()) for m in PROMOTION.finditer(self.text) if not NO_PROMOTION.search(self.text[self.clause(m.start())[0]:m.start()])]
+        told = [at for at, _ in self.names if any(begin <= at < stop for begin, stop in told)]  # the goods some promotion names itself
         for said in PROMOTION.finditer(self.text):
             first, last = max((e for e in ends if e < said.start()), default=-1), min((e for e in ends if e >= said.end()), default=len(self.text))
             named, (begin, stop) = [row for row in self.names if first < row[0] < last], self.clause(said.start())
@@ -181,10 +183,9 @@ class Text:
             if NO_PROMOTION.search(self.text[begin:said.start()]):
                 sure = []
             elif named:
-                sure = [name for at, name in named if begin <= at < stop or self._bare(*self.clause(at))] or [name for _, name in named]
-                spoken = True
+                sure = [name for at, name in named if begin <= at < stop or self._bare(*self.clause(at))] or [name for _, name in named if not any(first < at < last for at in told)]
             else:  # after a promotion that named its goods, a loose «#sale» is no news about the goods that only stand above it
-                sure = self._listed(last) or ([self.about(said.start())] if not spoken or above and self._bare(*self.clause(above[0])) else [])
+                sure = self._listed(last) or ([self.about(said.start())] if not told or above and self._bare(*self.clause(above[0])) else [])
             for name in sure:
                 if not found.get(name, ("", False))[1]:
                     found[name] = said[0], True

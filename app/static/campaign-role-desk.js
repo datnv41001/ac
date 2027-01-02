@@ -2897,8 +2897,8 @@ function createCampaignRoleDesk(api,mayLeave) {
         quantity.min=quantity.step=['m²','tonne','kg'].includes(plan.unit)?'0.001':'1';
         const chosen=place.value;
         place.replaceChildren(...[['','Chưa rõ nơi'],...places.map(p=>[p.id,p.code+' · '+p.name])].map(([id,name])=>new Option(name,id)));
-        if(places.some(p=>p.id===chosen))place.value=chosen;
-        return plan.product+', tính theo '+unit;
+        place.value=places.some(p=>p.id===chosen)?chosen:'';
+        return plan.product+', tính theo '+unit+(place.value===chosen?'':'. Nơi gặp khách đã chọn không còn dùng, hãy chọn lại');
       }
       fit({plan,places});
       const day=field(form,'Ngày cần','date');day.required=false;

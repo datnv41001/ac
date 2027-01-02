@@ -611,7 +611,8 @@ def test_a_call_is_written_down_in_one_form(api, agency, monkeypatch, tmp_path):
 
 
 @pytest.mark.parametrize("api", ["sqlite"], indirect=True)
-def test_an_open_form_follows_the_plan_the_clock_and_the_channel(api, agency, monkeypatch):
+@pytest.mark.parametrize("place_gone", [False, True])
+def test_an_open_form_follows_the_plan_the_clock_and_the_channel(api, agency, monkeypatch, place_gone):
     from test_campaign_role_desk import Counter
 
     c = Counter(api, agency, monkeypatch)
@@ -629,6 +630,8 @@ def test_an_open_form_follows_the_plan_the_clock_and_the_channel(api, agency, mo
                 reads.append(found["plan"]["id"])
                 if len(reads) == 1:
                     found["plan"] = {"id": "plan-before", "product": "Hàng của kế hoạch cũ", "unit": "kg"}
+                elif place_gone:
+                    found["places"] = []
                 route.fulfill(response=answer, json=found)
             page.route("**/rfq-intake", older)
             page.goto(origin + "/?workspace=" + c.owner["tenant"] + "#/campaigns")
@@ -658,6 +661,11 @@ def test_an_open_form_follows_the_plan_the_clock_and_the_channel(api, agency, mo
             box.get_by_label("Nơi nhận hàng hoặc làm dịch vụ").fill("Kho thử nghiệm")
             box.get_by_label("Khách nói gì").fill("Khách bảo cứ gửi giá.")
             save.click()
+            if place_gone:  # said aloud, since the form would otherwise be saved without the place somebody chose
+                expect(notice).to_contain_text("Nơi gặp khách đã chọn không còn dùng, hãy chọn lại.")
+                expect(box.get_by_label("Gặp khách ở đâu")).to_have_value("")
+                assert c.journal() == []
+                return
             # The new plan is read by itself, and what was typed stays.
             expect(notice).to_contain_text("Kế hoạch vừa đổi. Phiếu này nay ghi cho " + c.plan["product"] + ", tính theo hộp.")
             expect(box).to_contain_text("Mặt hàng · " + c.plan["product"])

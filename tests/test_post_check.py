@@ -148,10 +148,12 @@ def test_an_offer_of_other_goods_says_nothing_about_the_one_that_is_over(desk):
         assert held == [("promotion_over", "Ghế gỗ sồi")], text
     for text in ("KHUYẾN MÃI THÁNG 1\n- Bàn trà\n- Ghế gỗ sồi", "Khuyến mãi tháng 1:\nBàn trà\nGhế gỗ sồi", "Ưu đãi cuối tuần, Ghế gỗ sồi mẫu mới rất đẹp.",
                  "Bàn trà và Ghế gỗ sồi, tất cả đang giảm giá.", "Bàn trà đã hết ưu đãi. Ghế gỗ sồi rất đẹp. Đang giảm ngay 20%!",
-                 "Ghế gỗ sồi giảm 12,5%.", "Ghế gỗ sồi mua 1 tặng 1."):
+                 "Ghế gỗ sồi giảm 12,5%.", "Ghế gỗ sồi mua 1 tặng 1.", "Ưu đãi lớn! 🎉\n- Bàn trà\n- Ghế gỗ sồi", "Ghế gỗ sồi chưa hết ưu đãi."):
         assert ("promotion_over", "Ghế gỗ sồi") in [(row["issue"], row["item"]) for row in desk.told(text, **late) if row["state"] == "held"], text
     for text in ("Bàn trà đang ưu đãi, đặt cạnh Ghế gỗ sồi rất hợp.", "Ghế gỗ sồi đã hết ưu đãi. Bàn trà đang giảm giá.",
-                 "Bàn trà đang ưu đãi.\nGhế gỗ sồi mẫu mới đã về.\n#sale"):
+                 "Bàn trà đang ưu đãi.\nGhế gỗ sồi mẫu mới đã về.\n#sale", "Ghế gỗ sồi mới về.\nƯu đãi tháng này:\nBàn trà giảm 10%",
+                 "Bàn trà giảm 10%, Ghế gỗ sồi mới về, ghé cửa hàng nhận ưu đãi nhé!", "Ghế gỗ sồi không giảm giá. Bàn trà giảm 10%.",
+                 "Ghế gỗ sồi hết ưu đãi rồi. Bàn trà giảm 10%."):
         rows = desk.told(text, **late)
         assert "held" not in [row["state"] for row in rows] and ("promotion_ok", "match") in issues(rows), text
     card = desk.ready("Ghế gỗ sồi đang có ưu đãi. Bàn trà cũng có mẫu mới.", **late)

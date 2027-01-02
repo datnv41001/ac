@@ -122,8 +122,12 @@ def link_of(raw):
 def moment_of(day, hour, dates):
     """When a line says the post went out. A time zone in either cell counts, and the seconds stay, so a post of the future is seen as one."""
     at = CLOCK.fullmatch(day) if re.match(r"\d{4}-\d\d-\d\d[ T]", day) else None
-    if at and at[4] and hour:
-        start = moment_of(day, "", dates).astimezone(ZONE)
+    own = CLOCK.fullmatch(hour)
+    if at and at[4] and hour and not (own and (int(own[1]), own[2]) == (int(at[1]), at[2])):  # the same clock twice is the same moment
+        try:
+            start = moment_of(day, "", dates).astimezone(ZONE)
+        except OverflowError:
+            _unreadable("bad_day")
         if (start.hour, start.minute, start.second) == (0, 0, 0):  # only a date, which the program wrote as midnight of Vietnam in UTC
             day, at = f"{start:%Y-%m-%d}", None
     if at and (not hour or at[4] and (at[1], at[2], at[3] or "00") != ("00", "00", "00")):

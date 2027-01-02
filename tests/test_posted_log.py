@@ -175,6 +175,9 @@ def test_a_date_written_as_midnight_in_utc_keeps_its_own_hour():
         assert moment_of(day, "22:57", "dmy").astimezone(ZONE).isoformat() in ("2027-01-02T22:57:00+07:00", "2027-01-03T05:57:00+07:00"), day
     assert moment_of("2027-01-01T17:00:00Z", "22:57", "dmy") == moment_of("2027-01-02", "22:57", "dmy")
     assert moment_of("2027-01-01T17:00:00Z", "", "dmy").astimezone(ZONE).isoformat() == "2027-01-02T00:00:00+07:00"
+    assert moment_of("2027-01-01T17:00:00Z", "17:00", "dmy") == moment_of("2027-01-01T17:00:00Z", "", "dmy")  # one clock in two columns
+    with pytest.raises(Exception, match="bad_day"):  # one line of the file is refused, not the file
+        moment_of("9999-12-31T23:00:00Z", "08:00", "dmy")
 
 
 def test_what_follows_a_person_goes_and_what_names_a_post_stays():
