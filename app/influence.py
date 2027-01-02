@@ -14,6 +14,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
+from . import ad_notice
 from .database import children, get_db
 from .desk_time import clock, stamp
 from .influence_models import KINDS
@@ -124,7 +125,8 @@ def item_view(item, revisions, approvals):
                      "created_at": stamp(revision.created_at), "state": "current" if current else "superseded",
                      "approved_by": signed.approver_id if signed else None, "approved_at": stamp(signed.created_at) if signed else None})
     return {"id": item.id, "kind": item.kind, "current_revision": item.current_revision, "author_id": item.author_id, "created_at": stamp(item.created_at),
-            "revisions": rows, "approved": item.current_revision in approvals}
+            "revisions": rows, "approved": item.current_revision in approvals,
+            "ad_notice": next((ad_notice.notice(item.kind, row["content"]) for row in rows if row["state"] == "current"), None)}
 
 
 def view(db, brief):

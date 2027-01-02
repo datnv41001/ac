@@ -10,6 +10,9 @@
 /* An item is its own column under a rule, so the revisions and the actions of one item stay together. */
 .influence-item{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;margin-top:.75rem;padding-top:.75rem;border-top:1px solid var(--border)}
 .influence-item h4{margin:0;overflow-wrap:anywhere}
+/* The reminder about the advertising notice of a statement: it asks and stops nothing. */
+.influence-ad-notice{display:grid;grid-template-columns:minmax(0,1fr);gap:.25rem;justify-items:start;max-width:48rem;padding:.75rem;border:1px solid var(--border);border-radius:var(--amc-radius-inner)}
+.influence-ad-notice small{color:var(--muted,inherit);overflow-wrap:anywhere}
 .influence-actions{display:flex;flex-wrap:wrap;gap:.75rem;align-items:end;margin-top:.5rem}
 .influence-actions form{margin:0;min-width:0}
 /* The forms of a card are grids whose tracks never exceed the room there is; the text of the item lies across the whole width. */
