@@ -15,7 +15,7 @@ from sqlalchemy import func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
-from .database import get_db
+from .database import children, get_db
 from .models import AuditEvent, Brand, Client, Membership, User, new_id, utcnow
 from .security import current_user, require_tenant
 from .support_models import SupportCondition as Condition
@@ -120,15 +120,23 @@ def audit(db, membership, user, event, incident, **details):
 
 
 def view(db, incident):
-    conditions = db.scalars(select(Condition).where(Condition.tenant_id == incident.tenant_id, Condition.incident_id == incident.id).order_by(Condition.seq)).all()
-    events = db.scalars(select(Event).where(Event.tenant_id == incident.tenant_id, Event.incident_id == incident.id).order_by(Event.seq)).all()
+    return views(db, [incident])[0]
+
+
+def views(db, incidents):
+    conditions, events = (children(db, table.incident_id, incidents, table.seq) for table in (Condition, Event))
+    now = clock(db)  # the whole list is judged at one moment
+    return [_view(incident, conditions[incident.id], events[incident.id], now) for incident in incidents]
+
+
+def _view(incident, conditions, events, now):
     proven = {event.ref: event for event in events if event.kind == "condition_confirmed"}
     return {
         "id": incident.id, "tenant_id": incident.tenant_id, "client_id": incident.client_id, "brand_id": incident.brand_id,
         "reporter_id": incident.reporter_id, "owner_id": incident.owner_id, "kind": incident.kind, "severity": incident.severity,
         "status": incident.status, "title": incident.title, "detail": incident.detail,
         "created_at": stamp(incident.created_at), "acknowledged_at": stamp(incident.acknowledged_at), "resolved_at": stamp(incident.resolved_at),
-        "sla": sla_view(incident, clock(db)),
+        "sla": sla_view(incident, now),
         "conditions": [
             {"id": condition.id, "seq": condition.seq, "requirement": condition.requirement, "author_id": condition.author_id, "created_at": stamp(condition.created_at),
              "confirmed_by": proven[condition.id].actor_id if condition.id in proven else None,
@@ -166,8 +174,7 @@ def scope_of(db, membership, body):
 @router.get("")
 def list_incidents(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id)
-    incidents = db.scalars(visible(membership).order_by(Incident.created_at.desc(), Incident.id)).all()
-    return [view(db, incident) for incident in incidents]
+    return views(db, db.scalars(visible(membership).order_by(Incident.created_at.desc(), Incident.id)).all())
 
 
 @router.post("", status_code=201)

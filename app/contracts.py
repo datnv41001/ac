@@ -16,7 +16,7 @@ from .commercial import clock, shown, stamp
 from .commercial_models import SowDocument, SowRevision, SowSignoff
 from .contract_models import CommercialAnnex as Annex
 from .contract_models import CommercialContract as Contract
-from .database import get_db
+from .database import children, get_db
 from .models import AuditEvent, User, new_id
 from .security import current_user, require_tenant
 
@@ -134,8 +134,7 @@ def fetch_contract(db, membership, contract_id, lock=False):
 
 
 def annexes_of(db, contract):
-    return db.scalars(select(Annex).where(Annex.tenant_id == contract.tenant_id, Annex.contract_id == contract.id)
-                      .order_by(Annex.annex_number)).all()
+    return children(db, Annex.contract_id, [contract], Annex.annex_number)[contract.id]
 
 
 def annex_view(a):
@@ -146,7 +145,10 @@ def annex_view(a):
 
 
 def contract_view(db, c):
-    items = annexes_of(db, c)
+    return _view(c, annexes_of(db, c))
+
+
+def _view(c, items):
     effective_total = c.base_price_minor + sum(a.price_delta_minor for a in items if a.state == "signed")
     return {"id": c.id, "tenant_id": c.tenant_id, "client_id": c.client_id, "sow_id": c.sow_id, "sow_revision": c.sow_revision,
             "sow_digest": c.sow_digest, "title": c.title, "terms_body": c.terms_body, "base_price_minor": c.base_price_minor,
@@ -161,7 +163,9 @@ def contract_view(db, c):
 @router.get("/contracts")
 def list_contracts(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id)
-    return [contract_view(db, c) for c in db.scalars(visible(membership).order_by(Contract.created_at.desc(), Contract.id))]
+    held = db.scalars(visible(membership).order_by(Contract.created_at.desc(), Contract.id)).all()
+    annexes = children(db, Annex.contract_id, held, Annex.annex_number)
+    return [_view(c, annexes[c.id]) for c in held]
 
 
 @router.post("/contracts", status_code=201)

@@ -252,3 +252,41 @@ python -m pytest -q tests/browser_handoff_search.py::test_waiting_handoffs_show_
 ```
 
 Nếu cần, lùi đồng bộ API, giao diện và tệp ghi nhận môi trường về `01535e19`. Không đổi cấu trúc dữ liệu.
+
+## Đo truy vấn (AD-23)
+
+`tests/measure_queries.py` tạo một tổ chức giả lập qua API (tối đa 60 đến 100 bản ghi mỗi danh sách), đọc 49 danh sách và màn hình tính toán, rồi ghi số câu lệnh, thời gian và mã băm của câu trả lời. Hai bản mã đọc cùng một tệp SQLite nên so được trực tiếp. Số câu lệnh không phụ thuộc máy. Thời gian thì có.
+
+```bash
+python -X utf8 tests/measure_queries.py --db measure.db --code <bản trước> --out before.json
+python -X utf8 tests/measure_queries.py --db measure.db --out after.json
+python -X utf8 tests/measure_queries.py --compare before.json after.json
+python -m pytest -q tests/test_query_counts.py
+```
+
+Trước là `cb3cdda4`. Mỗi bản được đo ba lượt xen kẽ trên cùng dữ liệu. Thời gian là trung vị của ba lượt trên SQLite, máy đang chạy việc khác, nên các màn hình không đổi cũng lệch tới hơn bốn lần giữa các lượt. Cả 49 câu trả lời giống nhau sau khi che các trường ghi thời điểm của chính yêu cầu.
+
+| Danh sách | Dòng | Câu lệnh trước | Câu lệnh sau | Trung vị trước (ms) | Trung vị sau (ms) |
+|---|---|---|---|---|---|
+| Đối soát phí dịch vụ của một khách | 32 | 359 | 18 | 410 | 24 |
+| Brief hợp tác KOL | 30 | 216 | 9 | 122 | 34 |
+| Phạm vi công việc | 100 | 206 | 8 | 144 | 24 |
+| Báo giá | 60 | 156 | 9 | 104 | 28 |
+| Sự cố | 60 | 126 | 8 | 98 | 36 |
+| Đối chiếu callback thanh toán, 30 hoá đơn | 10 | 103 | 15 | 69 | 23 |
+| Bàn khách tiềm năng | 60 | 86 | 14 | 79 | 26 |
+| Sổ tín dụng | 15 | 86 | 14 | 54 | 28 |
+| Hoá đơn | 30 | 73 | 14 | 62 | 20 |
+| Yêu cầu hỗ trợ | 60 | 66 | 7 | 39 | 22 |
+| Cờ tính năng | 60 | 66 | 7 | 60 | 21 |
+| Hợp đồng | 40 | 46 | 7 | 39 | 28 |
+| Thanh toán | 30 | 36 | 7 | 38 | 18 |
+
+Các danh sách này từng hỏi thêm từ một đến mười một câu lệnh cho mỗi dòng. Nay phần con của cả danh sách được đọc chung (`database.children`). `tests/test_query_counts.py` giữ quy tắc: tổ chức có 12 bản ghi không được dùng nhiều câu lệnh hơn tổ chức có 4.
+
+Giới hạn và việc còn lại:
+
+- Danh sách bản sửa tri thức, danh mục sản phẩm và mục tiêu doanh nghiệp vẫn hỏi một hoặc hai câu lệnh mỗi dòng. Trang dừng ở 100, 50 và 50 dòng. Phần tóm tắt tri thức nằm trong tệp đóng băng. Bài kiểm không cho con số này tăng.
+- Các danh sách thương mại, hỗ trợ và hoá đơn chưa phân trang, nên dung lượng trả về vẫn tăng theo số dòng.
+- Chưa đo thời gian trên PostgreSQL. Ở đó mỗi câu lệnh còn thêm một lượt đi về qua mạng.
+- Đề xuất chỉ mục, chưa làm vì phiên bản dữ liệu giữ ở 27. `memberships(user_id)`: lúc đăng nhập, việc tìm tổ chức của một người đang quét cả bảng (`SCAN memberships`), có chỉ mục thì thành `SEARCH`. `knowledge_commands(tenant_id, campaign_id trong result)`: sổ của một chiến dịch đang được lọc từ mọi lệnh của khách hàng, có chỉ mục thì đọc đúng chiến dịch. Kế hoạch được xem trên SQLite. Cần xem lại bằng `EXPLAIN` trên PostgreSQL trước khi quyết định.

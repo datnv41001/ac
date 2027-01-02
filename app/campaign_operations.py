@@ -41,6 +41,16 @@ def entries(store, cid):
                 .where(KnowledgeCommand.result["campaign_id"].as_string() == cid)))
 
 
+def journals(db, tenant_id, client_id, campaign_ids):
+    """The entries of several campaigns of one client, by campaign, in one statement. The caller has checked an approver of the tenant."""
+    found = {cid: [] for cid in campaign_ids}
+    for row in db.scalars(select(KnowledgeCommand).where(
+            KnowledgeCommand.tenant_id == tenant_id, KnowledgeCommand.client_id == client_id, KnowledgeCommand.operation.in_(("campaign_sandbox_v1", OP)),
+            KnowledgeCommand.result["campaign_id"].as_string().in_(campaign_ids))):
+        found[row.result["campaign_id"]].append(row)
+    return found
+
+
 def state_of(rows):
     state = {name: {} for name in BUCKETS}
     for event in sorted((r.result for r in rows), key=lambda e: e["sequence"]):

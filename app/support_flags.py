@@ -7,7 +7,7 @@ from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
-from .database import get_db
+from .database import children, get_db
 from .models import AuditEvent, User, new_id
 from .security import current_user, require_tenant
 from .support_desk import clock, stamp
@@ -43,9 +43,15 @@ def require_staff_reader(db: Session, user: User, tenant_id: str):
 
 
 def flag_view(db: Session, f: Flag):
-    events = db.scalars(
-        select(FlagEvent).where(FlagEvent.tenant_id == f.tenant_id, FlagEvent.flag_id == f.id).order_by(FlagEvent.seq)
-    ).all()
+    return flag_views(db, [f])[0]
+
+
+def flag_views(db: Session, flags):
+    events = children(db, FlagEvent.flag_id, flags, FlagEvent.seq)
+    return [_view(f, events[f.id]) for f in flags]
+
+
+def _view(f: Flag, events):
     return {
         "id": f.id, "tenant_id": f.tenant_id, "flag_key": f.flag_key, "description": f.description,
         "enabled": f.enabled, "version": f.version, "created_by": f.created_by, "updated_by": f.updated_by,
@@ -61,7 +67,7 @@ def flag_view(db: Session, f: Flag):
 def list_flags(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     require_staff_reader(db, user, tenant_id)
     rows = db.scalars(select(Flag).where(Flag.tenant_id == tenant_id).order_by(Flag.flag_key)).all()
-    return [flag_view(db, f) for f in rows]
+    return flag_views(db, rows)
 
 
 @router.post("", status_code=201)

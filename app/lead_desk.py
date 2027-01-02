@@ -156,6 +156,15 @@ class Desk(Store):
             missing()
         return commercial.view(self.db, row)
 
+    def sows(self, leads):
+        """The statements of work these leads are linked to, by id; one that cannot be read answers as it does for a single lead."""
+        linked = {lead["sow_id"] for lead in leads if lead["sow_id"]}
+        rows = self.db.scalars(select(SowDocument).where(SowDocument.tenant_id == self.scope["tenant_id"], SowDocument.client_id == self.scope["client_id"],
+                                                         SowDocument.id.in_(linked))).all() if linked else []
+        if len(rows) != len(linked):
+            missing()
+        return {row["id"]: row for row in commercial.views(self.db, rows)}
+
     def change(self, operation, lead_id, body, make):
         """One decision about a lead as it was read; `make` gets the leads and the lead and returns what the journal keeps."""
         def write(at):
@@ -244,11 +253,11 @@ def _show(s, leads, chosen):
     if s.approver:
         raw = {r.result["form_id"]: {"masked": False, **{k: r.result[k] for k in ("name", "phone", "email", "need")}}
                for r in s.db.scalars(s.query(Record).filter_by(operation=CONTACT))}
-    shown = []
+    shown, sows = [], s.sows(chosen)
     for lead in chosen:
         scope, opened, state = None, lead["onboarding"], "new"
         if lead["sow_id"]:
-            sow = s.sow(lead["sow_id"])
+            sow = sows[lead["sow_id"]]
             now, state = sow["revisions"][-1], "signed" if sow["effective"] else "signoff_needed"
             scope = {"sow_id": sow["id"], "title": sow["title"], "signed": sow["effective"], "signed_before": any(r["signed_by"] for r in sow["revisions"][:-1]),
                      **{k: now[k] for k in ("revision", "digest", "scope", "price_amount", "currency", "signed_by", "signed_at")}}

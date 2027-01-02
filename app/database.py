@@ -1,8 +1,9 @@
 import os
 import sqlite3
 from collections.abc import Generator
+from itertools import batched
 from dotenv import dotenv_values
-from sqlalchemy import create_engine, event, inspect, text
+from sqlalchemy import create_engine, event, inspect, select, text
 from sqlalchemy.engine import Engine
 from sqlalchemy.orm import DeclarativeBase, Session
 
@@ -44,6 +45,17 @@ def identify_sqlite_edition_writer(dbapi_conn, _record):
 
 class Base(DeclarativeBase):
     pass
+
+
+def children(db, column, parents, *order, where=()):
+    """The rows that name each parent in `column`, by the id of the parent. A list reads them with one statement for every
+    500 parents instead of one for each; the parents belong to one tenant, and its row policies apply as to any read."""
+    table, found = column.class_, {parent.id: [] for parent in parents}
+    for some in batched(parents, 500):
+        rows = select(table).where(table.tenant_id == some[0].tenant_id, column.in_([parent.id for parent in some]), *where)
+        for row in db.scalars(rows.order_by(*order)):
+            found[getattr(row, column.key)].append(row)
+    return found
 
 
 def prepare_database(bind, *, verify_identity=True):

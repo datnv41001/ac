@@ -18,7 +18,7 @@ from sqlalchemy.orm import Session
 from .commercial_models import SowDocument as Document
 from .commercial_models import SowRevision as Revision
 from .commercial_models import SowSignoff as Signoff
-from .database import get_db
+from .database import children, get_db
 from .delivery_models import ClientReview, PortalGrant, ReviewEntry
 from .models import AuditEvent, Client, User, new_id, utcnow
 from .security import current_user, require_tenant
@@ -153,8 +153,15 @@ def audit(db, membership, user, event, document, **details):
 
 
 def view(db, document):
-    revisions = db.scalars(select(Revision).where(Revision.tenant_id == document.tenant_id, Revision.sow_id == document.id).order_by(Revision.revision)).all()
-    signoffs = {signed.revision: signed for signed in db.scalars(select(Signoff).where(Signoff.tenant_id == document.tenant_id, Signoff.sow_id == document.id))}
+    return views(db, [document])[0]
+
+
+def views(db, documents):
+    revisions, signoffs = children(db, Revision.sow_id, documents, Revision.revision), children(db, Signoff.sow_id, documents)
+    return [_view(document, revisions[document.id], {signed.revision: signed for signed in signoffs[document.id]}) for document in documents]
+
+
+def _view(document, revisions, signoffs):
     rows = []
     for revision in revisions:
         signed, current = signoffs.get(revision.revision), revision.revision == document.current_revision
@@ -206,7 +213,7 @@ def add_revision(db, membership, user, document, minor, currency, scope, reason)
 @router.get("")
 def list_sows(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id)
-    return [view(db, document) for document in db.scalars(visible(membership).order_by(Document.created_at.desc(), Document.id))]
+    return views(db, db.scalars(visible(membership).order_by(Document.created_at.desc(), Document.id)).all())
 
 
 @router.post("", status_code=201)

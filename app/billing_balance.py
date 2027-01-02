@@ -21,7 +21,7 @@ from .billing import Change, audit, fetch, last_period, staff, stamp, window, zo
 from .billing_models import BillingCredit as Entry
 from .billing_models import BillingInvoice as Invoice
 from .billing_models import BillingPlan
-from .billing_payments import covered_of
+from .billing_payments import covered_by_invoice, credits_by_invoice
 from .database import get_db
 from .input_rules import INTEGER, Time
 from .models import User, new_id
@@ -89,12 +89,6 @@ def balance_of(db, tenant_id, now):
     return unexpired - uses - expires
 
 
-def credited_of(db, tenant_id, invoice_id):
-    """The amount of the uses that pay one invoice."""
-    return db.scalar(select(func.sum(Entry.amount_minor)).where(Entry.tenant_id == tenant_id, Entry.kind == "use",
-                                                                Entry.invoice_id == invoice_id)) or 0
-
-
 def expired_of(db, tenant_id, credit_id):
     """The amount already written off one grant."""
     return db.scalar(select(func.sum(Entry.amount_minor)).where(Entry.tenant_id == tenant_id, Entry.kind == "expire",
@@ -122,9 +116,10 @@ def record(db, tenant_id, body, user, now):
         # Every open invoice with a smaller number is covered in full before this one is paid.
         earlier = db.scalars(select(Invoice).where(Invoice.tenant_id == tenant_id, Invoice.status == "open",
                                                    Invoice.number < invoice.number)).all()
-        if any(credited_of(db, tenant_id, held.id) != held.total_minor for held in earlier):
+        credited = credits_by_invoice(db, tenant_id)
+        if any(credited[held.id] != held.total_minor for held in earlier):
             raise HTTPException(409, REFUSALS["credit_order"])
-        if credited_of(db, tenant_id, invoice.id) + body.amount_minor > invoice.total_minor:
+        if credited[invoice.id] + body.amount_minor > invoice.total_minor:
             raise HTTPException(409, REFUSALS["credit_invoice"])
     elif body.kind == "expire":
         grant = db.scalar(select(Entry).where(Entry.tenant_id == tenant_id, Entry.id == body.credit_id))
@@ -185,13 +180,14 @@ def list_credits(tenant_id: str, user: User = Depends(current_user), db: Session
     now = billing.clock(db)
     entries = db.scalars(select(Entry).where(Entry.tenant_id == tenant_id).order_by(Entry.created_at.desc(), Entry.id.desc())).all()
     invoices = db.scalars(select(Invoice).where(Invoice.tenant_id == tenant_id, Invoice.status == "open").order_by(Invoice.number)).all()
+    credited, covered = credits_by_invoice(db, tenant_id), covered_by_invoice(db, tenant_id)
     return {"entries": [entry_view(entry) for entry in entries], "balance_minor": balance_of(db, tenant_id, now),
             "expired_minor": written_off(db, tenant_id),
             "invoices": [{"invoice_id": held.id, "number": held.number, "total_minor": held.total_minor,
-                          "credited_minor": credited_of(db, tenant_id, held.id),
+                          "credited_minor": credited[held.id],
                           # What is still owed counts the payments of part three too: covered is the uses of the ledger plus
                           # the succeeded payments less their recorded refunds.
-                          "due_minor": held.total_minor - covered_of(db, tenant_id, held.id)} for held in invoices]}
+                          "due_minor": held.total_minor - covered[held.id]} for held in invoices]}
 
 
 @router.post("/credits", status_code=201)

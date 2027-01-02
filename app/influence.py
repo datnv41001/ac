@@ -15,7 +15,7 @@ from sqlalchemy import select, text
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
-from .database import get_db
+from .database import children, get_db
 from .influence_models import KINDS
 from .influence_models import InfluenceApproval as Approval
 from .influence_models import InfluenceBrief as Brief
@@ -126,9 +126,7 @@ def audit(db, membership, user, event, brief, **details):
         db.add(AuditEvent(tenant_id=brief.tenant_id, user_id=user.id, event=event, subject_id=brief.id, details=details))
 
 
-def item_view(db, item):
-    revisions = db.scalars(select(Revision).where(Revision.tenant_id == item.tenant_id, Revision.item_id == item.id).order_by(Revision.revision)).all()
-    approvals = {signed.revision: signed for signed in db.scalars(select(Approval).where(Approval.tenant_id == item.tenant_id, Approval.item_id == item.id))}
+def item_view(item, revisions, approvals):
     rows = []
     for revision in revisions:
         signed, current = approvals.get(revision.revision), revision.revision == item.current_revision
@@ -140,8 +138,18 @@ def item_view(db, item):
 
 
 def view(db, brief):
-    rows = [item_view(db, item) for item in db.scalars(select(Item).where(Item.tenant_id == brief.tenant_id, Item.brief_id == brief.id)
-                                                       .order_by(Item.kind, Item.created_at, Item.id))]
+    return views(db, [brief])[0]
+
+
+def views(db, briefs):
+    held = children(db, Item.brief_id, briefs, Item.kind, Item.created_at, Item.id)
+    items = [item for rows in held.values() for item in rows]
+    revisions, approvals = children(db, Revision.item_id, items, Revision.revision), children(db, Approval.item_id, items)
+    return [_view(brief, [item_view(item, revisions[item.id], {signed.revision: signed for signed in approvals[item.id]}) for item in held[brief.id]])
+            for brief in briefs]
+
+
+def _view(brief, rows):
     waiting = {kind: sum(1 for row in rows if row["kind"] == kind and not row["approved"]) for kind in KINDS}
     return {"id": brief.id, "tenant_id": brief.tenant_id, "client_id": brief.client_id, "brand_id": brief.brand_id, "title": brief.title, "policy": POLICY,
             "status": brief.status, "author_id": brief.author_id, "created_at": stamp(brief.created_at),
@@ -157,7 +165,7 @@ def draft_or_refused(brief, what):
 @router.get("")
 def list_briefs(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id)
-    return [view(db, brief) for brief in db.scalars(visible(membership).order_by(Brief.created_at.desc(), Brief.id))]
+    return views(db, db.scalars(visible(membership).order_by(Brief.created_at.desc(), Brief.id)).all())
 
 
 @router.post("", status_code=201)

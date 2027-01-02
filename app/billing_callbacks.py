@@ -13,7 +13,7 @@ from sqlalchemy.orm import Session
 
 from .billing import audit, clock, stamp
 from .billing_models import BillingCredit, BillingDunningAttempt, BillingInvoice, BillingPayment, BillingRefund, Subscription
-from .billing_payments import Answer, Payment, Record, admin, covered_of, post_payment, post_refund_record
+from .billing_payments import Answer, Payment, Record, admin, covered_by_invoice, post_payment, post_refund_record
 from .database import get_db
 from .models import AuditEvent, User
 from .security import current_user
@@ -63,7 +63,7 @@ class Book:
             return db.scalars(select(model).where(model.tenant_id == tenant_id).order_by(model.created_at, model.id)).all()
         self.invoices = {invoice.id: invoice for invoice in held(BillingInvoice)}
         self.payments, self.refunds = held(BillingPayment), held(BillingRefund)
-        self.covered = {key: covered_of(db, tenant_id, key) for key in self.invoices}
+        self.covered = covered_by_invoice(db, tenant_id)
         self.by_key = {payment.request_key: payment for payment in self.payments}
         closings = {}
         for entry in db.scalars(select(AuditEvent).where(AuditEvent.tenant_id == tenant_id, AuditEvent.event == CLOSED).order_by(AuditEvent.occurred_at, AuditEvent.id)):

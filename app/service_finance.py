@@ -5,7 +5,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import select
 from sqlalchemy.orm import Session
 
-from .campaign_operations import enrich_units, entries, state_of
+from .campaign_operations import enrich_units, journals, state_of
 from .campaign_operations_cost import summarize
 from .campaign_planner import campaign_store
 from .database import get_db
@@ -22,9 +22,7 @@ def _amount(values):
     return sum(priced) if priced else None
 
 
-def _campaign(store, campaign_id):
-    units = list(state_of(entries(store, campaign_id))["work_units"].values())
-    enrich_units(store, campaign_id, units)
+def _campaign(units, campaign_id):
     coverage = summarize(units)
     labor = [(unit, entry) for unit in units for entry in unit["labor"]]
     rework = [(unit, entry) for unit, entry in labor if entry["phase"] == "rework"]
@@ -62,8 +60,15 @@ def service_finance(tenant_id: str, client_id: str, user: Annotated[User, Depend
         missing()
     if not db.scalar(select(Client.id).filter_by(tenant_id=tenant_id, id=client_id)):
         missing()
-    campaigns = db.scalars(select(Campaign.id).join(Brand, Brand.id == Campaign.brand_id)
-                           .where(Campaign.tenant_id == tenant_id, Brand.tenant_id == tenant_id, Brand.client_id == client_id)
-                           .order_by(Campaign.id))
-    rows = [_campaign(campaign_store(db, user, tenant_id, campaign_id, write=False), campaign_id) for campaign_id in campaigns]
+    campaigns = dict(db.execute(select(Campaign.id, Campaign.brand_id).join(Brand, Brand.id == Campaign.brand_id)
+                                .where(Campaign.tenant_id == tenant_id, Brand.tenant_id == tenant_id, Brand.client_id == client_id)
+                                .order_by(Campaign.id)).all())
+    journal, stores, rows = journals(db, tenant_id, client_id, list(campaigns)), {}, []
+    for campaign_id, brand_id in campaigns.items():
+        units = list(state_of(journal[campaign_id])["work_units"].values())
+        if units:  # the scope is checked once per brand; a campaign without commissioned work has nothing to look up
+            if brand_id not in stores:
+                stores[brand_id] = campaign_store(db, user, tenant_id, campaign_id, write=False)
+            enrich_units(stores[brand_id], campaign_id, units)
+        rows.append(_campaign(units, campaign_id))
     return {"synthetic": True, "tenant_id": tenant_id, "client_id": client_id, "money": "simulated_vnd", "campaigns": rows, "total": _total(rows)}

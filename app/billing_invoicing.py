@@ -26,7 +26,7 @@ from .billing_models import BillingPlan
 from .billing_models import BillingTaxRate as Rate
 from .billing_models import SubscriptionPeriod as Period
 from .billing_payments import REFUSALS, reconcile, stop_attempts
-from .database import get_db
+from .database import children, get_db
 from .input_rules import Time
 from .models import User, new_id
 from .security import current_user
@@ -106,7 +106,7 @@ def invoice_view(invoice, lines):
 
 
 def lines_of(db, invoice):
-    return db.scalars(select(Line).where(Line.tenant_id == invoice.tenant_id, Line.invoice_id == invoice.id).order_by(Line.created_at)).all()
+    return children(db, Line.invoice_id, [invoice], Line.created_at)[invoice.id]
 
 
 def fetch_invoice(db, tenant_id, invoice_id):
@@ -144,10 +144,9 @@ def open_missing_drafts(db, tenant_id):
     subscription = fetch(db, tenant_id)
     now, prices = clock(db), {plan.code: plan for plan in db.scalars(select(BillingPlan))}
     trial_end = zone(subscription.trial_end) if subscription.trial_end is not None else None
-    for period in db.scalars(select(Period).where(Period.tenant_id == tenant_id, Period.subscription_id == subscription.id).order_by(Period.period)):
-        if trial_end is not None and zone(period.ends_at) == trial_end:
-            continue
-        if not db.scalar(select(Invoice.id).where(Invoice.tenant_id == tenant_id, Invoice.period_id == period.id)):
+    drafted = select(Invoice.id).where(Invoice.tenant_id == tenant_id, Invoice.period_id == Period.id).exists()
+    for period in db.scalars(select(Period).where(Period.tenant_id == tenant_id, Period.subscription_id == subscription.id, ~drafted).order_by(Period.period)).all():
+        if trial_end is None or zone(period.ends_at) != trial_end:
             open_draft(db, tenant_id, period, now, prices)
 
 
@@ -209,7 +208,8 @@ def list_invoices(tenant_id: str, user: User = Depends(current_user), db: Sessio
     # Every period of the subscription gets its draft before the list is read, whether the reader decides anything or not.
     open_missing_drafts(db, tenant_id)
     held = db.scalars(select(Invoice).where(Invoice.tenant_id == tenant_id).order_by(Invoice.number.desc())).all()
-    result = [invoice_view(invoice, lines_of(db, invoice)) for invoice in held]
+    lines = children(db, Line.invoice_id, held, Line.created_at)
+    result = [invoice_view(invoice, lines[invoice.id]) for invoice in held]
     db.commit()
     return result
 

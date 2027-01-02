@@ -10,6 +10,7 @@ it in the guards of billing_models and here. On PostgreSQL the writes go through
 tenant are refused as for an id that exists nowhere."""
 
 import hashlib
+from collections import defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
 from typing import Literal, Protocol
@@ -23,7 +24,7 @@ from sqlalchemy.orm import Session
 from .billing import audit, clock, fetch, staff, stamp
 from .billing_models import BillingCredit, BillingDunningAttempt, BillingDunningPolicy
 from .billing_models import BillingInvoice, BillingPayment, BillingRefund, Subscription
-from .database import get_db
+from .database import children, get_db
 from .input_rules import INTEGER
 from .models import User, new_id
 from .security import current_user
@@ -193,24 +194,32 @@ def fetch_refund(db, tenant_id, refund_id):
     return refund
 
 
-def recorded_refunds_of(db, tenant_id, payment_id):
-    """The amount of the refunds of one payment that are recorded."""
-    return db.scalar(select(func.sum(BillingRefund.amount_minor)).where(BillingRefund.tenant_id == tenant_id,
-                                                                       BillingRefund.payment_id == payment_id,
-                                                                       BillingRefund.status == "recorded")) or 0
+def credits_by_invoice(db, tenant_id, *invoices):
+    """What the uses of the credit ledger paid of each invoice: of the named ones, or of every invoice of the tenant."""
+    used = select(BillingCredit.invoice_id, func.sum(BillingCredit.amount_minor)).where(BillingCredit.tenant_id == tenant_id, BillingCredit.kind == "use")
+    if invoices:
+        used = used.where(BillingCredit.invoice_id.in_(invoices))
+    return defaultdict(int, {key: int(amount) for key, amount in db.execute(used.group_by(BillingCredit.invoice_id))})
+
+
+def covered_by_invoice(db, tenant_id, *invoices):
+    """The amount each invoice is covered by: the uses of the credit ledger that pay it, plus each succeeded payment less the
+    refunds of it that are recorded."""
+    covered = credits_by_invoice(db, tenant_id, *invoices)
+    returned = (select(BillingRefund.payment_id, func.sum(BillingRefund.amount_minor).label("amount"))
+                .where(BillingRefund.tenant_id == tenant_id, BillingRefund.status == "recorded").group_by(BillingRefund.payment_id).subquery())
+    paid = (select(BillingPayment.invoice_id, func.sum(BillingPayment.amount_minor - func.coalesce(returned.c.amount, 0)))
+            .outerjoin(returned, returned.c.payment_id == BillingPayment.id)
+            .where(BillingPayment.tenant_id == tenant_id, BillingPayment.status == "succeeded"))
+    if invoices:
+        paid = paid.where(BillingPayment.invoice_id.in_(invoices))
+    for key, amount in db.execute(paid.group_by(BillingPayment.invoice_id)):
+        covered[key] += int(amount)
+    return covered
 
 
 def covered_of(db, tenant_id, invoice_id):
-    """The amount one invoice is covered by: the uses of the credit ledger that pay it, plus each succeeded payment less the
-    refunds of it that are recorded."""
-    used = db.scalar(select(func.sum(BillingCredit.amount_minor)).where(BillingCredit.tenant_id == tenant_id,
-                                                                       BillingCredit.kind == "use",
-                                                                       BillingCredit.invoice_id == invoice_id)) or 0
-    paid = sum(held.amount_minor - recorded_refunds_of(db, tenant_id, held.id)
-               for held in db.scalars(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id,
-                                                                   BillingPayment.invoice_id == invoice_id,
-                                                                   BillingPayment.status == "succeeded")))
-    return used + paid
+    return covered_by_invoice(db, tenant_id, invoice_id)[invoice_id]
 
 
 def due_of(db, invoice):
@@ -421,10 +430,13 @@ def refund_view(refund):
             "decided_at": stamp(refund.decided_at), "recorded_at": stamp(refund.recorded_at)}
 
 
-def payment_view(db, held):
-    """One payment of the tenant with the requests for a refund of it, newest first."""
-    refunds = db.scalars(select(BillingRefund).where(BillingRefund.tenant_id == held.tenant_id, BillingRefund.payment_id == held.id)
-                         .order_by(BillingRefund.created_at.desc(), BillingRefund.id.desc())).all()
+def payment_views(db, payments):
+    """Payments of the tenant, each with the requests for a refund of it, newest first."""
+    refunds = children(db, BillingRefund.payment_id, payments, BillingRefund.created_at.desc(), BillingRefund.id.desc())
+    return [_payment_view(held, refunds[held.id]) for held in payments]
+
+
+def _payment_view(held, refunds):
     return {"id": held.id, "invoice_id": held.invoice_id, "amount_minor": held.amount_minor, "status": held.status,
             "simulated_outcome": held.simulated_outcome, "gateway": held.gateway, "reference": held.reference,
             "failure": held.failure, "note": held.note, "created_by": held.created_by, "created_at": stamp(held.created_at),
@@ -486,7 +498,7 @@ def post_payment(db, tenant_id, invoice, body, answer, user, now):
         audit(db, user, "billing.payment_recorded", held, payment_id=held.id, invoice_id=invoice.id, amount_minor=held.amount_minor,
               outcome=held.status, subscription_status=subscription.status)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
-    result = {"payment": payment_view(db, held), "invoice_status": invoice.status, "due_minor": due_of(db, invoice),
+    result = {"payment": payment_views(db, [held])[0], "invoice_status": invoice.status, "due_minor": due_of(db, invoice),
               "subscription_status": subscription.status}
     return result, created
 
@@ -497,7 +509,7 @@ def list_payments(tenant_id: str, user: User = Depends(current_user), db: Sessio
     staff(db, user, tenant_id)
     held = db.scalars(select(BillingPayment).where(BillingPayment.tenant_id == tenant_id)
                       .order_by(BillingPayment.created_at.desc(), BillingPayment.id.desc())).all()
-    return {"payments": [payment_view(db, payment) for payment in held]}
+    return {"payments": payment_views(db, held)}
 
 
 @router.post("/payments/{payment_id}/refunds", status_code=201)

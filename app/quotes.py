@@ -6,6 +6,7 @@ A sent quote is never edited: it is withdrawn, and a new one is written."""
 import hashlib
 import json
 from decimal import Decimal
+from itertools import batched
 
 from fastapi import APIRouter, Depends, HTTPException
 from fastapi.responses import JSONResponse
@@ -18,7 +19,7 @@ from .commercial import Create as Statement
 from .commercial import clock, create_sow, shown, stamp
 from .commercial import view as statement_view
 from .commercial_models import SowDocument
-from .database import get_db
+from .database import children, get_db
 from .models import AuditEvent, Client, User, new_id
 from .quote_models import Order, Quote, QuoteLine as Line, ServiceItem
 from .security import current_user, require_tenant
@@ -144,15 +145,33 @@ def order_of(db, quote):
 
 def statement_of(db, order):
     """The statement of work a staff member wrote from an order, or None."""
-    return db.scalar(select(SowDocument).where(SowDocument.tenant_id == order.tenant_id, SowDocument.request_key == ORDER_KEY + order.id))
+    return statements_of(db, [order]).get(order.id)
+
+
+def statements_of(db, orders):
+    """The statements of work written from these orders of one tenant, by the id of the order."""
+    found = {}
+    for some in batched(orders, 500):
+        for statement in db.scalars(select(SowDocument).where(SowDocument.tenant_id == some[0].tenant_id,
+                                                              SowDocument.request_key.in_([ORDER_KEY + order.id for order in some]))):
+            found.setdefault(statement.request_key.removeprefix(ORDER_KEY), statement)
+    return found
 
 
 def view(db, quote):
-    order, statement = order_of(db, quote), None
-    if order:
-        statement = statement_of(db, order)
+    return views(db, [quote])[0]
+
+
+def views(db, quotes):
+    lines, orders = children(db, Line.quote_id, quotes, Line.position), children(db, Order.quote_id, quotes)
+    statements = statements_of(db, [order for placed in orders.values() for order in placed])
+    return [_view(quote, [line for line in lines[quote.id] if line.version == quote.line_version], next(iter(orders[quote.id]), None), statements) for quote in quotes]
+
+
+def _view(quote, lines, order, statements):
+    statement = statements.get(order.id) if order else None
     return {"id": quote.id, "tenant_id": quote.tenant_id, "client_id": quote.client_id, "title": quote.title, "cover_note": quote.cover_note,
-            "currency": quote.currency, "state": quote.state, "digest": quote.digest, "line_version": quote.line_version, "lines": priced(lines_of(db, quote)),
+            "currency": quote.currency, "state": quote.state, "digest": quote.digest, "line_version": quote.line_version, "lines": priced(lines),
             "total_minor": quote.total_minor, "total_amount": shown(quote.total_minor), "policy": POLICY, "author_id": quote.author_id,
             "created_at": stamp(quote.created_at), "updated_at": stamp(quote.updated_at), "sent_at": stamp(quote.sent_at), "closed_at": stamp(quote.closed_at),
             "order_id": order.id if order else None, "sow_id": statement.id if statement else None}
@@ -271,7 +290,7 @@ def change_service(tenant_id: str, item_id: str, body: ChangeService, user: User
 @router.get("/quotes")
 def list_quotes(tenant_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
     membership = require_tenant(db, user, tenant_id)
-    return [view(db, quote) for quote in db.scalars(visible(membership).order_by(Quote.created_at.desc(), Quote.id))]
+    return views(db, db.scalars(visible(membership).order_by(Quote.created_at.desc(), Quote.id)).all())
 
 
 @router.post("/quotes", status_code=201)

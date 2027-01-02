@@ -12,7 +12,7 @@ from sqlalchemy import func, select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
-from .database import get_db
+from .database import children, get_db
 from .models import AuditEvent, Client, Membership, User, new_id
 from .security import current_user, require_tenant
 from .support_desk import STAFF, clock, policy_for, record as record_incident_event, stamp, view as incident_view
@@ -122,10 +122,16 @@ def reply_view(r):
 
 
 def ticket_view(db, membership, t):
-    stmt = select(Reply).where(Reply.tenant_id == t.tenant_id, Reply.ticket_id == t.id)
-    if membership.role == "client_viewer":
-        stmt = stmt.where(Reply.visibility == "public")
-    replies = db.scalars(stmt.order_by(Reply.seq)).all()
+    return ticket_views(db, membership, [t])[0]
+
+
+def ticket_views(db, membership, tickets):
+    shown = [Reply.visibility == "public"] if membership.role == "client_viewer" else []
+    replies = children(db, Reply.ticket_id, tickets, Reply.seq, where=shown)
+    return [_ticket_view(t, replies[t.id]) for t in tickets]
+
+
+def _ticket_view(t, replies):
     return {
         "id": t.id, "tenant_id": t.tenant_id, "client_id": t.client_id, "reporter_id": t.reporter_id,
         "assignee_id": t.assignee_id, "escalated_incident_id": t.escalated_incident_id, "priority": t.priority,
@@ -259,7 +265,7 @@ def list_tickets(
     if status:
         stmt = stmt.where(Ticket.status == status)
     rows = db.scalars(stmt.order_by(Ticket.created_at.desc(), Ticket.id)).all()
-    return [ticket_view(db, membership, t) for t in rows]
+    return ticket_views(db, membership, rows)
 
 
 @router.post("/tickets", status_code=201)
