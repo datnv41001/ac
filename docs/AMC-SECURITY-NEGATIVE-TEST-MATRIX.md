@@ -20,7 +20,7 @@ Kho phép thử lúc lập: 167 tệp có hàm phép thử, 555 hàm (`$W/eviden
 
 Bổ sung sau AD-56 (lượt 79, ngày 14/12/2026): dòng 5 có phép thử từ khi bộ nhận webhook đầu tiên vào repo (`6818319`, lượt 77 ngày 13/12/2026) và trang nhân viên của nó (`9fa285f`, lượt 78); dòng bổ sung nằm ngay dưới dòng gốc, tám dòng gốc giữ nguyên đánh giá của lượt 00:22 ngày 12/12/2026. Ở lượt 79 hành trình Chromium chạy lại thì đỏ một hàm (thứ tự hai sự kiện cùng dấu giờ do mã ngẫu nhiên quyết định) và phép thử mới cho nhánh đua lộ ra lỗi thứ hai (trả 500 trên PostgreSQL sau `rollback()`); cả hai đã sửa trong lượt đó, mỗi lỗi một phép thử hồi quy chạy đỏ trước, xanh sau. Sau bổ sung này tám trong số chín dòng thiếu của ma trận có phép thử (thêm dòng 5); chỉ còn trường hợp tenant tạm ngưng của dòng 6 chờ AD-52. Mô hình đe dọa của bộ nhận và phần chưa làm ghi ở `docs/WEBHOOK-RECEIVER.md`; chưa có đánh giá độc lập.
 
-Bổ sung cho dòng 6 (AD-52, ngày 02/01/2027): đã lập gói quyết định [XD-09](AMC-DECISION-PACKAGES.md#xd-09--tạm-ngưng-một-tổ-chức-ad-52) về trạng thái tạm ngưng tổ chức. Chưa có quyết định và chưa có phép thử; mức phủ và phần còn thiếu của dòng 6 không đổi.
+Bổ sung cho dòng 6 (AD-52, ngày 02/01/2027): đã lập gói quyết định [XD-09](AMC-DECISION-PACKAGES.md#xd-09--tạm-ngưng-một-tổ-chức-ad-52) về trạng thái tạm ngưng tổ chức. Cùng ngày, chủ dự án chọn phương án A: trường hợp tổ chức bị tạm ngưng ghi «chưa áp dụng», và phải có đủ trạng thái cùng phép thử của phương án B trước khi nhận tổ chức bên ngoài đầu tiên. Chưa có phép thử; mức phủ và phần còn thiếu của dòng 6 không đổi.
 
 ## Dòng thiếu, xếp cho AD-05
 

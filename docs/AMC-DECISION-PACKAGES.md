@@ -14,7 +14,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
 | XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
 | XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | MS147 đã áp dụng quy chế trong repo. Quyền Git từ xa và CI cần xác minh riêng |
-| XD-09 | Tạm ngưng một tổ chức | Đủ dữ liệu; chờ quyết. Đề xuất: ghi «chưa áp dụng» cho tới trước khi nhận tổ chức bên ngoài đầu tiên |
+| XD-09 | Tạm ngưng một tổ chức | **Đã quyết ngày 02/01/2027: phương án A.** Ghi «chưa áp dụng»; làm B trước khi nhận tổ chức bên ngoài đầu tiên |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -131,7 +131,9 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 
 Đọc mã tại `cb3cdda4`. Chưa có dòng mã nào được viết cho gói này. «Tổ chức» là một không gian làm việc riêng, trong mã gọi là tenant.
 
-**Việc cần chủ dự án trả lời.** Đã cần khả năng tạm ngưng một tổ chức chưa? Nếu có: ai được tạm ngưng, ai được mở lại, và trong lúc đó chủ tổ chức có được xem và xuất dữ liệu của mình không?
+**Quyết định của chủ dự án, ngày 02/01/2027: làm theo đề xuất.** Chọn phương án A. Trạng thái tạm ngưng «chưa áp dụng» khi sản phẩm chỉ phục vụ phòng marketing của chủ dự án. Điều kiện mở lại: phương án B phải xong và đạt hết danh sách phép thử bên dưới trước khi nhận tổ chức bên ngoài đầu tiên. Cổng phát hành cho bên ngoài vẫn chưa đạt. Khi làm B, việc thêm vai trò vận hành và migration cần được giao riêng.
+
+**Câu hỏi đã đặt ra.** Đã cần khả năng tạm ngưng một tổ chức chưa? Nếu có: ai được tạm ngưng, ai được mở lại, và trong lúc đó chủ tổ chức có được xem và xuất dữ liệu của mình không?
 
 | Trường | Nội dung |
 |---|---|
