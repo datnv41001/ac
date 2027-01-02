@@ -17,6 +17,7 @@ import os
 import re
 from contextlib import contextmanager
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 from anyio.from_thread import start_blocking_portal
@@ -28,7 +29,7 @@ from app.main import app
 from identifier_scope_table import BY_HAND, LEFT_OUT, NAMED, NOT_ON_SERVER, POSTGRES_ONLY, REASONED, SCENARIOS, SWEPT
 from route_inventory import OWN_KEYS, operations
 from test_client_decision_scope import bind_of
-from twin_sweep import Server, Twins
+from twin_sweep import Replaced, Server, Twins
 
 TESTS = Path(__file__).resolve().parent
 PART, _, PARTS = os.environ.get("AMC_SWEEP_PART", "1/1").partition("/")
@@ -80,6 +81,26 @@ def test_every_decision_points_at_something_that_exists():
     for rows in REASONED.values():
         for _, (file, words) in rows.values():
             assert words in (TESTS.parent / file).read_text(encoding="utf-8"), (file, words)
+
+
+def test_what_one_twin_replaces_is_its_own_and_nothing_of_it_stays_behind():
+    place, book = SimpleNamespace(read="real"), {"kept": 1}
+    with Replaced() as replaced:
+        with pytest.MonkeyPatch.context() as first:
+            first.setattr(place, "read", "a")
+            first.setitem(book, "new", "a")
+            replaced.switch("a", "b")
+            assert (place.read, book) == ("real", {"kept": 1})
+            second = pytest.MonkeyPatch()
+            second.setattr(place, "read", "b")
+            second.setitem(book, "new", "b")
+            replaced.switch("b", "a")
+            assert (place.read, book["new"]) == ("a", "a")
+        assert (place.read, book) == ("real", {"kept": 1})  # the first twin is done while the second one still works
+        replaced.switch("a", "b")
+        assert (place.read, book["new"]) == ("b", "b")
+        second.undo()
+    assert (place.read, book) == ("real", {"kept": 1})
 
 
 @contextmanager

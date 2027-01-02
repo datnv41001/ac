@@ -12,6 +12,7 @@ before its scope is asked. Then the request of A itself goes out: it is the cont
 import inspect
 import json
 import os
+import pkgutil
 import re
 import sqlite3
 import sys
@@ -39,6 +40,7 @@ from test_client_decision_scope import bind_of
 RANDOM = re.compile(r"[0-9a-f]{8}-?(?:[0-9a-f]{4}-?){3}[0-9a-f]{12}|[0-9a-f]{64}")
 # Attempts are counted also when they are refused.
 LIMITS = {"identity_windows_dev", "identity_windows"}
+MISSING = object()
 
 
 class Unsuitable(Exception):
@@ -132,6 +134,7 @@ class Twins:
         self.accounts, self.turn, self.runs, self.seen_text = {"a": [], "b": []}, "a", {}, {}
         self.main, self.steps, self.partly, self.environment = None, 0, False, dict.fromkeys("ab", dict(os.environ))
         self.store, self.attacking = store or Memory(bind_of()), False
+        self.replaced = Replaced()
         # A scenario that runs the dispatcher itself needs this: the dispatcher serves the whole database, so each twin first does what follows
         # from its request, before the other one's goes out. Otherwise both go out first: a clock that a scenario moves is moved for both, and a
         # key B has used is then tried by A.
@@ -159,7 +162,7 @@ class Twins:
     def run(self, scenario, module):
         self.main, self.real_account = getcurrent(), agency_fixtures.account
         closers = {"a": [], "b": []}
-        with PatchAll(((agency_fixtures, "account", self.account), (agency_fixtures, "postgres_api", self.side), (pool_lab, "lab_client", self.side))):
+        with self.replaced, PatchAll(((agency_fixtures, "account", self.account), (agency_fixtures, "postgres_api", self.side), (pool_lab, "lab_client", self.side))):
             try:
                 waiting = {}
                 for side in ("a", "b"):
@@ -183,8 +186,9 @@ class Twins:
         yield self.api_of(self, self.turn)
 
     def enter(self, side):
-        """What a scenario puts into the environment, such as a key, holds for its own twin only."""
+        """What a scenario puts into the environment, such as a key, or in the place of a function holds for its own twin only."""
         if side != self.turn:
+            self.replaced.switch(self.turn, side)
             self.environment[self.turn] = dict(os.environ)
             os.environ.clear()
             os.environ.update(self.environment[side])
@@ -425,6 +429,62 @@ class Server:
 
     def close(self):
         self.owner.close()
+
+
+class Replaced:
+    """What the twins put in the place of something with `monkeypatch`, each for itself. Without this the second twin would keep the
+    replacement of the first one as the thing to put back, and leave it behind for every scenario after it."""
+
+    def __init__(self):
+        self.first, self.own = {}, {"a": {}, "b": {}}
+
+    def __enter__(self):
+        put, put_item = pytest.MonkeyPatch.setattr, pytest.MonkeyPatch.setitem
+
+        def setattr_(patcher, target, name, *rest, **more):
+            home, label = (pkgutil.resolve_name(target.rpartition(".")[0]), target.rpartition(".")[2]) if isinstance(target, str) else (target, name)
+            self.note(False, home, label)
+            return put(patcher, target, name, *rest, **more)
+
+        def setitem_(patcher, target, name, value):
+            self.note(True, target, name)
+            return put_item(patcher, target, name, value)
+        self.patches = [patch.object(pytest.MonkeyPatch, "setattr", setattr_), patch.object(pytest.MonkeyPatch, "setitem", setitem_)]
+        for item in self.patches:
+            item.start()
+        return self
+
+    def __exit__(self, *_):
+        for item in self.patches:
+            item.stop()
+        for place, (home, value) in self.first.items():
+            self.write(place, home, value)
+
+    def note(self, item, home, name):
+        place = (item, id(home), name)
+        if place not in self.first:
+            self.first[place] = home, self.read(place, home)
+
+    def switch(self, before, after):
+        for place, (home, value) in self.first.items():
+            self.own[before][place] = self.read(place, home)
+            self.write(place, home, self.own[after].get(place, value))
+
+    @staticmethod
+    def read(place, home):
+        item, _, name = place
+        return home.get(name, MISSING) if item else vars(home).get(name, MISSING) if hasattr(home, "__dict__") else getattr(home, name, MISSING)
+
+    def write(self, place, home, value):
+        item, _, name = place
+        if self.read(place, home) is value:
+            return
+        if item:
+            home.pop(name, None) if value is MISSING else home.__setitem__(name, value)
+        elif value is MISSING:
+            delattr(home, name)
+        else:
+            setattr(home, name, value)
 
 
 class PatchAll:
