@@ -79,7 +79,7 @@ def test_a_waiting_run_is_explained_and_the_approved_path_is_labelled(api, workf
             expect(desk.get_by_text("Đang chờ: mô hình AI không trả lời.")).to_have_count(0)
             assert drive(bind, scope, dead, circuit) == len(CORE)
             press(desk, "Cập nhật tiến độ")
-            expect(desk.get_by_text("Đã chuyển sang QA")).to_be_visible()
+            expect(desk.get_by_role("heading", name="· Chờ QA")).to_be_visible()
             unfold(desk)
             expect(desk).to_contain_text("Soạn theo mẫu từ brief, không dùng mô hình AI: Director, Research, Strategy, Content. Lý do: mô hình AI không trả lời.")
             assert desk.inner_text().count(routing.LABEL) == len(CORE)

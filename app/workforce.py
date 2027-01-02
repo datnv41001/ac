@@ -403,7 +403,9 @@ def runs(tenant_id: str, user: User = Depends(current_user), db: Session = Depen
     m = require_tenant(db, user, tenant_id)
     if m.role == "client_viewer":
         raise HTTPException(404, "Runs unavailable")
-    rows = db.scalars(select(WorkforceRun).where(WorkforceRun.tenant_id == tenant_id).order_by(WorkforceRun.created_at.desc()).limit(100))
+    from .handoff_outcome import outcomes
+    rows = db.scalars(select(WorkforceRun).where(WorkforceRun.tenant_id == tenant_id).order_by(WorkforceRun.created_at.desc()).limit(100)).all()
+    reached = outcomes(db, m, rows)
     summaries = []
     for r in rows:
         from . import product_guide_runtime, product_guide_studio
@@ -417,6 +419,8 @@ def runs(tenant_id: str, user: User = Depends(current_user), db: Session = Depen
             "brief_id": r.brief_id,
             "title": r.knowledge["title"],
             "state": display_state(r, graph),
+            # The stored state ends at the hand-over to QA. What QA and the customer did with the document is read here.
+            "outcome": reached.get(r.id),
             "done": len(r.checkpoints),
             "skills": display_plan(r, graph),
             "workflow": r.knowledge.get("workflow", "linear"),

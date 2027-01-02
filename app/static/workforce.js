@@ -344,7 +344,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
     if(!external) {
       action(box,'Cập nhật tiến độ',reload);
       for(const r of runs) {
-        const row=node(box,'div');node(row,'h4',r.title+' · '+(states[r.state]||r.state));
+        const row=node(box,'div');node(row,'h4',r.title+' · '+(r.outcome?handoffStateName(r.outcome.state,r.outcome):states[r.state]||r.state));
         node(row,'p','Brief '+briefCode(r.brief_id)+' · Lượt '+runCode(r.id));
         node(row,'p',r.done+'/'+r.skills.length+' bước · '+(r.workflow==='diamond-v1'?'Director → Research → Strategy → (Content + SEO) → Join':r.skills.map(s=>labels[s]).join(' → ')));
         const info=node(row,'div');action(row,'Xem kết quả và chi phí',async()=>{

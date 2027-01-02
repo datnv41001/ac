@@ -145,6 +145,42 @@ def test_the_customers_decision_reaches_the_run_and_the_editor(journey):
         "customer_approved", None, "approved", 2, 2)
 
 
+def test_the_list_of_runs_says_what_became_of_each_document(journey):
+    j = journey
+
+    def listed(who=None):
+        row, = accepted(j.api.get(j.base + "/workforce/runs", headers=(who or j.owner)["headers"]))
+        assert row["id"] == j.run
+        assert row["outcome"] is None or not row["outcome"]["internal"] and set(row["outcome"]) == {"state", "version", "expires_at", "internal"}
+        return row["state"], row["outcome"] and row["outcome"]["state"]
+
+    assert listed() == ("queued", None)  # no document yet: the run is where its worker left it
+    j.work()
+    assert listed() == ("awaiting_qa", "awaiting_qa")
+    j.qa()
+    assert listed() == ("awaiting_qa", "qa_approved")
+    v1 = j.share()
+    viewer = reader(j.api, j.owner, "viewer")
+    for person in (j.owner, j.editor, viewer):
+        assert listed(person) == ("awaiting_qa", "with_customer")
+    row, = accepted(j.api.get(j.base + "/workforce/runs", headers=viewer["headers"]))
+    assert (row["outcome"]["version"], row["outcome"]["expires_at"]) == (1, j.at_run()["sent"]["expires_at"])
+    j.rights(j.alice)
+    accepted(j.decide(j.alice, v1, "changes_requested", "Thiếu giá bán"))
+    assert listed(viewer) == ("awaiting_qa", "returned_by_customer") == ("awaiting_qa", j.at_run()["state"])
+    j.edit("Sổ tay A5, 80 trang, giá 20.000 đồng.")
+    assert listed() == ("awaiting_qa", "editing")
+    accepted(j.api.post(j.doc + "/submit", headers=j.editor["headers"]))
+    j.qa()
+    v2 = j.share()
+    assert listed() == ("awaiting_qa", "with_customer")  # the answer to the first version no longer counts
+    accepted(j.decide(j.alice, v2, "approved"))
+    assert listed(viewer) == ("awaiting_qa", "customer_approved") == ("awaiting_qa", j.at_run()["state"])
+    j.edit("Sổ tay A5, 80 trang, giá 25.000 đồng.")
+    assert listed(viewer) == ("awaiting_qa", "editing")  # the customer approved another text
+    assert j.api.get(j.base + "/workforce/runs", headers=j.alice["headers"]).status_code == 404
+
+
 def test_every_other_end_of_a_shared_version_has_its_own_state(journey):
     j = journey
     j.work()

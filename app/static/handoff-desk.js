@@ -1,3 +1,15 @@
+/* Where a document stands, in the same words on every screen that lists runs or handoffs. `version` is the last one sent to the customer. */
+function handoffStateName(state, {version, internal, expires_at} = {}) {
+  if (state === 'qa_approved') return internal ? 'Đã duyệt, dùng nội bộ' : version ? 'Đã qua QA, chưa gửi bản mới' : 'Đã qua QA, chưa gửi khách';
+  if (state === 'customer_deadline_passed' && expires_at) return 'Quá hạn từ ' + new Date(expires_at).toLocaleDateString('vi-VN') + ', khách chưa trả lời';
+  return {
+    awaiting_qa:'Chờ QA', editing:'Đang sửa', returned_by_qa:'QA trả lại', with_customer:'Chờ khách quyết định',
+    customer_deadline_passed:'Quá hạn, khách chưa trả lời', customer_approved:'Khách đã duyệt', returned_by_customer:'Khách trả lại để sửa',
+    share_cancelled:'Đã hủy bản gửi'
+  }[state] || state;
+}
+const handoffStateTone = state => ({customer_approved:'done', with_customer:'active'})[state] || 'attention';
+
 /* What the customer answered to each shared document: once on the handoff screen, once next to the runs. Values are written as text only. */
 function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, openReview, unsaved) {
   let request = 0, scope, clients = [], selected = '', response = '', query = '';
@@ -10,20 +22,14 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
     ['The document is not the one you read', 'Tài liệu đã đổi sau khi bạn mở màn hình. Hãy làm mới rồi đọc lại.'],
     ['Deadline must be in the future', 'Hạn trả lời phải ở sau thời điểm này.']
   ];
-  const states = {
-    awaiting_qa:'Chờ QA', editing:'Đang sửa', returned_by_qa:'QA trả lại', qa_approved:'Đã qua QA, chưa gửi bản mới',
-    with_customer:'Chờ khách quyết định', customer_deadline_passed:'Quá hạn, khách chưa trả lời', customer_approved:'Khách đã duyệt',
-    returned_by_customer:'Khách trả lại để sửa', share_cancelled:'Đã hủy bản gửi'
-  };
   const decisions = {approved:'Khách đã duyệt', changes_requested:'Khách yêu cầu sửa', rejected:'Khách từ chối'};
   const next = {
     with_customer:'Việc tiếp theo: chờ khách trả lời.', customer_deadline_passed:'Việc tiếp theo: liên hệ khách, rồi quản trị viên gửi lại đúng bản này. Nếu cần sửa nội dung thì sửa và gửi QA.',
-
+    customer_approved:'Việc tiếp theo: dùng đúng bản này để dàn trang hoặc đăng. Nếu sửa nội dung thì phải gửi khách duyệt lại.',
     share_cancelled:'Việc tiếp theo: quản trị viên gửi lại đúng bản này, hoặc sửa nội dung và gửi QA.', editing:'Việc tiếp theo: hoàn tất bản sửa rồi gửi QA.',
     returned_by_qa:'Việc tiếp theo: sửa theo ghi chú của QA.', awaiting_qa:'Việc tiếp theo: chờ người QA độc lập.',
     qa_approved:'Việc tiếp theo: quản trị viên chia sẻ phiên bản mới.'
   };
-  const tones = {customer_approved:'done', with_customer:'active'};
   const when = value => new Date(value).toLocaleString('vi-VN');
   const version = item => 'phiên bản ' + item.version + (item.revision ? ' (lần lưu ' + item.revision + ')' : '') + (item.same_as ? ', cùng nội dung với phiên bản ' + item.same_as : '');
   function add(parent, tag, text) {
@@ -140,9 +146,9 @@ function createHandoffDesk(documentsHost, runsHost, api, openDraft, reload, open
       item.className = 'handoff-row';
       item.dataset.document = row.document.id; item.tabIndex = -1;
       const head = add(item, 'h4', row.document.title + ' ');
-      const chip = add(head, 'span', states[row.state]);
+      const chip = add(head, 'span', handoffStateName(row.state, {version:row.sent?.version}));
       chip.className = 'state-chip';
-      chip.dataset.tone = tones[row.state] || 'attention';
+      chip.dataset.tone = handoffStateTone(row.state);
       add(item, 'small', scope.document(row.document));
       if (byRun) add(item, 'p', 'Lượt chạy ' + row.run.id.slice(0, 8));
       const byDeadline = !byRun && response === 'with_customer';

@@ -45,6 +45,27 @@ def first_of_same(versions):
     return None if first is last else first.version
 
 
+def outcomes(db, member, runs):
+    """{run id: outcome} for the listed runs that wrote a document: the state, the last version sent with its deadline, and whether the
+    document can only be used inside the agency. No text, note, address or digest of a customer."""
+    r, e, d = ClientReview, ReviewEntry, Deliverable
+    ids = [run.deliverable_id for run in runs if run.deliverable_id]
+    if not ids:
+        return {}
+    newest = select(r.deliverable_id, func.max(r.version).label("version")).where(
+        r.tenant_id == member.tenant_id, r.deliverable_id.in_(ids)).group_by(r.deliverable_id).subquery()
+    last = {row.deliverable_id: row for row in db.execute(
+        select(r.deliverable_id, r.version, r.digest, r.expires_at, e.kind).join(newest, and_(newest.c.deliverable_id == r.deliverable_id, newest.c.version == r.version))
+        .outerjoin(e, and_(e.review_id == r.id, e.kind != "comment")).where(r.tenant_id == member.tenant_id))}
+    now, found = utcnow(), {}
+    for doc in db.scalars(select(d).where(d.tenant_id == member.tenant_id, d.id.in_(ids))):
+        row = last.get(doc.id)
+        reached = state(doc, content_digest(doc.title, doc.content.get("client_preview", "")), row and row.digest,
+                        row and status(row, [row] if row.kind else [], now=now))
+        found[doc.id] = {"state": reached, "version": row and row.version, "expires_at": row and stamp(as_utc(row.expires_at))}
+    return {run.id: {**found[run.deliverable_id], "internal": product_guide_runtime.is_run(run)} for run in runs if run.deliverable_id in found}
+
+
 def emails(db, member):
     """The addresses of the customers' readers: for approvers only, as on the screen that manages their rights."""
     if member.role not in ("admin", "owner"):

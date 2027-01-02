@@ -93,6 +93,13 @@ def test_the_answer_of_the_customer_reaches_the_editor(api, workforce, width):  
                 expect(runs).to_contain_text("Lượt chạy " + j.run[:8])
                 expect(runs.locator(".state-chip")).to_have_text("Khách trả lại để sửa")
                 looks_right(page, "#handoff-runs")
+                # The two lists of runs say the same as the handoff screen, not where the worker left the run.
+                page.locator("#workforce-panel").get_by_text("Điều phối Marketing AI", exact=True).press("Enter")
+                expect(page.locator("#workforce-panel").get_by_role("heading", name="· Khách trả lại để sửa")).to_be_visible()
+                page.evaluate("location.hash='/overview'")
+                page.locator("#command-campaign").select_option(j.scope.campaign)
+                expect(page.locator("#command-runs .state-chip")).to_have_text("Khách trả lại để sửa")
+                expect(page.locator("#command-runs .state-chip")).to_have_attribute("data-tone", "attention")
                 page.evaluate("location.hash='/deliverables'")
                 row.get_by_role("button", name="Mở bản cần sửa").press("Enter")
                 pick = page.get_by_label("Bản làm việc")

@@ -221,7 +221,12 @@ function createCommandCenter(api,screens) {
     const chosen=runs.filter(run=>run.campaign===selectedCampaign);
     if (!chosen.length) return note(list,'Chưa thấy lượt xử lý trong 100 lượt gần nhất của workspace.');
     const labels={queued:'Đang chờ worker',running:'Đang xử lý',awaiting_qa:'Đã chuyển QA',failed:'Đã dừng'};
-    list.replaceChildren(...chosen.map(run=>row(run.title,run.done+' / '+run.steps+' checkpoint · '+run.workflow, labels[run.state] || status(run.state))));
+    list.replaceChildren(...chosen.map(run=>{
+      const reached=run.outcome;
+      const line=row(run.title,run.done+' / '+run.steps+' checkpoint · '+run.workflow, reached ? handoffStateName(reached.state,reached) : labels[run.state] || status(run.state));
+      if(reached) line.lastElementChild.dataset.tone=handoffStateTone(reached.state);
+      return line;
+    }));
   }
   function activity(tenant, briefs, reports) {
     if (!context || context.tenant!==tenant) return;
@@ -230,7 +235,7 @@ function createCommandCenter(api,screens) {
     else {
       const scope=new Map(briefs.map(brief=>[brief.id,brief.campaign_id]));
       runs=reports.filter(run=>scope.has(run.brief_id)).map(run=>({
-        campaign:scope.get(run.brief_id),title:run.title,state:run.state,done:run.done,steps:run.skills.length,workflow:run.workflow,
+        campaign:scope.get(run.brief_id),title:run.title,state:run.state,outcome:run.outcome,done:run.done,steps:run.skills.length,workflow:run.workflow,
       }));
     }
     drawRuns();
