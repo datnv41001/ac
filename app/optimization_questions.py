@@ -8,17 +8,14 @@ from typing import Annotated
 
 from fastapi import APIRouter, Depends
 from pydantic import Field
-from sqlalchemy.orm import Session
 
 from . import campaign_operations as operations
-from .campaign_planner import active_plan, campaign_store, history
-from .database import get_db
+from .campaign_planner import active_plan, approver_store, history
 from .knowledge_contracts import Input, Key, Name
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import aware, canonical, conflict, digest, missing, stamp
-from .models import User, new_id
+from .models import new_id
 from .optimization_rules import MAX_WEEKS, METRICS, ZONE, Definition, count, judge, midnight, planned
-from .security import current_user
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/optimization-questions", tags=["Optimization questions"])
 OPS = QUESTION, LOOK, WITHDRAW = "opt_question", "opt_look", "opt_withdraw"
@@ -103,13 +100,8 @@ def command(cmd, state, plan, store):
                          "definition": f"Nhóm xem phương án mới «{asked['action_b']}», khách vào lần đầu từ {asked['starts_on']} đến {day['ends_on']}{again}"}}}
 
 
-def _store(write):
-    def store(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
-        s = campaign_store(db, user, tenant_id, campaign_id, write=write)
-        if not s.approver:  # the receipts are restricted to the approvers of the tenant
-            missing()
-        return s
-    return store
+# The receipts are restricted to the approvers of the tenant.
+reader, writer = approver_store(False), approver_store(True)
 
 
 def prepare(s, campaign_id, body):
@@ -145,7 +137,7 @@ def find(s, campaign_id, question_id, body):
 
 
 @router.get("")
-def listed(campaign_id: str, s=Depends(_store(False))):
+def listed(campaign_id: str, s=Depends(reader)):
     rows, plan = questions_of(s, campaign_id), next((p for p in history(s, campaign_id) if p["status"] == "approved"), None)
     ways = (plan["buyer_action"], *plan.get("secondary_conversions", [])) if plan else ()
     state = operations.state_of(operations.entries(s, campaign_id))
@@ -157,12 +149,12 @@ def listed(campaign_id: str, s=Depends(_store(False))):
 
 
 @router.post("/estimate")
-def estimate(campaign_id: str, body: Definition, s=Depends(_store(False))):
+def estimate(campaign_id: str, body: Definition, s=Depends(reader)):
     return prepare(s, campaign_id, body)
 
 
 @router.post("", status_code=201)
-def register(campaign_id: str, body: Registration, s=Depends(_store(True))):
+def register(campaign_id: str, body: Registration, s=Depends(writer)):
     def make(at):
         asked = prepare(s, campaign_id, body)
         if asked.pop("digest") != body.expected_digest:
@@ -175,7 +167,7 @@ def register(campaign_id: str, body: Registration, s=Depends(_store(True))):
 
 
 @router.post("/{question_id}/looks", status_code=201)
-def take_look(campaign_id: str, question_id: str, body: Reading, s=Depends(_store(True))):
+def take_look(campaign_id: str, question_id: str, body: Reading, s=Depends(writer)):
     def make(at):
         asked = find(s, campaign_id, question_id, body)
         due = [k for k in asked["schedule"] if k["number"] >= asked["next_look"]["number"] and aware(at) >= midnight(k["opens_on"])]
@@ -193,7 +185,7 @@ def take_look(campaign_id: str, question_id: str, body: Reading, s=Depends(_stor
 
 
 @router.post("/{question_id}/withdrawal", status_code=201)
-def withdraw(campaign_id: str, question_id: str, body: Withdrawal, s=Depends(_store(True))):
+def withdraw(campaign_id: str, question_id: str, body: Withdrawal, s=Depends(writer)):
     def make(at):
         find(s, campaign_id, question_id, body)
         return {"campaign_id": campaign_id, "question_id": question_id, "reason": body.reason, "withdrawn_by": s.actor, "withdrawn_at": stamp(at)}, "restricted", None

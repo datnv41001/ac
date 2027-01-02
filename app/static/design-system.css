@@ -99,7 +99,6 @@ summary{cursor:pointer;color:var(--ink);padding:9px 0;font-weight:650}
 .top-brand{color:var(--muted);font-size:.85rem}.top-tools{display:flex;align-items:center;gap:13px;min-width:0}
 .top-tools label{display:flex;gap:8px;align-items:center;margin:0;color:var(--muted);font-size:.78rem}
 .top-tools select{width:auto;font-size:.83rem;margin:0;min-height:38px}
-.top-pill{max-width:34ch;color:var(--ink);border:1px solid var(--border);background:var(--paper);font-size:.78rem;border-radius:24px;padding:8px 14px;line-height:1.25}
 #menu-toggle,#menu-close,#nav-backdrop{display:none}
 .staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.support-ops-nav,.commercial-nav,.quotes-nav,.contracts-nav,.billing-nav,.influence-nav{display:none}
 body[data-access=staff] :is(.staff-nav,.workforce-nav,.review-nav,.settings-nav,.account-nav,.support-nav,.support-ops-nav,.commercial-nav,.quotes-nav,.contracts-nav,.billing-nav,.influence-nav),
@@ -123,7 +122,7 @@ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 #review-panel:empty,#recipient-panel:empty,#workforce-panel:empty{display:none}
 .section-head h3,.knowledge h3,.command-card h3{letter-spacing:-.025em}
 .section-head,.section-panel{scroll-margin-top:1rem}
-#workspace-forms,.two-col,.auth-grid{gap:16px}
+#workspace-forms,.auth-grid{gap:16px}
 #auth h3{font-size:clamp(1.7rem,3vw,2.7rem);letter-spacing:-.05em}
 #auth{position:relative;max-width:940px;margin:clamp(26px,6vw,72px) auto}
 /* Reserve the final form geometry while the deferred submit handlers load. */
@@ -148,7 +147,6 @@ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 .command-heading{display:flex;gap:16px;align-items:flex-end;justify-content:space-between;margin:0 0 18px}
 .command-heading h2{margin:.1em 0 .13em;font-size:clamp(1.9rem,3.7vw,3.4rem);font-weight:650;line-height:1.12;letter-spacing:-.056em}
 .command-heading p{margin:0;color:var(--muted);font-size:.88rem}
-.command-heading .context-label{color:var(--accent);font-weight:650}
 .command-totals{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
 .command-totals .metric{min-height:0;padding:14px 18px;gap:4px;display:flex;flex-direction:column}
 .metric span{font-size:.8rem;color:var(--muted);font-weight:600}
@@ -191,8 +189,7 @@ body[data-access] .guest-nav,body[data-role=viewer] .settings-nav{display:none}
 .command-card li:not(.empty){display:flex;align-items:baseline;flex-wrap:wrap;justify-content:space-between;gap:5px 8px;padding:11px 0;border-top:1px solid var(--border)}
 .command-card li>span:first-child{min-width:0;flex:1 1 8rem;display:grid;gap:3px}
 .command-card strong{font-size:.88rem;font-weight:650}
-.command-card small,.scope-note{color:var(--muted);font-size:.78rem;line-height:1.45}
-.scope-note{margin:13px 0 0;padding-top:10px;border-top:1px solid var(--border)}
+.command-card small{color:var(--muted);font-size:.78rem;line-height:1.45}
 .knowledge{padding:clamp(16px,2.5vw,32px);margin:26px 0}
 .knowledge-heading{margin-bottom:14px}.knowledge h2{font-weight:650}.knowledge-heading p{font-weight:600}
 #knowledge-progress{background:var(--tint);padding:4px 10px;border-radius:24px;color:var(--ink)}
@@ -217,7 +214,7 @@ footer{border-top:1px solid var(--border);margin-top:32px;padding:16px 0}
 @media (max-width:630px){
   .main{padding:0 14px 24px}.topbar{gap:8px;flex-wrap:wrap;margin-bottom:16px;padding-block:10px}
   .top-brand{font-size:.78rem}.top-tools{flex-wrap:wrap;gap:6px;justify-content:flex-end}.top-tools label{display:block;font-size:0}
-  .top-tools select{font-size:.8rem}.top-pill{max-width:13rem}.command-heading{align-items:center}
+  .top-tools select{font-size:.8rem}.command-heading{align-items:center}
   .command-totals{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
   .command-totals .metric{padding:10px 13px}.command-columns{grid-template-columns:minmax(0,1fr);gap:8px}
   .hero-head,.hero-progress{display:grid;gap:8px}.hero-head label{min-width:0}.hero-progress{margin-top:14px}
@@ -225,11 +222,11 @@ footer{border-top:1px solid var(--border);margin-top:32px;padding:16px 0}
   #command-flow li:nth-child(3n)::before{display:none}
   #workspace-choice{display:grid;gap:0;flex:1 1 10rem;font-size:.72rem}
   #workspace-choice select{width:100%;max-width:100%}.top-tools{flex:1 1 100%;justify-content:space-between}
-  .knowledge-grid,.knowledge-summary,.auth-grid,.two-col,.triple{grid-template-columns:minmax(0,1fr)}
+  .knowledge-grid,.knowledge-summary,.auth-grid,.triple{grid-template-columns:minmax(0,1fr)}
   .catalog-detail dl{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr)}
   .knowledge-actions{gap:8px}.auth-grid .panel,.panel{padding:16px}
 }
-@media (max-width:390px){.top-brand{display:none}.top-tools{margin-inline-start:auto}.top-pill{max-width:10rem}}
+@media (max-width:390px){.top-brand{display:none}.top-tools{margin-inline-start:auto}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition:none!important;scroll-behavior:auto!important}}
 @media (forced-colors:active){.nav[aria-current],.knowledge-tabs [aria-pressed=true]{outline:2px solid Highlight}.logo-mark i{background:ButtonText}}
 
@@ -268,7 +265,6 @@ body[data-access=staff] .top-brand,body[data-access=portal] .top-brand{display:n
 .tool-popover #switch-account{min-height:44px;margin-top:8px}
 .command-heading{align-items:center;margin-bottom:12px}
 .command-heading h2{font-size:clamp(1.65rem,2.55vw,2.35rem);letter-spacing:-.045em}
-.command-heading .context-label{font-size:.79rem}
 .command-heading #command-client-total{font-size:.8rem}
 .scope-heading{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:18px 0 7px}
 .scope-heading h3{margin:0;color:var(--ink);font-size:.92rem;letter-spacing:-.015em}

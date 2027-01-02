@@ -47,6 +47,15 @@ class Base(DeclarativeBase):
     pass
 
 
+def sqlite_guards(guards):
+    """Triggers a SQLite database gets after its tables exist. PostgreSQL gets the same rules from the migrations."""
+    @event.listens_for(Base.metadata, "after_create")
+    def install(_metadata, connection, **_):
+        if connection.dialect.name == "sqlite":
+            for guard in guards:
+                connection.exec_driver_sql(guard)
+
+
 def children(db, column, parents, *order, where=()):
     """The rows that name each parent in `column`, by the id of the parent. A list reads them with one statement for every
     500 parents instead of one for each; the parents belong to one tenant, and its row policies apply as to any read."""

@@ -6,22 +6,22 @@ not change. Whether an item is approved, and whether the brief is ready, is comp
 
 import hashlib
 import json
-from datetime import timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.exc import DBAPIError, IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import children, get_db
+from .desk_time import clock, stamp
 from .influence_models import KINDS
 from .influence_models import InfluenceApproval as Approval
 from .influence_models import InfluenceBrief as Brief
 from .influence_models import InfluenceItem as Item
 from .influence_models import InfluenceRevision as Revision
-from .models import AuditEvent, Brand, Client, User, new_id, utcnow
+from .models import AuditEvent, Brand, Client, User, new_id
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/influence/briefs", tags=["PR & Influence"])
@@ -58,16 +58,6 @@ class Approve(BaseModel):
     model_config = ConfigDict(extra="forbid")
     revision: int = Field(ge=1)
     digest: str = Field(pattern=HEX)
-
-
-def clock(db):
-    return db.scalar(text("SELECT clock_timestamp()")) if db.get_bind().dialect.name == "postgresql" else utcnow()
-
-
-def stamp(value):
-    if value is None:
-        return None
-    return (value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)).isoformat()
 
 
 def digest_of(brief, kind, revision, content):

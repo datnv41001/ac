@@ -13,9 +13,8 @@ same rule. They need no migration: SQLite creates them at every start."""
 import json
 import re
 
-from sqlalchemy import event
 
-from .database import Base
+from .database import sqlite_guards
 from .delivery import as_utc
 from .models import AuditEvent
 from .workforce_gateway import GatewayError, infer
@@ -55,8 +54,4 @@ GUARDS = tuple(f"""CREATE TRIGGER IF NOT EXISTS audit_event_{name} BEFORE {when}
 ))
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_audit_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
+sqlite_guards(GUARDS)

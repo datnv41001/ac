@@ -4,10 +4,10 @@ a sign-off take inserts only; the order of the revisions is their number, not a 
 
 from datetime import datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, BigInteger, event)
+from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, BigInteger)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 
@@ -106,11 +106,4 @@ GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["SowDocument", "SowRevision", "SowSignoff"]
+sqlite_guards(GUARDS)

@@ -14,7 +14,6 @@ they are read. The product sends nothing, signs nothing and pays nothing."""
 import hashlib
 import json
 import re
-from datetime import timezone
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
@@ -39,6 +38,7 @@ from .influence_execution_models import InfluenceProspect as Prospect
 from .influence_execution_models import InfluenceScopeCheck as ScopeCheck
 from .influence_models import InfluenceItem as Item
 from .influence_models import InfluenceRevision as Revision
+from .knowledge_store import aware
 from .models import Membership, User, new_id
 from .security import current_user, require_tenant
 
@@ -846,11 +846,6 @@ class FinishTask(BaseModel):
     expected_version: int = Field(ge=1)
 
 
-def instant(value):
-    """The same instant on both arms: SQLite reads a timestamp without its zone, and that zone is UTC."""
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-
-
 def assignee_of(db, tenant_id, assignee_id):
     """A staff member of this tenant, or 404 as for an id that exists nowhere. On PostgreSQL the membership of another
     user is read through a function of the database: the row policy of memberships lets an editor read their own only."""
@@ -875,7 +870,7 @@ def task_view(db, row, now):
     """The view of a task; whether it is overdue is computed now and stored nowhere."""
     return {
         "id": row.id, "tenant_id": row.tenant_id, "brief_id": row.brief_id, "title": row.title, "assignee_id": row.assignee_id,
-        "deadline": stamp(row.deadline), "status": row.status, "overdue": row.status == "todo" and instant(row.deadline) < instant(now),
+        "deadline": stamp(row.deadline), "status": row.status, "overdue": row.status == "todo" and aware(row.deadline) < aware(now),
         "done_at": stamp(row.done_at), "done_by": row.done_by, "author_id": row.author_id, "version": row.version,
         "created_at": stamp(row.created_at), "updated_at": stamp(row.updated_at),
     }
@@ -909,14 +904,14 @@ def add_task(tenant_id: str, brief_id: str, body: AddTask, user: User = Depends(
         raise HTTPException(409, "The brief is still a draft; event tasks are planned after it is handed over")
     # The staff member in charge belongs to this tenant; an id of another scope answers 404, as for an id that exists nowhere.
     assignee_of(db, tenant_id, body.assignee_id)
-    fingerprint = hashlib.sha256(json.dumps([brief.id, body.title, instant(body.deadline).isoformat(), body.assignee_id], ensure_ascii=False).encode()).hexdigest()
+    fingerprint = hashlib.sha256(json.dumps([brief.id, body.title, aware(body.deadline).isoformat(), body.assignee_id], ensure_ascii=False).encode()).hexdigest()
     prior = db.scalar(select(EventTask).where(EventTask.tenant_id == tenant_id, EventTask.author_id == user.id, EventTask.request_key == body.request_key))
     if prior:
         if prior.request_digest != fingerprint:
             raise HTTPException(409, "The request key was already used for a different event task")
         return task_views(db, [prior])[0]
     now = clock(db)
-    row = EventTask(id=new_id(), tenant_id=tenant_id, brief_id=brief.id, title=body.title, assignee_id=body.assignee_id, deadline=instant(body.deadline),
+    row = EventTask(id=new_id(), tenant_id=tenant_id, brief_id=brief.id, title=body.title, assignee_id=body.assignee_id, deadline=aware(body.deadline),
                     status="todo", author_id=user.id, version=1, request_key=body.request_key, request_digest=fingerprint, created_at=now, updated_at=now)
     db.add(row)
     try:

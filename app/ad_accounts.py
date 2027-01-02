@@ -12,16 +12,13 @@ from zoneinfo import available_timezones
 from fastapi import APIRouter, Depends
 from pydantic import Field, field_validator, model_validator
 from sqlalchemy import select
-from sqlalchemy.orm import Session
 
 from . import text_hygiene
-from .campaign_planner import campaign_store
-from .database import get_db
+from .campaign_planner import approver_store
 from .knowledge_contracts import Currency, Input, Key, Name
 from .knowledge_models import KnowledgeCommand as Record
 from .knowledge_store import canonical, conflict, digest, missing, stamp
-from .models import Client, User
-from .security import current_user
+from .models import Client
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/campaigns/{campaign_id}/ad-accounts", tags=["Ad accounts"])
 OP = "ad_account"
@@ -173,16 +170,7 @@ def view(store):
     return shown
 
 
-def _store(write):
-    def opened(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
-        store = campaign_store(db, user, tenant_id, campaign_id, write=write)
-        if not store.approver:
-            missing()
-        return store
-    return opened
-
-
-reader, writer = _store(False), _store(True)
+reader, writer = approver_store(False), approver_store(True)
 
 
 @router.get("")

@@ -14,7 +14,7 @@ from datetime import datetime
 from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, UniqueConstraint, event, text)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 # The sandbox catalogue of plans: code -> (name, days per period, units of work granted per period, assumed price in minor
@@ -543,12 +543,4 @@ GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["BillingPlan", "Subscription", "SubscriptionPeriod", "WorkGrant", "BillingTaxRate", "BillingInvoice", "BillingInvoiceLine",
-           "BillingCredit", "BillingPayment", "BillingRefund", "BillingDunningAttempt", "BillingDunningPolicy"]
+sqlite_guards(GUARDS)

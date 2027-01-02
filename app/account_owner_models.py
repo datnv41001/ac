@@ -2,10 +2,10 @@
 
 from datetime import datetime
 
-from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKeyConstraint, String, UniqueConstraint, event
+from sqlalchemy import BigInteger, CheckConstraint, DateTime, ForeignKeyConstraint, String, UniqueConstraint
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 
@@ -36,8 +36,4 @@ GUARDS = tuple(f"""CREATE TRIGGER IF NOT EXISTS account_history_{verb.lower()} B
        BEGIN SELECT RAISE(ABORT,'The history of account owners is append-only'); END""" for verb in ("UPDATE", "DELETE"))
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_account_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
+sqlite_guards(GUARDS)

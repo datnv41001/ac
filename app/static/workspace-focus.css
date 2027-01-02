@@ -4,7 +4,7 @@
 .topbar { border-color: var(--border); }
 #workspace-location { color: var(--muted); font-size: .82rem; }
 #workspace-location::before { content: "/"; padding-inline: 3px 12px; color: var(--input-border); }
-.main :is(.panel,.command-card,.engine-card,.knowledge-card) {
+.main :is(.panel,.command-card,.engine-card) {
   border-radius: var(--radius);
   box-shadow: 0 3px 14px -10px rgb(17 30 65 / 28%);
 }

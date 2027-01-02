@@ -5,10 +5,10 @@ current revision and the handover of the brief move one step at a time."""
 
 from datetime import datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, event)
+from sqlalchemy import (CheckConstraint, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 KINDS = ("image", "claim", "statement")
@@ -163,11 +163,4 @@ GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["InfluenceBrief", "InfluenceItem", "InfluenceRevision", "InfluenceApproval"]
+sqlite_guards(GUARDS)

@@ -290,3 +290,22 @@ Giới hạn và việc còn lại:
 - Các danh sách thương mại, hỗ trợ và hoá đơn chưa phân trang, nên dung lượng trả về vẫn tăng theo số dòng.
 - Chưa đo thời gian trên PostgreSQL. Ở đó mỗi câu lệnh còn thêm một lượt đi về qua mạng.
 - Đề xuất chỉ mục, chưa làm vì phiên bản dữ liệu giữ ở 27. `memberships(user_id)`: lúc đăng nhập, việc tìm tổ chức của một người đang quét cả bảng (`SCAN memberships`), có chỉ mục thì thành `SEARCH`. `knowledge_commands(tenant_id, campaign_id trong result)`: sổ của một chiến dịch đang được lọc từ mọi lệnh của khách hàng, có chỉ mục thì đọc đúng chiến dịch. Kế hoạch được xem trên SQLite. Cần xem lại bằng `EXPLAIN` trên PostgreSQL trước khi quyết định.
+
+## Mã đã bỏ và mã giữ lại (AD-22)
+
+Ứng viên được tìm bằng `ast`, `ruff` và bộ quét tên trong HTML, JS, CSS. Một mục chỉ bị bỏ khi không còn tên của nó trong `app`, `scripts`, `tests`, `migrations`, `catalog`, `docs`, kể cả tên viết dạng chuỗi, và khi tệp không bị đóng băng hoặc ghim mã băm.
+
+| Ứng viên | Bằng chứng | Quyết định |
+|---|---|---|
+| `schemas.StrategyDraft`, `revision_rounds.charges`, `influence_execution_models.KINDS`, `webhooks.PROTOCOL`, `billing_payments.Gateway` | Tên chỉ còn ở dòng định nghĩa. `StrategyDraft` có thêm trong bản vá lịch sử `docs/reviews/starter-fixes.patch`, không được chạy. `charges` trong phản hồi API là khoá khác | Bỏ |
+| `__all__` ở 10 tệp `*_models.py` | Không có `import *` nào trong kho | Bỏ |
+| Các lớp CSS `hero`, `hero-orb`, `eyebrow`, `metric-grid`, `nav-title`, `top-pill`, `two-col`, `scope-note`, `context-label`, `knowledge-card` | Không có trong chuỗi nào của HTML, JS, Python, kể cả tiền tố ghép tên. So từng quy tắc trước và sau: các quy tắc còn lại giữ nguyên nội dung và thứ tự | Bỏ |
+| Hàm gắn trigger SQLite, giống nhau ở 11 tệp | Lược đồ SQLite tạo trước và sau có cùng 531 đối tượng, 192 trigger, cùng mã băm | Gộp vào `database.sqlite_guards` |
+| `clock` ở 5 tệp, `stamp` ở 4 tệp, hàm đổi sang UTC ở 4 tệp | Cùng thân hàm | Gộp vào `desk_time`, dùng `knowledge_store.aware` |
+| `_store` ở `ad_accounts` và `optimization_questions` | Cùng kiểm quyền người duyệt | Gộp vào `campaign_planner.approver_store` |
+| `AFTER_SHARE` ở `knowledge_watch` | Cùng bảng với `handoff_outcome` | Dùng chung một bảng |
+| `lead_desk.onboarding_for`, `weekly_report.approved_report`, `revops.source_action`, `c3_releases.roles`, `registry.release` | Chỉ bài kiểm gọi, và bài kiểm đó giữ một quy tắc của sản phẩm | Giữ |
+| `video_storyboard.is_run`, `c3_assets.render`, `c3_marketing.ROLES`, `knowledge_store.aware` trùng với `delivery.as_utc` | Tệp đóng băng hoặc đang do nhóm khác sửa | Giữ |
+| Hàm JS ngắn như `node`, `add`, `when` lặp ở nhiều màn hình | Mỗi màn hình là một mô-đun độc lập. Tệp dùng chung sẽ thêm ràng buộc thứ tự tải, không làm mã đơn giản hơn | Giữ |
+| 31 mã vai trò chỉ có trong `catalog/` và `owner-tools.js` | Nhãn danh mục được bảo vệ | Giữ |
+| `engineering/`, `research/`, `docs/evaluation/` | Hồ sơ bằng chứng lịch sử | Giữ |

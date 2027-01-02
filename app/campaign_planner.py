@@ -77,6 +77,16 @@ def campaign_store(db, user, tenant_id, campaign_id, *, write):
     return Store(db, user, **scope, write=write)
 
 
+def approver_store(write):
+    """The dependency of a route whose records only the approvers of the tenant read: any other member gets the answer for a missing campaign."""
+    def opened(tenant_id: str, campaign_id: str, user: User = Depends(current_user), db: Session = Depends(get_db)):
+        store = campaign_store(db, user, tenant_id, campaign_id, write=write)
+        if not store.approver:
+            missing()
+        return store
+    return opened
+
+
 def history(store, campaign_id):
     # Decisions are pointers. Every proposal and approval fits the same visibility
     # class so an actor cannot accidentally select an older visible "active" revision.

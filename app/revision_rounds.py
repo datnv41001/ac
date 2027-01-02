@@ -166,11 +166,6 @@ def told(item, leave_out=None, most=12):
     return "\n".join([f"- {len(rows) - most} yêu cầu trước đó: xem ở các bản đã gửi"] * (len(rows) > most) + rows[-most:])
 
 
-def charges(db, tenant_id, client_id=None):
-    """The rounds to bill: beyond the number, not free, price signed by the customer."""
-    return charged(documents(db.execute, tenant_id)[0], client_id)
-
-
 def charged(items, client_id=None):
     keep = ("order_id", "order_revision", "order_digest", "price_minor", "currency", "position", "version", "digest")
     return [{"request_id": x["id"], "deliverable_id": item["deliverable_id"], "client_id": item["client_id"], "sow_id": item["sow_id"], **{k: x[k] for k in keep}}

@@ -8,13 +8,12 @@ outcome, of the pointer and of the mark move one at a time. Part four: the event
 
 from datetime import date, datetime
 
-from sqlalchemy import (BigInteger, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, event, text)
+from sqlalchemy import (BigInteger, CheckConstraint, Date, DateTime, ForeignKey, ForeignKeyConstraint, Index, Integer, String, Text, UniqueConstraint, text)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
-KINDS = ("kol", "koc", "media")
 FINAL = ("agreed", "declined")
 # The steps an outcome takes: nothing to contacted, then contacted to agreed or to declined.
 STEPS = {(None, "contacted"), ("contacted", "agreed"), ("contacted", "declined")}
@@ -628,12 +627,4 @@ OUTCOME_GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS + TASK_GUARDS + OUTCOME_GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["InfluenceProspect", "InfluenceDecision", "InfluenceDraft", "InfluenceDraftRevision", "InfluenceScopeCheck",
-           "InfluenceAgreement", "InfluenceAgreementRevision", "InfluenceAgreementApproval", "InfluenceEventTask", "InfluenceOutcome"]
+sqlite_guards(GUARDS + DRAFT_GUARDS + AGREEMENT_GUARDS + TASK_GUARDS + OUTCOME_GUARDS)

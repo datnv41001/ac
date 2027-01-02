@@ -13,7 +13,7 @@ import hashlib
 from collections import defaultdict
 from dataclasses import dataclass
 from datetime import timedelta
-from typing import Literal, Protocol
+from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
@@ -64,13 +64,6 @@ class Answer:
     outcome: str
     reference: str
     failure: str
-
-
-class Gateway(Protocol):
-    """The one thing part three asks of a payment provider: decide a charge, in process, without a connection."""
-
-    def charge(self, charge: Charge) -> Answer:
-        ...
 
 
 class AssumedGateway:

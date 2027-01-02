@@ -10,6 +10,7 @@ from .business_knowledge import reader
 from .claim_desk import no_cache
 from .delivery import status
 from .delivery_models import ClientReview, ReviewEntry
+from .handoff_outcome import AFTER_SHARE
 from .knowledge_store import aware, ended, in_window, parse_time, stamp
 from .models import Campaign, Deliverable
 from .workforce_models import WorkforceBrief, WorkforceRun
@@ -18,8 +19,6 @@ router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{
                    dependencies=[Depends(no_cache)])
 PAGE = 100
 LOST = ("withdrawn", "disputed", "superseded")
-AFTER_SHARE = {"pending": "with_customer", "expired": "customer_deadline_passed", "approved": "customer_approved", "changes_requested": "returned_by_customer",
-               "rejected": "returned_by_customer", "cancelled": "share_cancelled", "superseded": "share_cancelled"}
 BEFORE_SHARE = {"draft": "editing", "rejected": "returned_by_qa", "approved": "qa_approved"}
 R, E = m.KnowledgeRevision, m.KnowledgeEvent
 UNTIL = R.data["valid_until"].as_string()

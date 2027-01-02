@@ -6,12 +6,11 @@ is computed when it is read, never stored."""
 import hashlib
 import json
 import re
-from datetime import timezone
 from decimal import Decimal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field, model_validator
-from sqlalchemy import and_, func, or_, select, text
+from sqlalchemy import and_, func, or_, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -20,7 +19,8 @@ from .commercial_models import SowRevision as Revision
 from .commercial_models import SowSignoff as Signoff
 from .database import children, get_db
 from .delivery_models import ClientReview, PortalGrant, ReviewEntry
-from .models import AuditEvent, Client, User, new_id, utcnow
+from .desk_time import clock, stamp
+from .models import AuditEvent, Client, User, new_id
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/commercial/sows", tags=["Commercial"])
@@ -104,16 +104,6 @@ def digest_of(document, revision, minor, currency, scope):
     """The same terms give the same digest on every run: the parties, the revision and what it says, in a fixed order."""
     return hashlib.sha256(json.dumps([POLICY, document.tenant_id, document.client_id, document.title, revision, minor, currency, scope],
                                      ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
-
-
-def clock(db):
-    return db.scalar(text("SELECT clock_timestamp()")) if db.get_bind().dialect.name == "postgresql" else utcnow()
-
-
-def stamp(value):
-    if value is None:
-        return None
-    return (value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)).isoformat()
 
 
 def visible(membership):

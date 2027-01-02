@@ -4,10 +4,10 @@ Lines and orders take inserts only; the versions of the lines are ordered by the
 
 from datetime import datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, UniqueConstraint, BigInteger, Boolean, event)
+from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, Integer, String, UniqueConstraint, BigInteger, Boolean)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 
@@ -154,11 +154,4 @@ GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["ServiceItem", "Quote", "QuoteLine", "Order"]
+sqlite_guards(GUARDS)

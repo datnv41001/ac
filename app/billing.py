@@ -8,11 +8,11 @@ or is cancelled."""
 
 import hashlib
 import json
-from datetime import timedelta, timezone
+from datetime import timedelta
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import select, text
+from sqlalchemy import select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
@@ -21,7 +21,9 @@ from .billing_models import Subscription
 from .billing_models import SubscriptionPeriod as Period
 from .billing_models import WorkGrant as Grant
 from .database import get_db
-from .models import AuditEvent, User, new_id, utcnow
+from .desk_time import clock, stamp
+from .knowledge_store import aware as zone
+from .models import AuditEvent, User, new_id
 from .security import current_user, require_tenant
 
 router = APIRouter(prefix="/api/tenants/{tenant_id}/billing", tags=["Billing"])
@@ -55,19 +57,6 @@ class Work(BaseModel):
     model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
     request_key: str = Field(min_length=8, max_length=96)
     work: str = Field(min_length=1, max_length=160)
-
-
-def clock(db):
-    return db.scalar(text("SELECT clock_timestamp()")) if db.get_bind().dialect.name == "postgresql" else utcnow()
-
-
-def zone(value):
-    """A time of a column as UTC: SQLite hands column times back without their zone."""
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-
-
-def stamp(value):
-    return None if value is None else zone(value).isoformat()
 
 
 def catalog(db):

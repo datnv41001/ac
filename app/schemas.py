@@ -77,13 +77,3 @@ class ActionIn(BaseModel):
     campaign_id: str
     action_kind: Literal["publish_social", "send_email", "adjust_ads_budget", "delete_asset", "write_crm"]
     payload: dict[str, Any]
-
-
-class StrategyDraft(BaseModel):
-    positioning: str
-    target_audiences: list[str]
-    recommended_channels: list[str]
-    kpis: list[str]
-    proposed_actions: list[str]
-    assumptions_and_missing_data: list[str]
-    risks_to_review: list[str]

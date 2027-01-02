@@ -3,10 +3,10 @@ The history of an incident takes inserts only and is numbered, so its order does
 
 from datetime import datetime
 
-from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, JSON, String, Text, UniqueConstraint, event, text)
+from sqlalchemy import (CheckConstraint, DateTime, ForeignKeyConstraint, Index, JSON, String, Text, UniqueConstraint, text)
 from sqlalchemy.orm import Mapped, mapped_column
 
-from .database import Base
+from .database import Base, sqlite_guards
 from .models import new_id
 
 KINDS = "('outage','security','data_loss','access','quality','billing','other')"
@@ -117,11 +117,4 @@ GUARDS = (
 )
 
 
-@event.listens_for(Base.metadata, "after_create")
-def install_sqlite_guards(metadata, connection, **kwargs):
-    if connection.dialect.name == "sqlite":
-        for guard in GUARDS:
-            connection.exec_driver_sql(guard)
-
-
-__all__ = ["SupportCondition", "SupportEvent", "SupportIncident"]
+sqlite_guards(GUARDS)

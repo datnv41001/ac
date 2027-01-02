@@ -26,7 +26,9 @@ from starlette.concurrency import run_in_threadpool
 from .access import set_context
 from .database import get_db
 from .input_rules import problem
-from .models import AuditEvent, User, new_id, utcnow
+from .desk_time import clock, stamp
+from .knowledge_store import aware
+from .models import AuditEvent, User, new_id
 from .security import current_user, require_tenant, sign_actor
 from .webhook_models import WebhookEffect as Effect
 from .webhook_models import WebhookEndpoint as Endpoint
@@ -35,7 +37,6 @@ from .webhook_models import WebhookEvent as Received
 manage = APIRouter(prefix="/api/tenants/{tenant_id}/webhooks", tags=["Webhooks"])
 receiver = APIRouter(prefix="/api/webhooks", tags=["Webhooks"])
 
-PROTOCOL = "amc-webhook/1"
 RECEIVER = "webhook-receiver"
 WINDOW = timedelta(minutes=5)
 ENDPOINT_HEADER, TIMESTAMP_HEADER, SIGNATURE_HEADER = "X-AMC-Webhook-Endpoint", "X-AMC-Webhook-Timestamp", "X-AMC-Webhook-Signature"
@@ -73,19 +74,6 @@ class Delivery(BaseModel):
     amount: StrictInt | None = None
     currency: str | None = Field(default=None, pattern=r"^[A-Z]{3}$")
     recipient_count: StrictInt | None = None
-
-
-def utc(value):
-    """A datetime with a zone: SQLite hands back the UTC values it stored without one."""
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-
-
-def stamp(value):
-    return None if value is None else utc(value).isoformat()
-
-
-def clock(db):
-    return db.scalar(text("SELECT clock_timestamp()")) if db.get_bind().dialect.name == "postgresql" else utcnow()
 
 
 def signature(secret, timestamp, raw):
@@ -244,8 +232,8 @@ def accept(db, provider, headers, raw):
     # Two deliveries in a row can be handed the same instant by the clock, and the lists are ordered by this stamp: an event is
     # stamped after the newest one of its endpoint, so equal stamps cannot put a later arrival before an earlier one.
     newest = db.scalar(select(func.max(Received.created_at)).where(Received.endpoint_id == endpoint.id))
-    if newest is not None and received_at <= utc(newest):
-        received_at = utc(newest) + timedelta(microseconds=1)
+    if newest is not None and received_at <= aware(newest):
+        received_at = aware(newest) + timedelta(microseconds=1)
     event = Received(id=new_id(), tenant_id=endpoint.tenant_id, endpoint_id=endpoint.id, provider=endpoint.provider, provider_event_id=delivery.id, kind=kind,
                      body_digest=digest, first_result=None, created_at=received_at)
     effect = Effect(id=new_id(), tenant_id=endpoint.tenant_id, endpoint_id=endpoint.id, event_id=event.id, kind=kind, subject=subject, amount=amount, currency=currency,

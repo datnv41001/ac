@@ -6,17 +6,19 @@ The database repeats the rules for SQL writers on PostgreSQL: the scope in the r
 
 import hashlib
 import json
-from datetime import timedelta, timezone
+from datetime import timedelta
 from typing import Literal
 
 from fastapi import APIRouter, Depends, HTTPException
 from pydantic import BaseModel, ConfigDict, Field
-from sqlalchemy import func, select, text
+from sqlalchemy import func, select
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from .database import children, get_db
-from .models import AuditEvent, Brand, Client, Membership, User, new_id, utcnow
+from .desk_time import clock, stamp
+from .knowledge_store import aware
+from .models import AuditEvent, Brand, Client, Membership, User, new_id
 from .security import current_user, require_tenant
 from .support_models import SupportCondition as Condition
 from .support_models import SupportEvent as Event
@@ -62,32 +64,19 @@ def policy_for(severity):
     return {"policy": POLICY, "acknowledge_minutes": acknowledge, "recover_minutes": recover}
 
 
-def utc(value):
-    """A datetime with a zone: SQLite hands back the UTC values it stored without one."""
-    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
-
-
-def stamp(value):
-    return None if value is None else utc(value).isoformat()
-
-
 def sla_view(incident, now):
     """Where the incident stands against its two limits at `now`; a resolved incident is judged by its resolution time."""
     acknowledge, recover = (timedelta(minutes=incident.sla[key]) for key in ("acknowledge_minutes", "recover_minutes"))
-    opened = utc(incident.created_at)
+    opened = aware(incident.created_at)
     if incident.resolved_at:
-        state = "resolved_within" if utc(incident.resolved_at) <= opened + recover else "resolved_late"
-    elif utc(now) > opened + recover:
+        state = "resolved_within" if aware(incident.resolved_at) <= opened + recover else "resolved_late"
+    elif aware(now) > opened + recover:
         state = "recovery_overdue"
-    elif incident.acknowledged_at is None and utc(now) > opened + acknowledge:
+    elif incident.acknowledged_at is None and aware(now) > opened + acknowledge:
         state = "acknowledgement_overdue"
     else:
         state = "within"
     return incident.sla | {"acknowledge_due_at": stamp(opened + acknowledge), "recover_due_at": stamp(opened + recover), "state": state}
-
-
-def clock(db):
-    return db.scalar(text("SELECT clock_timestamp()")) if db.get_bind().dialect.name == "postgresql" else utcnow()
 
 
 def visible(membership):

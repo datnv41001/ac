@@ -99,10 +99,10 @@ body:is([data-access=staff],[data-access=portal]) #workspace-sidebar { scroll-pa
 footer { border:0; }
 
 /* ---------- Surfaces, controls, words ---------- */
-.main :is(.panel,.command-card,.engine-card,.knowledge-card,.knowledge),#owner-overview .panel {
+.main :is(.panel,.command-card,.engine-card,.knowledge),#owner-overview .panel {
   border:1px solid var(--border); border-radius:var(--radius); box-shadow:var(--lift-1);
 }
-.main :is(.panel,.knowledge) :is(.panel,.engine-card,.knowledge-card) { box-shadow:none; border-radius:18px; }
+.main :is(.panel,.knowledge) :is(.panel,.engine-card) { box-shadow:none; border-radius:18px; }
 #workspace > :is(.delivery-layout,#workspace-forms,#workforce-panel) > .panel { border:0; border-radius:32px 32px 32px 12px; box-shadow:var(--lift-2); }
 #workspace > :is(.delivery-layout,#workforce-panel) { margin-bottom:18px; }
 /* One frame for every part of a screen: <section data-screen="…"> inside #workspace is a soft card with a petal title.
