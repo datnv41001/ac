@@ -245,7 +245,7 @@ jobs:
             tests/browser_open_points.py tests/browser_optimization_questions.py tests/browser_owner_overview.py tests/browser_quarter_strategy.py \
             tests/browser_rfq_aftercare.py tests/browser_rfq_consultation.py tests/browser_rfq_handoff.py tests/browser_rfq_quotes.py \
             tests/browser_run_again.py tests/browser_seo_qualifiers.py tests/browser_weekly_report.py tests/browser_workspace_focus.py \
-            tests/browser_workspace_journey.py
+            tests/browser_workspace_journey.py tests/browser_request_reading.py
 
   server-kit:
     runs-on: ubuntu-latest

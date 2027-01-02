@@ -104,7 +104,7 @@ Bộ đầy đủ chia thành nhiều job song song. Mỗi job có PostgreSQL ri
 - `api-tests` chạy các tệp ghi bằng chứng, các hành trình trình duyệt cũ, phép đo ngắt kết nối và diễn tập phục hồi.
 - `api-parts` chạy phần còn lại của `tests/test_*.py`, chia ba phần bằng [`scripts/test_parts.py`](../scripts/test_parts.py).
 - `upgrade-tests` chạy từng script nâng cấp trên cơ sở dữ liệu riêng. Một script lỗi không che script sau. Bảng kết quả nằm ở trang tóm tắt của lượt chạy, job vẫn đỏ.
-- `browser-screens` chạy thêm 25 tệp trình duyệt còn lại.
+- `browser-screens` chạy thêm các tệp trình duyệt còn lại.
 
 Thêm tệp `tests/browser_*.py` thì gọi tên tệp trong `ci.yml`, hoặc ghi lý do trong `scripts/test_risk.py`. Sau đó chạy hai lệnh ghi bảng nêu trong [bảng rủi ro](AMC-TEST-RISK.md).
 
