@@ -2881,33 +2881,45 @@ function createCampaignRoleDesk(api,mayLeave) {
       }
     });
     function draw({plan,places}){
-      const form=node(body,'form'), unit=sold[plan.unit]||plan.unit;
-      node(form,'strong','Mặt hàng · '+plan.product);
+      const form=node(body,'form'), goods=node(form,'strong');
       const channel=field(form,'Khách liên hệ qua',null,['unknown','phone','zalo','showroom','website','other'].map(key=>[key,reached[key]]));
-      const place=field(form,'Gặp khách ở đâu',null,[['','Chưa rõ nơi'],...places.map(p=>[p.id,p.code+' · '+p.name])]);
+      const place=field(form,'Gặp khách ở đâu',null,[['','Chưa rõ nơi']]);
       const at=field(form,'Lúc khách liên hệ (giờ Việt Nam)','datetime-local');
       at.defaultValue=new Date(Date.now()+7*3600000).toISOString().slice(0,16);
       at.addEventListener('input',()=>at.setCustomValidity(''));
-      const quantity=field(form,'Số lượng ('+unit+')','number');
-      const whole=!['m²','tonne','kg'].includes(plan.unit);
-      quantity.required=false;quantity.min=quantity.step=whole?'1':'0.001';
-      const location=field(form,'Nơi nhận hàng hoặc làm dịch vụ','text');
-      location.required=false;location.maxLength=200;
+      const quantity=field(form,'Số lượng','number');quantity.required=false;
+      // What the plan decides. It is drawn again when the plan changes, and what was typed stays.
+      function fit(found){
+        ({plan,places}=found);
+        const unit=sold[plan.unit]||plan.unit;
+        goods.textContent='Mặt hàng · '+plan.product;
+        quantity.closest('label').firstChild.textContent='Số lượng ('+unit+')';
+        quantity.min=quantity.step=['m²','tonne','kg'].includes(plan.unit)?'0.001':'1';
+        const chosen=place.value;
+        place.replaceChildren(...[['','Chưa rõ nơi'],...places.map(p=>[p.id,p.code+' · '+p.name])].map(([id,name])=>new Option(name,id)));
+        if(places.some(p=>p.id===chosen))place.value=chosen;
+        return plan.product+', tính theo '+unit;
+      }
+      fit({plan,places});
       const day=field(form,'Ngày cần','date');day.required=false;
       const answer=field(form,'Khách có đồng ý nhận báo giá không',null,[['','Chọn câu trả lời'],['yes','Có'],['no','Không, hoặc chưa hỏi']]);
       answer.required=true;
       const more=node(form,'div');
-      let by, words;
+      let by, words, location;
       const through=()=>({phone:'phone',zalo:'message',showroom:'showroom'})[channel.value]||'';
       answer.addEventListener('change',()=>{
-        more.replaceChildren();by=words=null;
-        if(answer.value==='no')node(more,'small','Phiếu được lưu để đếm. Chưa ai được gửi báo giá cho khách này.');
+        more.replaceChildren();by=words=location=null;
+        if(answer.value==='no')node(more,'small','Phiếu chỉ để đếm. Khách chưa đồng ý nên không ghi nơi nhận và chưa ai được gửi báo giá.');
         if(answer.value!=='yes')return;
         by=field(more,'Khách đồng ý qua',null,[['','Chọn cách khách trả lời'],['phone','Điện thoại'],['message','Tin nhắn'],['showroom','Cửa hàng']]);
         by.required=true;by.value=through();
+        by.addEventListener('change',()=>{by.dataset.chosen='1';});
         words=field(more,'Khách nói gì','text');words.maxLength=200;words.pattern='.*\\S.*';
+        location=field(more,'Nơi nhận hàng hoặc làm dịch vụ','text');
+        location.required=false;location.maxLength=200;
       });
-      channel.addEventListener('change',()=>{if(by && !by.value)by.value=through();});
+      // The answer follows the way the customer got in touch until somebody says otherwise.
+      channel.addEventListener('change',()=>{if(by && !by.dataset.chosen)by.value=through();});
       node(form,'small','Chưa biết thì để trống, bổ sung sau. Không ghi tên, số điện thoại hay email của khách ở đây. Liên hệ của khách nằm ở «Khách gửi biểu mẫu».');
       const state=node(form,'p');state.id='rfq-form-notice';state.setAttribute('role','status');
       let busy=false, previous='', request;
@@ -2921,7 +2933,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         const moment=new Date(time).toISOString();
         const payload={kind:'rfq',plan_id:plan.id,occurred_at:moment,channel:channel.value,
           ...(place.value?{place_id:place.value}:{}),...(quantity.value?{quantity:quantity.value}:{}),
-          ...(location.value.trim()?{location:location.value.trim()}:{}),...(day.value?{required_date:day.value}:{}),
+          ...(location?.value.trim()?{location:location.value.trim()}:{}),...(day.value?{required_date:day.value}:{}),
           ...(by?{manual_consent:{channel:by.value,given_at:moment,evidence:words.value.trim(),version:'v1'}}:{})};
         const logical=JSON.stringify(payload);
         // The same words sent again, after a lost answer or a second click, are the same request.
@@ -2932,16 +2944,30 @@ function createCampaignRoleDesk(api,mayLeave) {
           const {value}=await api(path+'/decisions','POST',request);
           if(generation!==epoch)return;
           const names={quantity:'số lượng',location:'nơi nhận',required_date:'ngày cần',commercial_moq:'số lượng theo mức đặt tối thiểu'};
-          const lacks=value.missing.map(key=>names[key]).filter(Boolean);
+          const agreed=value.contact_purpose==='quote_request';
+          const lacks=value.missing.filter(key=>agreed || key!=='location').map(key=>names[key]).filter(Boolean);
           const note='Đã lưu phiếu '+value.id+'. '+(lacks.length?'Còn thiếu '+lacks.join(', ')+'. ':'')+
-            (value.contact_purpose==='quote_request'?'Phiếu đang chờ điều phối giao người phụ trách.':'Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.');
+            (agreed?'Phiếu đang chờ điều phối giao người phụ trách.':'Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.');
           await load(note);
           if(generation+1===epoch && document.activeElement===document.body)controls.querySelector('#rfq-new > summary')?.focus();
         }catch(error){
           if(generation!==epoch)return;
           if([401,403,404].includes(error.status)){await load();return;}
+          if(error.status===409 && error.message.startsWith('Kế hoạch vừa đổi')){
+            let told='Kế hoạch vừa đổi. Bấm Lưu phiếu lần nữa.';
+            try{
+              const found=await api(path+'/rfq-intake');
+              if(generation!==epoch)return;
+              told=found.open?'Kế hoạch vừa đổi. Phiếu này nay ghi cho '+fit(found)+'. Xem lại rồi bấm Lưu phiếu.':found.message;
+            }catch(failure){
+              if(generation!==epoch)return;
+              if([401,403,404].includes(failure.status)){await load();return;}
+            }
+            state.textContent=told;return;
+          }
           state.textContent=error.status===422?'Xem lại các ô vừa ghi. Nơi nhận và lời khách không được có số điện thoại, email hay đường dẫn.':
             error.message.startsWith('This place')?'Nơi gặp khách không mở vào lúc đó. Chọn nơi khác hoặc «Chưa rõ nơi».':
+            error.message.startsWith('A received event')?'Giờ khách liên hệ muộn hơn giờ của hệ thống. Có thể đồng hồ máy này chạy nhanh. Chọn giờ sớm hơn vài phút.':
             error.status===409?error.message:'Chưa lưu được phiếu. Bấm Lưu phiếu lần nữa, máy không tạo phiếu thứ hai.';
         }finally{
           busy=save.disabled=false;

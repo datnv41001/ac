@@ -508,18 +508,19 @@ def test_a_call_is_written_down_in_one_form(api, agency, monkeypatch, tmp_path):
             channel, answer = box.get_by_label("Khách liên hệ qua"), box.get_by_label("Khách có đồng ý nhận báo giá không")
             expect(channel).to_be_focused()
             expect(box).to_contain_text("Mặt hàng · " + c.plan["product"])
-            # When, how many, where and by what day: no field takes a name or a telephone number.
-            assert box.locator("input").evaluate_all("all => all.map(e => e.type)") == ["datetime-local", "number", "text", "date"]
+            # When, how many and by what day: no field takes a name or a telephone number.
+            assert box.locator("input").evaluate_all("all => all.map(e => e.type)") == ["datetime-local", "number", "date"]
             # A call about which only the channel is known: written by keyboard alone.
             channel.press("ArrowDown")
             expect(channel).to_have_value("phone")
             answer.focus()
             answer.press("End")
-            expect(box).to_contain_text("Phiếu được lưu để đếm.")
+            expect(box).to_contain_text("Phiếu chỉ để đếm. Khách chưa đồng ý nên không ghi nơi nhận")
+            expect(box.get_by_label("Nơi nhận hàng hoặc làm dịch vụ")).to_have_count(0)
             answer.press("Tab")
             expect(box.get_by_role("button", name="Lưu phiếu")).to_be_focused()
             page.keyboard.press("Enter")
-            expect(notice).to_contain_text("Còn thiếu số lượng, nơi nhận, ngày cần. Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.")
+            expect(notice).to_contain_text("Còn thiếu số lượng, ngày cần. Khách chưa đồng ý nhận báo giá nên phiếu chỉ để đếm.")
             expect(box.locator("summary")).to_be_focused()
             silent, = c.journal()
             assert silent["value"]["channel"] == "phone" and silent["value"]["state"] == "received"
@@ -605,5 +606,77 @@ def test_a_call_is_written_down_in_one_form(api, agency, monkeypatch, tmp_path):
             expect(box).to_contain_text("Điều phối cần cập nhật kế hoạch trước khi ghi phiếu.")
             expect(box.locator("form")).to_have_count(0)
             (output / "metrics.json").write_text(json.dumps(dict(synthetic=True, readings=readings)), encoding="utf-8")
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_an_open_form_follows_the_plan_the_clock_and_the_channel(api, agency, monkeypatch):
+    from test_campaign_role_desk import Counter
+
+    c = Counter(api, agency, monkeypatch)
+    place = c.place("SR-01")
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            page = browser.new_page(viewport={"width": 390, "height": 844}, reduced_motion="reduce")
+            page.add_init_script("const now=Date.now.bind(Date);Date.now=()=>now()+(window.ahead||0)")
+            reads = []
+
+            def older(route):  # the form was opened while another plan was in force, for other goods in another unit
+                answer = route.fetch()
+                found = answer.json()
+                reads.append(found["plan"]["id"])
+                if len(reads) == 1:
+                    found["plan"] = {"id": "plan-before", "product": "Hàng của kế hoạch cũ", "unit": "kg"}
+                route.fulfill(response=answer, json=found)
+            page.route("**/rfq-intake", older)
+            page.goto(origin + "/?workspace=" + c.owner["tenant"] + "#/campaigns")
+            login = page.locator("#login-form")
+            login.get_by_label("Email").fill(c.seller["email"])
+            login.get_by_label("Mật khẩu").fill(c.seller["password"])
+            login.get_by_label("Mật khẩu").press("Enter")
+            panel = page.locator("#campaign-role-desk")
+            panel.get_by_label("Chiến dịch bàn giao").select_option(c.cid)
+            box, notice = panel.locator("#rfq-new"), panel.locator("#rfq-form-notice")
+            box.locator("summary").click()
+            channel, save = box.get_by_label("Khách liên hệ qua"), box.get_by_role("button", name="Lưu phiếu")
+            channel.select_option("zalo")
+            box.get_by_label("Khách có đồng ý nhận báo giá không").select_option("yes")
+            through = box.get_by_label("Khách đồng ý qua")
+            expect(through).to_have_value("message")
+            # The channel is corrected: the consent follows, until somebody chose it by hand.
+            channel.select_option("phone")
+            expect(through).to_have_value("phone")
+            channel.select_option("other")
+            expect(through).to_have_value("")
+            through.select_option("showroom")
+            channel.select_option("phone")
+            expect(through).to_have_value("showroom")
+            box.get_by_label("Gặp khách ở đâu").select_option(place["id"])
+            box.get_by_label("Số lượng (kg)").fill("6")
+            box.get_by_label("Nơi nhận hàng hoặc làm dịch vụ").fill("Kho thử nghiệm")
+            box.get_by_label("Khách nói gì").fill("Khách bảo cứ gửi giá.")
+            save.click()
+            # The new plan is read by itself, and what was typed stays.
+            expect(notice).to_contain_text("Kế hoạch vừa đổi. Phiếu này nay ghi cho " + c.plan["product"] + ", tính theo hộp.")
+            expect(box).to_contain_text("Mặt hàng · " + c.plan["product"])
+            expect(box.get_by_label("Số lượng (hộp)")).to_have_value("6")
+            expect(box.get_by_label("Gặp khách ở đâu")).to_have_value(place["id"])
+            expect(box.get_by_label("Khách nói gì")).to_have_value("Khách bảo cứ gửi giá.")
+            assert len(reads) == 2 and c.journal() == []
+            # The clock of this computer runs five minutes fast.
+            page.evaluate("window.ahead=300000")
+            when = box.get_by_label("Lúc khách liên hệ (giờ Việt Nam)")
+            right = when.input_value()
+            when.fill(page.evaluate("new Date(Date.now()+7*3600000).toISOString().slice(0,16)"))
+            save.click()
+            expect(notice).to_contain_text("Giờ khách liên hệ muộn hơn giờ của hệ thống.")
+            when.fill(right)
+            save.click()
+            expect(panel.locator("#rfq-new-notice")).to_contain_text("Phiếu đang chờ điều phối giao người phụ trách.")
+            made, = c.journal()
+            assert (made["plan_id"], made["value"]["quantity"], made["value"]["location"]) == (c.plan["id"], "6", "Kho thử nghiệm")
+            assert made["value"]["manual_consent"]["channel"] == "showroom"
         finally:
             browser.close()
