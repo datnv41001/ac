@@ -24,15 +24,14 @@ class Change(BaseModel):
     model_config = ConfigDict(extra="forbid")
     kind: Literal["document", "plan"]
     target_id: Ref
-    revision: Annotated[int, Field(strict=True, ge=1)]
-    before: Annotated[str, Field(max_length=30000), Stored]
+    revision: Annotated[int, Field(strict=True, ge=1)]  # names the text that was read: every saved text has a number of its own
     after: Annotated[str, Field(min_length=1, max_length=30000), Stored]
     reason: Annotated[str, Field(min_length=1, max_length=400), Stored]
 
     @model_validator(mode="after")
     def changed(self):
-        if not self.reason.strip() or not self.after.strip() or self.before == self.after:
-            raise ValueError("Provide a reason and a different text")
+        if not self.reason.strip() or not self.after.strip():
+            raise ValueError("Provide a reason and a text")
         if self.kind == "plan" and len(self.after) > 160:
             raise ValueError("The plan outcome is at most 160 characters")
         return self
@@ -136,8 +135,10 @@ def propose(campaign_id: str, body: Proposal, s=Depends(approver_store(True))):
             missing()
         for item in items:
             target = targets[item["kind"], item["target_id"]]
-            if any(target[k] != item[k] for k in ("revision", "before")):
+            if target["revision"] != item["revision"]:
                 conflict("Reload the changed target")
+            if target["before"] == item["after"]:
+                raise HTTPException(422, "Propose a different text")
             item.update(target)
             if item["kind"] == "document":
                 doc = docs[item["target_id"]]

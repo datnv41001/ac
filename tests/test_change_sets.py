@@ -43,6 +43,8 @@ class Changes:
                 "after": "Bản sửa " + doc["title"], "reason": "Làm rõ nội dung"}
 
     def post(self, suffix="", *, who=None, key=None, **body):
+        if "items" in body:  # the revision names the text before; the server reads it itself
+            body["items"] = [{k: v for k, v in item.items() if k != "before"} for item in body["items"]]
         return self.api.post(self.path + suffix, headers=(who or self.owner)["headers"], json={"key": key or uuid4().hex, **body})
 
     def propose(self, docs, **opts):
@@ -187,7 +189,8 @@ def test_invalid_or_unsupported_items_do_not_create_a_set_and_rejecting_all_chan
                     [item | {"reason": ""}], [item | {"reason": "x" * 401}], [item | {"after": ""}],
                     [item | {"after": "x" * 30001}], [item | {"kind": "payment"}]):
         assert c.post(items=invalid).status_code in (409, 422)
-    assert c.post(items=[item | {"before": "Sai bản gốc"}]).status_code == 409
+    assert c.post(items=[item | {"revision": item["revision"] + 1}]).status_code == 409
+    assert c.post(items=[item | {"after": item["before"]}]).status_code == 422
     assert c.page()["sets"] == []
     ident = c.propose([doc])
     for invalid in ([-1], [1], [0, 0], [True]):

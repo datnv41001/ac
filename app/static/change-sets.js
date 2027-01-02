@@ -132,7 +132,7 @@ function createChangeSets(api,unsaved) {
           (!reason.value.trim()?reason:after).focus();
           return null;
         }
-        items.push({kind,target_id,revision,before,after:after.value,reason:reason.value.trim()});
+        items.push({kind,target_id,revision,after:after.value,reason:reason.value.trim()});
       }
       return items.length?{items}:null;
     },'Đã gửi đề xuất cho người khác duyệt.');

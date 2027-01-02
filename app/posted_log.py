@@ -28,6 +28,7 @@ from .text_search import plain
 router = APIRouter(prefix="/api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log", tags=["Posted log"])
 ENTRY, END, MATCH, CLOSED = OPS = ("posted_entry", "posted_entry_end", "posted_entry_match", "posted_week_closed")
 LATE, TWICE, MOST, NEAR = 60, timedelta(minutes=10), 500, 3
+LINK = 1000  # characters; MOST of them in one request stay under http_limits.MAX_BODY
 HOSTS = {"facebook": ("facebook.com", "fb.com", "fb.watch"), "instagram": ("instagram.com",), "tiktok": ("tiktok.com",),
          "youtube": ("youtube.com", "youtu.be"), "zalo": ("zalo.me",), "linkedin": ("linkedin.com", "lnkd.in")}
 KEPT = ("v", "story_fbid", "fbid", "id", "p")  # what names a post; the rest of a query follows people around
@@ -41,7 +42,7 @@ KNOWN = {name: field for field, names in HEADINGS.items() for name in names}
 class Posted(Input):
     channel: Channel
     posted_at: Moment
-    link: Annotated[str, Field(min_length=1, max_length=2000)]
+    link: Annotated[str, Field(min_length=1, max_length=LINK)]
     title: Line | None = None
     card_id: Ref | None = None
 
@@ -52,7 +53,7 @@ class Entries(Input):
 
 
 class FileIn(Input):
-    content: Annotated[str, Field(min_length=1, max_length=3_000_000)]
+    content: Annotated[str, Field(min_length=1, max_length=file.MAX_BYTES * 4 // 3 + 100, json_schema_extra={"contentEncoding": "base64"})]
     dates: Literal["dmy", "mdy"] | None = None
 
 
@@ -85,7 +86,7 @@ def channel_of(host):
 
 def link_of(raw):
     """(the address of the post as it is compared, its channel), or None. Who shared it and where it was clicked is left behind."""
-    if not raw.isascii() or re.search(r"[\x00-\x20\x7f\\<>\"]", raw):
+    if len(raw) > LINK or not raw.isascii() or re.search(r"[\x00-\x20\x7f\\<>\"]", raw):
         return None
     try:
         parts = urlsplit(raw if "://" in raw else "https://" + raw)

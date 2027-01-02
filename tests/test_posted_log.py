@@ -138,7 +138,8 @@ def test_a_file_is_read_line_by_line_and_saves_nothing(desk, monkeypatch):
             f"Báo giấy;{day};09:00;https://facebook.com/p/posts/4;\n"
             f"Facebook;{day};09:00;không có;\n"
             f"Facebook;{day};07:00;https://facebook.com/p/posts/old;\n"
-            f"Facebook;{(NOW + timedelta(days=2)).strftime('%d/%m/%Y')};09:00;https://facebook.com/p/posts/5;\n")
+            f"Facebook;{(NOW + timedelta(days=2)).strftime('%d/%m/%Y')};09:00;https://facebook.com/p/posts/5;\n"
+            f"Facebook;{day};09:00;https://facebook.com/p/posts/{'6' * 1000};\n")
     content = {"content": base64.b64encode(text.encode()).decode(), "dates": "dmy"}
     send = lambda who, **body: desk.api.post(desk.log + "/file", headers=who["headers"], json=body)  # noqa: E731
     seen = accepted(send(desk.lan, **content))
@@ -146,7 +147,7 @@ def test_a_file_is_read_line_by_line_and_saves_nothing(desk, monkeypatch):
         (2, "facebook", "https://facebook.com/p/posts/1"), (3, "youtube", "https://youtube.com/watch?v=abc")]
     assert seen["lines"][0]["fits"][0]["card_id"] == card["card_id"] and seen["lines"][0]["posted_at"] == hour(0, 19, 5).isoformat()
     assert [(row["line"], row["reason"]) for row in seen["left_out"]] == [
-        (4, "repeated"), (5, "no_hour"), (6, "other_channel"), (7, "unknown_channel"), (8, "bad_link"), (9, "repeated"), (10, "future")]
+        (4, "repeated"), (5, "no_hour"), (6, "other_channel"), (7, "unknown_channel"), (8, "bad_link"), (9, "repeated"), (10, "future"), (11, "bad_link")]
     assert desk.week()["counts"]["unplanned"] == 1  # only the one written by hand
     accepted(desk.write(desk.lan, *({k: row[k] for k in ("channel", "posted_at", "link", "title")} for row in seen["lines"])))
     assert desk.week()["counts"]["unplanned"] == 3

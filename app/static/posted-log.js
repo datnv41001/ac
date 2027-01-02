@@ -48,7 +48,7 @@ function createPostedLog(api) {
     form.replaceChildren();
     const channel=field(form,'Kênh đã đăng','select');for(const [id,name] of Object.entries(CHANNELS))channel.add(new Option(name,id));
     const when=field(form,'Giờ đăng (giờ Việt Nam)','input',{type:'datetime-local',required:true});
-    const link=field(form,'Liên kết của bài','input',{required:true,maxLength:2000,inputMode:'url',autocomplete:'off',placeholder:'https://'});
+    const link=field(form,'Liên kết của bài','input',{required:true,maxLength:1000,inputMode:'url',autocomplete:'off',placeholder:'https://'});
     const title=field(form,'Tên bài (không bắt buộc)','input',{maxLength:160}), save=button(form,'Ghi vào sổ');
     form.oninput=()=>{delete save.dataset.key;};
     form.onsubmit=async event=>{
