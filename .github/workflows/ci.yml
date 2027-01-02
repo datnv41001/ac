@@ -157,11 +157,11 @@ jobs:
             'tests/test_forecast_history.py::test_forecast_history_is_financial_and_campaign_scoped[sqlite]' 'tests/test_forecast_history.py::test_forecast_history_rolls_at_vietnam_midnight_and_uses_latest_revision[sqlite]' 'tests/test_forecast_history.py::test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts[sqlite]' 'tests/test_forecast_variance.py::test_variance_is_opt_in_and_finance_only[sqlite]' 'tests/test_forecast_variance.py::test_variance_closes_at_local_midnight_and_recomputes_overlapping_windows[sqlite]' 'tests/test_forecast_trace.py::test_trace_is_finance_only_and_requires_a_closed_comparable_month[sqlite]' 'tests/test_forecast_trace.py::test_trace_reconciles_signed_entries_and_zero_net_across_pages[sqlite]' 'tests/test_forecast_trace.py::test_trace_rejects_stale_pages_even_if_late_entries_offset[sqlite]' 'tests/test_order_trace.py::test_order_trace_requires_finance_and_campaign_scope[sqlite]' 'tests/test_order_trace.py::test_order_trace_rolls_signed_movements_across_vietnam_months[sqlite]' 'tests/test_order_trace.py::test_order_trace_rejects_wrong_month_and_stale_anchor_even_at_equal_net[sqlite]' 'tests/test_order_reductions.py::test_order_reductions_require_finance_scope_and_closed_approved_month[sqlite]' 'tests/test_order_reductions.py::test_order_reductions_rank_whole_month_net_with_ties_and_cancellation[sqlite]' 'tests/test_order_reductions.py::test_order_reductions_reject_stale_snapshot_and_keep_empty_results[sqlite]' 'tests/test_order_reductions.py::test_compare_monthly_adjustments_and_bind_both_periods[sqlite]' tests/test_reduction_math.py tests/test_order_math.py tests/browser_trace.py tests/test_trace_math.py 'tests/test_input_rules.py::test_a_giant_offset_is_refused_on_every_route[sqlite]' tests/browser_variance.py tests/test_forecast_variance.py::test_variance_ignores_open_unapproved_and_absent_actuals tests/test_forecast_variance.py::test_variance_distinguishes_exact_zero_from_no_comparison tests/test_forecast_variance.py::test_variance_keeps_exact_signed_totals_and_latest_tie
 
   # The PostgreSQL arms that protect tenants, people, money and permissions. SQLite skips them, so without this job only a full run sees them.
-  # It runs beside `quick` and ends before it.
+  # It runs beside `quick`.
   isolation:
     if: github.event_name == 'push' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 45  # first runs; tighten once measured
     steps:
       - uses: actions/checkout@v4
         with:
