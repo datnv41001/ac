@@ -161,11 +161,12 @@ jobs:
   isolation:
     if: github.event_name == 'push' && github.ref_type == 'branch'
     runs-on: ubuntu-latest
-    timeout-minutes: 45  # first runs; tighten once measured
+    timeout-minutes: 30  # measured: 13 minutes (run 519)
     steps:
       - uses: actions/checkout@v4
         with:
           persist-credentials: false
+          fetch-depth: 0  # test_business_authority_paths.py starts an earlier release
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12.16'

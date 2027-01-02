@@ -75,3 +75,18 @@ def test_the_files_that_write_uploaded_evidence_stay_in_the_job_that_uploads_it(
     for file in Path(test_risk.ROOT / "tests").glob("test_*.py"):
         if variables & set(re.findall(r"\bAMC_\w+", file.read_text(encoding="utf-8"))) and file.name != Path(__file__).name:
             assert test_parts.divide({file.name}, "kept") == {file.name}, file.name
+
+
+def test_a_job_that_starts_an_earlier_release_fetches_the_whole_history():
+    # Run 519 failed on this: the newest commit alone holds no earlier release, and a checkout fetches no more unless it is asked to.
+    tests = test_risk.ROOT / "tests"
+    sources = {path.stem: path.read_text(encoding="utf-8") for path in tests.glob("*.py")}
+    needs = {name for name, text in sources.items() if re.search(r'"git", "(?:archive|show)"', text) and name != Path(__file__).stem}
+    while more := {name for name, text in sources.items() if name not in needs
+                   and any(re.search(rf"(?:from|import) (?:tests\.)?{other}\b|from tests import [^\n]*\b{other}\b", text) for other in needs if not other.startswith("test_"))}:
+        needs |= more  # through helpers only: who borrows a function from a test file does not run its tests
+    assert "test_business_authority_paths" in needs
+    jobs = re.split(r"(?m)^  ([\w-]+):\n", CI.split("\njobs:\n", 1)[1])
+    for name, body in zip(jobs[1::2], jobs[2::2], strict=True):
+        called = needs & set(re.findall(r"tests/(\w+)\.py", body))
+        assert not called or "fetch-depth: 0" in body, (name, sorted(called))
