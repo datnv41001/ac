@@ -141,6 +141,12 @@
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
   const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
     workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
+  const myWork = createMyWork(api,params=>{
+    screens.navigate('campaigns',{params});
+    const pick=$('desk-campaign');
+    if(pick.value!==params.get('campaign')){pick.value=params.get('campaign');pick.dispatchEvent(new Event('change'));}
+    pick.focus();
+  });
   // refresh() draws the other panels again and leaves these forms as they are.
   const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader';
   $('engine-select').addEventListener('change',()=>{
@@ -509,6 +515,7 @@
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
     amcStaff.scope(state.tenantId,state.role,state.userId);
     staffName.scope(state.tenantId,state.role,state.userId);
+    myWork.scope(state.tenantId,state.role,state.userId);
     requestReader.scope(state.tenantId,state.role,state.campaigns,state.brands);
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId,manualRefresh);
@@ -653,6 +660,7 @@
     if (document.body.dataset.access !== 'staff') return;
     const button=$('command-refresh');
     button.disabled=true;
+    void myWork.load();
     try {
       const me = await api('/api/me');
       if (!current()) return;

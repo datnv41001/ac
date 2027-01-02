@@ -79,6 +79,8 @@
   <link rel="stylesheet" href="/static/review-evidence.css">
   <link rel="stylesheet" href="/static/workspace-focus.css">
   <link rel="stylesheet" href="/static/owner-overview.css">
+  <link rel="stylesheet" href="/static/my-work.css">
+  <script src="/static/my-work.js" defer></script>
   <link rel="stylesheet" href="/static/translation-desk.css">
   <script src="/static/translation-desk.js" defer></script>
   <script src="/static/owner-tools.js" defer></script>
@@ -107,7 +109,8 @@
       <button type="button" class="secondary" id="menu-close">Đóng menu</button>
       <nav aria-label="Điều hướng chính">
         <a class="nav guest-nav" href="#auth"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#profile"/></svg><span>Tài khoản AMC</span></a>
-        <a href="#/overview" data-route="overview" class="nav staff-nav" aria-label="Tổng quan" title="Tổng quan"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#grid"/></svg><span>Tổng quan</span></a>
+        <a href="#/overview" data-route="overview" class="nav staff-nav" aria-label="Tổng quan" aria-describedby="my-work-told" title="Tổng quan"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#grid"/></svg><span>Tổng quan</span><b id="my-work-badge" class="state-chip" data-tone="attention" aria-hidden="true" hidden></b></a>
+        <p id="my-work-told" hidden></p>
         <a href="#/owner" data-route="owner" class="nav owner-nav" aria-label="Cho chủ doanh nghiệp" title="Cho chủ doanh nghiệp"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#home"/></svg><span>Chủ doanh nghiệp</span></a>
         <a id="knowledge-nav" href="#/knowledge" data-route="knowledge" class="nav hidden staff-nav" aria-label="Hồ sơ doanh nghiệp" title="Hồ sơ doanh nghiệp"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#book"/></svg><span>Hồ sơ doanh nghiệp</span></a>
         <a href="#/campaigns" data-route="campaigns" class="nav staff-nav" aria-label="Chiến dịch" title="Chiến dịch"><svg class="icon" aria-hidden="true" focusable="false"><use href="/static/interface-icons.svg#campaign"/></svg><span>Chiến dịch</span></a>
@@ -203,6 +206,12 @@
           <div class="loading-outline" aria-hidden="true"><i></i><i></i><i></i><i></i><b></b></div>
         </div>
         <p id="client-scope" class="hidden"></p>
+      <section id="my-work" data-screen="overview" class="panel" aria-labelledby="my-work-title" hidden>
+        <header class="my-work-head"><h2 id="my-work-title">Việc chờ bạn</h2><button type="button" id="my-work-reload" class="secondary">Đọc lại</button></header>
+        <p class="work-intro">Bàn giao tuần, khiếu nại, báo giá sắp hết hạn trả lời, việc chờ bạn duyệt và tài liệu khách trả lại. Việc quá hạn đứng đầu.</p>
+        <p id="my-work-notice" role="status" aria-live="polite"></p>
+        <ul id="my-work-list"></ul>
+      </section>
       <section id="command-center" data-screen="overview" hidden aria-labelledby="command-title">
         <header class="command-heading">
           <div><h2 id="command-title">Trung tâm điều hành</h2><p id="command-client-total"></p></div>

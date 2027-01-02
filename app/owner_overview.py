@@ -188,6 +188,15 @@ def _waiting_records(db, user, tenant_id, campaigns):
              "source": _source(campaigns[r.campaign_id], screen=screen)} for kind, r, subject, screen, yours in found]
 
 
+def journals(db, tenant_id, campaigns):
+    """{campaign id: its plan and sandbox records}, in one query. Row security shows them to approvers only."""
+    found, record = {ident: [] for ident in campaigns}, KnowledgeCommand
+    for row in db.execute(select(record.id, record.actor, record.operation, record.result, record.effective_at).where(
+            record.tenant_id == tenant_id, record.operation.in_(PLANS + SANDBOX), record.result["campaign_id"].as_string().in_(list(campaigns)))):
+        found[row.result["campaign_id"]].append(row)
+    return found
+
+
 def _total(rows, name):
     values = [row[name] for row in rows if row[name] is not None]
     return {"value": sum(values) if values else None, "measured": len(values), "missing": len(rows) - len(values)}
@@ -219,10 +228,7 @@ def owner_overview(tenant_id: str, user: Annotated[User, Depends(current_user)],
              .join(Client, Client.id == Brand.client_id).where(Campaign.tenant_id == tenant_id, Brand.tenant_id == tenant_id, *scope))
     count = db.scalar(select(func.count()).select_from(known.subquery()))
     campaigns = {row.id: row for row in db.execute(known.order_by(Campaign.name, Campaign.id).limit(MAX_CAMPAIGNS))}
-    journal, record = {ident: [] for ident in campaigns}, KnowledgeCommand
-    for row in db.execute(select(record.id, record.actor, record.operation, record.result, record.effective_at).where(
-            record.tenant_id == tenant_id, record.operation.in_(PLANS + SANDBOX), record.result["campaign_id"].as_string().in_(list(campaigns)))):
-        journal[row.result["campaign_id"]].append(row)
+    journal = journals(db, tenant_id, campaigns)
     approvers = set(db.scalars(select(Membership.user_id).where(Membership.tenant_id == tenant_id, Membership.role.in_(("admin", "owner")))))
     rows, risks, decisions = [], [], []
     for ident, campaign in campaigns.items():

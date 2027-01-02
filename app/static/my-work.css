@@ -1,0 +1,11 @@
+/* Where the parts of the block and the count in the navigation stand; colours, corners and letters come from the shared styles. */
+.my-work-head { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--amc-space-2); margin-block-end:var(--amc-space-2); }
+#my-work-list { margin:0; padding:0; list-style:none; }
+#my-work-list .item { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:var(--amc-space-2); }
+#my-work-list .item > div { flex:1 1 16rem; min-width:0; overflow-wrap:anywhere; }
+#my-work-list a { display:flex; align-items:center; min-height:44px; font-weight:600; }
+#my-work-list small { display:block; }
+#my-work-list .empty { padding-block:var(--amc-space-2); }
+#my-work-badge { margin-inline-start:auto; padding-block:2px; }
+#my-work-badge[hidden] { display:none; }
+@media (min-width:901px) { .rail-compact #my-work-badge { position:absolute; top:0; right:0; padding:0 6px; } }
