@@ -8,7 +8,7 @@ Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng 
 
 ## Đang làm
 
-- **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất · **Codex** · 02/01/2027 16:43 · Còn: Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. · Tệp: `app/period_report.py`
+- **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất · **Codex** · 02/01/2027 16:43 · Còn: Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. · Tệp: `docs/AMC-SO-LIEU-CHUAN.md`, `tests/fixtures/reference_ledger.json`, `tests/test_reference_ledger.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
@@ -31,7 +31,7 @@ Chưa có.
 1. **Claude điều phối, là bên duy nhất** giữ `RUN.lock`, ghi bảng này và sổ, ghép, đẩy lên main. **Codex xây** ở nhánh riêng rồi giao commit, không đẩy main.
 2. **Mỗi AI một bản sao riêng** cạnh thư mục `main`: `work/claude` và `work/codex`. Không AI nào viết mã trong `main`; thư mục đó chỉ nhận bản đã ghép và luôn bằng GitHub.
 3. **Kéo về trước:** `git fetch origin`, mở nhánh `codex/<mã>` hoặc `claude/<mã>` từ `origin/main` mới nhất. Nguồn `origin` của hai bản sao là thư mục `main`.
-4. **Nhận việc:** chỉ làm việc đang ghi tên mình ở mục «Đang làm», đúng các tệp ghi ở đó. Cần thêm tệp thì hỏi bên điều phối trước khi sửa. Bảng là nơi đăng ký giữa các lượt; `team-reserve` dùng trong một lượt đang mở khóa.
+4. **Nhận việc:** chỉ làm việc đang ghi tên mình ở mục «Đang làm», trong các tệp ghi ở đó. Tệp mới hoàn toàn, tệp thử và tài liệu mà phiếu nêu tên thì được thêm luôn, ghi lại khi giao. Muốn sửa tệp đã có mà chưa ghi ở đó thì hỏi bên điều phối trước. Bảng là nơi đăng ký giữa các lượt; `team-reserve` dùng trong một lượt đang mở khóa.
 5. **Làm và kiểm** trong bản sao của mình. Máy chủ PostgreSQL thử chỉ có một: mỗi bên dùng cơ sở dữ liệu tên riêng, không xóa của bên kia.
 6. **Giao:** kéo main mới lần nữa, đặt nhánh của mình lên trên, chạy lại phép thử. Commit cuối của nhánh ghi dòng `SẴN SÀNG GHÉP <mã>`, lệnh đã chạy, kết quả thật, tệp đã đổi và phần còn lại. Chưa xong thì ghi `CHƯA XONG <mã>` và phần còn lại.
 7. **Ghép:** Claude đọc nhánh, tự chạy lại phép thử, ruff và kiểm runtime, ghép vào main, đẩy, rồi ghi `merged`. Có xung đột thì đọc cả hai phía, không ghi đè phần của bên kia, không đẩy ép. Kiểm trên GitHub đỏ thì sửa trước khi giao việc mới.
@@ -134,5 +134,6 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 16:50 · F1 · Claude · Đang làm → Đang làm · Xác nhận ba tệp của F1, không sửa mã ứng dụng. Bổ sung tệp thử và tài liệu vào phạm vi của các việc khác.
 - 02/01/2027 16:43 · F1 · Codex · Đang làm → Đang làm · Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab.
 - 02/01/2027 16:43 · F1 · Codex · Chưa làm → Đang làm · Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử
