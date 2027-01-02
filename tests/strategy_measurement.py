@@ -1,15 +1,47 @@
 """WF-03 lab measurement, shared by the first return, stability, QA and benchmark journeys."""
+from hashlib import sha256
+import json
 from time import monotonic, sleep
+from types import SimpleNamespace
+from unittest.mock import patch
 
+import httpx
+
+from app import workforce_gateway
 from app.pool_worker import report
+from app.system_guards import receive
 from app.workforce_gateway import GatewayError, infer
 from scripts.field_order import field_order
+from scripts.model_replay import server_state
 from scripts.strategy_stability import request_digests
 
 
 def output_values(attempt):
     output = attempt.get("raw_output")
     return output.values() if isinstance(output, dict) else ()
+
+
+def product_call(config, body):
+    """The pool worker's own call, with what left the process and the server's account of it kept beside the return.
+
+    Nothing is added to the request: whatever state the server was started in is the state that is measured.
+    """
+    seen = []
+
+    class Client(httpx.Client):
+        def post(self, *args, **kwargs):
+            answer = super().post(*args, **kwargs)
+            seen.append(answer)
+            return answer
+
+    watched = SimpleNamespace(Client=Client, TimeoutException=httpx.TimeoutException, HTTPError=httpx.HTTPError)
+    with patch.object(workforce_gateway, "httpx", watched):
+        output, inputs, outputs = receive(config, body)
+    (answer,) = seen
+    sent = json.loads(answer.request.content)
+    return output, inputs, outputs, server_state(answer.json()) | {
+        "sent_digest": sha256(answer.request.content).hexdigest(), "sent_keys": sorted(sent),
+        "sent_properties": list(sent["response_format"]["json_schema"]["schema"]["properties"])}
 
 
 def drive(lab, run_id, attempts, call=infer):

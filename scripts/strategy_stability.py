@@ -131,6 +131,28 @@ def summarise(runs):
     }
 
 
+def gate(briefs):
+    """The input gate of AD-46 over ``{brief: (summary, projections)}``.
+
+    The sentence: every brief gives one input version in all three roles, and F1 is the description and F2 the price.
+    ``passed`` says that sentence and no more. Whether the model also returned the same text is printed beside it.
+    """
+    out = {}
+    for key, (summary, projections) in briefs.items():
+        inputs = summary["agreement"]["input_versions"]
+        out[key] = {
+            "runs": summary["runs"],
+            "completed": summary["completed"],
+            "input_versions": inputs,
+            "one_input_version": summary["agreement"]["same_input_in_every_run"] and len(inputs) == 3,
+            "facts_numbered_as_listed": bool(projections) and all(
+                [(fact["id"], fact["category"]) for fact in projection] == [("F1", "description"), ("F2", "price")] for projection in projections),
+            "identical_returns": summary["agreement"]["identical_returns"],
+        }
+    return {"briefs": out, "passed": bool(out) and all(part["one_input_version"] and part["facts_numbered_as_listed"] for part in out.values()),
+            "identical_returns": bool(out) and all(part["identical_returns"] for part in out.values())}
+
+
 def _merge_counters(counters):
     return dict(sorted(sum((Counter(counter) for counter in counters), Counter()).items()))
 

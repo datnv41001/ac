@@ -2,7 +2,7 @@
 
 from holdout_brief import brief_case
 
-from scripts.strategy_stability import aggregate, summarise
+from scripts.strategy_stability import aggregate, gate, summarise
 
 HOLDOUT = {
     "id": "seller-01", "persona": "seller", "workflow": "WF-03",
@@ -53,3 +53,34 @@ def test_aggregate_counts_briefs_and_runs_without_a_composite_score():
     assert result["latency_s"]["per_call"] == {"n": 3, "min": 1.0, "mean": 1.0, "max": 1.0}
     assert result["latency_s"]["per_run"] == {"n": 3, "min": 2.0, "mean": 2.0, "max": 2.0}
     assert (result["quality_issue_reasons"], result["findings_by_outcome"]) == ({}, {})
+
+
+LISTED = [{"id": "F1", "category": "description"}, {"id": "F2", "category": "price"}]
+
+
+def _three_roles(number, strategy_input="c", text="one"):
+    roles = [("c3_skills_director", "a", "one"), ("c3_skills_research", "b", text), ("c3_skills_strategy", strategy_input, "one")]
+    return _run(number, attempts=[{"skill": skill, "input_digest": digest, "request_digest": digest, "input_tokens": 1, "output_tokens": 1, "seconds": 1.0,
+                                   "reported": True, "raw_output": {"field": value}} for skill, digest, value in roles])
+
+
+def test_the_gate_says_its_sentence_and_prints_the_returns_beside_it():
+    same = summarise([_three_roles(1), _three_roles(2)]), [LISTED, LISTED]
+    assert gate({"x": same}) | {"briefs": None} == {"briefs": None, "passed": True, "identical_returns": True}
+    other_text = summarise([_three_roles(1), _three_roles(2, text="two")]), [LISTED, LISTED]
+    result = gate({"x": same, "y": other_text})
+    assert (result["passed"], result["identical_returns"]) == (True, False)  # the sentence is about inputs only
+
+
+def test_the_gate_fails_on_a_second_input_a_swapped_fact_a_missing_role_or_nothing_measured():
+    swapped = list(reversed(LISTED))
+    runs = [_three_roles(1), _three_roles(2)]
+    for summary, projections in (
+        (summarise([_three_roles(1), _three_roles(2, strategy_input="d")]), [LISTED, LISTED]),
+        (summarise(runs), [LISTED, swapped]),
+        (summarise(runs), []),
+        (summarise([_run(1), _run(2)]), [LISTED, LISTED]),  # the director alone is not all three roles
+        (summarise([_three_roles(1)]), [LISTED]),  # one run cannot show agreement
+    ):
+        assert gate({"x": (summary, projections)})["passed"] is False
+    assert gate({})["passed"] is False

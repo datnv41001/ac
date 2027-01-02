@@ -9,7 +9,15 @@ measured numbers are in the summary files and in benchmark.json.
 ``AMC_BENCHMARK_CACHE`` names the state of the model server the calls are made in (AD-48): ``off`` asks the server not to
 reuse its prompt cache, ``default`` leaves it as the application leaves it. With either value the journey makes the gateway's
 call itself, so the server's own account of each call is kept next to the return. Unset, the application's call is used as
-before. Two states are two measurements and belong in two evidence folders.
+before. ``server-off`` measures a server that was started without a prompt cache (AD-50): the call is the pool worker's own,
+nothing is added to it, and the run fails if the server reused a single token. Two states are two measurements and belong in
+two evidence folders.
+
+A brief whose price is sold by "service" first takes the product's clarification step (AD-49): the unit its price card names is
+proposed and approved by a second person. The run file keeps that step, and benchmark.json lists these briefs apart.
+
+``AMC_BENCHMARK_REPLAY`` names a folder of recorded runs. The second test answers from them instead of the model and compares
+the requests the application builds today with the recorded ones. It makes no model call.
 """
 import json
 import os
@@ -23,13 +31,14 @@ from agency_fixtures import account, create
 from app import c3_assets
 from app.workforce_gateway import GatewayError, infer
 from browser_strategy_model_return import RUN, PlanLab, model_facts
-from strategy_measurement import drive, output_values
+from evaluation.c3.recovery_fixture import resolve_unit
+from strategy_measurement import drive, output_values, product_call
 from browser_strategy_provenance import commission_path, production, save, studio
 from campaign_planner_fixtures import prepare_inputs
 from holdout_brief import brief_case
 from knowledge_fixtures import accepted
 from scripts.model_replay import gateway_payload, send, server_state
-from scripts.strategy_stability import aggregate, summarise
+from scripts.strategy_stability import aggregate, gate, summarise
 
 ROOT = Path(__file__).resolve().parents[1]
 GROUPS = ("research", "strategy", "measurement")
@@ -83,7 +92,14 @@ def one_return(api, url, model, source, number, folder, call=infer, cache=""):
         release = json.loads((ROOT / "catalog" / "research-strategy-v3.json").read_text(encoding="utf-8"))
         accepted(api.put(base + "/operations/budget", headers=owner["headers"], json={"capacity": 2, "ceiling": 100_000, "enabled": True}))
         accepted(api.put(base + "/workforce/registry/" + campaign["id"], headers=owner["headers"], json={"action": "activate", "workflow": c3_assets.RESEARCH, "skills": release["required"]}))
-        snapshots, _ = prepare_inputs(api, owner, recipient, client_row["id"], brand["id"], campaign["id"], case, workflows=(c3_assets.RESEARCH,), fact_list=case["facts"])
+
+        def state_the_unit(prepared):
+            facts["clarification"] = resolve_unit(api, source, owner, prepared)
+            return facts["clarification"].pop("selection")
+
+        vague = case["facts"][1]["price"]["unit"] == "service"
+        snapshots, _ = prepare_inputs(api, owner, recipient, client_row["id"], brand["id"], campaign["id"], case, workflows=(c3_assets.RESEARCH,), fact_list=case["facts"],
+                                      before_manifest=state_the_unit if vague else None)
         facts["projection"] = [{key: fact.get(key) for key in ("id", "category", "wording", "qualifiers")} for fact in snapshots[0]["projection"]["facts"]]
         root = base + "/campaigns/" + campaign["id"] + "/engine"
         plan = create(api, root + "/plans", owner, {"expected_revision": 0, "key": uuid4().hex, "duration_days": 14, "budget_vnd": 50000, "target_outcome": case["kpi"],
@@ -128,23 +144,13 @@ def one_return(api, url, model, source, number, folder, call=infer, cache=""):
     return facts
 
 
-def gate(folder, ids):
-    """What the holdout re-measurement of AD-46 asks of each brief: one input version per role, and facts numbered as the brief lists them."""
-    out = {}
+def saved_gate(folder, ids):
+    """The input gate of AD-46 on the runs saved in a folder."""
+    parts = {}
     for key in ids:
         runs = [json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob(f"run-{key}-*.json"))]
-        saved = folder / f"summary-{key}.json"
-        summary = json.loads(saved.read_text(encoding="utf-8")) if saved.exists() else summarise(runs)
-        expected = [run["projection"] for run in runs]
-        out[key] = {
-            "runs": len(runs),
-            "one_input_version": summary["agreement"]["same_input_in_every_run"],
-            "identical_returns": summary["agreement"]["identical_returns"],
-            "facts_numbered_as_listed": bool(runs) and all(
-                [(fact["id"], fact["category"]) for fact in projection] == [("F1", "description"), ("F2", "price")] for projection in expected),
-            "fact_wordings": sorted({fact["wording"] for projection in expected for fact in projection if fact["id"] == "F1"}),
-        }
-    return {"briefs": out, "passed": bool(out) and all(part["one_input_version"] and part["identical_returns"] and part["facts_numbered_as_listed"] for part in out.values())}
+        parts[key] = summarise(runs), [run["projection"] for run in runs]
+    return gate(parts)
 
 
 @pytest.mark.skipif(not os.getenv("AMC_LOCAL_MODEL_URL") or not os.getenv("AMC_BENCHMARK_EVIDENCE"),
@@ -156,8 +162,8 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
     chosen = os.environ.get("AMC_BENCHMARK_CASES", "").split(",")
     first, last = (int(part) for part in os.environ.get("AMC_BENCHMARK_RUNS", "1-3").split("-"))
     cache = os.environ.get("AMC_BENCHMARK_CACHE", "")
-    assert cache in ("", "default", "off"), cache
-    call = infer if not cache else lambda config, body: call_server(config, body, no_cache=cache == "off")
+    assert cache in ("", "default", "off", "server-off"), cache
+    call = infer if not cache else product_call if cache == "server-off" else lambda config, body: call_server(config, body, no_cache=cache == "off")
     refused = []
     for source in briefs():
         if chosen != [""] and source["id"] not in chosen:
@@ -183,7 +189,7 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
             commission, brief = run["run"]["commission"], run["brief"]
             assert (commission["plan_id"], commission["revision"], commission["plan_digest"], commission["manifest_digest"]) == (
                 brief["id"], brief["revision"], brief["digest"], brief["manifest_digest"]), path.name
-        if cache == "off":
+        if cache in ("off", "server-off"):
             # In this state the server must have evaluated every prompt in full; a call served from its cache would not measure this state.
             for attempt in run["attempts"]:
                 if attempt.get("reported"):
@@ -191,11 +197,44 @@ def test_strategy_workflow_is_benchmarked_on_evaluation_briefs(api):
                     assert server.get("cached_tokens") == 0 and server.get("prompt_n") == server.get("prompt_tokens"), (path.name, server)
     summaries = {path.stem[len("summary-"):]: json.loads(path.read_text(encoding="utf-8")) for path in sorted(folder.glob("summary-*.json"))}
     # A brief that never reached the model is reported on its own: it says nothing about the model.
-    not_admitted = []
+    not_admitted, clarified = [], []
     for key, summary in summaries.items():
+        first = json.loads(sorted(folder.glob(f"run-{key}-*.json"))[0].read_text(encoding="utf-8"))
         if not summary["attempts"]:
-            first = sorted(folder.glob(f"run-{key}-*.json"))[0]
-            not_admitted.append({"id": key, "error": json.loads(first.read_text(encoding="utf-8")).get("error")})
-    save(folder, "benchmark.json", aggregate([summary for summary in summaries.values() if summary["attempts"]]) | {"not_admitted": not_admitted, "refused_this_time": sorted(set(refused))})
+            not_admitted.append({"id": key, "error": first.get("error")})
+        if first.get("clarification"):
+            clarified.append({"id": key} | {field: first["clarification"][field] for field in ("unit_before", "unit_confirmed", "source_excerpt")})
+    save(folder, "benchmark.json", aggregate([summary for summary in summaries.values() if summary["attempts"]]) | {
+        "not_admitted": not_admitted, "needed_clarification": clarified, "refused_this_time": sorted(set(refused))})
     if os.environ.get("AMC_BENCHMARK_GATE"):
-        save(folder, "gate.json", gate(folder, os.environ["AMC_BENCHMARK_GATE"].split(",")))
+        save(folder, "gate.json", {"server_state": cache or "application call"} | saved_gate(folder, os.environ["AMC_BENCHMARK_GATE"].split(",")))
+
+
+STAND_IN = {"service-01": "v2-05", "inhouse-01": "v2-07"}  # no recorded answers yet: the recorded brief of the same persona answers
+
+
+@pytest.mark.skipif(not os.getenv("AMC_BENCHMARK_REPLAY") or not os.getenv("AMC_BENCHMARK_EVIDENCE"),
+                    reason="needs recorded runs at AMC_BENCHMARK_REPLAY and a folder at AMC_BENCHMARK_EVIDENCE")
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_the_application_still_builds_the_recorded_requests(api):
+    """Recorded answers stand in for the model, so a difference comes from the application and not from the model."""
+    recorded, folder = Path(os.environ["AMC_BENCHMARK_REPLAY"]), Path(os.environ["AMC_BENCHMARK_EVIDENCE"])
+    rows = {}
+    for source in briefs():
+        key = source["id"]
+        past = json.loads((recorded / f"run-{STAND_IN.get(key, key)}-1.json").read_text(encoding="utf-8"))["attempts"]
+        left = list(past)
+
+        def answer(config, body):
+            entry = left.pop(0)
+            assert entry["skill"] == body["response_format"]["json_schema"]["name"]
+            return entry["raw_output"], entry["input_tokens"], entry["output_tokens"]
+
+        facts = one_return(api, "http://127.0.0.1:9/v1", {"provider": "recorded answers, no model"}, source, 1, folder, call=answer, cache="replay")
+        rows[key] = {"answers_of": STAND_IN.get(key, key), "state": (facts["run"] or {}).get("state"), "calls": [
+            {"skill": now["skill"], "same_request": now["request_digest"] == then["request_digest"], "same_input": now["input_digest"] == then["input_digest"],
+             # The server writes the fields in the order of the request, so the recorded answer shows the order that was sent then.
+             "same_order": now["field_order"]["status"] == "match"} for now, then in zip(facts["attempts"], past, strict=True)]}
+    save(folder, "replay-check.json", rows)
+    assert all(row["state"] == "awaiting_qa" for row in rows.values()), rows
+    assert all(call["same_request"] and call["same_order"] for key, row in rows.items() if key not in STAND_IN for call in row["calls"]), rows

@@ -95,3 +95,46 @@ def test_wf03_records_order_independently_of_primitive_array_values():
         assert field_order(body, dict(reversed(result.items())))["status"] == "mismatch"
         assert "private-handle" not in json.dumps(field_order(body, result))
     assert list(journey.output_values({"raw_output": ["bad"]})) == []
+
+
+def test_the_product_call_is_the_workers_own_and_keeps_what_was_sent():
+    """Measured through system_guards.receive: nothing is added to the request, and the server's reuse of its cache is read."""
+    from http.server import BaseHTTPRequestHandler, HTTPServer
+    import json
+    from threading import Thread
+
+    import pytest
+
+    from app.workforce_gateway import Gateway, GatewayError
+    from strategy_measurement import product_call
+
+    got, text = [], ['{"b": "x", "a": "y"}']
+
+    class Model(BaseHTTPRequestHandler):
+        def do_POST(self):
+            got.append(self.rfile.read(int(self.headers["Content-Length"])))
+            reply = json.dumps({"choices": [{"finish_reason": "stop", "message": {"content": text[0]}}], "timings": {"prompt_n": 3},
+                                "usage": {"prompt_tokens": 5, "completion_tokens": 2, "prompt_tokens_details": {"cached_tokens": 2}}}).encode()
+            self.send_response(200)
+            self.send_header("Content-Length", str(len(reply)))
+            self.end_headers()
+            self.wfile.write(reply)
+
+        def log_message(self, *args):
+            pass
+
+    server = HTTPServer(("127.0.0.1", 0), Model)
+    Thread(target=server.serve_forever, daemon=True).start()
+    try:
+        config = Gateway("local", "amc-local", f"http://127.0.0.1:{server.server_port}/v1", 0, 0, 30)
+        body = {"messages": [], "response_format": {"json_schema": {"name": "x", "schema": {"properties": {"b": {}, "a": {}}}}}}
+        output, inputs, outputs, account = product_call(config, body)
+        text[0] = '{"a": "\\u0000"}'
+        with pytest.raises(GatewayError):  # the product's guard is on the measured path
+            product_call(config, body)
+    finally:
+        server.shutdown()
+        server.server_close()
+    assert (output, inputs, outputs) == ({"b": "x", "a": "y"}, 5, 2)
+    assert json.loads(got[0]) == body | {"seed": 42} and account["sent_keys"] == ["messages", "response_format", "seed"]
+    assert account["sent_properties"] == ["b", "a"] and (account["prompt_n"], account["cached_tokens"]) == (3, 2)
