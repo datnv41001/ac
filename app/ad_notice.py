@@ -1,19 +1,25 @@
-"""Does the text of a paid statement tell people that it is advertising, and early enough? A reminder computed when the item is read.
-It finds words only. AMC does not know whether the speaker is paid, and the notice may stand in a platform label or on the picture, so the
-line asks, blocks nothing and is never stored. Source, read on 2 January 2027: the consolidated Advertising Law 225/2026/VBHN-LQ-VPQH,
-Điều 15a khoản 3 điểm b (notice right before and during the advertising) and Điều 23 khoản 2 điểm đ (a mark on advertising in social posts)."""
+"""Does the text of a statement tell people that it is advertising? A reminder computed when the item is read.
+It finds words only. AMC does not know whether this is advertising, who counts as an influencer, or what people see and hear besides the text.
+So every state asks, blocks nothing and is never stored, and no state says that the duty is met: a notice in the first sentence covers «right
+before», not «during». Source, read on 2 January 2027: the consolidated Advertising Law 225/2026/VBHN-LQ-VPQH, both rules in force since
+1 January 2026. Điều 15a khoản 3 điểm b: an influencer gives notice right before and during the advertising. Điều 23 khoản 2 điểm a and đ:
+advertising on the net carries a clear mark, and so does sponsored content of a social network user. The law asks platforms for a marking
+feature (điểm d) and does not say that this label alone is enough."""
 import re
 import unicodedata
 
 from .text_hygiene import comparable
 
-BASIS = ("Lời nhắc, không phải kết luận pháp lý. Theo Điều 15a khoản 3 và Điều 23 khoản 2 Luật Quảng cáo, "
-         "văn bản hợp nhất 225/2026/VBHN-LQ-VPQH, đọc ngày 02/01/2027.")
+BASIS = ("Lời nhắc, không phải kết luận pháp lý. Luật Quảng cáo: người có ảnh hưởng phải báo ngay trước và trong khi quảng cáo "
+         "(Điều 15a khoản 3); quảng cáo trên mạng phải có dấu hiệu phân biệt (Điều 23 khoản 2). Hai quy định này có hiệu lực từ 01/01/2026. "
+         "Nguồn: văn bản hợp nhất 225/2026/VBHN-LQ-VPQH, đọc ngày 02/01/2027.")
+_IF = "Nếu đây là quảng cáo, kể cả khi người nói chỉ được tặng quà hoặc tài trợ dưới hình thức khác: "
 TEXTS = {
-    "missing": "Nếu người nói nhận tiền hoặc quà: người xem có được báo ngay từ đầu rằng đây là quảng cáo không? Máy chưa thấy lời báo "
-               "trong nội dung này. Lời báo có thể nằm ở nhãn của nền tảng hoặc chữ trên hình.",
-    "later": "Nếu người nói nhận tiền hoặc quà: lời báo quảng cáo đang đứng sau câu đầu. Có nên đưa lên đầu không?",
-    "at_start": "Câu đầu có từ giống lời báo quảng cáo. Đó có đúng là lời báo cho nội dung này không? Người duyệt cần đọc lại.",
+    "missing": _IF + "người xem có được báo ngay trước và trong khi quảng cáo không? Máy chưa thấy lời báo trong nội dung này. "
+               "Lời báo có thể là chữ, hình hoặc tiếng. Luật không nói rõ chỉ dùng nhãn của nền tảng là đủ.",
+    "later": _IF + "lời báo đang đứng sau câu đầu. Người xem có được báo ngay trước và trong khi quảng cáo không? Có cần đưa lời báo lên đầu không?",
+    "at_start": "Câu đầu có từ giống lời báo quảng cáo. Đó có đúng là lời báo cho nội dung này không? Trong khi quảng cáo, người xem có còn "
+                "được báo không? Người duyệt cần đọc lại.",
 }
 # A sponsor of a race or a gift from a relative is no notice: «tài trợ» counts only when it is said of the content itself.
 _CONTENT = r"\b(?:bài|bài viết|clip|video|nội dung|livestream|phiên live)(?: này)?"
@@ -47,5 +53,4 @@ def notice(kind, text):
     if kind != "statement":
         return None
     state = state_of(text)
-    # The source stands where there is something to do; a notice that was found needs one short line only.
-    return {"state": state, "text": TEXTS[state], "basis": None if state == "at_start" else BASIS}
+    return {"state": state, "text": TEXTS[state], "basis": BASIS}

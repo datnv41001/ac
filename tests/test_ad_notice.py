@@ -36,11 +36,16 @@ def test_only_a_statement_is_asked_about_and_no_line_reads_as_cleared():
     assert notice("claim", "Ghế êm") is None and notice("image", "Ảnh xưởng") is None
     for state, text in TEXTS.items():
         assert "đúng luật" not in text and "hợp lệ" not in text and "đạt" not in text.split(), state
-    # Without the pay the question does not apply, and AMC does not know about the pay.
-    assert all(TEXTS[state].startswith("Nếu người nói nhận tiền hoặc quà") for state in ("missing", "later"))
-    assert "đọc lại" in TEXTS["at_start"] and "?" in TEXTS["at_start"]
-    assert notice("statement", "[QC] Ghế êm.")["basis"] is None and notice("statement", "Ghế êm.")["basis"] == BASIS
-    assert "không phải kết luận pháp lý" in BASIS and "225/2026/VBHN-LQ-VPQH" in BASIS and "đọc ngày 02/01/2027" in BASIS
+        # Every state asks, also about the time while the advertising runs, and shows where the rule stands.
+        assert "?" in text and "trong khi quảng cáo" in text.lower(), state
+    # AMC does not know whether this is advertising; a gift or any other form of sponsorship counts as well as pay.
+    assert all(TEXTS[state].startswith("Nếu đây là quảng cáo") and "tài trợ dưới hình thức khác" in TEXTS[state] for state in ("missing", "later"))
+    assert "Luật không nói rõ chỉ dùng nhãn của nền tảng là đủ" in TEXTS["missing"] and "đọc lại" in TEXTS["at_start"]
+    assert {notice("statement", text)["basis"] for text in ("Ghế êm.", "[QC] Ghế êm.", "Ghế êm. [QC]")} == {BASIS}
+    # The line names who is bound by which rule, since when, and the day it was read.
+    for part in ("không phải kết luận pháp lý", "người có ảnh hưởng phải báo ngay trước và trong khi quảng cáo (Điều 15a khoản 3)",
+                 "quảng cáo trên mạng phải có dấu hiệu phân biệt (Điều 23 khoản 2)", "từ 01/01/2026", "225/2026/VBHN-LQ-VPQH", "đọc ngày 02/01/2027"):
+        assert part in BASIS
 
 
 def test_writer_and_client_read_the_same_reminder_and_it_stops_nothing(api, agency):

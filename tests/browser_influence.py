@@ -229,7 +229,7 @@ def test_staff_write_and_the_client_approves_each_item_before_the_handover_throu
             expect(rights).to_contain_text("Đã duyệt bởi " + alice["id"][:8])
             expect(reader.locator("#influence-notice")).to_have_text("Đã duyệt bản 2 của mục Quyền hình ảnh")
             # The approver reads the reminder the writer read, and can approve all the same.
-            expect(item(card, "statement").locator(".influence-ad-notice")).to_contain_text("Máy chưa thấy lời báo")
+            expect(item(card, "statement").locator(".influence-ad-notice")).to_contain_text("ngay trước và trong khi quảng cáo không?")
             confirm(reader, item(card, "statement"), 1).press("Enter")
             expect(card).to_contain_text("Mọi mục đều đã được duyệt ở bản hiện tại.")
             expect(card.get_by_role("checkbox")).to_have_count(0)

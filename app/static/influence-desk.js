@@ -166,7 +166,7 @@ function createInfluenceDesk(api) {
       /* No warning colour: many statements are the company's own people, who are not paid for them. */
       node(hint,'span','Nhắc về quảng cáo','state-chip');
       node(hint,'p',item.ad_notice.text);
-      if(item.ad_notice.basis)node(hint,'small',item.ad_notice.basis);
+      node(hint,'small',item.ad_notice.basis);
     }
     node(block,'p','Mã bản (digest): '+current.digest);
     const history=node(block,'details');
