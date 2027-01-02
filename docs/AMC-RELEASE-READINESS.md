@@ -23,7 +23,7 @@ L0 là mới có mô tả. L1 là có mã. L2 là phép thử đạt. L3 là đ�
 ## Hôm nay đội marketing và bán hàng làm được gì trong phòng thử
 
 - **Chuẩn bị.** Tạo doanh nghiệp, mời người, chia quyền theo khách hàng và thương hiệu. Nhập sản phẩm, giá và nguồn. Người thứ hai duyệt.
-- **Lập kế hoạch.** Viết yêu cầu, lập chiến lược quý và kế hoạch chiến dịch, chia việc có hạn và người phụ trách.
+- **Lập kế hoạch.** Viết yêu cầu bằng lời, sửa từng ý hệ thống đọc được rồi điền sẵn phiếu chiến dịch hoặc phiếu giao việc. Lập chiến lược quý và kế hoạch chiến dịch, chia việc có hạn và người phụ trách.
 - **Sản xuất.** Soạn nội dung, trang đích và storyboard. Người kiểm duyệt đúng phiên bản. Khách duyệt, yêu cầu sửa hoặc từ chối.
 - **Bán hàng.** Nhận yêu cầu báo giá, tư vấn, lập báo giá và hợp đồng thử, giao Sales, dự báo và đối soát doanh thu giả lập.
 - **Theo dõi.** Xem báo cáo tuần, tiền đã chi, việc trễ và việc chờ chủ doanh nghiệp quyết.
