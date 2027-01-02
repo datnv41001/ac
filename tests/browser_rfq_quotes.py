@@ -136,7 +136,8 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                     window.print = () => {
                         const paper = document.querySelector('#rfq-print');
                         const shown = [...document.body.children].filter(el => el.getClientRects().length).map(el => el.id);
-                        window.papers.push({shown, text: paper.innerText});
+                        const ground = [document.documentElement, document.body].map(el => getComputedStyle(el)).map(s => s.backgroundColor + ' ' + s.backgroundImage);
+                        window.papers.push({shown, ground, text: paper.innerText});
                     };
                 }""")
                 expect(seller.locator('#desk-cases option:is([value="quote"],[value="order"])')).to_have_count(0)
@@ -202,6 +203,7 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                     seller.wait_for_function("n => window.papers.length === n", arg=n)
                     paper = seller.evaluate("window.papers.at(-1)")
                     assert paper["shown"] == ["rfq-print"]
+                    assert paper["ground"] == ["rgb(255, 255, 255) none"] * 2  # white to the end, also when backgrounds are printed
                     assert all(word in paper["text"] for word in (
                         "Bản thử, chưa gửi khách", "Kính gửi", v2["digest"][:12], "Bản 2", "2.100.000 VND",
                         "2.150.000 VND", "-50.000 VND", "430.000 VND", "Chưa giữ hàng, chưa hẹn ngày giao.",
