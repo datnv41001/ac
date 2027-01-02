@@ -2,13 +2,14 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**0 xong · 0 chờ kiểm · 1 đang làm · 64 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 0/25.
+**0 xong · 0 chờ kiểm · 2 đang làm · 63 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 0/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
 - **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất · **Codex** · 02/01/2027 16:43 · Còn: Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. · Tệp: `docs/AMC-SO-LIEU-CHUAN.md`, `tests/fixtures/reference_ledger.json`, `tests/test_reference_ledger.py`
+- **C14** Chọn đúng đồng nghiệp đang có quyền · **Claude** · 02/01/2027 16:51 · Còn: – · Tệp: `app/staff_directory.py`, `app/staff_directory_models.py`, `app/main.py`, `app/database.py`, `migrations/staff/001_names.sql`, `migrations/staff_contract.py`, `migrations/apply.py`, `app/static/staff-picker.js`, `app/static/influence-desk.js`, `app/static/support-desk.js`, `app/static/quarter-strategy.js`, `app/static/campaign-role-desk.js`, `app/static/app.js`, `app/static/index.html`, `app/influence_execution.py`, `app/support_desk.py`, `tests/test_staff_directory.py`, `tests/test_cross_tenant_resource_sweep.py`, `tests/identifier_scope_table.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
@@ -20,7 +21,7 @@ Chưa có.
 
 ## Làm được tiếp ngay
 
-- **C14** Chọn đúng đồng nghiệp đang có quyền · giao **Claude**
+Không có việc nào đủ điều kiện.
 
 ## Đã xong
 
@@ -54,7 +55,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | Việc | Đợt | F6 | Giao | Cần trước | Trạng thái | Còn lại | Cần người quyết |
 |---|---|---|---|---|---|---|---|
 | **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất | 1 | ● | Codex | – | Đang làm | Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. | – |
-| **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Chưa làm | – | – |
+| **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Đang làm | – | – |
 | **A1a** Duyệt được yêu cầu nhập tay | 1 | ● | Codex | F1 | Chưa làm | – | – |
 | **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Chưa làm | – | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Chưa làm | – | – |
@@ -134,6 +135,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 16:51 · C14 · Claude · Chưa làm → Đang làm · –
 - 02/01/2027 16:50 · F1 · Claude · Đang làm → Đang làm · Xác nhận ba tệp của F1, không sửa mã ứng dụng. Bổ sung tệp thử và tài liệu vào phạm vi của các việc khác.
 - 02/01/2027 16:43 · F1 · Codex · Đang làm → Đang làm · Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab.
 - 02/01/2027 16:43 · F1 · Codex · Chưa làm → Đang làm · Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử
