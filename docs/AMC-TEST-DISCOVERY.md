@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 229 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 107 tệp khai báo 193 hàm kiểm thử.
+Trong 230 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 108 tệp khai báo 195 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 101 | 182 |
+| Trực tiếp | 102 | 184 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -66,7 +66,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_influence_execution.py` | 5 | Trực tiếp | `python -m pytest -q -rs tests/browser_influence_execution.py` |
 | `tests/browser_intake_places.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_intake_places.py` |
 | `tests/browser_knowledge_watch.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_knowledge_watch.py` |
-| `tests/browser_lead_desk.py` | 5 | Trực tiếp | `python -m pytest -q -rs tests/browser_lead_desk.py` |
+| `tests/browser_lead_desk.py` | 6 | Trực tiếp | `python -m pytest -q -rs tests/browser_lead_desk.py` |
 | `tests/browser_marketing_studio.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_marketing_studio.py` |
 | `tests/browser_moc_rfq_to_sales.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_moc_rfq_to_sales.py` |
 | `tests/browser_model_routing.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_model_routing.py` |
@@ -85,6 +85,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_quote_payment.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_quote_payment.py` |
 | `tests/browser_quotes.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_quotes.py` |
 | `tests/browser_request_reading.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_request_reading.py` |
+| `tests/browser_research_desk.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_research_desk.py` |
 | `tests/browser_research_instruction.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_research_instruction.py` |
 | `tests/browser_review_scope.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_review_scope.py` |
 | `tests/browser_revision_rounds.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_revision_rounds.py` |

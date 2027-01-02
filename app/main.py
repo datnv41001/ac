@@ -49,6 +49,7 @@ from .review_changes import router as review_changes_router
 from .revision_rounds import router as revision_rounds_router
 from .change_points import require_answers, router as change_points_router
 from .market_observations import router as market_observations_router
+from .research_desk import router as research_desk_router
 from .icp_profile import router as icp_profile_router
 from .quarter_strategy import router as quarter_strategy_router
 from .sales_planner import router as sales_planner_router
@@ -184,6 +185,7 @@ app.include_router(discovery_router)
 app.include_router(task_stop_router)
 app.include_router(evaluation_desk_router)
 app.include_router(market_observations_router)
+app.include_router(research_desk_router)
 app.include_router(icp_profile_router)
 app.include_router(quarter_strategy_router)
 app.include_router(sales_planner_router)

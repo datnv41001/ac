@@ -75,6 +75,7 @@
   <link rel="stylesheet" href="/static/store-orders.css">
   <script src="/static/store-orders.js" defer></script>
   <link rel="stylesheet" href="/static/icp-profile.css">
+  <script src="/static/research-desk.js" defer></script>
   <script src="/static/icp-profile.js" defer></script>
   <link rel="stylesheet" href="/static/marketing-studio.css">
   <link rel="stylesheet" href="/static/product-guide.css">
@@ -268,6 +269,12 @@
           <details id="catalog-drawer"><summary>Danh mục, điều khoản và mục tiêu</summary><section id="catalog-pane" aria-label="Danh mục Marketing"></section></details>
         </section>
         <section id="owner-overview" data-screen="owner" aria-label="Doanh nghiệp của bạn" hidden></section>
+        <section id="research-desk" data-screen="knowledge" class="panel" aria-labelledby="research-title" hidden>
+          <header class="knowledge-heading"><h2 id="research-title">Nghiên cứu thị trường</h2><button id="research-reload" type="button" class="secondary">Tải lại</button></header>
+          <details id="research-new"><summary>Đưa tài liệu vào</summary><form id="research-form" autocomplete="off"></form></details>
+          <p id="research-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="research-list"></div>
+        </section>
         <section id="icp-profile" data-screen="knowledge" class="knowledge" aria-labelledby="icp-title" hidden>
           <header class="knowledge-heading"><h2 id="icp-title">Chân dung khách hàng mục tiêu</h2><button id="icp-reload" type="button" class="secondary">Tải lại</button></header>
           <p class="work-intro">Mỗi sản phẩm một chân dung. Chiến lược chỉ dùng dữ liệu đã duyệt và còn nguồn.</p>

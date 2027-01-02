@@ -1,5 +1,5 @@
 /* Lead desk (WF-01): each person who wrote in is one card with every form and consent, the statement of work and the onboarding.
-   Matching happens on the server; here a person corrects it. Staff without the right get masked contacts from the API itself.
+   Matching happens on the server; here a person corrects it. Every card is masked. Individual contact access requires a separate audited request.
    Every text is written with textContent. A redrawn list keeps what somebody has typed but not saved. */
 function createLeadDesk(api) {
   const by=id=>document.getElementById(id);
@@ -57,6 +57,8 @@ function createLeadDesk(api) {
     const agreed=add(form,'fieldset');add(agreed,'legend','Khách đồng ý cho dùng thông tin để');
     const boxes=Object.entries(purposes).map(([value,text])=>{const label=add(agreed,'label',null,'lead-check'), box=add(label,'input');box.type='checkbox';box.value=value;add(label,'span',text);return box;});
     const wording=field(form,'Nguyên văn câu đồng ý trên biểu mẫu','input',{maxLength:200});
+    const expires=field(form,'Đồng ý đến (nếu có)','input',{type:'datetime-local'});
+    expires.required=false;
     const test=add(form,'label',null,'lead-check'), sure=add(test,'input');sure.type='checkbox';sure.required=true;add(test,'span','Đây là dữ liệu thử, không phải người thật');
     const button=add(form,'button','Ghi biểu mẫu');button.type='submit';
     form.onsubmit=async event=>{
@@ -69,7 +71,7 @@ function createLeadDesk(api) {
       request=request || crypto.randomUUID();button.disabled=picker.disabled=true;
       try{
         const made=await api(url('/forms'),'POST',{key:request,synthetic:true,brand_id:brand.value,form:source.value,page:page.value,received_at:new Date(at.value).toISOString(),
-          name:name.value,phone:phone.value.trim() || null,email:email.value.trim() || null,need:need.value,consents:ticked.map(b=>({purpose:b.value,wording:wording.value})),
+          name:name.value,phone:phone.value.trim() || null,email:email.value.trim() || null,need:need.value,consents:ticked.map(b=>({purpose:b.value,wording:wording.value,...(expires.value?{valid_until:new Date(expires.value).toISOString()}:{})})),
           ...(place.value ? {place_id:place.value} : {}),...(code.value.trim() ? {source_code:code.value.trim()} : {})});
         if(mine!==turn)return;
         request='';form.reset();
@@ -132,6 +134,160 @@ function createLeadDesk(api) {
     more.querySelector('select').required=false;
   }
 
+  /* A contact is visible only in the card that requested it. A late reply must not reopen it. */
+  let contactTurn=0, currentPanel=null, conceal;
+  const localTime=value=>new Date(value).toLocaleString('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
+  function hideContact() {
+    contactTurn++;
+    clearTimeout(conceal);
+    currentPanel?.querySelector('[data-contact-value]')?.replaceChildren();
+    currentPanel=null;
+  }
+  for(const event of ['pointerdown','focusin'])document.addEventListener(event,e=>{
+    if(currentPanel && !currentPanel.contains(e.target))hideContact();
+  },true);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden)hideContact();});
+  window.addEventListener('pagehide',hideContact);
+  function reveal(panel,value) {
+    if(!value || !panel.open || document.hidden || !shown())return;
+    currentPanel=panel;
+    const slot=panel.querySelector('[data-contact-value]');
+    add(slot,'strong',value);
+    const close=add(slot,'button','Ẩn liên hệ','secondary');
+    close.type='button';close.onclick=hideContact;
+    conceal=setTimeout(hideContact,60000);
+  }
+  function contacts(box,lead) {
+    if(!writes())return;
+    const choices=[];
+    lead.forms.forEach((item,index)=>{
+      for(const channel of ['phone','email']){
+        const guard=item.guard?.[channel];
+        if(!guard || !item.contact[channel])continue;
+        choices.push({item,channel,guard,id:item.id+'|'+channel,
+          label:'Phiếu '+(index+1)+' · '+brandName(item.brand_id)+' · '+item.contact[channel]});
+      }
+    });
+    if(!choices.length)return;
+    const panel=add(box,'details');
+    panel.dataset.contact=lead.id;
+    add(panel,'summary','Liên hệ thử');
+    add(panel,'p','Dữ liệu thử. Hệ thống không gọi hoặc gửi thư.');
+    const pick=choices.length>1 ? choose(panel,'Phiếu và kênh',choices.map(c=>[c.id,c.label])) : null;
+    if(!pick)add(panel,'p',choices[0].label);
+    const content=add(panel,'div');
+    panel.ontoggle=()=>{if(!panel.open && currentPanel===panel)hideContact();};
+    if(pick)pick.onchange=()=>{hideContact();draw();};
+
+    function draw() {
+      const choice=choices.find(row=>row.id===(pick?.value || choices[0].id));
+      if(!choice)return;
+      content.replaceChildren();
+      const {item,guard,channel}=choice, phone=channel==='phone';
+      const options=lead.consents.filter(c=>c.form_id===item.id && purposes[c.purpose] && (!phone || c.purpose!=='newsletter'))
+        .map(c=>[c.purpose,purposes[c.purpose]]);
+      const active=guard.active;
+      if(guard.blocked)add(content,'p','Đã chặn liên hệ.','lead-alert');
+      if(phone && guard.retry_at)add(content,'p','Mốc 24 giờ cho quảng cáo · '+localTime(guard.retry_at)+' (giờ Việt Nam)');
+      if(active)add(content,'p','Đã giữ lượt · '+purposes[active.purpose]+' · đến '+localTime(active.expires_at)+' (giờ Việt Nam). Hết lượt, chọn Đọc lại.');
+      const slot=add(content,'div',null,'review-buttons');
+      slot.dataset.contactValue='';slot.setAttribute('aria-live','polite');
+      const note=add(content,'p');
+      note.dataset.contactNotice='';note.setAttribute('role','status');note.tabIndex=-1;
+      if(!records() && guard.blocked)return;
+      if(records() && !options.length)add(content,'p','Phiếu này chưa có đồng ý phù hợp cho kênh đã chọn.');
+      if(records() && guard.blocked)add(content,'p','Cần phiếu mới có đồng ý sau khi chặn và một người duyệt khác.');
+      const entry=add(content,'form',null,'lead-decision');
+      entry.autocomplete='off';entry.onsubmit=e=>e.preventDefault();
+      const purpose=records() && options.length ? choose(entry,'Mục đích',options) : null;
+      const reason=field(entry,'Lý do','input',{required:true,maxLength:200,autocomplete:'off',placeholder:'Không ghi thông tin liên hệ'});
+      let request='', prior='', resultPicker;
+      entry.oninput=()=>{request='';};
+      function command(title,action,extra,done) {
+        const button=add(entry,'button',title,'secondary');
+        button.type='button';
+        button.onclick=async()=>{
+          if(resultPicker)resultPicker.required=action==='result';
+          if(entry.inert || !entry.reportValidity() || list.hasAttribute('aria-busy'))return;
+          hideContact();
+          currentPanel=panel;
+          const mine=turn, ticket=contactTurn;
+          if(prior!==action || !request)request=crypto.randomUUID();
+          prior=action;
+          entry.inert=true;
+          if(pick)pick.disabled=true;
+          note.textContent='Đang kiểm tra…';
+          try{
+            const made=await api(url('/'+encodeURIComponent(lead.id)+'/contact'),'POST',{
+              key:request,expected_revision:lead.revision,form_id:item.id,channel,action,reason:reason.value,...extra()
+            });
+            if(mine!==turn)return;
+            request='';
+            reason.value='';
+            entry.dispatchEvent(new Event('amc-saved',{bubbles:true}));
+            if(action==='view'){
+              note.textContent=done;
+              if(ticket===contactTurn)reveal(panel,made.value);
+              return;
+            }
+            const same=ticket===contactTurn && panel.open;
+            const refresh=contactTurn+1;
+            const updating=load(done);
+            if(same)currentPanel=panel;
+            const loadedAgain=await updating;
+            if(!loadedAgain && mine+1===turn){
+              for(const stale of list.querySelectorAll('[data-contact]'))stale.remove();
+              notice.textContent=done+' Chưa tải được trạng thái mới. Hãy đọc lại.';
+              return;
+            }
+            if(!same || refresh!==contactTurn || mine+1!==turn || !shown() || document.hidden)return;
+            const next=list.querySelector('[data-contact="'+CSS.escape(lead.id)+'"]');
+            if(next?.restoreContact(choice.id,done,made.call_id) && action==='prepare')reveal(next,made.value);
+          }catch(error){
+            if(mine!==turn)return;
+            if(error.status===409)request='';
+            note.textContent=error.status===409 ? error.message : error.status===422
+              ? 'Kiểm tra lý do và mục đích. Không ghi thông tin liên hệ.' : problem(error);
+            if(panel.open && ticket===contactTurn)note.focus();
+          }finally{
+            entry.inert=false;
+            if(pick)pick.disabled=false;
+          }
+        };
+        return button;
+      }
+      const selected=()=>({purpose:purpose.value});
+      if(!guard.blocked && purpose){
+        const view=command('Xem liên hệ','view',selected,'Đã ghi nhận lượt xem.');
+        const update=()=>{view.hidden=phone && purpose.value==='offers';};
+        purpose.onchange=()=>{hideContact();update();};
+        update();
+        if(phone && !active)command('Chuẩn bị gọi','prepare',selected,'Đã giữ lượt gọi thử.');
+      }
+      if(records() && active?.can_finish){
+        const outcome=choose(entry,'Kết quả cuộc gọi',[['','Chọn kết quả'],['reached','Đã liên lạc'],['no_answer','Không nghe máy'],
+          ['do_not_call','Xin đừng gọi'],['reschedule','Xin đổi giờ hẹn']]);
+        resultPicker=outcome;
+        command('Ghi kết quả','result',()=>({call_id:active.id,outcome:outcome.value}),'Đã ghi kết quả.');
+      }
+      if(!guard.blocked)command('Chặn liên hệ','block',()=>({}),'Đã chặn liên hệ.');
+      else if(purpose && guard.block_id)command('Duyệt gỡ chặn','lift',()=>({...selected(),block_id:guard.block_id}),'Đã duyệt gỡ chặn.');
+      if(!entry.querySelector('button'))entry.remove();
+    }
+    panel.restoreContact=(id,message,callId)=>{
+      if(!choices.some(c=>c.id===id))return false;
+      if(pick)pick.value=id;
+      draw();
+      panel.open=true;
+      const note=panel.querySelector('[data-contact-notice]');
+      note.textContent=message;
+      note.focus();
+      const saved=choices.find(c=>c.id===id).guard;
+      return !saved.blocked && saved.active?.can_finish && saved.active.id===callId;
+    };
+    draw();
+  }
+
   function card(lead) {
     const box=add(list,'article',null,'item lead-card');box.dataset.id=lead.id;
     const head=add(box,'h3',personName(lead)), [text,tone]=steps[lead.state];
@@ -150,7 +306,7 @@ function createLeadDesk(api) {
     const source=c=>purposes[c.purpose]+' · '+c.form+' ('+c.page+') · Phiếu '+numbers.get(c.form_id)+' · '+brandName(c.brand_id)+' · '+when(c.received_at);
     if(records() && lead.consents.length)add(agreed,'p','Đối chiếu số phiếu trước khi ghi nhận. Chỉ cập nhật biểu mẫu này, chưa đồng bộ sang yêu cầu báo giá hay chuỗi liên hệ.');
     for(const c of lead.consents){
-      const line=add(lines,'li',source(c)+' · «'+c.wording+'»');
+      const line=add(lines,'li',source(c)+' · «'+c.wording+'»'+(c.valid_until?' · Hết hạn '+localTime(c.valid_until)+' (giờ Việt Nam)':''));
       if(records())decision(line,lead,'withdrawals','Ghi nhận đã rút',
         box=>choose(box,'Khách đã rút đồng ý cho mục đích này?', [['','Chọn để xác nhận'],['withdraw','Đúng, chỉ trên biểu mẫu này']]),
         ()=>({form_id:c.form_id,purpose:c.purpose}),'Đã ghi nhận khách rút đồng ý · '+purposes[c.purpose]+'.',c.form_id+'|'+c.purpose);
@@ -159,6 +315,7 @@ function createLeadDesk(api) {
       add(box,'p','Đã rút đồng ý trên '+lead.withdrawals.length+' mục. Xem chi tiết trong phần Lời đồng ý.','lead-alert');
       for(const c of lead.withdrawals)add(lines,'li','Đã rút · '+source(c)+' · Ghi nhận lúc '+when(c.at));
     }
+    contacts(box,lead);
     add(box,'h4','Hợp đồng phạm vi công việc');
     const s=lead.scope;
     if(s){
@@ -200,6 +357,7 @@ function createLeadDesk(api) {
     }
   }
   async function load(message,focus,said) {
+    hideContact();
     const mine=++turn, open=new Set([...list.querySelectorAll('article')].filter(a=>a.querySelector('details:first-of-type[open]')).map(a=>a.dataset.id));
     const consents=new Set([...list.querySelectorAll('details[data-consents][open]')].map(d=>d.dataset.consents));
     loaded=[tenant,user,role,picker.value].join('|');
@@ -232,12 +390,14 @@ function createLeadDesk(api) {
       }
       notice.textContent=message || '';
       if(focus)by('lead-'+focus)?.focus();
+      if(mine===turn)list.removeAttribute('aria-busy');
+      return true;
     }catch(error){if(mine===turn){loaded='';notice.textContent=problem(error);}}
     if(mine===turn)list.removeAttribute('aria-busy');
   }
-  function clear() {where.clear();turn++;wanted=1;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
+  function clear() {hideContact();where.clear();turn++;wanted=1;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
   const shown=()=>!root.hidden && !root.classList.contains('screen-off');
-  function show() {where.scope(tenant,role,root.hidden ? '' : picker.value,ofClient());if(shown() && loaded!==[tenant,user,role,picker.value].join('|'))load();}
+  function show() {if(!shown())hideContact();where.scope(tenant,role,root.hidden ? '' : picker.value,ofClient());if(shown() && loaded!==[tenant,user,role,picker.value].join('|'))load();}
 
   function scope(t,r,c,b,u) {
     const same=t===tenant && r===role && u===user;

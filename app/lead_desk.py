@@ -3,7 +3,7 @@
 Forms are put together by a telephone number or a mail address, never by a name, and only inside one customer of one agency. A person can
 take a form out again or put it with another lead. A form, its consents and every decision are append-only records of the journal; the
 leads are worked out from them at every read, so nothing is merged or lost. What a person typed about themselves lies in a restricted
-record: other staff see a masked copy. Whether the scope is signed is asked from the statement of work itself, so a new price ends it."""
+record: every desk reads a masked copy. Whether the scope is signed is asked from the statement of work itself, so a new price ends it."""
 import hmac
 import re
 import unicodedata
@@ -14,7 +14,8 @@ from pydantic import AfterValidator, BeforeValidator, EmailStr, Field, model_val
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from . import commercial, intake_places, redaction
+from . import commercial, contact_guard, intake_places, redaction
+from .claim_desk import no_cache
 from .commercial_models import SowDocument
 from .contact_sequences import Digest, Moment
 from .database import get_db
@@ -56,8 +57,18 @@ def mail_key(value):
     return _seen(value).casefold()
 
 
+NOT_A_PHONE = re.compile(r"(?<![\d/.-])(?:0?[1-9]|[12]\d|3[01])([/.-])(?:0?[1-9]|1[0-2])\1(?:19|20)\d\d(?:,? \d{1,2}[:h]\d\d)?(?![\d/.-]*\d)"
+                         r"|(?<![\d.,+])[1-9]\d{0,2}(?:([.,])\d{3})(?:\2\d{3})* ?(?:đồng|vnđ|vnd|đ|₫)(?!\w)", re.I)
+
+
 def _open_text(value):
-    if redaction.mask(_seen(value)) != _seen(value):
+    visible = _seen(value)
+    # Forms, places and audit reasons are visible to staff. Match phone_key's local
+    # nine-digit spelling and slash separators too, without rejecting ordinary dates.
+    # A day with its hour and an amount of money are no telephone number.
+    compact = re.sub(r"[\s().\-/\u2010-\u2015]", "", NOT_A_PHONE.sub("|", visible))
+    phone = re.search(r"(?<!\d)(?:[35789]\d{8}|0\d{9,16}|84\d{9,10}|\+\d{8,15})(?!\d)", compact)
+    if not visible or phone or redaction.mask(visible) != visible:
         raise ValueError("Everybody at the agency reads this field; leave telephone numbers, addresses and link parameters out")
     return value
 
@@ -79,6 +90,7 @@ Purpose = Literal["quote_request", "appointment_request", "newsletter", "offers"
 class Consent(Input):
     purpose: Purpose
     wording: Open
+    valid_until: Moment | None = Field(default=None, exclude_if=lambda value: value is None)
 
 
 class Form(Input):
@@ -102,12 +114,35 @@ class Form(Input):
             raise ValueError("A form needs a telephone number or a mail address")
         if len({c.purpose for c in self.consents}) != len(self.consents):
             raise ValueError("A form names each purpose once")
+        if any(c.valid_until and parse_time(c.valid_until) <= parse_time(self.received_at) for c in self.consents):
+            raise ValueError("Consent must expire after receipt")
         return self
 
 
 class Change(Input):
     key: Key
     expected_revision: Whole
+
+
+class ContactAction(Change):
+    form_id: Ref
+    channel: Literal["phone", "email"]
+    action: Literal["view", "prepare", "block", "lift", "result"]
+    reason: Open
+    purpose: Purpose | None = None
+    call_id: Ref | None = None
+    block_id: Ref | None = None
+    outcome: Literal["reached", "no_answer", "do_not_call", "reschedule"] | None = None
+
+    @model_validator(mode="after")
+    def required_fields(self):
+        if self.action in ("prepare", "result") and self.channel != "phone":
+            raise ValueError("A call needs a telephone")
+        fields = {"purpose", "call_id", "block_id", "outcome"}
+        expected = {"block": set(), "lift": {"block_id", "purpose"}, "result": {"call_id", "outcome"}}
+        if {name for name in fields if getattr(self, name) is not None} != expected.get(self.action, {"purpose"}):
+            raise ValueError("Supply just the fields of this contact action")
+        return self
 
 
 class Withdrawal(Change):
@@ -251,10 +286,7 @@ def _current_candidates(form, leads):
 
 def _show(s, leads, chosen):
     """The chain of each lead as one record: forms, consents, statement of work and onboarding as they stand now."""
-    raw = {}
-    if s.approver:
-        raw = {r.result["form_id"]: {"masked": False, **{k: r.result[k] for k in ("name", "phone", "email", "need")}}
-               for r in s.db.scalars(s.query(Record).filter_by(operation=CONTACT))}
+    history, at = contact_guard.History(s), s.now()
     shown, sows, moved = [], s.sows(chosen), intake_places.moves(s)
     for lead in chosen:
         scope, opened, state = None, lead["onboarding"], "new"
@@ -268,7 +300,7 @@ def _show(s, leads, chosen):
                 stands = "signoff_needed" if not sow["effective"] else "in_force" if same else "terms_changed"
                 opened, state = {**_public(opened), "state": stands}, {"in_force": "onboarding", "terms_changed": "confirm_onboarding"}.get(stands, state)
         forms = [{"id": f["form_id"], **{k: f[k] for k in ("brand_id", "form", "page", "received_at", "matched_on", "differs_on", "by")},
-                  "contact": raw.get(f["form_id"], f["contact"]), "candidates": _current_candidates(f, leads),
+                  "contact": f["contact"], "guard": history.summary(f, s.actor, at), "candidates": _current_candidates(f, leads),
                   **intake_places.now_at(f, moved=moved.get(("form", None, f["form_id"]), ())),
                   "place_moves": [{k: m[k] for k in ("from", "to", "reason", "by", "at")} for m in moved.get(("form", None, f["form_id"]), ())]} for f in lead["forms"]]
         consents, withdrawals = [], []
@@ -278,7 +310,7 @@ def _show(s, leads, chosen):
                 event = form["withdrawn"].get(consent["purpose"])
                 if event:
                     withdrawals.append({**origin, **consent, "at": event["at"], "by": event["by"]})
-                else:
+                elif not consent.get("valid_until") or parse_time(consent["valid_until"]) > at:
                     consents.append({**origin, **consent})
         shown.append({"id": lead["id"], "revision": lead["revision"], "state": state, "forms": forms, "placements": lead["placements"],
                       "consents": consents, "withdrawals": withdrawals,
@@ -313,6 +345,11 @@ def listed(s=Depends(reader), limit: Annotated[int, Query(ge=1, le=100)] = 50, o
 def one(lead_id: str, s=Depends(reader)):
     leads, _ = _leads(s)
     return _show(s, leads, [leads.get(lead_id) or missing()])[0]
+
+
+@router.post("/{lead_id}/contact", dependencies=[Depends(no_cache)])
+def contact(lead_id: str, body: ContactAction, s=Depends(writer)):
+    return contact_guard.decide(s, lead_id, body, _leads)
 
 
 @router.post("/forms", status_code=201)
