@@ -61,6 +61,20 @@ python scripts/start_server.py --status
 
 - **Lỗi trước khi dựng ảnh**. Kiểm tra Docker đang chạy, quyền truy cập, cổng 8000 và tệp ẩn. Trên Linux, kiểm tra chủ sở hữu và chỉ cho phép người vận hành đọc, ghi .env (quyền 600). Nếu thiếu khóa của dữ liệu cũ, khôi phục đúng `.env` gốc. Không tạo khóa thay thế.
 - **Lỗi tải ảnh, migration hoặc API**. Kiểm tra mạng, dung lượng và trạng thái từng container bằng `ps -a`. Nếu vừa khởi động, chờ rồi chạy `--status` lại. Nếu `migrate` thất bại, dừng API và kiểm tra riêng lỗi migration trước khi tiếp tục. Không chạy lại cài mới trên volume đã tạo.
+- **Cần thêm chi tiết trong log PostgreSQL**. Mặc định log chỉ ghi tên lỗi, tên bảng và tên ràng buộc. Nội dung dòng dữ liệu và câu lệnh bị lược bỏ vì có thể chứa dữ liệu khách hàng hoặc mật khẩu. Một số lỗi sai kiểu dữ liệu vẫn ghi giá trị gây lỗi ngay trong tên lỗi, nên vẫn không chia sẻ log thô. Khi buộc phải chẩn đoán, bật chi tiết cho riêng cơ sở dữ liệu `amc`, khởi động lại `api` để mở kết nối mới rồi lặp lại thao tác lỗi:
+
+  ```sh
+  docker compose -p amc-local -f compose.yaml exec db psql -U amc -d amc -c "ALTER DATABASE amc SET log_error_verbosity = 'default'" -c "ALTER DATABASE amc SET log_min_error_statement = 'error'"
+  docker compose -p amc-local -f compose.yaml restart api
+  ```
+
+  Xem xong phải tắt ngay. Lệnh tắt không xóa phần log đã ghi, nên coi phần log đó là dữ liệu khách hàng:
+
+  ```sh
+  docker compose -p amc-local -f compose.yaml exec db psql -U amc -d amc -c "ALTER DATABASE amc RESET log_error_verbosity" -c "ALTER DATABASE amc RESET log_min_error_statement"
+  docker compose -p amc-local -f compose.yaml restart api
+  ```
+
 - **Quay lui**. Dừng dịch vụ, giữ nguyên `amc-local_postgres_data` và `amc-local_dev_mailbox`. Không dùng `down -v` hoặc xóa volume. Khi cần về phiên bản cũ, khôi phục bản sao lưu đã kiểm chứng cùng khóa và mã nguồn tương ứng trong môi trường cô lập. Chỉ chuyển lại sau khi đối soát dữ liệu phát sinh và thử đăng nhập. Nếu chưa có bản sao phù hợp, giữ nguyên hiện trạng để điều tra.
 
 ## 6. Nâng từ lược đồ 26 lên 27

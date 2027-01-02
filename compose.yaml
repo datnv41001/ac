@@ -2,6 +2,9 @@ services:
   db:
     image: postgres:16.6-alpine
     restart: unless-stopped
+    # A failed statement is logged without the row, the values or the text of the statement: those hold customer data, and the text of
+    # CREATE ROLE holds a password. docs/SERVER.md, section 5, says how to turn the detail on for a diagnosis and off again.
+    command: ["postgres", "-c", "log_error_verbosity=terse", "-c", "log_min_error_statement=panic"]
     environment:
       POSTGRES_DB: amc
       POSTGRES_USER: amc

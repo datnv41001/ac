@@ -4,7 +4,9 @@ The container keeps the output of a worker as a log. A statement that fails is q
 dispatcher binds the whole instruction for the model, with the facts of a customer in it."""
 
 import ast
+import json
 import os
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -112,3 +114,15 @@ def test_the_dispatcher_prints_no_instruction_when_its_insert_fails(pool_lab):  
     assert status == 1 and "sqlalchemy.exc.IntegrityError" in told and "sqlstate=23514" in told and "in dispatch" in told, told[-1500:].replace(login["password"], "?")
     for text in ("Notebook", "notebook", "Failing row", "messages", "parameters", login["password"]):
         assert text not in told, text
+
+
+def test_the_database_server_logs_a_failed_statement_without_its_values():
+    """PostgreSQL writes its own log, past our filter. By default a refused row stands there whole, and so does the text of the statement."""
+    service = (ROOT / "compose.yaml").read_text(encoding="utf-8").split("  migrate:")[0]
+    command = json.loads(re.search(r"^    command: (\[.*\])$", service, re.M)[1])
+    assert command == ["postgres", "-c", "log_error_verbosity=terse", "-c", "log_min_error_statement=panic"]
+    guide = (ROOT / "docs/SERVER.md").read_text(encoding="utf-8")
+    for name in ("log_error_verbosity", "log_min_error_statement"):  # whoever turns the detail on reads how to turn it off
+        assert f"ALTER DATABASE amc SET {name}" in guide and f"ALTER DATABASE amc RESET {name}" in guide
+    for file in (*(ROOT / "app").glob("*.py"), *(ROOT / "migrations").rglob("*.sql"), *(ROOT / "migrations").glob("*.py")):
+        assert not re.search(r"log_(parameter|statement|min|error|duration)", file.read_text(encoding="utf-8")), file.name
