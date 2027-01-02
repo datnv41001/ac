@@ -16,6 +16,7 @@ from sqlalchemy import create_engine, text
 
 from app.database import prepare_database
 from migrations.apply import migrate
+from schema_target import TARGET, after_upgrade
 
 MIGRATIONS = Path(__file__).resolve().parents[1] / "migrations"
 V16_BASE = "d81df0bee0d381007acfd0cf0b786a7f56e38719"
@@ -447,7 +448,7 @@ def verify():
     prepare_database(runtime)
     if from_v21:
         with psycopg.connect(dsn) as observer:
-            assert tenant_state_before_c1(observer) == existing_v21
+            assert tenant_state_before_c1(observer) == after_upgrade(existing_v21)
             if from_v22:
                 assert observer.execute("SELECT epoch FROM amc_acl.knowledge_target_epochs WHERE id='session-upgrade-fixture'").fetchone()==(7,)
             print("GREEN v22: existing deliverables, reviews, runs, attempts, ledger, releases and quotas preserved")
@@ -469,7 +470,7 @@ def verify():
         migrate(dsn)
         prepare_database(runtime)
         with psycopg.connect(dsn) as observer:
-            assert tenant_state_before_c1(observer) == existing_v21
+            assert tenant_state_before_c1(observer) == after_upgrade(existing_v21)
             assert observer.execute(RULE_IS_CURRENT).fetchone()[0]
             assert observer.execute("SELECT to_regprocedure(%s)::oid", (SIGNATURE,)).fetchone()[0] == original_oid
         print("GREEN v22 repair: missing and stale commercial predicates reject startup; repeat publisher preserves function identity and populated tables")
@@ -495,7 +496,7 @@ def verify():
     with runtime.connect() as c:
         if from_v14:
             with psycopg.connect(dsn) as owner:
-                assert owner.execute("select version from upgrade_marker_probe order by seq").fetchall() == [(v,) for v in range(16 if from_v15 else 15, 27)]
+                assert owner.execute("select version from upgrade_marker_probe order by seq").fetchall() == [(v,) for v in range(16 if from_v15 else 15, TARGET + 1)]
                 if from_v16:
                     assert owner.execute("select state,role,client_id,can_comment,can_decide from portal_invitations where id='legacy-invite'").fetchone() == ("pending","client_viewer","a",True,False)
                     assert owner.execute("select brand_name,campaign_name from portal_invitations where id='legacy-invite'").fetchone() == ("Brand","Name")
@@ -518,7 +519,7 @@ def verify():
             owner.execute("UPDATE memberships SET role='client_viewer',client_id='a' WHERE user_id='alice'")
         identify()
         assert set(c.scalars(text("SELECT id FROM clients"))) == {"a"}
-        assert set(c.scalars(text("SELECT version FROM amc_schema_versions"))) == set(range(2,27))
+        assert set(c.scalars(text("SELECT version FROM amc_schema_versions"))) == set(range(2, TARGET + 1))
         if "--from-v2" in sys.argv or from_v3:
             c.rollback()
             c.execute(text("SELECT set_config('amc.user_id','external',true),set_config('amc.tenant_id','agency',true)"))
@@ -560,7 +561,7 @@ def verify():
                 assert owner.execute("SELECT title FROM deliverables WHERE id='doc'").fetchone() == ("Internal",)
     runtime.dispose()
     baseline = "v13" if from_v13 else "v12" if from_v12 else "v11" if from_v11 else "v10" if from_v10 else "v9" if from_v9 else "v8" if from_v8 else "v7" if from_v7 else "v6" if from_v6 else "v5" if from_v5 else "v4" if from_v4 else "v3" if from_v3 else "v2" if "--from-v2" in sys.argv else "v1"
-    print(f"PASS: populated {'v22' if from_v22 else 'v21' if from_v21 else 'v20' if from_v20 else 'v19' if from_v19 else 'v18' if from_v18 else 'v17' if from_v17 else 'v16' if from_v16 else 'v15' if from_v15 else 'v14' if from_v14 else baseline} to v26, repeated migration, privileged API login refused, client isolated")
+    print(f"PASS: populated {'v22' if from_v22 else 'v21' if from_v21 else 'v20' if from_v20 else 'v19' if from_v19 else 'v18' if from_v18 else 'v17' if from_v17 else 'v16' if from_v16 else 'v15' if from_v15 else 'v14' if from_v14 else baseline} to v{TARGET}, repeated migration, privileged API login refused, client isolated")
 
 
 if __name__ == "__main__":

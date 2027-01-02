@@ -16,6 +16,7 @@ from sqlalchemy import create_engine
 from app.database import prepare_database
 from migrations.apply import migrate
 from check_publisher_order import fingerprint
+from schema_target import TARGET, after_upgrade
 
 ROOT = Path(__file__).resolve().parents[1]
 MAIN = "9bfbabcaddf9818eb4030cb0c5337e65e794ebfe"
@@ -166,16 +167,16 @@ def run(phase):
             assert observed == "55000,55000,55000", observed
             refuse(STARTUP, old, env, b"schema migrations")
             with psycopg.connect(dsn) as db:
-                assert snapshot(db) == before
+                assert snapshot(db) == after_upgrade(before)
                 witness = fingerprint(db)
             refuse(PUBLISH, old, env, b"Unknown schema version")
             migrate(dsn)
             with psycopg.connect(dsn) as db:
-                assert fingerprint(db) == witness and snapshot(db) == before
+                assert fingerprint(db) == witness and snapshot(db) == after_upgrade(before)
             subprocess.run([sys.executable, "-m", "pytest", "-q", "--tb=short", "--maxfail=1",
                             "tests/test_c3_content_gate.py::test_published_content_gate"],
                            cwd=ROOT, env=env, check=True)
-            print("GREEN v24 to v26, 3 live-writer denials, predecessor startup/replay denied, new runtime started,"
+            print(f"GREEN v24 to v{TARGET}, 3 live-writer denials, predecessor startup/replay denied, new runtime started,"
                   " rollback and historical rows preserved", {k:len(v) for k,v in before.items()})
     runtime.dispose()
 

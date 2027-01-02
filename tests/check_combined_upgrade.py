@@ -24,6 +24,7 @@ from app.session_state import active
 from migrations.apply import migrate
 from migrations.combined_contract import COMMERCIAL_CURRENT, DESK_CURRENT
 from check_publisher_order import fingerprint
+from schema_target import TARGET, after_upgrade
 
 ROOT = Path(__file__).resolve().parents[1]
 PINS = {"c2": "068b85170cf47106c8d08a8c573548e3f530647c", "a1": "322752384813b959515eb9bbb677199326a4fb74"}
@@ -117,9 +118,9 @@ def run(line):
         migrate(dsn)
         prepare_database(runtime)
         with psycopg.connect(dsn) as db:
-            assert snapshot(db, line) == before
+            assert snapshot(db, line) == after_upgrade(before)
             assert db.execute("SELECT version FROM amc_business.versions ORDER BY version").fetchall() == [(1,), (2,), (3,)]
-            assert db.execute("SELECT max(version) FROM amc_schema_versions").fetchone() == (26,)
+            assert db.execute("SELECT max(version) FROM amc_schema_versions").fetchone() == (TARGET,)
             assert db.execute("SELECT version FROM amc_c3.versions ORDER BY version").fetchall() == [(1,), (2,), (3,), (4,), (5,)]
             assert db.execute(COMMERCIAL_CURRENT).fetchone()[0] and db.execute(DESK_CURRENT).fetchone()[0]
             if line == "a1":
@@ -132,7 +133,7 @@ def run(line):
         with psycopg.connect(dsn) as db:
             assert fingerprint(db) == joined
     runtime.dispose()
-    print(f"PASS {line} {PINS[line]} to core v26, populated table rows",
+    print(f"PASS {line} {PINS[line]} to core v{TARGET}, populated table rows",
           {t: len(rows) for t, rows in before.items()}, "atomic failure, replay and both predecessor refusals")
 
 
