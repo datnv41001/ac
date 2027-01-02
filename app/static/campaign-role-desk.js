@@ -1159,7 +1159,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           if(point?.month!==expected[i])return null;
           const {count:n,sales_vnd:sales,average_vnd:average}=point;
           if(n===null && sales===null && average===null)continue;
-          if(!Number.isSafeInteger(n) || n<0 || !Number.isSafeInteger(sales) || sales<n ||
+          if(!Number.isSafeInteger(n) || n<0 || !Number.isSafeInteger(sales) || sales < n ||
             (!n && sales!==0) || average!==mean(BigInt(sales),BigInt(n)))return null;
           if(i<skip)continue;
           covered++;count+=BigInt(n);gross+=BigInt(sales);
