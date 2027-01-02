@@ -80,7 +80,7 @@ def compose(plan, projection):
     return {
         "version": "department-content-pack/1", "status": "internal_draft", "plan_digest": plan["digest"],
         "plan_id": plan["id"], "plan_revision": plan["revision"], "manifests": plan["manifests"],
-        "objective": plan["objective"], "audience": buyer, "pillars": pillars, "buyer_fields": fields,
+        "objective": plan["objective"], "audience": buyer, "pillars": pillars, "buyer_fields": [f["id"] for f in fields] if contract else list(fields),
         **({"intake_contract_digest": contract["digest"]} if contract else {}),
         "social": [
             {"platform": "LinkedIn", "stage": "consideration", "pillar": pillars[0],

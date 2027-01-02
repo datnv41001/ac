@@ -211,7 +211,8 @@ def test_copy_without_a_form_keeps_the_words_of_the_brief(api):
     plan = course.propose()
     assert not plan.get("intake_contract")
     course.sign(plan)
-    assert "Gửi kèm nơi thực hiện." in str(course.pack(plan))
+    pack = course.pack(plan)
+    assert "Gửi kèm nơi thực hiện." in str(pack) and pack["buyer_fields"] == ["destination"]
 
 
 @pytest.mark.parametrize("moq,largest", [("1", 100), ("20", 2000), ("250", 25000), ("20000000", 999_999_999)])
