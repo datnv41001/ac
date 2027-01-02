@@ -40,7 +40,7 @@ Không nhóm nào vào bộ mặc định: bộ này chạy trên SQLite và kh�
 | C · Cô lập tenant, khách hàng, danh tính, phiên | 2 | 4 | 2 | 0 | 0 |
 | K · Khóa, hàng đợi, worker, phục hồi dữ liệu | 1 | 1 | 0 | 1 | 0 |
 | D · Dữ liệu khách gửi, lỗi trả về, chữ đang gõ | 22 | 45 | 16 | 6 | 0 |
-| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 46 | 80 | 10 | 32 | 4 |
+| N · Nội dung, chiến dịch, nghiên cứu, màn hình khác | 47 | 82 | 10 | 33 | 4 |
 
 Tệp chỉ chạy theo yêu cầu:
 

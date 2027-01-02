@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 205 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 92 tệp khai báo 160 hàm kiểm thử.
+Trong 208 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 93 tệp khai báo 162 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 4 | 4 |
-| Trực tiếp | 87 | 155 |
+| Trực tiếp | 88 | 157 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -74,6 +74,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_quarter_strategy.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_quarter_strategy.py` |
 | `tests/browser_quote_payment.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_quote_payment.py` |
 | `tests/browser_quotes.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_quotes.py` |
+| `tests/browser_request_reading.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_request_reading.py` |
 | `tests/browser_research_instruction.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_research_instruction.py` |
 | `tests/browser_review_scope.py` | 3 | Trực tiếp | `python -m pytest -q -rs tests/browser_review_scope.py` |
 | `tests/browser_revision_rounds.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_revision_rounds.py` |
@@ -218,6 +219,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/knowledge_fixtures.py` | 0 | — | — |
 | `tests/kpi_integrity_browser.py` | 0 | — | — |
 | `tests/measure_failed_answers.py` | 0 | Trực tiếp | `python tests/measure_failed_answers.py` |
+| `tests/measure_queries.py` | 0 | — | `python tests/measure_queries.py` |
 | `tests/mi03_study.py` | 0 | — | `python tests/mi03_study.py` |
 | `tests/mi03_verify.py` | 0 | — | `python tests/mi03_verify.py` |
 | `tests/parallel_model_smoke.py` | 0 | Trực tiếp | `python tests/parallel_model_smoke.py` |
@@ -226,6 +228,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/product_guide_fixtures.py` | 0 | — | — |
 | `tests/registry_model_smoke.py` | 0 | Trực tiếp | `python tests/registry_model_smoke.py` |
 | `tests/registry_upgrade_fixture.py` | 0 | — | — |
+| `tests/request_reading_cases.py` | 0 | — | — |
 | `tests/rolling_upgrade.py` | 0 | — | — |
 | `tests/schema_target.py` | 0 | — | — |
 | `tests/screen_navigation.py` | 0 | — | — |
