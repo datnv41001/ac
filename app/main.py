@@ -38,6 +38,7 @@ from .request_reading import router as request_reading_router
 from .reply_drafts import router as reply_drafts_router
 from .ad_accounts import router as ad_accounts_router
 from .contact_sequences import router as contact_sequences_router
+from .intake_place_desk import router as intake_place_desk_router
 from .lead_desk import router as lead_desk_router
 from .rfq_links import router as rfq_links_router
 from .localization import router as localization_router
@@ -190,6 +191,7 @@ app.include_router(brand_memory_router)
 app.include_router(reply_drafts_router)
 app.include_router(contact_sequences_router)
 app.include_router(lead_desk_router)
+app.include_router(intake_place_desk_router)
 app.include_router(rfq_links_router)
 app.include_router(request_reading_router)
 app.include_router(ad_accounts_router)

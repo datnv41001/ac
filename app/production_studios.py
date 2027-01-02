@@ -23,6 +23,7 @@ from .campaign_planner import active_plan, campaign_store
 from .database import get_db
 from .claim_desk import no_cache
 from .edge_guard import work_limit
+from .intake_places import Carried
 from .knowledge_contracts import Input
 from .knowledge_models import KnowledgeCommand
 from .knowledge_store import canonical, conflict, digest, missing
@@ -58,6 +59,10 @@ class Verdict(Input):
 
 class Visit(Input):
     request_id: UUID
+
+
+class Opening(Visit):
+    source_code: Carried | None = None  # as the link carried it; the form that follows cannot change it
 
 
 class Submit(Visit):
@@ -351,6 +356,7 @@ def intake(tenant, did, pid, body, user, db, *, distribution=None):
     visitor = digest(canonical(["synthetic-visitor", *scope_key]))
     key = "lp:" + digest(canonical([*scope_key, str(body.request_id)]))
     request = body.model_dump(mode="json")
+    code = request.get("source_code") or request.pop("source_code", None)
     if distribution:
         request["distribution"] = distribution
     fp = digest(canonical(request))
@@ -414,7 +420,7 @@ def intake(tenant, did, pid, body, user, db, *, distribution=None):
                                "answers": body.answers, "fields": contract["fields"], "mapped": mapped,
                                "consent": {"purpose": contract["consent"]["purpose"], "granted": body.consent}}
     else:
-        cmd = SessionEvent(**common, kind="session", session_id=identity, actor_key=visitor)
+        cmd = SessionEvent(**common, kind="session", session_id=identity, actor_key=visitor, source_code=code)
         entity, ident, value = crm.observation(cmd, state, plan, store)
     event = operations.append(
         store,
@@ -433,7 +439,7 @@ def intake(tenant, did, pid, body, user, db, *, distribution=None):
 
 
 @router.post("/{pid}/visits")
-def visit(tenant_id: str, did: str, pid: str, body: Visit, user: Actor, db: DB):
+def visit(tenant_id: str, did: str, pid: str, body: Opening, user: Actor, db: DB):
     return intake(tenant_id, did, pid, body, user, db)
 
 

@@ -5,7 +5,8 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from .input_rules import Day, Moment, Stored
-from .knowledge_contracts import Amount, Input, Unit
+from .intake_places import Carried
+from .knowledge_contracts import Amount, Input, Ref, Unit
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
 Money = Annotated[int, Field(strict=True, ge=0, le=9_000_000_000_000)]
@@ -94,6 +95,7 @@ class SessionEvent(Observation):
     session_id: Id
     actor_key: Id  # Synthetic anonymous visitor key; no email or tracking cookie.
     action_id: Id | None = None
+    source_code: Carried | None = None
 
 
 class Appointment(Observation):
@@ -161,6 +163,8 @@ class RFQ(Observation):
     contact_purpose: Literal["quote_request", "none"]
     session_id: Id | None = None
     details: CommercialDetails | None = None
+    place_id: Ref | None = None
+    source_code: Carried | None = None
 
 
 class CompleteRFQ(Command):

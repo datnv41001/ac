@@ -208,7 +208,7 @@ def intake(db, user, tenant, did, pid, ident, body):
 
 
 @router.post("/{ident}/visits")
-def visit(tenant_id: str, did: str, pid: str, ident: str, body: studio.Visit, user: studio.Actor, db: studio.DB):
+def visit(tenant_id: str, did: str, pid: str, ident: str, body: studio.Opening, user: studio.Actor, db: studio.DB):
     return intake(db, user, tenant_id, did, pid, ident, body)
 
 

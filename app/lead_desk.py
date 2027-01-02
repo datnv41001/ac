@@ -14,7 +14,7 @@ from pydantic import AfterValidator, BeforeValidator, EmailStr, Field, model_val
 from sqlalchemy import select, text
 from sqlalchemy.orm import Session
 
-from . import commercial, redaction
+from . import commercial, intake_places, redaction
 from .commercial_models import SowDocument
 from .contact_sequences import Digest, Moment
 from .database import get_db
@@ -93,6 +93,8 @@ class Form(Input):
     email: Mail | None
     need: Annotated[str, Field(min_length=1, max_length=1000, pattern=r"^[^\x00-\x08\x0b-\x1f\x7f]+$")]
     consents: Annotated[list[Consent], Field(max_length=5)]
+    place_id: Ref | None = None
+    source_code: intake_places.Carried | None = None
 
     @model_validator(mode="after")
     def usable(self):
@@ -253,7 +255,7 @@ def _show(s, leads, chosen):
     if s.approver:
         raw = {r.result["form_id"]: {"masked": False, **{k: r.result[k] for k in ("name", "phone", "email", "need")}}
                for r in s.db.scalars(s.query(Record).filter_by(operation=CONTACT))}
-    shown, sows = [], s.sows(chosen)
+    shown, sows, moved = [], s.sows(chosen), intake_places.moves(s)
     for lead in chosen:
         scope, opened, state = None, lead["onboarding"], "new"
         if lead["sow_id"]:
@@ -266,7 +268,9 @@ def _show(s, leads, chosen):
                 stands = "signoff_needed" if not sow["effective"] else "in_force" if same else "terms_changed"
                 opened, state = {**_public(opened), "state": stands}, {"in_force": "onboarding", "terms_changed": "confirm_onboarding"}.get(stands, state)
         forms = [{"id": f["form_id"], **{k: f[k] for k in ("brand_id", "form", "page", "received_at", "matched_on", "differs_on", "by")},
-                  "contact": raw.get(f["form_id"], f["contact"]), "candidates": _current_candidates(f, leads)} for f in lead["forms"]]
+                  "contact": raw.get(f["form_id"], f["contact"]), "candidates": _current_candidates(f, leads),
+                  **intake_places.now_at(f, moved=moved.get(("form", None, f["form_id"]), ())),
+                  "place_moves": [{k: m[k] for k in ("from", "to", "reason", "by", "at")} for m in moved.get(("form", None, f["form_id"]), ())]} for f in lead["forms"]]
         consents, withdrawals = [], []
         for form in lead["forms"]:
             origin = {k: form[k] for k in ("form_id", "form", "page", "brand_id", "received_at")}
@@ -324,15 +328,16 @@ def record(tenant_id: str, client_id: str, body: Form, user=Depends(current_user
         request = s.keyed("request", body.key)
         if any(f["request_key"] == request for lead in leads.values() for f in lead["forms"]):
             conflict("This request is already recorded for this customer")
+        where = intake_places.named(s, body, parse_time(body.received_at))
         match = {k: s.keyed(k, v) for k, v in (("phone", body.phone and phone_key(body.phone)), ("email", body.email and mail_key(body.email))) if v}
         lead_id, matched, differs, candidates = _place(leads, match)
         form_id = new_id()
         s.insert(Record, "restricted", operation=CONTACT, actor=s.actor, key="lead-contact:" + form_id, request_digest=s.keyed("contact", form_id), snapshot_id=None,
                  effective_at=at, queued_at=None, result={"form_id": form_id, **body.model_dump(include={"name", "phone", "email", "need"})})
         return {"n": count + 1, "form_id": form_id, "lead_id": lead_id or new_id(), "joined": bool(lead_id), "matched_on": sorted(matched), "differs_on": differs,
-                "candidates": candidates, "match": match, "request_key": request, "contact": _masked(body), "by": s.actor, "at": stamp(at),
+                "candidates": candidates, "match": match, "request_key": request, "contact": _masked(body), "by": s.actor, "at": stamp(at), **where,
                 **body.model_dump(include={"brand_id", "form", "page", "received_at", "consents"})}, "internal", None
-    return _public(s.command(FORM, body, make, fingerprint_input=s.keyed("form", body.model_dump(mode="json"))))
+    return _public(s.command(FORM, body, make, fingerprint_input=s.keyed("form", {k: v for k, v in body.model_dump(mode="json").items() if v is not None or k not in ("place_id", "source_code")})))
 
 
 @router.post("/{lead_id}/withdrawals", status_code=201)

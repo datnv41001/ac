@@ -1,6 +1,7 @@
 """RFQ intake, Sales decisions and reconciled simulated revenue. No external adapter."""
 from decimal import Decimal
 
+from . import intake_places
 from .campaign_operations_contracts import CompleteRFQ, Consultation, RFQ, Sales, SessionEvent
 from .knowledge_store import aware, conflict, parse_time, stamp
 from .models import Membership
@@ -74,7 +75,8 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
             if cmd.occurred_at < parse_time(action["executed_at"]):
                 conflict("Session precedes simulated execution")
         return "sessions", cmd.session_id, {"id": cmd.session_id, "visitor": cmd.actor_key, "action_id": cmd.action_id,
-                                           "occurred_at": stamp(cmd.occurred_at), "plan_id": plan["id"]}
+                                           "occurred_at": stamp(cmd.occurred_at), "plan_id": plan["id"],
+                                           **intake_places.named(store, cmd, cmd.occurred_at)}
     if isinstance(cmd, RFQ):
         if plan["buyer_action"]!="rfq" and "rfq" not in plan.get("secondary_conversions",[]):
             conflict("Quote intake requires a primary or explicitly approved secondary RFQ conversion")
@@ -86,7 +88,7 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
                "product_id": cmd.product_id, "unit": cmd.unit, "occurred_at": stamp(cmd.occurred_at),
                "last_event_at": stamp(cmd.occurred_at), **quantity_fields(cmd, cmd.unit),
                "assignee_id": None, "gross_vnd": 0, "refunded_vnd": 0, "sales_accepted": False,
-               "quoted": False, "ordered": False, "confirmed": False, "feedback": []}
+               "quoted": False, "ordered": False, "confirmed": False, "feedback": [], **intake_places.named(store, cmd, cmd.occurred_at)}
         if plan.get("intake_contract", {}).get("action") == "rfq":
             row["minimum_order_quantities"] = plan["intake_contract"]["qualification"]["minimum_order_quantities"]
         row["missing"] = missing_fields(row)
@@ -198,10 +200,15 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
     return "leads", cmd.rfq_id, row
 
 
+def counts(lead):
+    """Its money is part of the net revenue."""
+    return lead["confirmed"] and lead["state"] != "cancelled"
+
+
 def reconcile(state):
     from .campaign_operations_appointments import summary as appointment_summary
     leads, actions, sessions = state["leads"].values(), state["actions"], state["sessions"]
-    confirmed = [lead for lead in leads if lead["confirmed"] and lead["state"] != "cancelled"]
+    confirmed = [lead for lead in leads if counts(lead)]
     undocumented = [lead for lead in leads if without_document(lead)]
     def attribution(lead):
         # Resolve delayed session intake at report time, with plan and occurrence-time checks.
