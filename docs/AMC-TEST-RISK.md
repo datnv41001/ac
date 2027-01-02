@@ -56,7 +56,7 @@ Danh sách từng tệp và lệnh chạy: [AMC-TEST-DISCOVERY.md](AMC-TEST-DISC
 
 ## Thời gian của một lần đẩy
 
-Trước thay đổi, lượt đẩy 53233754443 ngày 02/01/2027 mất 14 phút 41 giây, job lâu nhất là `quick`. `isolation` và `browser-screens` chạy song song với `quick`. Thời gian sau thay đổi: chưa đo trên GitHub.
+Trước thay đổi, lượt đẩy 53233754443 ngày 02/01/2027 mất 14 phút 41 giây, job lâu nhất là `quick`. `isolation` và `browser-screens` chạy song song với `quick`. Sau thay đổi, lượt 521 (53272874137, commit 77e35eed) mất 15 phút 10 giây; `quick` vẫn lâu nhất, 15 phút 8 giây. `isolation` 10 phút 30 giây, `browser-screens` 7 phút 38 giây, `navigation-history` 6 phút 18 giây. Lượt đầy đủ 522 (53272897521) mất 27 phút 53 giây.
 
 ## Giữ cho bảng đúng
 

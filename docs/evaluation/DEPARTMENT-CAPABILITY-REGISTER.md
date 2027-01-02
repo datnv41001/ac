@@ -45,7 +45,7 @@ Ba đợt chạy của WF-03 và WF-13 chỉ lưu số tổng trong `docs/evalua
 | vai trò | `role_id` | 11/11 | 6, ví dụ tests/test_registry.py::test_node_budget_receipt_refund_and_trace | đạt, có PostgreSQL |
 | mục tiêu | `objective` | 11/11 | 5, ví dụ tests/test_strategy_runtime_handoff.py::test_runtime_edits_qualified_decisions_and_recipient | đạt, có PostgreSQL |
 | phạm vi trách nhiệm | `forbidden_actions` | 11/11 | 6, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
-| công cụ được phép | `tools` | 11/11 | 4, ví dụ tests/test_tool_broker.py::test_an_invocation_calls_only_the_approved_tools_of_its_role_and_every_call_is_recorded | đạt |
+| công cụ được phép | `tools` | 11/11 | 4, ví dụ tests/test_tool_broker.py::test_an_invocation_calls_only_the_approved_tools_of_its_role_and_every_call_is_recorded | đạt, có PostgreSQL |
 | dữ liệu được phép truy cập | `release.knowledge_projection` | 11/11 | 4, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
 | đầu vào | `inputs` | 11/11 | 3, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
 | đầu ra | `outputs`, `output_schema` | 11/11 | 5, ví dụ tests/test_role_qa.py::test_labelled_role_findings | đạt, có PostgreSQL |
@@ -90,7 +90,7 @@ Ba đợt chạy của WF-03 và WF-13 chỉ lưu số tổng trong `docs/evalua
 | hủy tác vụ | 5, ví dụ tests/test_campaign_operations.py::test_paid_reservation_stale_approval_and_retry_limits | đạt, có PostgreSQL |
 | audit log | 8, ví dụ tests/test_support_desk.py::test_every_staff_write_leaves_one_audit_event_and_a_client_write_leaves_none | đạt, có PostgreSQL |
 | theo dõi chi phí | 5, ví dụ tests/test_workforce.py::test_brief_worker_and_approved_asset | đạt, có PostgreSQL |
-| fallback và định tuyến mô hình | 11, ví dụ tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields | đạt |
+| fallback và định tuyến mô hình | 11, ví dụ tests/test_adapter_fingerprint.py::test_changed_runtime_with_same_legacy_digest_yields | đạt, có PostgreSQL |
 | quyền theo workspace | 5, ví dụ tests/test_business_workspace.py::test_staff_roles_tenant_client_and_private_draft | đạt, có PostgreSQL |
 
 #### So với mốc tất định

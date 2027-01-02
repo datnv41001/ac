@@ -4,7 +4,7 @@
 
 Xem [P00–P12 và bản đồ V2.0](AMC-ROADMAP.md#ms146), [danh mục V1](AMC-WORK-BREAKDOWN.md) và [ma trận quy trình](AMC-WORKFLOW-MATRIX.md).
 
-Điểm vào là [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md), [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md) và [sổ hiện hành](AMC-AUTO-DEV-LEDGER.md). Bốn tầng được mô tả trong quy chế. Lấy việc ở mục 0, đối chiếu các phần 7–11, lưu trữ và Git. [HANDOFF](../HANDOFF.md) hướng dẫn tiếp nhận.
+Điểm vào là [quy chế](AMC-AUTO-DEV-INSTRUCTIONS.md), [Master Prompt V2.0](AMC-MASTER-PROMPT-V2.0.md) và [sổ hiện hành](AMC-AUTO-DEV-LEDGER.md) và [bảng việc chung của hai AI](AMC-WORK-BOARD.md). Bốn tầng được mô tả trong quy chế. Lấy việc ở mục 0, đối chiếu các phần 7–11, lưu trữ và Git. [HANDOFF](../HANDOFF.md) hướng dẫn tiếp nhận.
 
 | Loại tri thức | Nơi cập nhật khi thay đổi |
 |---|---|

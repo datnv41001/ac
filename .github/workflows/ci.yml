@@ -10,6 +10,7 @@ on:
       - 'docs/AMC-AUTO-DEV-LEDGER.md'
       - 'docs/AMC-AUTO-DEV-ARCHIVE.md'
       - 'docs/AMC-LEDGER-HISTORY-*.md'
+      - 'docs/AMC-WORK-BOARD.*'
   pull_request:
   workflow_dispatch:
 
@@ -442,7 +443,7 @@ jobs:
         revision: *revisions
         sweep: ['1/4', '2/4', '3/4', '4/4']
     runs-on: ubuntu-latest
-    timeout-minutes: 60  # first runs; tighten once measured
+    timeout-minutes: 20  # measured: 5 to 8 minutes a part (runs 520 and 522)
     steps:
       - uses: actions/checkout@v4
         with:
