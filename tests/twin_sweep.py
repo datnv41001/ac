@@ -388,8 +388,13 @@ class Memory:
             names = [row[0] for row in other.execute("SELECT name FROM sqlite_master WHERE type='table'")]
             counts.append({name: sorted(map(repr, other.execute(f'SELECT * FROM "{name}"'))) for name in names})
             other.close()
+        # Put back by a backup, which makes the connection prepare its cached statements again. To deserialize into a connection in use leaves
+        # them pointing at the schema that is gone; Python crashed there on Linux (GitHub run 520).
         self.raw.rollback()
-        self.raw.deserialize(before)
+        saved = sqlite3.connect(":memory:")
+        saved.deserialize(before)
+        saved.backup(self.raw)
+        saved.close()
         return sorted(name for name in counts[1] if counts[0].get(name) != counts[1][name] and name not in LIMITS)
 
 
