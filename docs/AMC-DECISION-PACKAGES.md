@@ -15,6 +15,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
 | XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | MS147 đã áp dụng quy chế trong repo. Quyền Git từ xa và CI cần xác minh riêng |
 | XD-09 | Tạm ngưng một tổ chức | **Đã quyết ngày 02/01/2027: phương án A.** Ghi «chưa áp dụng»; làm B trước khi nhận tổ chức bên ngoài đầu tiên |
+| XD-10 | Sao lưu dữ liệu sản phẩm, thời hạn giữ và người ký mở lại (R71-01) | Đủ số đo lab; chờ quyết. Phục hồi vẫn bị khóa |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -179,6 +180,26 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 9. Chủ tổ chức, quản trị của tổ chức và tổ chức khác không tạm ngưng hay mở lại được.
 10. Mở lại thì đúng những quyền cũ quay về. Thiết bị và lời mời đã thu hồi trước đó không sống lại.
 11. Không đọc được trạng thái thì coi như đang bị ngưng.
+
+## XD-10 · Sao lưu dữ liệu, thời hạn giữ và người ký mở lại (R71-01)
+
+**Hiện chưa có lịch sao lưu cơ sở dữ liệu của sản phẩm.** Repo chỉ có lệnh sao lưu một lần trước khi nâng cấp ([SERVER.md](SERVER.md)) và bản sao mã nguồn. Các con số dưới đây là đề xuất, chưa phải quy định. Thời hạn theo luật cần luật sư.
+
+**Câu hỏi cho chủ dự án.** Bao lâu sao một lần? Giữ bản sao bao lâu? Ai ký mở lại sau phục hồi, và ai thay người đó?
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | Lab cho thấy câu trả lời thô và bản yêu cầu rời bảng hàng chờ đúng hạn, nhưng bản sao lấy trước lúc xóa vẫn giữ chúng, và phục hồi bản đó đưa chúng trở lại. Bản sao cũng không biết giá, quyền và lời từ chối nhận tin đã đổi sau lúc sao. [Số đo](evaluation/bounded-operations/RETENTION.md) |
+| Vì sao quyền hiện tại không đủ | Lịch sao lưu và nơi cất thuộc hạ tầng. Thời hạn giữ là quyết định kinh doanh và pháp lý. Mở lại sau phục hồi cần người có thẩm quyền ký. Lab không có nguồn độc lập với bản sao để đối chiếu. |
+| Phương án | **Nhịp sao.** A: mỗi ngày làm việc một bản sau giờ làm và một bản trước mỗi lần nâng cấp, mất nhiều nhất một ngày làm việc. B: chỉ sao trước khi nâng cấp như nay, có thể mất mọi việc từ lần đó. C: ghi liên tục để lùi về từng phút, mất ít nhất nhưng thêm một kho chứa mọi thay đổi, kể cả văn bản đã xóa.<br>**Thời hạn giữ bản sao.** 7 ngày: văn bản đã xóa hết sớm, lỗi phát hiện sau một tuần thì không còn bản để lùi. 30 ngày: lùi được lỗi phát hiện cuối tháng, văn bản và liên hệ đã rút còn nằm trong bản sao tới 30 ngày. 90 ngày: lùi xa hơn, phải bảo vệ và đối chiếu nhiều hơn. |
+| Phương án đề xuất | Nhịp A, giữ 30 ngày, mỗi bản có mã hóa và một bản ngoài máy chính. Người ký là trưởng bộ phận. Người thay được nêu tên trước bằng văn bản. Người phục hồi không tự ký. Mở lại theo ba bậc ở [trang vận hành](evaluation/bounded-operations/RESTORE-OPERATOR.md). |
+| Chi phí | Chỗ chứa và công chạy hằng ngày: chưa đo. Công đối chiếu sau phục hồi: chưa đo, tăng theo tuổi của bản sao. |
+| Rủi ro | Bản sao lộ thì lộ cả dữ liệu đã xóa. Danh sách từ chối nhận tin nhập lại bị thiếu. Chọn nguồn đối chiếu nằm cùng máy với bản gốc thì mất cùng lúc. |
+| Phạm vi quyền cần bổ sung | Nơi cất bản sao và khóa mã hóa; quyền chạy sao lưu theo lịch; tên người ký và người thay; tên người giữ danh sách từ chối nhận tin; nguồn đối chiếu độc lập do người phụ trách tri thức chọn. |
+| Tiêu chí nghiệm thu | Một bản sao theo lịch được phục hồi trên hạ tầng đích. Mọi mục ở trang vận hành có người làm và bằng chứng. Ca thu hồi sau bản sao vẫn bị chặn trước lần phát việc đầu tiên. Đo được phần mất và thời gian mở lại. |
+| Điều kiện dừng | Thiếu một phạm vi trong lịch sử sau bản sao, không chứng minh được cách ly, hoặc không có người ký: giữ khóa. |
+| Rollback | Giữ nguyên dữ liệu cũ và bản sao gốc. Xóa cơ sở dữ liệu phục hồi thử. Đổi nhịp hoặc thời hạn không cần đổi mã. |
+| Việc tiếp tục được khi chưa duyệt | Xóa văn bản quá hạn trong bảng hàng chờ, kiểm thử trong lab, mọi việc không cần phục hồi. |
 
 ## Số đo máy phát triển
 

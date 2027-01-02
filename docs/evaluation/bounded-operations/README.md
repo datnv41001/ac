@@ -1,5 +1,7 @@
 # Qualification vận hành giới hạn · AMC-OPS-QUAL-01A
 
+**02/01/2027 · R71-01 vẫn OPEN.** [Văn bản thô nằm lại bao lâu](RETENTION.md): số đo lab khi bộ điều phối dừng, khóa kéo dài, dồn việc, và trong bản sao. [Một trang cho người phục hồi dữ liệu](RESTORE-OPERATOR.md).
+
 **Renderer phase 1 · PASS.** Independent review accepted 24/24 batches, 36/36 committed previews and 56/56 cross-tenant probes at concurrency 1/2. The [Cloud Lab index](cloud-lab/README.md) preserves all four original archives, scope limits and decision history. Restore remains BLOCKED.
 
 **Lịch sử Mailbox B · lượt B · 20261130T113745Z.** Cluster disposable tại tested main `7695565d` đã chạy 6/6 mục tiêu và 4/4 đối chứng. PASS_WITH_CONDITIONS trong lab. Preflight lịch sử bên dưới và lượt A dừng ở SID vẫn giữ kết quả BLOCKED. [Ma trận](mailbox-b/REVIEW.md) · [Manifest lượt B](mailbox-b/MANIFEST.json) · [Renderer](mailbox-b/RENDERER-TASK.md) · [Restore Authority](mailbox-b/RESTORE-AUTHORITY.md)
