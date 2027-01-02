@@ -30,7 +30,7 @@ from uuid import uuid4
 
 import pytest
 from agency_fixtures import account, create
-from app import c3_assets
+from app import c3_assets, c3_studio
 from app.workforce_gateway import GatewayError, infer
 from browser_strategy_model_return import RUN, PlanLab, model_facts
 from evaluation.c3.recovery_fixture import resolve_unit
@@ -112,6 +112,9 @@ def one_return(api, url, model, source, number, folder, call=infer, cache=""):
         snapshots, _ = prepare_inputs(api, owner, recipient, client_row["id"], brand["id"], campaign["id"], case, workflows=(c3_assets.RESEARCH,), fact_list=case["facts"],
                                       before_manifest=state_the_unit if vague else None)
         facts["projection"] = [{key: fact.get(key) for key in ("id", "category", "wording", "qualifiers")} for fact in snapshots[0]["projection"]["facts"]]
+        # What the Studio writes for this brief with no model at all, judged by the same check as the model's draft.
+        template = c3_studio.compose(c3_assets.RESEARCH, snapshots[0]["projection"])
+        facts["baseline"] = {"groups": template, "quality_issues": c3_studio.quality_issues(c3_assets.RESEARCH, template, snapshots[0]["projection"])}
         root = base + "/campaigns/" + campaign["id"] + "/engine"
         plan = create(api, root + "/plans", owner, {"expected_revision": 0, "key": uuid4().hex, "duration_days": 14, "budget_vnd": 50000, "target_outcome": case["kpi"],
                                                     "manifest_ids": [snapshots[0]["id"]]})
