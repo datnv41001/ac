@@ -7,6 +7,19 @@
 3. **Lưu đề xuất điều chỉnh** tạo bốn bản nháp trong cùng giao dịch. Các bản ghi gồm chào giá, nguồn xác nhận, liên kết bằng chứng và nhận định. Khi chính sách yêu cầu người duyệt nghiệp vụ độc lập, người đó đăng nhập, chọn đúng thương hiệu, mở **Nguồn và nhận định → Duyệt đơn vị bán**, đọc điều khoản và nguồn, ghi lý do rồi xác nhận. Danh sách này chỉ hiển thị nội dung thương mại cần duyệt. Với thẻ thuộc loại được phép tự duyệt, người có quyền có thể hoàn tất ngay trong brief.
 4. Tác giả mở lại brief, chọn **Tiếp tục sau khi sửa đơn vị bán**, sau đó chọn nhiệm vụ có nhãn **dùng giá đã duyệt**. AMC nạp lại lựa chọn từ máy chủ, thay đúng mã nhận định vừa duyệt và kiểm tra lại toàn bộ căn cứ. Bản giao mới dùng manifest mới. Phiên bản cũ cùng các bằng chứng và bản giao đã ghim tiếp tục truy xuất được trong lịch sử.
 
+## Vì sao không nhận đơn vị «dịch vụ» (AD-49, ngày 02/01/2027)
+
+Mười trên 25 brief WF-03 của bộ `holdout-v1.json` ghi giá theo đơn vị `service`, nên không vào thẳng quy trình được. Sổ nêu hai cách: sửa bộ đề, hoặc nhận đơn vị này. Nhóm chọn giữ nguyên cả hai và dùng bước làm rõ ở trên.
+
+- «117.000 VND / dịch vụ» không cho khách biết trả theo lượt, theo người hay theo tháng. Quy tắc đơn vị chính xác ngăn câu đó lên bản gửi khách.
+- Cả mười thẻ giá đều ghi đơn vị thật: năm thẻ «/lượt», năm thẻ «/người». Người làm đọc thẻ rồi chọn, người thứ hai duyệt. Thẻ chỉ ghi «/dịch vụ», «/gói» hoặc không ghi đơn vị thì dừng lại để hỏi.
+- Mỗi giá chỉ hỏi một lần. Sau khi duyệt, brief sau của thương hiệu chỉ thấy thẻ đã sửa.
+- Bộ đề giữ nguyên SHA-256 `c497ff70…`. Báo cáo đếm riêng các brief phải làm rõ trước khi chạy.
+
+Ở màn **Danh mục, điều khoản và mục tiêu**, danh sách đơn vị của giá bán trước đây thiếu «Lượt», nên người nhập giá dịch vụ dễ chọn «Dịch vụ». Danh sách giờ có đủ các đơn vị sản phẩm nhận, và «Dịch vụ (chưa rõ cách tính)» đứng cuối. Phép thử: `tests/test_benchmark_unit_step.py`, `tests/browser_price_form.py`.
+
+Chưa có: đơn vị theo gói hoặc dự án, theo giờ, theo buổi. Nên hỏi người dùng trước khi có khách đầu tiên bán theo các đơn vị này.
+
 ## Giao nhiệm vụ có ý định cụ thể
 
 Mẫu nội bộ và mẫu gửi khách tạo hợp đồng `amc.task-intent/2`. Người giao chọn hành động mua, cách diễn đạt và, khi cần, loại thông tin người mua gửi. Ví dụ, “gửi ảnh đầu kéo để báo phí” dùng `rfq` và `photo`. “Gửi lựa chọn mẫu thêu” dùng `select_sample` và `sample_choice`. Hành động, cách diễn đạt và loại thông tin được ghim với brief và chuyển vào đầu vào của vai trò Content/SEO dưới dạng giá trị đã liệt kê trước. Bảng thuật ngữ Việt–Anh nằm trong `app/c3_actions.py`. Hợp đồng v1 và các nhiệm vụ đã chạy vẫn dùng cấu trúc đã lưu. Bản v2 cần WF-03@3 hoặc WF-13@6.
