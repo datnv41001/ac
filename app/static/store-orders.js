@@ -100,7 +100,7 @@ function createStoreOrders(api, workspace) {
     }catch(error){if(mine===turn){preview.replaceChildren();notice.textContent=problem(error);}}
   }
   function drawPreview(body,answer) {
-    const open=new Map(answer.questions.map(item=>[item.about,item.examples||[]])), again=change=>check({...body,...change});
+    const open=new Map(answer.questions.map(item=>[item.about,item.examples||[]])), again=change=>check({...body,reconciled:false,...change}); // another reading has other changes, nobody compared those yet
     preview.replaceChildren();
     const title=add(preview,'h3','Hệ thống đọc tệp này như sau');title.tabIndex=-1;
     // Another choice is not the reading on the screen: only a new reading can be saved.
@@ -167,7 +167,7 @@ function createStoreOrders(api, workspace) {
       }
       label.className='store-tick';preview.append(label);
       label.append(tick,'Tôi đã đối chiếu, tính theo tệp mới. Nếu không chọn, các đơn này giữ số cũ và chờ bạn quyết sau.');
-      tick.onchange=()=>again({reconciled:tick.checked});
+      tick.onchange=()=>{preview.querySelector('.store-save')?.remove();again({reconciled:tick.checked});};
     }
     if(answer.unknown_places.length)bullets(preview,answer.unknown_places.length+' mã chưa rõ nơi, đơn vẫn được nhận',answer.unknown_places.map(item=>(item.code==='?' ? 'Mã không hợp lệ' : item.code)+': '+item.lines+' dòng'));
     if(answer.apart.length)bullets(preview,answer.apart.length+' đơn trong tệp có phần để riêng',answer.apart.map(item=>item.code+': '+reasons(item)));

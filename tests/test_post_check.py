@@ -142,15 +142,24 @@ def test_an_offer_of_other_goods_says_nothing_about_the_one_that_is_over(desk):
     desk.offer(700_000, goods=desk.table, subject="table", valid_until=in_days(9))
     late = {"publish_at": in_days(3)}
     for text in ("Ghế gỗ sồi đang có ưu đãi. Bàn trà cũng có mẫu mới.", "Bàn trà cũng có mẫu mới. Ghế gỗ sồi đang có ưu đãi.",
-                 "Ghế gỗ sồi rất đẹp. Đang có ưu đãi! Bàn trà cũng có mẫu mới.", "Ưu đãi cho Ghế gỗ sồi, Bàn trà.", "Ưu đãi lớn!\nGhế gỗ sồi và Bàn trà."):
+                 "Ghế gỗ sồi rất đẹp. Đang có ưu đãi! Bàn trà cũng có mẫu mới.", "Ưu đãi cho Ghế gỗ sồi, Bàn trà.", "Ưu đãi lớn!\nGhế gỗ sồi và Bàn trà.",
+                 "Ưu đãi lớn!\nBàn trà và Ghế gỗ sồi."):
         held = [(row["issue"], row["item"]) for row in desk.told(text, **late) if row["state"] == "held"]
         assert held == [("promotion_over", "Ghế gỗ sồi")], text
+    for text in ("KHUYẾN MÃI THÁNG 1\n- Bàn trà\n- Ghế gỗ sồi", "Khuyến mãi tháng 1:\nBàn trà\nGhế gỗ sồi", "Ưu đãi cuối tuần, Ghế gỗ sồi mẫu mới rất đẹp.",
+                 "Bàn trà và Ghế gỗ sồi, tất cả đang giảm giá.", "Bàn trà đã hết ưu đãi. Ghế gỗ sồi rất đẹp. Đang giảm ngay 20%!",
+                 "Ghế gỗ sồi giảm 12,5%.", "Ghế gỗ sồi mua 1 tặng 1."):
+        assert ("promotion_over", "Ghế gỗ sồi") in [(row["issue"], row["item"]) for row in desk.told(text, **late) if row["state"] == "held"], text
+    for text in ("Bàn trà đang ưu đãi, đặt cạnh Ghế gỗ sồi rất hợp.", "Ghế gỗ sồi đã hết ưu đãi. Bàn trà đang giảm giá.",
+                 "Bàn trà đang ưu đãi.\nGhế gỗ sồi mẫu mới đã về.\n#sale"):
+        rows = desk.told(text, **late)
+        assert "held" not in [row["state"] for row in rows] and ("promotion_ok", "match") in issues(rows), text
     card = desk.ready("Ghế gỗ sồi đang có ưu đãi. Bàn trà cũng có mẫu mới.", **late)
     assert desk.move(desk.lan, card, "scheduled").status_code == 409
     # the promotion is for the goods that still have it: the other one is only mentioned
     assert issues(desk.told("Bàn trà đang có ưu đãi. Ghế gỗ sồi cũng có mẫu mới.", **late)) == [("promotion_ok", "match")]
     # nobody can tell for whom a promotion without goods is meant, so a person looks
-    assert issues(desk.told("Ưu đãi lớn!\nBàn trà và Ghế gỗ sồi.", **late)) == [("promotion_ok", "match"), ("promotion_over", "ask")]
+    assert issues(desk.told("Ưu đãi lớn!\nBàn trà mới về. Ghế gỗ sồi rất đẹp.", **late)) == [("promotion_ok", "match"), ("promotion_over", "ask")]
 
 
 def test_a_price_without_a_source_is_never_fine(desk):

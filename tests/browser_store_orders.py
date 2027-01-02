@@ -145,6 +145,26 @@ def test_an_admin_imports_compares_and_decides_about_shop_orders(api, width):  #
             tick.press("Space")
             expect(tick).to_be_checked()
             expect(tick).to_be_enabled()
+            expect(save).to_have_count(1)
+
+            # While a new reading is on its way nothing can be saved, and another meaning of a status takes the tick back.
+            waits = []
+            page.route("**/store-orders/check", lambda route: waits.append(route))
+            tick.press("Space")
+            expect(save).to_have_count(0)
+            page.wait_for_timeout(200)
+            page.unroute("**/store-orders/check")
+            assert waits.pop().request.post_data_json["reconciled"] is False
+            check(many(5000), "2026-05-31T09:00")
+            for _ in range(2):
+                further.press("Enter")
+            tick.press("Space")
+            expect(tick).to_be_checked()
+            expect(save).to_have_count(1)  # the new reading is on the screen
+            desk.locator("summary").filter(has_text="Trạng thái trong tệp nghĩa là gì").press("Enter")
+            desk.get_by_role("button", name="Đọc lại theo các nghĩa này").press("Enter")
+            expect(tick).not_to_be_checked()
+            expect(tick).to_be_disabled()
 
             # A suspected pair is a question with two answers. The server side of it is tests/test_store_orders.py; here the answer is only shown and sent.
             pair, sent = {"campaign_id": "0" * 36, "rfq_id": "don-amc-1"}, []
