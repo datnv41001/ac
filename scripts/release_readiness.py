@@ -61,8 +61,8 @@ GATES = {
              "AMC-DECISION-PACKAGES.md#xd-06--nâng-bản-ghim-có-bản-vá-bảo-mật-và-khóa-gói-bằng-mã-băm", "Chủ dự án · XD-06"),
     "G-KH": ("Khóa của lab trong kho mã", "Ngày 25/12/2026 kho mở công khai và có khóa của lab. Chưa xác minh lại sau ngày đó.",
              "AMC-DECISION-PACKAGES.md#xd-07--kho-github-đang-công-khai-có-khóa-của-lab", "Chủ dự án · XD-07"),
-    "G-TN": ("Tạm ngưng một doanh nghiệp", "Chưa có trạng thái này, nên chưa có phép thử rằng mọi thao tác bị chặn.",
-             "AMC-SECURITY-NEGATIVE-TEST-MATRIX.md", "Chủ dự án · XD-09"),
+    "G-TN": ("Tạm ngưng một doanh nghiệp", "Chưa đạt cho phát hành ra ngoài. Đã quyết ngày 02/01/2027: chưa áp dụng khi dùng nội bộ; phải có trạng thái này và phép thử trước khi nhận tổ chức bên ngoài đầu tiên.",
+             "AMC-SECURITY-NEGATIVE-TEST-MATRIX.md", "Chủ dự án giao việc, đội phát triển làm · XD-09, đã quyết"),
     "G-KT": ("Việc kỹ thuật còn dở", "Còn việc về che dữ liệu cá nhân trong nhật ký, quyền sau phục hồi, phép thử quyền và nâng cấp. Trạng thái từng việc ở mục 7 của sổ.",
              "AMC-AUTO-DEV-LEDGER.md", "Đội phát triển"),
 }

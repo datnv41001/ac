@@ -49,10 +49,15 @@ Không có bài nào được đăng, thư nào được gửi hoặc khoản ti
 | 2 | [XD-01](AMC-DECISION-PACKAGES.md#xd-01--sao-lưu-ngoài-ổ-đĩa) · Sao lưu ngoài máy | Chỉ định một ổ ngoài để chép bằng chứng và nhật ký. | Mã đã có trên GitHub. Bằng chứng vẫn chỉ nằm trên một ổ đĩa. |
 | 3 | [XD-06](AMC-DECISION-PACKAGES.md#xd-06--nâng-bản-ghim-có-bản-vá-bảo-mật-và-khóa-gói-bằng-mã-băm) · Bản vá bảo mật | Duyệt phương án C, nâng cả bốn gói trong một lần. | Không tốn tiền. Mọi kiểm tra sau đó phải chạy trên bản đã vá. |
 | 4 | [XD-02](AMC-DECISION-PACKAGES.md#xd-02--model-mạnh-hơn-và-phần-cứng) · Mô hình AI mạnh hơn | Cho tải mô hình 7B chạy trên máy này để đo. | Không có phí nhà cung cấp. Chưa đo thì chưa nên mời người dùng thử phần AI. |
-| 5 | [XD-09](AMC-DECISION-PACKAGES.md) · Tạm ngưng một doanh nghiệp | Ghi «chưa áp dụng» bây giờ. Làm trạng thái tạm ngưng trước khi nhận tổ chức bên ngoài đầu tiên. | Hiện chưa có tổ chức bên ngoài để tạm ngưng. Cổng này vẫn mở cho tới khi làm xong. |
-| 6 | [XD-03](AMC-DECISION-PACKAGES.md#xd-03--pilot-nghiệp-vụ-wf-06-tại-quầy) · Một ca dùng thật | Tiếp tục diễn tập. Duyệt một ca H801 khi đủ người, nguồn và ngân sách. | Đây là đường duy nhất lên L4. |
-| 7 | XD-05 · Môi trường chạy thật và đánh giá độc lập | Cho phép lập gói quyết định. Chưa cần chi tiền. | Các việc gói này chờ (AD-16 đến AD-18) đã xong trong phòng thử. |
-| 8 | XD-04 · Kênh, thanh toán và pháp lý thật | Cho phép lập gói quyết định sau mục 7. | Chỉ nối kênh thật khi đã có nơi chạy an toàn. |
+| 5 | [XD-03](AMC-DECISION-PACKAGES.md#xd-03--pilot-nghiệp-vụ-wf-06-tại-quầy) · Một ca dùng thật | Tiếp tục diễn tập. Duyệt một ca H801 khi đủ người, nguồn và ngân sách. | Đây là đường duy nhất lên L4. |
+| 6 | XD-05 · Môi trường chạy thật và đánh giá độc lập | Cho phép lập gói quyết định. Chưa cần chi tiền. | Các việc gói này chờ (AD-16 đến AD-18) đã xong trong phòng thử. |
+| 7 | XD-04 · Kênh, thanh toán và pháp lý thật | Cho phép lập gói quyết định sau mục 6. | Chỉ nối kênh thật khi đã có nơi chạy an toàn. |
+
+## Việc chủ dự án đã quyết
+
+| Ngày | Việc | Quyết định | Điều kiện còn lại |
+|---|---|---|---|
+| 02/01/2027 | [XD-09](AMC-DECISION-PACKAGES.md) · Tạm ngưng một tổ chức | Phương án A: ghi «chưa áp dụng» khi chỉ phục vụ phòng marketing của chủ dự án. | Phải làm xong phương án B trước khi nhận tổ chức bên ngoài đầu tiên. Cho tới lúc đó, cổng này chưa đạt cho phát hành ra ngoài. |
 
 ## Cách đọc ba bảng
 
@@ -81,7 +86,7 @@ Các cổng G-NT, G-HT, G-BM, G-VA, G-KH, G-PL, G-TN, G-PH, G-TAI, G-KT chặn v
 | G-BM | Đánh giá bảo mật độc lập | Mọi kiểm tra hiện có do cùng vòng phát triển làm. [Căn cứ](AMC-THREAT-MODEL-STAGE3.md) | Chủ dự án · XD-05, chưa lập gói |
 | G-VA | Bản vá bảo mật của thư viện | PostgreSQL, Starlette, SQLAlchemy và Pillow còn ở bản có cảnh báo. [Căn cứ](AMC-DECISION-PACKAGES.md#xd-06--nâng-bản-ghim-có-bản-vá-bảo-mật-và-khóa-gói-bằng-mã-băm) | Chủ dự án · XD-06 |
 | G-KH | Khóa của lab trong kho mã | Ngày 25/12/2026 kho mở công khai và có khóa của lab. Chưa xác minh lại sau ngày đó. [Căn cứ](AMC-DECISION-PACKAGES.md#xd-07--kho-github-đang-công-khai-có-khóa-của-lab) | Chủ dự án · XD-07 |
-| G-TN | Tạm ngưng một doanh nghiệp | Chưa có trạng thái này, nên chưa có phép thử rằng mọi thao tác bị chặn. [Căn cứ](AMC-SECURITY-NEGATIVE-TEST-MATRIX.md) | Chủ dự án · XD-09 |
+| G-TN | Tạm ngưng một doanh nghiệp | Chưa đạt cho phát hành ra ngoài. Đã quyết ngày 02/01/2027: chưa áp dụng khi dùng nội bộ; phải có trạng thái này và phép thử trước khi nhận tổ chức bên ngoài đầu tiên. [Căn cứ](AMC-SECURITY-NEGATIVE-TEST-MATRIX.md) | Chủ dự án giao việc, đội phát triển làm · XD-09, đã quyết |
 | G-KT | Việc kỹ thuật còn dở | Còn việc về che dữ liệu cá nhân trong nhật ký, quyền sau phục hồi, phép thử quyền và nâng cấp. Trạng thái từng việc ở mục 7 của sổ. [Căn cứ](AMC-AUTO-DEV-LEDGER.md) | Đội phát triển |
 
 ### 49 module
