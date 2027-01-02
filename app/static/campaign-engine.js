@@ -473,7 +473,7 @@ function createCampaignEngine(api,readArea,writeArea) {
       const form=add(details(sales,'Ghi nhận yêu cầu báo giá'),'form');
       const id=field(form,'Mã yêu cầu','text'),qty=field(form,'Số lượng ('+plan.selling_unit+')','number','',false);
       qty.min='0.001';qty.step='any';
-      const loc=field(form,'Địa bàn giao','text','',false),day=field(form,'Ngày cần hàng','date','',false);
+      const loc=field(form,'Nơi nhận hoặc thực hiện','text','',false),day=field(form,'Ngày cần','date','',false);
       const purpose=pick(form,'Mục đích liên hệ do khách chọn',[['none','Chưa được phép phản hồi'],['quote_request','Phản hồi yêu cầu báo giá']]);
       const extras=commercialDetails(form,plan.selling_unit);
       const session=pick(form,'Nguồn phiên truy cập',[['','Chưa rõ nguồn'],...ops.sessions.filter(s=>s.plan_id===plan.id).map(s=>[s.id,s.id])]);
@@ -491,7 +491,7 @@ function createCampaignEngine(api,readArea,writeArea) {
       if(lead.state==='received') {
         const form=add(details(summary,'Bổ sung thông tin theo yêu cầu của khách'),'form');
         const qty=field(form,'Số lượng ('+lead.unit+')','number',lead.quantity||'');qty.step='any';qty.min='0.001';
-        const place=field(form,'Địa bàn giao','text',lead.location||''),when=field(form,'Ngày cần hàng','date',lead.required_date||'');
+        const place=field(form,'Nơi nhận hoặc thực hiện','text',lead.location||''),when=field(form,'Ngày cần','date',lead.required_date||'');
         const consent=field(form,'Khách yêu cầu phản hồi báo giá','checkbox');
         command(form,'Lưu thông tin bổ sung',()=>sandbox(originatingPlan,{kind:'complete_rfq',rfq_id:lead.id,expected_revision:lead.revision,
           quantity:qty.value,location:place.value,required_date:when.value,contact_purpose:consent.checked?'quote_request':'none'}),{form:true});

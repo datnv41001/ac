@@ -2603,7 +2603,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       verify_outcome:sales?'Xác minh kết quả và ghi lý do thắng hoặc mất cơ hội.':'Theo dõi kết quả sau báo giá.',
       follow_up:sales?'Kiểm tra tiến độ và cập nhật kết quả xử lý.':'Theo dõi tiến độ và phản hồi của Sales.'
     };
-    const missing={quantity:'số lượng',location:'địa điểm',required_date:'ngày cần hàng',
+    const missing={quantity:'số lượng',location:'địa điểm',required_date:'ngày cần',
       commercial_moq:'số lượng đặt tối thiểu',permission_to_respond:'quyền phản hồi'};
     const box=node(card,'section');box.className='rfq-coordination';
     box.dataset.step=entry.next_step;box.dataset.deadline=entry.deadline;
@@ -2644,7 +2644,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       if(x.entity==='leads'){
         if(value.required_date){
           const [year,month,day]=value.required_date.split('-');
-          node(card,'p','Ngày cần hàng · '+[day,month,year].join('/'));
+          node(card,'p','Ngày cần · '+[day,month,year].join('/'));
         }
         const consent=value.intake.consent;
         const purpose=consent?.purpose==='quote_request'?'Yêu cầu báo giá':consent?.purpose;
@@ -2733,7 +2733,7 @@ function createCampaignRoleDesk(api,mayLeave) {
         changes.quantity=field(fields,'Số lượng khách bổ sung','number');
         changes.quantity.step='any';
         changes.location=field(fields,'Địa điểm khách bổ sung','text');
-        changes.required_date=field(fields,'Ngày cần hàng bổ sung','date');
+        changes.required_date=field(fields,'Ngày cần khách bổ sung','date');
         for(const input of Object.values(changes))input.required=false;
       }
       if(['confirm','reschedule'].includes(step.value))extra=field(fields,'Thời gian hẹn','datetime-local');
@@ -2904,7 +2904,7 @@ function createCampaignRoleDesk(api,mayLeave) {
           const count=key=>open.filter(matches[key]).length;
           node(summary,'span','Phiếu đang mở · '+count('lead')+' Lead · '+count('mql')+' MQL · '+count('sql')+' SQL · '+count('review')+' cần đối chiếu');
         }else node(summary,'span','Chưa đủ căn cứ để tổng hợp. Chọn Đọc lại bàn giao để kiểm tra.');
-        node(summary,'small','MQL cần quyền phản hồi báo giá, số lượng, nơi và ngày cần hàng, cùng mức đặt tối thiểu nếu có. SQL cần thêm xác nhận tiếp nhận kèm lý do từ người được giao.');
+        node(summary,'small','MQL cần quyền phản hồi báo giá, số lượng, nơi và ngày cần, cùng mức đặt tối thiểu nếu có. SQL cần thêm xác nhận tiếp nhận kèm lý do từ người được giao.');
         node(summary,'small','Phân loại không xác minh danh tính, cấp quyền liên hệ hay dự báo doanh thu.');
       }
       counts.className='desk-coordination';

@@ -111,7 +111,7 @@ def test_click_to_sales(api, workforce, monkeypatch, layout, qty, area, days, wi
             card = screen.locator("article").filter(has=sales.get_by_role("heading",name="Yêu cầu báo giá · "+ident))
             for value in [str(qty)+" hộp", "Cơ sở thử "+("A" if area=="north" else "B"),
                           "Sau hai ngày" if days=="2" else "Sau một tuần",
-                          "Ngày cần hàng · "+required.strftime("%d/%m/%Y"),
+                          "Ngày cần · "+required.strftime("%d/%m/%Y"),
                           "Đồng ý khi gửi phiếu · Yêu cầu báo giá · Đã đồng ý"]:
                 expect(card).to_contain_text(value)
             if dest := os.getenv("AMC_MOC_CLICK_EVIDENCE"):
