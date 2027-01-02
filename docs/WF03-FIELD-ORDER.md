@@ -1,6 +1,25 @@
 # WF-03 · Đo thứ tự trường yêu cầu và kết quả
 
-Từ MS202, nhóm AI và QA có thể phân biệt hai lần gửi nội dung giống nhau theo mã băm chuẩn nhưng khác thứ tự trường. Đây là phần (a) của AD-51. Chủ dự án quyết định phần (b) về việc có cố định thứ tự khi tạo yêu cầu. Chưa thay đổi gateway, mô hình, cách tính giá, bộ nhớ đệm hoặc cổng AD-46.
+Từ MS202, nhóm AI và QA có thể phân biệt hai lần gửi nội dung giống nhau theo mã băm chuẩn nhưng khác thứ tự trường. Đây là phần (a) của AD-51. Phần (b) đã quyết ngày 02/01/2027, xem ngay dưới đây. Gateway đóng băng, mô hình, cách tính giá và mã băm giữ nguyên.
+
+## Quyết định: thứ tự nằm trong mã (AD-51, phần b)
+
+Mô hình điền các trường theo đúng thứ tự trong yêu cầu, và thứ tự khác cho bản nháp khác. Trước đây thứ tự này do cách PostgreSQL xếp khóa quyết định. Nay hàm `settled` trong [system_guards.py](../app/system_guards.py) ghi rõ thứ tự đó ngay trước khi gửi: tên trường ngắn đứng trước, cùng độ dài thì theo bảng chữ cái.
+
+- **Không bản nháp nào đổi.** Đây là đúng thứ tự đã dùng tới nay. Phép thử trên PostgreSQL so từng byte của phần lược đồ gửi đi trước và sau thay đổi, cho yêu cầu lập kế hoạch và 28 vai đã phát hành.
+- **Nơi lưu không còn ảnh hưởng.** Cùng một yêu cầu, lưu ở đâu hay khóa xếp thế nào, mô hình cũng nhận cùng một thứ tự trường.
+- **Số đo cũ còn dùng được.** Mã băm chuẩn sắp xếp khóa nên không đổi, biên nhận cũ vẫn đọc được.
+- **Cách lùi.** Gọi lại `infer(config, body)` như trước trong `receive`. Không có dữ liệu phải chuyển đổi.
+
+Vì sao chưa dùng thứ tự do người viết kỹ năng đặt (định vị, lý do, kênh, …): việc đó đổi mọi bản nháp nghiên cứu và chiến lược của các vai đã phát hành, nên cần một quyết định phát hành. Bằng chứng hiện có chỉ là ba yêu cầu đã lưu câu trả lời ở cả hai thứ tự, bộ nhớ đệm tắt, trên model trình diễn 0,5B:
+
+| Yêu cầu | Trường khác nhau | Trường chép lại trường khác: thứ tự của người viết / thứ tự đang dùng |
+|---|---|---|
+| `seller-01`, nghiên cứu | 4 trong 4 | 0 / 0 |
+| `v2-05`, chiến lược | 4 trong 6 | 1 / 1 |
+| `agency-01`, nghiên cứu | 2 trong 4 | 0 / 1 |
+
+Ba cặp đủ để nói thứ tự có ảnh hưởng, không đủ để nói thứ tự nào tốt hơn. Câu hỏi này được đo một lần với model được chọn ở gói XD-02, theo quy tắc ghi sẵn trong [gói quyết định](AMC-DECISION-PACKAGES.md).
 
 ## Cách đọc
 
@@ -28,7 +47,7 @@ Ngày 01/01/2027, dùng lược đồ thật của ba vai trò WF-03 với dữ 
 | Research | 2 1 3 0 4 | 3 4 0 1 2 | Khác |
 | Strategy | 3 4 0 6 1 2 5 | 4 5 3 0 6 1 2 | Khác |
 
-Bốn lần khớp và hai lần khác trong sáu phép so. Đây là kiểm tra công cụ. Chưa suy ra ảnh hưởng tới chất lượng AI. Thứ tự quan sát được có thể thay đổi. PostgreSQL không bảo đảm thứ tự khóa trong `jsonb`. [PostgreSQL 16](https://www.postgresql.org/docs/16/datatype-json.html). Bộ giải mã JSON mặc định của Python giữ thứ tự khi kiểu lưu trữ hỗ trợ. [Python 3.12](https://docs.python.org/3.12/library/json.html).
+Bốn lần khớp và hai lần khác trong sáu phép so. Đây là kiểm tra công cụ. Chưa suy ra ảnh hưởng tới chất lượng AI. Thứ tự quan sát được có thể thay đổi. PostgreSQL không bảo đảm thứ tự khóa trong `jsonb`, vì vậy từ phần (b) ứng dụng tự xếp lại trước khi gửi. [PostgreSQL 16](https://www.postgresql.org/docs/16/datatype-json.html). Bộ giải mã JSON mặc định của Python giữ thứ tự khi kiểu lưu trữ hỗ trợ. [Python 3.12](https://docs.python.org/3.12/library/json.html).
 
 ## Kiểm tra ngoại tuyến
 

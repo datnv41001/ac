@@ -27,6 +27,17 @@ docker compose -p amc-dev -f compose.yaml -f tests/compose_parallel_model.yaml -
 
 Mở `http://127.0.0.1:<cổng vừa in>/slots` để kiểm tra hai slot riêng. Hoàn tất cấp route dưới đây cho cả hai LOGIN, đặt capacity agency từ 2, chọn dynamic-v1 và hai node cho một brief mới. Với kế hoạch có hai nhánh cùng sẵn sàng, xem trạng thái từng node dưới **Xem kết quả và chi phí**. Để tái lập phép đo có barrier, ghi nhận token và đồng thời đối chiếu bản giao được khách mẫu duyệt, chạy job `workforce-model` trong [workflow CI](../.github/workflows/ci.yml). Job dùng database riêng có tên bắt đầu bằng `amc_test`.
 
+## Máy chủ mô hình không nhớ lần gọi trước (AD-50)
+
+Hai tệp Compose khởi động máy chủ với `--no-cache-prompt --cache-ram 0`. Nhờ vậy cùng một yêu cầu, cùng model và cùng bản máy chủ cho cùng một câu trả lời, dù trước đó máy chủ đã xử lý gì. `--no-ui` tắt trang chat có sẵn, `--no-slots` tắt trang theo dõi (cấu hình hai slot vẫn mở trang này để kiểm tra).
+
+- **Kiểm tra** sau khi khởi động hoặc đổi image, bốn lượt gọi ngắn: `AMC_LOCAL_MODEL_URL=http://127.0.0.1:<cổng>/v1 python scripts/model_state_check.py`. Kết quả phải là `"passed": true`.
+- **Cái giá.** Máy chủ đọc lại toàn bộ yêu cầu ở mỗi lượt. Một yêu cầu gửi lại y hệt lâu hơn khoảng hai giây (đo ở AD-48 trên máy lab).
+- **Cách lùi.** Bỏ hai cờ bộ nhớ đệm trong `compose.yaml` và `tests/compose_parallel_model.yaml`, rồi chạy lại `up -d model`.
+- **Chưa chứng minh.** Hai lượt gọi chạy đồng thời trên hai slot, CPU khác, hoặc model khác.
+
+Máy chủ tự khởi động bằng tay, không qua Compose, không có các cờ này. Hãy chạy lệnh kiểm tra ở trên trước khi dùng.
+
 ## Đưa agency vào pool
 
 1. Tạm dừng gửi brief mới trong agency. Chờ worker v8 xử lý hết các run queued và running. Gọi `PUT /api/tenants/{tenant}/operations/budget` bằng tài khoản owner/admin với `{"ceiling":1000,"capacity":2,"enabled":true}`. Xem các endpoint và đăng nhập thử tại `/docs`. Mức tiền dùng micro-USD. Mỗi tháng UTC cần đặt hạn mức cho kỳ mới. API trả 409 khi agency còn run legacy đang hoạt động.
