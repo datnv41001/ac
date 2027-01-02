@@ -137,4 +137,6 @@ def test_the_product_call_is_the_workers_own_and_keeps_what_was_sent():
         server.server_close()
     assert (output, inputs, outputs) == ({"b": "x", "a": "y"}, 5, 2)
     assert json.loads(got[0]) == body | {"seed": 42} and account["sent_keys"] == ["messages", "response_format", "seed"]
-    assert account["sent_properties"] == ["b", "a"] and (account["prompt_n"], account["cached_tokens"]) == (3, 2)
+    # The body above names b before a; the product sends the order that system_guards.settled writes down (AD-51), and that is what is recorded.
+    assert list(json.loads(got[0])["response_format"]["json_schema"]["schema"]["properties"]) == ["a", "b"]
+    assert account["sent_properties"] == ["a", "b"] and (account["prompt_n"], account["cached_tokens"]) == (3, 2)
