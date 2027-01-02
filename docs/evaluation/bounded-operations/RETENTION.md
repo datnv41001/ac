@@ -32,6 +32,8 @@ Số lượt còn mở không vượt số login worker, vì mỗi worker chỉ 
 | 12 lượt quá hạn cùng lúc, chỉ có dịch vụ xóa | Một lượt kiểm 0,22 giây |
 | 12 worker trả lời liên tục, 48 câu trả lời | Từ trả lời đến đóng: trung vị 0,11 giây, lâu nhất 0,33 giây |
 
+Đo lại cả năm ca ở `ce34b8ef`: dịch vụ xóa chạy sẵn vẫn xóa sau 65 đến 84 giây. Từ trả lời đến đóng khi dồn việc chậm hơn lần đầu: trung vị 0,21 giây, lâu nhất 0,59 giây. Các kết luận khác không đổi.
+
 Mã cũ bị một phiên treo giữ một run làm dừng cả bộ điều phối: ba phép thử đỏ. Nay bộ điều phối chờ nhiều nhất 1 giây cho khóa đó rồi sang việc kế.
 
 ## Dưới lớp SQL và trong bản sao
