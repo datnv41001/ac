@@ -2,6 +2,7 @@
 
 Both sweeps and the pinned table of identifier fields ask the same walk, so a new route or a new field reaches all of them at once."""
 
+import re
 import types
 import typing
 from types import SimpleNamespace
@@ -14,6 +15,9 @@ from starlette.routing import compile_path
 from app.main import app
 
 ID_PATTERN = r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$"
+
+# The caller makes these up for its own request. Another organisation may have used the same one.
+OWN_KEYS = {"key", "request_key", "request_id"}
 
 
 def leaves(annotation):
@@ -106,6 +110,16 @@ def dependants(dependant):
         yield from dependants(inner)
 
 
+def named_keys(model, prefix="", seen=()):
+    """Path of every key a caller makes up for its command: it finds the receipt of an earlier one."""
+    for name, field in model.model_fields.items():
+        if name in OWN_KEYS:
+            yield prefix + name
+        if model not in seen:
+            for inner in models_in(field.annotation):
+                yield from named_keys(inner, prefix + name + ".", (*seen, model))
+
+
 def text_fields(model, prefix="", seen=()):
     """Path of every field of a body that can carry free text and is not one of `identifier_fields`. Numbers, times, switches and lists
     of fixed words cannot name a record: every identifier of this app is text."""
@@ -124,12 +138,15 @@ def operations():
     """Every operation of the app: its route, the names in its path and query, and the identifier and text fields of its body."""
     for route, path, dependant in api_routes(app.routes):
         every = list(dependants(dependant))
-        models = [model for parameter in dependant.body_params for model in models_in(parameter.field_info.annotation)]
+        # A body made of several parameters carries the name of each.
+        whole = len(dependant.body_params) == 1
+        models = [(model, "" if whole else parameter.alias + ".") for parameter in dependant.body_params for model in models_in(parameter.field_info.annotation)]
         for method in sorted(route.methods - {"HEAD"}):
             yield SimpleNamespace(
                 name=f"{method} {path}", method=method, path=path, route=route, dependant=dependant, match=compile_path(path)[0],
-                in_path=sorted({p.alias for d in every for p in d.path_params}), in_query=sorted({p.alias for d in every for p in d.query_params}),
-                in_body=sorted({f for model in models for f in identifier_fields(model)}), text=sorted({f for model in models for f in text_fields(model)}))
+                in_path=sorted(re.findall(r"\{(\w+)", path)), in_query=sorted({p.alias for d in every for p in d.query_params}),
+                in_body=sorted({f for model, at in models for f in (*identifier_fields(model, at), *named_keys(model, at))}),
+                text=sorted({f for model, at in models for f in text_fields(model, at)}))
 
 
 def finder():

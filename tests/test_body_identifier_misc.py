@@ -51,3 +51,23 @@ def test_closed_member_route_refuses_before_looking_at_the_client_identifier(api
     assert api.post(base + "/members", headers=owner["headers"], json=body).status_code == 410
     # Someone outside the tenant is refused as a non-member (404 hides the tenant) before the route's own 410.
     assert api.post(base + "/members", headers=other["headers"], json=body).status_code == 404
+
+
+def test_closed_strategy_route_tells_a_campaign_of_another_tenant_from_nothing_else(api):
+    """The route answers 410 for a campaign of the caller, so no sweep can use it. Another tenant's campaign reads as one that does not exist."""
+    owner, other = account(api, "AgencyA"), account(api, "WorkspaceB")
+    made = []
+    for who in (owner, other):
+        base = f"/api/tenants/{who['tenant']}"
+        client = create(api, base + "/clients", who, {"name": "Client"})["id"]
+        brand = create(api, base + "/brands", who, {"client_id": client, "name": "Brand"})["id"]
+        made.append(create(api, base + "/campaigns", who, {"brand_id": brand, "name": "Campaign", "brief": "Synthetic marketing brief", "objective": "Verify the closed route"})["id"])
+
+    def ask(tenant, campaign):
+        answer = api.post(f"/api/tenants/{tenant}/campaigns/{campaign}/strategy", headers=owner["headers"])
+        return answer.status_code, answer.json()
+
+    assert ask(owner["tenant"], made[0])[0] == 410
+    nowhere = ask(owner["tenant"], str(uuid4()))
+    assert nowhere[0] == 404 and ask(owner["tenant"], made[1]) == nowhere
+    assert ask(other["tenant"], made[1])[0] == ask(str(uuid4()), made[1])[0] == 404
