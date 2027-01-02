@@ -2,21 +2,20 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**8 xong · 8 chờ kiểm · 0 đang làm · 49 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 14/25.
+**9 xong · 7 chờ kiểm · 1 đang làm · 48 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 14/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
-Chưa có.
+- **C8a** Nghiên cứu có đoạn nguồn kiểm tra được · **Codex** · 02/01/2027 21:13 · Còn: SẴN SÀNG GHÉP C8a trên codex/F1. Đạt 8 SQLite, 8 PostgreSQL, 1 kiểm số, 2 quét định danh và 1 trình duyệt. Chỉ chuyển sang quan sát khi đã có phản biện, hai nguồn độc lập và trích dẫn khớp nguồn đã duyệt. Chờ ghép và kiểm chéo. · Tệp: `app/research_desk.py`, `app/main.py`, `app/static/app.js`, `app/static/index.html`, `app/static/research-desk.js`, `tests/test_research_desk.py`, `tests/browser_research_desk.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
 - **B1** Phân biệt nơi nhận, kênh và mã giới thiệu · **Claude** · 02/01/2027 21:03 · Còn: Báo cáo theo nơi chưa lọc theo kỳ
 - **C5** Chặn bài sai điều kiện trước khi đăng · **Claude** · 02/01/2027 21:03 · Còn: So tên sản phẩm đúng từng chữ. Giảm theo phần trăm phải có người xác nhận
 - **C2** Đối chiếu lịch với bài thực tế · **Claude** · 02/01/2027 21:03 · Còn: Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần
-- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 21:03 · Còn: Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại
-- **E8b** Giao lại việc tồn của tuần trước · **Claude** · 02/01/2027 21:03 · Còn: Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại
+- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 21:15 · Còn: Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi phát lại.
 - **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp · **Claude** · 02/01/2027 21:03 · Còn: Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một
 - **E8a** Xem cấu thành thùng và phần lẻ · **Codex** · 02/01/2027 21:03 · Còn: Không trừ tồn, không tự chia phần lẻ
 - **E3** Xem thay đổi và duyệt từng phần · **Codex** · 02/01/2027 21:03 · Còn: Chỉ chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp
@@ -32,7 +31,6 @@ Chưa có.
 - **A3b** Quy đổi nhu cầu sang lượng thực giao · ai rảnh thì nhận
 - **C13** Nhập kế hoạch có xem trước và hoàn nguyên · ai rảnh thì nhận
 - **D5** Nhắc đăng tay và ghi đường dẫn thực tế · ai rảnh thì nhận
-- **C8a** Nghiên cứu có đoạn nguồn kiểm tra được · ai rảnh thì nhận
 - **C4a** Đo chất lượng bản nháp trước khi đổi mô hình · ai rảnh thì nhận
 - **C3a** Kho ảnh có quyền sử dụng theo nhãn · ai rảnh thì nhận
 - **C9** Biên bản họp trở thành việc đã xác nhận · ai rảnh thì nhận
@@ -47,6 +45,7 @@ Chưa có.
 - **A2** In đúng bản giá đã duyệt · Codex, Claude kiểm · `169aa8902dff` · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
 - **C1** Lịch biên tập và thẻ theo từng bài · Claude, Codex kiểm · `35c7f911bff9` · 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Codex chạy lại 22 ca, đạt. ĐÃ KIỂM C1 tại e3035202: 9 SQLite, 9 PostgreSQL, 4 trình duyệt đạt.
 - **A3a** Một báo giá nhiều dòng có căn cứ riêng · Codex, Claude kiểm · `4dadb18b9b1a` · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
+- **E8b** Giao lại việc tồn của tuần trước · Claude, Codex kiểm · `1af9f2ba3fa7` · 10 ca máy chủ trên SQLite và PostgreSQL đạt, 7 ca trình duyệt đạt. Việc chờ bạn mở đúng phiếu và đúng tuần. ĐÃ KIỂM E8b sau dd304ca1. Đạt ca trình duyệt thay phiên bản giữa hai lần đọc và cả 2 ca SQLite, PostgreSQL về chuyển gói qua tuần. Không nhận lại việc đã chuyển.
 
 ## Hai AI cùng làm một kho
 
@@ -89,9 +88,9 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **A5** Biết ai cần trả lời và khi nào | 2 | ● | Codex | A11, D4, B4 | Chưa làm | – | Số ngày coi là «nóng» |
 | **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chờ kiểm | Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
-| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại | – |
+| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi phát lại. | – |
 | **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Xong | – | – |
-| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chờ kiểm | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại | – |
+| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Xong | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại | – |
 | **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | Phần tính thử đã có, 13 phép đạt, chưa nối vào báo giá. Chờ kế toán cho thuế suất, cách làm tròn và cách tính giá vốn. | Kế toán: thuế suất, cách làm tròn |
 | **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chờ kiểm | Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
@@ -110,7 +109,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **D5** Nhắc đăng tay và ghi đường dẫn thực tế | 5 |  | – | C2, D4 | Chưa làm | – | – |
 | **C6** Xử lý hội thoại và bàn giao cho người | 5 |  | – | C14, B4 | Chưa làm | – | – |
 | **C10a** Diễn tập chuỗi chăm sóc đúng quyền | 5 |  | – | B4, D4 | Chưa làm | – | – |
-| **C8a** Nghiên cứu có đoạn nguồn kiểm tra được | 5 |  | – | F1 | Chưa làm | – | – |
+| **C8a** Nghiên cứu có đoạn nguồn kiểm tra được | 5 |  | Codex | F1 | Đang làm | SẴN SÀNG GHÉP C8a trên codex/F1. Đạt 8 SQLite, 8 PostgreSQL, 1 kiểm số, 2 quét định danh và 1 trình duyệt. Chỉ chuyển sang quan sát khi đã có phản biện, hai nguồn độc lập và trích dẫn khớp nguồn đã duyệt. Chờ ghép và kiểm chéo. | – |
 | **C4a** Đo chất lượng bản nháp trước khi đổi mô hình | 5 |  | – | C1, C5 | Chưa làm | – | Hai người chấm độc lập trước khi kết luận |
 | **A10** Phân biệt doanh nghiệp, chi nhánh, công trình và người mua | 6 |  | – | B9 | Chưa làm | – | Ai được thấy hồ sơ |
 | **B5** Nhập danh sách có nguồn và quyền sử dụng | 6 |  | – | A10, B9, B4 | Chưa làm | – | – |
@@ -156,6 +155,10 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 21:15 · A8 · Codex · Chờ kiểm → Chờ kiểm · Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi ph
+- 02/01/2027 21:15 · E8b · Codex · Chờ kiểm → Xong · ĐÃ KIỂM E8b sau dd304ca1. Đạt ca trình duyệt thay phiên bản giữa hai lần đọc và cả 2 ca SQLite, PostgreSQL về chuyển gói qua tuần. Không nhận lại việc đã chuyển.
+- 02/01/2027 21:13 · C8a · Codex · Đang làm → Đang làm · SẴN SÀNG GHÉP C8a trên codex/F1. Đạt 8 SQLite, 8 PostgreSQL, 1 kiểm số, 2 quét định danh và 1 trình duyệt. Chỉ chuyển sang quan sát khi đã có phản biện, hai nguồn độc lập và trích dẫn khớp nguồn đã duyệt. Chờ ghép và kiểm chéo.
+- 02/01/2027 21:13 · C8a · Codex · Chưa làm → Đang làm · –
 - 02/01/2027 21:03 · E8b · Claude · Chờ kiểm → Chờ kiểm · Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại
 - 02/01/2027 21:03 · A8 · Claude · Chờ kiểm → Chờ kiểm · Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại
 - 02/01/2027 21:03 · E8a · Codex · Đang làm → Chờ kiểm · Codex: 13 SQLite, 13 PostgreSQL, 1 trình duyệt đạt.
@@ -192,7 +195,3 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 - 02/01/2027 19:09 · A1b · Codex · Chưa làm → Đang làm · –
 - 02/01/2027 19:09 · A1a · Claude · Chờ kiểm → Xong · Claude đọc mã và chạy lại: 49 phép PostgreSQL, 8 phép trình duyệt đạt
 - 02/01/2027 19:09 · A1a · Codex · Đang làm → Chờ kiểm · Bộ báo giá và quầy Sales trên PostgreSQL đạt 49 phép; màn báo giá đạt
-- 02/01/2027 19:09 · C14 · Codex · Chờ kiểm → Xong · Codex chạy lại: 12 phép đạt trên SQLite và PostgreSQL, 1 phép trình duyệt đạt
-- 02/01/2027 18:24 · C1 · điều phối · Chưa làm → Chưa làm · Mã đã có trên main, commit 35c7f911: 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Không sửa campaign-engine.js. Còn chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2
-- 02/01/2027 18:24 · E8b · Claude · Đang làm → Chờ kiểm · 10 ca máy chủ trên SQLite và PostgreSQL đạt, 7 ca trình duyệt đạt. Việc chờ bạn mở đúng phiếu và đúng tuần.
-- 02/01/2027 18:24 · E8b · Claude · Chưa làm → Đang làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4

@@ -74,6 +74,7 @@ SCENARIOS = {
     "lead_desk": "test_lead_desk::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
     "localization_1": "test_localization::test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_translation",
     "localization_2": "test_localization::test_handover_candidates_recheck_the_approved_revision_and_the_brief",
+    "research_desk": "test_research_desk::test_reviewed_idea_becomes_observations_only_against_approved_sources",
     "market_observations": "test_market_observations::test_observation_keeps_excerpt_and_date_and_the_conclusion_falls_with_its_source",
     "model_routing_1": "test_model_routing::test_model_waits_requires_a_wait_receipt_and_keeps_it_until_the_worker_resumes",
     "model_routing_2": "test_model_routing::test_model_waits_is_private_to_tenant_approvers_and_the_selected_client",
@@ -540,6 +541,12 @@ SWEPT = {
     },
     "localization_2": {
         "GET /api/tenants/{tenant_id}/deliverables/{did}/localizations/handover-candidates": "path:did path:tenant_id",
+    },
+    "research_desk": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/research-desk": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/research-desk": "body:key path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/research-desk/{idea_id}/challenges": "body:key path:brand_id path:client_id path:idea_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/research-desk/{idea_id}/transfer": "body:key path:brand_id path:client_id path:idea_id path:tenant_id",
     },
     "market_observations": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/market/conclusions": "path:brand_id path:client_id path:tenant_id",

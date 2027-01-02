@@ -146,6 +146,7 @@
   const requestReader = createRequestReader(api,{go:view=>screens.navigate(view),say:msg});
   const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
+  const researchDesk = createResearchDesk(api, () => ({tenant:state.tenantId, role:state.role, user:state.userId}), unsaved);
   const changeSets = createChangeSets(api,unsaved);
   const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
     workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
@@ -156,7 +157,7 @@
     pick.focus();
   });
   // refresh() draws the other panels again and leaves these forms as they are.
-  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader,#weekly-handover,#post-board';
+  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#research-desk,#request-reader,#weekly-handover,#post-board';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -547,6 +548,7 @@
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
+    researchDesk();
     changeSets.scope(state.tenantId,state.role,state.campaigns,state.userId);
     translations.scope(state.tenantId,state.role,deliverables,state.campaigns,state.brands,state.clients);
     ownerOverview.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
