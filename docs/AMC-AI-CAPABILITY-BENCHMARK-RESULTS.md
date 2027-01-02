@@ -4,11 +4,11 @@
 
 Câu hỏi: model trình diễn có viết được bản nháp chiến lược dùng ngay không? Trả lời: chưa.
 
-- **Chưa dùng được ngay: 10/10 brief.** Brief nào cũng có bản nháp, và bản nào cũng phải sửa trước khi ký.
-- **Lỗi hay gặp: chép một câu vào nhiều ô.** Năm ô cần năm ý khác nhau (vấn đề của người mua, câu hỏi nghiên cứu, định vị, lý do, giả thuyết thử). Trên 10 brief, 26 trong 50 ô là câu khác nhau. Ở `seller-01` cả năm ô là một câu. Ở `inhouse-01` ô lý do viết bằng tiếng Anh.
-- **So với bản soạn sẵn không dùng AI:** theo phép rà của sản phẩm, bản của model có 18 lỗi ở 9/10 brief, bản soạn sẵn có 0 lỗi. Phép rà và bản soạn sẵn cùng nằm trong Studio, nên con số 0 gần như có sẵn. Tám trong 11 ô của bản soạn sẵn là một câu chung cho cả mười brief, chỉ thay tên. Số này chưa cho biết bản nào là marketing tốt hơn.
-- **Giá dịch vụ phải làm rõ trước:** 10/25 brief WF-03 của bộ holdout ghi giá theo «dịch vụ». Người làm chọn đúng đơn vị ghi trên thẻ giá, người thứ hai duyệt, rồi brief chạy bình thường. Lượt này chạy hai brief trong số đó.
-- **Chưa có người làm Marketing nào chấm các bản này.** Mọi số ở đây do máy đếm, trong phòng lab, trên một model 0,5 tỷ tham số dùng để trình diễn.
+- **Chưa dùng được ngay: 10/10 brief, theo phép rà của sản phẩm.** Brief nào cũng có bản nháp. Một bản phải sửa khi phép rà thấy lỗi trong ô, hoặc còn câu chưa ai xác nhận. Chín bản có lỗi trong ô. Bản thứ mười (lớp đóng khung ảnh) không có lỗi loại đó nhưng còn tám chỗ chưa xác nhận.
+- **Lỗi hay gặp: chép một câu vào nhiều ô.** Mỗi brief có năm ô cần năm ý khác nhau: vấn đề của người mua, câu hỏi nghiên cứu, định vị, lý do, giả thuyết thử. 24 trong 50 ô chỉ chép lại câu của ô khác. Ở brief bán túi vải, cả năm ô là một câu. Ở brief bán lớp đóng sách, ô lý do viết bằng tiếng Anh.
+- **So với bản soạn sẵn không dùng AI:** phép rà thấy 18 lỗi trong ô ở chín bản của model, 0 lỗi ở bản soạn sẵn. Phép rà và bản soạn sẵn cùng nằm trong Studio, nên con số 0 gần như có sẵn. Tám trong 11 ô của bản soạn sẵn là một câu chung cho cả mười brief, chỉ thay tên. Số này chưa cho biết bản nào là marketing tốt hơn.
+- **Giá dịch vụ phải làm rõ trước:** 10 trong 25 brief chiến lược của bộ thử ghi giá theo «dịch vụ». Người làm chọn đúng đơn vị ghi trên thẻ giá, người thứ hai duyệt, rồi brief chạy bình thường. Lượt này chạy hai brief trong số đó.
+- **Chưa đo công sửa, và chưa có người làm Marketing nào chấm các bản này.** Mọi số ở đây do máy đếm, trong phòng lab, trên một model nhỏ (0,5 tỷ tham số) dùng để trình diễn.
 
 Nên làm gì: dùng model này để thử đường đi của công việc, không dùng để viết bản giao. Lần đo kế tiếp nên dành cho model ứng viên thật, kèm người chấm.
 
@@ -208,6 +208,8 @@ Nguồn: `$W/evidence/AD-35/T13/` (`benchmark.json`, `table.json`, `replay-check
 | `agency-01` | holdout | agency | 02/01/2027, cờ khi mở máy chủ | — | 2 | 4 | 2/5 | 5/11 | 2587 / 327 |
 
 Cộng mười brief: 18 lỗi rà (9 ở giả thuyết thử, 7 ở lý do, 2 ở định vị). Kết quả rà dẫn chứng: verified 71, editorial 42, chưa giải quyết 55, needs_correction 5, mâu thuẫn 1. Ô trùng bản soạn sẵn: 52/110. Cả 30 lần chạy: 75522 token vào, 10002 token ra, phí nhà cung cấp 0.
+
+Cột «Câu khác nhau trong năm ô» so nguyên văn, bỏ dấu câu cuối. Phép rà của sản phẩm thì tính cả dấu câu cuối, nên bỏ sót một câu chép ở `v2-07`: giả thuyết thử trùng vấn đề của người mua, chỉ thiếu dấu chấm.
 
 **Hai brief mới.**
 
