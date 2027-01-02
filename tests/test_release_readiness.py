@@ -99,7 +99,7 @@ def test_results_are_read_from_junit_files_and_old_runs_do_not_vouch_for_changed
     monkeypatch.setattr(rr, "ROOT", tmp_path)
     monkeypatch.setattr(rr, "rows", lambda: [{"tests": [f"tests/test_x.py::test_{n}" for n in "abcdef"]}])
     monkeypatch.setattr(rr, "postgres_only", lambda: {"tests/test_x.py::test_f"})
-    monkeypatch.setattr(rr, "changed_since", lambda commit: {"tests/test_x.py"} if commit == "old" else set())
+    monkeypatch.setattr(rr, "changed_since", lambda commit, *places: {"tests/test_x.py"} if (commit, places) == ("old", ("tests",)) else {"app/a.py"} if commit == "old" else set())
 
     def saved(pg_commit):
         rr.take_receipts([light], [heavy], "new", pg_commit, "lab")
@@ -108,3 +108,6 @@ def test_results_are_read_from_junit_files_and_old_runs_do_not_vouch_for_changed
     only_pg = {"pg": "passed", "pg_cases": 1}
     assert saved("new") == [PASSED | {"pg_cases": 1}, PASSED, {"sqlite": "failed", "pg": "passed", "pg_cases": 0}, {}, only_pg, only_pg]
     assert saved("old")[0] == {"sqlite": "passed", "pg": "changed"}
+    runs = json.loads((tmp_path / rr.RECEIPTS).read_text(encoding="utf-8"))["runs"]
+    assert "1 tệp mã ứng dụng đã đổi" in runs[1]["text"] and "mã ứng dụng" not in runs[0]["text"]
+    assert "1 phép thử đỏ trong cả lần chạy: `tests/test_x.py::test_c`" in runs[0]["text"] and "không có phép thử đỏ" in runs[1]["text"]

@@ -62,7 +62,7 @@ GATES = {
     "G-KH": ("Khóa của lab trong kho mã", "Ngày 25/12/2026 kho mở công khai và có khóa của lab. Chưa xác minh lại sau ngày đó.",
              "AMC-DECISION-PACKAGES.md#xd-07--kho-github-đang-công-khai-có-khóa-của-lab", "Chủ dự án · XD-07"),
     "G-TN": ("Tạm ngưng một doanh nghiệp", "Chưa có trạng thái này, nên chưa có phép thử rằng mọi thao tác bị chặn.",
-             "AMC-SECURITY-NEGATIVE-TEST-MATRIX.md", "Chủ dự án · AD-52"),
+             "AMC-SECURITY-NEGATIVE-TEST-MATRIX.md", "Chủ dự án · XD-09"),
     "G-KT": ("Việc kỹ thuật còn dở", "Còn việc về che dữ liệu cá nhân trong nhật ký, quyền sau phục hồi, phép thử quyền và nâng cấp. Trạng thái từng việc ở mục 7 của sổ.",
              "AMC-AUTO-DEV-LEDGER.md", "Đội phát triển"),
 }
@@ -318,10 +318,10 @@ def postgres_only():
     return {node for node, marked in defined.items() if marked or node.partition("::")[0] in whole}
 
 
-def changed_since(commit):
+def changed_since(commit, *places):
     """Files that differ between the commit of a run and the working tree: a result of that run says nothing about them."""
-    done = subprocess.run(["git", "diff", "--name-only", commit, "--", "tests"], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
-    return set(done.stdout.split("\n"))
+    done = subprocess.run(["git", "diff", "--name-only", commit, "--", *places], cwd=ROOT, capture_output=True, text=True, encoding="utf-8", check=True)
+    return set(done.stdout.split())
 
 
 def take_receipts(sqlite, pg, sqlite_commit, pg_commit, pg_run):
@@ -329,7 +329,7 @@ def take_receipts(sqlite, pg, sqlite_commit, pg_commit, pg_run):
     light, heavy, marked = read_junit(sqlite), read_junit(pg), postgres_only()
     linked = {node for row in rows() for node in row["tests"]}
     nodes = sorted(linked | set(light) | set(heavy))
-    stale = {"sqlite": changed_since(sqlite_commit), "pg": changed_since(pg_commit)}
+    stale = {"sqlite": changed_since(sqlite_commit, "tests"), "pg": changed_since(pg_commit, "tests")}
     outcomes = {}
     for node in nodes:
         path, one = node.partition("::")[0], {}
@@ -345,8 +345,18 @@ def take_receipts(sqlite, pg, sqlite_commit, pg_commit, pg_run):
         count = Counter(outcomes[node].get(key, "chưa chạy") for node in linked)
         names = {"passed": "đạt", "skipped": "bỏ qua", "failed": "đỏ", "changed": "thuộc tệp đã đổi sau lần chạy"}
         return ", ".join(f"{n} {names.get(state, state)}" for state, n in sorted(count.items()))
-    runs = [{"label": "Lần chạy không có PostgreSQL", "commit": sqlite_commit, "text": f"commit `{sqlite_commit[:8]}`, {said('sqlite')}"},
-            {"label": "Lần chạy có PostgreSQL", "commit": pg_commit, "text": f"{pg_run}, commit `{pg_commit[:8]}`, {said('pg')}"}]
+
+    def drift(commit):
+        """A level tells of the code of its run, so the reader is told how much of the code has moved on since."""
+        count = len(changed_since(commit, "app", "migrations"))
+        return f"; {count} tệp mã ứng dụng đã đổi từ đó đến lúc lập báo cáo" if count else ""
+
+    def red(results):
+        """Every red test of the whole run, also one that no row links to: the tables alone would hide it."""
+        names = sorted(node for node, cases in results.items() if outcome(cases) == "failed")
+        return f"; {len(names)} phép thử đỏ trong cả lần chạy: " + ", ".join(f"`{name}`" for name in names) if names else "; không có phép thử đỏ trong cả lần chạy" if results else ""
+    runs = [{"label": "Lần chạy không có PostgreSQL", "commit": sqlite_commit, "text": f"commit `{sqlite_commit[:8]}`, {said('sqlite')}{red(light)}{drift(sqlite_commit)}"},
+            {"label": "Lần chạy có PostgreSQL", "commit": pg_commit, "text": f"{pg_run}, commit `{pg_commit[:8]}`, {said('pg')}{red(heavy)}{drift(pg_commit)}"}]
     target = ROOT / RECEIPTS
     target.parent.mkdir(parents=True, exist_ok=True)
     lines = ",\n".join(f"{json.dumps(node)}: {json.dumps(one)}" for node, one in outcomes.items())  # one function per line: a readable diff
