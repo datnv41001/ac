@@ -123,6 +123,12 @@ def _written(s, body, card, at):
     return {"card_id": card["card_id"], "revision": card["revision"] + 1, "state": state, **made, "by": s.actor, "at": stamp(at)}
 
 
+def new_card(s, body, at):
+    """The first record of a card; a task of a meeting becomes one too (C9)."""
+    blank = {"card_id": new_id(), "revision": 0, "state": "idea", "text": "", "text_by": None, "digest": None, "publish_at": None}
+    return _written(s, body, blank, at)
+
+
 @router.get("")
 def board(s=Depends(reader)):
     """Every card without its text, which is read when a card is opened."""
@@ -141,10 +147,7 @@ def read_card(card_id: str, s=Depends(reader)):
 
 @router.post("", status_code=201)
 def add_card(body: NewCard, s=Depends(writer)):
-    def make(at):
-        blank = {"card_id": new_id(), "revision": 0, "state": "idea", "text": "", "text_by": None, "digest": None, "publish_at": None}
-        return _written(s, body, blank, at), "internal", None
-    return s.command(CARD, body, make)
+    return s.command(CARD, body, lambda at: (new_card(s, body, at), "internal", None))
 
 
 @router.post("/{card_id}")

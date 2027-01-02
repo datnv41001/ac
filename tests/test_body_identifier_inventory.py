@@ -213,6 +213,12 @@ PINNED = {
         "card_id",
         "expected_card_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks": (
+        "person_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks/{task_id}": (
+        "person_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": (
         "person_id",
     ),

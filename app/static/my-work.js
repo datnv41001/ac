@@ -10,7 +10,7 @@ function createMyWork(api,openDesk) {
   const day=value=>value.slice(8,10)+'/'+value.slice(5,7)+'/'+value.slice(0,4);
   const hour=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
   const when=value=>value.length===10 ? day(value) : hour.format(new Date(value));
-  const sources={handover:'bàn giao tuần',complaint:'khiếu nại',quote:'yêu cầu báo giá',approval:'việc chờ duyệt',returned:'tài liệu khách trả lại'};
+  const sources={handover:'bàn giao tuần',complaint:'khiếu nại',quote:'yêu cầu báo giá',approval:'việc chờ duyệt',returned:'tài liệu khách trả lại',meeting:'việc sau họp'};
   const names={
     handover:r=>'Nhận bàn giao '+r.packages.length+' việc trễ, tuần '+day(r.week),
     complaint:r=>(r.why==='named' ? 'Nhận ' : 'Giao người phụ trách cho ')+r.count+' khiếu nại trên trang «'+r.page+'»',
@@ -18,11 +18,13 @@ function createMyWork(api,openDesk) {
     plan:r=>'Duyệt kế hoạch «'+r.subject+'»', spend_lock:()=>'Duyệt khóa chi', action:r=>'Cho phép chạy việc «'+r.subject+'»',
     optimization:r=>'Duyệt đề xuất cải thiện: '+r.subject, document:r=>'Duyệt tài liệu «'+r.subject+'»',
     returned:r=>'Sửa tài liệu «'+r.subject+'» theo yêu cầu của khách',
+    meeting:r=>'Việc sau họp: '+r.subject,
   };
   const reasons={
     receiver:'Bạn được giao việc này trong bàn giao tuần', named:'Bạn được chọn phụ trách và chưa nhận', unowned:'Chưa ai phụ trách, người quản trị chọn người',
     owner_left:'Người được chọn không còn nhận việc được', assignee:'Bạn phụ trách yêu cầu này', approver:'Bạn có quyền duyệt và không phải người lập',
     last_editor:'Bạn là người soạn hoặc sửa gần nhất', editor_left:'Người soạn không còn nhận việc được, cần giao người sửa',
+    meeting:'Bạn được giao việc này sau họp',
   };
 
   function count(text,words) {

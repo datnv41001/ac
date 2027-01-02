@@ -107,6 +107,7 @@
   const rivalPrices = createRivalPrices(api);
   const postBoard = createPostBoard(api, options=>unsaved.mayLeave(options));
   const postedLog = createPostedLog(api);
+  const meetingTasks = createMeetingTasks(api, options=>unsaved.mayLeave(options), ()=>$('post-board-reload').click());
   const brandMemory = createBrandMemory(api, options=>unsaved.mayLeave(options), board=>unsaved.hasPending(board));
   const optimizationQuestions = createOptimizationQuestions(api);
   const weeklyHandover = createWeeklyHandover(api, options=>unsaved.mayLeave(options));
@@ -133,6 +134,7 @@
     if(campaign)brandMemory.follow(campaign.id,focus && params.get('area')==='memory');
     if(campaign)optimizationQuestions.follow(campaign.id);
     if(focus)void weeklyHandover.follow(params);
+    if(focus)void meetingTasks.follow(params);
     if(campaign)claimSheets.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {
@@ -157,7 +159,7 @@
     pick.focus();
   });
   // refresh() draws the other panels again and leaves these forms as they are.
-  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#research-desk,#request-reader,#weekly-handover,#post-board';
+  const refreshKeeps = '#workspace-forms,#onboarding,#staff-name,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#research-desk,#request-reader,#weekly-handover,#post-board,#meeting-tasks';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -538,6 +540,7 @@
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it
     postBoard.scope(state.tenantId,state.role,state.brands,state.userId);
     postedLog.scope(state.tenantId,state.role,state.brands,state.userId);
+    meetingTasks.scope(state.tenantId,state.role,state.brands,state.userId);
     supportDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
     supportOps.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     commercialDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId);
