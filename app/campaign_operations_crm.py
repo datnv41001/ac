@@ -84,11 +84,19 @@ def observation(cmd, state, plan, store, *, recipient=None, coordinator=None):
             conflict("Product and selling unit must match the approved plan")
         if cmd.rfq_id in state["leads"]:
             conflict("RFQ identifier already exists; use the original request or correct the existing lead")
+        if grant := cmd.manual_consent:
+            if cmd.contact_purpose != "quote_request" or grant.given_at > cmd.occurred_at:
+                conflict("Ghi lời đồng ý của chính yêu cầu báo giá này, không muộn hơn lúc khách liên hệ.")
         row = {"id": cmd.rfq_id, "revision": 1, "plan_id": plan["id"], "session_id": cmd.session_id,
                "product_id": cmd.product_id, "unit": cmd.unit, "occurred_at": stamp(cmd.occurred_at),
                "last_event_at": stamp(cmd.occurred_at), **quantity_fields(cmd, cmd.unit),
                "assignee_id": None, "gross_vnd": 0, "refunded_vnd": 0, "sales_accepted": False,
                "quoted": False, "ordered": False, "confirmed": False, "feedback": [], **intake_places.named(store, cmd, cmd.occurred_at)}
+        if cmd.channel:
+            row["channel"] = cmd.channel
+        if grant:
+            from .rfq_quotes import proof_of
+            row["manual_consent"] = proof_of(grant)
         if plan.get("intake_contract", {}).get("action") == "rfq":
             row["minimum_order_quantities"] = plan["intake_contract"]["qualification"]["minimum_order_quantities"]
         row["missing"] = missing_fields(row)

@@ -109,6 +109,7 @@ SCENARIOS = {
     "revision_rounds_1": "test_revision_rounds::test_a_mistake_found_later_leaves_the_count_and_takes_the_charge_back",
     "revision_rounds_2": "test_revision_rounds::test_a_round_beyond_the_signed_number_waits_for_a_free_choice_or_a_price_the_customer_signs",
     "revops_service_costs": "test_revops_service_costs::test_service_costs_sqlite",
+    "rfq_intake": "test_campaign_role_desk::test_sales_records_a_call_and_it_goes_to_a_signed_order_without_asking_for_the_consent_again",
     "rfq_lead_links": "test_rfq_lead_links::test_two_landing_rfqs_and_lead_identity_sqlite",
     "rfq_quote_lines": "test_rfq_quote_lines::test_three_line_quote_requires_current_scoped_evidence",
     "rfq_quote_sheet": "test_rfq_quote_sheet::check_quote_sheet_access",
@@ -740,6 +741,10 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/submissions": "body:request_id path:did path:pid path:tenant_id",
         "POST /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/visits": "body:request_id path:did path:pid path:tenant_id",
     },
+    "rfq_intake": {
+        "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/rfq-intake": "path:campaign_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/decisions": "body:place_id",
+    },
     "rfq_lead_links": {
         "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/rfq-links": "path:campaign_id path:tenant_id query:lead_id",
         "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/rfq-links/{rfq_id}": "path:rfq_id",
@@ -976,6 +981,9 @@ REASONED = {
         "path:rfq_id": ("own record", ("app/campaign_role_desk.py", "if item[\"entity\"] == \"leads\" and item[\"value\"][\"id\"] == rfq_id and item[\"value\"][\"assignee_id\"] == user.id:")),
     },
     "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/inbox": {
+        "path:role": ("fixed list", ("app/campaign_role_desk.py", "Role = Literal[\"marketing_operator\",\"sales_recipient\",\"service_assignee\",\"reviewer\",\"business_owner\"]")),
+    },
+    "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/rfq-intake": {
         "path:role": ("fixed list", ("app/campaign_role_desk.py", "Role = Literal[\"marketing_operator\",\"sales_recipient\",\"service_assignee\",\"reviewer\",\"business_owner\"]")),
     },
     "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/{role}/revops": {

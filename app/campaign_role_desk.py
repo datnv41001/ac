@@ -8,7 +8,7 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import quote_sheet, rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
+from . import quote_sheet, rfq_advice, rfq_aftercare, rfq_coordination, rfq_intake, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
 from .campaign_operations_contracts import AdviceDigest, AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
@@ -43,7 +43,7 @@ class Feedback(Command):
     note: Note
 
 
-Decision = Annotated[rfq_aftercare.Aftercare | rfq_quotes.Quotation | Sales | Consultation | AppointmentDecision | Feedback,Field(discriminator="kind")]
+Decision = Annotated[rfq_aftercare.Aftercare | rfq_quotes.Quotation | Sales | Consultation | rfq_intake.NewRequest | AppointmentDecision | Feedback,Field(discriminator="kind")]
 
 
 def sqlite_membership_epochs(connection):
@@ -340,6 +340,17 @@ def inbox(tenant_id:str,campaign_id:str,role:Role,user:User=Depends(current_user
     return result
 
 
+@router.get("/{role}/rfq-intake", dependencies=[Depends(no_cache)])
+def rfq_form(tenant_id: str, campaign_id: str, role: Role, user: User = Depends(current_user), db: Session = Depends(get_db)):
+    """What the form of a new request shows, or why this campaign takes none now."""
+    if role not in rfq_intake.ROLES:
+        missing()
+    desk = Desk(db, user, tenant_id, campaign_id, role, write=False)
+    if not desk.eligible(user.id, role):
+        missing()
+    return rfq_intake.form(desk)
+
+
 @router.get("/sales_recipient/rfqs/{rfq_id}/advice", dependencies=[Depends(no_cache)])
 def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
                  user: User = Depends(current_user), db: Session = Depends(get_db)):
@@ -383,6 +394,8 @@ def permitted(role,cmd):
         return role in {"reviewer","business_owner"}
     if isinstance(cmd,Consultation):
         return role=="sales_recipient"
+    if isinstance(cmd, rfq_intake.NewRequest):
+        return role in rfq_intake.ROLES
     if isinstance(cmd,Sales):
         if role in ROUTING:
             return cmd.step in {"refer","assign","reassign","cancel"}
@@ -415,6 +428,10 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
                 payload.pop(key_name)  # Keep the exact pre-complaint command fingerprint.
     fingerprint=digest(canonical([role, payload]))
     state=desk.inspect(key)
+    if isinstance(body, rfq_intake.NewRequest):
+        receipt = rfq_intake.record(desk, body, state, key, fingerprint)
+        db.commit()
+        return visible_decision(role, receipt)
     if isinstance(body,Feedback):
         entity,ident=body.entity,body.entity_id
     elif isinstance(body, (Sales, Consultation, rfq_quotes.Quotation, rfq_aftercare.Aftercare)):

@@ -5,8 +5,10 @@ from typing import Annotated, Literal
 from pydantic import Field, field_validator, model_validator
 
 from .input_rules import Day, Moment, Stored
-from .intake_places import Carried
+from .intake_places import Carried, Contact
 from .knowledge_contracts import Amount, Input, Ref, Unit
+from .redaction import mask
+from .text_hygiene import comparable
 
 Id = Annotated[str, Field(pattern=r"^[A-Za-z0-9][A-Za-z0-9_.-]{0,63}$")]
 Money = Annotated[int, Field(strict=True, ge=0, le=9_000_000_000_000)]
@@ -152,6 +154,20 @@ class SeatsRequest(Input):
 CommercialDetails = Annotated[MaterialsRequest | ServiceRequest | SeatsRequest, Field(discriminator="schema_id")]
 
 
+class ManualConsent(Input):
+    channel: Literal["phone", "message", "showroom"]
+    given_at: Moment
+    evidence: Note
+    version: Literal["v1"]
+
+    @field_validator("evidence")
+    @classmethod
+    def safe_summary(cls, text):
+        if not comparable(text).strip() or mask(text) != text:
+            raise ValueError("Tóm tắt lời đồng ý, bỏ thông tin liên hệ và dữ liệu nhạy cảm.")
+        return text
+
+
 class RFQ(Observation):
     kind: Literal["rfq"]
     rfq_id: Id
@@ -165,6 +181,8 @@ class RFQ(Observation):
     details: CommercialDetails | None = None
     place_id: Ref | None = None
     source_code: Carried | None = None
+    channel: Contact | None = None
+    manual_consent: ManualConsent | None = None
 
 
 class CompleteRFQ(Command):

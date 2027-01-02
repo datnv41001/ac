@@ -3,37 +3,26 @@ from fractions import Fraction
 from typing import Literal
 
 from fastapi import HTTPException
-from pydantic import Field, ValidationError, field_validator
+from pydantic import Field, ValidationError
 
 from . import knowledge_models as m, quote_lines, quote_payment, rfq_advice
 from .commercial_scope import commercial_basis, same_placement
 from .knowledge_authority import check_assertion
-from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, OutcomeFactor, Positive
-from .input_rules import Moment
-from .knowledge_contracts import Input
+from .campaign_operations_contracts import AdviceDigest, Id, ManualConsent, Money, Note, Observation, OutcomeFactor, Positive
 from .knowledge_store import aware, canonical, conflict, digest, parse_time, stamp
 from .redaction import mask
 from .models import new_id
-from .text_hygiene import comparable
-
-
-class ManualConsent(Input):
-    channel: Literal["phone", "message", "showroom"]
-    given_at: Moment
-    evidence: Note
-    version: Literal["v1"]
-
-    @field_validator("evidence")
-    @classmethod
-    def safe_summary(cls, text):
-        if not comparable(text).strip() or mask(text) != text:
-            raise ValueError("Tóm tắt lời đồng ý, bỏ thông tin liên hệ và dữ liệu nhạy cảm.")
-        return text
 
 
 class RecordedConsent(ManualConsent):
     purpose: Literal["quote_request"]
     granted: Literal[True]
+
+
+def proof_of(grant):
+    """What the journal keeps of a consent, whether it came with the request or with the first draft of its quotation."""
+    return dict(channel=grant.channel, given_at=stamp(grant.given_at), evidence=grant.evidence, version=grant.version,
+                purpose="quote_request", granted=True)
 
 
 class Quotation(Observation):
@@ -162,9 +151,7 @@ def decide(desk, body, prior, event):
         grant = body.manual_consent
         if grant.given_at > body.occurred_at:
             conflict("Thời điểm đồng ý phải trước hoặc đúng lúc lập báo giá.")
-        proof = dict(channel=grant.channel, given_at=stamp(grant.given_at), evidence=grant.evidence, version=grant.version,
-                     purpose="quote_request", granted=True)
-        prior = dict(prior, manual_consent=proof, quote_source="manual", last_event_at=stamp(body.occurred_at))
+        prior = dict(prior, manual_consent=proof_of(grant), quote_source="manual", last_event_at=stamp(body.occurred_at))
     if not consented(prior):
         conflict("Cần phiếu đã được Sales nhận và có sự đồng ý nhận báo giá.")
     if body.amount_vnd is not None and (step != "draft" or not body.amount_vnd):

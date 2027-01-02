@@ -46,6 +46,14 @@
   #campaign-role-desk .desk-queue button { grid-area:auto; margin-top:.35rem; }
 }
 
+#rfq-new { margin-block:.75rem; }
+#rfq-new form { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.75rem 1rem; align-items:end; min-width:0; }
+#rfq-new form > :is(strong,small,div,p) { grid-column:1/-1; margin:0; overflow-wrap:anywhere; }
+#rfq-new form > div { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap:.75rem 1rem; }
+#rfq-new form > div:empty { display:none; }
+#rfq-new label { margin:0; min-width:0; }
+#rfq-new button { justify-self:start; margin:0; min-height:44px; }
+
 #campaign-role-desk :is(.rfq-link,.rfq-advice,.rfq-quote,.rfq-aftercare) {
   margin:.85rem 0; border:1px solid var(--accent); border-radius:var(--amc-radius-inner);
   background:var(--layer); color:var(--ink); overflow-wrap:anywhere; min-width:0;

@@ -3,6 +3,8 @@ from datetime import datetime,timedelta,timezone
 import os
 from uuid import uuid4
 
+import pytest
+
 from knowledge_fixtures import accepted
 from test_campaign_appointments import service_campaign
 from test_claim_desk import reader
@@ -330,3 +332,294 @@ def test_sales_queue_has_one_read_clock_and_never_guesses_missing_times():
     assert len(unknown) == len(invalid) + 2
     assert all(r["elapsed_seconds"] is None and r["assigned_at"] is None for r in unknown)
     assert sorted(checks) == [("current", "sales_recipient"), ("gone", "sales_recipient")]
+
+
+# A11 · A request by telephone, message or at the counter is recorded by whoever answered.
+
+SALES, ROUTE, OWNER = "sales_recipient", "marketing_operator", "business_owner"
+
+
+class Counter:
+    """A campaign that takes quote requests, with one seller and one coordinator. Both are viewers of the organisation."""
+
+    def __init__(self, api, agency, monkeypatch):
+        from test_period_report import approved
+        from test_rfq_consultation import CASE, stocked_facts
+
+        monkeypatch.setattr("campaign_planner_fixtures.facts", lambda _: stocked_facts())
+        self.api, (self.owner, self.base, ((buyer, scope), (self.other, self.other_scope))) = api, agency
+        self.root, self.plan = approved(api, self.owner, buyer, scope, CASE)
+        self.client, self.cid = next(iter(scope["clients"])), self.plan["campaign_id"]
+        self.sibling = self.base + "/campaigns/" + next(iter(scope["campaigns"] - {self.cid}))
+        self.desk = self.root + "/business-desk/"
+        self.seller, self.operator = reader(api, self.owner, "viewer"), reader(api, self.owner, "viewer")
+        for who, role in ((self.seller, SALES), (self.operator, ROUTE), (self.owner, OWNER)):
+            self.grant(who, role)
+
+    def grant(self, who, role, enabled=True, revision=0):
+        accepted(self.api.post(self.desk + "grants", headers=self.owner["headers"], json={
+            "key": uuid4().hex, "subject": who["id"], "role": role, "enabled": enabled, "expected_revision": revision}))
+
+    def body(self, consent=True, **fields):
+        at = datetime.now(timezone.utc).isoformat()
+        said = {"manual_consent": {"channel": "phone", "given_at": at, "version": "v1", "evidence": "Khách bảo cứ gửi giá cho năm hộp."}} if consent else {}
+        whole = {"quantity": "5", "location": "Kho thử nghiệm", "required_date": at[:10]}
+        sent = {"kind": "rfq", "request_id": uuid4().hex, "plan_id": self.plan["id"], "occurred_at": at, "channel": "phone", **whole, **said, **fields}
+        return {k: v for k, v in sent.items() if v is not ...}
+
+    def post(self, body, who=None, role=SALES, desk=None):
+        return self.api.post((desk or self.desk) + role + "/decisions", headers=(who or self.seller)["headers"], json=body)
+
+    def form(self, who=None, role=SALES, desk=None):
+        return self.api.get((desk or self.desk) + role + "/rfq-intake", headers=(who or self.seller)["headers"])
+
+    def act(self, who, role, rid, step, revision, **fields):
+        return self.post({k: v for k, v in {"kind": "sales", "request_id": uuid4().hex, "plan_id": self.plan["id"], "rfq_id": rid, "expected_revision": revision, "step": step,
+                          "occurred_at": datetime.now(timezone.utc).isoformat(), **fields}.items() if v is not ...}, who, role)
+
+    def inbox(self, who, role):
+        return {x["value"]["id"]: x["value"] for x in accepted(self.api.get(self.desk + role + "/inbox", headers=who["headers"]))["items"]}
+
+    def journal(self):
+        """The records of the requests, read by the owner inside the scope of this client as PostgreSQL lets them be read."""
+        from app.campaign_operations import entries
+        from app.campaign_planner import campaign_store
+        from test_store_orders import session
+
+        with session(self.owner) as (db, user):
+            rows = [row.result for row in entries(campaign_store(db, user, self.owner["tenant"], self.cid, write=False), self.cid)]
+        return sorted((row for row in rows if row["entity"] == "leads"), key=lambda row: row["sequence"])
+
+    def place(self, code, **more):
+        from test_intake_places import Places
+
+        return Places(self.api, self.owner, self.client).place(code, **more)
+
+
+@pytest.fixture
+def counter(api, agency, monkeypatch):
+    return Counter(api, agency, monkeypatch)
+
+
+def test_sales_records_a_call_and_it_goes_to_a_signed_order_without_asking_for_the_consent_again(counter):
+    c, place = counter, counter.place("SR-01")
+    form = accepted(c.form())
+    assert form == {"open": True, "plan": {"id": c.plan["id"], "product": c.plan["product"], "unit": c.plan["selling_unit"]},
+                    "places": [{"id": place["id"], "code": "SR-01", "name": "Showroom SR-01"}]}
+    body = c.body(place_id=place["id"])
+    made = accepted(c.post(body))
+    value, rid = made["value"], made["entity_id"]
+    assert (value["state"], value["revision"], value["missing"], value["assignee_id"]) == ("qualified", 1, [], None)
+    assert (value["product_id"], value["unit"], value["channel"], value["place_id"]) == (c.plan["product_id"], c.plan["selling_unit"], "phone", place["id"])
+    said = {"channel": "phone", "version": "v1", "evidence": body["manual_consent"]["evidence"], "purpose": "quote_request", "granted": True}
+    assert {k: v for k, v in value["manual_consent"].items() if k != "given_at"} == said
+    assert [(e["kind"], e["desk_role"], e["actor"], e["origin"], e["value"]) for e in c.journal()] == [("rfq", SALES, c.seller["id"], "manual", value)]
+    # It waits for the coordinator. Who wrote it down neither sees it as their own nor takes it.
+    assert c.inbox(c.seller, SALES) == {} and c.act(c.seller, SALES, rid, "assign", 1, assignee_id=c.seller["id"]).status_code == 404
+    waiting, = accepted(c.api.get(c.desk + ROUTE + "/inbox", headers=c.operator["headers"]))["coordination"]["entries"]
+    assert (waiting["rfq_id"], waiting["next_step"]) == (rid, "assign") and "manual_consent" not in c.inbox(c.operator, ROUTE)[rid]
+    accepted(c.act(c.operator, ROUTE, rid, "assign", 1, assignee_id=c.seller["id"]))
+    accepted(c.act(c.seller, SALES, rid, "accept", 2, reason="Đã kiểm tra nhu cầu năm hộp."))
+
+    def quote(who, role, step, revision, **fields):
+        return accepted(c.act(who, role, rid, step, revision, kind="quotation", **fields))["value"]
+    draft = quote(c.seller, SALES, "draft", 3)  # no consent is sent with it
+    version, = draft["opportunity"]["versions"]
+    assert draft["manual_consent"] == value["manual_consent"] and version["terms"]["ready"]
+    quote(c.owner, OWNER, "approve", 4, quote_digest=version["digest"])
+    assert quote(c.seller, SALES, "win", 5, quote_digest=version["digest"], reason="Khách đặt năm hộp.")["state"] == "ordered"
+
+
+def test_an_incomplete_request_is_kept_and_without_consent_it_goes_no_further(counter):
+    c = counter
+    bare = accepted(c.post(c.body(quantity=..., location=..., required_date=..., channel="unknown")))["value"]
+    assert (bare["state"], bare["missing"], bare["channel"], bare["contact_purpose"]) == ("received", ["quantity", "location", "required_date"], "unknown", "quote_request")
+    few = accepted(c.post(c.body(quantity="4"), c.operator, ROUTE))["value"]
+    assert (few["state"], few["missing"], few["minimum_order_quantities"]) == ("received", ["commercial_moq"], ["5"])
+    silent = accepted(c.post(c.body(consent=False, channel="showroom")))["value"]
+    assert (silent["state"], silent["missing"], silent["contact_purpose"]) == ("received", ["permission_to_respond"], "none") and "manual_consent" not in silent
+    for step in ("refer", "assign"):
+        assert c.act(c.operator, ROUTE, silent["id"], step, 1, assignee_id=c.seller["id"]).status_code == 409
+    entries = accepted(c.api.get(c.desk + ROUTE + "/inbox", headers=c.operator["headers"]))["coordination"]["entries"]
+    assert {e["rfq_id"]: e["next_step"] for e in entries} == {bare["id"]: "refer", few["id"]: "refer"}
+    report = accepted(c.api.get(c.root + "/sandbox", headers=c.owner["headers"]))["report"]
+    assert (report["rfqs"], report["qualified_leads"]) == (3, 0) and len(c.journal()) == 3
+    # What was missing is filled in by the person who was asked to advise, and the consent of the first call still stands.
+    accepted(c.act(c.operator, ROUTE, bare["id"], "refer", 1, assignee_id=c.seller["id"]))
+    full = accepted(c.act(c.seller, SALES, bare["id"], ..., 2, kind="consultation", note="Khách báo đủ.", quantity="6", location="Kho thử", required_date="2027-02-01"))["value"]
+    assert (full["state"], full["missing"], full["manual_consent"]) == ("awaiting_assignment", [], bare["manual_consent"])
+
+
+def test_what_the_machine_decides_or_does_not_keep_is_refused(counter):
+    c = counter
+    for change in (
+            {"state": "received"}, {"state": "qualified"}, {"assignee_id": c.seller["id"]}, {"contact_purpose": "quote_request"}, {"missing": []}, {"revision": 2},
+            {"name": "An"}, {"phone": "0900 000 678"}, {"product_id": "other"}, {"unit": "box"}, {"channel": "fax"}, {"channel": ...}, {"quantity": "0"},
+            {"location": "Kho, gọi 0900 000 678"}, {"location": "Kho 900000678"}, {"location": "kho@example.com"}, {"location": "  "}):
+        assert c.post(c.body(**change)).status_code == 422, change
+    assert c.journal() == []
+    accepted(c.post(c.body()))  # the same request without any of them
+
+
+def test_a_consent_a_time_and_a_place_are_checked_before_anything_is_kept(counter):
+    c = counter
+    said = c.body()["manual_consent"]
+    for bad in ({"evidence": "Gọi lại 0900 000 678"}, {"evidence": "Gọi 900000678"}, {"evidence": " "}, {"channel": "zalo"}, {"granted": True}):
+        assert c.post(c.body(manual_consent=said | bad)).status_code == 422, bad
+    later = (datetime.now(timezone.utc) + timedelta(hours=1)).isoformat()
+    assert c.post(c.body(manual_consent=said | {"given_at": later})).status_code == 409
+    assert c.post(c.body(occurred_at=later)).status_code == 409
+    assert c.post(c.body(quantity="5.5")).status_code == 409  # a box is not cut
+    from test_intake_places import Places
+
+    far = Places(c.api, c.owner, next(iter(c.other_scope["clients"]))).place("SR-09")
+    closed = c.place("SR-02")
+    Places(c.api, c.owner, c.client).send(f"/{closed['id']}/end", reason="Trả mặt bằng")
+    assert c.post(c.body(place_id=far["id"])).status_code == 404 and c.post(c.body(place_id=closed["id"])).status_code == 409
+    assert accepted(c.form())["places"] == [] and c.journal() == []
+
+
+def test_two_clicks_make_one_request(counter):
+    from concurrent.futures import ThreadPoolExecutor
+
+    c, body = counter, counter.body()
+    if hasattr(c.api, "app"):  # one connection in memory: the clicks come one after the other
+        first, second = c.post(body), c.post(body)
+    else:
+        with ThreadPoolExecutor(2) as both:
+            first, second = both.map(c.post, [body, body])
+    assert accepted(first) == accepted(second) and len(c.journal()) == 1
+    assert c.post(body | {"quantity": "6"}).status_code == 409 and len(c.journal()) == 1
+    # The same key of somebody else is another request, and a right that was taken away also closes the receipt.
+    assert accepted(c.post(body, c.operator, ROUTE))["entity_id"] != first.json()["entity_id"]
+    c.grant(c.seller, SALES, enabled=False, revision=1)
+    assert c.post(body).status_code == 404 and c.form().status_code == 404
+
+
+def test_only_sales_and_the_coordinator_of_this_campaign_record(counter):
+    c = counter
+    helper, outsider = reader(c.api, c.owner, "viewer"), c.other
+    c.grant(helper, "reviewer")
+    c.grant(helper, "service_assignee")
+    for who, role in ((helper, "reviewer"), (helper, "service_assignee"), (c.owner, OWNER), (helper, SALES), (c.owner, SALES), (c.seller, ROUTE), (outsider, SALES)):
+        assert c.form(who, role).status_code == 404 and c.post(c.body(), who, role).status_code == 404, role
+    elsewhere = c.sibling + "/business-desk/"
+    assert c.form(desk=elsewhere).status_code == 404 and c.post(c.body(), desk=elsewhere).status_code == 404
+    foreign = c.desk.replace(c.owner["tenant"], c.seller["tenant"])
+    assert c.form(desk=foreign).status_code == 404 and c.post(c.body(), desk=foreign).status_code == 404
+    assert c.journal() == []
+
+
+def test_a_plan_that_takes_no_quotes_says_why_and_gives_no_form(api, agency):
+    from sqlalchemy.exc import DBAPIError
+
+    from app.campaign_operations import append, entries
+    from app.campaign_planner import campaign_store
+    from test_store_orders import session
+
+    owner, root, plan, _, sibling = service_campaign(api, agency)
+    seller = reader(api, owner, "viewer")
+    for campaign, reason in ((root, "no_quotes"), (sibling, "no_plan")):
+        desk = campaign + "/business-desk/"
+        accepted(api.post(desk + "grants", headers=owner["headers"], json={"key": uuid4().hex, "subject": seller["id"], "role": SALES, "enabled": True, "expected_revision": 0}))
+        form = accepted(api.get(desk + SALES + "/rfq-intake", headers=seller["headers"]))
+        assert set(form) == {"open", "reason", "message"} and (form["open"], form["reason"]) == (False, reason)
+        answer = api.post(desk + SALES + "/decisions", headers=seller["headers"], json={
+            "kind": "rfq", "request_id": uuid4().hex, "plan_id": plan["id"], "occurred_at": datetime.now(timezone.utc).isoformat(), "channel": "phone"})
+        assert answer.status_code == 409 and answer.json()["detail"] == form["message"]
+    # The database keeps its own check of the plan: even an approver who writes past the server is refused.
+    with session(owner) as (db, user):
+        store = campaign_store(db, user, owner["tenant"], plan["campaign_id"], write=True)
+        past = len(entries(store, plan["campaign_id"])) + 1
+        with pytest.raises(DBAPIError, match="(?i)campaign plan does not authorize quote intake"):
+            append(store, plan["campaign_id"], plan["id"], "rfq", "leads", "past", {"id": "past", "revision": 1}, past, "past", "0" * 64)
+        db.rollback()
+
+
+def test_a_plan_whose_sources_lapsed_takes_no_request_until_it_is_renewed(counter):
+    from test_rfq_quotes import withdraw_stock
+
+    c = counter
+    assert c.post(c.body(plan_id=uuid4().hex)).status_code == 409
+    withdraw_stock(c.api, c.owner, c.base, c.client, c.plan["scope"]["brand_id"])
+    assert accepted(c.form())["reason"] == "stale" and c.post(c.body()).status_code == 409 and c.journal() == []
+
+
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_the_database_computes_the_request_again_whatever_the_server_sends(counter):
+    """Signed envelopes of the seller's own session with one fact bent each. The unbent one is then taken, so each refusal is of its own fact."""
+    from sqlalchemy.exc import DBAPIError
+
+    from app import rfq_intake
+    from app.campaign_role_desk import Desk
+    from test_store_orders import session
+
+    c, place = counter, counter.place("SR-01")
+    other = accepted(c.post(c.body(), c.operator, ROUTE))["entity_id"]
+
+    def attempt(bend=lambda event, row: None, prior=0, role=SALES, **fields):
+        with session(c.seller) as (db, user):
+            desk, sent = Desk(db, user, c.owner["tenant"], c.cid, role, write=True), {}
+
+            def append(_, op, event, key, fingerprint):
+                row = {**desk.store.scope, "id": event["id"], "actor": desk.actor, "operation": op, "request_digest": fingerprint, "key": key, "visibility": "restricted",
+                       "result": event, "snapshot_id": None, "queued_at": None, "effective_at": event["recorded_at"]}
+                bend(event, row)
+                desk.procedure("append", row=row, key=key, prior_revision=prior)
+                sent.update(event)
+            desk.append = append
+            body = rfq_intake.NewRequest.model_validate(c.body(place_id=place["id"], **fields))
+            try:
+                rfq_intake.record(desk, body, desk.inspect("raw"), "raw", "0" * 64)
+            except DBAPIError as refusal:
+                db.rollback()
+                return refusal.orig.sqlstate
+            db.commit()
+            return sent
+
+    def put(**fields):
+        return lambda event, row: event["value"].update(fields)
+    bent = [put(state="received"), put(state="assigned"), put(assignee_id=c.seller["id"]), put(missing=["quantity"]), put(revision=2), put(product_id="other"),
+            put(unit="tonne"), put(gross_vnd=1), put(ordered=True), put(feedback=[{"step": "accept"}]), put(opportunity={"status": "won"}), put(landing_source={}),
+            put(quote_source="landing"), put(minimum_order_quantities=["1"]), put(quantity="4"), put(quantity="nhiều"), put(channel="fax"), put(contact_purpose="none"),
+            put(place_id=uuid4().hex), put(place_reason="not_named"), put(last_event_at="2027-01-01T00:00:00+00:00"), put(id="other"),
+            put(occurred_at="2099-01-01T00:00:00+00:00", last_event_at="2099-01-01T00:00:00+00:00"),
+            lambda event, row: event["value"].pop("manual_consent"), lambda event, row: event["value"]["manual_consent"].update(granted=False),
+            lambda event, row: event["value"]["manual_consent"].update(given_at="2099-01-01T00:00:00+00:00"),
+            lambda event, row: event["value"]["manual_consent"].update(evidence=" "), lambda event, row: event.update(origin="landing"),
+            lambda event, row: event.update(desk_role=ROUTE), lambda event, row: event.update(sequence=event["sequence"] + 1), lambda event, row: event.update(actor=c.owner["id"]),
+            lambda event, row: event.update(plan_id=uuid4().hex), lambda event, row: event.update(intake_writer=None), lambda event, row: event.update(kind="session"),
+            lambda event, row: row.update(actor=c.owner["id"]), lambda event, row: row.update(visibility="internal"), lambda event, row: row.update(operation="campaign_sandbox_v1"),
+            lambda event, row: (event.update(entity_id=other), event["value"].update(id=other))]
+    for n, bend in enumerate(bent):
+        assert attempt(bend) == "42501", n
+    assert attempt(prior=1) == "42501" and len(c.journal()) == 1
+    taken = attempt()
+    assert [e["entity_id"] for e in c.journal()] == [other, taken["entity_id"]] and c.journal()[1] == taken and taken["value"]["state"] == "qualified"
+
+
+def test_a_request_of_the_administrator_keeps_the_same_facts_and_old_requests_keep_their_receipt(counter):
+    c = counter
+    at = datetime.now(timezone.utc).isoformat()
+    plain = {"kind": "rfq", "request_id": uuid4().hex, "plan_id": c.plan["id"], "rfq_id": "office-1", "product_id": c.plan["product_id"], "unit": c.plan["selling_unit"],
+             "contact_purpose": "quote_request", "occurred_at": at}
+
+    def send(body):
+        return c.api.post(c.root + "/sandbox/commands", headers=c.owner["headers"], json=body)
+    old = accepted(send(plain))
+    assert not {"channel", "manual_consent"} & old["value"].keys()
+    assert accepted(send(plain | {"channel": None, "manual_consent": None})) == old  # the same request as before the two fields existed
+    said = c.body()["manual_consent"] | {"given_at": at}
+    full = plain | {"request_id": uuid4().hex, "rfq_id": "office-2", "channel": "zalo", "manual_consent": said}
+    assert send(full | {"contact_purpose": "none"}).status_code == 409
+    saved = accepted(send(full))["value"]
+    assert saved["channel"] == "zalo" and saved["manual_consent"]["granted"] is True
+
+
+def test_the_ways_to_get_in_touch_mean_the_same_as_the_channels_of_a_source():
+    from typing import get_args
+
+    from app.intake_place_desk import Channel
+    from app.intake_places import Contact
+
+    assert set(get_args(Contact)) - set(get_args(Channel)) == {"showroom", "unknown"}

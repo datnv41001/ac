@@ -20,6 +20,9 @@ Code = Annotated[str, BeforeValidator(lambda v: v.strip().upper() if isinstance(
 # What a link carries is not checked here: a code somebody cut or changed is «unknown», not an error for the visitor.
 Carried = Annotated[str, Field(min_length=1, max_length=200), AfterValidator(lambda v: v.strip().upper())]
 Kind = Literal["showroom", "dealer", "fair", "site", "vehicle", "other"]
+# How a person says a customer got in touch. The names shared with the channels of a source code (intake_place_desk.Channel) mean the same there;
+# here somebody can also have walked in, and not knowing is an answer.
+Contact = Literal["phone", "zalo", "showroom", "website", "other", "unknown"]
 
 
 def hold(s):
