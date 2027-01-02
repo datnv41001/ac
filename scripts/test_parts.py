@@ -13,9 +13,10 @@ KEPT = (
     # They write the evidence that api-tests uploads.
     "test_storyboard_*.py", "test_rfq_evidence.py", "test_strategy_study.py", "test_strategy_runtime_handoff.py",
     "test_research_instruction.py", "test_product_guide*.py", "test_rfq_desk_authority.py", "test_production_studios.py", "test_wf03_budget.py",
-    # They fill the tables that rehearse_archive demands: company records, knowledge, objectives in every state, internal briefs.
+    # They fill the tables that rehearse_archive demands: company records, knowledge, objectives in every state, internal briefs,
+    # used refresh grants.
     "test_company_*.py", "test_business_*.py", "test_knowledge_*.py", "test_claim_*.py", "test_c3_task_intent.py", "test_c3_internal_worker.py",
-    "test_recipients.py", "test_delivery.py", "test_dynamic_execution.py",
+    "test_recipients.py", "test_delivery.py", "test_dynamic_execution.py", "test_device_sessions.py",
 )
 
 
