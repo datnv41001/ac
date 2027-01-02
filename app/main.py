@@ -55,6 +55,7 @@ from .quarter_strategy import router as quarter_strategy_router
 from .sales_planner import router as sales_planner_router
 from .sales_targets import router as sales_targets_router
 from .owner_overview import router as owner_overview_router
+from .manual_post import router as manual_post_router
 from .my_work import router as my_work_router
 from .period_report import router as period_report_router
 from .revops import router as revops_router
@@ -176,6 +177,7 @@ app.include_router(weekly_handover_router)
 app.include_router(post_board_router)
 app.include_router(post_check_router)
 app.include_router(posted_log_router)
+app.include_router(manual_post_router)
 app.include_router(change_sets_router)
 app.include_router(weekly_report_router)
 app.include_router(optimization_questions_router)

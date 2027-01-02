@@ -133,6 +133,7 @@
     if(campaign)brandMemory.follow(campaign.id,focus && params.get('area')==='memory');
     if(campaign)optimizationQuestions.follow(campaign.id);
     if(focus)void weeklyHandover.follow(params);
+    if(focus)void postBoard.follow(params);
     if(campaign)claimSheets.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {

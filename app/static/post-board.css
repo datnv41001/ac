@@ -35,6 +35,12 @@
 .post-head .post-move{max-width:36rem}
 .post-review form{display:flex;flex-wrap:wrap;gap:.5rem;align-items:end;max-width:56rem}
 .post-review label{flex:1 1 100%}
+.post-manual,.post-manual > div{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:56rem}
+.post-manual[hidden]{display:none}
+.post-manual :is(h4,p){margin:0}
+.post-manual a{display:flex;align-items:center;min-height:44px}
+.post-manual textarea{width:100%}
+.post-manual :is(div,p):empty{display:none}
 .post-text{display:block;max-width:72ch;margin:.5rem 0;padding:.75rem;border-radius:var(--amc-radius-inner);background:var(--layer);color:var(--ink);white-space:pre-wrap}
 .post-alert{display:grid;gap:.35rem;padding:.6rem .8rem;border-radius:var(--amc-radius-inner);background:var(--warn-bg)}
 #post-board .post-alert{color:var(--warn)}

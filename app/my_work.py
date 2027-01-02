@@ -1,5 +1,5 @@
 """The work that waits for one person (D4, step 1): late work handed to them, complaints, quote requests near their deadline, decisions of
-an approver and documents a customer sent back. Nothing is stored and nothing is sent: every row is derived on read from the records of its
+an approver, documents a customer sent back and posts whose hour has come. Nothing is stored and nothing is sent: every row is derived on read from the records of its
 own screen, so it leaves the list when the work is done or the right is gone, and the count leaves with it.
 
 Each source is read on its own. One that fails is named in `unread` and the others still answer, because a list that could not be read
@@ -16,7 +16,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import Text, and_, cast, func, select
 from sqlalchemy.orm import Session
 
-from . import campaign_role_desk, community_desk, owner_overview, redaction, weekly_handover
+from . import campaign_role_desk, community_desk, manual_post, owner_overview, post_board, redaction, weekly_handover
 from .billing import clock
 from .claim_desk import no_cache
 from .database import get_db
@@ -152,7 +152,25 @@ def _returned(desk):
             for row in rows if row.author == desk.me or desk.approver and row.author not in desk.workers]
 
 
-SOURCES = {"handover": _handovers, "complaint": _complaints, "approval": _approvals, "returned": _returned, "quote": _quotes}
+def _posts(desk):
+    """Approved posts whose hour has come and that no link confirms (D5): the person in charge, or an approver where nobody is who may work."""
+    if not desk.worker:
+        return []
+    brands = desk.db.execute(select(Record.client_id, Record.brand_id, Brand.name).distinct().join(
+        Brand, and_(Brand.tenant_id == Record.tenant_id, Brand.id == Record.brand_id)).where(
+        Record.tenant_id == desk.tenant, Record.operation.in_(post_board.OPS), Record.result["state"].as_string() == "scheduled")).all()
+    found = []
+    for client_id, brand_id, brand in brands:
+        for card in manual_post.waiting(desk.store(client_id, brand_id), desk.now):
+            person = card["person_id"]
+            why = "poster" if person == desk.me else desk.approver and person not in desk.workers and ("poster_left" if person else "no_poster")
+            if why:
+                found.append(_row("post", why, {"screen": "campaigns", "brand": brand_id, "area": "post", "card": card["card_id"]}, brand=brand,
+                                  deadline=manual_post.due_at(card).isoformat(), id=card["card_id"], subject=card["title"], publish_at=card["publish_at"]))
+    return found
+
+
+SOURCES = {"handover": _handovers, "complaint": _complaints, "approval": _approvals, "returned": _returned, "quote": _quotes, "post": _posts}
 
 
 def _moment(deadline):

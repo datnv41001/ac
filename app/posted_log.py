@@ -130,12 +130,13 @@ def log(s):
     rows = [(row.operation, row.result) for row in s.db.scalars(s.query(Record).where(Record.operation.in_(OPS)))]
     for operation, result in rows:
         if operation == ENTRY:
-            found.update({entry["entry_id"]: {**entry, "by": result["by"], "at": result["at"], "end": None, "n": 0} for entry in result["entries"]})
+            found.update({entry["entry_id"]: {"digest": None, **entry, "by": result["by"], "at": result["at"], "end": None, "n": 0} for entry in result["entries"]})
     for operation, result in rows:
         if operation == END:
             found[result["entry_id"]]["end"] = {k: result[k] for k in ("reason", "by", "at")}
         elif operation == MATCH and result["n"] > found[result["entry_id"]]["n"]:
-            found[result["entry_id"]].update({k: result[k] for k in ("card_id", "planned_at", "n")})
+            # The digest names the approved text of the card the post was made from (D5), not of a card somebody joins it to later.
+            found[result["entry_id"]].update({k: result[k] for k in ("card_id", "planned_at", "n")} | {"digest": None})
         elif operation == CLOSED:
             place = result["channel"], result["week"]
             closed[place] = max(closed.get(place, result), result, key=lambda row: row["through"])
@@ -158,9 +159,9 @@ def _taken(entries):
     return {entry["card_id"] for entry in entries.values() if entry["card_id"] and not entry["end"]}
 
 
-def posted(s):
-    """{card_id: when it went out}, for the post board."""
-    return {entry["card_id"]: entry["posted_at"] for entry in log(s)[0].values() if entry["card_id"] and not entry["end"]}
+def joined(s):
+    """{card_id: the entry that says it went out}, for the post board."""
+    return {entry["card_id"]: entry for entry in log(s)[0].values() if entry["card_id"] and not entry["end"]}
 
 
 def _joined(card_id, channel, known, taken):
@@ -215,29 +216,35 @@ def week(monday: Annotated[date | None, Query(alias="week")] = None, late_after:
             "removed": [entry for entry in entries.values() if entry["end"] and entry["posted_at"][:10] in days]}
 
 
+def new_entries(s, items, at, **more):
+    """(what the log takes, the links it has already). What it has is named and not counted again."""
+    entries, _ = log(s)
+    known, taken, made, skipped = cards(s), _taken(entries), [], []
+    links = {entry["link"] for entry in entries.values() if not entry["end"]}
+    for item in items:
+        found = link_of(item.link)
+        if not found or found[1] != item.channel:
+            invalid("The link is no address of a post on this channel")
+        if item.posted_at > at:
+            conflict("A post of the future has not gone out yet")
+        if found[0] in links:
+            skipped.append(found[0])
+            continue
+        planned = _joined(item.card_id, item.channel, known, taken) if item.card_id else None
+        links.add(found[0])
+        taken.add(item.card_id)
+        made.append({"entry_id": new_id(), "channel": item.channel, "posted_at": item.posted_at.astimezone(ZONE).isoformat(), "link": found[0],
+                     "title": item.title, "card_id": item.card_id, "planned_at": planned, **more})
+    if not made:
+        conflict("The log has this link already")
+    return made, skipped
+
+
 @router.post("", status_code=201)
 def add(body: Entries, s=Depends(writer)):
-    """One post or the lines of a checked file. What the log has already is named and not counted again."""
+    """One post or the lines of a checked file."""
     def make(at):
-        entries, _ = log(s)
-        known, taken, made, skipped = cards(s), _taken(entries), [], []
-        links = {entry["link"] for entry in entries.values() if not entry["end"]}
-        for item in body.entries:
-            found = link_of(item.link)
-            if not found or found[1] != item.channel:
-                invalid("The link is no address of a post on this channel")
-            if item.posted_at > at:
-                conflict("A post of the future has not gone out yet")
-            if found[0] in links:
-                skipped.append(found[0])
-                continue
-            planned = _joined(item.card_id, item.channel, known, taken) if item.card_id else None
-            links.add(found[0])
-            taken.add(item.card_id)
-            made.append({"entry_id": new_id(), "channel": item.channel, "posted_at": item.posted_at.astimezone(ZONE).isoformat(), "link": found[0],
-                         "title": item.title, "card_id": item.card_id, "planned_at": planned})
-        if not made:
-            conflict("The log has this link already")
+        made, skipped = new_entries(s, body.entries, at)
         return {"entries": made, "skipped": skipped, "by": s.actor, "at": stamp(at)}, "internal", None
     return s.command(ENTRY, body, make)
 
