@@ -1,0 +1,11 @@
+/* Places and source codes: small forms that wrap, and one line of figures for each place. */
+#intake-places > div{display:grid;grid-template-columns:minmax(0,1fr);gap:.75rem}
+#intake-places summary{padding-block:.7rem;cursor:pointer}
+.intake-list{list-style:none;margin:0;padding:0;display:grid;gap:.5rem}
+.intake-list .item{display:block;overflow-wrap:anywhere}
+.intake-list p{margin:.25rem 0}
+.intake-list .state-chip{margin-inline-start:.5rem}
+.intake-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(14rem,100%),1fr));gap:.5rem .75rem;align-items:end;max-width:56rem;margin:.5rem 0}
+.intake-form button{justify-self:start}
+.intake-form :is(input,select){width:100%;min-width:0}
+.intake-total{font-weight:600}

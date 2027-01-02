@@ -44,6 +44,8 @@
   <link rel="stylesheet" href="/static/revision-rounds.css">
   <script src="/static/revision-rounds.js" defer></script>
   <link rel="stylesheet" href="/static/lead-desk.css">
+  <link rel="stylesheet" href="/static/intake-places.css">
+  <script src="/static/intake-places.js" defer></script>
   <script src="/static/lead-desk.js" defer></script>
   <link rel="stylesheet" href="/static/quote-desk.css">
   <script src="/static/quote-desk.js" defer></script>
@@ -367,6 +369,7 @@
           <div class="lead-head"><label>Khách hàng (hoặc công ty của bạn)<select id="lead-client"></select></label><button type="button" id="lead-reload" class="secondary">Đọc lại</button></div>
           <p id="lead-empty" hidden>Chưa có khách hàng nào có thương hiệu. Lập ở «Thiết lập nghiệp vụ» trước.</p>
           <details id="lead-new"><summary>Ghi biểu mẫu mới</summary><form id="lead-form"></form></details>
+          <details id="intake-places"><summary>Nơi nhận khách và mã nguồn</summary><p id="intake-notice" role="status" aria-live="polite"></p><div id="intake-body"></div></details>
           <p id="lead-notice" role="status" aria-live="polite"></p>
           <div id="lead-list"></div>
         </section>

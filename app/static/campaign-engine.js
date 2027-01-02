@@ -18,7 +18,7 @@ function createCampaignEngine(api,readArea,writeArea) {
   const department = role => departments[role] || role;
   const channelName = value => ({web:'Trang web',search:'Tìm kiếm',social:'Mạng xã hội',email:'Email'})[value.toLowerCase()] || value;
   const label = v => states[v] || v || 'Chưa ghi nhận';
-  let tenant = '', role = '', actor = '', generation = 0, abort, selected = '', campaigns = [];
+  let tenant = '', role = '', actor = '', generation = 0, abort, selected = '', campaigns = [], brands = [];
   const sections=new Map();
   function focusSection(key) {
     const target=sections.get(key);
@@ -39,9 +39,9 @@ function createCampaignEngine(api,readArea,writeArea) {
     board.replaceChildren(); status.textContent = ''; panel.removeAttribute('aria-busy');
     caption.textContent = 'Chọn chiến dịch để xem mục tiêu, kế hoạch và kết quả sandbox.';
   }
-  function scope(nextTenant, nextRole, rows, userId) {
+  function scope(nextTenant, nextRole, rows, userId, nextBrands) {
     if (nextTenant !== tenant || role !== nextRole || actor!==userId || !rows.some(c => c.id === selected)) { reset(); selected = ''; }
-    tenant = nextTenant; role = nextRole; actor=userId; campaigns = rows;
+    tenant = nextTenant; role = nextRole; actor=userId; campaigns = rows; brands = nextBrands || [];
     panel.hidden = !['owner','admin'].includes(role) || !rows.length;
     selector.replaceChildren(new Option('Chọn chiến dịch',''), ...rows.map(c => new Option(c.name,c.id)));
     selector.value = selected;
@@ -469,9 +469,10 @@ function createCampaignEngine(api,readArea,writeArea) {
     const visit=add(details(sales,'Ghi nhận phiên truy cập sandbox'),'form');
     const visitId=field(visit,'Mã phiên','text'), visitor=field(visit,'Mã khách tổng hợp','text');
     const origin=pick(visit,'Nguồn tác vụ',[['','Chưa rõ nguồn'],...ops.actions.filter(a=>a.plan_id===plan.id && a.state==='executed').map(a=>[a.id,a.id])]);
+    const visitFrom=intakeFields(visit,false);
     let visited;
     command(visit,'Lưu phiên',()=>sandbox(plan,{kind:'session',session_id:visitId.value,actor_key:visitor.value,
-      action_id:origin.value||null,occurred_at:visited??=new Date().toISOString()}),{form:true});
+      action_id:origin.value||null,occurred_at:visited??=new Date().toISOString(),...visitFrom()}),{form:true});
     if(plan.selling_unit && (plan.buyer_action==='rfq' || plan.secondary_conversions?.includes('rfq'))) {
       const form=add(details(sales,'Ghi nhận yêu cầu báo giá'),'form');
       const id=field(form,'Mã yêu cầu','text'),qty=field(form,'Số lượng ('+plan.selling_unit+')','number','',false);
@@ -480,10 +481,11 @@ function createCampaignEngine(api,readArea,writeArea) {
       const purpose=pick(form,'Mục đích liên hệ do khách chọn',[['none','Chưa được phép phản hồi'],['quote_request','Phản hồi yêu cầu báo giá']]);
       const extras=commercialDetails(form,plan.selling_unit);
       const session=pick(form,'Nguồn phiên truy cập',[['','Chưa rõ nguồn'],...ops.sessions.filter(s=>s.plan_id===plan.id).map(s=>[s.id,s.id])]);
+      const from=intakeFields(form,true);
       let observed;
       command(form,'Ghi nhận RFQ sandbox',()=>sandbox(plan,{kind:'rfq',rfq_id:id.value,occurred_at:observed??=new Date().toISOString(),
         product_id:plan.product_id,unit:plan.selling_unit,quantity:qty.value||null,location:loc.value||null,required_date:day.value||null,
-        contact_purpose:purpose.value,session_id:session.value||null,details:extras()}),{form:true});
+        contact_purpose:purpose.value,session_id:session.value||null,details:extras(),...from()}),{form:true});
     }
     for(const lead of ops.leads) {
       const summary=details(sales,lead.id+' · '+label(lead.state));
@@ -523,6 +525,17 @@ function createCampaignEngine(api,readArea,writeArea) {
         ...(step.value==='assign'?{assignee_id:actor}:{}),...(['confirm','correct','refund'].includes(step.value)?{amount_vnd:amount.valueAsNumber}:{})}),{form:true});
     }
     return {actions,sales};
+  }
+  /* Where the customer came in. The list arrives after the form, so a slow answer never holds a request back. */
+  function intakeFields(form,withPlace) {
+    const place=withPlace ? pick(form,'Khách tới từ nơi nào',[['','Chưa rõ nơi']]) : null;
+    const code=field(form,'Mã nguồn trên liên kết (không bắt buộc)','text','',false), here=generation;
+    code.maxLength=200;
+    const client=brands.find(b=>b.id===campaigns.find(c=>c.id===selected)?.brand_id)?.client_id;
+    if(place && client)api('/api/tenants/'+encodeURIComponent(tenant)+'/clients/'+encodeURIComponent(client)+'/intake-places').then(list=>{
+      if(here===generation)place.replaceChildren(...intakeChoices(list.places).map(([id,name])=>new Option(name,id)));
+    },()=>{if(here===generation)add(form,'small','Chưa đọc được danh sách nơi. Yêu cầu vẫn lưu được với «Chưa rõ nơi».');});
+    return ()=>({...(place?.value ? {place_id:place.value} : {}),...(code.value.trim() ? {source_code:code.value.trim()} : {})});
   }
   function commercialDetails(form,unit) {
     const config = [

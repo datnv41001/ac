@@ -141,6 +141,7 @@ def test_two_dealers_share_one_post_with_two_codes_and_two_rows(desk):
     codes = [accepted(desk.api.post(p.base + "/sources", headers=desk.editor["headers"], json={"key": uuid4().hex, "code": "POST-" + place["code"], "channel": "zalo",
              "partner": "Đại lý " + place["code"], "place_id": place["id"], "post": post})) for place in places]
     assert {c["post"]["digest"] for c in codes} == {card["digest"]} and codes[0]["id"] != codes[1]["id"]
+    assert {row["partner"] for row in p.read()["sources"]} == {"Đại lý DL-A", "Đại lý DL-B"}
     for wrong, status in (({"post": post | {"revision": 9}}, 409), ({"post": post | {"card_id": str(uuid4())}}, 404), ({"post": post, "channel": "facebook"}, 409)):
         assert desk.api.post(p.base + "/sources", headers=desk.owner["headers"],
                              json={"key": uuid4().hex, "code": "POST-C", "channel": "zalo"} | wrong).status_code == status

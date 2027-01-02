@@ -117,6 +117,7 @@ PINNED = {
         "lines.allocation_id",
         "owner_id",
         "package_id",
+        "place_id",
         "plan_id",
         "preview_id",
         "product_id",
@@ -283,8 +284,20 @@ PINNED = {
     "POST /api/tenants/{tenant_id}/clients/{client_id}/company-objectives": (
         "subject",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/corrections": (
+        "campaign_id",
+        "expected_place_id",
+        "place_id",
+        "target_id",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/sources": (
+        "place_id",
+        "post.brand_id",
+        "post.card_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/forms": (
         "brand_id",
+        "place_id",
     ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/onboarding": (
         "brand_id",

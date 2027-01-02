@@ -524,7 +524,7 @@
     requestReader.scope(state.tenantId,state.role,state.campaigns,state.brands);
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId,manualRefresh);
-    campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);
+    campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId, state.brands);
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);
     weeklyHandover.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // every member of staff reads it

@@ -90,11 +90,10 @@ def advance_guide(ctx, *, fail_first=False, before_report=None):
     for stage in ["director", "content", "content"] if fail_first else ["director", "content"]:
         assert worker.take() is None
         deadline = monotonic() + 12
-        while not lab.dispatch():
+        while not (job := worker.take()):  # the dispatcher serves the whole database: what it handed out may be for another organisation's worker
             assert monotonic() < deadline, f"No eligible {stage} attempt after {len(attempts)} closed attempts"
-            sleep(0.2)
-        job = worker.take()
-        assert job
+            if not lab.dispatch():
+                sleep(0.2)
         if stage == "director":
             assert job["body"].get("local_adapter") == guide.DIRECTOR
             result = run_job(lab.config, job["body"])

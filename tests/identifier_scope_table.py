@@ -68,6 +68,9 @@ SCENARIOS = {
     "knowledge_commerce_conditions": "test_knowledge_commerce_conditions::test_conditions_public_scope_and_audited_source_preference",
     "knowledge_watch": "test_knowledge_watch::test_a_person_sees_the_work_behind_a_price_before_and_after_it_is_withdrawn",
     "landing_mobile": "test_landing_mobile::test_the_phone_check_precedes_the_approval_and_the_form_keeps_its_errors_consent_and_event",
+    "intake_places_1": "test_intake_places::test_two_dealers_share_one_post_with_two_codes_and_two_rows",
+    "intake_places_2": "test_intake_places::test_a_correction_keeps_the_old_place_and_moves_no_total",
+    "intake_places_3": "test_intake_places::test_the_money_of_the_places_adds_up_to_the_net_revenue",
     "lead_desk": "test_lead_desk::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record",
     "localization_1": "test_localization::test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_translation",
     "localization_2": "test_localization::test_handover_candidates_recheck_the_approved_revision_and_the_brief",
@@ -494,6 +497,22 @@ SWEPT = {
     },
     "landing_mobile": {
         "GET /api/tenants/{tenant_id}/deliverables/{did}/studio/production/{pid}/mobile-check": "path:did path:pid path:tenant_id",
+    },
+    "intake_places_1": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/intake-places": "path:client_id path:tenant_id",
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/intake-places/report": "path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places": "body:key path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/sources": "body:key body:place_id body:post.brand_id body:post.card_id path:client_id path:tenant_id",
+    },
+    "intake_places_2": {
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/corrections": "body:expected_place_id body:key body:place_id body:target_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/{place_id}/end": "body:key path:client_id path:place_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/forms": "body:place_id",
+    },
+    "intake_places_3": {
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/sandbox/commands": "body:place_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/corrections": "body:campaign_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/intake-places/sources/{source_id}/end": "body:key path:client_id path:source_id path:tenant_id",
     },
     "lead_desk": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/leads": "path:client_id path:tenant_id",

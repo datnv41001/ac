@@ -24,6 +24,7 @@ function createLeadDesk(api) {
   const problem=error=>said.find(([part])=>error.message.includes(part))?.[1] || (error.status===422
     ? 'Chưa lưu được. Kiểm tra số điện thoại và địa chỉ thư; tên biểu mẫu, trang, lời đồng ý và lý do không được chứa số điện thoại, địa chỉ thư hay phần sau dấu hỏi của đường dẫn.'
     : [401,403,404].includes(error.status) ? 'Bạn không có quyền làm việc này, hoặc mục này không còn.' : 'Không thực hiện được: '+error.message);
+  const where=createIntakePlaces(api,(message,inPlaces)=>load(inPlaces ? '' : message,'',inPlaces ? message : ' '));
   function field(parent,label,tag,extra) {
     const el=add(add(parent,'label',label),tag);
     Object.assign(el,extra || {});
@@ -51,6 +52,8 @@ function createLeadDesk(api) {
     const source=field(form,'Tên biểu mẫu','input',{required:true,maxLength:200,placeholder:'Biểu mẫu báo giá'});
     const page=field(form,'Trang có biểu mẫu','input',{required:true,maxLength:200,placeholder:'/bao-gia'});
     const at=field(form,'Khách gửi lúc','input',{type:'datetime-local',required:true});
+    const place=choose(form,'Khách tới từ nơi nào',[['','Chưa rõ nơi']]), code=field(form,'Mã nguồn trên liên kết (không bắt buộc)','input',{maxLength:200,autocomplete:'off'});
+    place.required=false;place.dataset.places='';
     const agreed=add(form,'fieldset');add(agreed,'legend','Khách đồng ý cho dùng thông tin để');
     const boxes=Object.entries(purposes).map(([value,text])=>{const label=add(agreed,'label',null,'lead-check'), box=add(label,'input');box.type='checkbox';box.value=value;add(label,'span',text);return box;});
     const wording=field(form,'Nguyên văn câu đồng ý trên biểu mẫu','input',{maxLength:200});
@@ -66,7 +69,8 @@ function createLeadDesk(api) {
       request=request || crypto.randomUUID();button.disabled=picker.disabled=true;
       try{
         const made=await api(url('/forms'),'POST',{key:request,synthetic:true,brand_id:brand.value,form:source.value,page:page.value,received_at:new Date(at.value).toISOString(),
-          name:name.value,phone:phone.value.trim() || null,email:email.value.trim() || null,need:need.value,consents:ticked.map(b=>({purpose:b.value,wording:wording.value}))});
+          name:name.value,phone:phone.value.trim() || null,email:email.value.trim() || null,need:need.value,consents:ticked.map(b=>({purpose:b.value,wording:wording.value})),
+          ...(place.value ? {place_id:place.value} : {}),...(code.value.trim() ? {source_code:code.value.trim()} : {})});
         if(mine!==turn)return;
         request='';form.reset();
         await load(made.joined ? 'Đã thêm biểu mẫu vào khách đã có, vì trùng '+made.matched_on.map(k=>kinds[k]).join(' và ')+'.'
@@ -106,6 +110,12 @@ function createLeadDesk(api) {
     add(li,'p',when(item.received_at)+' · '+brandName(item.brand_id));
     add(li,'p',[c.name,c.phone,c.email].filter(Boolean).join(' · '));
     add(li,'p','Cần: '+c.need);
+    add(li,'p',where.described(item));
+    for(const move of item.place_moves)add(li,'p','Đã đổi nơi lúc '+when(move.at)+': '+where.described({place_id:move.from,place_reason:'not_named'})+' → '+where.described({place_id:move.to,place_reason:'set_by_person'})+'. '+move.reason);
+    if(where.decides()){
+      const change=add(li,'details');add(change,'summary','Đặt lại nơi của phiếu này');
+      where.correction(change,{...item,kind:'form',target_id:item.id,campaign_id:null},'Đã đổi nơi. Giá trị cũ vẫn nằm trong lịch sử.');
+    }
     if(item.matched_on.length)add(li,'p','Ghép vào khách này vì trùng '+item.matched_on.map(k=>kinds[k]).join(' và ')
       +(item.differs_on.length ? ', nhưng '+item.differs_on.map(k=>kinds[k]).join(' và ')+' khác. Hãy kiểm tra.' : '.'));
     const others=leads.filter(l=>l.id!==lead.id), waits=item.candidates.length>0, only=lead.forms.length===1;
@@ -189,7 +199,7 @@ function createLeadDesk(api) {
       for(let up=box.closest('details');up;up=up.parentElement.closest('details'))up.open=true;
     }
   }
-  async function load(message,focus) {
+  async function load(message,focus,said) {
     const mine=++turn, open=new Set([...list.querySelectorAll('article')].filter(a=>a.querySelector('details:first-of-type[open]')).map(a=>a.dataset.id));
     const consents=new Set([...list.querySelectorAll('details[data-consents][open]')].map(d=>d.dataset.consents));
     loaded=[tenant,user,role,picker.value].join('|');
@@ -204,7 +214,10 @@ function createLeadDesk(api) {
         part=await api(url('?limit=100&offset='+read));read+=part.leads.length;
         for(const lead of part.leads)seen.set(lead.id,lead);  // a form that came in between moves the pages, so one lead may be read twice
       }while(part.leads.length && wanted>read && part.total>read);
+      await where.load(said);
       if(mine!==turn)return;
+      const places=form.querySelector('[data-places]'), picked=places?.value;
+      if(places){places.replaceChildren(...intakeChoices(where.places()).map(([id,name])=>new Option(name,id)));if([...places.options].some(o=>o.value===picked))places.value=picked;}
       const drafts=typed();
       leads=[...seen.values()];sows=contracts;list.replaceChildren();
       if(!leads.length)add(list,'p','Chưa có ai gửi biểu mẫu cho khách hàng này.','empty');
@@ -222,16 +235,16 @@ function createLeadDesk(api) {
     }catch(error){if(mine===turn){loaded='';notice.textContent=problem(error);}}
     if(mine===turn)list.removeAttribute('aria-busy');
   }
-  function clear() {turn++;wanted=1;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
+  function clear() {where.clear();turn++;wanted=1;loaded='';leads=[];sows=[];list.replaceChildren();list.removeAttribute('aria-busy');notice.textContent='';}
   const shown=()=>!root.hidden && !root.classList.contains('screen-off');
-  function show() {if(shown() && loaded!==[tenant,user,role,picker.value].join('|'))load();}
+  function show() {where.scope(tenant,role,root.hidden ? '' : picker.value,ofClient());if(shown() && loaded!==[tenant,user,role,picker.value].join('|'))load();}
 
   function scope(t,r,c,b,u) {
     const same=t===tenant && r===role && u===user;
     if(!same){clear();built='';form.replaceChildren();}
     tenant=t;role=r;user=u;brands=b || [];clients=(c || []).filter(x=>brands.some(y=>y.client_id===x.id));
     root.hidden=!t || r==='client_viewer';
-    if(root.hidden)return;
+    if(root.hidden){where.scope('','','',[]);return;}
     const before=picker.value;
     picker.replaceChildren(...clients.map(x=>new Option(x.name,x.id)));
     if(clients.some(x=>x.id===before))picker.value=before;
