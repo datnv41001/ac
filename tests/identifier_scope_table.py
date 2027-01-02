@@ -77,6 +77,7 @@ SCENARIOS = {
     "localization_1": "test_localization::test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_translation",
     "localization_2": "test_localization::test_handover_candidates_recheck_the_approved_revision_and_the_brief",
     "research_desk": "test_research_desk::test_reviewed_idea_becomes_observations_only_against_approved_sources",
+    "meeting_tasks": "test_meeting_tasks::test_a_sentence_becomes_a_task_the_person_reads_it_in_their_work_and_closes_it",
     "market_observations": "test_market_observations::test_observation_keeps_excerpt_and_date_and_the_conclusion_falls_with_its_source",
     "model_routing_1": "test_model_routing::test_model_waits_requires_a_wait_receipt_and_keeps_it_until_the_worker_resumes",
     "model_routing_2": "test_model_routing::test_model_waits_is_private_to_tenant_approvers_and_the_selected_client",
@@ -652,6 +653,13 @@ SWEPT = {
     },
     "case_options": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/case-splits/options": "path:brand_id path:client_id path:tenant_id",
+    },
+    "meeting_tasks": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks": "body:key body:person_id path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks/readings": "path:brand_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks/{task_id}": "body:key body:person_id path:brand_id path:client_id path:task_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/meeting-tasks/{task_id}/steps": "body:key path:brand_id path:client_id path:task_id path:tenant_id",
     },
     "post_board": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": "path:brand_id path:client_id path:tenant_id",

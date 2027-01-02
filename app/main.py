@@ -61,6 +61,7 @@ from .period_report import router as period_report_router
 from .revops import router as revops_router
 from .weekly_handover import router as weekly_handover_router
 from .post_board import router as post_board_router
+from .meeting_tasks import router as meeting_tasks_router
 from .post_check import router as post_check_router
 from .posted_log import router as posted_log_router
 from .weekly_report import check_approval as check_weekly_report, router as weekly_report_router
@@ -175,6 +176,7 @@ app.include_router(owner_overview_router)
 app.include_router(my_work_router)
 app.include_router(weekly_handover_router)
 app.include_router(post_board_router)
+app.include_router(meeting_tasks_router)
 app.include_router(post_check_router)
 app.include_router(posted_log_router)
 app.include_router(manual_post_router)

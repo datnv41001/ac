@@ -1,5 +1,5 @@
 """The work that waits for one person (D4, step 1): late work handed to them, complaints, quote requests near their deadline, decisions of
-an approver, documents a customer sent back and posts whose hour has come. Nothing is stored and nothing is sent: every row is derived on read from the records of its
+an approver, documents a customer sent back, posts whose hour has come and tasks of a meeting. Nothing is stored and nothing is sent: every row is derived on read from the records of its
 own screen, so it leaves the list when the work is done or the right is gone, and the count leaves with it.
 
 Each source is read on its own. One that fails is named in `unread` and the others still answer, because a list that could not be read
@@ -16,7 +16,7 @@ from fastapi import APIRouter, Depends
 from sqlalchemy import Text, and_, cast, func, select
 from sqlalchemy.orm import Session
 
-from . import campaign_role_desk, community_desk, manual_post, owner_overview, post_board, redaction, weekly_handover
+from . import campaign_role_desk, community_desk, manual_post, meeting_tasks, owner_overview, post_board, redaction, weekly_handover
 from .billing import clock
 from .claim_desk import no_cache
 from .database import get_db
@@ -170,7 +170,19 @@ def _posts(desk):
     return found
 
 
-SOURCES = {"handover": _handovers, "complaint": _complaints, "approval": _approvals, "returned": _returned, "quote": _quotes, "post": _posts}
+def _meetings(desk):
+    """Open tasks of a meeting whose person in charge I am (C9)."""
+    if not desk.worker:
+        return []
+    brands = desk.db.execute(select(Record.client_id, Record.brand_id, Brand.name).distinct().join(
+        Brand, and_(Brand.tenant_id == Record.tenant_id, Brand.id == Record.brand_id)).where(
+        Record.tenant_id == desk.tenant, Record.operation == meeting_tasks.TASK)).all()
+    return [_row("meeting", "meeting", {"screen": "campaigns", "brand": brand_id, "area": "meeting"}, deadline=task["due"], brand=brand, id=task["task_id"], subject=task["title"])
+            for client_id, brand_id, brand in brands for task in meeting_tasks.tasks(desk.store(client_id, brand_id)).values()
+            if task["state"] == "open" and task["person_id"] == desk.me]
+
+
+SOURCES = {"meeting": _meetings, "handover": _handovers, "complaint": _complaints, "approval": _approvals, "returned": _returned, "quote": _quotes, "post": _posts}
 
 
 def _moment(deadline):

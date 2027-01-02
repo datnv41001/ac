@@ -34,6 +34,8 @@
   <script src="/static/posted-log.js" defer></script>
   <link rel="stylesheet" href="/static/request-reader.css">
   <script src="/static/request-reader.js" defer></script>
+  <link rel="stylesheet" href="/static/meeting-tasks.css">
+  <script src="/static/meeting-tasks.js" defer></script>
   <link rel="stylesheet" href="/static/optimization-questions.css">
   <script src="/static/optimization-questions.js" defer></script>
   <script src="/static/campaign-role-desk.js" defer></script>
@@ -504,6 +506,23 @@
             <p id="request-reader-notice" role="status" aria-live="polite" tabindex="-1"></p>
             <div id="request-reader-result"></div>
           </details>
+        </section>
+        <section id="meeting-tasks" data-screen="campaigns" class="panel" aria-labelledby="meeting-tasks-title" hidden>
+          <h2 id="meeting-tasks-title">Việc sau họp</h2>
+          <p class="work-intro">Dán ghi chép cuộc họp, xem từng việc rồi nhận. Mỗi việc chỉ ra đúng câu gốc.</p>
+          <div class="meeting-bar">
+            <label>Thương hiệu của cuộc họp<select id="meeting-tasks-brand"></select></label>
+            <button type="button" id="meeting-tasks-reload" class="secondary">Đọc lại</button>
+          </div>
+          <p id="meeting-tasks-none" class="empty" hidden>Chưa có thương hiệu. Lập ở Thiết lập nghiệp vụ.</p>
+          <details id="meeting-tasks-new"><summary>Dán ghi chép</summary>
+            <p id="meeting-tasks-kept">AMC không giữ ghi chép này. Chỉ câu gốc của việc bạn nhận được lưu lại. Câu bạn bỏ không được lưu. Hãy giữ bản ghi chép của bạn.</p>
+            <form id="meeting-tasks-form"><label>Ngày họp<input name="day" type="date" min="2000-01-01" required></label><label>Ghi chép cuộc họp<textarea name="text" rows="8" minlength="10" maxlength="20000" required aria-describedby="meeting-tasks-kept"></textarea></label><button type="submit">Tìm việc</button></form>
+            <p id="meeting-tasks-read-notice" role="status" aria-live="polite" tabindex="-1"></p>
+            <div id="meeting-tasks-result"></div>
+          </details>
+          <p id="meeting-tasks-notice" role="status" aria-live="polite" tabindex="-1"></p>
+          <div id="meeting-tasks-list"></div>
         </section>
         <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Tạo khách hàng, thương hiệu và chiến dịch trong Thiết lập nghiệp vụ.</div></div>
         <section id="post-board" data-screen="campaigns" class="panel" aria-labelledby="post-board-title" hidden>
