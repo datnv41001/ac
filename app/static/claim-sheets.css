@@ -1,0 +1,6 @@
+/* Claim sheets for Sales: where things sit. The sheet itself is the .weekly-sheet of weekly-report.css, on the screen and on paper. */
+#claim-sheets{min-width:0;overflow-wrap:anywhere}
+#claim-sheets .item{align-items:center}
+#claim-sheets .item-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:var(--amc-space-2)}
+#claim-sheets-tools:not([hidden]){display:block;margin-block:var(--amc-space-3)}
+#claim-sheets-paper .lead-alert{max-width:52rem}

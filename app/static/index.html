@@ -94,6 +94,8 @@
   <script src="/static/weekly-report.js" defer></script>
   <link rel="stylesheet" href="/static/weekly-handover.css">
   <script src="/static/weekly-handover.js" defer></script>
+  <link rel="stylesheet" href="/static/claim-sheets.css">
+  <script src="/static/claim-sheets.js" defer></script>
   <link rel="stylesheet" href="/static/unsaved-guard.css">
   <script src="/static/unsaved-guard.js" defer></script>
   <link rel="stylesheet" href="/static/change-points.css">
@@ -550,6 +552,16 @@
           <div id="desk-controls"></div>
           <p id="desk-notice" role="status" aria-live="polite"></p>
           <div id="desk-cases"></div>
+        </section>
+        <section id="claim-sheets" data-screen="campaigns" class="panel" aria-labelledby="claim-sheets-title" hidden>
+          <h3 id="claim-sheets-title">Căn cứ sản phẩm cho khách</h3>
+          <p class="work-intro">Khách hỏi một câu lấy ở đâu, mở phiếu để đọc lời đã duyệt và điều kiện kèm theo.</p>
+          <p id="claim-sheets-campaign"></p>
+          <button type="button" id="claim-sheets-reload" class="secondary">Tải lại</button>
+          <p id="claim-sheets-notice" role="status" aria-live="polite"></p>
+          <div id="claim-sheets-list"></div>
+          <div id="claim-sheets-tools" hidden><button type="button" id="claim-sheets-print">In phiếu</button></div>
+          <div id="claim-sheets-paper"></div>
         </section>
         <section id="campaign-lab" data-screen="campaigns" class="panel" aria-labelledby="lab-title" hidden>
           <div class="section-head"><div><h3 id="lab-title">Mô phỏng chiến dịch RFQ</h3><p class="work-intro">Toàn bộ quy trình dùng dữ liệu tổng hợp.</p></div></div>

@@ -397,6 +397,23 @@ function createReviewPanel(root, api, notify, attachPoints) {
             expected_qa_revision:doc.qa_revision,expected_content_digest:doc.qa_approved_digest});
         });
       }
+      if(report?.content_evidence && ['approved','shared'].includes(doc.status) && doc.qa_approved_revision===doc.qa_revision && doc.qa_approved_digest){
+        const key=crypto.randomUUID(); // pressing again after a lost answer finds the same sheet
+        button(form,'Giao căn cứ cho Sales',async()=>{
+          if(modified()) throw new Error('Hãy lưu và duyệt nội dung đã sửa trước khi giao cho Sales.');
+          try {
+            await write(ctx,'campaigns/'+encodeURIComponent(doc.campaign_id)+'/claim-sheets','POST',{key,deliverable_id:doc.id,
+              expected_qa_revision:doc.qa_revision,expected_content_digest:doc.qa_approved_digest});
+          } catch(error) {
+            if(error.status===412) throw new Error('Nội dung đã thay đổi. Hãy tải lại trước khi giao cho Sales.');
+            if(error.status===409) throw new Error('Chưa giao được: phê duyệt hoặc nguồn của bài không còn hiệu lực. Hãy tải lại rồi mở đối chiếu bằng chứng.');
+            throw error;
+          }
+          if(context!==ctx)return;
+          notify('Đã giao căn cứ cho Sales. Nhân viên Sales đọc ở màn Chiến dịch.');
+          document.dispatchEvent(new Event('amc-claim-sheet-issued'));
+        }).className='secondary';
+      }
     }
     pick.onchange=()=>{clearReceipt(ctx);ctx.draftId=pick.value;draw();};draw();
     return id=>{pick.value=id;pick.onchange();box.open=true;pick.focus();};

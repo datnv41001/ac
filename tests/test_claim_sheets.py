@@ -60,7 +60,7 @@ def lab(api, workforce, monkeypatch, request):
         db.add(WorkforceRun(
             tenant_id=owner["tenant"], client_id=scope.client, brand_id=scope.brand, campaign_id=scope.campaign, brief_id=brief["id"],
             deliverable_id=did, plan=[], budget_microusd=0,
-            knowledge={"registry": approved, "c3_projection": snap["projection"], "sources": {}, "c3_manifest": {"id": snap["id"], "digest": snap["digest"]}}))
+            knowledge={"title": "Draft", "registry": approved, "c3_projection": snap["projection"], "sources": {}, "c3_manifest": {"id": snap["id"], "digest": snap["digest"]}}))
         db.commit()
     return Desk(api, owner, editor, base, scope.campaign, did, data, snap), buyer, other
 
@@ -260,6 +260,35 @@ def test_only_the_sales_recipient_of_the_campaign_and_an_approver_read_it(lab):
     campaign = create(desk.api, desk.base + "/campaigns", desk.owner, {
         "brand_id": brand, "name": "Second campaign", "brief": "Synthetic brief of another customer", "objective": "Collect trial requests"})["id"]
     refusals(desk, sales, terms, sheet, (buyer, other, account(desk.api, "OtherCompany")), desk.base + "/campaigns/" + campaign)
+
+
+@pytest.mark.parametrize("lab", [COFFEE], indirect=True, ids=["coffee"])
+def test_no_sheet_rests_on_a_restricted_product_market_or_claim(lab):
+    """`in_force` reads the id of a claim, a product or a market, and a restricted row gives none (`pin`). None of them gets into a text:
+    the brief refuses the product, the manifest the market and the claim. Only the source behind a claim is ever restricted."""
+    desk, _, _ = lab
+    data, params = desk.data, desk.data["params"]
+
+    def hidden(subject, rid):
+        row = desk.record(rid)
+        return revision(desk.api, desk.owner, data["path"], subject, row["kind"], row["data"], visibility="restricted")["id"]
+
+    def brief(product):
+        return desk.api.post(data["ui"] + "/briefs", headers=desk.owner["headers"], json={
+            "key": uuid4().hex, "title": "Internal brief", "expected_revision": 1, "expected_company_revision": 1,
+            "selections": data["selections"] | {"product": product}})
+
+    def manifest(**changes):
+        return desk.api.post(data["marketing"] + "/manifests", headers=desk.owner["headers"], json=params | {"key": uuid4().hex} | changes)
+
+    accepted(brief(data["selections"]["product"]))
+    accepted(manifest())
+    assert brief(hidden("hidden-product", data["selections"]["product"])).status_code == 422
+    market = manifest(market=hidden("hidden-market", params["market"]))
+    price = hidden("hidden-claim", params["claims"][1])
+    claim = manifest(claims=[params["claims"][0], price])
+    assert market.status_code == 409 and "allowed kind or visibility" in market.text
+    assert claim.status_code == 409 and "Only approved public wording" in claim.text
 
 
 @PG

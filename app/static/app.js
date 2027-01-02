@@ -102,6 +102,7 @@
     return document.body.dataset.screen==='campaigns' && params.get('campaign')===id ? params.get('area') : null;
   },(campaign,area)=>screens.context(campaign.brand_id,campaign.id,true,area));
   const campaignDesk = createCampaignRoleDesk(api, options=>unsaved.mayLeave(options));
+  const claimSheets = createClaimSheets(api);
   const rivalPrices = createRivalPrices(api);
   const postBoard = createPostBoard(api, options=>unsaved.mayLeave(options));
   const brandMemory = createBrandMemory(api, options=>unsaved.mayLeave(options), board=>unsaved.hasPending(board));
@@ -130,6 +131,7 @@
     if(campaign)brandMemory.follow(campaign.id,focus && params.get('area')==='memory');
     if(campaign)optimizationQuestions.follow(campaign.id);
     if(focus)void weeklyHandover.follow(params);
+    if(campaign)claimSheets.follow(campaign.id);
   }
   const screens = createWorkspaceScreens(id => {
     const membership=state.memberships.find(m=>m.tenant_id===id);
@@ -526,6 +528,7 @@
     brandMemory.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId);
     optimizationQuestions.scope(state.tenantId,state.role,state.readOnly ? [] : state.campaigns,state.userId);
     weeklyHandover.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // every member of staff reads it
+    claimSheets.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it
     if(document.body.dataset.screen==='campaigns')restoreCampaignPlan(screens.params());
     campaignDesk.scope(state.tenantId,state.role,state.campaigns,state.userId,manualRefresh);
     rivalPrices.scope(state.tenantId,state.role,state.role==='client_viewer' ? [] : state.campaigns,state.userId); // sales staff read it

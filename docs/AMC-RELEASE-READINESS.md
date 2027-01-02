@@ -13,7 +13,7 @@ Báo cáo của hạng mục AD-24, dành cho chủ dự án. Trang đầu để
 | Vai trò | 37 | 31 | 0 | 0 | 6 | 0 |
 | Workflow | 24 | 0 | 0 | 2 | 22 | 0 |
 
-Có 12 module mà một phần chỉ dùng được qua API, chưa có màn hình: SAA-07, AGY-02, AGY-06, AGY-07, MKT-07, MKT-09, MKT-11, MKT-13, MKT-15, MKT-18, AIO-09, AIO-10.
+Có 11 module mà một phần chỉ dùng được qua API, chưa có màn hình: SAA-07, AGY-02, AGY-06, AGY-07, MKT-09, MKT-11, MKT-13, MKT-15, MKT-18, AIO-09, AIO-10.
 
 Căn cứ: 452 hàm phép thử. Lần chạy không có PostgreSQL: commit `77e35eed`, 399 đạt, 53 bỏ qua; không có phép thử đỏ trong cả lần chạy. Lần chạy có PostgreSQL: GitHub run 522 (53272897521), commit `77e35eed`, 452 đạt; không có phép thử đỏ trong cả lần chạy.
 <!-- END AMC GENERATED READINESS SUMMARY -->
@@ -116,7 +116,7 @@ Các cổng G-NT, G-HT, G-BM, G-VA, G-KH, G-PL, G-TN, G-PH, G-TAI, G-KT chặn v
 | MKT-04 | Product Marketing & GTM | L3 | [test_gtm_battlecard.py](../tests/test_gtm_battlecard.py) · 3 | 3 hàm, 2 dùng PostgreSQL | Người bán hàng dùng thử tài liệu so sánh.<br>G-MH, G-NT |
 | MKT-05 | Marketing Strategy | L3 | [test_strategy_study.py](../tests/test_strategy_study.py) · 3<br>[test_sales_targets.py](../tests/test_sales_targets.py) · 6<br>[test_capacity_math.py](../tests/test_capacity_math.py) · 3<br>[test_sales_capacity.py](../tests/test_sales_capacity.py) · 5<br>[test_sales_planner.py](../tests/test_sales_planner.py) · 6<br>[test_wf03_shadow.py](../tests/test_wf03_shadow.py) · 1 | 24 hàm, 17 dùng PostgreSQL | Chuyên viên chấp nhận chiến lược.<br>G-MH, G-NT |
 | MKT-06 | Integrated Campaign | L3 | [test_campaign_backward_schedule.py](../tests/test_campaign_backward_schedule.py) · 3<br>[test_campaign_planner.py](../tests/test_campaign_planner.py) · 1 | 4 hàm, 3 dùng PostgreSQL | Lịch của nhiều chiến dịch.<br>G-NT |
-| MKT-07 | Content & Editorial | L3 | [test_c3_content_gate.py](../tests/test_c3_content_gate.py) · 2<br>[test_c3_editorial.py](../tests/test_c3_editorial.py) · 1<br>[test_revision_evidence.py](../tests/test_revision_evidence.py) · 1<br>[test_claim_sheets.py](../tests/test_claim_sheets.py) · 4 | 8 hàm, 2 dùng PostgreSQL | Biên tập viên chấp nhận bài.<br>Chưa có màn hình cho `claim-sheets`.<br>G-MH, G-NT |
+| MKT-07 | Content & Editorial | L3 | [test_c3_content_gate.py](../tests/test_c3_content_gate.py) · 2<br>[test_c3_editorial.py](../tests/test_c3_editorial.py) · 1<br>[test_revision_evidence.py](../tests/test_revision_evidence.py) · 1<br>[test_claim_sheets.py](../tests/test_claim_sheets.py) · 4 | 8 hàm, 2 dùng PostgreSQL | Biên tập viên chấp nhận bài.<br>G-MH, G-NT |
 | MKT-08 | Creative Asset Studio | L3 | [test_video_storyboard.py](../tests/test_video_storyboard.py) · 2<br>[test_storyboard_editions.py](../tests/test_storyboard_editions.py) · 2 | 4 hàm, 3 dùng PostgreSQL | Ảnh và video quay thật, quyền tài sản.<br>G-TAI, G-PL, G-NT |
 | MKT-09 | Social & Community | L3 | [test_campaign_lab.py](../tests/test_campaign_lab.py) · 1<br>[test_content_pack_outputs.py](../tests/test_content_pack_outputs.py) · 1<br>[test_community_desk.py](../tests/test_community_desk.py) · 7 | 9 hàm, 7 dùng PostgreSQL | Đọc bình luận và đăng bài thật.<br>Chưa có màn hình cho `community`.<br>G-KN, G-NT |
 | MKT-10 | Paid Media / Ads | L3 | [test_campaign_operations.py](../tests/test_campaign_operations.py) · 1<br>[test_campaign_lab.py](../tests/test_campaign_lab.py) · 2<br>[test_campaign_planner.py](../tests/test_campaign_planner.py) · 1<br>[test_spend_lock.py](../tests/test_spend_lock.py) · 3 | 7 hàm, 3 dùng PostgreSQL | Chi tiền quảng cáo thật.<br>G-KN, G-NT |

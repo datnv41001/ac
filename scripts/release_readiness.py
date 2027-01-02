@@ -93,7 +93,7 @@ ROWS = {
     "MKT-04": ("G-MH", "Người bán hàng dùng thử tài liệu so sánh.", ""),
     "MKT-05": ("G-MH", "Chuyên viên chấp nhận chiến lược.", ""),
     "MKT-06": ("", "Lịch của nhiều chiến dịch.", ""),
-    "MKT-07": ("G-MH", "Biên tập viên chấp nhận bài.", "claim-sheets"),
+    "MKT-07": ("G-MH", "Biên tập viên chấp nhận bài.", ""),
     "MKT-08": ("G-TAI G-PL", "Ảnh và video quay thật, quyền tài sản.", ""),
     "MKT-09": ("G-KN", "Đọc bình luận và đăng bài thật.", "community"),
     "MKT-10": ("G-KN", "Chi tiền quảng cáo thật.", ""),

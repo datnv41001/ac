@@ -1,3 +1,11 @@
+/* One sheet of paper on its own: a copy of the page is all that is printed. The claim sheets for Sales print this way too. */
+function printSheet(page) {
+  document.getElementById('weekly-print')?.remove();
+  const copy=document.createElement('div');copy.id='weekly-print';copy.append(page.cloneNode(true));document.body.append(copy);
+  document.body.dataset.weeklyPrint='true';
+  addEventListener('afterprint',()=>{copy.remove();delete document.body.dataset.weeklyPrint;},{once:true});
+  window.print();
+}
 /* The weekly report of one campaign (WF-18). An approver reads the figures of an ended week, names the next actions and saves a revision;
    the customer opens the shared text. Both see the same sheet, laid out from the text that was approved, and print it on its own.
    Every text is written with textContent. A reload never touches what is being typed. */
@@ -35,13 +43,6 @@ function createWeeklyReport(section, reader, api) {
     }
     return page;
   }
-  function print(page) {
-    document.getElementById('weekly-print')?.remove();
-    const copy=node(document.body,'div');copy.id='weekly-print';copy.append(page.cloneNode(true));
-    document.body.dataset.weeklyPrint='true';
-    addEventListener('afterprint',()=>{copy.remove();delete document.body.dataset.weeklyPrint;},{once:true});
-    window.print();
-  }
 
   function weeks() {  // the server counts weeks in Viet Nam time
     const now=new Date(Date.now()+7*3600e3), back=(now.getUTCDay()+6)%7;
@@ -62,7 +63,7 @@ function createWeeklyReport(section, reader, api) {
     const again=button(section,'Tải lại',()=>load(),'secondary');again.hidden=true;
     const page=node(section,'div',null,'weekly-page'), tools=node(section,'div',null,'weekly-tools'), form=node(section,'form');
     form.hidden=tools.hidden=true;
-    button(tools,'In báo cáo',()=>print(page.firstChild),'secondary');
+    button(tools,'In báo cáo',()=>printSheet(page.firstChild),'secondary');
     const link=node(tools,'a','Mở phần phê duyệt');link.href='#/reviews';
     view={choice,period,shown,status,again,page,tools,form,rows:null};
   }
@@ -165,7 +166,7 @@ function createWeeklyReport(section, reader, api) {
       if(ticket!==epoch)return;
       status.textContent=rows.length?'Mở một bản để đọc hoặc in. Bạn trả lời ở phần duyệt nội dung trên trang này.':'Chưa có báo cáo tuần nào được gửi cho bạn.';
       const list=node(reader,'ul',null,'weekly-list'), page=node(reader,'div',null,'weekly-page'), tools=node(reader,'div',null,'weekly-tools');
-      tools.hidden=true;button(tools,'In báo cáo',()=>print(page.firstChild),'secondary');
+      tools.hidden=true;button(tools,'In báo cáo',()=>printSheet(page.firstChild),'secondary');
       let asked=0;
       const old=r=>rows.some(o=>o.deliverable_id===r.deliverable_id && o.version>r.version)?' (đã có bản mới)':r.status==='cancelled'?' (đã rút lại, chờ bản mới)':'';
       for(const r of rows)button(node(list,'li'),r.title+' · phiên bản '+r.version+old(r),async()=>{

@@ -44,6 +44,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_campaign_lab.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_campaign_lab.py` |
 | `tests/browser_change_points.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_change_points.py` |
 | `tests/browser_channel_edition.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_channel_edition.py` |
+| `tests/browser_claim_sheets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_claim_sheets.py` |
 | `tests/browser_commercial.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_commercial.py` |
 | `tests/browser_contracts.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_contracts.py` |
 | `tests/browser_customer_assets.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_customer_assets.py` |
