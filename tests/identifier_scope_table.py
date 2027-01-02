@@ -83,6 +83,7 @@ SCENARIOS = {
     "page_proposals_2": "test_page_proposals::test_only_scoped_staff_can_review_and_a_decision_is_final",
     "personal_brand_journey_1": "test_personal_brand_journey::test_a_complaint_about_the_person_is_taken_over_by_somebody_by_name",
     "personal_brand_journey_2": "test_personal_brand_journey::test_a_changed_claim_about_the_person_and_a_boast_without_a_fact_stop",
+    "post_check": "test_post_check::test_a_platform_reminder_is_passed_by_an_administrator_with_a_reason_and_never_by_an_editor",
     "post_board": "test_post_board::test_a_post_goes_from_an_idea_to_its_hour_through_the_approval_of_another_person",
     "personal_brand_journey_3": "test_personal_brand_journey::test_an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session",
     "product_guide_mailbox": "test_product_guide_mailbox::test_content_report_and_withdrawal_overlap",
@@ -571,6 +572,11 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/permissions": "body:key path:brand_id path:client_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/replies/{comment_id}": "body:key path:brand_id path:client_id path:comment_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/community/replies/{comment_id}/decisions": "body:key path:brand_id path:client_id path:comment_id path:tenant_id",
+    },
+    "post_check": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/check": "path:brand_id path:card_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/check-passes": "body:key path:brand_id path:card_id path:client_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board/{card_id}/checks": "body:key path:brand_id path:card_id path:client_id path:tenant_id",
     },
     "post_board": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": "path:brand_id path:client_id path:tenant_id",
