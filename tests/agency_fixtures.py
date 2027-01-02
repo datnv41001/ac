@@ -49,7 +49,10 @@ def postgres_api():
                     break
                 time.sleep(0.025)
             assert server.started
-            with httpx.Client(base_url=url, timeout=10, trust_env=False) as real:
+            # Each test comes from its own loopback address, as each lab of pool_lab does: many tests in one minute are many origins, and
+            # every request inside one test still counts against the normal limits (test_identity_quota keeps the limit of one origin).
+            peer = ".".join(["127", *(str(1 + part % 254) for part in uuid4().bytes[:3])])
+            with httpx.Client(base_url=url, timeout=10, trust_env=False, transport=httpx.HTTPTransport(local_address=peer)) as real:
                 yield real
         finally:
             server.should_exit = True
