@@ -462,7 +462,7 @@ class Replaced:
 
     def note(self, item, home, name):
         place = (item, id(home), name)
-        if place not in self.first:
+        if place not in self.first and home is not os.environ:  # `enter` keeps the whole environment of each twin
             self.first[place] = home, self.read(place, home)
 
     def switch(self, before, after):
