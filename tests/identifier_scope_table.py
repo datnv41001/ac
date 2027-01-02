@@ -91,6 +91,8 @@ SCENARIOS = {
     "posted_log_2": "test_posted_log::test_a_wrong_entry_goes_with_its_reason_and_frees_its_link",
     "posted_log_3": "test_posted_log::test_a_sample_week_has_the_four_kinds_and_says_unknown_until_it_is_closed",
     "posted_log_4": "test_posted_log::test_a_file_is_read_line_by_line_and_saves_nothing",
+    "change_sets": "test_change_sets::test_only_accepted_items_are_saved_and_undo_appends_one_revision_without_approval",
+    "case_options": "test_case_split::test_picker_shows_only_visible_approved_cases_even_behind_a_draft",
     "post_board": "test_post_board::test_a_post_goes_from_an_idea_to_its_hour_through_the_approval_of_another_person",
     "personal_brand_journey_3": "test_personal_brand_journey::test_an_expert_approves_the_introduction_and_the_campaign_leads_to_a_booked_session",
     "product_guide_mailbox": "test_product_guide_mailbox::test_content_report_and_withdrawal_overlap",
@@ -618,6 +620,15 @@ SWEPT = {
     },
     "posted_log_4": {
         "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/posted-log/file": "path:brand_id path:client_id path:tenant_id",
+    },
+    "change_sets": {
+        "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets": "path:campaign_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets": "body:items.target_id body:key path:campaign_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets/{set_id}/decisions": "body:key path:campaign_id path:set_id path:tenant_id",
+        "POST /api/tenants/{tenant_id}/campaigns/{campaign_id}/change-sets/{set_id}/undo": "body:key path:campaign_id path:set_id path:tenant_id",
+    },
+    "case_options": {
+        "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/case-splits/options": "path:brand_id path:client_id path:tenant_id",
     },
     "post_board": {
         "GET /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/post-board": "path:brand_id path:client_id path:tenant_id",

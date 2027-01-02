@@ -244,3 +244,23 @@ def test_a_composition_that_does_not_add_up_is_refused(api, total, units):
     for quantity in (0, -1, 1.5, "2", True):
         assert _ask(api, owner, path, (parts[0]["id"], "box", quantity)).status_code == 422
     assert _ask(api, owner, path, (parts[0]["id"], "kg", 1)).status_code == 422
+
+
+def test_picker_shows_only_visible_approved_cases_even_behind_a_draft(api):
+    owner = account(api, "CasePicker")
+    path = scope(api, owner, "Synthetic packs")
+    viewer = reader(api, owner, "viewer")
+    part = _sku(api, owner, path, "Bowl", "BA-1")
+    approved = _case(api, owner, path, "SET-3", 3, [(part, 3)])
+    later = _case(api, owner, path, "SET-3", None, [], prior=1, approve=False)
+    hidden = _case(api, owner, path, "HIDDEN", 9, [(part, 9)], visibility="restricted")
+
+    def options(person):
+        return {item["revision"]: item["total_units"] for item in accepted(
+            api.get(_route(path) + "/options", headers=person["headers"]))["items"]}
+
+    assert options(owner) == {approved["id"]: 3, hidden["id"]: 9}
+    assert options(viewer) == {approved["id"]: 3}
+    assert _ask(api, viewer, path, (approved["id"], "box", 1)).status_code == 404
+    _event(api, owner, path, later, "approved", 0)
+    assert options(viewer) == {}

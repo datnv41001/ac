@@ -146,6 +146,7 @@
   const requestReader = createRequestReader(api,{go:view=>screens.navigate(view),say:msg});
   const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
+  const changeSets = createChangeSets(api,unsaved);
   const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
     workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
   const myWork = createMyWork(api,params=>{
@@ -546,6 +547,7 @@
     billingDesk.scope(state.tenantId,state.role,state.userId);
     influenceDesk.scope(state.tenantId,state.role,state.readOnly ? [] : state.clients,state.userId,state.readOnly ? [] : state.brands);
     webhookDesk.scope(state.tenantId,state.role,state.userId);
+    changeSets.scope(state.tenantId,state.role,state.campaigns,state.userId);
     translations.scope(state.tenantId,state.role,deliverables,state.campaigns,state.brands,state.clients);
     ownerOverview.scope(state.tenantId,state.role,state.userId,state.readOnly ? [] : state.clients);
     const campaignStatus = {draft:'Nháp', planned:'Đã lập kế hoạch', active:'Đang triển khai', completed:'Hoàn tất'};
