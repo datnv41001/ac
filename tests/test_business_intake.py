@@ -5,9 +5,10 @@ from types import SimpleNamespace
 
 import pytest
 from fastapi import HTTPException
+from pydantic import ValidationError
 
 from app import business_intake as intake
-from app.campaign_operations_contracts import CompleteRFQ, Sales
+from app.campaign_operations_contracts import CompleteRFQ, RFQ, Sales
 from app.campaign_operations_crm import observation
 
 
@@ -44,6 +45,32 @@ def test_explicit_buyer_list_requires_supported_fields(cta):
     assert intake.submitted_fields(intent) == []  # Archived content packs retain their historical read path.
     internal = {"requirements":["Đối chiếu ghi chú của biên tập, ghi địa điểm và người phê duyệt."]}
     assert intake.submitted_fields(internal, strict=True) == []
+
+
+@pytest.mark.parametrize("unit,details,day", [
+    ("kg", None, "Anh/chị cần hàng vào ngày nào?"), ("machine", None, "Anh/chị cần vào ngày nào?"),
+    ("machine", {"schema_id": "service_v1", "service_scope": "Bảo trì"}, "Anh/chị muốn thực hiện vào ngày nào?"),
+    ("m²", {"schema_id": "materials_v1", "application": "Lát sàn"}, "Anh/chị cần hàng vào ngày nào?"),
+    ("participant", {"schema_id": "seats_v1", "program": "Lớp thực hành", "delivery_mode": "onsite"}, "Anh/chị cần vào ngày nào?")])
+def test_sales_asks_by_what_the_request_is_for_and_neutrally_when_the_unit_does_not_say(unit, details, day):
+    assert intake.words(unit, details)["required_date"] == day
+
+
+def test_words_of_another_kind_of_sale_are_not_taken_for_this_one():
+    def named(unit, text):
+        return intake.named_fields({"requirements": [text]}, unit)
+    assert named("kg", "Register and provide place of the service.") == {}
+    assert named("subscription_month", "Đăng ký và ghi nơi thực hiện.") == {}
+    assert named("machine", "Register and provide place of the service.") == {"destination": ("nơi thực hiện", "place of the service")}
+    assert named("machine", "Đăng ký và ghi địa bàn.") == {"destination": ("địa bàn", "delivery area")}
+
+
+def test_the_largest_quantity_of_the_form_fits_in_a_request():
+    request = {"kind": "rfq", "rfq_id": "r", "product_id": "p", "unit": "kg", "contact_purpose": "none", "plan_id": "plan", "request_id": "q",
+               "occurred_at": datetime.now(timezone.utc)}
+    assert RFQ(**request, quantity=intake.MOST).quantity == intake.MOST
+    with pytest.raises(ValidationError):
+        RFQ(**request, quantity=intake.MOST + 1)
 
 
 def test_sales_followup_rechecks_moq_before_transition():

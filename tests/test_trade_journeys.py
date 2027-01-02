@@ -21,7 +21,11 @@ from test_quarter_strategy import END, QUARTER
 from trade_fixtures import CLINIC, FASHION, FOOD, SOFTWARE, TRADES
 
 # A course is bought by the seat and asked for by a quote, like software, but it happens on a day at a place.
+# The unit says "person", which a software seat also is, so the form uses words true of both.
 COURSE = SOFTWARE | {"id": "course", "product": "Khóa xếp ca cho quản lý", "sku": "NC-KHOA", "unit": "participant", "moq": "1", "cta": "Gửi yêu cầu báo giá theo người."}
+# A pump is serviced by the machine; another company could sell machines by the same unit.
+PUMPS = FOOD | {"id": "pumps", "product": "Gói bảo trì máy bơm", "sku": "BT-BOM", "unit": "machine", "moq": "1", "cta": "Gửi yêu cầu báo giá theo máy."}
+WORK_DONE = "Yêu cầu báo giá và ghi số lượng, nơi thực hiện, thời điểm thực hiện."
 UNIT_WORDS = {"visit": "lượt", "piece": "chiếc", "subscription_month": "tháng thuê bao", "kg": "kg"}
 # Words of other trades that must not reach a text about this one.
 FOREIGN = {"clinic": ("hộp", "giao hàng", "cần hàng", "quy cách"), "fashion": ("hộp", "báo giá", "cần hàng"),
@@ -185,7 +189,8 @@ def test_a_company_of_any_trade_goes_from_its_goal_to_a_result_in_its_own_words(
 
 @pytest.mark.parametrize("trade,asked", [
     (SOFTWARE, ["số lượng", "nơi sử dụng", "thời điểm bắt đầu sử dụng"]), (FOOD, ["số lượng", "địa bàn", "thời điểm cần hàng"]),
-    (COURSE, ["số lượng", "nơi thực hiện", "thời điểm thực hiện"]), (CLINIC, ["số lượng", "địa điểm", "khung giờ mong muốn"])], ids=["software", "food", "course", "clinic"])
+    (COURSE, ["số lượng", "nơi nhận hoặc thực hiện", "ngày cần"]), (PUMPS, ["số lượng", "nơi nhận hoặc thực hiện", "ngày cần"]),
+    (PUMPS | {"cta": WORK_DONE}, ["số lượng", "nơi thực hiện", "thời điểm thực hiện"]), (CLINIC, ["số lượng", "địa điểm", "khung giờ mong muốn"])], ids=["software", "food", "course", "pumps", "pumps-brief", "clinic"])
 def test_the_request_form_asks_in_the_words_of_what_is_sold(api, trade, asked):
     plan = Company(api, trade).propose()
     assert [f["label"] for f in plan["intake_contract"]["fields"]] == asked
@@ -197,7 +202,19 @@ def test_a_brief_that_names_the_start_date_of_a_subscription_gets_that_question(
     assert (contract["selection"], [f["id"] for f in contract["fields"]]) == ("brief", ["quantity", "destination", "need_date"])
 
 
-@pytest.mark.parametrize("moq,largest", [("1", 100), ("20", 2000), ("250", 25000)])
+def test_a_brief_about_work_is_refused_for_goods(api):
+    assert "unsupported intake field" in Company(api, FOOD | {"cta": WORK_DONE}).propose(409)["detail"]
+
+
+def test_copy_without_a_form_keeps_the_words_of_the_brief(api):
+    course = Company(api, COURSE | {"buyer_action": "registration", "cta": "Đăng ký và ghi nơi thực hiện."})
+    plan = course.propose()
+    assert not plan.get("intake_contract")
+    course.sign(plan)
+    assert "Gửi kèm nơi thực hiện." in str(course.pack(plan))
+
+
+@pytest.mark.parametrize("moq,largest", [("1", 100), ("20", 2000), ("250", 25000), ("20000000", 999_999_999)])
 def test_the_form_lets_a_buyer_reach_the_smallest_order(api, moq, largest):
     contract = Company(api, FOOD | {"moq": moq}).propose()["intake_contract"]
     assert contract["qualification"]["minimum_order_quantities"] == [moq]

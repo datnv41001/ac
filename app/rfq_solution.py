@@ -118,10 +118,10 @@ def draft(store, plan, value, unit):
                   "Nếu nhu cầu hoặc nguồn thay đổi, lập bản mới để duyệt lại."]
     else:
         mode = "review_terms"
-        script = (f"Anh/chị xác nhận giúp tôi nhu cầu {quantity} {unit}, {words(value["unit"])["confirm"]}. "
+        script = (f"Anh/chị xác nhận giúp tôi nhu cầu {quantity} {unit}, {words(value["unit"], value.get("details"))["confirm"]}. "
                   "Tôi sẽ kiểm tra điều kiện cung ứng trước khi trình phương án.")
         reference = estimate(store, plan, value, price_digest)
-        checks = [words(value["unit"])["check"]]
+        checks = [words(value["unit"], value.get("details"))["check"]]
         if value["state"] == "assigned":
             checks.append("Tiếp nhận phiếu trước khi lập báo giá.")
         elif not reference:

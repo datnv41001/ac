@@ -115,12 +115,12 @@ def compose_plan(store, campaign_id, selections, body, plan_id):
         plan["secondary_conversions"] = ["rfq"]
     if action in {"appointment", "rfq"} and plan["selling_unit"]:
         landing = next((p for _, b, p in selections if KINDS[b["options"]["workflow"]] == "landing"), source)
-        lists = {tuple(business_intake.submitted_fields(p["task_intent"], strict=True)) for _, _, p in selections}
+        lists = {tuple(business_intake.submitted_fields(p["task_intent"], plan["selling_unit"], strict=True)) for _, _, p in selections}
         lists.discard(())
         if len(lists) > 1:
             conflict("Reconcile the required buyer fields across the approved briefs")
-        intake_source = landing if business_intake.submitted_fields(landing["task_intent"]) else next(
-            (p for _, _, p in selections if business_intake.submitted_fields(p["task_intent"])), landing)
+        intake_source = landing if business_intake.submitted_fields(landing["task_intent"], plan["selling_unit"]) else next(
+            (p for _, _, p in selections if business_intake.submitted_fields(p["task_intent"], plan["selling_unit"])), landing)
         source_kind = next(KINDS[b["options"]["workflow"]] for _, b, p in selections if p is intake_source)
         plan["intake_contract"] = business_intake.issue(plan, intake_source, body.intake_fields, plan["manifests"][source_kind])
     elif body.intake_fields:

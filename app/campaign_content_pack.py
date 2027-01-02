@@ -1,6 +1,6 @@
 """Read-only departmental drafts pinned to one active plan and its approved facts."""
 from datetime import datetime, timedelta, timezone
-from .business_intake import LABELS as BUYER_FIELDS, submitted_fields
+from .business_intake import named_fields, words
 import unicodedata
 
 from . import c3_order_units, c3_studio
@@ -39,8 +39,9 @@ def compose(plan, projection):
     if action == "rfq":
         ask = tr("Cần gì để yêu cầu báo giá?", "What do you need for a quote?")
         quantity = tr("số hộp", "number of boxes") if plan.get("selling_unit") == "box" else tr("số lượng", "quantity")
-        lead = tr(f"Ghi {quantity}, địa bàn và thời điểm cần hàng để bên bán chuẩn bị báo giá.",
-                  f"Include the {quantity}, destination and required date so Sales can prepare a quote.")
+        (place, where), (day, when) = (words(plan.get("selling_unit"))[key] for key in ("destination", "need_date"))
+        lead = tr(f"Ghi {quantity}, {place} và {day} để bên bán chuẩn bị báo giá.",
+                  f"Include the {quantity}, {where} and {when} so Sales can prepare a quote.")
         short = tr("Chuẩn bị yêu cầu báo giá", "Prepare your quote request")
     elif action in ("appointment", "choose_session", "request_assessment"):
         ask = tr("Cần chuẩn bị gì trước khi hẹn?", "What should you prepare before requesting a visit?")
@@ -53,11 +54,10 @@ def compose(plan, projection):
                 tr("Xem điều kiện cho lựa chọn của bạn trước khi gửi yêu cầu.", "Check the conditions for your selection before submitting."))
         short = tr("Xem điều kiện", "Check the terms")
     contract = plan.get("intake_contract")
-    fields = [f["id"] for f in contract["fields"]] if contract else submitted_fields(projection["task_intent"])
+    fields = contract["fields"] if contract else named_fields(projection["task_intent"], plan.get("selling_unit"))
     if fields:
-        labels = [BUYER_FIELDS[k][0 if vi else 1] for k in fields]
-        if contract:
-            labels = [f["label"] + ("" if f["required"] else tr(" (tùy chọn)", " (optional)")) for f in contract["fields"]]
+        labels = ([f["label"] + ("" if f["required"] else tr(" (tùy chọn)", " (optional)")) for f in fields] if contract
+                  else [names[0 if vi else 1] for names in fields.values()])
         inputs = (", ".join(labels[:-1]) + tr(" và ", " and ") if len(labels) > 1 else "") + labels[-1]
         lead = tr(f"Gửi kèm {inputs}.", f"Include the {inputs}.")
     title = tr(f"{product} dành cho {buyer}", f"{product} for {buyer}")

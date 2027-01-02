@@ -57,7 +57,7 @@ def advice(desk, user, value, sources, *, writing=False):
         return result
     # A new command already checked consent under the client lock. Never trust the browser's copy.
     keys = [*value["missing"], "budget", "decision_maker"]
-    asked = QUESTIONS | {k: words(value["unit"])[k] for k in ("location", "required_date")}
+    asked = QUESTIONS | {k: words(value["unit"], value.get("details"))[k] for k in ("location", "required_date")}
     result.update(state="source_unavailable", questions=[{"key": k, "text": asked[k], "required": k in value["missing"]} for k in keys if k in asked])
     if not src:
         return result
