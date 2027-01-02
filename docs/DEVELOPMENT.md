@@ -94,10 +94,21 @@ Windows PowerShell dùng `py -3.12 -m venv .venv` và `.\.venv\Scripts\Activate.
 
 | Sự kiện | Phạm vi |
 |---|---|
-| Đẩy mã lên `main` | `quick` kiểm [WF-01](WF-01.md) và [WF-02](WF-02.md) trên SQLite, Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. `navigation-history` chạy độc lập trên SQLite và Chromium, kiểm đăng nhập, điều hướng, dự báo, lịch sử và sai lệch. `quick` kiểm thêm ba ca lịch sử, hai ca sai lệch ba ca truy nguyên, ba ca theo đơn và ba ca xếp hạng trên PostgreSQL. `navigation-history` kiểm thêm bút toán, đơn hàng và các luồng Sales trên SQLite và Chromium. Giới hạn `quick` là 18 phút, hai job còn lại 15 phút mỗi job, chưa tính chờ runner. |
+| Đẩy mã lên `main` | `quick` kiểm [WF-01](WF-01.md) và [WF-02](WF-02.md) trên SQLite, Ruff, ma trận, ẩn dữ liệu, chiến dịch, RFQ, danh mục, giao diện và [phê duyệt WF-11](WF-11.md) trên PostgreSQL. `server-kit` dựng ZIP và kiểm dịch vụ trên runner riêng. `navigation-history` chạy độc lập trên SQLite và Chromium, kiểm đăng nhập, điều hướng, dự báo, lịch sử và sai lệch. `quick` kiểm thêm ba ca lịch sử, hai ca sai lệch ba ca truy nguyên, ba ca theo đơn và ba ca xếp hạng trên PostgreSQL. `navigation-history` kiểm thêm bút toán, đơn hàng và các luồng Sales trên SQLite và Chromium. `isolation` chạy song song trên PostgreSQL mới: cô lập tenant, danh tính, tiền, quyền và khóa. `browser-screens` chạy 20 tệp trình duyệt trước đây chưa có cổng. Giới hạn `quick` là 18 phút, `isolation` 20 phút, `browser-screens` 45 phút, `server-kit` và `navigation-history` 15 phút mỗi job, chưa tính chờ runner. |
 | Chỉ cập nhật sổ, lưu trữ, lịch sử sổ hoặc HANDOFF trên `main` | Bỏ qua workflow Verify bootstrap. |
 | Pull request | Chạy bộ đầy đủ trên mã đề xuất và bản ghép thử. Kiểm gói trên bản ghép. |
 | Tag hoặc [Run workflow](https://github.com/datnv41001/ac/actions/workflows/ci.yml) | Kiểm gói và bộ đầy đủ trên phiên bản chọn. Dùng trước quyết định phát hành sau khi xác minh hạn mức và quyền. |
+
+Bộ đầy đủ chia thành nhiều job song song. Mỗi job có PostgreSQL riêng.
+
+- `api-tests` chạy các tệp ghi bằng chứng, các hành trình trình duyệt cũ, phép đo ngắt kết nối và diễn tập phục hồi.
+- `api-parts` chạy phần còn lại của `tests/test_*.py`, chia ba phần bằng [`scripts/test_parts.py`](../scripts/test_parts.py).
+- `upgrade-tests` chạy từng script nâng cấp trên cơ sở dữ liệu riêng. Một script lỗi không che script sau. Bảng kết quả nằm ở trang tóm tắt của lượt chạy, job vẫn đỏ.
+- `browser-screens` chạy thêm 25 tệp trình duyệt còn lại.
+
+Thêm tệp `tests/browser_*.py` thì gọi tên tệp trong `ci.yml`, hoặc ghi lý do trong `scripts/test_risk.py`. Sau đó chạy hai lệnh ghi bảng nêu trong [bảng rủi ro](AMC-TEST-RISK.md).
+
+Đếm kết nối bị ngắt khi máy chủ gặp lỗi ngoài dự kiến: `python tests/measure_failed_answers.py --out <tệp.json>`. Phép đo đổi tên một bảng trong cơ sở dữ liệu thử để tạo lỗi thật. Sản phẩm không có tuyến cố ý gây lỗi.
 
 Lượt mới thay lượt đang chạy của cùng PR hoặc cùng nhánh push. Giữ riêng tag và lượt thủ công. Bộ đầy đủ gồm thử API, trình duyệt và mô hình. Thí nghiệm có điều kiện riêng vẫn cần đúng sự kiện. Màu xanh của lượt nhanh chỉ áp dụng cho các ca đã chạy. Workflow không triển khai máy chủ thật.
 

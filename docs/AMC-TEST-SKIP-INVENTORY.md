@@ -1,5 +1,7 @@
 # AMC · Kiểm kê test bị bỏ qua
 
+> Bản ghi ngày 11/12/2026. Số đo mới hơn và quyết định cho từng nhóm: [AMC-TEST-RISK.md](AMC-TEST-RISK.md).
+
 Bộ mặc định chạy trên SQLite. Mọi phép thử cần PostgreSQL đều bị bỏ qua ở đó, nên số đạt của bộ mặc định không chứng nhận phần ấy của hệ thống. Tài liệu này liệt kê đủ những phép thử đó, lý do và điều kiện chạy. Chủ dự án yêu cầu kiểm soát cả số đạt, lỗi, bỏ qua và xfail, không chỉ số đạt (11/12/2026).
 
 ## Phạm vi và số đo

@@ -191,7 +191,9 @@ jobs:
             tests/test_knowledge_authority_race.py tests/test_knowledge_authorize_identifier_scope.py tests/test_knowledge_authorize_scope.py \
             tests/test_knowledge_permissions.py tests/test_knowledge_scope_aliases.py tests/test_knowledge_identifier_scope.py \
             tests/test_knowledge_validity.py tests/test_claim_desk.py tests/test_c3_authority.py tests/test_registry.py \
-            tests/test_pool_dispatch.py tests/test_node_leases.py tests/test_c3_races.py tests/test_webhooks.py
+            tests/test_pool_dispatch.py tests/test_node_leases.py tests/test_c3_races.py tests/test_webhooks.py \
+            tests/test_onboarding.py tests/test_business_authority_paths.py tests/test_product_guide_authority.py tests/test_role_qa_rollout.py \
+            tests/test_adapter_rollout.py
           check python tests/measure_failed_answers.py --rounds 5 --out "$RUNNER_TEMP/isolation/failed-answers-sqlite.json"
           check python tests/measure_failed_answers.py --rounds 5 --database --out "$RUNNER_TEMP/isolation/failed-answers-postgres.json"
           report

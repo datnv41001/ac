@@ -1,0 +1,787 @@
+{
+ "measured": "02/01/2027",
+ "commit": "cf57059a91f9c3acdad67f6529531d706f9a381c",
+ "tests": 3990,
+ "skipped": 1231,
+ "files": {
+  "tests/test_account_owner.py": {
+   "?": 1,
+   "A": 4,
+   "D": 1
+  },
+  "tests/test_action_outlook.py": {
+   "A": 1,
+   "B": 4
+  },
+  "tests/test_ad_accounts.py": {
+   "A": 5,
+   "B": 1
+  },
+  "tests/test_adapter_fingerprint.py": {
+   "C": 1
+  },
+  "tests/test_adapter_rollout.py": {
+   "C": 13
+  },
+  "tests/test_audit_seals.py": {
+   "A": 19
+  },
+  "tests/test_billing.py": {
+   "?": 1,
+   "A": 3
+  },
+  "tests/test_billing_balance.py": {
+   "A": 9
+  },
+  "tests/test_billing_callbacks.py": {
+   "A": 11
+  },
+  "tests/test_billing_callbacks_together.py": {
+   "A": 1
+  },
+  "tests/test_billing_invoicing.py": {
+   "A": 11
+  },
+  "tests/test_billing_payments.py": {
+   "A": 24
+  },
+  "tests/test_body_identifier_grants.py": {
+   "A": 4
+  },
+  "tests/test_body_identifier_misc.py": {
+   "A": 3
+  },
+  "tests/test_body_identifier_scope.py": {
+   "A": 4
+  },
+  "tests/test_brand_kit.py": {
+   "B": 2
+  },
+  "tests/test_brand_memory.py": {
+   "A": 15
+  },
+  "tests/test_brief_knowledge.py": {
+   "A": 1
+  },
+  "tests/test_budget_burn.py": {
+   "A": 2
+  },
+  "tests/test_business_authority_paths.py": {
+   "A": 1
+  },
+  "tests/test_business_desk_identifier_scope.py": {
+   "A": 1
+  },
+  "tests/test_business_knowledge.py": {
+   "A": 1
+  },
+  "tests/test_business_knowledge_legacy.py": {
+   "A": 2
+  },
+  "tests/test_business_workspace.py": {
+   "A": 3
+  },
+  "tests/test_c3_authority.py": {
+   "A": 1,
+   "B": 3
+  },
+  "tests/test_c3_clarification.py": {
+   "A": 24
+  },
+  "tests/test_c3_content_gate.py": {
+   "B": 1
+  },
+  "tests/test_c3_fact_order.py": {
+   "A": 2
+  },
+  "tests/test_c3_internal_worker.py": {
+   "B": 2
+  },
+  "tests/test_c3_operational_guards.py": {
+   "B": 8
+  },
+  "tests/test_c3_races.py": {
+   "B": 6
+  },
+  "tests/test_c3_skill_library.py": {
+   "B": 1
+  },
+  "tests/test_c3_task_intent.py": {
+   "A": 2
+  },
+  "tests/test_campaign_appointments.py": {
+   "A": 1
+  },
+  "tests/test_campaign_backward_schedule.py": {
+   "A": 3
+  },
+  "tests/test_campaign_brief_pair.py": {
+   "B": 2
+  },
+  "tests/test_campaign_commission.py": {
+   "A": 1
+  },
+  "tests/test_campaign_operations.py": {
+   "A": 2
+  },
+  "tests/test_campaign_planner.py": {
+   "A": 2
+  },
+  "tests/test_campaign_role_desk.py": {
+   "A": 4
+  },
+  "tests/test_campaign_unit_ownership.py": {
+   "B": 1
+  },
+  "tests/test_case_split.py": {
+   "A": 12
+  },
+  "tests/test_change_points.py": {
+   "A": 9
+  },
+  "tests/test_channel_editions.py": {
+   "B": 1
+  },
+  "tests/test_claim_desk.py": {
+   "A": 3
+  },
+  "tests/test_claim_sheets.py": {
+   "A": 6,
+   "B": 1
+  },
+  "tests/test_clarification_proposal_scope.py": {
+   "A": 1
+  },
+  "tests/test_client_decision_scope.py": {
+   "A": 1
+  },
+  "tests/test_client_isolation.py": {
+   "A": 6
+  },
+  "tests/test_client_reviewer_other_approvals.py": {
+   "A": 1
+  },
+  "tests/test_commercial.py": {
+   "?": 1,
+   "A": 5
+  },
+  "tests/test_community_desk.py": {
+   "A": 7
+  },
+  "tests/test_company_catalog.py": {
+   "A": 1
+  },
+  "tests/test_company_objectives.py": {
+   "A": 4
+  },
+  "tests/test_company_operations.py": {
+   "C": 1
+  },
+  "tests/test_contact_sequences.py": {
+   "A": 8
+  },
+  "tests/test_content_handoff_admission.py": {
+   "D": 3
+  },
+  "tests/test_content_pack_outputs.py": {
+   "A": 2
+  },
+  "tests/test_contracts.py": {
+   "?": 1,
+   "A": 5
+  },
+  "tests/test_cross_tenant_resource_sweep.py": {
+   "A": 2
+  },
+  "tests/test_customer_assets_postgres.py": {
+   "B": 2
+  },
+  "tests/test_delivery.py": {
+   "A": 1
+  },
+  "tests/test_department_dispatch_integration.py": {
+   "B": 1
+  },
+  "tests/test_device_sessions.py": {
+   "A": 5,
+   "C": 6
+  },
+  "tests/test_diamond.py": {
+   "C": 9
+  },
+  "tests/test_discovery_brief.py": {
+   "A": 6
+  },
+  "tests/test_dynamic_execution.py": {
+   "C": 2
+  },
+  "tests/test_edge_guard.py": {
+   "A": 3
+  },
+  "tests/test_effect_preview.py": {
+   "B": 1
+  },
+  "tests/test_error_response_hygiene.py": {
+   "A": 23
+  },
+  "tests/test_evaluation_desk.py": {
+   "A": 28
+  },
+  "tests/test_evidence_statement_scope.py": {
+   "A": 1,
+   "B": 1
+  },
+  "tests/test_figure_snapshots.py": {
+   "A": 24
+  },
+  "tests/test_forecast_history.py": {
+   "A": 4
+  },
+  "tests/test_forecast_trace.py": {
+   "A": 3
+  },
+  "tests/test_forecast_variance.py": {
+   "A": 2
+  },
+  "tests/test_gtm_battlecard.py": {
+   "A": 3
+  },
+  "tests/test_guide_dispatcher_restart.py": {
+   "C": 1
+  },
+  "tests/test_handoff_outcome.py": {
+   "A": 9
+  },
+  "tests/test_handoff_recipient_scope.py": {
+   "B": 1
+  },
+  "tests/test_http_limits.py": {
+   "A": 11
+  },
+  "tests/test_icp_profile.py": {
+   "A": 10
+  },
+  "tests/test_identity_quota.py": {
+   "A": 4,
+   "C": 2
+  },
+  "tests/test_influence.py": {
+   "?": 1,
+   "A": 4
+  },
+  "tests/test_influence_execution.py": {
+   "?": 1,
+   "A": 23
+  },
+  "tests/test_input_rules.py": {
+   "A": 23
+  },
+  "tests/test_knowledge_authority_race.py": {
+   "A": 4
+  },
+  "tests/test_knowledge_authorize_identifier_scope.py": {
+   "A": 2
+  },
+  "tests/test_knowledge_authorize_scope.py": {
+   "A": 1
+  },
+  "tests/test_knowledge_commerce_conditions.py": {
+   "A": 4
+  },
+  "tests/test_knowledge_commercial.py": {
+   "A": 4
+  },
+  "tests/test_knowledge_conflicting_authority.py": {
+   "A": 3
+  },
+  "tests/test_knowledge_identifier_scope.py": {
+   "A": 4
+  },
+  "tests/test_knowledge_permissions.py": {
+   "A": 4
+  },
+  "tests/test_knowledge_scope_aliases.py": {
+   "A": 6
+  },
+  "tests/test_knowledge_target.py": {
+   "A": 1
+  },
+  "tests/test_knowledge_validity.py": {
+   "A": 2
+  },
+  "tests/test_knowledge_watch.py": {
+   "A": 8
+  },
+  "tests/test_landing_mobile.py": {
+   "B": 1
+  },
+  "tests/test_lead_desk.py": {
+   "A": 35
+  },
+  "tests/test_localization.py": {
+   "A": 9
+  },
+  "tests/test_market_observations.py": {
+   "A": 6
+  },
+  "tests/test_marketing_catalog.py": {
+   "A": 3
+  },
+  "tests/test_marketing_selection_scope.py": {
+   "A": 2
+  },
+  "tests/test_measurement_integrity.py": {
+   "A": 2
+  },
+  "tests/test_model_instruction_authority.py": {
+   "A": 1
+  },
+  "tests/test_model_routing.py": {
+   "A": 16,
+   "C": 2
+  },
+  "tests/test_node_leases.py": {
+   "C": 9
+  },
+  "tests/test_onboarding.py": {
+   "A": 5
+  },
+  "tests/test_optimization_questions.py": {
+   "A": 5
+  },
+  "tests/test_optimization_scope.py": {
+   "A": 1
+  },
+  "tests/test_order_reductions.py": {
+   "A": 4
+  },
+  "tests/test_order_trace.py": {
+   "A": 3
+  },
+  "tests/test_owner_overview.py": {
+   "A": 11
+  },
+  "tests/test_page_proposals.py": {
+   "A": 14
+  },
+  "tests/test_page_structured_data.py": {
+   "A": 35
+  },
+  "tests/test_period_report.py": {
+   "A": 3
+  },
+  "tests/test_pilot_chain_pg.py": {
+   "B": 1
+  },
+  "tests/test_plan_manifest_scope.py": {
+   "A": 1
+  },
+  "tests/test_pool_dispatch.py": {
+   "C": 14
+  },
+  "tests/test_price_terms.py": {
+   "A": 48
+  },
+  "tests/test_product_guide_authority.py": {
+   "D": 1
+  },
+  "tests/test_product_guide_fence.py": {
+   "D": 4
+  },
+  "tests/test_product_guide_mailbox.py": {
+   "D": 6
+  },
+  "tests/test_product_guide_order_qa.py": {
+   "B": 3
+  },
+  "tests/test_product_guide_production.py": {
+   "B": 2
+  },
+  "tests/test_product_guide_rollback.py": {
+   "D": 2
+  },
+  "tests/test_product_guide_runtime.py": {
+   "B": 2
+  },
+  "tests/test_product_guide_studio.py": {
+   "B": 1
+  },
+  "tests/test_production_studios.py": {
+   "B": 3
+  },
+  "tests/test_projection_approval.py": {
+   "A": 1
+  },
+  "tests/test_quarter_strategy.py": {
+   "A": 22
+  },
+  "tests/test_quote_payment.py": {
+   "B": 1
+  },
+  "tests/test_quotes.py": {
+   "?": 1,
+   "A": 6
+  },
+  "tests/test_recipient_lifecycle.py": {
+   "A": 7
+  },
+  "tests/test_recipients.py": {
+   "A": 2
+  },
+  "tests/test_redaction.py": {
+   "A": 4
+  },
+  "tests/test_registry.py": {
+   "B": 11
+  },
+  "tests/test_reply_drafts.py": {
+   "A": 6
+  },
+  "tests/test_research_instruction.py": {
+   "B": 8
+  },
+  "tests/test_research_page_injection_authority.py": {
+   "A": 1
+  },
+  "tests/test_research_strategy.py": {
+   "B": 2
+  },
+  "tests/test_restore_authority.py": {
+   "A": 1
+  },
+  "tests/test_review_changes.py": {
+   "A": 3
+  },
+  "tests/test_review_lifecycle.py": {
+   "A": 10
+  },
+  "tests/test_review_plan_context.py": {
+   "A": 1
+  },
+  "tests/test_review_plan_context_policy.py": {
+   "A": 2
+  },
+  "tests/test_reviewer_qualification_scope.py": {
+   "A": 1,
+   "B": 1
+  },
+  "tests/test_revision_evidence.py": {
+   "A": 5
+  },
+  "tests/test_revision_rounds.py": {
+   "A": 13
+  },
+  "tests/test_revops.py": {
+   "A": 1,
+   "B": 1
+  },
+  "tests/test_revops_forecast.py": {
+   "A": 3
+  },
+  "tests/test_revops_reconciliation.py": {
+   "A": 1,
+   "B": 1
+  },
+  "tests/test_revops_service_costs.py": {
+   "B": 2
+  },
+  "tests/test_rfq_aftercare.py": {
+   "B": 2
+  },
+  "tests/test_rfq_alternatives.py": {
+   "B": 1
+  },
+  "tests/test_rfq_complaints.py": {
+   "B": 2
+  },
+  "tests/test_rfq_consultation.py": {
+   "B": 1
+  },
+  "tests/test_rfq_coordination.py": {
+   "A": 2,
+   "B": 1
+  },
+  "tests/test_rfq_desk_authority.py": {
+   "B": 1
+  },
+  "tests/test_rfq_handoff.py": {
+   "B": 1
+  },
+  "tests/test_rfq_lead_links.py": {
+   "B": 1
+  },
+  "tests/test_rfq_material_units.py": {
+   "A": 5
+  },
+  "tests/test_rfq_qualification.py": {
+   "A": 3,
+   "B": 1
+  },
+  "tests/test_rfq_quotes.py": {
+   "B": 1
+  },
+  "tests/test_rfq_solution.py": {
+   "B": 2
+  },
+  "tests/test_rfq_support_queue.py": {
+   "B": 2
+  },
+  "tests/test_rival_prices.py": {
+   "A": 7
+  },
+  "tests/test_role_qa_rollout.py": {
+   "C": 4
+  },
+  "tests/test_rs02_contract_alignment.py": {
+   "A": 3,
+   "B": 2
+  },
+  "tests/test_run143_together.py": {
+   "A": 2,
+   "B": 2
+  },
+  "tests/test_run144_together.py": {
+   "A": 2
+  },
+  "tests/test_run_again.py": {
+   "A": 7,
+   "B": 6
+  },
+  "tests/test_safe_errors.py": {
+   "A": 7
+  },
+  "tests/test_sales_capacity.py": {
+   "A": 5
+  },
+  "tests/test_sales_journey_reliability.py": {
+   "B": 1
+  },
+  "tests/test_sales_planner.py": {
+   "A": 6
+  },
+  "tests/test_sales_targets.py": {
+   "A": 6
+  },
+  "tests/test_sandbox_command_scope.py": {
+   "A": 1
+  },
+  "tests/test_seo_qualifiers.py": {
+   "B": 1
+  },
+  "tests/test_service_finance.py": {
+   "A": 1
+  },
+  "tests/test_skill_packages.py": {
+   "A": 7,
+   "B": 1
+  },
+  "tests/test_spend_lock.py": {
+   "A": 3
+  },
+  "tests/test_stage3_text_is_data.py": {
+   "A": 8
+  },
+  "tests/test_storyboard_brief.py": {
+   "B": 4
+  },
+  "tests/test_storyboard_distribution.py": {
+   "B": 5
+  },
+  "tests/test_storyboard_editions.py": {
+   "B": 1
+  },
+  "tests/test_storyboard_runtime_compatibility.py": {
+   "B": 1
+  },
+  "tests/test_storyboard_semantics.py": {
+   "B": 14
+  },
+  "tests/test_strategy_runtime_handoff.py": {
+   "B": 6
+  },
+  "tests/test_studio_postgres.py": {
+   "B": 1
+  },
+  "tests/test_support_desk.py": {
+   "?": 1,
+   "A": 6
+  },
+  "tests/test_support_flags.py": {
+   "?": 1,
+   "A": 3
+  },
+  "tests/test_support_ops.py": {
+   "?": 1,
+   "A": 5
+  },
+  "tests/test_system_guards.py": {
+   "A": 3
+  },
+  "tests/test_task_stop.py": {
+   "A": 10
+  },
+  "tests/test_text_hygiene.py": {
+   "A": 5
+  },
+  "tests/test_text_search.py": {
+   "A": 54
+  },
+  "tests/test_tool_broker.py": {
+   "A": 11
+  },
+  "tests/test_verified_identity.py": {
+   "A": 14
+  },
+  "tests/test_video_storyboard.py": {
+   "B": 5
+  },
+  "tests/test_vocabulary_identifier_scope.py": {
+   "A": 1
+  },
+  "tests/test_wait_diagnostics.py": {
+   "B": 4
+  },
+  "tests/test_webhooks.py": {
+   "?": 2,
+   "A": 6,
+   "D": 1
+  },
+  "tests/test_weekly_handover.py": {
+   "A": 3
+  },
+  "tests/test_weekly_report.py": {
+   "A": 7
+  },
+  "tests/test_wf03_budget.py": {
+   "B": 2
+  },
+  "tests/test_work_order_delay.py": {
+   "A": 2
+  },
+  "tests/test_workforce.py": {
+   "A": 8
+  },
+  "tests/test_workforce_identifier_scope.py": {
+   "A": 1
+  },
+  "tests/test_workspace_brief_scope.py": {
+   "A": 1
+  },
+  "tests/test_workspace_identifier_scope.py": {
+   "A": 3
+  },
+  "tests/test_workspace_switch.py": {
+   "A": 4
+  }
+ },
+ "without_sqlite_arm": {
+  "tests/test_account_owner.py": 3,
+  "tests/test_action_outlook.py": 4,
+  "tests/test_ad_accounts.py": 1,
+  "tests/test_adapter_fingerprint.py": 1,
+  "tests/test_adapter_rollout.py": 13,
+  "tests/test_billing.py": 1,
+  "tests/test_billing_balance.py": 2,
+  "tests/test_billing_invoicing.py": 4,
+  "tests/test_billing_payments.py": 6,
+  "tests/test_brand_kit.py": 2,
+  "tests/test_business_authority_paths.py": 1,
+  "tests/test_business_workspace.py": 1,
+  "tests/test_c3_authority.py": 3,
+  "tests/test_c3_content_gate.py": 1,
+  "tests/test_c3_internal_worker.py": 2,
+  "tests/test_c3_operational_guards.py": 8,
+  "tests/test_c3_races.py": 6,
+  "tests/test_c3_skill_library.py": 1,
+  "tests/test_campaign_brief_pair.py": 2,
+  "tests/test_campaign_unit_ownership.py": 1,
+  "tests/test_channel_editions.py": 1,
+  "tests/test_claim_desk.py": 1,
+  "tests/test_claim_sheets.py": 1,
+  "tests/test_client_isolation.py": 3,
+  "tests/test_commercial.py": 1,
+  "tests/test_company_objectives.py": 1,
+  "tests/test_company_operations.py": 1,
+  "tests/test_content_handoff_admission.py": 3,
+  "tests/test_contracts.py": 1,
+  "tests/test_customer_assets_postgres.py": 2,
+  "tests/test_department_dispatch_integration.py": 1,
+  "tests/test_device_sessions.py": 6,
+  "tests/test_diamond.py": 9,
+  "tests/test_dynamic_execution.py": 2,
+  "tests/test_effect_preview.py": 1,
+  "tests/test_evidence_statement_scope.py": 1,
+  "tests/test_guide_dispatcher_restart.py": 1,
+  "tests/test_handoff_recipient_scope.py": 1,
+  "tests/test_influence.py": 1,
+  "tests/test_influence_execution.py": 1,
+  "tests/test_knowledge_authority_race.py": 4,
+  "tests/test_knowledge_permissions.py": 2,
+  "tests/test_knowledge_validity.py": 1,
+  "tests/test_landing_mobile.py": 1,
+  "tests/test_lead_desk.py": 1,
+  "tests/test_model_routing.py": 2,
+  "tests/test_node_leases.py": 9,
+  "tests/test_onboarding.py": 2,
+  "tests/test_page_proposals.py": 1,
+  "tests/test_pilot_chain_pg.py": 1,
+  "tests/test_pool_dispatch.py": 14,
+  "tests/test_product_guide_authority.py": 1,
+  "tests/test_product_guide_fence.py": 4,
+  "tests/test_product_guide_mailbox.py": 6,
+  "tests/test_product_guide_order_qa.py": 3,
+  "tests/test_product_guide_production.py": 2,
+  "tests/test_product_guide_rollback.py": 2,
+  "tests/test_product_guide_runtime.py": 2,
+  "tests/test_product_guide_studio.py": 1,
+  "tests/test_production_studios.py": 3,
+  "tests/test_quote_payment.py": 1,
+  "tests/test_quotes.py": 1,
+  "tests/test_recipient_lifecycle.py": 7,
+  "tests/test_registry.py": 11,
+  "tests/test_research_instruction.py": 8,
+  "tests/test_research_strategy.py": 2,
+  "tests/test_review_lifecycle.py": 3,
+  "tests/test_review_plan_context_policy.py": 2,
+  "tests/test_reviewer_qualification_scope.py": 1,
+  "tests/test_revision_evidence.py": 2,
+  "tests/test_revops.py": 1,
+  "tests/test_revops_reconciliation.py": 1,
+  "tests/test_revops_service_costs.py": 2,
+  "tests/test_rfq_aftercare.py": 2,
+  "tests/test_rfq_alternatives.py": 1,
+  "tests/test_rfq_complaints.py": 2,
+  "tests/test_rfq_consultation.py": 1,
+  "tests/test_rfq_coordination.py": 1,
+  "tests/test_rfq_desk_authority.py": 1,
+  "tests/test_rfq_handoff.py": 1,
+  "tests/test_rfq_lead_links.py": 1,
+  "tests/test_rfq_qualification.py": 1,
+  "tests/test_rfq_quotes.py": 1,
+  "tests/test_rfq_solution.py": 2,
+  "tests/test_rfq_support_queue.py": 2,
+  "tests/test_role_qa_rollout.py": 4,
+  "tests/test_rs02_contract_alignment.py": 2,
+  "tests/test_run143_together.py": 2,
+  "tests/test_run_again.py": 6,
+  "tests/test_sales_journey_reliability.py": 1,
+  "tests/test_seo_qualifiers.py": 1,
+  "tests/test_skill_packages.py": 1,
+  "tests/test_storyboard_brief.py": 4,
+  "tests/test_storyboard_distribution.py": 5,
+  "tests/test_storyboard_editions.py": 1,
+  "tests/test_storyboard_runtime_compatibility.py": 1,
+  "tests/test_storyboard_semantics.py": 14,
+  "tests/test_strategy_runtime_handoff.py": 6,
+  "tests/test_studio_postgres.py": 1,
+  "tests/test_support_desk.py": 1,
+  "tests/test_support_flags.py": 1,
+  "tests/test_support_ops.py": 1,
+  "tests/test_verified_identity.py": 11,
+  "tests/test_video_storyboard.py": 5,
+  "tests/test_wait_diagnostics.py": 4,
+  "tests/test_webhooks.py": 5,
+  "tests/test_wf03_budget.py": 2,
+  "tests/test_workforce.py": 1
+ }
+}

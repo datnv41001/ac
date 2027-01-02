@@ -1,6 +1,6 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 202 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 92 tệp khai báo 160 hàm kiểm thử.
+Trong 203 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 92 tệp khai báo 160 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
@@ -217,6 +217,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/intake_previous_api.py` | 0 | — | — |
 | `tests/knowledge_fixtures.py` | 0 | — | — |
 | `tests/kpi_integrity_browser.py` | 0 | — | — |
+| `tests/measure_failed_answers.py` | 0 | Trực tiếp | `python tests/measure_failed_answers.py` |
 | `tests/mi03_study.py` | 0 | — | `python tests/mi03_study.py` |
 | `tests/mi03_verify.py` | 0 | — | `python tests/mi03_verify.py` |
 | `tests/parallel_model_smoke.py` | 0 | Trực tiếp | `python tests/parallel_model_smoke.py` |
