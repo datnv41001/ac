@@ -120,7 +120,8 @@ def test_people_write_approve_and_decide_on_a_profile(api, width):  # noqa: F811
             card = theirs.locator("article")
             sides = card.locator(".icp-explanation")
             expect(sides).to_have_count(2)
-            first, second = (sides.nth(n).bounding_box() for n in (0, 1))
+            # Both at one moment: lists above may still load and move the card between two calls.
+            first, second = sides.evaluate_all("all => all.map(one => one.getBoundingClientRect().toJSON())")
             assert (first["y"] == second["y"]) == (width > 390)  # beside each other where there is room
             expect(sides.nth(0)).to_contain_text(ODD)
             expect(sides.nth(0)).to_contain_text("Tài liệu không ghi ngày quan sát · Tài liệu lưu trong 24 giờ qua")
