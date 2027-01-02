@@ -2,14 +2,15 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**0 xong · 0 chờ kiểm · 2 đang làm · 63 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 0/25.
+**1 xong · 0 chờ kiểm · 3 đang làm · 61 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 1/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
-- **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất · **Codex** · 02/01/2027 16:43 · Còn: Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. · Tệp: `docs/AMC-SO-LIEU-CHUAN.md`, `tests/fixtures/reference_ledger.json`, `tests/test_reference_ledger.py`
 - **C14** Chọn đúng đồng nghiệp đang có quyền · **Claude** · 02/01/2027 16:51 · Còn: – · Tệp: `app/staff_directory.py`, `app/staff_directory_models.py`, `app/main.py`, `app/database.py`, `migrations/staff/001_names.sql`, `migrations/staff_contract.py`, `migrations/apply.py`, `app/static/staff-picker.js`, `app/static/influence-desk.js`, `app/static/support-desk.js`, `app/static/quarter-strategy.js`, `app/static/campaign-role-desk.js`, `app/static/app.js`, `app/static/index.html`, `app/influence_execution.py`, `app/support_desk.py`, `tests/test_staff_directory.py`, `tests/test_cross_tenant_resource_sweep.py`, `tests/identifier_scope_table.py`
+- **D4** Một nơi nhận việc cho từng người · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/my_work.py`, `app/static/my-work.js`, `app/main.py`, `app/static/index.html`, `app/static/app.js`, `tests/test_my_work.py`, `tests/browser_my_work.py`
+- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 17:36 · Còn: – · Tệp: `app/claim_sheets.py`, `app/static/claim-sheets.js`, `app/static/reviews.js`, `tests/test_claim_sheets.py`, `tests/browser_claim_sheets.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
@@ -21,11 +22,13 @@ Chưa có.
 
 ## Làm được tiếp ngay
 
-Không có việc nào đủ điều kiện.
+- **E8a** Xem cấu thành thùng và phần lẻ · ai rảnh thì nhận
+- **C8a** Nghiên cứu có đoạn nguồn kiểm tra được · ai rảnh thì nhận
+- **E3** Xem thay đổi và duyệt từng phần · ai rảnh thì nhận
 
 ## Đã xong
 
-Chưa có.
+- **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất · Codex, Claude kiểm · `d31f35a487c8` · 16 lượt F1 đạt: 8 SQLite, 8 PostgreSQL. Claude chạy lại 02/01/2027. Đọc rà mã và tài liệu, chạy lại 8 ca SQLite và 8 ca PostgreSQL: đạt. Sổ 96, −24, 72 triệu khớp phiếu.
 
 ## Hai AI cùng làm một kho
 
@@ -54,23 +57,23 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 | Việc | Đợt | F6 | Giao | Cần trước | Trạng thái | Còn lại | Cần người quyết |
 |---|---|---|---|---|---|---|---|
-| **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất | 1 | ● | Codex | – | Đang làm | Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab. | – |
+| **F1** Dùng dữ liệu giả, từ điển và sổ kỳ thống nhất | 1 | ● | Codex | – | Xong | – | – |
 | **C14** Chọn đúng đồng nghiệp đang có quyền | 1 | ● | Claude | – | Đang làm | – | – |
 | **A1a** Duyệt được yêu cầu nhập tay | 1 | ● | Codex | F1 | Chưa làm | – | – |
-| **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Chưa làm | – | Chỉ khi gửi nhắc ra ngoài |
+| **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Đang làm | – | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Chưa làm | – | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Chưa làm | – | – |
 | **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chưa làm | – | – |
 | **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | – | Luật sư, trước khi dùng với khách thật |
-| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | – | – |
+| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14 | – |
 | **A11** Ghi nhanh yêu cầu từ điện thoại, tin nhắn, cửa hàng | 2 | ● | Codex | A1b, B1, B4, C1 | Chưa làm | – | – |
 | **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chưa làm | – | – |
 | **A5** Biết ai cần trả lời và khi nào | 2 | ● | Codex | A11, D4, B4 | Chưa làm | – | Số ngày coi là «nóng» |
 | **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chưa làm | – | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
-| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chưa làm | – | – |
+| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Đang làm | – | – |
 | **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Chưa làm | – | – |
-| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chưa làm | – | – |
+| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chưa làm | Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4 | – |
 | **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | – | Kế toán: thuế suất, cách làm tròn |
 | **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chưa làm | – | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
@@ -135,6 +138,12 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 17:36 · C1 · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14
+- 02/01/2027 17:36 · E8b · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4
+- 02/01/2027 17:36 · A8 · Claude · Chưa làm → Đang làm · –
+- 02/01/2027 17:36 · D4 · Claude · Chưa làm → Đang làm · –
+- 02/01/2027 17:36 · F1 · Claude · Chờ kiểm → Xong · Đọc rà mã và tài liệu, chạy lại 8 ca SQLite và 8 ca PostgreSQL: đạt. Sổ 96, −24, 72 triệu khớp phiếu.
+- 02/01/2027 17:36 · F1 · Codex · Đang làm → Chờ kiểm · 16 lượt F1 đạt: 8 SQLite, 8 PostgreSQL. Claude chạy lại 02/01/2027.
 - 02/01/2027 16:51 · C14 · Claude · Chưa làm → Đang làm · –
 - 02/01/2027 16:50 · F1 · Claude · Đang làm → Đang làm · Xác nhận ba tệp của F1, không sửa mã ứng dụng. Bổ sung tệp thử và tài liệu vào phạm vi của các việc khác.
 - 02/01/2027 16:43 · F1 · Codex · Đang làm → Đang làm · Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab.
