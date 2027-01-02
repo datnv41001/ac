@@ -31,7 +31,11 @@ LATE, TWICE, MOST, NEAR = 60, timedelta(minutes=10), 500, 3
 LINK = 1000  # characters; MOST of them in one request stay under http_limits.MAX_BODY
 HOSTS = {"facebook": ("facebook.com", "fb.com", "fb.watch"), "instagram": ("instagram.com",), "tiktok": ("tiktok.com",),
          "youtube": ("youtube.com", "youtu.be"), "zalo": ("zalo.me",), "linkedin": ("linkedin.com", "lnkd.in")}
-KEPT = ("v", "story_fbid", "fbid", "id", "p")  # what names a post; the rest of a query follows people around
+KEPT = ("v", "story_fbid", "fbid", "id", "p")  # what names a post of a network; the rest of a query follows people around
+# A website names its posts with any word, so there only what is known to follow people is left behind, and two posts never become one.
+FOLLOWS = re.compile(r"(?:utm|mc|pk|mtm|hsa|ga)_.*|_g[al]|_hs.*|(?:fb|g|dcl|ms|tt|tw|ya|zn)cl(?:id|src)|[gw]braid|igsh(?:id)?|zarsrc|ref|ref_?src|"
+                     r".*(?:mail|phone|token|session|password|passwd).*|sid|auth|user(?:_?(?:id|name))?|sig(?:nature)?", re.I)
+CLOCK = re.compile(r"(?:.*[ T])?([01]?\d|2[0-3])[:hg]([0-5]\d)(?::([0-5]\d)(?:\.\d+)?)? ?(Z|[+-]\d\d:?\d\d)?")
 NAMES = {"facebook": "facebook", "fb": "facebook", "fanpage": "facebook", "instagram": "instagram", "ig": "instagram", "tiktok": "tiktok", "tik tok": "tiktok",
          "youtube": "youtube", "zalo": "zalo", "zalo oa": "zalo", "linkedin": "linkedin", "website": "website", "web": "website", "trang web": "website"}
 HEADINGS = {"channel": ("kênh", "channel", "nền tảng", "platform"), "day": ("ngày đăng", "ngày", "thời gian đăng", "thời gian", "date", "posted at", "published at"),
@@ -96,14 +100,28 @@ def link_of(raw):
     if parts.scheme not in ("http", "https") or "@" in parts.netloc or port not in (None, 80, 443) or not re.fullmatch(r"(?:[a-z0-9-]+\.)+[a-z]{2,}", host):
         return None
     host, path = re.sub(r"^(?:www|m|mobile)\.", "", host), parts.path.rstrip("/")
-    query = {k: v for k, v in parse_qsl(parts.query) if k in KEPT}
     if host == "youtu.be" and path:
-        host, path, query = "youtube.com", "/watch", {"v": path[1:]}
+        host, path, parts = "youtube.com", "/watch", parts._replace(query=urlencode({"v": path[1:]}))
     channel = channel_of(host) or "website"
+    query = [(k, v) for k, v in parse_qsl(parts.query) if (k in KEPT if channel != "website" else not FOLLOWS.fullmatch(k) and "@" not in v)]
     if channel != "website" and not path:
         return None  # the front page of a network is no post
-    found = f"https://{host}{path}" + (f"?{urlencode(sorted(query.items()))}" if query else "")
+    found = f"https://{host}{path}" + (f"?{urlencode(sorted(query))}" if query else "")
     return (found, channel) if len(found) <= 500 else None
+
+
+def moment_of(day, hour, dates):
+    """When a line says the post went out. A time zone in either cell counts, and the seconds stay, so a post of the future is seen as one."""
+    at = CLOCK.fullmatch(day) if re.match(r"\d{4}-\d\d-\d\d[ T]", day) else None
+    if at and (not hour or at[4] and (at[1], at[2], at[3] or "00") != ("00", "00", "00")):
+        hour = day  # the whole moment stands in one cell
+    clock = CLOCK.fullmatch(hour or day) or _unreadable("no_hour")
+    date_ = file.day_of(day[:10] if at else day, dates, "Asia/Ho_Chi_Minh")
+    zone = clock[4] or at and at[4]
+    try:
+        return datetime(date_.year, date_.month, date_.day, int(clock[1]), int(clock[2]), int(clock[3] or 0), tzinfo=datetime.strptime(zone, "%z").tzinfo if zone else ZONE)
+    except ValueError:
+        _unreadable("no_hour")
 
 
 def log(s):
@@ -258,12 +276,7 @@ def check(body: FileIn, s=Depends(writer)):
             channel = NAMES.get(re.sub(r"\s+", " ", cell(row, "channel")).casefold()) if cell(row, "channel") else found[1]
             if channel != found[1]:
                 _unreadable("other_channel" if channel else "unknown_channel")
-            day = file.day_of(cell(row, "day"), dates, "Asia/Ho_Chi_Minh")
-            hour = re.fullmatch(r"(?:.*[ T])?([01]?\d|2[0-3])[:hg]([0-5]\d)(?::[0-5]\d)?(?:Z|[+-]\d\d:?\d\d)?", cell(row, "hour") or cell(row, "day")) or _unreadable("no_hour")
-            if re.search(r"(?:Z|[+-]\d\d:?\d\d)$", cell(row, "day")) and "hour" not in at:
-                moment = parse_time(cell(row, "day"))
-            else:
-                moment = datetime(day.year, day.month, day.day, int(hour[1]), int(hour[2]), tzinfo=ZONE)
+            moment = moment_of(cell(row, "day"), cell(row, "hour"), dates)
             if moment > now:
                 _unreadable("future")
             if moment < datetime(2000, 1, 1, tzinfo=timezone.utc):

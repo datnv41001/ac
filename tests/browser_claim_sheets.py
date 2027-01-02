@@ -311,6 +311,11 @@ def test_the_sheet_on_the_screen_is_the_one_that_is_printed_and_an_old_form_hand
             block.get_by_role("button", name="Tải lại").click()
             expect(rows.get_by_text("Có câu hết hiệu lực")).to_have_count(2)
 
+            # The text is the same but its source is gone: the sheet made before comes back, and that is no success either.
+            hand.click()
+            expect(approver.locator("#notice")).to_contain_text("không còn căn cứ hiệu lực")
+            assert len(accepted(desk.get(desk.owner))) == 2
+
             # The form of a text that was edited since: the server finds the sheet made before, which is no success.
             desk.edit(desk.body)
             hand.click()

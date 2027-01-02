@@ -156,6 +156,26 @@ def test_a_file_is_read_line_by_line_and_saves_nothing(desk, monkeypatch):
     assert send(desk.viewer, **content).status_code in (403, 404)
 
 
+def test_a_time_zone_and_the_seconds_of_a_file_count(desk):
+    now = datetime.now(timezone.utc).replace(microsecond=0)
+    soon, past = now + timedelta(minutes=2), now - timedelta(hours=1)
+    stamp, clock, here = "%Y-%m-%dT%H:%M:%SZ", "%H:%M:%SZ", past.astimezone(ZONE)
+    rows = [(soon.strftime("%Y-%m-%d"), soon.strftime(clock)), (soon.strftime(stamp), ""), (soon.strftime(stamp), soon.strftime("%H:%M")),
+            (past.strftime("%Y-%m-%d"), past.strftime(clock)), (past.strftime("%d/%m/%Y"), past.strftime(clock)), (past.strftime(stamp), ""),
+            (here.strftime("%Y-%m-%d"), here.strftime("%H:%M:%S+07:00")), (here.strftime("%Y-%m-%dT00:00:00+07:00"), here.strftime("%H:%M:%S"))]
+    text = "Date,Time,Link\n" + "".join(f"{day},{hour},https://facebook.com/p/posts/{n}\n" for n, (day, hour) in enumerate(rows))
+    seen = accepted(desk.api.post(desk.log + "/file", headers=desk.lan["headers"], json={"content": base64.b64encode(text.encode()).decode(), "dates": "dmy"}))
+    assert [(row["line"], row["reason"]) for row in seen["left_out"]] == [(2, "future"), (3, "future"), (4, "future")]
+    assert [row["posted_at"] for row in seen["lines"]] == [here.isoformat()] * 5
+
+
+def test_two_posts_of_a_website_are_never_one(desk):
+    links = ["https://mau.example/blog?article=1&utm_source=x&fbclid=q", "https://mau.example/blog?article=2&email=a@example.com"]
+    made = accepted(desk.write(desk.lan, *(post(hour(0, 9 + n), link, "website") for n, link in enumerate(links))))
+    assert [entry["link"] for entry in made["entries"]] == ["https://mau.example/blog?article=1", "https://mau.example/blog?article=2"]
+    assert desk.write(desk.lan, post(hour(0, 12), "https://mau.example/blog?gclid=7&article=2", "website")).status_code == 409
+
+
 def test_only_the_staff_of_this_customer_sees_and_writes(desk, api):
     entry = post(hour(0, 9), "https://facebook.com/p/posts/1")
     body = {"key": uuid4().hex, "entries": [entry]}

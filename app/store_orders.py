@@ -446,7 +446,7 @@ def reading(s, body):
     answer.update(
         state=state, current=met and _brief(met), digest=digest(canonical([entry, sorted([code, event or "", event is None, how] for (code, event), how in outcomes.items())])),
         counts={**answer["counts"], **{how: 0 for how in ("new", "changed", "repeated", "older", "held")}, **Counter(outcomes.values())},
-        changes=changes[:SHOWN], more_changes=max(0, len(changes) - SHOWN), unknown_places=[{"code": code, "lines": n} for code, n in sorted(unknown.items())][:SHOWN],
+        changes=changes, unknown_places=[{"code": code, "lines": n} for code, n in sorted(unknown.items())][:SHOWN],
         before=summary(view(rows, before, known, amc).values()), after=summary(items.values()),
         apart=[items[code] for code in sorted({code for code, _ in mine}) if items[code]["apart"]][:SHOWN])
     return answer, entry, met

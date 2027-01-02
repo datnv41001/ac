@@ -48,6 +48,7 @@ UNIT_NAMES = {**LEXICONS["vi-VN"]["units"], "service": "dịch vụ", "visit": "
 WRITTEN_UNIT = {"subscription_month": "month", "subscription_year": "year"}
 MILLIONS = re.compile(r"(?<![\w.,])(\d{1,3})(?:tr(\d{1,3})(?:k|nghìn|ngàn)?| ?(?:triệu|tr) (?:(\d{1,3}) ?(?:k|nghìn|ngàn)|(rưỡi)))(?:(?!\w)|(?=đ))", re.I)
 CLAUSE = re.compile(r"[.!?;,](?=\s)|\n")
+SENTENCE = re.compile(r"[.!?](?=\s)|\n")
 PRICE_CUE = re.compile(word("giá") + r"(?! trị)", re.I)
 SHORT_CUE = re.compile(word("chỉ|còn|sale|giảm|từ|mỗi|với"), re.I)
 OTHER_MONEY = re.compile(r"(?<!\w)(?:giảm(?: giá)?|tặng|hoàn|voucher|tiết kiệm|hỗ trợ|đơn(?: hàng)?(?: từ| trên)?|phí \w+(?: \w+)?)(?: (?!còn|xuống|chỉ)[^\W\d]+){0,2} ?$", re.I)
@@ -146,6 +147,20 @@ class Text:
             if rows:
                 return rows[pick][1]
         return None
+
+    def promoted(self):
+        """{goods: (words, whether the text says so)}: the goods in the sentence of a promotion, or the nearest ones when it names none.
+        Then it may be meant for all the others too."""
+        found, ends = {}, [m.start() for m in SENTENCE.finditer(self.text)]
+        for said in PROMOTION.finditer(self.text):
+            first, last = max((e for e in ends if e < said.start()), default=-1), min((e for e in ends if e >= said.end()), default=len(self.text))
+            named = [name for at, name in self.names if first < at < last]
+            for name in named or [self.about(said.start())]:
+                if not found.get(name, ("", False))[1]:
+                    found[name] = said[0], True
+            for _, name in [] if named else self.names:
+                found.setdefault(name, (said[0], False))
+        return found
 
     def _take(self, start, kind, value, raw, begin, end):
         at = start + begin
@@ -311,7 +326,6 @@ def _terms(records, text, near, priced_expired):
     promotion = PROMOTION.search(text.text)
     if not promotion and not text.prices:
         return
-    names = list(dict.fromkeys(name for _, name in text.names)) or [None]
     for at, value, raw in text.last_days:
         day, about = _written_day(value, near), text.about(at)
         dated = [row for row in records.of("offer", about) if row.visibility == "public" and row.data.get("valid_until") and records.state(row) == "approved"]
@@ -327,16 +341,17 @@ def _terms(records, text, near, priced_expired):
             yield _finding("day_differs", "held", raw, record, records.item(row), row)
     if not promotion:
         return
-    dated = [row for name in names for row in records.of("offer", name) if row.visibility == "public" and row.data.get("valid_until")]
-    running = [row for row in dated if records.state(row) == "approved"]
-    over = [row for row in dated if records.state(row) == "expired"]
-    if running:
-        yield _finding("promotion_ok", "match", promotion[0], "đến hết " + _day(_last_day(running[0].data)), records.item(running[0]), running[0])
-    elif over and not priced_expired:
-        row = max(over, key=lambda row: _last_day(row.data))
-        yield _finding("promotion_over", "held", promotion[0], "hết hạn " + _day(_last_day(row.data)), records.item(row), row)
-    elif not over:
-        yield _finding("promotion_without_record", "ask", promotion[0])
+    for name, (words, sure) in text.promoted().items():  # each goods by itself: an offer that runs says nothing about another one
+        dated = [row for row in records.of("offer", name) if row.visibility == "public" and row.data.get("valid_until")]
+        running = [row for row in dated if records.state(row) == "approved"]
+        over = [row for row in dated if records.state(row) == "expired"]
+        if running and sure:
+            yield _finding("promotion_ok", "match", words, "đến hết " + _day(_last_day(running[0].data)), records.item(running[0]), running[0])
+        elif over and not running and name not in priced_expired:
+            row = max(over, key=lambda row: _last_day(row.data))
+            yield _finding("promotion_over", "held" if sure else "ask", words, "hết hạn " + _day(_last_day(row.data)), records.item(row), row)
+        elif not dated and sure:
+            yield _finding("promotion_without_record", "ask", words)
     for share in re.findall(r"(?<!\w)giảm (?:đến |tới )?\d+(?:[.,]\d+)? ?%", text.text, re.I):
         yield _finding("promotion_amount", "ask", share)
 
@@ -374,8 +389,9 @@ def record_findings(s, card, at):
     text = Text(card, sorted(records.names, key=len, reverse=True))
     prices = {(price["raw"], price["other"], name): price for price in text.prices for name in [text.about(price["at"])]}
     found = [_price(s, records, price, name) for (_, _, name), price in prices.items()]
+    expired = {name for (_, _, name), row in zip(prices, found, strict=True) if row["issue"] == "price_expired"}
     found += [_finding("maybe_price", "ask", raw) for raw in text.doubts]
-    found += _terms(records, text, when.astimezone(ZONE).date(), any(row["issue"] == "price_expired" for row in found))
+    found += _terms(records, text, when.astimezone(ZONE).date(), expired)
     found += _stock(records, text)
     return [row for n, row in enumerate(found) if row not in found[:n]]
 

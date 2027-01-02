@@ -129,6 +129,23 @@ def test_an_admin_imports_compares_and_decides_about_shop_orders(api, width):  #
             expect(desk).to_contain_text("Đã rút: Nhầm kỳ")
             assert not errors and page.evaluate("window.ran") is None
 
+            # More changes than one screen holds: nobody confirms the file before the last one was shown.
+            many = lambda total: HEAD + "".join(f"DX{n:03},20/01/2026,{ODD},{total + n},,,,\n" for n in range(1, 206))  # noqa: E731
+            check(many(1000), "2026-04-30T09:00")
+            save.click()
+            expect(notice).to_have_text("Đã lưu tệp đơn.")
+            check(many(5000), "2026-05-31T09:00")
+            tick, further = desk.get_by_label("Tôi đã đối chiếu"), desk.get_by_role("button", name="Xem tiếp")
+            for shown in (100, 200):
+                expect(desk).to_contain_text(f"Đang hiện {shown} trên 205 đơn. Xem hết rồi mới xác nhận đối chiếu được.")
+                expect(tick).to_be_disabled()
+                further.press("Enter")
+            expect(desk.get_by_text("DX205:")).to_be_visible()
+            expect(further).to_be_hidden()
+            tick.press("Space")
+            expect(tick).to_be_checked()
+            expect(tick).to_be_enabled()
+
             # A suspected pair is a question with two answers. The server side of it is tests/test_store_orders.py; here the answer is only shown and sent.
             pair, sent = {"campaign_id": "0" * 36, "rfq_id": "don-amc-1"}, []
 

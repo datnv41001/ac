@@ -413,6 +413,7 @@ function createReviewPanel(root, api, notify, attachPoints) {
           if(context!==ctx)return;
           // The same request again brings back the sheet it made: no longer the text in force when somebody edited it since.
           if(sheet.status!=='current')throw new Error('Nội dung đã có bản mới, phiếu đã giao trước đó không còn là bản đang dùng. Hãy tải lại.');
+          if(sheet.claims.some(claim=>claim.evidence.some(item=>!item.in_force)))throw new Error('Phiếu đã giao có câu không còn căn cứ hiệu lực, Sales chưa in được. Hãy tải lại rồi mở đối chiếu bằng chứng.');
           notify('Đã giao căn cứ cho Sales. Nhân viên Sales đọc ở màn Chiến dịch.');
           document.dispatchEvent(new Event('amc-claim-sheet-issued'));
         }).className='secondary';

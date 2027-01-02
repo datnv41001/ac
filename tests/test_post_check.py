@@ -137,6 +137,22 @@ def test_an_offer_that_ends_before_the_hour_of_the_post_holds_it(desk):
     assert ("day_passed", "held") in issues(desk.told(f"Ưu đãi ghế gỗ sồi đến hết ngày {vietnam(-3):%d/%m/%Y}."))
 
 
+def test_an_offer_of_other_goods_says_nothing_about_the_one_that_is_over(desk):
+    desk.offer(990_000, valid_until=in_days(2))
+    desk.offer(700_000, goods=desk.table, subject="table", valid_until=in_days(9))
+    late = {"publish_at": in_days(3)}
+    for text in ("Ghế gỗ sồi đang có ưu đãi. Bàn trà cũng có mẫu mới.", "Bàn trà cũng có mẫu mới. Ghế gỗ sồi đang có ưu đãi.",
+                 "Ghế gỗ sồi rất đẹp. Đang có ưu đãi! Bàn trà cũng có mẫu mới.", "Ưu đãi cho Ghế gỗ sồi, Bàn trà.", "Ưu đãi lớn!\nGhế gỗ sồi và Bàn trà."):
+        held = [(row["issue"], row["item"]) for row in desk.told(text, **late) if row["state"] == "held"]
+        assert held == [("promotion_over", "Ghế gỗ sồi")], text
+    card = desk.ready("Ghế gỗ sồi đang có ưu đãi. Bàn trà cũng có mẫu mới.", **late)
+    assert desk.move(desk.lan, card, "scheduled").status_code == 409
+    # the promotion is for the goods that still have it: the other one is only mentioned
+    assert issues(desk.told("Bàn trà đang có ưu đãi. Ghế gỗ sồi cũng có mẫu mới.", **late)) == [("promotion_ok", "match")]
+    # nobody can tell for whom a promotion without goods is meant, so a person looks
+    assert issues(desk.told("Ưu đãi lớn!\nBàn trà và Ghế gỗ sồi.", **late)) == [("promotion_ok", "match"), ("promotion_over", "ask")]
+
+
 def test_a_price_without_a_source_is_never_fine(desk):
     assert issues(desk.told("Ghế gỗ sồi giá 1.250.000đ/chiếc.")) == [("price_without_source", "held")]
     desk.offer(1_250_000, visibility="internal")

@@ -262,6 +262,13 @@ def test_changed_content_counts_only_after_somebody_compared_it(shop):
     assert shop.post("/choices", key=uuid4().hex, code="DH2", event=None, seen="0" * 64, pick="0" * 64).status_code == 409
 
 
+def test_a_person_sees_every_change_before_the_whole_file_counts(shop):
+    lines = lambda last: HEAD + "".join(f"DH{n:03},20/01/2026,Hoàn tất,{last if n == 101 else 1000 + (last > 1000)},,,,\n" for n in range(1, 102))  # noqa: E731
+    shop.bring(lines(1000), "02-28")
+    seen = shop.check(lines(999_999), "03-31")
+    assert len(seen["changes"]) == 101 and seen["changes"][-1]["after"][0]["total_vnd"] == 999_999
+
+
 def test_an_older_file_never_overwrites_a_newer_one(shop):
     newer, older = (HEAD + f"DH1,20/01/2026,Hoàn tất,500000,{back},{day},,\n" for back, day in (("250000", "03/03/2026"), ("100000", "05/02/2026")))
     shop.bring(newer, "03-31")

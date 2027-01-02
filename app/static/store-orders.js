@@ -23,6 +23,7 @@ function createStoreOrders(api, workspace) {
     ['different values','Cột trạng thái có quá nhiều giá trị khác nhau. Hãy chọn lại cột trạng thái.'],['more than','Tệp có quá nhiều dòng hoặc cột (tối đa 5.000 dòng, 60 cột). Hãy xuất kỳ ngắn hơn.'],
     ['line of headings','Không tìm thấy dòng tiêu đề cột.'],['Another brand','Tệp này đã nhập cho thương hiệu khác của khách hàng này.'],['you checked','Đơn vừa có thay đổi. Hãy kiểm tra lại tệp.'],
     ['since you read it','Mục này vừa đổi. Hãy tải lại.'],['joined to another','Một trong hai đơn đã ghép với đơn khác.'],['leave telephone','Bỏ số điện thoại và địa chỉ khỏi lý do.']];
+  const PAGE=100;
   let turn=0, key='', formKey='', form=null, preview=null, list=null;
   const add=(parent,tag,text,cls)=>{const node=document.createElement(tag);if(text!=null)node.textContent=text;if(cls)node.className=cls;parent.append(node);return node;};
   const press=(parent,text,action,cls)=>{const node=add(parent,'button',text,cls);node.type='button';node.onclick=action;return node;};
@@ -151,9 +152,20 @@ function createStoreOrders(api, workspace) {
     add(preview,'p',n.rows+' dòng đọc được: '+n.new+' mục mới, '+n.repeated+' mục lặp lại đã bỏ, '+n.changed+' mục đổi theo tệp này, '+n.held+' mục chờ đối chiếu, '+n.older+' mục cũ hơn bản đang dùng.');
     add(preview,'p','Tiền ròng được tính: '+dong(answer.before.net_vnd)+' → '+dong(answer.after.net_vnd)+'. Để riêng: '+answer.before.apart+' → '+answer.after.apart+' đơn.');
     if(answer.changes.length){
-      bullets(preview,(answer.changes.length+answer.more_changes)+' đơn đổi nội dung, hãy đối chiếu',answer.changes.map(item=>item.code+(item.event ? ' · '+item.event : '')+': '+say(item.before)+' → '+item.after.map(say).join(' hoặc ')),true);
-      if(answer.more_changes)add(preview,'p','Đang hiện 100 đơn đầu.');
-      const tick=input('checkbox'), label=add(preview,'label',null,'store-tick');tick.checked=Boolean(body.reconciled);
+      const total=answer.changes.length, lines=from=>answer.changes.slice(from,from+PAGE).map(item=>item.code+(item.event ? ' · '+item.event : '')+': '+say(item.before)+' → '+item.after.map(say).join(' hoặc '));
+      bullets(preview,total+' đơn đổi nội dung, hãy đối chiếu',lines(0),true);
+      const list=preview.lastElementChild.querySelector('ul'), tick=input('checkbox'), label=document.createElement('label');
+      let shown=PAGE;tick.checked=Boolean(body.reconciled);
+      // Every change stands on the screen before somebody says that they compared the file.
+      if(total>PAGE){
+        const rest=add(preview,'p',null), more=press(preview,'Xem tiếp',()=>{
+          const first=shown;for(const line of lines(first))add(list,'li',line);shown+=PAGE;count();
+          list.children[first].tabIndex=-1;list.children[first].focus();
+        },'secondary');
+        const count=()=>{rest.textContent='Đang hiện '+Math.min(shown,total)+' trên '+total+' đơn.'+(shown<total&&!tick.checked ? ' Xem hết rồi mới xác nhận đối chiếu được.' : '');more.hidden=shown>=total;tick.disabled=shown<total&&!tick.checked;};
+        count();
+      }
+      label.className='store-tick';preview.append(label);
       label.append(tick,'Tôi đã đối chiếu, tính theo tệp mới. Nếu không chọn, các đơn này giữ số cũ và chờ bạn quyết sau.');
       tick.onchange=()=>again({reconciled:tick.checked});
     }
