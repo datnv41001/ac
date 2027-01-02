@@ -2,19 +2,24 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**7 xong · 2 chờ kiểm · 2 đang làm · 54 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 9/25.
+**8 xong · 8 chờ kiểm · 0 đang làm · 49 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 14/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
-- **E8a** Xem cấu thành thùng và phần lẻ · **Codex** · 02/01/2027 20:01 · Còn: SẴN SÀNG GHÉP E8a trên codex/F1. Đạt 13 SQLite, 13 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Không trừ tồn hoặc tự chia phần lẻ. · Tệp: `app/case_split.py`, `app/static/case-split.js`, `app/static/index.html`, `app/static/catalog.js`, `tests/browser_case_split.py`, `tests/test_case_split.py`
-- **E3** Xem thay đổi và duyệt từng phần · **Codex** · 02/01/2027 20:01 · Còn: SẴN SÀNG GHÉP E3 trên codex/F1. Đạt 9 SQLite, 9 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Phạm vi chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp. · Tệp: `app/change_sets.py`, `app/main.py`, `app/static/change-sets.js`, `app/static/app.js`, `app/static/index.html`, `tests/browser_change_sets.py`, `tests/test_change_sets.py`
+Chưa có.
 
 ## Đã vào main, chờ bên khác kiểm
 
-- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 19:50 · Còn: Codex tái hiện 2 lỗi. Mở bản 3 lỗi mạng, còn thấy bản 2 nhưng in bản 3. Giao lại từ biểu mẫu cũ báo thành công dù máy chủ trả superseded. Danh sách và Ctrl+P chưa kiểm nguồn bị rút. Cần sửa trước khi chốt.
-- **E8b** Giao lại việc tồn của tuần trước · **Claude** · 02/01/2027 19:50 · Còn: Codex tái hiện 2 lỗi. Danh sách bản 1 và /work bản 2 có thể ghi đè thành bản 3 khi chưa xem bản 2. Người cũ nhận được gói đã giao tuần mới dù D4 không còn việc. Lý do khách trả vẫn chờ API.
+- **B1** Phân biệt nơi nhận, kênh và mã giới thiệu · **Claude** · 02/01/2027 21:03 · Còn: Báo cáo theo nơi chưa lọc theo kỳ
+- **C5** Chặn bài sai điều kiện trước khi đăng · **Claude** · 02/01/2027 21:03 · Còn: So tên sản phẩm đúng từng chữ. Giảm theo phần trăm phải có người xác nhận
+- **C2** Đối chiếu lịch với bài thực tế · **Claude** · 02/01/2027 21:03 · Còn: Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần
+- **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 21:03 · Còn: Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại
+- **E8b** Giao lại việc tồn của tuần trước · **Claude** · 02/01/2027 21:03 · Còn: Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại
+- **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp · **Claude** · 02/01/2027 21:03 · Còn: Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một
+- **E8a** Xem cấu thành thùng và phần lẻ · **Codex** · 02/01/2027 21:03 · Còn: Không trừ tồn, không tự chia phần lẻ
+- **E3** Xem thay đổi và duyệt từng phần · **Codex** · 02/01/2027 21:03 · Còn: Chỉ chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp
 
 ## Bị chặn
 
@@ -22,9 +27,15 @@ Chưa có.
 
 ## Làm được tiếp ngay
 
-- **B1** Phân biệt nơi nhận, kênh và mã giới thiệu · giao **Claude**
+- **B4** Chặn sai mục đích trước khi mở liên hệ · giao **Codex**
 - **A3c** Thống nhất cách tính và làm tròn thuế · giao **Codex**
+- **A3b** Quy đổi nhu cầu sang lượng thực giao · ai rảnh thì nhận
+- **C13** Nhập kế hoạch có xem trước và hoàn nguyên · ai rảnh thì nhận
+- **D5** Nhắc đăng tay và ghi đường dẫn thực tế · ai rảnh thì nhận
 - **C8a** Nghiên cứu có đoạn nguồn kiểm tra được · ai rảnh thì nhận
+- **C4a** Đo chất lượng bản nháp trước khi đổi mô hình · ai rảnh thì nhận
+- **C3a** Kho ảnh có quyền sử dụng theo nhãn · ai rảnh thì nhận
+- **C9** Biên bản họp trở thành việc đã xác nhận · ai rảnh thì nhận
 
 ## Đã xong
 
@@ -34,6 +45,7 @@ Chưa có.
 - **D4** Một nơi nhận việc cho từng người · Claude, Codex kiểm · `19621c4ab75d` · 14 ca SQLite và 13 ca PostgreSQL đạt, trình duyệt đạt ở 3 cỡ màn, sáng và tối. Bộ mặc định: 3418 đạt, 0 lỗi. ĐÃ KIỂM D4 tại e3035202. Codex chạy lại 14 ca SQLite, 13 PostgreSQL và 1 trình duyệt, cả 28 đạt. Giới hạn bước 1 vẫn giữ.
 - **A1b** Đóng đường ghi nhận không có báo giá · Codex, Claude kiểm · `ba69137850d4` · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
 - **A2** In đúng bản giá đã duyệt · Codex, Claude kiểm · `169aa8902dff` · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
+- **C1** Lịch biên tập và thẻ theo từng bài · Claude, Codex kiểm · `35c7f911bff9` · 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Codex chạy lại 22 ca, đạt. ĐÃ KIỂM C1 tại e3035202: 9 SQLite, 9 PostgreSQL, 4 trình duyệt đạt.
 - **A3a** Một báo giá nhiều dòng có căn cứ riêng · Codex, Claude kiểm · `4dadb18b9b1a` · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
 
 ## Hai AI cùng làm một kho
@@ -69,19 +81,19 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Xong | Mới bước 1. Số cuộc gọi bán hàng chờ A5. Khiếu nại chưa có màn nên dòng đó không bấm mở được | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Xong | – | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Xong | – | – |
-| **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chưa làm | – | – |
+| **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chờ kiểm | Báo cáo theo nơi chưa lọc theo kỳ | – |
 | **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | Chờ B1. | Luật sư, trước khi dùng với khách thật |
-| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Chưa làm | ĐÃ KIỂM C1 phần mã 35c7f911 tại e3035202. Codex đạt 9 ca SQLite, 9 PostgreSQL và 4 trình duyệt. Chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2. | – |
+| **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Xong | Đọc mọi thẻ một lần, chưa chia trang. Ô Đã đăng đã có từ C2 | – |
 | **A11** Ghi nhanh yêu cầu từ điện thoại, tin nhắn, cửa hàng | 2 | ● | Codex | A1b, B1, B4, C1 | Chưa làm | – | – |
-| **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chưa làm | – | – |
+| **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chờ kiểm | So tên sản phẩm đúng từng chữ. Giảm theo phần trăm phải có người xác nhận | – |
 | **A5** Biết ai cần trả lời và khi nào | 2 | ● | Codex | A11, D4, B4 | Chưa làm | – | Số ngày coi là «nóng» |
-| **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chưa làm | – | – |
+| **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chờ kiểm | Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
-| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Codex tái hiện 2 lỗi. Mở bản 3 lỗi mạng, còn thấy bản 2 nhưng in bản 3. Giao lại từ biểu mẫu cũ báo thành công dù máy chủ trả superseded. Danh sách và Ctrl+P chưa kiểm nguồn bị rút. Cần sửa trước khi chốt. | – |
+| **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại | – |
 | **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Xong | – | – |
-| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chờ kiểm | Codex tái hiện 2 lỗi. Danh sách bản 1 và /work bản 2 có thể ghi đè thành bản 3 khi chưa xem bản 2. Người cũ nhận được gói đã giao tuần mới dù D4 không còn việc. Lý do khách trả vẫn chờ API. | – |
+| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Chờ kiểm | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại | – |
 | **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | Phần tính thử đã có, 13 phép đạt, chưa nối vào báo giá. Chờ kế toán cho thuế suất, cách làm tròn và cách tính giá vốn. | Kế toán: thuế suất, cách làm tròn |
-| **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chưa làm | – | Tên phần mềm bán hàng, một tệp mẫu |
+| **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chờ kiểm | Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
 | **B7** Biết tiền về từ đâu và khoản nào chưa xác định | 4 | ● | Codex | B8, A11, C2, A3d | Chưa làm | – | – |
 | **F3** Biết Sales dùng bản nào và vì sao mất đơn | 4 | ● | Codex | A8, A5, B7, C1 | Chưa làm | – | – |
@@ -92,7 +104,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **E5** Tra nhật ký theo người, đối tượng và thời gian | 5 |  | – | C14, B4 | Chưa làm | – | – |
 | **E6** Người mới tự làm được việc đầu tiên | 5 |  | – | D4, A11 | Chưa làm | – | Một người mới thử thật |
 | **E4** Làm việc tại hiện trường trên điện thoại | 5 |  | – | D4, A5 | Chưa làm | – | Địa chỉ HTTPS khi dùng máy thật |
-| **E8a** Xem cấu thành thùng và phần lẻ | 5 |  | Codex | F1 | Đang làm | SẴN SÀNG GHÉP E8a trên codex/F1. Đạt 13 SQLite, 13 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Không trừ tồn hoặc tự chia phần lẻ. | – |
+| **E8a** Xem cấu thành thùng và phần lẻ | 5 |  | Codex | F1 | Chờ kiểm | Không trừ tồn, không tự chia phần lẻ | – |
 | **A3b** Quy đổi nhu cầu sang lượng thực giao | 5 |  | – | A3a, E8a | Chưa làm | – | Hao hụt mặc định |
 | **C13** Nhập kế hoạch có xem trước và hoàn nguyên | 5 |  | – | C1 | Chưa làm | – | – |
 | **D5** Nhắc đăng tay và ghi đường dẫn thực tế | 5 |  | – | C2, D4 | Chưa làm | – | – |
@@ -108,7 +120,7 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **A7** Cảnh báo nợ cần đối chiếu | 6 |  | – | A10, B8 | Chưa làm | – | Bạn và kế toán: ai xem, định nghĩa quá hạn |
 | **A9** Biên đóng góp của đơn khi có đủ chi phí | 6 |  | – | A3d, B7 | Chưa làm | – | Kế toán: cách tính giá vốn |
 | **A6** Theo cơ hội dài ngày theo công trình | 6 |  | – | A10, A5 | Chưa làm | – | Các bước của một công trình |
-| **E3** Xem thay đổi và duyệt từng phần | 7 |  | Codex | F1 | Đang làm | SẴN SÀNG GHÉP E3 trên codex/F1. Đạt 9 SQLite, 9 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Phạm vi chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp. | – |
+| **E3** Xem thay đổi và duyệt từng phần | 7 |  | Codex | F1 | Chờ kiểm | Chỉ chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp | – |
 | **E2** Khôi phục tài khoản và kiểm soát dữ liệu cá nhân | 7 |  | – | B9, E5 | Chưa làm | – | Nhà cung cấp email, luật sư |
 | **E9** Phục hồi thử và kiểm lại quyền sau sự cố | 7 |  | – | B9 | Chưa làm | – | XD-10: người ký, số ngày giữ |
 | **D6** Quản lý quyền đọc, ghi và ngắt kết nối | 7 |  | – | E5 | Chưa làm | – | Nơi giữ khóa |
@@ -144,6 +156,21 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 21:03 · E8b · Claude · Chờ kiểm → Chờ kiểm · Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại
+- 02/01/2027 21:03 · A8 · Claude · Chờ kiểm → Chờ kiểm · Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: in đúng phiếu đang mở, giao lại từ biểu mẫu cũ báo đã có bản mới. Danh sách báo câu hết hiệu lực, Ctrl+P không in phiếu. Chờ Codex kiểm lại
+- 02/01/2027 21:03 · E8a · Codex · Đang làm → Chờ kiểm · Codex: 13 SQLite, 13 PostgreSQL, 1 trình duyệt đạt.
+- 02/01/2027 21:03 · E3 · Codex · Đang làm → Chờ kiểm · Codex: 9 SQLite, 9 PostgreSQL, 1 trình duyệt đạt. Khi ghép: bỏ chữ gốc khỏi yêu cầu gửi lên vì 20 mục vượt mức 4 MB, số bản đủ để chặn bản cũ.
+- 02/01/2027 21:03 · B8 · Claude · Đang làm → Chờ kiểm · 29 ca máy chủ và 3 ca trình duyệt đạt. Đọc lại cùng tệp không cộng hai lần, dòng chưa khớp để riêng.
+- 02/01/2027 21:03 · B8 · Claude · Chưa làm → Đang làm · –
+- 02/01/2027 21:03 · C2 · Claude · Đang làm → Chờ kiểm · 7 ca máy chủ, 3 ca trình duyệt đạt trên SQLite và PostgreSQL. Liên kết tối đa 1.000 ký tự, tệp tối đa 1 MB.
+- 02/01/2027 21:03 · C2 · Claude · Chưa làm → Đang làm · –
+- 02/01/2027 21:03 · C5 · Claude · Đang làm → Chờ kiểm · Kiểm trước khi đăng với 26 luật nền tảng, máy chủ và 2 ca trình duyệt đạt.
+- 02/01/2027 21:03 · C5 · Claude · Chưa làm → Đang làm · –
+- 02/01/2027 21:03 · C1 · Codex · Chờ kiểm → Xong · ĐÃ KIỂM C1 tại e3035202: 9 SQLite, 9 PostgreSQL, 4 trình duyệt đạt.
+- 02/01/2027 21:03 · C1 · Claude · Đang làm → Chờ kiểm · 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Codex chạy lại 22 ca, đạt.
+- 02/01/2027 21:03 · C1 · Claude · Chưa làm → Đang làm · ĐÃ KIỂM C1 phần mã 35c7f911 tại e3035202. Codex đạt 9 ca SQLite, 9 PostgreSQL và 4 trình duyệt. Chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2.
+- 02/01/2027 21:03 · B1 · Claude · Đang làm → Chờ kiểm · 14 ca PostgreSQL, 3 ca trình duyệt và phép quét tách tổ chức đạt. Nhóm Sales, trang đích và khách tiềm năng đạt lại sau khi ghép.
+- 02/01/2027 21:03 · B1 · Claude · Chưa làm → Đang làm · –
 - 02/01/2027 20:01 · E8a · Codex · Đang làm → Đang làm · SẴN SÀNG GHÉP E8a trên codex/F1. Đạt 13 SQLite, 13 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Không trừ tồn hoặc tự chia phần lẻ.
 - 02/01/2027 20:01 · E3 · Codex · Đang làm → Đang làm · SẴN SÀNG GHÉP E3 trên codex/F1. Đạt 9 SQLite, 9 PostgreSQL, 1 trình duyệt và 2 ca tách tổ chức. Chờ ghép và kiểm chéo. Phạm vi chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp.
 - 02/01/2027 20:00 · C1 · Codex · Chưa làm → Chưa làm · ĐÃ KIỂM C1 phần mã 35c7f911 tại e3035202. Codex đạt 9 ca SQLite, 9 PostgreSQL và 4 trình duyệt. Chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2.
@@ -169,17 +196,3 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 - 02/01/2027 18:24 · C1 · điều phối · Chưa làm → Chưa làm · Mã đã có trên main, commit 35c7f911: 18 ca SQLite và PostgreSQL, 4 ca trình duyệt đạt. Không sửa campaign-engine.js. Còn chờ B1 theo thứ tự đã chốt rồi mới ghi Đã ghép. Ô Đã đăng chờ C2
 - 02/01/2027 18:24 · E8b · Claude · Đang làm → Chờ kiểm · 10 ca máy chủ trên SQLite và PostgreSQL đạt, 7 ca trình duyệt đạt. Việc chờ bạn mở đúng phiếu và đúng tuần.
 - 02/01/2027 18:24 · E8b · Claude · Chưa làm → Đang làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4
-- 02/01/2027 18:24 · A8 · Claude · Đang làm → Chờ kiểm · 8 ca PostgreSQL đạt, trình duyệt và bản in đạt. Nguồn hạn chế không lọt vào phiếu: có phép giữ.
-- 02/01/2027 18:24 · D4 · Claude · Đang làm → Chờ kiểm · 14 ca SQLite và 13 ca PostgreSQL đạt, trình duyệt đạt ở 3 cỡ màn, sáng và tối. Bộ mặc định: 3418 đạt, 0 lỗi.
-- 02/01/2027 17:52 · A1a · Codex · Chưa làm → Đang làm · –
-- 02/01/2027 17:52 · C14 · Claude · Đang làm → Chờ kiểm · PostgreSQL: 12 ca tên và 49 ca giao việc, quyền đạt. Danh sách nhanh của GitHub: 720 đạt. Trình duyệt đạt ở 3 cỡ màn. Bộ mặc định: 29 ca đỏ do sửa tệp giữa lúc chạy, 1 ca do tài liệu cũ; chạy lại các tệp đó đạt.
-- 02/01/2027 17:36 · C1 · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/post_board.py và app/static/post-board.js, không đụng campaign-engine.js; ghép sau C14
-- 02/01/2027 17:36 · E8b · điều phối · Chưa làm → Chưa làm · Đội Claude đang dựng app/static/weekly-handover.js ở bản sao riêng; ghép sau C14 và D4
-- 02/01/2027 17:36 · A8 · Claude · Chưa làm → Đang làm · –
-- 02/01/2027 17:36 · D4 · Claude · Chưa làm → Đang làm · –
-- 02/01/2027 17:36 · F1 · Claude · Chờ kiểm → Xong · Đọc rà mã và tài liệu, chạy lại 8 ca SQLite và 8 ca PostgreSQL: đạt. Sổ 96, −24, 72 triệu khớp phiếu.
-- 02/01/2027 17:36 · F1 · Codex · Đang làm → Chờ kiểm · 16 lượt F1 đạt: 8 SQLite, 8 PostgreSQL. Claude chạy lại 02/01/2027.
-- 02/01/2027 16:51 · C14 · Claude · Chưa làm → Đang làm · –
-- 02/01/2027 16:50 · F1 · Claude · Đang làm → Đang làm · Xác nhận ba tệp của F1, không sửa mã ứng dụng. Bổ sung tệp thử và tài liệu vào phạm vi của các việc khác.
-- 02/01/2027 16:43 · F1 · Codex · Đang làm → Đang làm · Nhánh codex/F1 trong work/codex, mở từ origin/main mới nhất. Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử. Không cần kho lab.
-- 02/01/2027 16:43 · F1 · Codex · Chưa làm → Đang làm · Đã có bản nháp bộ số mẫu ngoài kho; cần đưa vào kho và nối với phép thử

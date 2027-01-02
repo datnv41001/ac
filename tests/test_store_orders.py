@@ -174,6 +174,7 @@ def test_only_the_owner_and_the_admins_of_this_client_get_in(api, shop):
     assert sister.read()["items"] == [] and sister.post(f"/files/{made['id']}/withdrawal", key="k", revision=1, reason="Nhầm tệp").status_code == 404
     assert api.get(shop.path.replace(client, other.path.split("/")[5]), headers=shop.owner["headers"]).status_code == 404
     with session(shop.owner) as (db, user):
+        Store(db, user, *shop.path.split("/")[3:8:2], write=False)  # the rows of a client are read inside its scope
         assert {row.visibility for row in db.scalars(select(KnowledgeCommand).where(KnowledgeCommand.operation.in_((store_orders.FILE, store_orders.MATCH))))} == {"restricted"}
 
 
