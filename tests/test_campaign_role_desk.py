@@ -363,7 +363,7 @@ class Counter:
     def body(self, consent=True, **fields):
         at = datetime.now(timezone.utc).isoformat()
         said = {"manual_consent": {"channel": "phone", "given_at": at, "version": "v1", "evidence": "Khách bảo cứ gửi giá cho năm hộp."}} if consent else {}
-        whole = {"quantity": "5", "location": "Kho thử nghiệm", "required_date": at[:10]}
+        whole = {"quantity": "5", "required_date": at[:10], **({"location": "Kho thử nghiệm"} if consent else {})}
         sent = {"kind": "rfq", "request_id": uuid4().hex, "plan_id": self.plan["id"], "occurred_at": at, "channel": "phone", **whole, **said, **fields}
         return {k: v for k, v in sent.items() if v is not ...}
 
@@ -394,6 +394,32 @@ class Counter:
         from test_intake_places import Places
 
         return Places(self.api, self.owner, self.client).place(code, **more)
+
+    def signed(self, bend=lambda event, row: None, prior=0, **fields):
+        """One signed envelope of the seller's own session with a fact bent after every check of the server: the record, or the SQLSTATE of the refusal."""
+        from sqlalchemy.exc import DBAPIError
+
+        from app import rfq_intake
+        from app.campaign_role_desk import Desk
+        from test_store_orders import session
+
+        with session(self.seller) as (db, user):
+            desk, sent, name = Desk(db, user, self.owner["tenant"], self.cid, SALES, write=True), {}, uuid4().hex
+
+            def append(_, op, event, key, fingerprint):
+                row = {**desk.store.scope, "id": event["id"], "actor": desk.actor, "operation": op, "request_digest": fingerprint, "key": key, "visibility": "restricted",
+                       "result": event, "snapshot_id": None, "queued_at": None, "effective_at": event["recorded_at"]}
+                bend(event, row)
+                desk.procedure("append", row=row, key=key, prior_revision=prior)
+                sent.update(event)
+            desk.append = append
+            try:
+                rfq_intake.record(desk, rfq_intake.NewRequest.model_validate(self.body(**fields)), desk.inspect(name), name, "0" * 64)
+            except DBAPIError as refusal:
+                db.rollback()
+                return refusal.orig.sqlstate
+            db.commit()
+            return sent
 
 
 @pytest.fixture
@@ -437,7 +463,7 @@ def test_an_incomplete_request_is_kept_and_without_consent_it_goes_no_further(co
     few = accepted(c.post(c.body(quantity="4"), c.operator, ROUTE))["value"]
     assert (few["state"], few["missing"], few["minimum_order_quantities"]) == ("received", ["commercial_moq"], ["5"])
     silent = accepted(c.post(c.body(consent=False, channel="showroom")))["value"]
-    assert (silent["state"], silent["missing"], silent["contact_purpose"]) == ("received", ["permission_to_respond"], "none") and "manual_consent" not in silent
+    assert (silent["state"], silent["missing"], silent["contact_purpose"]) == ("received", ["location", "permission_to_respond"], "none") and "manual_consent" not in silent
     for step in ("refer", "assign"):
         assert c.act(c.operator, ROUTE, silent["id"], step, 1, assignee_id=c.seller["id"]).status_code == 409
     entries = accepted(c.api.get(c.desk + ROUTE + "/inbox", headers=c.operator["headers"]))["coordination"]["entries"]
@@ -477,6 +503,20 @@ def test_a_consent_a_time_and_a_place_are_checked_before_anything_is_kept(counte
     Places(c.api, c.owner, c.client).send(f"/{closed['id']}/end", reason="Trả mặt bằng")
     assert c.post(c.body(place_id=far["id"])).status_code == 404 and c.post(c.body(place_id=closed["id"])).status_code == 409
     assert accepted(c.form())["places"] == [] and c.journal() == []
+
+
+def test_without_consent_no_words_about_the_customer_are_kept(counter):
+    c = counter
+    assert c.post(c.body(consent=False, location="Kho thử nghiệm")).status_code == 422 and c.journal() == []
+    kept = accepted(c.post(c.body(consent=False)))["value"]
+    assert kept["location"] is None and "location" in kept["missing"] and c.journal()[0]["value"] == kept
+
+
+def test_a_quantity_has_one_spelling(counter):
+    c, body = counter, counter.body(quantity="5.0000")
+    made = accepted(c.post(body))
+    assert made["value"]["quantity"] == "5" and accepted(c.post(body | {"quantity": "5"})) == made
+    assert accepted(c.post(c.body(quantity="500")))["value"]["quantity"] == "500"
 
 
 def test_two_clicks_make_one_request(counter):
@@ -548,34 +588,11 @@ def test_a_plan_whose_sources_lapsed_takes_no_request_until_it_is_renewed(counte
 @pytest.mark.parametrize("api", ["postgres"], indirect=True)
 def test_the_database_computes_the_request_again_whatever_the_server_sends(counter):
     """Signed envelopes of the seller's own session with one fact bent each. The unbent one is then taken, so each refusal is of its own fact."""
-    from sqlalchemy.exc import DBAPIError
-
-    from app import rfq_intake
-    from app.campaign_role_desk import Desk
-    from test_store_orders import session
-
     c, place = counter, counter.place("SR-01")
     other = accepted(c.post(c.body(), c.operator, ROUTE))["entity_id"]
 
-    def attempt(bend=lambda event, row: None, prior=0, role=SALES, **fields):
-        with session(c.seller) as (db, user):
-            desk, sent = Desk(db, user, c.owner["tenant"], c.cid, role, write=True), {}
-
-            def append(_, op, event, key, fingerprint):
-                row = {**desk.store.scope, "id": event["id"], "actor": desk.actor, "operation": op, "request_digest": fingerprint, "key": key, "visibility": "restricted",
-                       "result": event, "snapshot_id": None, "queued_at": None, "effective_at": event["recorded_at"]}
-                bend(event, row)
-                desk.procedure("append", row=row, key=key, prior_revision=prior)
-                sent.update(event)
-            desk.append = append
-            body = rfq_intake.NewRequest.model_validate(c.body(place_id=place["id"], **fields))
-            try:
-                rfq_intake.record(desk, body, desk.inspect("raw"), "raw", "0" * 64)
-            except DBAPIError as refusal:
-                db.rollback()
-                return refusal.orig.sqlstate
-            db.commit()
-            return sent
+    def attempt(bend=lambda event, row: None, **more):
+        return c.signed(bend, place_id=place["id"], **more)
 
     def put(**fields):
         return lambda event, row: event["value"].update(fields)
@@ -596,6 +613,95 @@ def test_the_database_computes_the_request_again_whatever_the_server_sends(count
     assert attempt(prior=1) == "42501" and len(c.journal()) == 1
     taken = attempt()
     assert [e["entity_id"] for e in c.journal()] == [other, taken["entity_id"]] and c.journal()[1] == taken and taken["value"]["state"] == "qualified"
+
+
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_the_database_refuses_every_shape_the_server_refuses(counter):
+    """Each refusal is an ordinary one (42501), also for a value that cannot be read at all."""
+    c = counter
+    now = datetime.now(timezone.utc)
+
+    def put(**fields):
+        return lambda event, row: event["value"].update(fields)
+
+    def said(**fields):
+        return lambda event, row: event["value"]["manual_consent"].update(fields)
+
+    def times(at):
+        return lambda event, row: (event["value"].update(occurred_at=at, last_event_at=at), event["value"]["manual_consent"].update(given_at=at))
+
+    def silent(event, row):  # no consent, and yet the words about the customer
+        event["value"].pop("manual_consent")
+        event["value"].update(contact_purpose="none", missing=["permission_to_respond"], state="received")
+
+    def without(name):
+        return lambda event, row: (event["value"].pop(name), event["value"].update(missing=[name], state="received"))
+    few = {"missing": ["commercial_moq"], "state": "received"}
+    bent = {
+        "nothing": put(quantity="0", **few), "nothing at length": put(quantity="0.000", **few), "less than nothing": put(quantity="-6"), "a part of a box": put(quantity="5.5"),
+        "trailing zeros": put(quantity="5.0000"), "twelve digits": put(quantity="999999999999"), "a number": put(quantity=5), "a list": put(quantity=["5"]),
+        "location object": put(location={"phone": "0900 000 678"}), "location number": put(location=900000678), "location long": put(location="x" * 201),
+        "location blank": put(location=" ", missing=["location"], state="received"), "two lines": put(location="Kho\nhai"),
+        "no location": without("location"), "no quantity": without("quantity"), "no day": without("required_date"), "words without consent": silent,
+        "day 99": put(required_date="2026-99-99"), "30 February": put(required_date="2026-02-30"), "tomorrow": put(required_date="tomorrow"), "day object": put(required_date={}),
+        "evidence object": said(evidence={"phone": "0900 000 678"}), "evidence long": said(evidence="x" * 481), "evidence phone": said(evidence="Gọi lại 0900 000 678"),
+        "given yesterday": said(given_at="yesterday"), "given at 99 o'clock": said(given_at="2026-01-01T99:00:00+00:00"), "given list": said(given_at=[]),
+        "yesterday": times("yesterday"), "no zone": times("2026-01-01T09:00:00"), "month 99": times("2026-99-01T09:00:00+00:00"),
+        "value text": lambda event, row: event.update(value="x"), "value list": lambda event, row: event.update(value=[]), "missing text": put(missing="quantity"),
+        "recorded object": lambda event, row: event.update(recorded_at={"phone": "0900 000 678"}), "another number": lambda event, row: (event.update(entity_id="0900000678"), event["value"].update(id="0900000678")),
+    }
+    for name, bend in bent.items():
+        assert c.signed(bend) == "42501", name
+    assert c.signed(prior="none") == "42501" and c.journal() == []
+    # A place that had not opened, or had closed, on the day of the call. The same envelope with an open place is taken.
+    day = [(now + timedelta(days=n)).date().isoformat() for n in (-9, -5, 9)]
+    early, over, fine = c.place("SR-01", starts_on=day[2]), c.place("SR-02", starts_on=day[0], ends_on=day[1]), c.place("SR-03", starts_on=day[0])
+    for place, taken in ((early, False), (over, False), (fine, True)):
+        answer = c.signed(put(place_id=place["id"], source_id=None, place_reason=None))
+        assert (answer != "42501") is taken, place["code"]
+    assert len(c.journal()) == 1
+
+
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_the_database_and_the_server_agree_on_what_is_a_telephone_number(counter):
+    from pydantic import ValidationError
+
+    from app.rfq_intake import NewRequest
+
+    c = counter
+    for words, number in (("Kho 0900 000 678", True), ("Kho 900000678", True), ("Kho (0900) 000-678", True), ("Kho 0900.000.678", True), ("Kho 0900/000/678", True),
+                          ("Kho 0900,000,678", True), ("Kho 0900:000:678", True), ("Giao 08:30 - 09:00 05/01/2027", False),
+                          ("Kho +84 900 000 678", True), ("Kho 84900000678", True), ("Kho \uff10\uff19\uff10\uff10 000 678", True), ("Kho 0900\u200b000678", True),
+                          ("Kho số 2, khu 15, lô 1234", False), ("Giao 01/02/2027 14:30, cổng 3", False), ("Giao 01-02-2027", False), ("Giao 1.2.2027 8h30", False),
+                          ("Đợt 900.000.000 đồng", False), ("Đợt 1.200.000.000 VNĐ", False), ("Đợt 900,000,000đ, kho 7", False)):
+        try:
+            NewRequest.model_validate(c.body(location=words))
+            refused = False
+        except ValidationError:
+            refused = True
+        assert refused is number, words
+        for field in ("location", "evidence"):
+            def bend(event, row, field=field, words=words):
+                (event["value"] if field == "location" else event["value"]["manual_consent"])[field] = words
+            assert (c.signed(bend) == "42501") is number, (field, words)
+
+
+@pytest.mark.parametrize("api", ["postgres"], indirect=True)
+def test_the_database_reads_the_sources_of_the_plan_again_when_it_records(counter, monkeypatch):
+    from app import rfq_intake
+    from app.campaign_role_desk import Desk
+    from test_rfq_quotes import withdraw_stock
+    from test_store_orders import session
+
+    c = counter
+    with session(c.seller) as (db, user):
+        ready = rfq_intake._plan(Desk(db, user, c.owner["tenant"], c.cid, SALES, write=True))
+        db.rollback()
+    assert ready["state"] == "ready"
+    monkeypatch.setattr(rfq_intake, "_plan", lambda desk, rfq_id="": ready)  # a server that read the plan before and never looks again
+    assert c.signed()["value"]["state"] == "qualified"
+    withdraw_stock(c.api, c.owner, c.base, c.client, c.plan["scope"]["brand_id"])
+    assert c.signed() == "42501" and len(c.journal()) == 1
 
 
 def test_a_request_of_the_administrator_keeps_the_same_facts_and_old_requests_keep_their_receipt(counter):

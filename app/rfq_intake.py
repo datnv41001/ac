@@ -2,10 +2,11 @@
 
 The person says only what the customer said. The product and its selling unit come from the plan in force, the state is computed, and the
 consent is kept the way the first quotation keeps it, so nobody asks for it again. What is missing never stops the record; without consent
-the request is counted and goes no further. There is no field for a name or a telephone number: those belong to the lead desk."""
+the request is counted, keeps no free text and goes no further. There is no field for a name or a telephone number: those belong to the lead desk."""
+from decimal import Decimal
 from typing import Annotated, Literal
 
-from pydantic import AfterValidator
+from pydantic import AfterValidator, model_validator
 from sqlalchemy import select
 
 from . import campaign_operations_crm as crm, intake_places, rfq_advice
@@ -37,12 +38,18 @@ class SpokenConsent(ManualConsent):
 
 class NewRequest(Observation):
     kind: Literal["rfq"]
-    quantity: Amount | None = None
+    quantity: Annotated[Amount, AfterValidator(Decimal.normalize)] | None = None  # one spelling: 5.0000 is 5
     location: Open | None = None
     required_date: Day | None = None
     channel: intake_places.Contact
     place_id: Ref | None = None
     manual_consent: SpokenConsent | None = None  # None: the customer said no, or nobody asked
+
+    @model_validator(mode="after")
+    def no_words_without_consent(self):
+        if self.location is not None and self.manual_consent is None:
+            raise ValueError("Khách chưa đồng ý nhận báo giá thì không ghi nơi nhận.")
+        return self
 
 
 def _plan(desk, rfq_id=""):
