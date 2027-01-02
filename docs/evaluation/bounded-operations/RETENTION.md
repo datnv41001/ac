@@ -1,6 +1,6 @@
 # R71-01 · Văn bản thô của việc AI nằm lại bao lâu
 
-**Kết luận, ngày 02/01/2027.** Trong lab, bản yêu cầu và câu trả lời thô rời bảng hàng chờ (`amc_ops.attempts`) chậm nhất 90 giây sau khi hết hạn giữ, kể cả khi bộ điều phối dừng. Trước bản này không có giới hạn khi bộ điều phối dừng. **R71-01 vẫn OPEN**: bản sao, WAL, ổ đĩa và việc mở lại sau phục hồi cần hạ tầng thật và người có thẩm quyền. **Phục hồi vẫn BLOCKED.**
+**Kết luận, ngày 02/01/2027.** Trong lab, bản yêu cầu và câu trả lời thô rời bảng hàng chờ (`amc_ops.attempts`) chậm nhất 90 giây sau khi hết hạn giữ, kể cả khi bộ điều phối dừng, **với hai điều kiện: dịch vụ xóa `mailbox-retention` đang chạy và không phiên nào khác giữ dòng đó**. Trước bản này không có giới hạn khi bộ điều phối dừng. **R71-01 vẫn OPEN**: bản sao, WAL, ổ đĩa và việc mở lại sau phục hồi cần hạ tầng thật và người có thẩm quyền. **Phục hồi vẫn BLOCKED.**
 
 ## Giới hạn trong mã
 
@@ -18,7 +18,7 @@ Số lượt còn mở không vượt số login worker, vì mỗi worker chỉ 
 
 ## Số đo
 
-PostgreSQL 16.16 trong container lab, dữ liệu tổng hợp, đồng hồ thật, hạn giữ 25 giây, không gọi mô hình.
+Đo ở commit `6a6377e7`. PostgreSQL 16.16 trong container lab, dữ liệu tổng hợp, đồng hồ thật, hạn giữ 25 giây, không gọi mô hình.
 
 | Ca | Kết quả |
 |---|---|
