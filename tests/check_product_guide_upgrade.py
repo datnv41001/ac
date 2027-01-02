@@ -14,6 +14,8 @@ import psycopg
 from psycopg import sql
 from psycopg.conninfo import conninfo_to_dict, make_conninfo
 
+from schema_target import TARGET
+
 BASE_TREE = "edda35771fcee71ded819d85878e947f93ef9127"
 TABLES = (
     "workforce_briefs",
@@ -86,6 +88,7 @@ def main():
         assert all(r["rows"] > 0 for r in baseline.values())
         run(ROOT, "migrations/apply.py")
         assert db.execute(GUIDE_FENCE).fetchone() == (True,) and proof(db) == baseline
+        assert db.execute("SELECT max(version) FROM amc_schema_versions").fetchone() == (TARGET,)
         identities = db.execute("SELECT oid,prosrc FROM pg_proc WHERE pronamespace='amc_c3'::regnamespace ORDER BY oid").fetchall()
         run(ROOT, "migrations/apply.py")
         assert db.execute("SELECT oid,prosrc FROM pg_proc WHERE pronamespace='amc_c3'::regnamespace ORDER BY oid").fetchall() == identities
@@ -104,7 +107,8 @@ def main():
         assert guide_docs > 0
         record = {
             "predecessor_tree": tree,
-            "core": 26,
+            "predecessor_core": 26,
+            "core": TARGET,
             "postgresql_server_version": db.info.server_version,
             "populated_before_upgrade": baseline,
             "repeat_publisher_preserved_rows_and_function_oids": True,

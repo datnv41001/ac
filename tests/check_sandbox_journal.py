@@ -1,4 +1,4 @@
-"""Rehearse core v25 -> v26 on synthetic PostgreSQL; use the original publisher and API, then restore the old archive."""
+"""Rehearse core v25 to the current schema on synthetic PostgreSQL; use the original publisher and API, then restore the old archive."""
 import argparse
 from contextlib import contextmanager
 import json
@@ -16,6 +16,7 @@ from psycopg.conninfo import make_conninfo
 from sqlalchemy.engine import make_url
 
 from check_c3_cutover import PUBLISH,ROOT,STARTUP,unpack
+from schema_target import TARGET
 
 
 PREDECESSOR = "bb678908b767481d051a1364c9247f55fd8d2e2a"
@@ -162,6 +163,7 @@ def run(container=None,physical_copy=False):
                     archive_tool("pg_dump",name,archive,current,container)
                 execute(ROOT,current,PUBLISH,success=True)
                 execute(ROOT,current,PUBLISH,success=True)
+                assert db.execute("SELECT max(version) FROM amc_schema_versions").fetchone()==(TARGET,)
                 execute(old,current,PUBLISH,success=False)
                 execute(old,current,STARTUP,success=False)
                 with host(ROOT,current) as (writer,final):
@@ -190,7 +192,7 @@ def run(container=None,physical_copy=False):
                 archive_tool("pg_restore",restore,archive,rollback,container)
             with host(old,rollback) as (_,restored):
                 assert get(restored)==previous
-            print(json.dumps({"predecessor":PREDECESSOR,"core_transition":[25,26],"backup":"physical snapshot" if physical_copy else "pg_dump/pg_restore",
+            print(json.dumps({"predecessor":PREDECESSOR,"core_transition":[25,TARGET],"backup":"physical snapshot" if physical_copy else "pg_dump/pg_restore",
                               "historical_receipts":len(original),"database_write_refusal":"55000",
                               "old_execute_http":404,"appointment_receipt":issued["data"]["id"],"typed_archive_sample":sample["id"],
                               "restarted_replay":"same receipt","pre_cutover_archive_restore":"same predecessor API response"},sort_keys=True))

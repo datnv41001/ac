@@ -136,64 +136,68 @@ class SalesDiagnostic:
         import consultation_fixtures
 
         original = consultation_fixtures.settle_inquiry
-        with psycopg.connect(os.environ["AMC_MIGRATION_DSN"], autocommit=True) as db:
-            assert db.info.host in {"localhost", "127.0.0.1", "::1"} and db.info.dbname.startswith("amc_test")
-            db.execute("SET default_transaction_read_only=on")
-            self.report["postgres_version_num"] = db.info.server_version
 
-            def journey(api, owner, buyer, other, operator, desk, sandbox, first, additional_inquiry, *, pg):
-                assert pg
-                intake, observed = {}, {}
-                post = api.post
+        def observed_journey(*args, pg):
+            # The case upgrades a database of its own, so its address is known only when the journey starts.
+            with psycopg.connect(os.environ["AMC_MIGRATION_DSN"], autocommit=True) as db:
+                assert db.info.host in {"localhost", "127.0.0.1", "::1"} and db.info.dbname.startswith("amc_test")
+                db.execute("SET default_transaction_read_only=on")
+                self.report["postgres_version_num"] = db.info.server_version
+                return journey(db, *args, pg=pg)
 
-                def create(**answers):
-                    if intake:
-                        return additional_inquiry(**answers)
-                    self.report["before_intake"] = clocks(db)
-                    receipt = additional_inquiry(**answers)
-                    intake["result"] = receipt
-                    return receipt
+        def journey(db, api, owner, buyer, other, operator, desk, sandbox, first, additional_inquiry, *, pg):
+            assert pg
+            intake, observed = {}, {}
+            post = api.post
 
-                def call(url, *args, **kwargs):
-                    cmd = kwargs.get("json") or {}
-                    if not intake or observed or cmd.get("step") != "refer" or cmd.get("rfq_id") != intake["result"]["entity_id"]:
-                        return post(url, *args, **kwargs)
-                    # The fixture has already chosen its key, timestamp and source ID. Send its very next request verbatim.
-                    process_sent = now()
-                    response = post(url, *args, **kwargs)
-                    received = now()
-                    observed.update(command=cmd, received=response)
-                    row = intake["result"]["value"]
-                    body = response.json()
-                    self.report["natural"] = {
-                        "command": dict(cmd),
-                        "role": "marketing_operator",
-                        "actor": operator["id"],
-                        "response_http": response.status_code,
-                        "process_sent": process_sent.isoformat(),
-                        "process_received": received.isoformat(),
-                        "after_response": clocks(db),
-                        "scope_and_intake": event_proof(db, intake["result"]),
-                        "intake_state": projection(row),
-                        "consent": row["intake"]["consent"],
-                        "predicates": predicates(row, cmd),
-                        "receipt": event_proof(db, body) if response.is_success else None,
-                        "accepted_state": projection(body["value"]) if response.is_success else None,
-                        "denial": None if response.is_success else body,
-                    }
-                    return response
+            def create(**answers):
+                if intake:
+                    return additional_inquiry(**answers)
+                self.report["before_intake"] = clocks(db)
+                receipt = additional_inquiry(**answers)
+                intake["result"] = receipt
+                return receipt
 
-                try:
-                    with monkeypatch.context() as patch:
-                        patch.setattr(api, "post", call)
-                        return original(api, owner, buyer, other, operator, desk, sandbox, first, create, pg=pg)
-                finally:
-                    if self.with_controls and "command" in observed:
-                        # The historical natural command and its fixture execution are over before either control can run.
-                        self.report["controlled"] = controls(api, operator, other, desk, additional_inquiry, observed["command"], db)
+            def call(url, *args, **kwargs):
+                cmd = kwargs.get("json") or {}
+                if not intake or observed or cmd.get("step") != "refer" or cmd.get("rfq_id") != intake["result"]["entity_id"]:
+                    return post(url, *args, **kwargs)
+                # The fixture has already chosen its key, timestamp and source ID. Send its very next request verbatim.
+                process_sent = now()
+                response = post(url, *args, **kwargs)
+                received = now()
+                observed.update(command=cmd, received=response)
+                row = intake["result"]["value"]
+                body = response.json()
+                self.report["natural"] = {
+                    "command": dict(cmd),
+                    "role": "marketing_operator",
+                    "actor": operator["id"],
+                    "response_http": response.status_code,
+                    "process_sent": process_sent.isoformat(),
+                    "process_received": received.isoformat(),
+                    "after_response": clocks(db),
+                    "scope_and_intake": event_proof(db, intake["result"]),
+                    "intake_state": projection(row),
+                    "consent": row["intake"]["consent"],
+                    "predicates": predicates(row, cmd),
+                    "receipt": event_proof(db, body) if response.is_success else None,
+                    "accepted_state": projection(body["value"]) if response.is_success else None,
+                    "denial": None if response.is_success else body,
+                }
+                return response
 
-            monkeypatch.setattr(consultation_fixtures, "settle_inquiry", journey)
-            yield
+            try:
+                with monkeypatch.context() as patch:
+                    patch.setattr(api, "post", call)
+                    return original(api, owner, buyer, other, operator, desk, sandbox, first, create, pg=pg)
+            finally:
+                if self.with_controls and "command" in observed:
+                    # The historical natural command and its fixture execution are over before either control can run.
+                    self.report["controlled"] = controls(api, operator, other, desk, additional_inquiry, observed["command"], db)
+
+        monkeypatch.setattr(consultation_fixtures, "settle_inquiry", observed_journey)
+        yield
 
 
 if __name__ == "__main__":
