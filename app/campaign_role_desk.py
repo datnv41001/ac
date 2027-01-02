@@ -351,6 +351,22 @@ def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
     missing()
 
 
+@router.get("/sales_recipient/rfqs/{rfq_id}/quote-items", dependencies=[Depends(no_cache)])
+def sales_quote_items(tenant_id: str, campaign_id: str, rfq_id: str,
+                      user: User = Depends(current_user), db: Session = Depends(get_db)):
+    from . import quote_lines
+
+    desk = Desk(db, user, tenant_id, campaign_id, "sales_recipient", write=False)
+    value = quote_sheet.assigned_request(desk, user, rfq_id)
+    if (value["state"] not in {"accepted", "quoted"} or value.get("ordered")
+            or value.get("contact_purpose") != "quote_request" or value.get("sales_accepted") is not True):
+        conflict("Chọn yêu cầu đã được Sales tiếp nhận và còn mở.")
+    plan = rfq_advice.bound_plan(desk, value)
+    if not plan:
+        conflict("Kế hoạch đã thay đổi. Kiểm tra lại căn cứ trước khi thêm mặt hàng.")
+    return {"items": quote_lines.options(desk.store, plan, value)}
+
+
 @router.get("/sales_recipient/rfqs/{rfq_id}/quote-sheet", dependencies=[Depends(no_cache)])
 def sales_quote_sheet(tenant_id: str, campaign_id: str, rfq_id: str, quote_digest: AdviceDigest,
                       user: User = Depends(current_user), db: Session = Depends(get_db)):
@@ -385,6 +401,8 @@ def decide(tenant_id:str,campaign_id:str,role:Role,body:Decision,user:User=Depen
     payload = body.model_dump(mode="json")
     if isinstance(body, rfq_quotes.Quotation) and body.manual_consent is None:
         payload.pop("manual_consent")  # Keep the fingerprint of existing quotation requests.
+    if isinstance(body, rfq_quotes.Quotation) and body.lines is None:
+        payload.pop("lines")  # Do not alter the request hash of a historical single-item quote.
     if isinstance(body, (Sales, rfq_quotes.Quotation)) and body.outcome_factor is None:
         payload.pop("outcome_factor")  # Preserve fingerprints of unclassified and historical decisions.
     if isinstance(body, Sales) and body.response_due_at is None:

@@ -12,6 +12,15 @@ from test_sales_journey_reliability import grant, instant
 
 
 def test_quote_sheet_rechecks_the_exact_version_owner_and_evidence(api, agency, monkeypatch):
+    _exercise_sheet(api, agency, monkeypatch)
+
+
+def check_quote_sheet_access(api, agency):
+    """The tenant sweep interleaves two sessions and must not change the shared clock."""
+    _exercise_sheet(api, agency, None)
+
+
+def _exercise_sheet(api, agency, monkeypatch):
     owner, base, ((buyer, scope), _) = agency
     facts = stocked_facts()
     expires = datetime.now(timezone.utc).replace(microsecond=0) + timedelta(days=7)
@@ -73,9 +82,10 @@ def test_quote_sheet_rechecks_the_exact_version_owner_and_evidence(api, agency, 
         assert private not in response.text
 
     # Simulate the exact expiry boundary after the seller has already opened the card.
-    with monkeypatch.context() as clock:
-        clock.setattr(Store, "now", lambda self: expires)
-        assert sheet(rid, digest).status_code == 409
+    if monkeypatch is not None:
+        with monkeypatch.context() as clock:
+            clock.setattr(Store, "now", lambda self: expires)
+            assert sheet(rid, digest).status_code == 409
     assert accepted(sheet(rid, digest)) == issued
     accepted(q.post(sales, rid, "lose", 7, reason="Khách dừng mua."))
     assert sheet(rid, digest).status_code == 409

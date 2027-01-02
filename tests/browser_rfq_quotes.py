@@ -11,6 +11,7 @@ from playwright.sync_api import expect, sync_playwright
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
 from test_channel_editions import workforce as workforce_fixture
+from test_rfq_quote_lines import add_product
 from test_rfq_quotes import OWNER, SALES, accept_manual, sqlite_quotes, stop_stock
 from test_sales_journey_reliability import grant
 
@@ -91,6 +92,9 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
             assert (body["kind"], body["step"], body["rfq_id"]) == ("quotation", step, rid)
             assert body.get("quote_digest") == digest
             if rid == manual and step == "draft":
+                assert "amount_vnd" not in body and len(body["lines"]) == 3
+                assert body["lines"][0] == {"product_id": plan["product_id"], "unit": plan["selling_unit"], "quantity": "5"}
+                assert body["lines"][1]["amount_vnd"] == 160_000
                 assert body["manual_consent"] == {
                     "channel": "showroom", "version": "v1", "evidence": summary_text,
                     "given_at": consent_time.isoformat(timespec="milliseconds").replace("+00:00", "Z"),
@@ -228,15 +232,47 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 expect(form.locator(":invalid")).to_have_count(1)
                 evidence.fill(summary_text)
                 capture(seller, "manual-consent", selector(manual))
+                scoped = plan | {"scope": first["value"]["landing_source"]}
+                additional = [add_product(api, owner, base, scoped, sku=sku, name=name, price=price)
+                              for sku, name, price in (("GLUE-2", "Keo dán", 100_000), ("TRIM-3", "Nẹp viền", 150_000))]
+                form.get_by_role("button", name="Sửa số lượng hoặc thêm mặt hàng").press("Enter")
+                rows = form.locator(".rfq-line-input")
+                expect(rows).to_have_count(1)
+                expect(form.get_by_label("Tổng đề xuất (VND)")).to_have_count(0)
+                for _ in additional:
+                    form.get_by_role("button", name="Thêm dòng", exact=True).press("Enter")
+                expect(rows).to_have_count(3)
+                for row in (rows.nth(1), rows.nth(2)):
+                    row.get_by_label("Mặt hàng").select_option(label="Keo dán · box")
+                    row.get_by_label("Số lượng").fill("2")
+                expect(form.locator("select:invalid")).to_have_count(1)
+                rows.nth(2).get_by_label("Mặt hàng").select_option(label="Nẹp viền · box")
+                rows.nth(1).get_by_label("Thành tiền đề xuất").fill("160000")
+                expect(form.locator(":invalid")).to_have_count(0)
+                capture(seller, "manual-lines", selector(manual))
                 proposal = decide(seller, manual, "draft", save, "draft", "manual_draft")
                 expect(channel).to_have_count(0)
                 expect(counter).to_contain_text("Đồng ý nhận báo giá · Cửa hàng")
                 version, = proposal["versions"]
-                assert version["amount_vnd"] == 2_150_000
+                assert version["amount_vnd"] == 2_610_000
+                assert [line["product_id"] for line in version["lines"]] == [plan["product_id"], *(item["product_id"] for item in additional)]
                 manual_review = read(manager, manual, "draft", refresh=True)
+                expect(manual_review.locator(".rfq-line")).to_have_count(3)
+                expect(manual_review.locator(".rfq-line").nth(1)).to_contain_text("Keo dán · 160.000 VND")
                 expect(manual_review).not_to_contain_text(summary_text)
                 decide(manager, manual, "approve", "Duyệt bản 1", "approved", "manual_approve", version["digest"])
                 read(seller, manual, "approved", refresh=True)
+                seller.emulate_media(media="print")
+                manual_path = desk + "/" + SALES + "/rfqs/" + manual + "/quote-sheet?quote_digest="
+                with seller.expect_response(lambda r: r.url.endswith(manual_path + version["digest"])) as loaded:
+                    counter.get_by_role("button", name=print_name, exact=True).press("Enter")
+                assert loaded.value.ok and len(loaded.value.json()["lines"]) == 3
+                seller.wait_for_function("n => window.papers.length === n", arg=3)
+                printed = seller.evaluate("window.papers.at(-1)")
+                assert printed["shown"] == ["rfq-print"]
+                assert all(part in printed["text"] for part in ("Dòng 2 · Keo dán", "Dòng 3 · Nẹp viền", "2.610.000 VND", "160.000 VND"))
+                assert summary_text not in printed["text"]
+                seller.emulate_media(media="screen")
                 counter.get_by_label("Lý do chốt đơn").fill("Khách đồng ý phương án tại quầy.")
                 decide(seller, manual, "win", "Ghi nhận chốt đơn", "won", "manual_win", version["digest"])
                 expect(counter.locator("button")).to_have_count(0)

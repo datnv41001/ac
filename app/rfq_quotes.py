@@ -3,9 +3,9 @@ from fractions import Fraction
 from typing import Literal
 
 from fastapi import HTTPException
-from pydantic import ValidationError, field_validator
+from pydantic import Field, ValidationError, field_validator
 
-from . import knowledge_models as m, quote_payment, rfq_advice
+from . import knowledge_models as m, quote_lines, quote_payment, rfq_advice
 from .commercial_scope import commercial_basis, same_placement
 from .knowledge_authority import check_assertion
 from .campaign_operations_contracts import AdviceDigest, Id, Money, Note, Observation, OutcomeFactor, Positive
@@ -46,6 +46,7 @@ class Quotation(Observation):
     reason: Note | None = None
     outcome_factor: OutcomeFactor | None = None
     manual_consent: ManualConsent | None = None
+    lines: list[quote_lines.Line] | None = Field(default=None, min_length=1, max_length=50)
 
 
 def open_opportunity():
@@ -127,9 +128,13 @@ def review(desk, value):
     plan = rfq_advice.bound_plan(desk, value)
     if not plan or plan["plan_digest"] != latest["plan_digest"]:
         return result("redraft")
-    current = terms(desk.store, plan, value)
-    if not current["ready"] or current != latest["terms"]:
-        return result("redraft")
+    if "lines" in latest:
+        if not quote_lines.current(desk.store, plan, value, latest):
+            return result("redraft")
+    else:
+        current = terms(desk.store, plan, value)
+        if not current["ready"] or current != latest["terms"]:
+            return result("redraft")
     if draft:
         if desk.actor == seller or desk.role != "business_owner":
             return result("independent_review")
@@ -164,6 +169,8 @@ def decide(desk, body, prior, event):
         conflict("Cần phiếu đã được Sales nhận và có sự đồng ý nhận báo giá.")
     if body.amount_vnd is not None and (step != "draft" or not body.amount_vnd):
         conflict("Chỉ đề xuất tổng tiền dương khi lập bản báo giá.")
+    if body.lines is not None and (step != "draft" or body.amount_vnd is not None):
+        conflict("Chỉ đề xuất giá theo từng dòng khi lập bản nháp. Hệ thống tự cộng tổng.")
     if (step in {"approve", "win"}) != (body.quote_digest is not None):
         conflict("Chỉ dùng mã bản báo giá khi duyệt hoặc ghi thắng.")
     if step in {"win", "lose"}:
@@ -182,12 +189,19 @@ def decide(desk, body, prior, event):
         if not pin:
             conflict("Quyền lập báo giá đã thay đổi.")
         plan = rfq_advice.bound_plan(desk, prior)
-        current = terms(desk.store, plan, prior)
         proposal = {
             "number": len(versions) + 1, "author_id": desk.actor, "seller_grant_digest": pin, "created_at": event["recorded_at"],
-            "quantity": prior["quantity"], "unit": prior["unit"], "terms": current,
-            "amount_vnd": body.amount_vnd if body.amount_vnd is not None else current["amount_vnd"],
+            "quantity": prior["quantity"], "unit": prior["unit"],
         }
+        if body.lines is not None:
+            proposal.update(quote_lines.build(desk.store, plan, prior, body.lines))
+            proposal["previous_quantity"] = prior["quantity"]
+            state["quantity"] = proposal["quantity"] = proposal["lines"][0]["quantity"]
+        else:
+            if latest and "lines" in latest:
+                conflict("Gửi đầy đủ các dòng của bản báo giá mới.")
+            current = terms(desk.store, plan, prior)
+            proposal.update(terms=current, amount_vnd=body.amount_vnd if body.amount_vnd is not None else current["amount_vnd"])
         if manual(prior):
             proposal.update(plan_id=prior["plan_id"], plan_digest=plan["plan_digest"] if plan else None,
                             manual_consent_digest=digest(canonical(prior["manual_consent"])))
@@ -254,6 +268,12 @@ def terms(store, plan, value):
     if ((place.get("variant") or place["product"]) != value["product_id"]
             or any(not same_placement(place, row.data["assertion"]["placement"]) for row in rows)):
         return empty
+    return declared_terms(store, rows, value, quantity)
+
+
+def declared_terms(store, rows, value, quantity):
+    """Resolve the exact commercial declarations after verifying their placement and authority."""
+    revision = m.KnowledgeRevision
     now = store.now()
 
     def resolve(category, key):

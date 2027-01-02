@@ -47,6 +47,7 @@ PINNED = {
         # Matched only against this ticket. See test_rfq_complaints.check_scope for sibling and absent IDs.
         "complaint_id",
         "entity_id",
+        "lines.product_id",
         "order_id",
         "plan_id",
         "request_id",

@@ -25,6 +25,15 @@
 .weekly-action label:first-of-type{grid-column:1/-1}
 .weekly-action button{justify-self:start;min-height:var(--touch)}
 @media(max-width:700px){.weekly-action{grid-template-columns:minmax(0,1fr)}}
+#campaign-role-desk .rfq-line-input{
+  display:grid;gap:var(--amc-space-2);align-items:end;
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,10rem),1fr));
+  margin:0 0 var(--amc-space-3);padding:var(--amc-space-3);
+  border:1px solid var(--border);border-radius:var(--amc-radius-inner);
+}
+#campaign-role-desk :is(.rfq-line-input,.rfq-lines,.rfq-line,.rfq-line-input > *){min-width:0;overflow-wrap:anywhere}
+#campaign-role-desk .rfq-line-input :is(input,select){width:100%;max-width:100%}
+@media(max-width:520px){#campaign-role-desk .rfq-line-input{grid-template-columns:minmax(0,1fr)}}
 @media screen{#weekly-print{display:none}}
 @media screen{#rfq-print{display:none}}
 @media print{
@@ -33,6 +42,7 @@
   #rfq-print{background:#fff;color:#000;font-size:11pt;line-height:1.4;overflow-wrap:anywhere}
   #rfq-print h1{color:#000;font-size:18pt;margin:8pt 0}
   #rfq-print h2{color:#000;font-size:13pt;margin:12pt 0 3pt;break-after:avoid}
+  #rfq-print section{break-inside:avoid;border-top:1px solid #bbb;margin-top:8pt}
   #rfq-print p,#rfq-print strong{color:#000;margin:3pt 0;break-inside:avoid}
 }
 @media print{
