@@ -1,0 +1,13 @@
+/* «Kiểm trước khi đăng» in a card of the post board (C5): places only, the look comes from the shared layers. */
+.post-check{display:grid;grid-template-columns:minmax(0,1fr);gap:.5rem;max-width:56rem}
+.post-check :is(h4,h5,p){margin:0}
+.post-check h5{margin-top:.5rem;font-size:1rem}
+.post-check-notice:empty{display:none}
+.post-check-head{display:flex;flex-wrap:wrap;gap:.5rem .75rem;align-items:center}
+.post-check-list{display:grid;gap:.75rem;margin:0;padding:0;list-style:none}
+.post-check-list li{display:grid;gap:.35rem;justify-items:start;min-width:0}
+.post-check form{display:grid;gap:.75rem;justify-items:start}
+.post-check label{width:100%;max-width:24rem;margin:0}
+.post-check :is(select,textarea){width:100%}
+.post-check summary{padding-block:.7rem;cursor:pointer}
+.post-check a{display:inline-flex;align-items:center;min-height:44px}
