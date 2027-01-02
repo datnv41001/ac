@@ -69,6 +69,10 @@ def migrate(dsn: str, runtime_password: str | None = None):
             FROM pg_roles r WHERE rolname='amc_runtime'""").fetchone()[0]
         if unsafe:
             raise ValueError("amc_runtime must be an unprivileged role without inherited roles")
+        # Nothing here uses temporary objects. Without this a login could put a type named like a built-in one before it inside the functions
+        # that run as their owner, because PostgreSQL searches the temporary schema first unless a function names it last.
+        database = sql.Identifier(conn.execute("SELECT current_database()").fetchone()[0])
+        conn.execute(sql.SQL("REVOKE TEMPORARY ON DATABASE {} FROM PUBLIC, amc_runtime").format(database))
         conn.execute("CREATE TABLE IF NOT EXISTS amc_schema_versions (version int PRIMARY KEY)")
         versions = {row[0] for row in conn.execute("SELECT version FROM amc_schema_versions")}
         if versions - set(range(2, 28)):

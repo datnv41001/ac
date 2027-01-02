@@ -176,9 +176,9 @@ function createLeadDesk(api) {
     lead.forms.forEach((item,index)=>{
       for(const channel of ['phone','email']){
         const guard=item.guard?.[channel];
-        if(!guard || !item.contact[channel])continue;
+        if(!guard || !item.contact[channel] && !item.contact.erased)continue;  // an erased person can still ask for no more calls
         choices.push({item,channel,guard,id:item.id+'|'+channel,
-          label:'Phiếu '+(index+1)+' · '+brandName(item.brand_id)+' · '+item.contact[channel]});
+          label:'Phiếu '+(index+1)+' · '+brandName(item.brand_id)+' · '+(item.contact[channel] || kinds[channel]+' (đã xóa)')});
       }
     });
     if(!choices.length)return;
@@ -271,7 +271,7 @@ function createLeadDesk(api) {
         return button;
       }
       const selected=()=>({purpose:purpose.value});
-      if(!guard.blocked && purpose){
+      if(!guard.blocked && purpose && !item.contact.erased){
         const view=command('Xem liên hệ','view',selected,'Đã ghi nhận lượt xem.');
         const update=()=>{view.hidden=phone && purpose.value==='offers' && !(mine && active.purpose==='offers');};
         purpose.onchange=()=>{hideContact();update();};
@@ -312,7 +312,7 @@ function createLeadDesk(api) {
     panel.dataset.erasure=lead.id;panel.open=open.length>0;
     add(panel,'summary','Xóa thông tin khách'+(open.length ? ' · đang chờ duyệt' : late ? ' · có phiếu quá ngày giữ' : ''));
     add(panel,'p','Xóa hẳn tên, số điện thoại, địa chỉ thư và nhu cầu. Vẫn giữ số đếm, nơi nhận, lời đồng ý và lệnh chặn liên hệ. Để lệnh chặn còn tác dụng, hệ thống giữ một mã đối chiếu không đọc ra số hay thư.');
-    add(panel,'p','Các bản sao lưu vẫn còn thông tin này cho đến khi hết hạn lưu.');
+    add(panel,'p','Các bản sao lưu vẫn còn thông tin này cho đến khi hết hạn lưu. Tên trang, lời đồng ý và các lý do đã ghi trước đây cũng không bị xóa.');
     async function send(form,button,route,body,done) {
       const mine=turn;
       button.disabled=true;

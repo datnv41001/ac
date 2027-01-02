@@ -70,7 +70,7 @@ def _open_text(value):
     # Forms, places and audit reasons are visible to staff. Match phone_key's local
     # nine-digit spelling and slash separators too, without rejecting ordinary dates.
     # A day with its hour and an amount of money are no telephone number.
-    compact = re.sub(r"[\s().\-/\u2010-\u2015]|(?<=\d)[,_\u00b7](?=\d)", "", NOT_A_PHONE.sub("|", visible))
+    compact = re.sub(r"[\s().\-/\u2010-\u2015]|(?<=\d)[,_\u00b7](?=\d)|(?<=\d{3}):(?=\d{3})", "", NOT_A_PHONE.sub("|", visible))
     phone = re.search(r"(?<!\d)(?:[35789]\d{8}|0\d{9,16}|84\d{9,10}|\+\d{8,15})(?!\d)", compact)
     if not visible or phone or redaction.mask(visible) != visible:
         raise ValueError("Everybody at the agency reads this field; leave telephone numbers, addresses and link parameters out")

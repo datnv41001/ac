@@ -98,7 +98,7 @@ CREATE POLICY lead_request_add ON public.lead_erasure_requests FOR INSERT TO amc
  WITH CHECK (amc_acl.knowledge_read(tenant_id,'restricted') AND asked_by=current_setting('amc.user_id',true));
 
 CREATE FUNCTION amc_acl.lead_erasure_agreed(t text, c text, f text) RETURNS boolean
-LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog AS $$
+LANGUAGE sql STABLE SECURITY DEFINER SET search_path=pg_catalog, pg_temp AS $$
  SELECT EXISTS (SELECT 1 FROM public.lead_erasure_requests q JOIN public.lead_erasure_decisions d ON d.request_id=q.id
   WHERE (q.tenant_id,q.client_id)=(t,c) AND q.form_ids ? f AND d.decision='approved' AND d.decided_by<>q.asked_by)
 $$;
@@ -106,7 +106,7 @@ REVOKE ALL ON FUNCTION amc_acl.lead_erasure_agreed(text,text,text) FROM PUBLIC,a
 
 -- For both contact tables: no row is changed, a row leaves only by an agreed request, and what was erased does not come back.
 CREATE FUNCTION amc_acl.lead_contact_fixed() RETURNS trigger
-LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog AS $$
+LANGUAGE plpgsql SECURITY DEFINER SET search_path=pg_catalog, pg_temp AS $$
 BEGIN
  IF TG_OP='UPDATE' THEN
    RAISE EXCEPTION 'A recorded contact is not changed' USING ERRCODE='55000';
@@ -129,7 +129,7 @@ CREATE TRIGGER lead_mask_fixed BEFORE INSERT OR UPDATE OR DELETE ON public.lead_
  FOR EACH ROW EXECUTE FUNCTION amc_acl.lead_contact_fixed();
 
 CREATE FUNCTION amc_acl.lead_erasure_history_fixed() RETURNS trigger
-LANGUAGE plpgsql SET search_path=pg_catalog AS $$
+LANGUAGE plpgsql SET search_path=pg_catalog, pg_temp AS $$
 BEGIN RAISE EXCEPTION 'The history of erasures is append-only' USING ERRCODE='55000'; END $$;
 REVOKE ALL ON FUNCTION amc_acl.lead_erasure_history_fixed() FROM PUBLIC,amc_runtime;
 CREATE TRIGGER lead_request_fixed BEFORE UPDATE OR DELETE ON public.lead_erasure_requests
@@ -139,7 +139,7 @@ CREATE TRIGGER lead_decision_fixed BEFORE UPDATE OR DELETE ON public.lead_erasur
 
 -- A request names forms of this customer whose contact is still kept and that no open request names. The clock is read here.
 CREATE FUNCTION amc_acl.lead_erasure_asked() RETURNS trigger
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog AS $$
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog, pg_temp AS $$
 BEGIN
  IF amc_acl.knowledge_read(NEW.tenant_id,'restricted') IS NOT TRUE OR NEW.asked_by IS DISTINCT FROM current_setting('amc.user_id',true) THEN
    RAISE insufficient_privilege;
@@ -167,7 +167,7 @@ CREATE TRIGGER lead_erasure_asked BEFORE INSERT ON public.lead_erasure_requests
 -- The only door to an erasure. Who decides is the signed person of the transaction, never an argument. It answers how many forms
 -- lost their contact: all that the request names, or nothing happens.
 CREATE FUNCTION amc_acl.decide_lead_erasure(r text, d text) RETURNS integer
-LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog AS $$
+LANGUAGE plpgsql VOLATILE SECURITY DEFINER SET search_path=pg_catalog, pg_temp AS $$
 DECLARE u text:=current_setting('amc.user_id',true); t text:=current_setting('amc.tenant_id',true);
  q public.lead_erasure_requests%ROWTYPE; gone integer:=0; masks integer;
 BEGIN

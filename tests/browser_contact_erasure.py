@@ -93,6 +93,15 @@ def test_one_administrator_asks_and_another_one_erases(api, width, tmp_path):  #
             expect(gone.first).not_to_contain_text("••• 345")
             looks_right(page)
             picture(page, card, "erased")
+            # Whoever was called can still ask for no more calls: the card keeps that answer, and opens nothing.
+            contact = card.locator("[data-contact]")
+            contact.locator("summary").press("Enter")
+            erased = contact.get_by_label("Phiếu và kênh").locator("option").filter(has_text="Phiếu 1 ·").filter(has_text="thư")
+            contact.get_by_label("Phiếu và kênh").select_option(value=erased.first.get_attribute("value"))
+            expect(contact.get_by_role("button", name="Xem liên hệ")).to_have_count(0)
+            expect(contact.get_by_role("button", name="Chuẩn bị gọi")).to_have_count(0)
+            expect(contact.get_by_role("button", name="Chặn liên hệ")).to_be_visible()
+            looks_right(page)
             page.close()
 
             # The last form goes too: the card has no name any more, and the staff reads why.

@@ -21,6 +21,7 @@ from .text_search import plain
 GONE = {"masked": True, "erased": True, "name": None, "phone": None, "email": None, "need": None}
 FIELDS = ("name", "phone", "email", "need")
 ROLES = {"owner": "chủ workspace", "admin": "quản trị viên"}
+TITLES = {"anh", "chị", "cô", "chú", "bác", "ông", "bà", "em", "bạn", "khách"}
 VERDICTS = {"approve": "approved", "reject": "rejected", "withdraw": "withdrawn"}
 
 
@@ -98,11 +99,16 @@ def administrators(s):
 
 
 def _names_the_person(reason, name):
-    """A reason stays after the erasure, so it must not carry the name: two words of it in a row, or one with its capital inside the sentence."""
-    said, called = re.findall(r"\w+", reason), re.findall(r"\w+", name)
-    low = " " + " ".join(map(plain, said)) + " "
+    """A reason stays after the erasure, so it must not carry the name: two words of it in a row, one with a capital, also the first of the
+    sentence, or one after the word a person is called by; with or without accents."""
+    said, called = re.findall(r"[^\W_]+", reason), re.findall(r"[^\W_]+", name)
+    low, exact, bare = " " + " ".join(map(plain, said)) + " ", {word.casefold() for word in called}, set(map(plain, called))
+
+    def own(word):  # a word with accents is another word without them: «hàng» is not «Hằng», but «Hang» may be
+        return word.casefold() in exact or plain(word) == word.casefold() and plain(word) in bare
+
     return (any(f" {plain(a)} {plain(b)} " in low for a, b in zip(called, called[1:]))
-            or bool({word for word in said[1:] if word[0].isupper()} & set(called)))
+            or any(own(word) and (word[0].isupper() or before.casefold() in TITLES) for before, word in zip(["", *said], said)))
 
 
 def _record(s, event, lead_id, asked, at):
@@ -203,6 +209,8 @@ def decide(s, lead_id, request_id, body, read_leads):
     if verdict == "approved":
         if not any(row["id"] == asked.asked_by for row in administrators(s)):
             conflict("Người đề nghị không còn quyền quản trị. Hãy chọn không xóa rồi đề nghị lại.")
+        if not set(asked.form_ids) <= {f["form_id"] for f in lead["forms"]}:  # the card would show fewer forms than are erased
+            conflict("Có phiếu trong đề nghị đã chuyển sang thẻ khác. Hãy chọn không xóa rồi đề nghị lại.")
         if asked.scope == "person" and set(asked.form_ids) != _still_kept(Book(s).read([lead]), lead):
             conflict("Khách có thêm phiếu hoặc phiếu đã chuyển thẻ. Hãy chọn không xóa rồi đề nghị lại.")
     at = s.now()

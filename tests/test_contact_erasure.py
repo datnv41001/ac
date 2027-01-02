@@ -284,13 +284,50 @@ def test_a_request_is_repeated_taken_back_and_decided_once(api):
     assert trail[-1].details["form_ids"] == [row["form_id"]]
 
 
-@pytest.mark.parametrize("reason", ["Khách Diễm yêu cầu xóa", "Yêu cầu của pham thi diem", "Chị thị diễm gửi đơn"])
+@pytest.mark.parametrize("reason", ["Khách Diễm yêu cầu xóa", "Yêu cầu của pham thi diem", "Chị thị diễm gửi đơn", "Diễm yêu cầu xóa", "Khách Diem yêu cầu xóa",
+                                    "Chị diễm yêu cầu xóa", "Diem.Pham xin xóa"])
 def test_a_reason_that_stays_does_not_carry_the_name(api, reason):
     desk = Office(api)
     row = desk.written()
     refused = desk.ask(row, reason=reason)
     assert refused.status_code == 409 and "đừng ghi tên" in refused.json()["detail"]
     accepted(desk.ask(row, reason="Khách yêu cầu xóa, đơn số 12"))
+
+
+def test_another_word_with_the_same_letters_is_no_name(api):
+    desk = Office(api)
+    row = desk.written({**PERSON, "name": "Nguyễn Thu Hằng"})
+    assert desk.ask(row, reason="Chị Hằng yêu cầu xóa").status_code == 409
+    accepted(desk.ask(row, reason="Khách hàng yêu cầu xóa"))
+
+
+def test_a_form_moved_to_another_card_is_not_erased_unseen(api):
+    desk = Office(api)
+    row, twin = desk.written(), desk.written(n=1)
+    asked = accepted(desk.ask(row, twin))
+    accepted(desk.act(desk.lead(row["lead_id"]), "placements", {"form_id": twin["form_id"], "to_lead": None, "reason": "Người khác"}))
+    refused = desk.decide(row, asked)
+    assert refused.status_code == 409 and "chuyển sang thẻ khác" in refused.json()["detail"]
+    assert all(f["erasure"]["state"] != "erased" for lead in desk.leads() for f in lead["forms"])
+    accepted(desk.decide(row, asked, "reject"))
+
+
+@POSTGRES
+def test_a_type_of_the_session_never_runs_as_the_owner(api):
+    """A login that could create a type called «text» would have it run inside the functions of the owner: it may create nothing temporary,
+    and the functions of this module name the temporary schema last."""
+    desk = Office(api)
+    if bind_of().dialect.name != "postgresql":
+        pytest.skip("PostgreSQL arm only")
+    with engine.connect() as db:
+        assert not db.scalar(text("SELECT has_database_privilege(current_user,current_database(),'TEMP')"))
+        with pytest.raises(DBAPIError) as refused:
+            db.execute(text("CREATE DOMAIN pg_temp.text AS pg_catalog.text"))
+        assert refused.value.orig.sqlstate == "42501"
+    with engine.connect() as db:
+        paths = db.scalars(text("SELECT p.proconfig::text FROM pg_proc p WHERE p.pronamespace='amc_acl'::regnamespace AND (p.proname LIKE 'lead_%' OR p.proname='decide_lead_erasure')")).all()
+    assert len(paths) >= 5 and all("pg_catalog, pg_temp" in path for path in paths), paths
+    accepted(desk.ask(desk.written()))
 
 
 def test_an_administrator_who_lost_the_right_asks_for_nothing_any_more(api):
