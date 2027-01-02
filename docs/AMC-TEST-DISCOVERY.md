@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 209 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 94 tệp khai báo 167 hàm kiểm thử.
+Trong 213 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 96 tệp khai báo 170 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
-| Chưa thấy | 5 | 9 |
-| Trực tiếp | 88 | 157 |
+| Chưa thấy | 6 | 11 |
+| Trực tiếp | 89 | 158 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -19,7 +19,8 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | Tệp | Hàm | CI | Lệnh cục bộ hoặc điểm vào |
 |---|---:|---|---|
 | `tests/mailbox_retention_lab.py` | 5 | Chưa thấy | `python -m pytest -q -rs tests/mailbox_retention_lab.py` |
-| `tests/browser_strategy_benchmark.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
+| `tests/browser_strategy_benchmark.py` | 2 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_benchmark.py` |
+| `tests/browser_strategy_chain.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_chain.py` |
 | `tests/browser_strategy_model_return.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_model_return.py` |
 | `tests/browser_strategy_qa_share.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_qa_share.py` |
 | `tests/browser_strategy_stability.py` | 1 | Chưa thấy | `python -m pytest -q -rs tests/browser_strategy_stability.py` |
@@ -69,6 +70,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_open_points.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_open_points.py` |
 | `tests/browser_optimization_questions.py` | 2 | Trực tiếp | `python -m pytest -q -rs tests/browser_optimization_questions.py` |
 | `tests/browser_owner_overview.py` | 4 | Trực tiếp | `python -m pytest -q -rs tests/browser_owner_overview.py` |
+| `tests/browser_price_form.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_price_form.py` |
 | `tests/browser_product_guide.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide.py` |
 | `tests/browser_product_guide_order.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_product_guide_order.py` |
 | `tests/browser_production_studios.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_production_studios.py` |
@@ -214,6 +216,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/evaluation/rs01_verify.py` | 0 | — | `python tests/evaluation/rs01_verify.py` |
 | `tests/evaluation/rs02_replay.py` | 0 | — | `python tests/evaluation/rs02_replay.py` |
 | `tests/financial_upgrade_fixture.py` | 0 | — | — |
+| `tests/fixture_model.py` | 0 | — | — |
 | `tests/holdout_brief.py` | 0 | — | — |
 | `tests/identity_fixtures.py` | 0 | — | — |
 | `tests/intake_previous_api.py` | 0 | — | — |
@@ -231,6 +234,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/registry_upgrade_fixture.py` | 0 | — | — |
 | `tests/request_reading_cases.py` | 0 | — | — |
 | `tests/rolling_upgrade.py` | 0 | — | — |
+| `tests/route_inventory.py` | 0 | — | — |
 | `tests/schema_target.py` | 0 | — | — |
 | `tests/screen_navigation.py` | 0 | — | — |
 | `tests/strategy_measurement.py` | 0 | — | — |
