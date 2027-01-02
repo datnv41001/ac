@@ -115,7 +115,8 @@ def test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record(api
     assert (first["joined"], second["joined"], second["matched_on"]) == (False, True, ["phone"])
     lead, = desk.leads()
     assert [(f["id"], f["form"], f["page"], f["contact"]["phone"]) for f in lead["forms"]] == [
-        (first["form_id"], "Biểu mẫu báo giá", "/bao-gia", story["phones"][0]), (second["form_id"], "Biểu mẫu tải tài liệu", "/tai-lieu", story["phones"][1])]
+        (first["form_id"], "Biểu mẫu báo giá", "/bao-gia", "••• " + phone_key(story["phones"][0])[-3:]),
+        (second["form_id"], "Biểu mẫu tải tài liệu", "/tai-lieu", "••• " + phone_key(story["phones"][1])[-3:])]
     # Each consent keeps its purpose and the form it came from.
     assert [(c["purpose"], c["form_id"], c["page"]) for c in lead["consents"]] == [
         (story["purposes"][0], first["form_id"], "/bao-gia"), (story["purposes"][1], second["form_id"], "/tai-lieu")]
@@ -268,7 +269,7 @@ def test_people_without_the_right_see_no_contact_and_cannot_record_one(api):
     desk = Desk(api)
     sent = accepted(desk.form(0, email=TILES["mail"], need="Gọi chị Trần Thị Mai số 0900.000.678 hoặc mai.tran@example.com về gạch lát sân"))
     raw = ("Trần Thị Mai", "Thị Mai", "0900 000", "0900.000", "000.678", "mai.tran", "example.com")
-    for who in (desk.viewer, desk.editor):
+    for who in (desk.viewer, desk.editor, desk.owner):
         for path in ("", "/" + sent["lead_id"]):
             answer = api.get(desk.base + path, headers=who["headers"])
             text = json.dumps(answer.json(), ensure_ascii=False).lower()
@@ -276,7 +277,7 @@ def test_people_without_the_right_see_no_contact_and_cannot_record_one(api):
         contact = desk.lead(sent["lead_id"], who)["forms"][0]["contact"]
         assert contact["masked"] and contact["phone"].endswith("678") and "gạch lát sân" in contact["need"]
     contact = desk.lead(sent["lead_id"])["forms"][0]["contact"]
-    assert (contact["masked"], contact["name"], contact["phone"], contact["email"]) == (False, TILES["name"], TILES["phones"][0], TILES["mail"])
+    assert (contact["masked"], contact["name"], contact["phone"], contact["email"]) == (True, "T. T. M.", "••• 678", "M•••@•••")
     # In the journal only a restricted record holds the contact, so row security keeps it from everybody else too.
     assert [seen for seen, result in desk.journal() if TILES["mail"].lower() in json.dumps(result).lower()] == ["restricted"]
     # Neither the answer to the form nor the record shows the digest it was matched on.
@@ -289,7 +290,8 @@ def test_people_without_the_right_see_no_contact_and_cannot_record_one(api):
         assert desk.act(lead, "placements", {"form_id": sent["form_id"], "to_lead": None, "reason": "Không có quyền"}, who).status_code == 404
         assert desk.open(lead, sow, who).status_code == 404
     # A number in a field that everybody reads is refused, not stored.
-    for field in ({"form": "Gọi ０９００ ０００ ６７８"}, {"form": "Gọi 0900\u200b000\u200b678"}, {"page": "/bao-gia?sdt=0900000678"}, {"form": "Mai 0900 000 678"}, {"consents": [{"purpose": "offers", "wording": "Gọi 0900000678"}]}):
+    for field in ({"form": "Gọi 900000678"}, {"page": "Gọi 0900/000/678"},
+                  {"form": "Gọi ０９００ ０００ ６７８"}, {"form": "Gọi 0900\u200b000\u200b678"}, {"page": "/bao-gia?sdt=0900000678"}, {"form": "Mai 0900 000 678"}, {"consents": [{"purpose": "offers", "wording": "Gọi 0900000678"}]}):
         assert desk.form(1, **field).status_code == 422, field
 
 

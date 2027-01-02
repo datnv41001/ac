@@ -53,7 +53,9 @@ def desk(api):
 
 def test_a_code_is_used_once_even_after_its_place_has_ended(desk):
     p = desk.places
-    made = p.place(" sr-01 ", who=desk.editor)
+    for name in ("Gọi 0900/000/678", "Gọi 900000678"):
+        p.place("SR-01", name=name, status=422)
+    made = p.place(" sr-01 ", who=desk.editor, name="Showroom 01/01/2026")
     assert made["code"] == "SR-01" and p.read(who=desk.viewer)["places"][0]["end"] is None
     for again in ("SR-01", "sr-01"):
         assert desk.api.post(p.base, headers=desk.owner["headers"], json={"key": uuid4().hex, "code": again, "name": "Khác", "kind": "dealer", "province": "Huế",
@@ -240,6 +242,9 @@ def test_the_money_of_the_places_adds_up_to_the_net_revenue(api, agency):
     change_fixture_membership(api, owner["tenant"], staff["id"], "editor")
     for who in (editor, staff):
         seen = p.read("/report", who)
-        assert seen["requests"] == [] and seen["total"]["net_vnd"] is seen["total"]["requests"] is None and "380" not in str(seen)
+        assert seen["requests"] == []
+        # A random UUID can contain "380". Inspect every restricted field in every breakdown.
+        for row in [seen["total"], *seen["by_place"], *seen["by_source"]]:
+            assert all(row[field] is None for field in ("requests", "quotes", "orders", "net_vnd"))
         p.send("/corrections", who=who, status=404, **wrong | {"expected_place_id": there["id"], "place_id": here["id"]})
     assert api.get(p.base + "/report", headers=stranger["headers"]).status_code == 404

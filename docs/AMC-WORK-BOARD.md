@@ -2,21 +2,22 @@
 
 Tệp do `scripts/work_board.py` sinh, không sửa tay. Mọi AI đọc bảng này trước khi chọn việc.
 
-**9 xong · 7 chờ kiểm · 1 đang làm · 48 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 14/25.
+**9 xong · 7 chờ kiểm · 2 đang làm · 47 chưa làm · 0 bị chặn · 1 để sau**, trên 66 việc. Phần cần cho đợt dùng thử F6: 14/25.
 
 **Nền đã có trước bảng này (tới MS218):** 60 trên 62 hạng mục AD đã đóng; AD-13 và AD-61 còn một phần. Chi tiết ở [mục 7 của sổ](AMC-AUTO-DEV-LEDGER.md). Bảng này nối tiếp phần đó, không thay.
 
 ## Đang làm
 
+- **B4** Chặn sai mục đích trước khi mở liên hệ · **Codex** · 02/01/2027 21:39 · Còn: SẴN SÀNG GHÉP B4 trên codex/F1. Đạt 10 SQLite, 11 PostgreSQL, 2 quét định danh, 6 Chromium. Che liên hệ mọi vai, ghi nhật ký trước khi mở, giữ lượt 15 phút, chặn theo kênh và khách hàng, gỡ có căn cứ mới và duyệt độc lập. Chỉ thử dữ liệu giả. Chờ Claude ghép và kiểm chéo, cần duyệt quy tắc trước khi dùng thật. · Tệp: `app/contact_guard.py`, `app/lead_desk.py`, `app/static/lead-desk.js`, `tests/browser_lead_desk.py`, `tests/test_lead_desk.py`, `tests/test_contact_guard.py`
 - **C8a** Nghiên cứu có đoạn nguồn kiểm tra được · **Codex** · 02/01/2027 21:13 · Còn: SẴN SÀNG GHÉP C8a trên codex/F1. Đạt 8 SQLite, 8 PostgreSQL, 1 kiểm số, 2 quét định danh và 1 trình duyệt. Chỉ chuyển sang quan sát khi đã có phản biện, hai nguồn độc lập và trích dẫn khớp nguồn đã duyệt. Chờ ghép và kiểm chéo. · Tệp: `app/research_desk.py`, `app/main.py`, `app/static/app.js`, `app/static/index.html`, `app/static/research-desk.js`, `tests/test_research_desk.py`, `tests/browser_research_desk.py`
 
 ## Đã vào main, chờ bên khác kiểm
 
-- **B1** Phân biệt nơi nhận, kênh và mã giới thiệu · **Claude** · 02/01/2027 21:03 · Còn: Báo cáo theo nơi chưa lọc theo kỳ
-- **C5** Chặn bài sai điều kiện trước khi đăng · **Claude** · 02/01/2027 21:03 · Còn: So tên sản phẩm đúng từng chữ. Giảm theo phần trăm phải có người xác nhận
-- **C2** Đối chiếu lịch với bài thực tế · **Claude** · 02/01/2027 21:03 · Còn: Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần
+- **B1** Phân biệt nơi nhận, kênh và mã giới thiệu · **Claude** · 02/01/2027 21:37 · Còn: ĐÃ KIỂM B1, đạt 15 ca SQLite/hàm, 3 Chromium và 4 PostgreSQL. Ở 74347bf8 tên nơi vẫn nhận số 9 chữ số thiếu số 0 hoặc có dấu /. Đã chặn qua bộ lọc dùng chung trong B4 trên codex/F1, thêm ca kiểm và sửa kiểm tra quyền đọc tiền theo trường để tránh trùng số trong UUID. Chờ ghép bản sửa rồi chốt. Báo cáo chưa lọc theo kỳ.
+- **C5** Chặn bài sai điều kiện trước khi đăng · **Claude** · 02/01/2027 21:35 · Còn: Codex kiểm 74347bf8, 35 ca luật + 13 SQLite + 2 Chromium đạt sau khi chạy lại 1 ca quá thời gian. Chưa chốt. Ghế gỗ sồi ưu đãi đến ngày +2 lên lịch ngày +3 bị chặn đúng. Thêm câu Bàn trà cũng có mẫu mới (ưu đãi đến +9) thì lên lịch 200. Kiểm hạn theo đúng sản phẩm và mệnh đề. Vẫn cần người xác nhận giảm theo %.
+- **C2** Đối chiếu lịch với bài thực tế · **Claude** · 02/01/2027 21:35 · Còn: Codex kiểm 74347bf8, đạt 7 SQLite + 3 Chromium. Chưa chốt. Lúc 19:30 giờ Việt Nam, nhập Date và Time riêng với 12:31:00Z vẫn được nhận là 12:31. Giữ múi giờ và giây để chặn bài tương lai. Hai đường dẫn /blog?article=1 và /blog?article=2 bị gộp. Giữ tham số định danh bài.
 - **A8** Mở và in căn cứ sản phẩm cho khách · **Claude** · 02/01/2027 21:15 · Còn: Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi phát lại.
-- **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp · **Claude** · 02/01/2027 21:03 · Còn: Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một
+- **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp · **Claude** · 02/01/2027 21:35 · Còn: Codex kiểm 74347bf8, đạt 29 SQLite + 3 Chromium. Chưa chốt. Đổi 101 đơn cùng mã cũ, bản xem chỉ hiện 100 nhưng xác nhận cả tệp đã tính cả đơn 101 trị giá 999.999 đồng. Chặn ở API và giao diện khi more_changes > 0 hoặc duyệt đủ từng trang. Vẫn chỉ CSV/VND và chưa tách được hai lần hoàn giống nhau thiếu mã ở hai tệp.
 - **E8a** Xem cấu thành thùng và phần lẻ · **Codex** · 02/01/2027 21:03 · Còn: Không trừ tồn, không tự chia phần lẻ
 - **E3** Xem thay đổi và duyệt từng phần · **Codex** · 02/01/2027 21:03 · Còn: Chỉ chữ tài liệu thường chưa chia sẻ và mục tiêu kế hoạch nháp
 
@@ -26,7 +27,6 @@ Chưa có.
 
 ## Làm được tiếp ngay
 
-- **B4** Chặn sai mục đích trước khi mở liên hệ · giao **Codex**
 - **A3c** Thống nhất cách tính và làm tròn thuế · giao **Codex**
 - **A3b** Quy đổi nhu cầu sang lượng thực giao · ai rảnh thì nhận
 - **C13** Nhập kế hoạch có xem trước và hoàn nguyên · ai rảnh thì nhận
@@ -80,19 +80,19 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 | **D4** Một nơi nhận việc cho từng người | 1 | ● | Claude | F1 | Xong | Mới bước 1. Số cuộc gọi bán hàng chờ A5. Khiếu nại chưa có màn nên dòng đó không bấm mở được | Chỉ khi gửi nhắc ra ngoài |
 | **A1b** Đóng đường ghi nhận không có báo giá | 1 | ● | Codex | A1a | Xong | – | – |
 | **A2** In đúng bản giá đã duyệt | 1 | ● | Codex | A1a, A1b | Xong | – | – |
-| **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chờ kiểm | Báo cáo theo nơi chưa lọc theo kỳ | – |
-| **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Chưa làm | Chờ B1. | Luật sư, trước khi dùng với khách thật |
+| **B1** Phân biệt nơi nhận, kênh và mã giới thiệu | 1 | ● | Claude | F1, A1b, D4 | Chờ kiểm | ĐÃ KIỂM B1, đạt 15 ca SQLite/hàm, 3 Chromium và 4 PostgreSQL. Ở 74347bf8 tên nơi vẫn nhận số 9 chữ số thiếu số 0 hoặc có dấu /. Đã chặn qua bộ lọc dùng chung trong B4 trên codex/F1, thêm ca kiểm và sửa kiểm tra quyền đọc tiền theo trường để tránh trùng số trong UUID. Chờ ghép bản sửa rồi chốt. Báo cáo chưa lọc theo kỳ. | – |
+| **B4** Chặn sai mục đích trước khi mở liên hệ | 1 | ● | Codex | F1, B1, A2 | Đang làm | SẴN SÀNG GHÉP B4 trên codex/F1. Đạt 10 SQLite, 11 PostgreSQL, 2 quét định danh, 6 Chromium. Che liên hệ mọi vai, ghi nhật ký trước khi mở, giữ lượt 15 phút, chặn theo kênh và khách hàng, gỡ có căn cứ mới và duyệt độc lập. Chỉ thử dữ liệu giả. Chờ Claude ghép và kiểm chéo, cần duyệt quy tắc trước khi dùng thật. | Luật sư, trước khi dùng với khách thật |
 | **C1** Lịch biên tập và thẻ theo từng bài | 1 | ● | Claude | C14, B1 | Xong | Đọc mọi thẻ một lần, chưa chia trang. Ô Đã đăng đã có từ C2 | – |
 | **A11** Ghi nhanh yêu cầu từ điện thoại, tin nhắn, cửa hàng | 2 | ● | Codex | A1b, B1, B4, C1 | Chưa làm | – | – |
-| **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chờ kiểm | So tên sản phẩm đúng từng chữ. Giảm theo phần trăm phải có người xác nhận | – |
+| **C5** Chặn bài sai điều kiện trước khi đăng | 2 | ● | Claude | C1 | Chờ kiểm | Codex kiểm 74347bf8, 35 ca luật + 13 SQLite + 2 Chromium đạt sau khi chạy lại 1 ca quá thời gian. Chưa chốt. Ghế gỗ sồi ưu đãi đến ngày +2 lên lịch ngày +3 bị chặn đúng. Thêm câu Bàn trà cũng có mẫu mới (ưu đãi đến +9) thì lên lịch 200. Kiểm hạn theo đúng sản phẩm và mệnh đề. Vẫn cần người xác nhận giảm theo %. | – |
 | **A5** Biết ai cần trả lời và khi nào | 2 | ● | Codex | A11, D4, B4 | Chưa làm | – | Số ngày coi là «nóng» |
-| **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chờ kiểm | Gợi ý ghép chỉ trong cùng kênh và cùng ngày. Bỏ thẻ thiếu thì thẻ rời khỏi tuần | – |
+| **C2** Đối chiếu lịch với bài thực tế | 2 | ● | Claude | C1, C5, B1 | Chờ kiểm | Codex kiểm 74347bf8, đạt 7 SQLite + 3 Chromium. Chưa chốt. Lúc 19:30 giờ Việt Nam, nhập Date và Time riêng với 12:31:00Z vẫn được nhận là 12:31. Giữ múi giờ và giây để chặn bài tương lai. Hai đường dẫn /blog?article=1 và /blog?article=2 bị gộp. Giữ tham số định danh bài. | – |
 | **B9** Xóa đúng phạm vi và giữ khả năng ngăn liên hệ lại | 2 | ● | Codex | B4 | Chưa làm | – | Thời hạn giữ dữ liệu, khi dùng thật |
 | **A8** Mở và in căn cứ sản phẩm cho khách | 2 | ● | Claude | F1 | Chờ kiểm | Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi phát lại. | – |
 | **A3a** Một báo giá nhiều dòng có căn cứ riêng | 3 | ● | Codex | A1b, A2 | Xong | – | – |
-| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Xong | Đã sửa 2 lỗi Codex tái hiện ở dd304ca1: bản mới hiện trước khi được thay, việc đã giao ở tuần mới không nhận được ở tuần cũ. Lý do khách trả chờ API. Chờ Codex kiểm lại | – |
+| **E8b** Giao lại việc tồn của tuần trước | 3 | ● | Claude | C14, D4 | Xong | Đã kiểm lại hai lỗi chuyển tuần ở dd304ca1. Lý do khách trả còn chờ API. | – |
 | **A3c** Thống nhất cách tính và làm tròn thuế | 3 | ● | Codex | A3a | Chưa làm | Phần tính thử đã có, 13 phép đạt, chưa nối vào báo giá. Chờ kế toán cho thuế suất, cách làm tròn và cách tính giá vốn. | Kế toán: thuế suất, cách làm tròn |
-| **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chờ kiểm | Đợt 1: chỉ CSV và VND. Còn XLSX và các sàn khác. Hai lần hoàn giống nhau không mã trong hai tệp bị tính là một | Tên phần mềm bán hàng, một tệp mẫu |
+| **B8** Nhận tệp đơn, phát hiện trùng, giữ dòng chưa khớp | 3 | ● | Claude | B1, F1 | Chờ kiểm | Codex kiểm 74347bf8, đạt 29 SQLite + 3 Chromium. Chưa chốt. Đổi 101 đơn cùng mã cũ, bản xem chỉ hiện 100 nhưng xác nhận cả tệp đã tính cả đơn 101 trị giá 999.999 đồng. Chặn ở API và giao diện khi more_changes > 0 hoặc duyệt đủ từng trang. Vẫn chỉ CSV/VND và chưa tách được hai lần hoàn giống nhau thiếu mã ở hai tệp. | Tên phần mềm bán hàng, một tệp mẫu |
 | **A3d** Phí giao hàng và hạn giữ giá minh bạch | 3 | ● | Codex | A3c | Chưa làm | – | Phí chở, số ngày giữ giá |
 | **B7** Biết tiền về từ đâu và khoản nào chưa xác định | 4 | ● | Codex | B8, A11, C2, A3d | Chưa làm | – | – |
 | **F3** Biết Sales dùng bản nào và vì sao mất đơn | 4 | ● | Codex | A8, A5, B7, C1 | Chưa làm | – | – |
@@ -155,6 +155,14 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 
 ## Nhật ký, mới nhất trước
 
+- 02/01/2027 21:39 · B4 · Codex · Đang làm → Đang làm · SẴN SÀNG GHÉP B4 trên codex/F1. Đạt 10 SQLite, 11 PostgreSQL, 2 quét định danh, 6 Chromium. Che liên hệ mọi vai, ghi nhật ký trước khi mở, giữ lượt 15 phút, chặn theo kênh và khách hàng, gỡ có căn cứ mới và duyệt độc lập. Chỉ thử dữ liệu gi
+- 02/01/2027 21:37 · B4 · Codex · Đang làm → Đang làm · Đã có B1 trên main. Đạt 10 SQLite + 11 PostgreSQL về liên hệ, 6 Chromium. Chờ quét riêng định danh PostgreSQL.
+- 02/01/2027 21:37 · B1 · Codex · Chờ kiểm → Chờ kiểm · ĐÃ KIỂM B1, đạt 15 ca SQLite/hàm, 3 Chromium và 4 PostgreSQL. Ở 74347bf8 tên nơi vẫn nhận số 9 chữ số thiếu số 0 hoặc có dấu /. Đã chặn qua bộ lọc dùng chung trong B4 trên codex/F1, thêm ca kiểm và sửa kiểm tra quyền đọc tiền theo trường để
+- 02/01/2027 21:35 · E8b · Codex · Xong → Xong · Đã kiểm lại hai lỗi chuyển tuần ở dd304ca1. Lý do khách trả còn chờ API.
+- 02/01/2027 21:35 · C5 · Codex · Chờ kiểm → Chờ kiểm · Codex kiểm 74347bf8, 35 ca luật + 13 SQLite + 2 Chromium đạt sau khi chạy lại 1 ca quá thời gian. Chưa chốt. Ghế gỗ sồi ưu đãi đến ngày +2 lên lịch ngày +3 bị chặn đúng. Thêm câu Bàn trà cũng có mẫu mới (ưu đãi đến +9) thì lên lịch 200. Kiể
+- 02/01/2027 21:35 · C2 · Codex · Chờ kiểm → Chờ kiểm · Codex kiểm 74347bf8, đạt 7 SQLite + 3 Chromium. Chưa chốt. Lúc 19:30 giờ Việt Nam, nhập Date và Time riêng với 12:31:00Z vẫn được nhận là 12:31. Giữ múi giờ và giây để chặn bài tương lai. Hai đường dẫn /blog?article=1 và /blog?article=2 bị
+- 02/01/2027 21:35 · B8 · Codex · Chờ kiểm → Chờ kiểm · Codex kiểm 74347bf8, đạt 29 SQLite + 3 Chromium. Chưa chốt. Đổi 101 đơn cùng mã cũ, bản xem chỉ hiện 100 nhưng xác nhận cả tệp đã tính cả đơn 101 trị giá 999.999 đồng. Chặn ở API và giao diện khi more_changes > 0 hoặc duyệt đủ từng trang. V
+- 02/01/2027 21:17 · B4 · Codex · Chưa làm → Đang làm · Chờ B1.
 - 02/01/2027 21:15 · A8 · Codex · Chờ kiểm → Chờ kiểm · Codex kiểm lại dd304ca1, 2 ca Chromium và 1 PostgreSQL đạt. Hai lỗi cũ đã sửa. Còn lỗi khi rút nguồn mà giữ nguyên bản chữ, giao lại báo thành công dù có căn cứ hết hiệu lực. Không tạo trùng, in bị chặn. Kiểm in_force của từng căn cứ khi ph
 - 02/01/2027 21:15 · E8b · Codex · Chờ kiểm → Xong · ĐÃ KIỂM E8b sau dd304ca1. Đạt ca trình duyệt thay phiên bản giữa hai lần đọc và cả 2 ca SQLite, PostgreSQL về chuyển gói qua tuần. Không nhận lại việc đã chuyển.
 - 02/01/2027 21:13 · C8a · Codex · Đang làm → Đang làm · SẴN SÀNG GHÉP C8a trên codex/F1. Đạt 8 SQLite, 8 PostgreSQL, 1 kiểm số, 2 quét định danh và 1 trình duyệt. Chỉ chuyển sang quan sát khi đã có phản biện, hai nguồn độc lập và trích dẫn khớp nguồn đã duyệt. Chờ ghép và kiểm chéo.
@@ -187,11 +195,3 @@ Cột «F6» có dấu ● là việc phải xong trước đợt dùng thử.
 - 02/01/2027 19:09 · A3a · Claude · Chờ kiểm → Xong · Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
 - 02/01/2027 19:09 · A3a · Codex · Đang làm → Chờ kiểm · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép
 - 02/01/2027 19:09 · A3a · Codex · Chưa làm → Đang làm · –
-- 02/01/2027 19:09 · A2 · Claude · Chờ kiểm → Xong · Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
-- 02/01/2027 19:09 · A2 · Codex · Đang làm → Chờ kiểm · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép
-- 02/01/2027 19:09 · A2 · Codex · Chưa làm → Đang làm · –
-- 02/01/2027 19:09 · A1b · Claude · Chờ kiểm → Xong · Claude đọc mã và chạy lại: 26 phép PostgreSQL, 8 phép trình duyệt, 2 phép quét chéo tổ chức đạt
-- 02/01/2027 19:09 · A1b · Codex · Đang làm → Chờ kiểm · Bộ báo giá trên PostgreSQL đạt 26 phép, màn báo giá đạt 1 phép
-- 02/01/2027 19:09 · A1b · Codex · Chưa làm → Đang làm · –
-- 02/01/2027 19:09 · A1a · Claude · Chờ kiểm → Xong · Claude đọc mã và chạy lại: 49 phép PostgreSQL, 8 phép trình duyệt đạt
-- 02/01/2027 19:09 · A1a · Codex · Đang làm → Chờ kiểm · Bộ báo giá và quầy Sales trên PostgreSQL đạt 49 phép; màn báo giá đạt

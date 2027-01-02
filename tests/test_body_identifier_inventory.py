@@ -319,6 +319,11 @@ PINNED = {
         "brand_id",
         "place_id",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/contact": (
+        "block_id",
+        "call_id",
+        "form_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/onboarding": (
         "brand_id",
     ),

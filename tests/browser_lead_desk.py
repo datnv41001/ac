@@ -79,7 +79,10 @@ def test_a_person_brings_a_lead_from_two_forms_to_onboarding(api, width):  # noq
             send(page, "Chị Mai", TILES["phones"][1], "Biểu mẫu tải tài liệu", "Nhận bản tin")
             expect(notice).to_have_text("Đã thêm biểu mẫu vào khách đã có, vì trùng số điện thoại.")
             expect(cards).to_have_count(1)
-            expect(cards.get_by_role("heading", level=3)).to_have_text(ODD)
+            expect(cards.get_by_role("heading", level=3)).to_have_text("T. <. S. O. M.")
+            expect(cards).to_contain_text("••• 678")
+            for private in (ODD, *TILES["phones"]):
+                assert private not in cards.text_content()
             expect(cards.get_by_role("heading", level=3)).to_be_focused()
             cards.get_by_text("Lời đồng ý: 2").press("Enter")
             expect(cards).to_contain_text("Nhận báo giá · Biểu mẫu báo giá")
@@ -96,10 +99,10 @@ def test_a_person_brings_a_lead_from_two_forms_to_onboarding(api, width):  # noq
             second.get_by_role("button", name="Lưu").press("Enter")
             expect(cards).to_have_count(2)
             other = cards.filter(has_text="Biểu mẫu tải tài liệu")
-            expect(other.get_by_role("heading", level=3)).to_have_text("Chị Mai")
+            expect(other.get_by_role("heading", level=3)).to_have_text("C. M.")
             expect(other).not_to_contain_text("Ghép vào khách này")
             # The statement of work of this customer, signed by its contact, then onboarding.
-            first = cards.filter(has=page.get_by_role("heading", name=ODD))
+            first = cards.filter(has=page.get_by_role("heading", name="T. <. S. O. M.", exact=True))
             # Linked to the wrong person first: taken off again, then given to the right one.
             other.get_by_role("button", name="Gắn hợp đồng").press("Enter")
             expect(first).to_contain_text("Chưa có hợp đồng nào để gắn.")
@@ -205,18 +208,18 @@ def test_an_older_person_and_a_waiting_form_are_reached_on_the_screen(api):  # n
             page.locator("#lead-client").select_option(desk.client)
             cards, more = page.locator("#lead-list article"), page.get_by_role("button", name="Hiện khách cũ hơn")
             expect(cards).to_have_count(2)
-            waiting = cards.filter(has=page.get_by_role("heading", name="Người gọi lại"))
+            waiting = cards.filter(has=page.get_by_role("heading", name="N. G. L.", exact=True))
             expect(waiting).to_contain_text("Có người chưa hiện trong danh sách")
             more.press("Enter")
             expect(cards).to_have_count(4)
             expect(more).to_have_count(0)
             expect(waiting).not_to_contain_text("Có người chưa hiện trong danh sách")
             # The person that was on the second page is chosen; the list stays as long as it was opened.
-            waiting.get_by_label("Biểu mẫu này là của").select_option(label="Cùng người với Chị Mai (1 biểu mẫu, 0900 000 678)")
+            waiting.get_by_label("Biểu mẫu này là của").select_option(label="Cùng người với C. M. (1 biểu mẫu, ••• 678)")
             waiting.get_by_label("Vì sao").fill("Khách xác nhận qua điện thoại")
             waiting.get_by_role("button", name="Lưu").press("Enter")
             expect(cards).to_have_count(3)
-            mai = cards.filter(has=page.get_by_role("heading", name="Chị Mai"))
+            mai = cards.filter(has=page.get_by_role("heading", name="C. M.", exact=True))
             expect(mai).to_contain_text("Biểu mẫu đã gửi: 2")
             # Onboarding was opened for the wrong brand.
             mai.get_by_label("Chọn nhầm thương hiệu?").select_option(sister)
@@ -282,7 +285,7 @@ def test_reload_stale_person_twice(api):  # noqa: F811
         try:
             page = browser.new_page()
             enter(page, origin, desk.owner, desk.owner["tenant"])
-            card = page.locator("#lead-list article").filter(has=page.get_by_role("heading", name="Mai", exact=True))
+            card = page.locator("#lead-list article").filter(has=page.get_by_role("heading", name="M.", exact=True))
             card.get_by_text("Biểu mẫu đã gửi: 1").press("Enter")
             card.get_by_text("Cùng người với một khách khác?").press("Enter")
             pick = card.get_by_label("Biểu mẫu này là của")
@@ -299,5 +302,77 @@ def test_reload_stale_person_twice(api):  # noqa: F811
             pick.select_option(b["lead_id"])
             assert pick.evaluate("el => el.validity.valid")
             assert desk.lead(a["lead_id"])["placements"] == []
+        finally:
+            browser.close()
+
+
+@pytest.mark.parametrize("api", ["sqlite"], indirect=True)
+def test_owner_opens_only_for_a_reason_and_the_call_result_blocks_the_number(api, tmp_path):  # noqa: F811
+    """B4 · A service request, independent of the advertising clock. The test never calls anyone."""
+    desk = Desk(api)
+    accepted(desk.form())
+    folder = Path(os.getenv("AMC_DESK_SCREENSHOTS", tmp_path)) / "contact"
+    folder.mkdir(parents=True, exist_ok=True)
+    errors, actions = [], []
+    with local_api() as origin, sync_playwright() as pw:
+        browser = pw.chromium.launch(executable_path=os.getenv("AMC_BROWSER_EXECUTABLE") or None)
+        try:
+            def opened(who):
+                page = browser.new_page(viewport={"width": 1440, "height": 900}, reduced_motion="reduce")
+                page.on("pageerror", lambda e: errors.append(str(e)))
+                page.on("request", lambda r: actions.append(r.post_data_json["action"])
+                        if r.method == "POST" and r.url.endswith("/contact") else None)
+                enter(page, origin, who, desk.owner["tenant"])
+                panel = page.locator("#lead-list article [data-contact]")
+                panel.locator("summary").press("Enter")
+                return page, panel
+
+            staff, limited = opened(desk.editor)
+            expect(limited.get_by_role("button", name="Chặn liên hệ", exact=True)).to_be_visible()
+            for action in ("Xem liên hệ", "Chuẩn bị gọi", "Duyệt gỡ chặn"):
+                expect(limited.get_by_role("button", name=action)).to_have_count(0)
+            staff.close()
+
+            page, panel = opened(desk.owner)
+            phone = TILES["phones"][0]
+            card = page.locator("#lead-list article")
+            expect(card).to_contain_text("••• 678")
+            assert TILES["name"] not in card.text_content() and phone not in card.text_content()
+            reason = panel.get_by_label("Lý do")
+            view = panel.get_by_role("button", name="Xem liên hệ")
+            view.press("Enter")
+            expect(reason).to_be_focused()
+            assert not actions
+            reason.fill("Kiểm tra yêu cầu báo giá")
+            view.press("Enter")
+            number = panel.locator("[data-contact-value]")
+            expect(number).to_contain_text(phone)
+            panel.get_by_role("button", name="Ẩn liên hệ").press("Enter")
+            expect(card).not_to_contain_text(phone)
+            expect(panel.get_by_label("Kết quả cuộc gọi")).to_have_count(0)
+
+            reason.fill("Xác nhận quy cách trong yêu cầu")
+            panel.get_by_role("button", name="Chuẩn bị gọi").press("Enter")
+            expect(number).to_contain_text(phone)
+            panel.get_by_role("button", name="Ẩn liên hệ").press("Enter")
+            expect(card).not_to_contain_text(phone)
+            result = panel.get_by_label("Kết quả cuộc gọi")
+            result.select_option("do_not_call")
+            reason.fill("Khách yêu cầu ngừng gọi")
+            for width in (1440, 820, 390):
+                page.set_viewport_size({"width": width, "height": 900})
+                looks_right(page)
+                for theme in ("light", "dark"):
+                    page.emulate_media(color_scheme=theme)
+                    expect(page.locator("html")).to_have_attribute("data-theme", theme)
+                    panel.screenshot(path=folder / f"{width}-{theme}.png", animations="disabled")
+            panel.get_by_role("button", name="Ghi kết quả").press("Enter")
+            expect(panel.locator("[data-contact-notice]")).to_contain_text("Đã ghi kết quả.")
+            expect(panel).to_contain_text("Đã chặn liên hệ.")
+            expect(panel.get_by_role("button", name="Duyệt gỡ chặn")).to_be_visible()
+            expect(panel.get_by_role("button", name="Chuẩn bị gọi")).to_have_count(0)
+            assert phone not in card.text_content()
+            assert actions == ["view", "prepare", "result"]
+            assert not errors, errors
         finally:
             browser.close()
