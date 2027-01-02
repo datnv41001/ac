@@ -95,6 +95,7 @@ SCENARIOS = {
     "revision_rounds_2": "test_revision_rounds::test_a_round_beyond_the_signed_number_waits_for_a_free_choice_or_a_price_the_customer_signs",
     "revops_service_costs": "test_revops_service_costs::test_service_costs_sqlite",
     "rfq_lead_links": "test_rfq_lead_links::test_two_landing_rfqs_and_lead_identity_sqlite",
+    "rfq_quote_sheet": "test_rfq_quote_sheet::test_quote_sheet_rechecks_the_exact_version_owner_and_evidence",
     "rfq_qualification": "test_rfq_qualification::test_landing_qualification_stays_specific_to_one_consented_rfq_sqlite",
     "rival_prices": "test_rival_prices::test_the_battlecard_compares_in_one_unit_and_a_changed_unit_or_factor_ends_the_approval",
     "run143_together_1": "test_run143_together::test_one_approval_obeys_the_brief_and_the_stops_and_a_refusal_writes_nothing",
@@ -657,6 +658,9 @@ SWEPT = {
         "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/placements": "body:form_id body:key body:to_lead path:client_id path:lead_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/withdrawals": "body:form_id path:client_id path:lead_id path:tenant_id",
     },
+    "rfq_quote_sheet": {
+        "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/sales_recipient/rfqs/{rfq_id}/quote-sheet": "path:campaign_id path:tenant_id",
+    },
     "rfq_qualification": {
         "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/sales_recipient/rfqs/{rfq_id}/advice": "path:campaign_id path:tenant_id",
         "POST /api/tenants/{tenant_id}/clients/{client_id}/leads/{lead_id}/withdrawals": "body:key",
@@ -850,6 +854,9 @@ BY_HAND = {
 REASONED = {
     "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/ai-tools/{role}/proposals/{proposal_id}": {
         "path:role": ("fixed list", ("app/tool_broker.py", "role not in roles()")),
+    },
+    "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/sales_recipient/rfqs/{rfq_id}/quote-sheet": {
+        "path:rfq_id": ("own record", ("app/quote_sheet.py", 'value.get("assignee_id") != user.id')),
     },
     "GET /api/tenants/{tenant_id}/campaigns/{campaign_id}/business-desk/sales_recipient/rfqs/{rfq_id}/advice": {
         "path:rfq_id": ("own record", ("app/campaign_role_desk.py", "if item[\"entity\"] == \"leads\" and item[\"value\"][\"id\"] == rfq_id and item[\"value\"][\"assignee_id\"] == user.id:")),

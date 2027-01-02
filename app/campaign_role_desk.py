@@ -8,10 +8,10 @@ from sqlalchemy import event, select, text
 from sqlalchemy.orm import Session
 
 from . import campaign_operations_appointments as appointments, campaign_operations_crm as crm
-from . import rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
+from . import quote_sheet, rfq_advice, rfq_aftercare, rfq_coordination, rfq_permission, rfq_quotes
 from .claim_desk import no_cache
 from .campaign_operations import OP
-from .campaign_operations_contracts import AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
+from .campaign_operations_contracts import AdviceDigest, AppointmentDecision, Command, Consultation, Id, Note, Positive, Sales
 from .campaign_planner import campaign_store
 from .database import get_db
 from .knowledge_contracts import Input
@@ -349,6 +349,13 @@ def sales_advice(tenant_id: str, campaign_id: str, rfq_id: str,
         if item["entity"] == "leads" and item["value"]["id"] == rfq_id and item["value"]["assignee_id"] == user.id:
             return rfq_advice.advice(desk, user, item["value"], state["sources"])
     missing()
+
+
+@router.get("/sales_recipient/rfqs/{rfq_id}/quote-sheet", dependencies=[Depends(no_cache)])
+def sales_quote_sheet(tenant_id: str, campaign_id: str, rfq_id: str, quote_digest: AdviceDigest,
+                      user: User = Depends(current_user), db: Session = Depends(get_db)):
+    desk = Desk(db, user, tenant_id, campaign_id, "sales_recipient", write=False)
+    return quote_sheet.read_quote_sheet(desk, user, rfq_id, quote_digest)
 
 
 def permitted(role,cmd):

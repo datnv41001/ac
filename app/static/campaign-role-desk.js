@@ -2191,6 +2191,53 @@ function createCampaignRoleDesk(api,mayLeave) {
     return (value.quote_source===undefined || value.quote_source==='manual') &&
       !['landing_source','landing_digest','intake'].some(key=>Object.hasOwn(value,key));
   }
+  // Build a separate paper document from the checked public projection. Never copy a desk card.
+  function printQuotation(sheet,version,money){
+    const tax={included:'Đã bao gồm thuế',excluded:'Chưa bao gồm thuế',unknown:'Thuế chưa xác định'};
+    const price=version.terms.price;
+    const text=s=>typeof s==='string' && s.trim();
+    const notes=[sheet.price_conditions,sheet.price_qualifiers,sheet.payment_qualifiers,sheet.stock_qualifiers];
+    if(sheet.notice!=='Bản thử, chưa gửi khách' || sheet.recipient!=='' || sheet.version!==version.number ||
+        sheet.code!==version.digest.slice(0,12) || sheet.approved_at!==version.approval.at ||
+        !text(sheet.product) || sheet.quantity!==version.quantity || sheet.unit!==version.unit ||
+        !Number.isSafeInteger(sheet.price_vnd) || sheet.price_vnd!==price.amount_minor || sheet.basis_quantity!==price.basis_quantity ||
+        !Object.hasOwn(tax,sheet.tax) || sheet.tax!==price.tax || sheet.total_vnd!==version.amount_vnd ||
+        sheet.source_total_vnd!==version.terms.amount_vnd || sheet.adjustment_vnd!==sheet.total_vnd-sheet.source_total_vnd ||
+        !text(sheet.payment) || !sheet.payment_limits || !notes.every(list=>Array.isArray(list) && list.every(text)) ||
+        sheet.fulfilment!=='Chưa giữ hàng, chưa hẹn ngày giao.' ||
+        (sheet.valid_until!==null && !(Date.parse(sheet.valid_until)>Date.now())))return false;
+    const paper=document.createElement('article');paper.id='rfq-print';
+    node(paper,'strong',sheet.notice);
+    node(paper,'h1','Báo giá · Bản '+sheet.version+' · '+sheet.code);
+    node(paper,'p','Duyệt lúc '+quoteTime(sheet.approved_at));
+    node(paper,'p','Kính gửi ...............................................................................');
+    node(paper,'h2',sheet.product);
+    node(paper,'p','Số lượng · '+sheet.quantity+' '+sheet.unit);
+    node(paper,'p','Đơn giá nguồn · '+money(sheet.price_vnd)+' / '+sheet.basis_quantity+' '+sheet.unit);
+    if(sheet.adjustment_vnd){
+      node(paper,'p','Tổng theo nguồn · '+money(sheet.source_total_vnd));
+      node(paper,'p','Điều chỉnh đã duyệt · '+money(sheet.adjustment_vnd));
+    }
+    node(paper,'h2','Tổng đã duyệt · '+money(sheet.total_vnd));
+    node(paper,'p',tax[sheet.tax]);
+    for(const detail of new Set([...sheet.price_conditions,...sheet.price_qualifiers]))node(paper,'p',detail);
+    node(paper,'h2','Điều kiện thanh toán');
+    node(paper,'p',sheet.payment);
+    const limits=sheet.payment_limits;
+    if(limits.minimum)node(paper,'p','Từ '+limits.minimum+' '+sheet.unit);
+    if(limits.maximum)node(paper,'p','Tối đa '+limits.maximum+' '+sheet.unit);
+    for(const detail of sheet.payment_qualifiers)node(paper,'p',detail);
+    node(paper,'h2','Hiệu lực và giao hàng');
+    node(paper,'p',sheet.valid_until?'Căn cứ có hiệu lực đến '+quoteTime(sheet.valid_until):'Chưa xác định hạn hiệu lực.');
+    for(const detail of sheet.stock_qualifiers)node(paper,'p',detail);
+    node(paper,'strong',sheet.fulfilment);
+    // Remove even if printing is blocked, cancelled or the browser omits afterprint.
+    document.body.append(paper);
+    document.body.dataset.rfqPrint='true';
+    try{window.print();}
+    finally{paper.remove();delete document.body.dataset.rfqPrint;}
+    return true;
+  }
   function quotation(card,value,blocked,review){
     const deal=value.opportunity, status=deal?.status||'open', versions=deal?.versions||[], latest=versions.at(-1);
     const manual=manualQuote(value), needsConsent=manual && !value.manual_consent;
@@ -2293,7 +2340,7 @@ function createCampaignRoleDesk(api,mayLeave) {
       locked=all;
       info.textContent=message;
       for(const btn of body.querySelectorAll('button')){
-        if(all || ['approve','win'].includes(btn.form.dataset.step))btn.disabled=true;
+        if(all || !btn.form || ['approve','win'].includes(btn.form.dataset.step))btn.disabled=true;
       }
     }
     card.addEventListener('rfq-stop',()=>stop('Đã dừng xử lý báo giá. Đọc lại bàn giao.',true));
@@ -2368,7 +2415,33 @@ function createCampaignRoleDesk(api,mayLeave) {
       else if(!latest)node(body,'p','Chờ Sales lập báo giá.');
       return;
     }
-    if(canWin)action('win','Ghi nhận chốt đơn');
+    if(canWin){
+      const print=node(body,'button','In báo giá');print.type='button';print.className='secondary';
+      const url=root()+'/sales_recipient/rfqs/'+encodeURIComponent(value.id)+'/quote-sheet?quote_digest='+latest.digest;
+      const current=()=>generation===epoch && card.isConnected && box.open && !locked && !card.dataset.quoteBlocked &&
+        active==='sales_recipient' && gate.dataset.reason==='ready';
+      print.addEventListener('click',async()=>{
+        if(busy || !current())return;
+        busy=true;print.disabled=true;info.textContent='Đang kiểm tra bản đã duyệt…';
+        try{
+          const sheet=await api(url);
+          if(!current())return;
+          if(!printQuotation(sheet,latest,money))stop('Bản in không còn khớp. Đọc lại bàn giao và kiểm tra căn cứ.',false);
+        }catch(error){
+          if(!current())return;
+          if([401,403,404].includes(error.status)){await load();return;}
+          if(error.status===409)stop(error.message,false);
+          else info.textContent='Chưa thể kiểm tra báo giá. Hãy thử in lại.';
+        }finally{
+          busy=false;
+          if(generation===epoch && !locked && gate.dataset.reason==='ready'){
+            print.disabled=false;
+            if(info.textContent==='Đang kiểm tra bản đã duyệt…')info.textContent='';
+          }
+        }
+      });
+      action('win','Ghi nhận chốt đơn');
+    }
     action('draft','Lưu bản báo giá');
     if(!needsConsent)action('lose','Ghi nhận mất cơ hội');
   }

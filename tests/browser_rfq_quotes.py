@@ -125,10 +125,21 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
 
                 seller = workspace(sales)
                 request = read(seller, a, "open")
+                print_name = "In báo giá"
+                print_button = request.get_by_role("button", name=print_name, exact=True)
+                seller.evaluate("""() => {
+                    window.papers = [];
+                    window.print = () => {
+                        const paper = document.querySelector('#rfq-print');
+                        const shown = [...document.body.children].filter(el => el.getClientRects().length).map(el => el.id);
+                        window.papers.push({shown, text: paper.innerText});
+                    };
+                }""")
                 expect(seller.locator('#desk-cases option:is([value="quote"],[value="order"])')).to_have_count(0)
                 save = "Lưu bản báo giá"
                 draft = decide(seller, a, "draft", save, "draft", "draft")
                 v1, = draft["versions"]
+                expect(print_button).to_have_count(0)
                 expect(request).to_contain_text("2.150.000 VND")
                 expect(request.locator('form[data-step="approve"]')).to_have_count(0)
                 grant(api, desk, owner, sales, OWNER)
@@ -148,6 +159,19 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 expect(role).to_have_value(SALES)
                 read(seller, a, "approved")
                 expect(request.get_by_label("Lý do chốt đơn")).to_be_visible()
+                # Reject an otherwise successful response that expired while travelling to the browser.
+                def expired(route):
+                    response = route.fetch()
+                    assert response.ok
+                    route.fulfill(response=response, json=response.json() | {"valid_until": "2000-01-01T00:00:00Z"})
+
+                sheet_path = desk + "/" + SALES + "/rfqs/" + a + "/quote-sheet?quote_digest="
+                seller.route("**" + sheet_path + v1["digest"], expired, times=1)
+                print_button.press("Enter")
+                expect(request.get_by_role("status")).to_contain_text("Đọc lại bàn giao")
+                expect(request.locator('form[data-step="win"] button')).to_be_disabled()
+                assert seller.evaluate("window.papers.length") == 0
+                expect(seller.locator("#rfq-print")).to_have_count(0)
                 request.get_by_label("Tổng đề xuất (VND)").fill("2100000")
                 revised = decide(seller, a, "draft", save, "draft", "revise")
                 assert revised["id"] == draft["id"]
@@ -164,7 +188,24 @@ def test_sales_reprices_then_closes_two_distinct_opportunities(api, workforce, m
                 expect(review.locator(".rfq-versions li").first).to_contain_text("Đã thay thế")
                 capture(manager, "approve-revised", selector(a))
                 decide(manager, a, "approve", "Duyệt bản 2", "approved", "approve_v2", v2["digest"])
+                expect(review.get_by_role("button", name=print_name, exact=True)).to_have_count(0)
                 read(seller, a, "approved", refresh=True)
+                seller.emulate_media(media="print")
+                for n in (1, 2):
+                    with seller.expect_response(lambda r: r.url.endswith(sheet_path + v2["digest"])) as checked:
+                        print_button.press("Enter")
+                    assert checked.value.ok and checked.value.request.method == "GET"
+                    seller.wait_for_function("n => window.papers.length === n", arg=n)
+                    paper = seller.evaluate("window.papers.at(-1)")
+                    assert paper["shown"] == ["rfq-print"]
+                    assert all(word in paper["text"] for word in (
+                        "Bản thử, chưa gửi khách", "Kính gửi", v2["digest"][:12], "Bản 2", "2.100.000 VND",
+                        "2.150.000 VND", "-50.000 VND", "430.000 VND", "Chưa giữ hàng, chưa hẹn ngày giao.",
+                        checked.value.json()["product"], checked.value.json()["payment"]))
+                    assert not any(private in paper["text"] for private in (v2["digest"], sales["id"], owner["id"], a, "PRIVATE_SYNTHETIC"))
+                    expect(seller.locator("#rfq-print")).to_have_count(0)
+                    assert seller.evaluate("!document.body.hasAttribute('data-rfq-print')")
+                seller.emulate_media(media="screen")
                 win = "Khách xác nhận phương án điều chỉnh."
                 request.get_by_label("Lý do chốt đơn").fill(win)
                 capture(seller, "close-sale", selector(a))
