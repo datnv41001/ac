@@ -103,9 +103,9 @@ def label(row):
     )
 
 
-def card(s, row):
+def card(s, row, at=None):
     return {
-        **s.summary(row),
+        **s.summary(row, at),
         "label": label(row)[:160],
         "code": row.data.get("catalog_code"),
         "sku": row.data.get("sku"),
@@ -128,8 +128,9 @@ def items(kind: LookupKind, q: str = Query("", max_length=100), after: str = Que
     refs = {p[k] for row in visible if (p := row.data.get("placement")) for k in names if p.get(k)}
     titles = {r.id: label(r) for r in s.db.scalars(s.query(Row).where(Row.id.in_(refs)))} if refs else {}
     cards = []
+    at = s.now()  # one moment for the whole page; PostgreSQL is asked for it
     for row in visible:
-        view = card(s, row)
+        view = card(s, row, at)
         place = row.data.get("placement")
         if place:
             context = [titles.get(place[k], "Hạn chế") for k in names if place.get(k)]
