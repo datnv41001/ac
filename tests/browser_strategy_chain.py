@@ -229,8 +229,8 @@ def test_from_the_approved_plan_to_the_customers_answer_and_back(api, tmp_path):
             agency_reads("returned", "Khách trả lại để sửa", "Lý do: " + REASON, "Mở bản cần sửa", first)
 
             # The approved price line stands in the staff part of the draft; the customer asked for it, so the editor puts it in their copy.
-            price = draft["suggestions"]["research"]["evidence"].splitlines()[0]
-            assert price.startswith("Giá tham khảo: ") and price not in first["preview"]
+            price = next(line for line in draft["suggestions"]["research"]["evidence"].splitlines() if line.startswith("Giá tham khảo: "))
+            assert price not in first["preview"]
             groups["client_strategy"]["decision"] += "\n" + price
             view = write(groups, "answered the customer's reason in the customer's edition")
             second = release_to_customer(view)
@@ -254,7 +254,8 @@ def test_from_the_approved_plan_to_the_customers_answer_and_back(api, tmp_path):
     evidence = from_evidence(folder)
     links = evaluate({"evidence": evidence, "database": from_database(os.environ["AMC_MIGRATION_DSN"], evidence)})
     counts = {status: sum(link["status"] == status for link in links) for status in ("verified", "missing", "mismatch", "by_design")}
-    save(folder, "chain-receipt.json", {"level": "L3, lab", "model": model["provider"], "counts": counts, "links": json.loads(json.dumps(links, default=str))})
+    commit = subprocess.run(["git", "rev-parse", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.strip()
+    save(folder, "chain-receipt.json", {"level": "L3, lab", "commit": commit, "model": model["provider"], "counts": counts, "links": json.loads(json.dumps(links, default=str))})
     step("checker", "walked the chain back", **counts)
     open_links = {link["id"]: link["status"] for link in links if link["status"] != "verified"}
     print(json.dumps({"counts": counts, "not_verified": open_links, "model_fields": {
