@@ -47,7 +47,9 @@ def lab():
         try:
             yield lab
         finally:
-            lab.close()
+            # Not close(): the sign-in of the two owners has expired by the end of the long cases.
+            lab.owner.execute("update amc_ops.agencies set enabled=false where tenant=any(%s)", ([lab.x["tenant"], lab.y["tenant"]],))
+            lab.release_connections()
 
 
 def process(lab, module="app.mailbox_retention"):

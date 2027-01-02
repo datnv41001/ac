@@ -292,7 +292,7 @@ def test_the_measured_cost_of_a_withdrawn_guide_survives_the_clearing(step):
         run = accepted(api.post(ctx["start_guide"], headers=ctx["recipient"]["headers"], json=ctx["guide_request"]))["run_id"]
         lab = ctx["lab"]
         if step == "content":
-            worker, answer = content_offer(lab, run), CONTROLLED
+            worker, answer = content_offer(lab, run), [CONTROLLED[0], 900, 12]  # more than the emptied envelope alone would allow
             job = worker.take()
         else:
             worker = lab.workers[0]
