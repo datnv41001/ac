@@ -292,7 +292,7 @@ BEGIN
        OR jsonb_array_length(coalesce(moq,'[]'::jsonb))=1 AND (prior->>'quantity')::numeric<(moq->>0)::numeric
        THEN 'commercial_moq' END],NULL));
    IF prior->'missing' IS DISTINCT FROM lacks
-   OR prior->>'state' IS DISTINCT FROM CASE WHEN jsonb_array_length(lacks)=0 THEN 'qualified' ELSE 'received' END
+   OR prior->>'state' IS DISTINCT FROM (CASE WHEN jsonb_array_length(lacks)=0 THEN 'qualified' ELSE 'received' END)
    THEN RAISE insufficient_privilege; END IF;
    INSERT INTO public.knowledge_commands SELECT * FROM jsonb_populate_record(NULL::public.knowledge_commands,v);
    RETURN event;
