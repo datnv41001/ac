@@ -23,6 +23,7 @@ from sqlalchemy import create_engine, text
 from sqlalchemy.exc import OperationalError
 from sqlalchemy.pool import NullPool
 
+from . import redaction
 from .workforce_gateway import GatewayError, measured_cost
 
 GRACE, EVERY = 60, 30
@@ -105,4 +106,5 @@ def main():
 
 
 if __name__ == "__main__":
+    redaction.watch_process()
     main()
