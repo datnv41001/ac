@@ -11,7 +11,7 @@ from sqlalchemy.orm import Session
 
 from .registry_adapters import resolve
 
-from . import model_routing, node_attempts, scheduler_telemetry
+from . import model_routing, node_attempts, redaction, scheduler_telemetry
 from .workforce_gateway import GatewayError, measured_cost
 from .workforce_models import WorkforceRun
 from .workflow_dag import node_for_slot
@@ -279,4 +279,5 @@ def main():
 
 
 if __name__ == "__main__":
+    redaction.watch_process()
     main()

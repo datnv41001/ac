@@ -26,7 +26,11 @@
     }
     if (!Array.isArray(detail)) return fallback;
     const labels = {name:'Tên', sector:'Lĩnh vực', title:'Tên bản nháp', email:'Email', password:'Mật khẩu', amount:'Giá', currency:'Tiền tệ',
-      parent:'Mục tiêu cha', campaign_id:'Chiến dịch', owner:'Người phụ trách', valid_from:'Ngày bắt đầu', valid_until:'Ngày kết thúc'};
+      parent:'Mục tiêu cha', campaign_id:'Chiến dịch', owner:'Người phụ trách', valid_from:'Ngày bắt đầu', valid_until:'Ngày kết thúc',
+      phone:'Số điện thoại', need:'Nhu cầu', received_at:'Ngày nhận', recipient_id:'Người nhận', assignee_id:'Người được giao', owner_id:'Người phụ trách',
+      client_id:'Khách hàng', brand_id:'Thương hiệu', due:'Hạn', new_due:'Hạn mới', due_at:'Hạn', deadline:'Hạn', response_due_at:'Hạn phản hồi', required_date:'Ngày cần',
+      expires_at:'Ngày hết hạn', quantity:'Số lượng', unit:'Đơn vị', budget_vnd:'Ngân sách', budget:'Ngân sách', amount_vnd:'Số tiền', amount_minor:'Số tiền',
+      price_amount:'Giá', note:'Ghi chú', reason:'Lý do', scope:'Phạm vi', description:'Mô tả', objective:'Mục tiêu', message:'Lời nhắn', page_url:'Địa chỉ trang', sku:'Mã sản phẩm'};
     const fields = [...new Set(detail.flatMap(issue => (Array.isArray(issue?.loc) ? issue.loc : [])
       .filter(key => Object.hasOwn(labels, key)).map(key => labels[key])))];
     return fields.length ? 'Kiểm tra trường ' + fields.join(', ') + ' rồi thử lại.' : fallback;

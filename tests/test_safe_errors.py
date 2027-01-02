@@ -277,3 +277,17 @@ def test_a_sender_that_stops_halfway_still_gets_the_answer(client, monkeypatch):
         line.sendall(b"POST /api/auth/logout HTTP/1.1\r\nHost: localhost\r\nContent-Length: 1000\r\n\r\nhalf")
         answer = line.recv(65536)
     assert answer.startswith(b"HTTP/1.1 500") and b"connection: close" in answer.lower()
+
+
+DAILY = {"phone", "email", "name", "need", "due", "deadline", "response_due_at", "unit", "quantity", "budget_vnd", "budget", "recipient_id", "assignee_id",
+         "owner_id", "client_id", "brand_id", "campaign_id", "amount_vnd", "price_amount", "currency", "note", "reason"}
+
+
+def test_the_screen_names_the_fields_of_daily_forms_in_vietnamese():
+    """The refusal no longer holds the value, so the name of the field is all a person has to correct a wrong telephone number."""
+    script = (ROOT / "app/static/app.js").read_text(encoding="utf-8")
+    table = re.search(r"const labels = \{(.*?)\};", script, re.S)[1]
+    labels = dict(re.findall(r"(\w+):'([^']+)'", table))
+    fields = {name for schema in app.openapi()["components"]["schemas"].values() for name in schema.get("properties", ())}
+    assert DAILY <= set(labels) & fields, DAILY - (set(labels) & fields)
+    assert not [label for label in labels.values() if "_" in label or label == label.lower()]

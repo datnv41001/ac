@@ -5,7 +5,10 @@ an exception is and where it was raised, never its text. Free text of a log mess
 import logging
 import re
 import secrets
+import sys
+import threading
 import traceback
+import warnings
 from pathlib import Path
 
 from fastapi import FastAPI, Request
@@ -138,7 +141,17 @@ async def unexpected(request: Request, exc: Exception) -> JSONResponse:
 def install(app: FastAPI) -> None:
     """Every log record of the process passes the filter, whichever logger or handler it uses: a filter on a logger misses its children."""
     app.add_exception_handler(Exception, unexpected)
-    rules, make = Redaction(app), logging.getLogRecordFactory()
+    watch(Redaction(app))
+
+
+def warned(message, category, filename, lineno, file=None, line=None) -> None:
+    """Python prints a warning past every logger, and Pydantic quotes the value it warns about."""
+    LOG.warning("%s at %s:%s", category.__name__, filename, lineno)
+
+
+def watch(rules: Redaction) -> None:
+    make = logging.getLogRecordFactory()
+    warnings.showwarning = warned
 
     def factory(*args, **kwargs):
         record = make(*args, **kwargs)
@@ -146,3 +159,17 @@ def install(app: FastAPI) -> None:
         return record
 
     logging.setLogRecordFactory(factory)
+
+
+def watch_process() -> None:
+    """The same for a process without the web app, such as a worker. What nobody caught ends it, and Python would print the text of that
+    exception: a failed INSERT quotes the instruction for the model, with the customer in it."""
+    watch(Redaction(None))
+
+    def ended(kind_, exc, tb):
+        if isinstance(exc, KeyboardInterrupt):
+            return sys.__excepthook__(kind_, exc, tb)
+        print(trace(exc), file=sys.stderr, flush=True)
+
+    sys.excepthook = ended
+    threading.excepthook = lambda args: args.exc_type is SystemExit or ended(args.exc_type, args.exc_value, args.exc_traceback)

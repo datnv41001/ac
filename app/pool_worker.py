@@ -7,7 +7,7 @@ import psycopg
 from psycopg.types.json import Jsonb
 
 from migrations.runtime_bundle import reviewed_runtime
-from . import model_routing
+from . import model_routing, redaction
 from .workforce_gateway import GatewayError
 from .workforce_worker import bounded_call
 from .scheduler_telemetry import worker_heartbeat
@@ -69,4 +69,5 @@ def main():
 
 
 if __name__ == "__main__":
+    redaction.watch_process()
     main()

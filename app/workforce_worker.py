@@ -3,6 +3,7 @@
 import argparse
 import multiprocessing as mp
 import os
+import sys
 import time
 from dataclasses import dataclass
 from datetime import timedelta
@@ -20,7 +21,7 @@ from .models import AuditEvent, Deliverable, Membership, utcnow
 from .workforce_gateway import GatewayError, PROMPT_VERSION, measured_cost, quality, request_body, reserve_tokens
 from .workforce_models import WorkforceRun
 from .system_guards import receive
-from . import dynamic_plan, landing_qa, product_guide_runtime as guide, workflow_dag, storyboard_runtime
+from . import dynamic_plan, landing_qa, product_guide_runtime as guide, redaction, workflow_dag, storyboard_runtime
 
 MAX_TRIES = 3
 
@@ -138,6 +139,8 @@ def _child(pipe, config, body):
         pipe.send(("ok", receive(config, body)))
     except GatewayError as exc:
         pipe.send(("error", (str(exc), exc.usage)))
+    except Exception as exc:  # multiprocessing would print its text, and that can quote the instruction or the reply
+        print(redaction.trace(exc), file=sys.stderr, flush=True)
     finally:
         pipe.close()
 
@@ -395,4 +398,5 @@ def main():
 
 
 if __name__ == "__main__":
+    redaction.watch_process()
     main()
