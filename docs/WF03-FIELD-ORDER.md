@@ -19,7 +19,7 @@ Vì sao chưa dùng thứ tự do người viết kỹ năng đặt (định v�
 | `v2-05`, chiến lược | 4 trong 6 | 1 / 1 |
 | `agency-01`, nghiên cứu | 2 trong 4 | 0 / 1 |
 
-Ba cặp đủ để nói thứ tự có ảnh hưởng, không đủ để nói thứ tự nào tốt hơn. Câu hỏi này được đo một lần với model được chọn ở gói XD-02, theo quy tắc ghi sẵn trong [gói quyết định](AMC-DECISION-PACKAGES.md).
+Ba cặp đủ để nói thứ tự có ảnh hưởng, không đủ để nói thứ tự nào tốt hơn. Một trợ lý AI đọc như trưởng nhóm Marketing, không biết thứ tự, chọn mỗi bên một cặp và thấy cặp còn lại không khác rõ. Cả sáu bản đều phải viết lại: thứ cản trở là model, không phải thứ tự. Câu hỏi này được đo một lần với model được chọn ở gói XD-02, theo quy tắc ghi sẵn trong [gói quyết định](AMC-DECISION-PACKAGES.md).
 
 ## Cách đọc
 
