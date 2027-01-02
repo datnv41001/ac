@@ -77,9 +77,9 @@ HARMLESS = Words(r"không (?:quá|dưới|trễ|muộn|chậm|chỉ|những|gian
                  r"|(?:bản|bài|gửi|làm|viết|soạn|lập|hoàn thiện|chuẩn bị|duyệt|file|các) đề xuất|trở nên")
 NO_MORE = r"xin (?:rút|thôi|nghỉ|từ chối)|rút (?:lui|khỏi|tên)|thôi (?:không|phụ trách|nhận|làm)|hết phụ trách"
 REASONS = (  # the first that fits is the reason; an open point and a question hold for the whole sentence
-    ("question", Words(rf"ai(?= (?:sẽ|là|{DO})(?!\w))|bao giờ|(?:khi|hôm|ngày|lúc|chừng) nào(?= ?[.,!…)]|$)|thế nào|thì sao|hay không|được không|phải không|nhỉ|có nên|liệu")),
+    ("question", Words(rf"ai(?= (?:sẽ|là|{DO})(?!\w))|bao giờ|(?:khi|hôm|ngày|lúc|chừng) nào(?= ?[.,!…)]|$)|thế nào|thì sao|hay không|được không|phải không|nhỉ|có nên|(?<!tài )(?<!số )(?<!dữ )(?<!nguyên )(?<!vật )(?<!chất )(?<!tư )(?<!nhiên )liệu")),
     ("undecided", Words(r"chưa (?:chốt|quyết|rõ|thống nhất|chắc|duyệt|đồng ý|ai)|không chắc|để sau|để bàn|bàn thêm|bàn sau|bàn lại|tính sau|xem sau|cần bàn|còn bàn|tạm thời|dự kiến|có lẽ|chắc là|hình như")),
-    ("negated", Words(NO_MORE + r"|ngưng|miễn (?!phí|là|giảm)\w+|chả (?:gửi|làm|nhận|viết)|không|chưa|đừng|chẳng|khỏi (?:cần|phải|làm)|hủy|huỷ|hoãn(?! thành| thiện| tất)|tạm dừng|dừng|ngừng|từ chối|bỏ qua|bỏ việc|bỏ phần")),
+    ("negated", Words(NO_MORE + rf"|ngưng|miễn (?=(?:{DO})(?!\w))|chả (?:gửi|làm|nhận|viết)|không|chưa|đừng|chẳng|khỏi (?:cần|phải|làm)|hủy|huỷ|hoãn(?! thành| thiện| tất)|tạm dừng|dừng|ngừng|từ chối|bỏ qua|bỏ việc|bỏ phần")),
     ("condition", Words(r"nếu|trong trường hợp|khi nào|tùy|tuỳ|giả sử")),
     ("suggestion", Words(r"nên|có thể|đề xuất|gợi ý|hay là|hay mình|(?<!báo )giá mà|cân nhắc|thử xem|hay thử|ý tưởng|ý kiến")),
     ("done", Words(rf"(?:đã|vừa) (?:{DO}|xong)|xong rồi|hoàn thành rồi|rồi(?= ?[.!…)]*$)")),
@@ -702,8 +702,8 @@ def read(text, met, staff):
                     others += 1
                 elif not looks:
                     others += 1
-                elif same(quote) not in seen:
-                    seen.add(same(quote))
+                elif (key := (same(quote), "?" in quote)) not in seen:  # a question does not hide its answer
+                    seen.add(key)
                     items.append(item | {"start": first + start, "end": first + end, "sentence": sentence})
                     if not item["reason"]:
                         doing.append((items[-1], _means(named) | {*item["people"]}))

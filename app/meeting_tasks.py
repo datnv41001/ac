@@ -104,9 +104,10 @@ def _known(s, body, page):
     A sentence may be cut in other pieces than last time, because a colleague came, left or changed a name. So a task also covers the
     sentence it is a piece of, and the pieces of the sentence it was."""
     same, notes = meeting_reading.same, digest(meeting_reading.same(body.text))
-    known = {same(task["quote"]): task["task_id"] for task in tasks(s).values() if task["notes_digest"] == notes or task["meeting_day"] == page["meeting_day"]}
+    every = list(tasks(s).values())
+    known = {same(task["quote"]): task["task_id"] for task in every if task["notes_digest"] == notes or task["meeting_day"] == page["meeting_day"]}
     exact = {same(item["quote"]) for item in page["items"]}
-    loose = [quote for quote in known if quote not in exact]
+    loose = {same(task["quote"]) for task in every if task["notes_digest"] == notes} - exact  # other notes may say more
     for item in page["items"]:
         quote, sentence = same(item["quote"]), item.pop("sentence")
         item["task_id"] = known.get(quote)

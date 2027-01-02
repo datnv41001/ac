@@ -38,6 +38,10 @@ SAID = [
     ("Bình gửi báo giá, hạn 15/01/2027.", "binh", [], "2027-01-15", []),
     ("Giao cho Vũ Lan Anh rà bảng giá, chậm nhất thứ hai tuần sau.", "lananh", [], "2027-01-04", []),
     ("Cần chụp lại ảnh sản phẩm.", None, [], None, []),
+    ("Bình gửi tài liệu cho khách trước ngày 15/1.", "binh", [], "2027-01-14", []),
+    ("Binh gui tai lieu cho khach truoc ngay 15/1.", None, ["binh"], "2027-01-14", []),
+    ("Bình gửi số liệu và dữ liệu khách, hạn 15/01/2027.", "binh", [], "2027-01-15", []),
+    ("Lan làm bài miễn ship, hạn 15/01/2027.", "lan", [], "2027-01-15", []),
     ("Cần in tờ rơi cuối tuần này.", None, [], None, ["2027-01-01", "2027-01-02", "2027-01-03"]),
     ("Anh Nam gửi báo giá ngày mai.", None, ["nam", "nam2"], "2026-12-31", []),
     ("Lê Hoàng Nam gửi báo giá ngày mai.", "nam2", [], "2026-12-31", []),
@@ -110,6 +114,7 @@ APART = [
     ("Anh Nam không nhận việc này.", "negated"), ("Bình không gửi báo giá trước thứ sáu.", "negated"), ("Việc gửi mẫu trước thứ sáu, Bình không nhận.", "negated"),
     ("Chưa chốt: Lan viết bài, Bình chụp ảnh.", "undecided"), ("Lan viết bài Zalo, chưa chốt ngày.", "undecided"),
     ("Ai phụ trách gửi mẫu cho đại lý?", "question"), ("Bình gửi mẫu cho đại lý được không", "question"),
+    ("Liệu Bình gửi mẫu kịp thứ sáu", "question"),
     ("Bình nên gửi mẫu trước thứ sáu.", "suggestion"), ("Có thể giao cho Bình gửi mẫu.", "suggestion"),
     ("Nếu khách đồng ý thì Bình gửi hợp đồng.", "condition"), ("Bình đã gửi báo giá hôm thứ hai.", "done"), ("- [x] Bình gửi báo giá", "done"),
     ("Bình gửi báo giá trước thứ sáu à", "question"), ("Bình gửi báo giá trước thứ sáu hả anh.", "question"), ("Bình gửi báo giá trước thứ sáu chứ", "question"),
@@ -330,6 +335,19 @@ def test_a_sign_at_the_end_makes_no_other_sentence_and_a_longer_one_is_another(d
         assert [item["task_id"] for item in desk.read(text)["items"]] == [made["task_id"]], text
         assert desk.take(desk.lan, text, desk.read(text)["items"][0]["quote"]).status_code == 409
     assert [item["task_id"] for item in desk.read("Bình gửi báo giá cho khách.\nBình gửi báo giá cho khách ở Huế.")["items"]] == [made["task_id"], None]
+
+
+def test_a_question_does_not_hide_its_answer():
+    items = read("Bình phụ trách gian hàng? Bình phụ trách gian hàng.", MET, STAFF)["items"]
+    assert [(item["reason"], item["person_id"]) for item in items] == [("question", None), (None, "binh")]
+
+
+def test_other_notes_of_the_day_that_say_more_are_not_taken(desk):
+    made = accepted(desk.take(desk.lan, "Bình gửi mẫu cho khách"))
+    more = "Bình gửi mẫu cho khách, báo giá cho đại lý"
+    item, = desk.read(more)["items"]
+    assert item["task_id"] is None
+    assert accepted(desk.take(desk.lan, more, item["quote"]))["task_id"] != made["task_id"]
 
 
 def test_who_may_hand_over_close_and_take_back(desk):
