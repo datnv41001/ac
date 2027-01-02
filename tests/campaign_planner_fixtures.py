@@ -68,8 +68,12 @@ def facts(case):
     ]
 
 
-def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING), fact_list=None, *, recipients=None):
-    """Build the brief inputs. A case that names its own facts, channel, region or locale keeps them in both the brief and the manifest."""
+def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflows=(c3_assets.RESEARCH, c3_assets.LANDING), fact_list=None, *, recipients=None, before_manifest=None):
+    """Build the brief inputs. A case that names its own facts, channel, region or locale keeps them in both the brief and the manifest.
+
+    ``before_manifest`` is what people do between the prepared selection and the manifest, such as stating a vague selling unit;
+    it gets the prepared inputs and returns the selection to go on with.
+    """
     base = "/api/tenants/" + owner["tenant"]
     prep, snaps = None, []
     for workflow in workflows:
@@ -95,5 +99,8 @@ def prepare_inputs(api, owner, customer, client, brand, campaign, case, workflow
             prep["params"]["guidelines"] = guide["id"]
         current = deepcopy(prep)
         current["params"].update(workflow=workflow, target={"campaign_id": campaign, "brief_id": bid}, key=uuid4().hex, ttl_seconds=900)
+        if before_manifest:
+            current["params"] = before_manifest(current)
+            prep["params"]["claims"] = current["params"]["claims"]
         snaps.append(capture(api, owner, current))
     return snaps, prep

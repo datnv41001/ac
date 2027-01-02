@@ -79,16 +79,15 @@ def attestation(case, issue):
     }
 
 
-def prepare_recovered(api, case, owner, base, client, brand, campaign, *, project=None):
-    """Use an already-routed internal scope and return a real manifest; this helper never calls a model."""
-    started = monotonic()
-    s, intent = start_recovery(api, case, owner, base, client, brand, campaign, project=project)
-    path = s["marketing"]
-    selected = s["params"]
-    reviewer = s["commercial_reviewer"]
+def resolve_unit(api, case, owner, s):
+    """Take a selection blocked by a vague selling unit through the product's own step: propose the unit its card names, approve it independently."""
+    path, selected, reviewer = s["marketing"], s["params"], s["commercial_reviewer"]
 
     def send(endpoint, body, actor=owner):
         return accepted(api.post(path + "/" + endpoint, headers=actor["headers"], json=body))
+
+    def prior_revision(rid):
+        return accepted(api.get(s["path"] + "/revisions/" + rid, headers=owner["headers"]))
 
     blocked = monotonic()
     check = send("readiness", selected)
@@ -97,10 +96,6 @@ def prepare_recovered(api, case, owner, base, client, brand, campaign, *, projec
     correction = attestation(case, issue)
     proposed = send("clarifications/propose", {"selection": selected, "correction": correction})
     submitted = monotonic()
-
-    def prior_revision(rid):
-        return accepted(api.get(s["path"] + "/revisions/" + rid, headers=owner["headers"]))
-
     original_binding = prior_revision(proposed["original_claim"])["data"]["binding"]
     original_source = prior_revision(original_binding)["data"]["source"]
     (issue,) = accepted(api.get(path + "/clarifications", headers=reviewer["headers"]))["items"]
@@ -119,38 +114,49 @@ def prepare_recovered(api, case, owner, base, client, brand, campaign, *, projec
     approved_at = monotonic()
     resume = {**selected, "key": str(uuid4()), "claims": [approved["claim"] if rid == approved["original_claim"] else rid for rid in selected["claims"]]}
     assert send("readiness", resume)["status"] == "ready"
-    snap = send("manifests", resume)
+    return {
+        "selection": resume,
+        "initial_status": "needs_input",
+        "unit_before": "service",
+        "unit_confirmed": correction["unit"],
+        "original_claim": issue["claim"],
+        "original_offer": proposed["original_offer"],
+        "original_offer_digest": issue["offer_digest"],
+        "original_source": original_source,
+        "original_binding": original_binding,
+        "proposal_receipt": pending["id"],
+        "offer": proposed["offer"],
+        "source": proposed["source"],
+        "binding": proposed["binding"],
+        "claim": approved["claim"],
+        "source_excerpt": correction["excerpt"],
+        "timing_seconds": {"clarify_and_propose": round(submitted - blocked, 4), "approve": round(approved_at - submitted, 4)},
+    }
+
+
+def prepare_recovered(api, case, owner, base, client, brand, campaign, *, project=None):
+    """Use an already-routed internal scope and return a real manifest; this helper never calls a model."""
+    started = monotonic()
+    s, intent = start_recovery(api, case, owner, base, client, brand, campaign, project=project)
+    blocked = monotonic()
+    step = resolve_unit(api, case, owner, s)
+    resume, timing = step.pop("selection"), step.pop("timing_seconds")
+    ready = monotonic()
+    snap = accepted(api.post(s["marketing"] + "/manifests", headers=owner["headers"], json=resume))
     finished = monotonic()
     return {
-        "task_id": selected["target"]["brief_id"],
-        "workflow": selected["workflow"],
+        "task_id": resume["target"]["brief_id"],
+        "workflow": resume["workflow"],
         "manifest": snap,
         "selection": resume,
         "correction": {
-            "initial_status": "needs_input",
-            "unit_before": "service",
-            "unit_confirmed": correction["unit"],
-            "original_claim": issue["claim"],
-            "original_offer": proposed["original_offer"],
-            "original_offer_digest": issue["offer_digest"],
-            "original_source": original_source,
-            "original_binding": original_binding,
-            "proposal_receipt": pending["id"],
-            "offer": proposed["offer"],
-            "source": proposed["source"],
-            "binding": proposed["binding"],
-            "claim": approved["claim"],
-            "source_excerpt": correction["excerpt"],
+            **step,
             "guidelines": resume["guidelines"],
             "buyer_action": intent["buyer_action"],
             "buyer_input": intent.get("buyer_input"),
             "requested_cta": case["cta"],
-            "timing_seconds": {
-                "seed_and_task": round(blocked - started, 4),
-                "clarify_and_propose": round(submitted - blocked, 4),
-                "approve": round(approved_at - submitted, 4),
-                "resume": round(finished - approved_at, 4),
-            },
+            # "resume" is the manifest alone; the last readiness check is not counted in any part.
+            "timing_seconds": {"seed_and_task": round(blocked - started, 4), **timing, "resume": round(finished - ready, 4)},
             "practitioner_minutes": None,
         },
     }
