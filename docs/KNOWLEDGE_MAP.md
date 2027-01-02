@@ -11,7 +11,7 @@ Xem [P00–P12 và bản đồ V2.0](AMC-ROADMAP.md#ms146), [danh mục V1](AMC-
 | Mandate, quyền và giao việc | [AGENTS](../AGENTS.md); kết luận review theo [PR template](../.github/pull_request_template.md). |
 | Quyết định sản phẩm và roadmap | [Đặc tả, mục 14 và 17](PRODUCT_SPEC_V1.md); lý do thay kiến trúc ở ADR chịu trách nhiệm. |
 | Mức trưởng thành và thử nghiệm theo phòng ban | [Từ điển trạng thái](IMPLEMENTATION_STATUS.md) và [sổ bằng chứng theo năng lực](evaluation/DEPARTMENT-CAPABILITY-REGISTER.md). |
-| Ranh giới phát hành và giấy phép | [Gate an toàn](SECURITY_AND_GA_BLOCKERS.md) và [sổ giấy phép](../LICENSE-STATUS.md). |
+| Ranh giới phát hành và giấy phép | [Mức sẵn sàng phát hành](AMC-RELEASE-READINESS.md), [gate an toàn](SECURITY_AND_GA_BLOCKERS.md) và [sổ giấy phép](../LICENSE-STATUS.md). |
 
 Ở mỗi vòng phát triển, người phụ trách chọn một việc người dùng cần làm, ghi nhận khó khăn từ nguồn công khai có thể đọc và lần tới workflow hiện hữu. Ghi URL, ngày, phần đã đọc, quyền dùng lại, giới hạn và giả thuyết có thể bác bỏ trong [sổ nguồn](research/SOURCE_REGISTRY.md) và [ma trận áp dụng](research/APPLICABILITY_MATRIX.md). Video chỉ có mô tả thì ghi mức mô tả. Kết thúc vòng bằng đầu ra người nhận có thể dùng, kết quả thử và phép đo kinh tế còn thiếu. [Đầu việc theo checkout](../HANDOFF.md) · [Biên nhận main #56](evaluation/department-review/MAIN-56.json) · [Cold handoff lịch sử #53](evaluation/knowledge-handoff/FINAL-53.md)
 

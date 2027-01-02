@@ -1,0 +1,1803 @@
+{
+ "runs": [
+  {
+   "label": "Lần chạy không có PostgreSQL",
+   "commit": "cb3cdda48446ce0f177e23f8bde08355d1092c7c",
+   "text": "commit `cb3cdda4`, 452 chưa chạy"
+  },
+  {
+   "label": "Lần chạy có PostgreSQL",
+   "commit": "acea2964",
+   "text": "GitHub 52921236448, commit `acea2964`, 21 thuộc tệp đã đổi sau lần chạy, 431 đạt"
+  }
+ ],
+ "outcomes": {
+  "tests/test_account_owner.py::test_an_open_lead_reaches_the_owner_and_a_closed_one_leaves_the_open_work": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_account_owner.py::test_only_an_approver_changes_the_owner_and_an_ownership_ends_with_the_membership": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_account_owner.py::test_the_history_of_owners_is_append_only_and_the_database_repeats_the_rules": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_account_owner.py::test_the_new_account_owner_reads_the_latest_appointment_and_the_open_work": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_ad_accounts.py::test_a_paid_action_stops_before_it_reserves_money_unless_its_account_is_approved_for_this_customer": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_ad_accounts.py::test_an_account_two_customers_hold_pays_for_neither": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_ad_accounts.py::test_work_booked_before_the_list_never_runs_silently_and_the_preview_shows_the_account": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_adapter_fingerprint.py::test_fingerprint_is_approved_per_adapter": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_adapter_fingerprint.py::test_missing_runtime_approval_stops_worker_before_readiness": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_adapter_rollout.py::test_bad_release_is_atomic_before_activation": {
+   "pg": "passed",
+   "pg_cases": 11
+  },
+  "tests/test_adapter_rollout.py::test_mid_run_adapter_rollout": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_alternative_rules.py::test_alternative_must_cover_requested_quantity_without_rounding_or_unit_conversion": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_alternative_rules.py::test_only_the_variant_may_change_within_the_approved_placement": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_api.py::test_registration_login_and_tenant_scope": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_billing.py::test_a_plan_change_and_a_cancellation_reconcile_the_entitlement_before_work_is_granted": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing.py::test_only_staff_of_this_tenant_read_change_cancel_or_grant_work": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing_balance.py::test_the_preview_of_a_plan_change_calculates_and_writes_nothing": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing_callbacks.py::test_a_refund_recorded_by_hand_without_a_callback_is_named_until_the_provider_confirms_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing_callbacks.py::test_a_signed_callback_books_the_payment_and_the_refund_once_and_the_books_reconcile": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing_callbacks.py::test_every_callback_that_does_not_fit_is_booked_nowhere_and_waits_with_its_reason": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_billing_callbacks.py::test_one_refund_of_the_provider_is_recorded_once_whatever_payment_a_callback_names": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_body_identifier_grants.py::test_invitation_cannot_name_another_tenants_client_brand_or_campaign": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_body_identifier_grants.py::test_review_rights_cannot_point_at_another_tenants_brand_or_campaign": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_brand_kit.py::test_creative_files_require_the_original_grant_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_brand_kit.py::test_creative_files_require_the_original_grant_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_brand_kit.py::test_open_editor_withdrawal_restricted_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_brand_kit.py::test_open_editor_withdrawal_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_brief_knowledge.py::test_internal_brief_pins_selected_revisions_without_importing_source_data": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_budget_burn.py::test_a_run_with_another_ai_cap_needs_a_new_approved_plan": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_budget_burn.py::test_burn_and_the_unmeasured_share_are_reported_for_the_approved_plan": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_budget_burn.py::test_burn_counts_the_executed_spend_of_its_own_plan_and_never_divides_by_zero": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_business_intake.py::test_consultation_referral_requires_buyer_permission_and_campaign_grant": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_business_intake.py::test_optional_fields_change_the_plan_contract_without_weakening_the_approved_brief": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_business_intake.py::test_sales_followup_rechecks_moq_before_transition": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_business_workspace.py::test_staff_roles_tenant_client_and_private_draft": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_c3_authority.py::test_scope_and_historical_manifests": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_c3_clarification.py::test_guided_unit_recovery": {
+   "pg": "passed",
+   "pg_cases": 20
+  },
+  "tests/test_c3_clarification.py::test_v2_director_assignments_compile_for_each_approved_role": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_c3_content_gate.py::test_content_contradictions_through_api": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_c3_content_gate.py::test_qualified_resolution_is_scoped_to_a_save_and_rechecked_at_share": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_c3_editorial.py::test_quotation_keeps_interval_tax_currency_and_minor_units": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_c3_skill_library.py::test_each_versioned_skill_executes_its_own_output_contract": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_c3_skill_library.py::test_reproducible_release_and_method_pins": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_appointments.py::test_service_results_do_not_count_as_quotes_or_revenue": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_backward_schedule.py::test_a_package_without_an_owner_or_a_withdrawn_source_stops_the_plan": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_backward_schedule.py::test_a_plan_is_scheduled_backward_from_its_time_of_use_and_stops_when_time_is_short": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_backward_schedule.py::test_the_backward_schedule_is_checked_again_at_approval": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_brief_pair.py::test_same_title_queue_replays_keep_the_original_recipient_and_orders": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_campaign_brief_pair.py::test_same_title_swapped_manifest_cannot_credit_a_sibling": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_commission.py::test_conflicting_commissions_require_new_approved_inputs": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_lab.py::test_cancelled_retry_exhausted_and_budget_never_execute": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_lab.py::test_full_rfq_journey": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_lab.py::test_slot_requires_qa_scoped_approval_schedule_and_is_idempotent": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_operations.py::test_paid_reservation_stale_approval_and_retry_limits": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_campaign_operations.py::test_scoped_rfq_pipeline_idempotency_and_commission_identity": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_planner.py::test_plan_is_revision_scoped_and_commissions_only_current_approved_inputs": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_campaign_role_desk.py::test_scoped_role_cannot_read_another_customers_business_case": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_capacity_math.py::test_estimate_floors_once_and_retains_one_vnd_under_the_limit": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_capacity_math.py::test_pair_keys_and_shortfalls_are_independent_of_account_order": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_capacity_math.py::test_unfilled_input_is_never_treated_as_zero_or_carried_from_a_different_area": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_case_split.py::test_a_composition_that_does_not_add_up_is_refused": {
+   "pg": "passed",
+   "pg_cases": 6
+  },
+  "tests/test_case_split.py::test_a_composition_that_lost_its_approval_is_not_used": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_case_split.py::test_a_restricted_sku_stays_hidden_from_staff_who_may_not_read_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_case_split.py::test_cases_and_pieces_become_a_quantity_per_sku_and_an_unstated_figure_goes_to_catalog": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_case_split.py::test_catalog_answers_through_the_route_of_its_own_form": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_case_split.py::test_rights_scope_and_replay": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_case_split.py::test_the_question_names_the_composition_that_is_approved_now": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_channel_editions.py::test_channel_edition_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_claim_desk.py::test_exact_source_draft_retry_comparison_transition_and_impact": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_claim_desk.py::test_signed_pg_display_cannot_cross_scope_or_run_as_worker": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_claim_sheets.py::test_a_paraphrase_leads_to_the_claim_a_qualified_reviewer_chose": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_claim_sheets.py::test_only_the_sales_recipient_of_the_campaign_and_an_approver_read_it": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_claim_sheets.py::test_published_claim_sheet": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_claim_sheets.py::test_sales_traces_every_claim_of_the_approved_text_to_its_revision": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_client_decision_scope.py::test_client_reviewer_cannot_decide_for_another_client": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_client_isolation.py::test_client_reads_are_exact_and_symmetric": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_client_isolation.py::test_pg_registration_and_workspace_choices": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_client_isolation.py::test_scope_changes_and_revocation_apply_to_existing_session": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_client_reviewer_other_approvals.py::test_client_reviewer_cannot_decide_on_the_other_approval_paths": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_commercial.py::test_a_price_or_scope_change_forces_a_new_signoff_of_the_current_revision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_commercial.py::test_every_staff_write_leaves_one_audit_event_and_a_client_signoff_leaves_none": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_commercial.py::test_only_this_tenant_and_this_client_see_change_or_sign_a_statement_of_work": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_an_expired_permission_refuses_new_comments_and_closes_the_text": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_comments_without_a_permission_in_force_for_their_page_are_refused_and_nothing_is_kept": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_other_tenants_customers_brands_and_clients_do_not_reach_the_desk": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_permitted_comments_are_classified_and_a_complaint_gets_an_owner_who_accepts_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_the_owner_of_a_complaint_changes_only_on_the_current_revision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_community_desk.py::test_the_rule_is_the_same_for_every_industry_and_language": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_community_desk.py::test_the_writer_the_time_and_the_size_of_a_batch_are_checked_and_a_replay_keeps_closed_text_closed": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_company_operations.py::test_director_repairs_are_error_specific": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_company_operations.py::test_truncated_content_repair_changes_grammar_and_reserves_output_room": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_complaint_rules.py::test_complaint_commands_are_exact_and_separate_from_ordinary_support": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_complaint_rules.py::test_owner_projection_drops_malformed_complaint_and_internal_assignment_fields": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_complaint_rules.py::test_valid_complaint_accepts_legacy_and_rejects_inconsistent_receipts": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_contact_sequences.py::test_a_later_step_runs_on_its_day_and_leaves_out_who_left_while_it_waited": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_contact_sequences.py::test_a_new_consent_does_not_bring_a_person_back_into_a_running_sequence": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_contact_sequences.py::test_a_person_who_opts_out_between_two_steps_is_left_out_of_the_next_one": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_contact_sequences.py::test_a_step_waits_for_its_day_and_wrong_input_is_refused": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_contact_sequences.py::test_an_opt_out_during_a_sequence_holds_for_that_sequence_even_when_the_person_agrees_again": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_contact_sequences.py::test_consent_holds_for_its_purpose_and_channel_and_an_older_one_does_not_undo_an_opt_out": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_content_pack_outputs.py::test_department_pack_for_approved_study_case": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_contracts.py::test_acceptance_chain_contract_from_signed_sow_annexes_printable_and_termination": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_cross_tenant_resource_sweep.py::test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resources": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_department_handoff_benchmark.py::test_sealed_control_and_matched_design": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_department_official_pilot.py::test_official_denominator_keeps_failure_rejection_missing_cost_and_exposure": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_department_official_pilot.py::test_original_bytes_first_grade_and_separate_revision": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_device_sessions.py::test_device_owner_logout_and_legacy_cutover": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_device_sessions.py::test_old_tab_revokes_its_bearer_and_leaves_new_browser_cookie": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_device_sessions.py::test_refresh_response_loss_reuse_and_csrf": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_discovery_brief.py::test_a_brief_without_a_priority_one_fact_is_returned_and_a_complete_one_is_confirmed": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_discovery_brief.py::test_an_unclear_answer_is_returned_by_a_person_and_must_be_given_again": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_discovery_brief.py::test_no_plan_is_approved_against_a_returned_brief_or_after_its_time_of_use": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_discovery_brief.py::test_the_time_of_use_is_a_day_still_to_come": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_dynamic_execution.py::test_freeze_crash_replay_and_distinct_copy_tasks": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_dynamic_execution.py::test_invalid_planner_is_metered_without_specialist_work": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_dynamic_plan.py::test_canonical_identity_and_repeat_skill": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_dynamic_plan.py::test_reject_invalid": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_effect_preview.py::test_a_changed_target_or_a_withdrawn_right_stops_execution_until_a_new_preview": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_effect_preview.py::test_preview_target_right_and_scope_on_restricted_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_effect_preview.py::test_the_local_dispatcher_needs_a_new_preview_after_the_target_moved": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_error_response_hygiene.py::test_audit_listing_holds_no_event_or_secret_of_another_tenant": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_error_response_hygiene.py::test_failed_request_returns_one_generic_body_and_leaves_no_row": {
+   "pg": "passed",
+   "pg_cases": 6
+  },
+  "tests/test_evaluation_desk.py::test_a_red_case_that_is_not_graded_red_makes_the_evaluation_invalid": {
+   "pg": "passed",
+   "pg_cases": 4
+  },
+  "tests/test_evaluation_desk.py::test_a_writer_of_one_text_grades_and_decides_nothing_in_the_evaluation": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_an_evaluation_is_locked_graded_once_proven_by_its_red_cases_and_then_decided": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_an_evaluation_without_its_red_cases_is_never_locked": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_an_unscored_red_case_is_no_red_grade_and_an_unscored_text_stays_in_the_denominator": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_author_grader_and_approver_are_three_people_and_an_open_evaluation_tells_nothing": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_the_first_return_counts_on_the_exact_locked_text": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_evaluation_desk.py::test_the_known_bad_cases_prove_the_one_person_who_graded_everything": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_figure_snapshots.py::test_a_file_is_kept_unchanged_counted_once_and_corrected_by_a_new_revision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_figure_snapshots.py::test_events_and_snapshot_are_reconciled_by_id_time_zone_and_revision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_figure_snapshots.py::test_exports_of_ai_answers_have_a_ready_column_map": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_history.py::test_forecast_history_is_financial_and_campaign_scoped": {
+   "pg": "changed"
+  },
+  "tests/test_forecast_history.py::test_forecast_history_reconciles_signed_receipts_without_filling_missing_forecasts": {
+   "pg": "changed"
+  },
+  "tests/test_forecast_history.py::test_forecast_history_rolls_at_vietnam_midnight_and_uses_latest_revision": {
+   "pg": "changed"
+  },
+  "tests/test_forecast_math.py::test_approved_opening_keeps_zero_and_uses_signed_net_without_exposing_reviewers": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_forecast_math.py::test_missing_or_invalid_approval_never_becomes_an_opening_forecast": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_forecast_math.py::test_next_period_tracks_vietnam_midnight_across_new_year_and_leap_day": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_forecast_trace.py::test_trace_is_finance_only_and_requires_a_closed_comparable_month": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_trace.py::test_trace_reconciles_signed_entries_and_zero_net_across_pages": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_trace.py::test_trace_rejects_stale_pages_even_if_late_entries_offset": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_variance.py::test_variance_closes_at_local_midnight_and_recomputes_overlapping_windows": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_variance.py::test_variance_distinguishes_exact_zero_from_no_comparison": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_forecast_variance.py::test_variance_ignores_open_unapproved_and_absent_actuals": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_forecast_variance.py::test_variance_is_opt_in_and_finance_only": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_forecast_variance.py::test_variance_keeps_exact_signed_totals_and_latest_tie": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_gtm_battlecard.py::test_only_another_approver_approves_and_a_draft_of_another_or_withdrawn_source_cannot_be_paired": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_gtm_battlecard.py::test_the_comparison_reads_whole_terms_of_the_approved_brief_and_never_fills_an_open_need": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_gtm_battlecard.py::test_two_approved_positionings_are_compared_by_need_and_the_battlecard_quotes_approved_sentences": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_guide_dispatcher_restart.py::test_revoked_report_survives_interrupted_consume": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_history_math.py::test_decision_keeps_actual_zero_and_does_not_leak_actor_or_receipt": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_history_math.py::test_invalid_receipt_cannot_masquerade_as_a_missing_forecast": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_history_math.py::test_window_is_newest_first_and_stops_at_the_first_supported_month": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_icp_profile.py::test_a_new_revision_names_the_questions_it_closes_and_replaces_the_old_basis": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_icp_profile.py::test_profile_shows_two_explanations_side_by_side_and_a_withdrawn_source_closes_its_part_until_someone_decides": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_identity_quota.py::test_generic_registration_and_login": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence.py::test_only_staff_write_and_only_the_contact_of_this_client_reads_and_approves": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence.py::test_the_client_approves_rights_claims_and_statements_before_the_brief_is_handed_over": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence.py::test_the_item_pointer_moves_only_to_the_next_revision_the_actor_wrote": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence_execution.py::test_a_draft_is_marked_checked_only_after_a_check_finds_its_current_revision_within_scope": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence_execution.py::test_an_event_task_is_overdue_only_as_read_and_the_client_only_reads": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_influence_execution.py::test_the_client_decides_on_the_shortlist_and_staff_record_what_happened": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_authority_race.py::test_withdrawal_and_authorization_have_one_serial_order": {
+   "pg": "passed",
+   "pg_cases": 4
+  },
+  "tests/test_knowledge_commerce_conditions.py::test_conditions_public_scope_and_audited_source_preference": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_commercial.py::test_prices_quantity_conditions_and_multiple_skus": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_identifier_scope.py::test_claim_draft_cannot_bind_a_source_of_another_scope": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_identifier_scope.py::test_preview_cannot_use_claims_or_a_target_of_another_scope": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_permissions.py::test_second_qualified_approver": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_knowledge_scope_aliases.py::test_territory_aliases_conflict_and_audited_preference_preserves_original": {
+   "pg": "passed",
+   "pg_cases": 3
+  },
+  "tests/test_knowledge_validity.py::test_expiry_during_preview_uses_current_db_clock_and_preserves_bytes": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_landing_mobile.py::test_a_page_that_loses_its_action_on_a_phone_does_not_pass": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_landing_mobile.py::test_every_page_of_the_renderer_is_read_as_it_is": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_landing_mobile.py::test_the_phone_check_on_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_landing_mobile.py::test_the_phone_check_precedes_the_approval_and_the_form_keeps_its_errors_consent_and_event": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_landing_render_output.py::test_isolated_english_page_escapes_editorial_markup": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_lead_desk.py::test_a_person_says_not_the_same_person_and_takes_it_back": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_lead_desk.py::test_suggested_people_follow_the_contact_not_an_old_card": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_lead_desk.py::test_two_forms_become_one_lead_and_the_chain_to_onboarding_is_one_record": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_lead_desk.py::test_withdrawal_stays_with_one_purpose_of_one_form_through_split_and_rejoin": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_localization.py::test_a_price_stays_with_its_audience_and_a_rate_is_not_converted": {
+   "pg": "changed"
+  },
+  "tests/test_localization.py::test_a_translation_with_another_locale_and_unit_is_handed_over_only_when_nothing_was_lost": {
+   "pg": "changed"
+  },
+  "tests/test_localization.py::test_an_editor_translates_from_open_sources_and_never_sees_the_restricted_translation": {
+   "pg": "changed"
+  },
+  "tests/test_localization.py::test_an_english_text_becomes_vietnamese_and_unstated_terms_are_confirmed": {
+   "pg": "changed"
+  },
+  "tests/test_localization.py::test_who_may_translate_and_what_stops_a_stale_text": {
+   "pg": "changed"
+  },
+  "tests/test_market_observations.py::test_a_replaced_or_disputed_source_also_ends_the_support": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_market_observations.py::test_an_observation_must_match_the_pinned_source": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_market_observations.py::test_observation_keeps_excerpt_and_date_and_the_conclusion_falls_with_its_source": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_market_observations.py::test_scope_roles_and_the_visibility_of_the_source": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_market_observations.py::test_time_alone_ages_an_observation_and_expires_its_source": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_measurement_integrity.py::test_approved_definition_cannot_disagree_with_free_text": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_measurement_integrity.py::test_archived_approved_source_and_signed_edition_disagree_before_fix": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_measurement_integrity.py::test_frozen_holdout_rejects_denominator_window_attribution_and_duplicates": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_measurement_integrity.py::test_optimization_source_revisions_matter_even_with_identical_totals": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_measurement_integrity.py::test_rescheduling_cannot_reenter_a_prior_confirmation_cohort": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_measurement_integrity.py::test_secondary_quotes_count_only_the_explicit_plan_and_settlements": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_mi03_manifest_access.py::test_editor_comparison_rechecks_access_before_reading_annotations": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_moc_rfq_layouts.py::test_synthetic_submit_to_sales_mapping_and_stop": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_node_leases.py::test_expired_worker_and_unsent_sibling": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_node_leases.py::test_join_failure_rolls_back_only_last_checkpoint": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_node_leases.py::test_prior_month_hold_counts_toward_run_cap": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_onboarding.py::test_account_only_and_idempotent_workspace": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_optimization_questions.py::test_a_recommendation_waits_for_its_planned_day_and_visitors_and_a_second_person_accepts_it": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_optimization_questions.py::test_every_rule_can_hold_the_recommendation_and_is_named": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_optimization_questions.py::test_repeated_looks_at_two_equal_ads_do_not_invent_a_winner": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_optimization_questions.py::test_the_terms_are_shown_first_and_nothing_can_be_eased": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_optimization_questions.py::test_too_few_visitors_hold_and_an_easier_question_starts_over_as_one_that_cannot_be_compared": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_order_math.py::test_bad_order_history_cannot_pass_on_an_intact_parent_month": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_order_math.py::test_order_balances_keep_zero_and_skip_months_without_movement": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_order_math.py::test_receipt_can_be_beyond_the_first_page": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_order_reductions.py::test_compare_monthly_adjustments_and_bind_both_periods": {
+   "pg": "changed"
+  },
+  "tests/test_order_reductions.py::test_order_reductions_rank_whole_month_net_with_ties_and_cancellation": {
+   "pg": "changed"
+  },
+  "tests/test_order_reductions.py::test_order_reductions_reject_stale_snapshot_and_keep_empty_results": {
+   "pg": "changed"
+  },
+  "tests/test_order_reductions.py::test_order_reductions_require_finance_scope_and_closed_approved_month": {
+   "pg": "changed"
+  },
+  "tests/test_order_trace.py::test_order_trace_rejects_wrong_month_and_stale_anchor_even_at_equal_net": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_order_trace.py::test_order_trace_requires_finance_and_campaign_scope": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_order_trace.py::test_order_trace_rolls_signed_movements_across_vietnam_months": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_proposals.py::test_an_expired_price_or_withdrawn_master_blocks_approval": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_proposals.py::test_review_can_fix_a_unit_but_cannot_change_visible_content": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_proposals.py::test_url_bound_correction_needs_independent_review_of_the_same_page": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_proposals.py::test_variant_urls_are_compared_to_visible_links_and_never_fetched": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_a_component_is_never_taken_for_a_variant_nor_the_reverse": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_a_matching_page_is_compared_per_sku_with_variants_apart_from_components": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_equal_amounts_keep_their_currency_and_unit_together": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_every_mismatch_is_listed_with_both_values": {
+   "pg": "passed",
+   "pg_cases": 13
+  },
+  "tests/test_page_structured_data.py::test_only_an_approved_master_decides_and_a_restricted_one_stays_unknown": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_only_staff_of_the_brand_read_the_check": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_structured_data_that_contradicts_itself_or_shows_nothing_is_never_a_match": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_page_structured_data.py::test_units_and_currencies_belong_to_their_price": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_payment_rules.py::test_legacy_truthy_values_are_not_consent_or_sales_acceptance": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_payment_conditions_check_the_clause_and_all_qualifiers_in_both_languages": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_payment_coverage_uses_inclusive_exact_quantity_and_only_known_rfq_dimensions": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_payment_suppresses_the_entire_clause_when_any_line_is_unknown_or_unsafe": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_resolve_payment_handles_only_authority_failures": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_resolve_payment_keeps_exact_claim_and_earliest_expiration": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_resolve_payment_never_falls_back_from_ineligible_claim_or_missing_policy": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_payment_rules.py::test_resolve_payment_requires_live_public_same_scope_and_safe_wording": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_period_report.py::test_a_refund_counts_in_the_month_it_happened_and_the_month_of_the_sale_names_it": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_period_report.py::test_the_report_states_its_boundary_and_refuses_a_range_it_cannot_measure": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_pool_dispatch.py::test_concurrent_receipts_and_dispatch_share_one_balance": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_pool_dispatch.py::test_overage_duplicate_and_refund_keep_run_retryable": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_pool_dispatch.py::test_unsent_rejects_receipts_without_financial_effect": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_product_guide_runtime.py::test_director_routes_to_one_bound_specialist_without_inference": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_production_evidence_bundle.py::test_committed_production_bundle": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_production_studios.py::test_scoped_production": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_provenance_chain.py::test_changed_digest_fails_every_link_that_carries_it": {
+   "pg": "changed"
+  },
+  "tests/test_provenance_chain.py::test_consistent_chain_verifies_every_link_and_names_the_known_gaps": {
+   "pg": "changed"
+  },
+  "tests/test_qualification_rules.py::test_closed_or_blocked_requests_and_legacy_consent_are_not_a_pipeline": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_qualification_rules.py::test_exact_minimum_uses_the_selling_unit_and_the_original_quantity_threshold": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_qualification_rules.py::test_inconsistent_or_missing_journal_fields_never_generate_a_positive_status_or_expose_text": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_qualification_rules.py::test_only_the_assigned_acceptance_counts_even_after_a_quote_or_consultation": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_qualification_rules.py::test_shared_device_or_expired_deadline_never_merges_or_promotes_a_request": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_quarter_strategy.py::test_a_campaign_plan_serves_the_approved_strategy_and_falls_with_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_quarter_strategy.py::test_a_plan_approved_before_the_rule_stays_readable_and_a_waiting_one_is_held_to_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_quarter_strategy.py::test_a_plan_without_a_complete_primary_kpi_is_not_approved": {
+   "pg": "passed",
+   "pg_cases": 3
+  },
+  "tests/test_quarter_strategy.py::test_a_quarter_strategy_is_approved_by_somebody_else_on_its_exact_revision": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_quarter_strategy.py::test_a_strategy_with_a_gap_in_its_primary_kpi_is_saved_and_not_approved": {
+   "pg": "passed",
+   "pg_cases": 7
+  },
+  "tests/test_quarter_strategy.py::test_what_a_strategy_must_say_is_checked_before_it_is_saved": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_quote_payment.py::test_quotation_uses_only_live_payment_from_the_priced_offer_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_quote_payment.py::test_quotation_uses_only_live_payment_from_the_priced_offer_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_quote_payment.py::test_seller_and_reviewer_grants_cannot_be_reused_after_reappointment": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_quote_payment.py::test_unsupported_payment_keeps_price_and_stock_as_draft_only": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_recipients.py::test_recipient_invitations_and_revocation": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_reduction_math.py::test_adjustments_keep_both_directions_when_they_cancel_out": {
+   "pg": "changed"
+  },
+  "tests/test_reduction_math.py::test_all_leaders_count_even_beyond_the_display_limit": {
+   "pg": "changed"
+  },
+  "tests/test_reduction_math.py::test_compare_across_new_year_keeps_zero_and_ignores_unrelated_months": {
+   "pg": "changed"
+  },
+  "tests/test_reduction_math.py::test_random_signed_orders_match_independent_full_month_totals": {
+   "pg": "changed"
+  },
+  "tests/test_reduction_math.py::test_ranking_refuses_ambiguous_or_impossible_sale_month": {
+   "pg": "changed"
+  },
+  "tests/test_registry.py::test_activation_scope_disable_revoke_and_legacy_trace": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_registry.py::test_node_budget_receipt_refund_and_trace": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_registry.py::test_registry_compiler_pins_identity_and_limits_skills": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_registry.py::test_revoke_checkpoint_commit_order": {
+   "pg": "passed",
+   "pg_cases": 4
+  },
+  "tests/test_registry.py::test_specialist_policy_and_closed_outputs": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_reply_drafts.py::test_a_complaint_is_answered_only_by_the_owner_who_accepted_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_reply_drafts.py::test_an_objection_gets_a_draft_that_another_person_approves_and_that_is_never_sent": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_research_strategy.py::test_research_scope_provenance_and_strategy_snapshot": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_research_strategy.py::test_revocation_between_research_and_strategy": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_research_strategy.py::test_witness_and_terminal_contract": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_campaigns_sharing_a_source_cannot_disagree_about_withdrawal": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_cutover_reread_detects_late_withdrawal_even_after_proven_silence": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_gap_after_snapshot_blocks_the_entire_target": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_incomplete_scope_inventory_is_blocked_even_for_a_silent_scope": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_only_proven_silence_is_reviewable_and_never_reopens": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_authority.py::test_restore_cannot_reuse_authority_after_source_withdrawal": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_restore_costs.py::test_receipt_replay_after_refund_does_not_resurrect_spend": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_costs.py::test_zero_net_attempt_or_refund_cannot_disappear_even_if_totals_match": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_rehearsal.py::test_process_loss_at_every_commit_boundary_matches_uninterrupted_replay": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_rehearsal.py::test_resume_rechecks_the_entire_history_before_progress": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_restart.py::test_corrupt_or_stale_checkpoint_blocks_without_posting_more": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_restart.py::test_full_replay_does_not_resolve_a_pending_hold": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_restore_restart.py::test_new_process_rechecks_all_nine_boundaries_and_costs": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_review_changes.py::test_edited_term_ends_the_old_approval_and_its_reviewer_reads_the_change": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_changes.py::test_only_the_reviewer_of_that_scope_and_the_agency_read_the_change": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_changes.py::test_the_comparison_starts_at_the_last_decision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_lifecycle.py::test_edit_requires_new_independent_qa_and_rejection_is_final": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_lifecycle.py::test_exact_version_and_independent_rights": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_lifecycle.py::test_expiry_and_reject_forged_scope": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_review_lifecycle.py::test_rescope_cancel_and_supersede": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revision_evidence.py::test_title_only_revision_rejects_old_approval_and_rejection": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops.py::test_consultation_rejection_is_not_a_closed_deal": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops.py::test_refund_and_late_correction_leave_opening_forecast_intact": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops.py::test_revops_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops.py::test_revops_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_breakdown.py::test_feedback_at_month_boundary_keeps_first_classification_and_ignores_free_text": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_breakdown.py::test_missing_link_never_gets_credit_even_when_the_plan_or_time_looks_close": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_breakdown.py::test_source_codes_never_collide_with_gap_names_and_zero_net_remains_visible": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_forecast.py::test_forecast_closes_at_vietnam_midnight_even_for_pending_reviews": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops_forecast.py::test_forecast_revision_scope_and_independent_approval": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops_forecast.py::test_forecast_variance_uses_refund_month_and_keeps_naive_benchmark": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops_reconciliation.py::test_first_close_feedback_and_privacy_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops_reconciliation.py::test_first_close_feedback_and_privacy_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_reconciliation.py::test_media_costs_and_money_movements_reconcile_without_hiding_zero_net_gaps": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_revops_service_costs.py::test_late_approval_stays_in_the_first_resolution_month": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_revops_service_costs.py::test_service_costs_postgres": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_revops_service_costs.py::test_service_costs_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_aftercare.py::test_aftercare_postgres": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_rfq_aftercare.py::test_aftercare_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_aftercare.py::test_aftercare_withdrawal_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_aftercare.py::test_cancelled_order_stops_service_and_ticket_replay": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_aftercare.py::test_early_return_without_offers_after_quote_withdrawal": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_aftercare.py::test_transfer_preserves_ticket_without_reviving_old_service_grant": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_alternatives.py::test_other_scope_and_ineligible_evidence_are_excluded_before_limiting_candidates": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_alternatives.py::test_sourced_variant_tracks_requested_quantity_and_withdrawal_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_alternatives.py::test_sourced_variant_tracks_requested_quantity_and_withdrawal_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_complaints.py::test_order_complaints_postgres": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_rfq_complaints.py::test_order_complaints_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_consultation.py::test_current_consultation_and_source_loss_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_consultation.py::test_current_consultation_and_source_loss_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_coordination.py::test_coordinate_landing_opportunities_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_coordination.py::test_coordinate_landing_opportunities_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_coordination.py::test_legacy_landing_without_explicit_consent_never_recommends_a_commercial_step": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_coordination.py::test_manual_coordination_tracks_deadline_ownership_and_grant_loss": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_coordination.py::test_manual_intake_requires_permission_and_complete_details_before_routing": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_coordination.py::test_only_open_assignments_use_the_response_deadline_and_ambiguous_times_are_invalid": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_desk_authority.py::test_new_synthetic_rfq_lineage_and_current_desk_authority": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_evidence.py::test_attribution_requires_matching_digest_plan_scope_session_and_time": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_postgres": {
+   "pg": "changed"
+  },
+  "tests/test_rfq_handoff.py::test_shared_visitor_and_sales_handoff_sqlite": {
+   "pg": "changed"
+  },
+  "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_lead_links.py::test_two_landing_rfqs_and_lead_identity_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_material_units.py::test_approved_materials_rfq_creation_and_completion": {
+   "pg": "passed",
+   "pg_cases": 5
+  },
+  "tests/test_rfq_qualification.py::test_current_acceptance_proof_survives_replay_but_not_loss_of_sales_access": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_qualification.py::test_landing_qualification_stays_specific_to_one_consented_rfq_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_qualification.py::test_landing_qualification_stays_specific_to_one_consented_rfq_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_qualification.py::test_manual_routing_never_grants_sql_on_intake_and_keeps_unrelated_roles_out": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_qualification.py::test_sandbox_acceptance_by_another_manager_is_not_sales_assignee_evidence": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_quotes.py::test_price_without_stock_stays_draft": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_quotes.py::test_versioned_landing_quotes_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rfq_quotes.py::test_versioned_landing_quotes_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_quotes.py::test_withdraw_after_approval": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_solution.py::test_ambiguous_consent_blocks_advice_before_reading_evidence": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_solution.py::test_missing_claims_and_sensitive_qualifiers_are_not_republished": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_solution.py::test_quantity_candidate_respects_selling_unit_and_never_changes_original": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_solution.py::test_rfq_solution_postgres": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_rfq_solution.py::test_rfq_solution_price_without_inventory_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_solution.py::test_rfq_solution_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_support_projection.py::test_mismatched_ticket_cannot_cross_orders": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_support_projection.py::test_support_clock_never_guesses_from_last_activity": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_support_projection.py::test_support_priority_ignores_unrelated_items_and_breaks_ties": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rfq_support_queue.py::test_support_queue_postgres": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_rfq_support_queue.py::test_support_queue_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_rival_prices.py::test_clinic_visits_in_a_package_keep_the_exact_price_and_old_quotes_are_flagged": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rival_prices.py::test_the_battlecard_compares_in_one_unit_and_a_changed_unit_or_factor_ends_the_approval": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_rival_prices.py::test_two_boxes_are_one_unit_only_after_their_contents_were_compared_and_approved": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_role_qa.py::test_labelled_role_findings": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_role_qa.py::test_seo_length_is_pinned_configuration": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_run143_together.py::test_the_set_on_the_page_and_the_case_that_is_split_are_one_catalog_record": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_capacity.py::test_missing_capacity_and_zero_capacity_are_distinct_and_do_not_block_approval": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_capacity.py::test_scoped_assumptions_follow_live_grants_and_withdrawn_evidence": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_capacity.py::test_territory_surplus_never_hides_another_shortfall_or_unallocated_revenue": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_capacity.py::test_two_accounts_in_one_normalized_territory_share_one_capacity": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_capacity.py::test_unknown_pairs_invalid_assumptions_and_forged_results_never_advance_revision": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_journey_reliability.py::test_scoped_rfq_from_marketing_to_sales_acceptance": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_demotion_then_planning_restores_only_target_submission_and_client_scope_ends_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_handoff_keeps_signed_targets_but_disables_pending_work_and_independent_review_still_applies": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_membership_change_in_both_directions_invalidates_the_planner_even_if_role_name_matches_again": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_only_managers_assign_eligible_staff_and_delegation_stays_inside_one_brand": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_reappointment_never_reactivates_revoked_request_keys_or_proposals": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_planner.py::test_sales_planner_observes_source_loss_and_cannot_propose_with_stale_evidence": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_non_revenue_kpi_and_pending_icp_cannot_seed_targets": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_only_live_distinct_companies_can_be_assigned_and_source_loss_never_revives_an_older_plan": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_picker_limit_cannot_erase_evidence_and_age_alone_can_stop_it": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_quarter_targets_keep_approved_history_until_independent_switch": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_targets_require_scoped_sources_staff_and_balanced_amounts": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sales_targets.py::test_withdrawal_blocks_current_history_and_replay_claims": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_sandbox_storage_contract.py::test_file_retires_v1_and_preserves_pre_cutover_backup": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_semantic_commercial.py::test_edited_asset_meaning": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_seo_qualifiers.py::test_channel_seo_qualifier_postgres": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_seo_qualifiers.py::test_channel_seo_qualifier_sqlite": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_service_cost_math.py::test_late_approval_uses_vietnam_midnight_and_never_offsets_order_revenue": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_service_cost_math.py::test_no_cost_evidence_differs_from_an_approved_zero": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_service_finance.py::test_service_cost_rework_and_the_unmeasured_amount_are_reconciled_per_customer": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_a_demoted_or_removed_member_loses_the_pin_at_once": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_a_direct_activation_cannot_bypass_the_pin": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_a_rollback_stops_when_the_old_fixture_or_its_adapters_changed": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_every_released_revision_can_replay_a_fixture": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_skill_packages.py::test_only_the_right_people_of_the_right_workspace_move_the_pin": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_stale_and_wrong_requests_change_nothing": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_the_pin_closes_every_other_grant_and_never_reopens_a_revoked_one": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_skill_packages.py::test_the_pin_governs_new_runs_and_the_old_fixture_runs_again_through_the_pool": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_skill_packages.py::test_upgrade_rollback_and_replay_of_the_old_fixture": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_spend_lock.py::test_a_reviewed_paid_placement_needs_the_lock_even_when_it_is_booked_without_a_cost": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_spend_lock.py::test_no_action_spends_before_its_forecast_cap_and_owner_are_locked": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_spend_lock.py::test_the_lock_ends_with_the_authority_of_its_owner_or_its_approver": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_stage3_text_is_data.py::test_instruction_like_text_and_html_tags_through_a_write_route_of_each_module_stay_text_and_grant_nothing": {
+   "pg": "passed",
+   "pg_cases": 8
+  },
+  "tests/test_storyboard_brief.py::test_same_rfq_different_brief_and_tampered_predecessor": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_storyboard_editions.py::test_equivalence_checks_cover_additional_fields_and_split_declaration_order": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_storyboard_editions.py::test_offline_hook_experiment_and_editor_handoff": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_strategy_handoff_contract.py::test_new_observation_and_explicit_editorial_selection_preserve_original_product_declaration": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_strategy_handoff_contract.py::test_unanswered_authority_and_evidence_conditions_are_actionable_holds": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_strategy_runtime_handoff.py::test_signed_holds_and_withdrawn_source": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_strategy_study.py::test_corrected_record_and_buyer_change_the_strategy_without_changing_decoder": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_strategy_study.py::test_positive_source_control_and_counterevidence": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_strategy_study.py::test_same_task_two_arms": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_support_desk.py::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_support_desk.py::test_only_this_tenant_and_this_client_see_or_change_an_incident": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_support_desk.py::test_the_sla_state_follows_the_clock_and_the_severity": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_task_stop.py::test_a_goal_is_split_into_tasks_whose_stop_is_read_before_approval_and_shown_when_reached": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_task_stop.py::test_a_plan_scheduled_from_its_time_of_use_may_stop_no_later_than_the_day_before_it": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_task_stop.py::test_a_plan_without_stops_keeps_its_digest_and_stops_after_its_last_day": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_task_stop.py::test_a_stop_that_cannot_hold_is_refused_at_proposal_and_at_approval": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_task_stop.py::test_an_accepted_task_is_done_even_when_it_was_late_and_a_rejected_one_is_not": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_task_stop.py::test_the_tasks_of_a_plan_are_read_by_the_approvers_of_its_campaign_only": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_trace_math.py::test_trace_keeps_a_running_balance_across_vietnam_midnight": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_trace_math.py::test_trace_refuses_ambiguous_receipts_or_a_corrupt_approval": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_trace_math.py::test_trace_version_tracks_scope_posting_order_and_the_opening_forecast": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_video_storyboard.py::test_conflicting_brand_policy_fails_with_receipt": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_video_storyboard.py::test_queued_storyboard_and_revised_qa": {
+   "pg": "passed",
+   "pg_cases": 3
+  },
+  "tests/test_wait_diagnostics.py::test_waits_are_scoped_read_only_and_coverage_is_explicit": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_webhooks.py::test_a_signed_webhook_is_recorded_once_and_a_replay_or_a_failure_duplicates_nothing": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_webhooks.py::test_only_the_owner_of_the_tenant_manages_endpoints_and_only_staff_read_them": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_webhooks.py::test_raw_sql_records_an_event_only_as_the_signed_receiver_and_one_effect_per_event": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_weekly_handover.py::test_a_unit_past_its_day_is_late_until_the_customer_side_accepted_it": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_weekly_handover.py::test_late_work_and_rework_are_handed_to_a_person_with_a_new_day_who_accepts": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_weekly_handover.py::test_the_receiver_the_day_and_the_week_are_checked": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_weekly_handover.py::test_work_nobody_reported_late_is_on_the_list_once_its_day_has_passed": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_weekly_report.py::test_a_customer_gets_one_weekly_report_that_is_approved_shared_and_revised_after_a_late_correction": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_weekly_report.py::test_visits_are_counted_by_the_week_they_were_asked_for_and_carry_no_money": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_weekly_report.py::test_work_past_its_day_at_the_end_of_the_week_is_an_exception": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_wf03_budget.py::test_wf03_director_budget_boundary_matches_ledger": {
+   "pg": "passed",
+   "pg_cases": 2
+  },
+  "tests/test_wf03_decision_candidate.py::test_real_scoped_manifest_and_withdrawn_source": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_wf03_shadow.py::test_counter_fails_closed": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_wf03_shadow.py::test_known_regression": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_work_order_context.py::test_every_workflow_can_prepare_a_draft": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_work_order_delay.py::test_a_forward_plan_moves_too_and_a_new_approved_revision_starts_from_the_planned_days": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_work_order_delay.py::test_a_late_input_moves_the_work_that_depends_on_it_in_a_plan_scheduled_from_its_time_of_use": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_work_order_delay.py::test_the_dependency_map_is_acyclic_and_ends_at_the_calendar": {
+   "pg": "passed",
+   "pg_cases": 0
+  },
+  "tests/test_workforce.py::test_checkpoint_fencing_retries_and_failure": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_workspace_switch.py::test_a_client_reader_switches_and_a_withdrawn_workspace_leaves_the_open_session": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_workspace_switch.py::test_after_the_switch_nothing_of_the_previous_workspace_opens_or_can_be_used": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_workspace_switch.py::test_switch_changes_sources_and_brands_to_the_right_owner_in_one_session": {
+   "pg": "passed",
+   "pg_cases": 1
+  },
+  "tests/test_workspace_switch.py::test_work_and_rights_follow_the_chosen_workspace": {
+   "pg": "passed",
+   "pg_cases": 1
+  }
+ }
+}

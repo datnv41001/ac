@@ -194,6 +194,8 @@ Quy đổi L0–L6 vào tám trạng thái dưới đây theo từng năng lực
 
 ## Cách đối chiếu các bảng lịch sử
 
+Mức hiện hành của từng module, vai trò và workflow nằm ở [báo cáo sẵn sàng phát hành](AMC-RELEASE-READINESS.md), tính từ kết quả chạy phép thử. Khi hai nơi khác nhau, dùng báo cáo đó. Ví dụ: AGY-03 ở đây ghi «Đặc tả» tại mốc #48, nay đã có mã và phép thử trong sandbox. MKT-20 nay đã có màn hình bản dịch.
+
 Các bảng 49 module, 37 vai trò và 24 workflow bên dưới ghi **main tại PR #48**. Đọc cùng bảng thay đổi ở trên để xác định trạng thái hiện tại. Trong các bảng lịch sử, **Thành phần** có nghĩa phần việc ghi ở dòng đó đã có mã tại mốc #48. Liên kết chỉ rõ mã, ca thử hoặc biên nhận hiện có. **Đặc tả** có nghĩa sổ này mới xác nhận được yêu cầu ở phạm vi nêu. Cả hai nhãn đều giữ mở quyết định nghiệp vụ toàn hàng. Thử kỹ thuật và tích hợp được ghi riêng cho đúng phiên bản.
 
 ## 49 module

@@ -39,7 +39,7 @@ AIRC v3 chỉ được sử dụng trên fixture tổng hợp. Kiểm định đ
 
 Engineering review tooling remains fixture-only. Production and autonomous real-repository review are still on hold pending independent host isolation, signing-key custody, and domain-quality gates. [Runtime boundary](../engineering/airc500/RUNTIME-HARDENING.md) · [Measured fixture evaluation](../engineering/airc500/QUALITY-EVALUATION.md).
 
-**Current status: NO-GO for production.** The bootstrap is intentionally safe for local development and demonstrates scoped API behavior; it is not a commercial service.
+**Current status: NO-GO for production.** Level of every module, role and workflow, with its open gates: [release readiness](AMC-RELEASE-READINESS.md). The bootstrap is intentionally safe for local development and demonstrates scoped API behavior; it is not a commercial service.
 
 Schema 3 introduced PostgreSQL row policies for client delivery. At the PR #48 baseline the schema is v26, with Business v3, C3 v5 and sandbox ops/2. The unchecked gates below cover the entire product. An internal control can have passing tests while the broader production gate remains open. [Current scope and evidence](IMPLEMENTATION_STATUS.md) · [Handoff](../HANDOFF.md)
 
@@ -79,7 +79,7 @@ Checklist tiếp theo ghi điều kiện phát hành. Để đóng một mục, 
 - The reviewed migration runner and tested upgrade paths cover the supported development schema. Production backup custody, restore drills in the target environment and operational signoff remain release gates. [Migration runner](../migrations/apply.py) · [Writer cutover](evaluation/sandbox-operations/CUTOVER.md)
 - The global catalog declares 37 logical roles. Named profiles execute a measured subset on authorized jobs. See the [register](IMPLEMENTATION_STATUS.md) for role and workflow evidence.
 - Campaign `plan` creates 7 deterministic placeholder tasks. It is **not** a running multi-agent workflow.
-- Audit events are app-managed, not immutable or cryptographically sealed. No PII retention policy yet.
+- Audit events are app-managed. An approver can seal them with a hash chain and check the chain afterwards ([code](../app/audit_seals.py), [test](../tests/test_audit_seals.py)). Events after the last seal are not protected, and there is no screen for it. No PII retention policy yet.
 - No test that can certify an AI provider's data retention terms or guarantee content rights.
 
 ## Mandatory negative tests to add
