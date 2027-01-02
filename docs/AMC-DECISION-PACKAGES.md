@@ -14,6 +14,7 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | XD-06 | Nâng bản ghim có bản vá bảo mật; khóa gói bằng mã băm | Đủ dữ liệu; chờ quyết |
 | XD-07 | Kho GitHub đang công khai, có khóa của lab | Đủ dữ liệu; chờ quyết, nên làm sớm |
 | XD-08 | Điều phối nhiều đội, quyền Git và CI cho V2.0 | MS147 đã áp dụng quy chế trong repo. Quyền Git từ xa và CI cần xác minh riêng |
+| XD-09 | Tạm ngưng một tổ chức | Đủ dữ liệu; chờ quyết. Đề xuất: ghi «chưa áp dụng» cho tới trước khi nhận tổ chức bên ngoài đầu tiên |
 
 ## XD-01 · Sao lưu ngoài ổ đĩa
 
@@ -125,6 +126,57 @@ Mỗi gói có 11 trường: vấn đề; vì sao quyền hiện tại không đ
 | Điều kiện dừng | Sai repo hoặc chủ sở hữu, quyền không rõ, khóa không hợp lệ, có bí mật, rủi ro mất dữ liệu, vượt trần hoặc không kiểm chứng được kết quả. |
 | Rollback | Trước khi cập nhật, giữ nguyên main và chứng cứ từng đội. Sau khi tích hợp, chỉ hoàn nguyên bằng commit đã duyệt đúng thẩm quyền. Thu quyền tạm, dùng lại cơ chế một người ghi. |
 | Việc tiếp tục được khi chưa duyệt | Nghiên cứu, phản biện và đọc song song. Một người có khóa tiếp tục AD-13, kiểm thử và backup main cục bộ. |
+
+## XD-09 · Tạm ngưng một tổ chức (AD-52)
+
+Đọc mã tại `cb3cdda4`. Chưa có dòng mã nào được viết cho gói này. «Tổ chức» là một không gian làm việc riêng, trong mã gọi là tenant.
+
+**Việc cần chủ dự án trả lời.** Đã cần khả năng tạm ngưng một tổ chức chưa? Nếu có: ai được tạm ngưng, ai được mở lại, và trong lúc đó chủ tổ chức có được xem và xuất dữ liệu của mình không?
+
+| Trường | Nội dung |
+|---|---|
+| Vấn đề | Danh sách phép thử âm bắt buộc, dòng 6, đòi «tổ chức bị tạm ngưng» phải bị từ chối mọi thao tác. Sản phẩm chưa có trạng thái này: bảng tổ chức chỉ có mã, tên, chế độ và ngày tạo (`app/models.py:37`). Muốn dừng một tổ chức hôm nay chỉ có cách bỏ từng thành viên và từng thiết bị. Cách đó không dừng được bộ nhận webhook và khó mở lại đúng như cũ. |
+| Vì sao quyền hiện tại không đủ | Đây là quyết định kinh doanh: ai có quyền chặn công việc của một tổ chức, vì lý do gì, dữ liệu của họ ra sao. Nó cũng cần thêm một vai trò vận hành đứng trên các tổ chức. Sản phẩm chưa có vai trò đó, và vòng tự động không tự tạo quyền mới. |
+| Phương án | **A. Ghi «chưa áp dụng».** Không đổi mã. Dòng 6 giữ phần còn thiếu, cổng phát hành cho bên ngoài vẫn mở. Làm B trước khi nhận tổ chức bên ngoài đầu tiên.<br>**B. Thêm trạng thái tạm ngưng, chủ tổ chức còn xem và xuất được.** Mọi lệnh ghi bị từ chối. Thành viên khác không vào được. Chủ sở hữu chỉ xem và xuất.<br>**C. Khóa hoàn toàn.** Không ai đọc hay ghi, kể cả chủ sở hữu. Muốn lấy dữ liệu phải nhờ người vận hành. |
+| Phương án đề xuất | **A bây giờ, B trước khi nhận tổ chức bên ngoài đầu tiên.** Hiện sản phẩm phục vụ phòng marketing của chính chủ dự án, chưa có ai để tạm ngưng. Làm sớm là sửa cổng quyền chung của toàn hệ thống mà chưa ai dùng. Không chọn C vì người dùng mất đường lấy dữ liệu của chính họ.<br>Khi làm B, đề xuất: người vận hành nền tảng tạm ngưng và mở lại, bắt buộc ghi lý do; người mở lại khác người tạm ngưng; chủ tổ chức không tự mở lại được. |
+| Chi phí | A: không. B: không tốn tiền mua ngoài; cần một migration, sửa các điểm ở bảng dưới và một bộ phép thử trên cả hai cơ sở dữ liệu. Thời gian làm chưa đo. |
+| Rủi ro | A: nếu quên điều kiện, tổ chức bên ngoài vào mà không có cách dừng khẩn cấp. Chặn bằng cách để cổng này mở trong báo cáo phát hành.<br>B: sót một đường đi vòng thì tổ chức «đã ngưng» vẫn chạy việc hoặc tốn tiền; khóa nhầm thì cả tổ chức dừng việc; một người thuộc hai tổ chức có thể bị đăng xuất oan nếu thu hồi phiên. |
+| Phạm vi quyền cần bổ sung | A: chủ dự án đồng ý ghi «chưa áp dụng» kèm điều kiện mở lại. B: cho phép thêm vai trò người vận hành nền tảng, một migration trên lab, và sửa hàm quyền dùng chung trong cơ sở dữ liệu. |
+| Tiêu chí nghiệm thu | A: dòng 6 có dòng bổ sung ghi quyết định, ngày và điều kiện mở lại; báo cáo phát hành vẫn ghi cổng này chưa đạt. B: đạt hết danh sách phép thử bên dưới trên SQLite và PostgreSQL. |
+| Điều kiện dừng | Dừng B nếu còn một đường ghi không kiểm trạng thái, nếu phải nới một chính sách theo dòng đang có, hoặc nếu phải sửa tệp đóng băng mà chưa kiểm định lại. |
+| Rollback | A: không có gì để lùi. B: mở lại mọi tổ chức trước, rồi hoàn nguyên mã; cột và lịch sử tạm ngưng giữ nguyên, không xóa. Migration chỉ thêm, nên mã cũ vẫn chạy. |
+| Việc tiếp tục được khi chưa duyệt | Mọi việc khác. Các phần còn lại của dòng 6 đã có phép thử: thiết bị bị thu hồi, ngân sách bằng không, duyệt hết hạn. |
+
+### Nếu chọn B: cái gì bị từ chối, cái gì còn chạy
+
+| Phần | Khi tạm ngưng | Chỗ phải sửa |
+|---|---|---|
+| Thao tác ghi của nhân viên | Từ chối bằng cùng câu trả lời 404 như người ngoài | `require_tenant` ở `app/security.py:93`. Đếm được 442 đường gọi; 416 đường mang mã tổ chức và cần đăng nhập, gồm 234 ghi và 182 đọc. |
+| Xem và xuất | Chỉ chủ sở hữu, chỉ đọc. Cần rà riêng các đường đọc có ghi nhật ký hoặc đòi quyền quản trị | Cùng hàm trên và `amc_acl.member_role` ở `migrations/002_client_isolation.sql:24`. |
+| Khách của tổ chức | Không vào được cổng khách và liên kết đã chia sẻ | `amc_acl.client_scope` ở `migrations/002_client_isolation.sql:30`. |
+| Chính sách theo dòng của PostgreSQL | Phải chặn cả khi bỏ qua API | `member_role(` xuất hiện 184 lần trong 35 tệp migration, nên sửa một hàm là tới phần lớn. Còn 34 chỗ đọc thẳng bảng thành viên phải rà tay. |
+| Mã đọc thẳng bảng thành viên | Phải kiểm thêm trạng thái | `app/delivery.py:207`, `app/delivery.py:355`, `app/change_points.py:190`, `app/account_owner.py:81`, `app/knowledge_target.py:48`, `app/weekly_report.py:113`. |
+| Lời mời | Không gửi và không nhận được lời mời mới | `app/recipients.py:152`, `app/recipients.py:231`. |
+| Phiên đăng nhập | **Không thu hồi.** Phiên thuộc về người, một người có thể ở nhiều tổ chức. Tổ chức bị ngưng vẫn hiện trong danh sách, kèm nhãn | Danh sách ở `app/main.py:251`; phiên ở `app/session_state.py:118`. |
+| Việc AI đang chờ | Không cấp lượt mới. Lượt đang chạy được kết sổ chi phí rồi bỏ kết quả | `app/workforce_worker.py:41`, `app/pool_dispatch.py:32`, `amc_ops.candidates()` bản mới nhất ở `migrations/product_guide.sql:175`. Các đường này không đi qua `require_tenant`. |
+| Công cụ của tác nhân AI | Từ chối | `app/tool_broker.py:467`, xác thực riêng, không có người dùng. |
+| Webhook gửi tới | Từ chối, không ghi sự kiện, trả lời để nhà cung cấp gửi lại sau. Đối chiếu khi mở lại | `accept` ở `app/webhooks.py:207`; bộ nhận không có người dùng. |
+| Thanh toán | Không tạo hóa đơn, không chạy lịch nhắc. Khoản đã nhận không bị xóa | `app/billing_callbacks.py:41`, `app/billing_payments.py:608`. |
+| Lưu vết | Mỗi lần tạm ngưng, mở lại có người, lý do, giờ; chỉ thêm, không sửa | Bảng mới trong migration. |
+
+### Danh sách phép thử phải có trước khi coi B là xong
+
+1. Mỗi đường ghi trong danh sách 234 đường trả 404 và số dòng của mọi bảng không đổi.
+2. Nhân viên, người xem, khách của tổ chức bị từ chối cả đọc. Chủ sở hữu đọc và xuất được, không ghi được.
+3. Truy vấn SQL trực tiếp bằng vai trò ứng dụng không ghi được dòng nào, không qua API.
+4. Tạm ngưng đúng lúc một lệnh ghi đang chạy: lệnh xong trước hoặc bị từ chối, không có trạng thái nửa chừng.
+5. Bộ cấp việc không chọn tổ chức bị ngưng. Lượt đang chạy không lưu được kết quả, chi phí vẫn vào sổ.
+6. Webhook có chữ ký đúng không tạo sự kiện. Gửi lại sau khi mở thì ghi đúng một lần.
+7. Liên kết chia sẻ, lời mời và phiên công cụ cấp trước đó đều bị từ chối.
+8. Người thuộc hai tổ chức vẫn làm việc bình thường ở tổ chức còn lại, không bị đăng xuất.
+9. Chủ tổ chức, quản trị của tổ chức và tổ chức khác không tạm ngưng hay mở lại được.
+10. Mở lại thì đúng những quyền cũ quay về. Thiết bị và lời mời đã thu hồi trước đó không sống lại.
+11. Không đọc được trạng thái thì coi như đang bị ngưng.
 
 ## Số đo máy phát triển
 
