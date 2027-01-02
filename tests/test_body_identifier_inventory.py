@@ -217,6 +217,16 @@ PINNED = {
         "case",
         "marks.criterion",
     ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders": (
+        "replaces",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/check": (
+        "replaces",
+    ),
+    "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/store-orders/matches": (
+        "campaign_id",
+        "rfq_id",
+    ),
     "POST /api/tenants/{tenant_id}/clients/{client_id}/brands/{brand_id}/figures": (
         "corrects.id",
     ),
