@@ -5,6 +5,8 @@ from pathlib import Path
 from time import monotonic, sleep
 from contextlib import contextmanager
 
+from greenlet import getcurrent
+
 from app import product_guide_runtime as guide
 from app.pool_worker import report, run_job
 from knowledge_fixtures import accepted
@@ -88,12 +90,16 @@ def advance_guide(ctx, *, fail_first=False, before_report=None):
     worker = lab.workers[0]
     attempts = []
     for stage in ["director", "content", "content"] if fail_first else ["director", "content"]:
-        assert worker.take() is None
+        # This worker has nothing before a dispatcher ran. Two organisations that are swept side by side have one each, and a dispatcher
+        # serves the whole database: the other one's may have handed this job out already, and ours may hand out theirs first.
+        job = worker.take()
+        assert job is None or getcurrent().parent is not None
         deadline = monotonic() + 12
-        while not (job := worker.take()):  # the dispatcher serves the whole database: what it handed out may be for another organisation's worker
+        while not job:
             assert monotonic() < deadline, f"No eligible {stage} attempt after {len(attempts)} closed attempts"
             if not lab.dispatch():
                 sleep(0.2)
+            job = worker.take()
         if stage == "director":
             assert job["body"].get("local_adapter") == guide.DIRECTOR
             result = run_job(lab.config, job["body"])
