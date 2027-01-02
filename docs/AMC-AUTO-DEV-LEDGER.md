@@ -12,9 +12,9 @@
 | HEAD của `main` | Đọc `git rev-parse HEAD` và nhật ký A, mã nguồn gần nhất ở biên nhận. Không dùng SHA nền làm HEAD hiện hành. |
 | Milestone | M1 và M3 có bằng chứng L3 trong lab. M2 còn mở. V2.0 kế thừa, mở rộng Marketing, Sales và RevOps trên [P00–P12](AMC-ROADMAP.md#ms146). |
 | Hạng mục đang làm | AD-39 · IN_PROGRESS. Còn AD-51(b), M2, H801 và V2. |
-| Việc kế | AD-39 · Kiểm SHA và CI. Tìm bản khách đã phản hồi theo khách hàng ngoài 100 tài liệu mới nhất. Kiểm duyệt theo quyền và sau khi gửi lại. |
-| Lượt trước | MS209 · 35855dd3f5 · [Đúng bản giao](DEVELOPMENT.md#đúng-bản-giao-ms209). Xem A–D. |
-| Phụ thuộc | Đọc app/handoff_outcome.py, app/static/handoff-desk.js, tests/test_handoff_outcome.py và tests/browser_review_scope.py. Cập nhật phiếu AD-39. Giữ cổng mô hình. |
+| Việc kế | AD-39 · Kiểm SHA và CI. Lọc bản khách trả sửa và bản quá hạn theo khách hàng. Kiểm mốc hết hạn, bản đã gửi lại, quyền đọc và phân trang. |
+| Lượt trước | MS210 · 731339ae43 · [Tìm phản hồi](DEVELOPMENT.md#tìm-phản-hồi-ms210). Xem A–D. |
+| Phụ thuộc | Đọc app/handoff_outcome.py, app/static/handoff-desk.js, tests/test_handoff_outcome.py và tests/browser_handoff_search.py. Cập nhật phiếu AD-39. Giữ cổng mô hình. |
 | Chờ chủ dự án | XD-08 đã chuyển quy chế trong Git. Quyền ghi remote, chính sách nhánh, ngân sách CI, quyền dữ liệu, lịch bên ngoài và phát hành cần xác minh riêng. Xem mục 10. |
 | Blocker | Kết nối Codex chỉ đọc, origin trên máy nguồn trỏ thư mục khác. Kiểm lại quyền và SHA cho mỗi phiên. Chưa được phát hành. |
 | Sàn test | MS185 · c70e414b25 · 2205 đạt, 1212 bỏ qua, 0 lỗi, 43 subtest. PG đạt riêng. Xem D. |
@@ -151,7 +151,7 @@ Trạng thái: `OPEN` chưa làm · `IN_PROGRESS` đang làm · `DONE` · `BLOCK
 | AD-36 | 4 · Hoàn tất gói XD-02 "model mạnh hơn và phần cứng": so local, API, hybrid theo phần cứng, chất lượng, chi phí, quyền truy cập; tra giá hiện hành và ghi nguồn | Gói 11 trường đủ số đo; một dòng ở mục 10. Lượt 23:42: mở phiếu ở mục 8; ghi số đo nền và thông số máy. Lượt 00:01: tra giá có nguồn, điền số vào gói XD-02, tính cỡ chi phí; lượt 00:10 ngày 12/12/2026: gắn tên model cho giá OpenAI, trích bảng giá Gemini, điền nốt gói, kiểm lại số bằng script; đóng ở mức L2 | DONE |
 | AD-37 | 4 · Phân loại sâu phần test bỏ qua còn lại sau kiểm kê: tầm quan trọng theo module, điều kiện chạy, test quan trọng nên đưa vào bộ mặc định | Bảng phân loại và quyết định từng nhóm | OPEN |
 | AD-38 | 4 · Kiểm kê ngoài mẫu pytest | [MS198](AMC-TEST-DISCOVERY.md) · 198 tệp. Chưa thấy cổng cho 50 tệp có phép thử. | DONE |
-| AD-39 | 1 · Vòng đời run và màn bàn giao sau khi chia sẻ: run chuyển trạng thái khi tài liệu của nó được duyệt và chia sẻ; khối `provenance` của `GET …/content-handoff` có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận | Phép thử bộ mặc định: mắt xích `run_state_reflects_result` của công cụ kiểm chuỗi không còn thiếu; khối `provenance` nêu đủ ba mắt xích; lượt 144: khối nguồn gốc và kết quả sau khi khách quyết định đã hiện ở màn bàn giao; [MS203](AMC-STRATEGY-PROVENANCE-EVIDENCE.md) kiểm 7 trường trên dữ liệu giả và API lab. Trạng thái lưu giữ awaiting_qa. [MS209](DEVELOPMENT.md#đúng-bản-giao-ms209) kiểm khách, tài liệu và phản hồi khi trùng tên hoặc phiên bản. Còn tìm theo khách ngoài 100 bản và tái lập chuỗi với mô hình đã ghim. | IN_PROGRESS |
+| AD-39 | 1 · Vòng đời run và màn bàn giao sau khi chia sẻ: run chuyển trạng thái khi tài liệu của nó được duyệt và chia sẻ; khối `provenance` của `GET …/content-handoff` có kế hoạch đã duyệt, biên nhận xếp việc và bản người nhận | Phép thử bộ mặc định: mắt xích `run_state_reflects_result` của công cụ kiểm chuỗi không còn thiếu; khối `provenance` nêu đủ ba mắt xích; lượt 144: khối nguồn gốc và kết quả sau khi khách quyết định đã hiện ở màn bàn giao; [MS203](AMC-STRATEGY-PROVENANCE-EVIDENCE.md) kiểm 7 trường trên dữ liệu giả và API lab. Trạng thái lưu giữ awaiting_qa. [MS209](DEVELOPMENT.md#đúng-bản-giao-ms209) kiểm khách, tài liệu và phản hồi khi trùng tên hoặc phiên bản. [MS210](DEVELOPMENT.md#tìm-phản-hồi-ms210) tìm theo khách ngoài 100 bản. Còn lọc theo trạng thái và tái lập chuỗi với mô hình đã ghim. | IN_PROGRESS |
 | AD-40 | 2 · Phép thử quyền đọc kế hoạch của người nhận bản chia sẻ: ghi nhận hành vi hiện tại vào bộ mặc định (chỉ thấy sáu trường công khai; kho kế hoạch chỉ nhận bốn vai trò nội bộ owner, admin, editor, viewer) và đề xuất nếu chủ dự án muốn khác | Phép thử đạt trên SQLite và PostgreSQL; câu hỏi ở mục 11 được chủ dự án trả lời hoặc ghi là đang chờ; đóng ở mức L3 trong lab ở lượt 144: phép thử ghi hành vi hiện tại, khách chỉ đọc sáu trường công khai của kế hoạch; câu hỏi có muốn khác hay không vẫn chờ chủ dự án ở mục 11 | DONE |
 | AD-41 | 2 · Chạy các kiểm tra nâng cấp và phục hồi `tests/check_*.py` với lược đồ 27, trên một cơ sở dữ liệu tạm trong container lab, sau khi đọc kỹ phạm vi `docker exec` của từng script | Bảng script → kết quả → phạm vi thao tác; không chạm cơ sở dữ liệu chứa bằng chứng; script nào không chạy được thì ghi lý do | OPEN |
 | AD-42 | 1 · Khách duyệt hoặc từ chối bản bàn giao: admin cấp quyền qua `PUT …/members/<uid>/review-rights`, khách nhận, bình luận, quyết định; kết quả về agency | Phép thử hành trình đạt ở 1440 px và 390 px, tải lại vẫn đúng; trạng thái bản ghi đổi đúng; đóng ở mức L3 trong lab ở lượt 144: khách duyệt, yêu cầu sửa hoặc từ chối, agency thấy kết quả và mở bản cần sửa; thử trên trình duyệt ở 1440 px và 390 px | DONE |
@@ -191,7 +191,7 @@ Module ở giai đoạn 3 làm theo đúng tín hiệu nghiệm thu ở [danh m�
 
 | Việc | Chủ sở hữu và phụ thuộc | Phạm vi và trạng thái | Cổng tiếp theo |
 |---|---|---|---|
-| AD-39 / Bàn giao | Sản phẩm và QA | MS209 35855dd3f5 kiểm hai khách trùng tên tài liệu, hai biên nhận và tải lại. | Tìm phản hồi cũ theo khách. |
+| AD-39 / Bàn giao | Sản phẩm và QA | MS210 731339ae43 kiểm tìm quyết định ở bản thứ 101. | Lọc trả sửa và quá hạn. |
 | P06 / SLA | Sales và QA | MS149 5dee1baccb tích hợp local | Tách thời gian từ giao đầu với lần giao hiện tại, chờ chính sách lịch và hạn. |
 | WF-07 | Marketing và QA | MS150 7e937451de tích hợp local | Đã kiểm sửa, duyệt lại, cổng khách và bàn giao Sales thử. |
 | WF-22 | Nền tảng, Knowledge và QA | MS154 318b387c6d tích hợp local | Đổi điều phối, cùng máy. Chưa mở quyền phục hồi. |
@@ -232,25 +232,27 @@ Phiếu mở ở lượt 145 ngày 26/12/2026, trước khi mã của lượt v�
 
 MS208 · bc62231656 · AD-26 và AD-27 đã chuyển sang [lưu trữ E](AMC-AUTO-DEV-ARCHIVE.md#ms208--kiểm-kê-và-tổng-quan).
 
-### AD-39 · Đúng bản khi trùng tên · MS209
+[Phiếu MS209](AMC-AUTO-DEV-ARCHIVE.md#phiếu-ms209).
+
+### AD-39 · Tìm phản hồi cũ · MS210
 
 | Trường | Nội dung |
 |---|---|
-| 1. Task ID | MS209 · AD-39. Điều phối ghi main, test203 soạn tình huống ngoài cây, quality203 và handoff203 rà quyền và giao diện. |
-| 2. Background | Hai khách có bản giao cùng tiêu đề và phiên bản. Đổi bản trên màn duyệt chưa đổi mã liên kết khi tải lại. |
-| 3. Business objective | Agency chọn đúng tài liệu, xem lý do trả sửa của đúng khách và đưa về bản làm việc tương ứng. |
-| 4. Canonical references | Mục 7, AMC-UX-INVENTORY.md, AMC-STYLE-GUIDE.md, app/delivery.py và app/handoff_outcome.py. |
-| 5. Current baseline commit | datnv41001/ac 67fb0b9b9affd278e5d632e76b9e7ff006debcc2 · CI #510. |
-| 6. Scope | app/static, tests/browser_review_scope.py, CI Chromium và hướng dẫn. |
-| 7. Non-scope | Không mở quyền, không chạy mô hình, không thay giao thức duyệt. |
-| 8. Functional requirements | Phân biệt theo khách, thương hiệu, chiến dịch và mã bản giao. Bảo toàn bản đã chọn khi tải lại. |
-| 9. Technical constraints | Dùng tập dữ liệu đã cấp quyền và mã đầy đủ khi thao tác. Không nối bằng tên hoặc nội dung. |
-| 10. Acceptance | Hai khách cùng trạng thái, bản 1 và tên, hai phản hồi. Kiểm trước và sau tải lại. |
-| 11. Test plan | Chromium 1440, 820 và 390 px, hai giao diện, bàn phím, phong cách. SQLite và PostgreSQL giới hạn ở bàn giao và quyền. |
-| 12. Security requirements | Không rò dữ liệu giữa khách, loại kết quả đến trễ, giữ nguyên cổng QA. |
-| 13. Dependencies | CI #510 đạt. Đã tích hợp 35855dd3f5 sau phản biện và kiểm SHA. 42 ca đạt. Tiếp tục tìm phản hồi cũ. |
-| 14. Budget | Lab giả lập, không chi tiền hoặc gọi mô hình. CI theo lần đẩy. |
-| 15. Stop, rollback, handoff | Dừng khi lệch quyền, khóa hoặc SHA. Lùi 67fb0b9b. Xem evidence/AD-39/MS209. |
+| 1. Task ID | MS210 · AD-39. Điều phối ghi main, quality203 truy vấn, test203 ca API, handoff203 giao diện. Bản nháp ngoài repo. |
+| 2. Background | Danh sách chỉ có 100 tài liệu, không có cách tìm bản cũ theo khách. |
+| 3. Business objective | Nhân viên tìm đúng ý kiến và mở biên nhận gốc khi đã gửi lại. |
+| 4. Canonical references | Mục 7, AMC-STYLE-GUIDE.md, handoff_outcome.py, text_search.py. |
+| 5. Current baseline commit | fcdb4078332ab7f55872b9ea704a4d32550e6543 · CI #511. |
+| 6. Scope | GET handoffs, màn Bản giao, kiểm thử, CI và hướng dẫn. |
+| 7. Non-scope | Không đổi schema, cổng khách, quyền hoặc dữ liệu thật. |
+| 8. Functional requirements | Chọn khách, tìm tiêu đề hoặc ý kiến quyết định mới nhất, tải thêm, xóa lọc. |
+| 9. Technical constraints | Lọc trước khi giới hạn, ưu tiên trả sửa, khóa phụ duy nhất. |
+| 10. Acceptance | Tìm bản thứ 101, phân biệt hai khách, tải lại và mở đúng biên nhận. |
+| 11. Test plan | SQLite, PostgreSQL lab, Chromium 390/820/1440 sáng tối, kiểm phong cách. |
+| 12. Security requirements | Cách ly tenant và khách, kiểm lại quyền và con trỏ, bỏ phản hồi muộn. |
+| 13. Dependencies | Đã tích hợp 731339ae43 sau phản biện và kiểm SHA. 34 ca đạt. Tiếp theo lọc trả sửa, quá hạn. |
+| 14. Budget | Dữ liệu giả, không gọi mô hình hay chi tiền, CI theo push. |
+| 15. Stop, rollback, handoff | Dừng nếu sai quyền hoặc SHA. Lùi fcdb4078. Bằng chứng AD-39/MS210. |
 
 ### AD-35 · Benchmark WF-03 với model trình diễn trên 10 brief, sau cổng đo của AD-46
 
@@ -385,7 +387,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 
 | Rủi ro | Ảnh hưởng | Chủ quyết định | Trạng thái |
 |---|---|---|---|
-| MS209 · [CI #510](https://github.com/datnv41001/ac/actions/runs/53147123730) | Đạt. | RevOps | Kiểm SHA và biên nhận ngoài Git. |
+| MS210 · [CI #511](https://github.com/datnv41001/ac/actions/runs/53151916694) | Đạt. | RevOps | Kiểm SHA và biên nhận ngoài Git. |
 | MS154 · R71-01 | Phục hồi thật BLOCKED. Không phát hiện toàn bộ tệp cùng lùi mốc | Chủ Knowledge, DBA và PO | Cần nguồn và mốc độc lập, khóa ghi, cách ly, kiểm sau mất máy, đối soát thật và phê duyệt riêng. |
 | MS150 · WF-07 | Đề xuất có thể dài hơn đoạn hiển thị, có thể bị viết lại bên ngoài | Marketing và Sales | So điều kiện với nguồn trước khi tư vấn. Chỉ kiểm được bản giao và HTML thử. |
 | MS149 · P06 | Mốc nghiệp vụ có thể nhập muộn, số lần kiểm quyền tăng theo người nhận | RevOps và nền tảng | Kiểm tải lớn trước triển khai. Không tự gắn hạn hay suy quyền từ khả năng nhận việc. |
@@ -421,7 +423,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 | Lịch đã bật lại nhưng chưa có lượt định kỳ nào làm việc tới nơi | Lịch chạy mà không ra việc thật | Vòng tự động điền, chủ dự án đối chiếu 12 điểm ở lưu trữ phần F | Đã xử lý: lượt định kỳ 11:43 làm việc tới nơi, ghi ở cột Lượt 1 của lưu trữ phần F |
 | Bản ghi lượt của ứng dụng không phản ánh kết quả làm việc: lượt 09:33 là BUSY nhưng ghi `running`; hai lượt 09:48 và 10:03 bị dừng nhưng ghi `succeeded` | Không dùng được để đếm tiến triển | Vòng tự động | Đã xử lý: bộ đếm riêng ở mục 0 |
 | Máy chỉ có một ổ đĩa, còn 16,6 GB trống (11/12/2026); tải trọng số hoặc image mới có thể vượt sàn 10 GB | Không đủ chỗ cho model mạnh hơn | Chủ dự án (XD-01, XD-02) | Mở |
-| MS209 · datnv41001, GitHub 67fb0b9b trước MS209. | Bản sao cùng ổ, còn lịch sử cũ. | Chủ dự án | Mở |
+| MS210 · datnv41001, GitHub fcdb4078 trước MS210. | Bản sao cùng ổ, còn lịch sử cũ. | Chủ dự án | Mở |
 | Fixture hiện có thiên về một ngành (gỗ, Mộc) | Hệ thống bị tối ưu riêng cho một ngành | Vòng tự động | AD-31 |
 | Lịch 15 phút tiêu hao hạn mức gói | Hết hạn giữa chừng | Chủ dự án (tạm dừng) | Mở |
 | Đã xác minh liên kết nghiên cứu ở MS198 | Kiểm lại nếu đổi đường dẫn | Điều phối | Đóng AD-29 |
@@ -451,7 +453,7 @@ Rủi ro: điều chưa xảy ra nhưng có thể làm hỏng kết quả hoặc
 | Bản ghim PostgreSQL, Starlette và SQLAlchemy đứng sau bản vá bảo mật đã công bố; Pillow 13.0.0 có một thông báo mức vừa (lượt 144) | Lớp tách khách hàng thứ hai có thể yếu hơn mong đợi khi kẻ tấn công đã chạy được SQL | Chủ dự án (tải gói và image) | Mở. Gói XD-06 |
 | Đã lọc giá trị nhập trong 422 | Cần kiểm các đường lỗi khác | Kỹ thuật | Mở AD-15 |
 | Kế hoạch chiến dịch thiếu KPI chính vẫn duyệt được, trái đầu ra của WF-04 (lượt 144) | Chiến dịch chạy mà không có thước đo chính | Vòng tự động | Mở. Ghi ở ma trận workflow |
-| MS209 · Phản hồi theo tài liệu | Màn bàn giao chỉ trả 100 tài liệu. | AD-39 | Mở. Kiểm cả bản có quyền đọc hạn chế. |
+| MS210 · Phản hồi theo tài liệu | Đã phân trang. Danh sách có thể đổi thứ tự khi người khác phản hồi. | AD-39 | Làm mới để đọc lại. Cần kiểm mốc hết hạn. |
 | MS208 · Đọc sổ. | Nguồn rời. | Sales | Cần xác nhận thật. |
 | MS180 · Tổng. | Bù trừ. | RevOps | Xem cả trị tuyệt đối. |
 | MS179 · Kỳ mở. | Ròng có thể đổi. | RevOps | Ghi tạm tính. |
@@ -507,7 +509,7 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Mục | Trạng thái |
 |---|---|
 | Giai đoạn | P00–P12 tích hợp Marketing và Sales. Xem mục 0 và 9. |
-| Hạng mục của vòng tự động | MS209 · 62 hạng mục (AD-00 đến AD-61) theo mục 7. DONE 40, OPEN 12, IN_PROGRESS 6, BLOCKED-OWNER 4 (AD-35, AD-49, AD-50 và AD-51). |
+| Hạng mục của vòng tự động | MS210 · 62 hạng mục (AD-00 đến AD-61) theo mục 7. DONE 40, OPEN 12, IN_PROGRESS 6, BLOCKED-OWNER 4 (AD-35, AD-49, AD-50 và AD-51). |
 | Kiểm thử | Xem sàn mục 0 và lưu trữ D. |
 | Phạm vi | Giữ V1 49/37/24. Thiết kế V2 55/42/30. Năm vai trò bổ sung không có binding. Xem [đối chiếu](COMPANY-V2.md). |
 | Năng lực theo vai trò AI | Director, Research, Strategy, Content, SEO, Storyboard có adapter thật theo từng phiên bản workflow; 31 vai trò V1 chưa có binding. Chi tiết ở `docs/evaluation/DEPARTMENT-CAPABILITY-REGISTER.md`; AD-30 |
@@ -515,13 +517,13 @@ Cập nhật từ trạng thái hạng mục và các ma trận đã có; không
 | Mức trưởng thành | Tối đa L3 trong phòng lab; L4 đến L6 cần người dùng thật và quyền |
 | Khối lượng được kiểm chứng | AI-qualified static editorial 4; AI-qualified runtime 0; Business-accepted Marketing Work Units 0 |
 | Chất lượng đầu ra | Đã đo trong repo bằng agent AI: 0/8 bản của model trình diễn dùng được ngay trên tám brief, bản tất định 2/8 (`docs/evaluation/c3-product-v2/RESULTS.md`); 0/10 trên mười brief đại diện (`docs/evaluation/C3-QUALITY-RESULTS.md`). Chưa có phiếu của người làm Marketing. Đo trên năm lần chạy của AD-25 (2026-12-11): 5/5 bản trả về đầu phải sửa; mỗi bản một lỗi lặp trường và sáu câu bằng chứng chờ giải quyết; 5/11 trường của bản nội bộ đã đúng bằng đề xuất tất định, 6/6 trường do mô hình viết thì khác. Trên luồng Hà Nội (12:35): cả sáu trường do model trình diễn viết đều bị thay bằng đề xuất tất định trước khi QA. Bảng 21 tiêu chí ↔ dụng cụ đo có sẵn ↔ phần phải xây: `docs/AMC-AI-CAPABILITY-BENCHMARK-DESIGN.md` (AD-34, lượt 19:58): «có» 4, «có một phần» 14, «chưa có» 3; mọi điểm chất lượng đã khóa đều do AI chấm. Đo lại sau khi sửa cách đánh số dữ kiện (AD-46, lượt 20:26, ba lần chạy): 3/3 bản đầu phải sửa, mỗi bản một lỗi lặp trường và sáu câu bằng chứng chờ giải quyết; sửa thứ tự làm đầu ra tái lập được chứ không làm đầu ra tốt hơn. Benchmark WF-03 (AD-35, lượt 20:56, 8 brief × ba lần, `$W/evidence/AD-35/benchmark.json`): 24/24 lần chạy có bản đầu, 24/24 bản đầu phải sửa theo rà soát của sản phẩm; 38 lỗi lặp ở ba trường (`strategy.rationale` 17, `measurement.test_hypothesis` 20, `strategy.positioning` 1); kết quả rà dẫn chứng: verified 168, editorial 99, unresolved 118, needs_correction 16, contradiction 9; 5/11 trường nhân viên trùng đề xuất tất định của Studio ở mọi lần chạy, `measurement.measurement_method` trùng 3/24 lần; lỗi điển hình là chép câu có sẵn. Cùng một yêu cầu đã cho tới 4 đầu ra khác nhau tuỳ trạng thái bộ nhớ đệm của máy chủ (AD-48, lượt 21:45); các bản khác nhau ở chỗ có dấu chấm hay không và ở cách đặt câu, nên so sánh các lần chạy phải tính trạng thái máy chủ. Đo ở trạng thái tắt bộ nhớ đệm prompt (AD-35, lượt 22:15, ba brief của cổng × ba lần): 9/9 bản đầu phải sửa; 21 lỗi lặp ở ba trường (15 ở trạng thái mặc định trên cùng ba brief); kết quả rà dẫn chứng: verified 63, editorial 36, unresolved 45, needs_correction 6, contradiction 3 (trạng thái mặc định: contradiction 7, unresolved 41). Đủ tám brief ở trạng thái tắt bộ nhớ đệm (lượt 23:01, 24 lần chạy): 24/24 bản đầu phải sửa; 45 lỗi lặp ở ba trường (38 ở trạng thái mặc định); kết quả rà dẫn chứng: verified 171, editorial 99, unresolved 129, needs_correction 15, contradiction 3 (trạng thái mặc định: verified 168, editorial 99, unresolved 118, needs_correction 16, contradiction 9). Chưa có người chấm. |
-| Chi phí AI | **MS156–209** · Không chạy mô hình, chưa đo phí phiên và CI. **MS155** · Không gọi mô hình thủ công. CI có job mô hình cục bộ. Chưa đo chi phí CI và phiên. **MS146, MS148, MS149, MS150, MS151, MS152, MS153 và MS154 · 27–28/12/2026.** Sản phẩm gọi mô hình 0 lần, không mua dịch vụ. Thiếu số token và phí phiên Codex, điện và khấu hao. **Lịch sử trước MS146.** Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: lần trả về đầu 2 301 token vào, 329 token ra, 24,329 s; lần xác nhận 2 308 vào, 257 ra, 19,110 s. Chất lượng đầu ra chưa đo ở đây (AD-25). Lượt AD-02 lúc 12:19: một run, ba lần gọi, 2 301 token vào, 273 token ra. Lượt AD-02 lúc 12:35: ba run, chín lần gọi, 6 924 token vào, 771 token ra. Lượt AD-02 lúc 12:57: hai run, sáu lần gọi; chỉ còn số của lần RED (2 308 vào, 257 ra). Lượt AD-02 lúc 13:13: ba run có gọi mô hình, chín lần gọi, 6 917 token vào, 787 token ra; một lần chạy phép thử khác treo 300 giây không gọi mô hình vì adapter chưa nạp sau khi đổi `app/`. Lượt AD-03 lúc 14:07: không gọi mô hình; công cụ chỉ đọc cơ sở dữ liệu lab. Lượt 14:39: không gọi mô hình; bộ PostgreSQL đầy đủ và các phép thử của lượt không làm mô hình sinh lần nào. Lượt 15:53: không gọi mô hình; số khối `prompt eval time` trong nhật ký container mô hình trước và sau lượt đều là 33. Lượt 18:57 (AD-25): sáu run, mô hình ghim: 18 lần gọi (15 cho năm lần đo, 3 cho một lần chạy lại hành trình M1), 13 834 token vào, 1 574 token ra; số khối `prompt eval time` trong nhật ký container mô hình trước và sau lượt là 33 và 51. Lượt 20:26 (AD-46): ba run, 9 lượt gọi trên mô hình ghim, 6 903 token vào, 819 token ra; số khối `prompt eval time` trước và sau lượt là 51 và 60. Lượt 20:56 (AD-35): 24 run có mô hình, 72 lượt gọi trên mô hình ghim, 60 131 token vào, 8 075 token ra; số khối `prompt eval time` trước và sau lượt là 60 và 132. Lượt 21:45 (AD-48): 30 lượt gọi gửi thẳng tới máy chủ mô hình ghim qua loopback, 26 410 token vào, 3 295 token ra; số khối `prompt eval time` trước và sau lượt là 132 và 162. Lượt 22:15 (AD-35): 30 lượt gọi trên máy chủ mô hình ghim qua loopback (27 qua hành trình đo ở trạng thái tắt bộ nhớ đệm prompt, 3 gửi thẳng), 25 788 token vào, 3 463 token ra (lượt bị lỗi công cụ chỉ có số của máy chủ); số khối `prompt eval time` trước và sau lượt là 162 và 192. Lượt 23:01 (AD-35): 45 lượt gọi qua hành trình đo ở trạng thái tắt bộ nhớ đệm prompt, 37 161 token vào, 4 968 token ra; số khối `prompt eval time` trước và sau lượt là 192 và 237. Phí nhà cung cấp 0 |
+| Chi phí AI | **MS156–210** · Không chạy mô hình, chưa đo phí phiên và CI. **MS155** · Không gọi mô hình thủ công. CI có job mô hình cục bộ. Chưa đo chi phí CI và phiên. **MS146, MS148, MS149, MS150, MS151, MS152, MS153 và MS154 · 27–28/12/2026.** Sản phẩm gọi mô hình 0 lần, không mua dịch vụ. Thiếu số token và phí phiên Codex, điện và khấu hao. **Lịch sử trước MS146.** Phí nhà cung cấp 0. Lượt AD-01 gọi mô hình hai lần, mỗi lần một run với ba lần gọi: lần trả về đầu 2 301 token vào, 329 token ra, 24,329 s; lần xác nhận 2 308 vào, 257 ra, 19,110 s. Chất lượng đầu ra chưa đo ở đây (AD-25). Lượt AD-02 lúc 12:19: một run, ba lần gọi, 2 301 token vào, 273 token ra. Lượt AD-02 lúc 12:35: ba run, chín lần gọi, 6 924 token vào, 771 token ra. Lượt AD-02 lúc 12:57: hai run, sáu lần gọi; chỉ còn số của lần RED (2 308 vào, 257 ra). Lượt AD-02 lúc 13:13: ba run có gọi mô hình, chín lần gọi, 6 917 token vào, 787 token ra; một lần chạy phép thử khác treo 300 giây không gọi mô hình vì adapter chưa nạp sau khi đổi `app/`. Lượt AD-03 lúc 14:07: không gọi mô hình; công cụ chỉ đọc cơ sở dữ liệu lab. Lượt 14:39: không gọi mô hình; bộ PostgreSQL đầy đủ và các phép thử của lượt không làm mô hình sinh lần nào. Lượt 15:53: không gọi mô hình; số khối `prompt eval time` trong nhật ký container mô hình trước và sau lượt đều là 33. Lượt 18:57 (AD-25): sáu run, mô hình ghim: 18 lần gọi (15 cho năm lần đo, 3 cho một lần chạy lại hành trình M1), 13 834 token vào, 1 574 token ra; số khối `prompt eval time` trong nhật ký container mô hình trước và sau lượt là 33 và 51. Lượt 20:26 (AD-46): ba run, 9 lượt gọi trên mô hình ghim, 6 903 token vào, 819 token ra; số khối `prompt eval time` trước và sau lượt là 51 và 60. Lượt 20:56 (AD-35): 24 run có mô hình, 72 lượt gọi trên mô hình ghim, 60 131 token vào, 8 075 token ra; số khối `prompt eval time` trước và sau lượt là 60 và 132. Lượt 21:45 (AD-48): 30 lượt gọi gửi thẳng tới máy chủ mô hình ghim qua loopback, 26 410 token vào, 3 295 token ra; số khối `prompt eval time` trước và sau lượt là 132 và 162. Lượt 22:15 (AD-35): 30 lượt gọi trên máy chủ mô hình ghim qua loopback (27 qua hành trình đo ở trạng thái tắt bộ nhớ đệm prompt, 3 gửi thẳng), 25 788 token vào, 3 463 token ra (lượt bị lỗi công cụ chỉ có số của máy chủ); số khối `prompt eval time` trước và sau lượt là 162 và 192. Lượt 23:01 (AD-35): 45 lượt gọi qua hành trình đo ở trạng thái tắt bộ nhớ đệm prompt, 37 161 token vào, 4 968 token ra; số khối `prompt eval time` trước và sau lượt là 192 và 237. Phí nhà cung cấp 0 |
 | Chi phí toàn hành trình | Chưa đo thực tế. [WF-06](PILOT-WF06.md) có đối chiếu theo từng bản trong lab. |
 | Blocker | Tài khoản GitHub đã kiểm cho phiên chủ dự án. Không tự thay lịch hoặc coi quyền phiên này là quyền thường trực. |
 | Nợ kỹ thuật và rủi ro | Xem mục 0 và 11, gồm các ca từng đỏ rồi đạt khi thử lại ở MS146. |
 | Điều kiện production | NO-GO, theo `SECURITY_AND_GA_BLOCKERS.md` |
 | Điều kiện thương mại hóa | NO-GO |
-| Giá trị đang tạo | Phân biệt đúng khách, bản cần duyệt và phản hồi, kể cả khi trùng tên, trùng nội dung và sau tải lại. |
+| Giá trị đang tạo | Tìm phản hồi cũ theo khách, tiêu đề hoặc ý kiến quyết định gần nhất trên nhiều trang. |
 | Kế tiếp | Xem mục 0, dòng Việc kế. |
 
 ## 13. Lưu trữ
