@@ -141,13 +141,6 @@ function createQuarterStrategy(api, mayLeave) {
     managedSheets.clear();
     notice.textContent='Quyền Sales đã thay đổi. Tải lại chiến lược quý để kiểm tra quyền hiện tại.';
   }
-  function memberCode(){
-    const row=add(board,'div',null,'sales-person');
-    add(row,'span','Mã thành viên của bạn');
-    const code=add(row,'code',actor);
-    const select=add(row,'button','Chọn mã để sao chép','secondary');select.type='button';
-    select.onclick=()=>window.getSelection()?.selectAllChildren(code);
-  }
   function salesPlanner(brand){
     const path=root(brand)+'/sales-planner';
     const mine=turn, box=add(board,'details',null,'sales-planner');
@@ -186,7 +179,7 @@ function createQuarterStrategy(api, mayLeave) {
         }
         body.replaceChildren();
         delete box.dataset.revision;
-        const data=await api(path);
+        const [data]=await Promise.all([api(path),amcStaff.ready()]);
         if(!current())return;
         // A second manager may have reassigned the role or a membership may have lapsed.
         const state=[data.revision,data.subject,data.effective].join('/');
@@ -200,7 +193,7 @@ function createQuarterStrategy(api, mayLeave) {
         if(!current())return;
         if([401,403,404].includes(e.status)){lostSales();return;}
         if(saved)note.textContent='Đã cập nhật quyền. Chọn Đọc lại quyền để kiểm tra.';
-        else if(e.status===422)note.textContent='Kiểm tra mã thành viên trước khi phân công.';
+        else if(e.status===422)note.textContent='Người này không nhận quyền được. Chọn người khác.';
         else note.textContent=payload?'Chưa rõ kết quả. Đọc lại quyền trước khi thay đổi tiếp.':
           'Chưa đọc được phân công. Kiểm tra kết nối rồi thử lại.';
       }finally{
@@ -209,10 +202,9 @@ function createQuarterStrategy(api, mayLeave) {
       }
     }
     function draw(data){
-      const title=m=>(m.role==='viewer'?'Người xem':'Biên tập viên')+' · '+m.id;
-      const member=data.members.find(m=>m.id===data.subject);
+      const title=id=>amcStaff.name(id);
       add(body,'strong',!data.subject?'Chưa giao quyền lập chỉ tiêu':
-        (data.effective?'Đang phụ trách · ':'Quyền hết hiệu lực · ')+(member?title(member):data.subject),'sales-holder');
+        (data.effective?'Đang phụ trách · ':'Quyền hết hiệu lực · ')+title(data.subject),'sales-holder');
       add(body,'p','Mỗi thương hiệu có một trưởng Sales. Người này được xem doanh nghiệp theo nguồn và đề xuất chỉ tiêu. Quản trị viên duyệt riêng.');
       if(data.subject)add(body,'p','Bàn giao hoặc thu hồi sẽ dừng các đề xuất chưa duyệt của người này. Chỉ tiêu đã duyệt vẫn có hiệu lực nếu nguồn còn hợp lệ.');
       let last, key;
@@ -228,20 +220,15 @@ function createQuarterStrategy(api, mayLeave) {
         const form=add(identity,'form');
         const select=add(add(form,'label','Người nhận quyền'),'select');select.required=true;
         select.add(new Option('Chọn thành viên nội bộ',''));
-        for(const member of eligible)select.add(new Option(title(member),member.id));
-        const check='Đối chiếu với mã thành viên trong mục Chiến lược quý của người nhận.';
-        const hint=add(form,'small',check);hint.setAttribute('role','status');
+        for(const member of eligible)select.add(new Option(title(member.id),member.id));
         const apply=add(form,'button',data.effective?'Bàn giao quyền':'Giao quyền');apply.type='submit';apply.disabled=true;
-        select.onchange=()=>{
-          apply.disabled=!select.value;
-          hint.textContent=select.value?'Mã người nhận · '+select.value:check;
-        };
+        select.onchange=()=>{apply.disabled=!select.value;};
         form.onsubmit=e=>{e.preventDefault();if(select.value)change(select.value);};
       }else add(identity,'p','Chưa có người xem hoặc biên tập viên khác đủ điều kiện nhận quyền.');
       if(data.subject){
         const stop=add(body,'details',null,'sales-revoke');
         add(stop,'summary','Thu hồi quyền');
-        add(stop,'p','Dừng quyền lập chỉ tiêu của '+data.subject+' tại '+brand.name+' ngay khi xác nhận.');
+        add(stop,'p','Dừng quyền lập chỉ tiêu của '+title(data.subject)+' tại '+brand.name+' ngay khi xác nhận.');
         const button=add(stop,'button','Xác nhận thu hồi','secondary');button.type='button';
         button.onclick=()=>change(null);
       }
@@ -252,7 +239,7 @@ function createQuarterStrategy(api, mayLeave) {
         const format=new Intl.DateTimeFormat('vi-VN',{dateStyle:'short',timeStyle:'short',timeZone:'Asia/Ho_Chi_Minh'});
         for(const item of data.history){
           const line=add(list,'li');
-          add(line,'strong','Lần '+item.revision+' · '+(item.subject?'Giao cho '+item.subject:'Thu hồi'));
+          add(line,'strong','Lần '+item.revision+' · '+(item.subject?'Giao cho '+title(item.subject):'Thu hồi'));
           add(line,'small',format.format(new Date(item.at))+' · Giờ Việt Nam');
         }
       }
@@ -665,7 +652,6 @@ function createQuarterStrategy(api, mayLeave) {
       if(mine!==turn)return false;
       notice.textContent='';board.removeAttribute('aria-busy');
       if(seen.can_approve)salesPlanner(brand);
-      else if(actor && ['viewer','editor'].includes(role))memberCode();
       const current=seen.strategies.filter(row=>row.status!=='superseded'), old=seen.strategies.filter(row=>row.status==='superseded'), first=new Set();
       if(!current.length)add(board,'p','Thương hiệu này chưa có chiến lược quý nào.');
       for(const row of current){card(board,row,seen,!first.has(row.quarter));first.add(row.quarter);}

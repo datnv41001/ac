@@ -18,8 +18,9 @@ from sqlalchemy.orm import Session
 from .database import children, get_db
 from .desk_time import clock, stamp
 from .knowledge_store import aware
-from .models import AuditEvent, Brand, Client, Membership, User, new_id
+from .models import AuditEvent, Brand, Client, User, new_id
 from .security import current_user, require_tenant
+from .staff_directory import can_take_work
 from .support_models import SupportCondition as Condition
 from .support_models import SupportEvent as Event
 from .support_models import SupportIncident as Incident
@@ -207,13 +208,12 @@ def name_owner(tenant_id: str, incident_id: str, body: Owner, user: User = Depen
     incident = fetch(db, membership, incident_id)
     if incident.status == "resolved":
         raise HTTPException(409, "A resolved incident is final")
-    owner = db.get(Membership, {"tenant_id": tenant_id, "user_id": body.owner_id})
-    if not owner or owner.role not in STAFF:
+    if not can_take_work(db, tenant_id, body.owner_id):
         raise HTTPException(404, "Resource not found")
-    incident.owner_id = owner.user_id
+    incident.owner_id = body.owner_id
     db.flush()
     record(db, incident, user.id, "owner_assigned")
-    audit(db, membership, user, "support.incident_owner_assigned", incident, owner_id=owner.user_id)
+    audit(db, membership, user, "support.incident_owner_assigned", incident, owner_id=body.owner_id)
     # The view is read in the transaction that holds the actor's proof and the row; a fresh transaction would read without them.
     result = view(db, incident)
     db.commit()

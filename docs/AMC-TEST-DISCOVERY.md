@@ -1,11 +1,11 @@
 # AD-38 · Tệp ngoài mẫu mặc định của pytest
 
-Trong 217 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 96 tệp khai báo 170 hàm kiểm thử.
+Trong 219 tệp Python ngoài hai mẫu `test_*.py` và `*_test.py`, 97 tệp khai báo 171 hàm kiểm thử.
 
 | Đối chiếu [ci.yml](../.github/workflows/ci.yml) | Tệp có phép thử | Hàm |
 |---|---:|---:|
 | Chưa thấy | 5 | 10 |
-| Trực tiếp | 90 | 159 |
+| Trực tiếp | 91 | 160 |
 | Gián tiếp | 1 | 1 |
 
 Đếm khai báo bằng AST ở cấp mô-đun và lớp `Test*`, chưa nhân theo tham số. Trực tiếp nghĩa là CI ghi đường dẫn tệp. Bộ lọc và điều kiện chạy có thể giới hạn số ca. Đã đối chiếu riêng lời gọi gián tiếp từ Studio v3. Các lời gọi động khác có thể chưa được nhận diện.
@@ -104,6 +104,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/browser_service_costs.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_service_costs.py` |
 | `tests/browser_service_landing_edit.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_service_landing_edit.py` |
 | `tests/browser_spend_lock.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_spend_lock.py` |
+| `tests/browser_staff_names.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_staff_names.py` |
 | `tests/browser_storyboard_workforce.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_storyboard_workforce.py` |
 | `tests/browser_strategy_chain.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_chain.py` |
 | `tests/browser_strategy_handoff.py` | 1 | Trực tiếp | `python -m pytest -q -rs tests/browser_strategy_handoff.py` |
@@ -240,6 +241,7 @@ Tạo lại bằng `python scripts/test_discovery_inventory.py --write`. Dùng `
 | `tests/sales_order_fixtures.py` | 0 | — | — |
 | `tests/schema_target.py` | 0 | — | — |
 | `tests/screen_navigation.py` | 0 | — | — |
+| `tests/staff_words.py` | 0 | — | — |
 | `tests/strategy_measurement.py` | 0 | — | — |
 | `tests/strategy_runtime_fixtures.py` | 0 | — | — |
 | `tests/trade_fixtures.py` | 0 | — | — |

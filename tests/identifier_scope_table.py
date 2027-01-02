@@ -111,6 +111,7 @@ SCENARIOS = {
     "skill_packages": "test_skill_packages::test_upgrade_rollback_and_replay_of_the_old_fixture",
     "storyboard_distribution": "test_storyboard_distribution::test_connected_distribution",
     "storyboard_editions": "test_storyboard_editions::test_offline_hook_experiment_and_editor_handoff",
+    "staff_directory": "test_staff_directory::test_every_staff_member_reads_all_colleagues_by_name_and_role_without_an_address",
     "support_desk": "test_support_desk::test_an_incident_gets_an_owner_sla_and_confirmed_recovery_before_it_is_resolved",
     "support_flags": "test_support_flags::test_feature_flag_lifecycle_roles_versioning_and_audit",
     "support_ops_1": "test_support_ops::test_audit_trail_leaves_one_event_per_staff_write_and_none_for_client_writes",
@@ -775,6 +776,10 @@ SWEPT = {
     },
     "storyboard_editions": {
         "GET /api/tenants/{tenant_id}/workforce/runs/{rid}/storyboard-edition": "path:rid path:tenant_id",
+    },
+    "staff_directory": {
+        "GET /api/tenants/{tenant_id}/staff": "path:tenant_id",
+        "PUT /api/tenants/{tenant_id}/staff/me": "path:tenant_id",
     },
     "support_desk": {
         "GET /api/tenants/{tenant_id}/support/incidents": "path:tenant_id",

@@ -140,7 +140,7 @@ def test_sales_qualification_follows_verified_handoffs_and_permissions(api, work
                 expect(assign).to_be_visible()
                 expect(assign.locator(".rfq-gap")).to_have_count(0)
                 capture(route, "mql", right)
-                assign.get_by_label("Mã người nhận có quyền").fill(sales["id"])
+                assign.get_by_label("Người nhận").select_option(sales["id"])
                 decide(route, ROUTE, "assign", 3)
                 check(assign, "mql", "awaiting_sales")
                 reload.press("Enter")

@@ -17,7 +17,7 @@ from knowledge_fixtures import accepted, revision
 from test_business_workspace import post
 from test_client_decision_scope import bind_of
 
-KINDS = ("knowledge", "trace", "audit", "action", "receipt", "skill", "secret")
+KINDS = ("knowledge", "trace", "audit", "action", "receipt", "skill", "secret", "staff")
 PROPOSAL = {"action_kind": "adjust_ads_budget", "payload": {"amount": 250, "currency": "USD"}}
 
 
@@ -38,8 +38,10 @@ def test_user_of_another_tenant_cannot_read_write_or_approve_this_tenants_resour
     theirs = outsider["headers"]
     knowledge = base + f"/clients/{next(iter(first['clients']))}/brands/{next(iter(first['brands']))}/knowledge"
     # Reading knowledge, traces, action requests and receipts of this tenant.
-    for url in (base + "/actions", base + "/audit", knowledge + "/revisions", knowledge + "/claim-desk", knowledge + "/receipts/" + "0" * 36):
+    for url in (base + "/actions", base + "/audit", base + "/staff", knowledge + "/revisions", knowledge + "/claim-desk", knowledge + "/receipts/" + "0" * 36):
         assert api.get(url, headers=theirs).status_code == 404, url
+    # Naming themselves in a team they do not belong to.
+    assert api.put(base + "/staff/me", headers=theirs, json={"name": "Outsider"}).status_code == 404
     # Writing into it and approving or executing its request.
     for url, body in ((base + "/actions", {**PROPOSAL, "campaign_id": campaign}), (base + f"/actions/{action}/review", {"decision": "approved"}), (base + f"/actions/{action}/execute", None)):
         assert api.post(url, headers=theirs, json=body).status_code == 404, url

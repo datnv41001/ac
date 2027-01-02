@@ -19,6 +19,7 @@ from playwright.sync_api import Error, expect, sync_playwright
 from agency_fixtures import account, create, invite_member
 from browser_c3_content_gate import client, local_api  # noqa: F401
 from browser_visual_checks import contrast, no_motion
+from staff_words import outsider
 
 PATH = "/influence/briefs"
 TITLE = "KOL announcement for the summer collection"
@@ -182,14 +183,14 @@ def test_staff_write_and_the_client_approves_each_item_before_the_handover_throu
             started = monotonic()
             confirm(reader, item(card, "claim"), 1).press("Enter")
             claim = item(card, "claim")
-            expect(claim).to_contain_text("Đã duyệt bởi " + alice["id"][:8])
+            expect(claim).to_contain_text("Đã duyệt bởi Tôi")
             timing["steps"]["approve_to_list_ms"] = round((monotonic() - started) * 1000)
             expect(claim.get_by_role("heading")).to_be_focused()
             expect(claim.get_by_role("checkbox")).to_have_count(0)
             expect(reader.locator("#influence-notice")).to_have_text("Đã duyệt bản 1 của mục Claim")
             expect(card).to_contain_text("Còn 2 mục chờ duyệt ở bản hiện tại.")
             # The screen the contact approves from: the text of the current revision, its digest, the box and the button.
-            audit(reader, card, "pending", "claim", ["Bản 1 · Bản hiện tại · đã duyệt bởi " + alice["id"][:8] + " · " + CLAIM])
+            audit(reader, card, "pending", "claim", ["Bản 1 · Bản hiện tại · đã duyệt bởi Tôi · " + CLAIM])
 
             # 5. The owner changes the image rights: a second revision, and the first one is superseded. A revision that changes
             #    nothing is refused and what was typed stays.
@@ -226,7 +227,7 @@ def test_staff_write_and_the_client_approves_each_item_before_the_handover_throu
 
             # 7. The contact reads the second revision and approves it, then the statement: every item is approved.
             confirm(reader, rights, 2).press("Enter")
-            expect(rights).to_contain_text("Đã duyệt bởi " + alice["id"][:8])
+            expect(rights).to_contain_text("Đã duyệt bởi Tôi")
             expect(reader.locator("#influence-notice")).to_have_text("Đã duyệt bản 2 của mục Quyền hình ảnh")
             # The approver reads the reminder the writer read, and can approve all the same.
             expect(item(card, "statement").locator(".influence-ad-notice")).to_contain_text("ngay trước và trong khi quảng cáo không?")
@@ -244,11 +245,11 @@ def test_staff_write_and_the_client_approves_each_item_before_the_handover_throu
             hand.press("Enter")
             expect(card).to_contain_text("Trạng thái: Đã bàn giao")
             timing["steps"]["handover_to_list_ms"] = round((monotonic() - started) * 1000)
-            expect(card).to_contain_text("bởi " + owner["id"][:8])
+            expect(card).to_contain_text("bởi Tôi")
             expect(card.get_by_role("button")).to_have_count(0)
             expect(card.get_by_role("heading", name=TITLE)).to_be_focused()
             expect(manager.locator("#influence-notice")).to_have_text("Đã bàn giao brief: " + TITLE)
-            audit(manager, card, "handed", "image", ["Bản 1 · Đã bị thay · chưa duyệt · " + FIRST, "Bản 2 · Bản hiện tại · đã duyệt bởi " + alice["id"][:8] + " · " + SECOND])
+            audit(manager, card, "handed", "image", ["Bản 1 · Đã bị thay · chưa duyệt · " + FIRST, "Bản 2 · Bản hiện tại · đã duyệt bởi " + outsider(alice) + " · " + SECOND])
             manager.close()
 
             # 9. The contact reads the handed-over brief: every item approved, both revisions readable, nothing left to approve.
@@ -259,7 +260,7 @@ def test_staff_write_and_the_client_approves_each_item_before_the_handover_throu
             expect(card.get_by_role("button")).to_have_count(0)
             headings = card.locator(".influence-item h4").all_inner_texts()
             assert [h.split(" · ")[:2] for h in headings] == [["Claim", "Bản hiện tại: 1"], ["Quyền hình ảnh", "Bản hiện tại: 2"], ["Phát ngôn", "Bản hiện tại: 1"]], headings
-            assert all(" · Đã duyệt bởi " + alice["id"][:8] + " lúc " in h for h in headings), headings
+            assert all(" · Đã duyệt bởi Tôi lúc " in h for h in headings), headings
             expect(card).to_contain_text(FIRST)
             expect(card).to_contain_text(SECOND)
             reader.close()

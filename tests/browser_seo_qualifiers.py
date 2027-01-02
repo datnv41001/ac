@@ -196,7 +196,7 @@ def test_corrected_seo_landing_reaches_sales_inbox(api, workforce, monkeypatch, 
 
             manager, route, assigned = card_for(owner, 1440)
             assigned.get_by_label("Thao tác").select_option("assign")
-            assigned.get_by_label("Mã người nhận").fill(seller["id"])
+            assigned.get_by_label("Người nhận").select_option(seller["id"])
             assigned.get_by_role("button", name="Ghi nhận").click()
             expect(route).to_contain_text("1 phiếu chờ Sales nhận")
             sales, screen, card = card_for(seller, 390)
