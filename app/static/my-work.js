@@ -5,7 +5,7 @@ function createMyWork(api,openDesk) {
   const by=id=>document.getElementById(id);
   const section=by('my-work'), list=by('my-work-list'), notice=by('my-work-notice'), reload=by('my-work-reload');
   const badge=by('my-work-badge'), told=by('my-work-told');
-  let tenant='', role='', user='', epoch=0;
+  let tenant='', role='', user='', epoch=0, reading=null;
   const node=(parent,tag,text,className)=>{const n=document.createElement(tag);if(text!=null)n.textContent=text;if(className)n.className=className;parent.append(n);return n;};
   const day=value=>value.slice(8,10)+'/'+value.slice(5,7)+'/'+value.slice(0,4);
   const hour=new Intl.DateTimeFormat('vi-VN',{timeZone:'Asia/Ho_Chi_Minh',day:'2-digit',month:'2-digit',year:'numeric',hour:'2-digit',minute:'2-digit'});
@@ -62,7 +62,8 @@ function createMyWork(api,openDesk) {
     else if(total)count(String(total),total+' việc chờ bạn');
   }
 
-  async function load() {
+  const load=()=>reading=read();
+  async function read() {
     if(section.hidden)return;
     const ticket=++epoch;
     section.setAttribute('aria-busy','true');
@@ -78,7 +79,9 @@ function createMyWork(api,openDesk) {
   }
   reload.onclick=load;
   new MutationObserver(()=>{if(document.body.dataset.screen==='overview')load();}).observe(document.body,{attributes:true,attributeFilter:['data-screen']});
-  return {load,scope(t,r,u) {
+  // The overview opens with its rows in place, so nothing below them jumps; a slow answer does not keep the page closed.
+  const first=()=>Promise.race([reading,new Promise(done=>setTimeout(done,1500))]);
+  return {load,first,scope(t,r,u) {
     if(t!==tenant || r!==role || u!==user)clear();
     tenant=t || '';role=r || '';user=u || '';
     epoch++;

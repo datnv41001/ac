@@ -141,7 +141,7 @@ def too_many_renewals(page):
         return all.at(-1)}""") == 429
     page.evaluate("()=>{const now=Date.now;Date.now=()=>now()+36e5}")
     page.locator("#refresh").click()
-    expect(page.get_by_text(re.compile(r"Vui lòng thử lại sau \d+ giây\."))).to_be_visible()
+    expect(page.locator("#notice")).to_have_text(re.compile(r"Vui lòng thử lại sau \d+ giây\."))  # the desks below say it too
 
 
 def previews_and_attacks(page):

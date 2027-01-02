@@ -628,7 +628,7 @@
       if (!go) { await refreshWorkforce(tenantId); return; }
       state.clients=clients;state.brands=brands;state.campaigns=campaigns;
       const scope=render(actions,deliverables,pressed);
-      await Promise.all([dashboardTicket===overviewRequest ? showCommand({clients,brands,campaigns,deliverables}) : null, profileRemoved ? knowledge.permissionChanged() : knowledge.show({
+      await Promise.all([myWork.first(), dashboardTicket===overviewRequest ? showCommand({clients,brands,campaigns,deliverables}) : null, profileRemoved ? knowledge.permissionChanged() : knowledge.show({
         tenant: tenantId, actor: state.userId, role: state.role, mode: state.mode, campaigns,
         requestedBrand: document.body.dataset.screen==='knowledge' ? screens.params().get('brand') : null,
         organization: state.memberships.find(m => m.tenant_id === tenantId)?.organization_name || '',

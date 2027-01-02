@@ -164,8 +164,10 @@ def test_legacy_truthy_values_are_not_consent_or_sales_acceptance():
     from app.rfq_quotes import consented
 
     consent = dict(purpose="quote_request", granted=True)
-    value = dict(sales_accepted=True, contact_purpose="quote_request", intake=dict(consent=consent))
+    value = dict(sales_accepted=True, contact_purpose="quote_request", intake=dict(consent=consent),
+                 landing_source={"plan_digest": "a" * 64})
     assert consented(value)
+    assert not consented({k: v for k, v in value.items() if k != "landing_source"})  # a consent without the form it came from
     for malformed in (1, "true", None, False):
         assert not consented(value | {"sales_accepted": malformed})
         assert not consented(value | {"intake": {"consent": consent | {"granted": malformed}}})

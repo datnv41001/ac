@@ -282,7 +282,7 @@ function createWeeklyHandover(api, mayLeave) {
     if(t!==tenant || r!==role || u!==user || !rowsOfCampaigns.some(c=>c.id===cid)){clear();keys.clear();cid=week='';}
     tenant=t;role=r;user=u;campaigns=rowsOfCampaigns;
     section.hidden=!tenant || !Object.hasOwn(amcStaff.roles,role) || !campaigns.length;
-    if(section.hidden)return;
+    if(section.hidden){campaignPick.replaceChildren();weekPick.replaceChildren();return;}  // no name stays behind a lost right
     campaignPick.replaceChildren(...campaigns.map(c=>new Option(c.name,c.id)));
     if(!cid) {
       const link=new URLSearchParams(location.hash.split('?')[1]), asked=link.get('week');

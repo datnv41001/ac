@@ -251,7 +251,7 @@ def test_dragging_changes_the_state_and_the_day_and_never_approves(desk, screen,
     expect(notice).to_contain_text("Bài chưa có chữ")
     options = tile(page, "Bàn trà")
     options.locator("summary").click()
-    assert options.get_by_label("Trạng thái mới").locator("option").all_text_contents() == ["Ý tưởng", "Đang viết", "Bỏ"]
+    expect(options.get_by_label("Trạng thái mới").locator("option")).to_have_text(["Ý tưởng", "Đang viết", "Bỏ"])
     # filters
     page.get_by_label("Lọc theo kênh").select_option("zalo")
     expect(page.locator(".post-tile")).to_have_count(1)

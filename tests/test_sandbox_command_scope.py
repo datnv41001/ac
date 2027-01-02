@@ -4,6 +4,8 @@ this campaign never commissioned cannot be decided here, and the dispatch route 
 from datetime import datetime, timedelta, timezone
 from uuid import uuid4
 
+import httpx
+
 from agency_fixtures import account, make_client_data
 from app import c3_assets
 from campaign_planner_fixtures import CASES, prepare_inputs
@@ -68,8 +70,13 @@ def test_command_cannot_name_a_plan_of_another_tenant_and_dispatch_is_loopback_o
     secret = uuid4().hex + uuid4().hex
     monkeypatch.setenv("AMC_SANDBOX_DISPATCH_KEY", secret)
     assert api.post(path + "/dispatch", headers=owner["headers"], json=body).status_code == 404
-    admitted = api.post(path + "/dispatch", headers=owner["headers"] | {"X-AMC-Sandbox-Dispatch": secret}, json=body)
-    assert admitted.status_code == (404 if type(api).__name__ == "TestClient" else 409), admitted.text[:200]
+    signed = owner["headers"] | {"X-AMC-Sandbox-Dispatch": secret}
+    # The client of a test has an address of its own (postgres_api), which the gate does not know: refused with the right key as well.
+    assert api.post(path + "/dispatch", headers=signed, json=body).status_code == 404
+    if type(api).__name__ != "TestClient":
+        with httpx.Client(base_url=api.base_url, timeout=10, trust_env=False) as service:
+            admitted = service.post(path + "/dispatch", headers=signed, json=body)
+        assert admitted.status_code == 409, admitted.text[:200]
     # The refused dispatch recorded nothing under its request id: the same id is free for a new command here.
     accepted(api.post(path + "/commands", headers=owner["headers"],
                      json={"kind": "rfq", "request_id": body["request_id"], "plan_id": plan["id"], **lead, "rfq_id": "second-quote"}))
