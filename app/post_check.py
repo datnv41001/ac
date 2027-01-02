@@ -49,10 +49,12 @@ WRITTEN_UNIT = {"subscription_month": "month", "subscription_year": "year"}
 MILLIONS = re.compile(r"(?<![\w.,])(\d{1,3})(?:tr(\d{1,3})(?:k|nghìn|ngàn)?| ?(?:triệu|tr) (?:(\d{1,3}) ?(?:k|nghìn|ngàn)|(rưỡi)))(?:(?!\w)|(?=đ))", re.I)
 CLAUSE = re.compile(r"[.!?;,](?=\s)|\n")
 SENTENCE = re.compile(r"[.!?](?=\s)|\n")
+NO_PROMOTION = re.compile(r"(?<!\w)(?:đã hết|đã kết thúc|(?:không|chưa) (?:có|còn|áp dụng))(?: \w+){0,2} $", re.I)
+BULLET = re.compile(r"(?:[-•*+–]|\d{1,2}[.)]) ?")
 PRICE_CUE = re.compile(word("giá") + r"(?! trị)", re.I)
 SHORT_CUE = re.compile(word("chỉ|còn|sale|giảm|từ|mỗi|với"), re.I)
 OTHER_MONEY = re.compile(r"(?<!\w)(?:giảm(?: giá)?|tặng|hoàn|voucher|tiết kiệm|hỗ trợ|đơn(?: hàng)?(?: từ| trên)?|phí \w+(?: \w+)?)(?: (?!còn|xuống|chỉ)[^\W\d]+){0,2} ?$", re.I)
-PROMOTION = re.compile(word("khuyến mãi|khuyến mại|ưu đãi|giảm giá|sale|voucher") + r"|(?<!\w)giảm (?:đến |tới )?\d+ ?%", re.I)
+PROMOTION = re.compile(word("khuyến mãi|khuyến mại|ưu đãi|giảm giá|sale|voucher") + r"|(?<!\w)giảm (?:(?:đến|tới|ngay|thêm|sốc|còn) ){0,2}\d+(?:[.,]\d+)? ?%|(?<!\w)mua \d+ tặng \d+(?!\w)", re.I)
 LAST_DAY = re.compile(word("đến|tới|hết|hạn|hạn chót|hsd|kết thúc|until|till|through") + r"(?: (?:hết|ngày|cuối|là|vào))*[ :]*$", re.I)
 SOLD_OUT = re.compile(r"(?<!kẻo )(?<!khi )(?<!đến )(?<!sắp )(?<!chưa )(?<!nếu )(?:(?<!\w)(?:tạm hết|hết|không còn|cháy) hàng(?!\w)|(?<!\w)(?:sold out|out of stock)(?!\w))", re.I)
 PEOPLE = re.compile(r" ?(?:khách|người|lượt|sản phẩm|đơn|bài|sao|năm)(?!\w)", re.I)
@@ -148,17 +150,45 @@ class Text:
                 return rows[pick][1]
         return None
 
+    def _bare(self, first, last):
+        """Whether a piece of the text holds goods and nothing else, as the items of a list do."""
+        rest = self.text[first:last].casefold()
+        for name in sorted({name for _, name in self.names}, key=len, reverse=True):
+            rest = rest.replace(name, " ")
+        return rest != self.text[first:last].casefold() and not re.sub(r"(?<!\w)(?:và|cùng|cả|\d[\d.,]* ?(?:đồng|vnđ|vnd|đ|k))(?!\w)|[\W\d_]", "", rest)
+
+    def _listed(self, end):
+        """The goods of the lines right under a promotion that ends its line, as far as those lines are a list."""
+        found, here = [], self.text.find("\n", end)
+        if here < 0 or self.text[end:here].strip(" .!?:"):
+            return []
+        while here >= 0:
+            first, here = here + 1, self.text.find("\n", here + 1)
+            last = here if here >= 0 else len(self.text)
+            if self.text[first:last].strip() and not BULLET.match(self.text, first) and not self._bare(first, last):
+                break
+            found += [name for at, name in self.names if first <= at < last]
+        return found
+
     def promoted(self):
-        """{goods: (words, whether the text says so)}: the goods in the sentence of a promotion, or the nearest ones when it names none.
-        Then it may be meant for all the others too."""
-        found, ends = {}, [m.start() for m in SENTENCE.finditer(self.text)]
+        """{goods: (words, whether the text says so)}. A promotion is meant for the goods of its own part of the sentence, then for those of the
+        sentence, of the list under it, and at last for the nearest ones. All the others it may be meant for, which a person decides."""
+        found, ends, spoken = {}, [m.start() for m in SENTENCE.finditer(self.text)], False
         for said in PROMOTION.finditer(self.text):
             first, last = max((e for e in ends if e < said.start()), default=-1), min((e for e in ends if e >= said.end()), default=len(self.text))
-            named = [name for at, name in self.names if first < at < last]
-            for name in named or [self.about(said.start())]:
+            named, (begin, stop) = [row for row in self.names if first < row[0] < last], self.clause(said.start())
+            above = [at for at, _ in self.names if at < said.start()][-1:]
+            if NO_PROMOTION.search(self.text[begin:said.start()]):
+                sure = []
+            elif named:
+                sure = [name for at, name in named if begin <= at < stop or self._bare(*self.clause(at))] or [name for _, name in named]
+                spoken = True
+            else:  # after a promotion that named its goods, a loose «#sale» is no news about the goods that only stand above it
+                sure = self._listed(last) or ([self.about(said.start())] if not spoken or above and self._bare(*self.clause(above[0])) else [])
+            for name in sure:
                 if not found.get(name, ("", False))[1]:
                     found[name] = said[0], True
-            for _, name in [] if named else self.names:
+            for _, name in named or self.names:
                 found.setdefault(name, (said[0], False))
         return found
 

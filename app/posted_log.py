@@ -16,6 +16,7 @@ from pydantic import Field, model_validator
 from . import figure_file as file
 from . import input_rules
 from .business_knowledge import reader, writer
+from .community_desk import CONTACT
 from .knowledge_authority import invalid
 from .knowledge_contracts import Input, Key, Ref
 from .knowledge_models import KnowledgeCommand as Record
@@ -33,8 +34,15 @@ HOSTS = {"facebook": ("facebook.com", "fb.com", "fb.watch"), "instagram": ("inst
          "youtube": ("youtube.com", "youtu.be"), "zalo": ("zalo.me",), "linkedin": ("linkedin.com", "lnkd.in")}
 KEPT = ("v", "story_fbid", "fbid", "id", "p")  # what names a post of a network; the rest of a query follows people around
 # A website names its posts with any word, so there only what is known to follow people is left behind, and two posts never become one.
-FOLLOWS = re.compile(r"(?:utm|mc|pk|mtm|hsa|ga)_.*|_g[al]|_hs.*|(?:fb|g|dcl|ms|tt|tw|ya|zn)cl(?:id|src)|[gw]braid|igsh(?:id)?|zarsrc|ref|ref_?src|"
-                     r".*(?:mail|phone|token|session|password|passwd).*|sid|auth|user(?:_?(?:id|name))?|sig(?:nature)?", re.I)
+FOLLOWS = re.compile(r"(?:utm|mc|pk|mtm|hsa|ga)_.*|_g[al]|_hs.*|(?:fb|g|d|ms|tt|tw|y|ya|zn)cl(?:k?id|src)|gad_.*|srsltid|mibextid|[gw]braid|igsh(?:id)?|zarsrc|ref|ref_?src|"
+                     r".*(?:mail|phone|token|session|sessid|password|passwd).*|sdt|tel|ho_?ten|pwd|auth|user(?:_?(?:id|name))?|sig(?:nature)?", re.I)
+
+
+def _of_a_person(name, value):
+    """Whether this part of a website's address follows or names a person. A short number called «sid» is the number of an article."""
+    return bool(FOLLOWS.fullmatch(name) or CONTACT.search(f"{name} {value}")) or name.casefold() == "sid" and not re.fullmatch(r"\d{1,9}", value)
+
+
 CLOCK = re.compile(r"(?:.*[ T])?([01]?\d|2[0-3])[:hg]([0-5]\d)(?::([0-5]\d)(?:\.\d+)?)? ?(Z|[+-]\d\d:?\d\d)?")
 NAMES = {"facebook": "facebook", "fb": "facebook", "fanpage": "facebook", "instagram": "instagram", "ig": "instagram", "tiktok": "tiktok", "tik tok": "tiktok",
          "youtube": "youtube", "zalo": "zalo", "zalo oa": "zalo", "linkedin": "linkedin", "website": "website", "web": "website", "trang web": "website"}
@@ -103,16 +111,21 @@ def link_of(raw):
     if host == "youtu.be" and path:
         host, path, parts = "youtube.com", "/watch", parts._replace(query=urlencode({"v": path[1:]}))
     channel = channel_of(host) or "website"
-    query = [(k, v) for k, v in parse_qsl(parts.query) if (k in KEPT if channel != "website" else not FOLLOWS.fullmatch(k) and "@" not in v)]
+    query = [(k, v) for k, v in parse_qsl(parts.query, keep_blank_values=channel == "website")
+             if (k in KEPT if channel != "website" else not _of_a_person(k, v))]
     if channel != "website" and not path:
         return None  # the front page of a network is no post
-    found = f"https://{host}{path}" + (f"?{urlencode(sorted(query))}" if query else "")
+    found = f"https://{host}{path}" + ("?" + "&".join(urlencode([part]) if part[1] else urlencode([part])[:-1] for part in sorted(query)) if query else "")
     return (found, channel) if len(found) <= 500 else None
 
 
 def moment_of(day, hour, dates):
     """When a line says the post went out. A time zone in either cell counts, and the seconds stay, so a post of the future is seen as one."""
     at = CLOCK.fullmatch(day) if re.match(r"\d{4}-\d\d-\d\d[ T]", day) else None
+    if at and at[4] and hour:
+        start = moment_of(day, "", dates).astimezone(ZONE)
+        if (start.hour, start.minute, start.second) == (0, 0, 0):  # only a date, which the program wrote as midnight of Vietnam in UTC
+            day, at = f"{start:%Y-%m-%d}", None
     if at and (not hour or at[4] and (at[1], at[2], at[3] or "00") != ("00", "00", "00")):
         hour = day  # the whole moment stands in one cell
     clock = CLOCK.fullmatch(hour or day) or _unreadable("no_hour")

@@ -169,6 +169,23 @@ def test_a_time_zone_and_the_seconds_of_a_file_count(desk):
     assert [row["posted_at"] for row in seen["lines"]] == [here.isoformat()] * 5
 
 
+def test_a_date_written_as_midnight_in_utc_keeps_its_own_hour():
+    from app.posted_log import moment_of
+    for day in ("2027-01-01T17:00:00Z", "2027-01-02T00:00:00+07:00", "2027-01-02T00:00:00Z", "2027-01-02"):
+        assert moment_of(day, "22:57", "dmy").astimezone(ZONE).isoformat() in ("2027-01-02T22:57:00+07:00", "2027-01-03T05:57:00+07:00"), day
+    assert moment_of("2027-01-01T17:00:00Z", "22:57", "dmy") == moment_of("2027-01-02", "22:57", "dmy")
+    assert moment_of("2027-01-01T17:00:00Z", "", "dmy").astimezone(ZONE).isoformat() == "2027-01-02T00:00:00+07:00"
+
+
+def test_what_follows_a_person_goes_and_what_names_a_post_stays():
+    from app.posted_log import link_of
+    page = "https://mau.example/bai"
+    for kept in ("?1", "?2", "?sid=5", "?sid=6", "?name=ghe-go", "?article=12345678901"):
+        assert link_of(page + kept) == (page + kept, "website")
+    for gone in ("gad_source=1", "msclkid=a", "dclid=a", "yclid=a", "srsltid=a", "fbclid=a", "sdt=0912345678", "ho_ten=Lan", "x=0912345678", "sid=9f8a7c6b5d4e3f2a", "PHPSESSID=ab1"):
+        assert link_of(f"{page}?{gone}&p=7") == (page + "?p=7", "website"), gone
+
+
 def test_two_posts_of_a_website_are_never_one(desk):
     links = ["https://mau.example/blog?article=1&utm_source=x&fbclid=q", "https://mau.example/blog?article=2&email=a@example.com"]
     made = accepted(desk.write(desk.lan, *(post(hour(0, 9 + n), link, "website") for n, link in enumerate(links))))
