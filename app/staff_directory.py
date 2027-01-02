@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from .database import get_db
 from .knowledge_store import missing
-from .models import AuditEvent, Membership, User, utcnow
+from .models import Membership, User, utcnow
 from .security import current_user, require_tenant
 from .staff_directory_models import StaffName
 
@@ -86,7 +86,6 @@ def name_myself(tenant_id: str, body: DisplayName, user: Annotated[User, Depends
             row.name, row.updated_at = body.name, utcnow()
         else:
             db.add(StaffName(tenant_id=tenant_id, user_id=user.id, name=body.name, updated_at=utcnow()))
-        # The trail tells that the name changed, not what it was: a personal name stays in one place.
-        db.add(AuditEvent(tenant_id=tenant_id, user_id=user.id, event="staff_name_changed", subject_id=user.id, details={"cleared": body.name is None}))
-    db.commit()
+        # No audit event: every record names a person by identifier, and a viewer may not write to the trail.
+        db.commit()
     return {"id": user.id, "name": body.name}

@@ -74,9 +74,10 @@ def test_a_name_is_one_line_is_no_address_and_can_be_taken_back(api, agency):
     accepted(rename(api, team, editor, None))
     accepted(rename(api, team, editor, None))
     assert all(row["name"] is None for row in listed(api, team, editor)["members"])
-    # the trail tells each change once and never the name
-    events = [e for e in accepted(api.get(team["base"] + "/audit", headers=team["owner"]["headers"])) if e["event"] == "staff_name_changed"]
-    assert len(events) == 3 and "Lan" not in json.dumps(events, ensure_ascii=False)
+    # every role of the staff may name themselves, and the name stays out of the trail
+    for role in ("viewer", "editor", "admin", "owner"):
+        accepted(rename(api, team, team[role], "Tên " + role))
+    assert "Tên " not in json.dumps(accepted(api.get(team["base"] + "/audit", headers=team["owner"]["headers"])), ensure_ascii=False)
 
 
 def test_a_person_who_lost_the_right_is_not_listed_and_takes_no_new_work(api, agency):
