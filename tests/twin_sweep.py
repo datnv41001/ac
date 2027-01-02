@@ -137,7 +137,7 @@ class Twins:
         # key B has used is then tried by A.
         self.alone = alone
         # Some helpers of the scenarios choose their way to the database by the kind of client they are given.
-        self.side = type(type(client).__name__, (Side,), {"__module__": type(client).__module__})
+        self.api_of = type(type(client).__name__, (Side,), {"__module__": type(client).__module__})
 
     # ---- running
 
@@ -163,7 +163,7 @@ class Twins:
             try:
                 waiting = {}
                 for side in ("a", "b"):
-                    self.runs[side] = greenlet(lambda side=side: scenario(**arguments(scenario, module, self.side(self, side), closers[side])))
+                    self.runs[side] = greenlet(lambda side=side: scenario(**arguments(scenario, module, self.api_of(self, side), closers[side])))
                     waiting[side] = self.resume(side)
                 while any(waiting.values()):
                     self.step(waiting)
@@ -180,7 +180,7 @@ class Twins:
     @contextmanager
     def side(self, *_):
         """For a test that opens its client itself."""
-        yield self.side(self, self.turn)
+        yield self.api_of(self, self.turn)
 
     def enter(self, side):
         """What a scenario puts into the environment, such as a key, holds for its own twin only."""
