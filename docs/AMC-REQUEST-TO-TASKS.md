@@ -76,14 +76,15 @@ Bốn giai đoạn. (1) Đọc và điền phiếu, phần của phiếu dưới
 
 ## 6. Màn hình
 
-Không thêm mục điều hướng. Một khối ở đầu màn **Chiến dịch**, tên **Viết yêu cầu bằng lời**:
+Không thêm mục điều hướng. Một khối ở đầu màn **Chiến dịch**, tên **Yêu cầu bằng lời**. Khối mở sẵn khi chưa có chiến dịch nào, thu gọn khi đã có:
 
-- Một ô văn bản, nút chính **Đọc yêu cầu**.
-- Sau khi đọc: mỗi ý một ô sửa được, kèm nhãn **Đã đọc**, **Cần xem lại** hoặc **Chưa có**, dòng «Theo lời bạn: …» và câu hỏi nếu thiếu.
-- «Câu chưa dùng đến» liệt kê phần hệ thống không đọc được.
-- Nút **Điền vào phiếu chiến dịch**. Với doanh nghiệp tự làm có thêm **Điền vào phiếu giao việc**.
+- Một ô văn bản, nút chính duy nhất **Đọc yêu cầu**.
+- Sau khi đọc: mỗi ý một ô sửa được, kèm nhãn **Đã đọc**, **Cần xem lại** hoặc **Còn thiếu**, dòng «Từ lời bạn viết: …» và câu hỏi nếu thiếu. Ô không bắt buộc ghi **Chưa nêu**. Sửa rồi thì nhãn thành **Bạn đã sửa**.
+- «Những ý chưa dùng tới» liệt kê phần hệ thống không đọc được.
+- Nút phụ **Điền vào phiếu tạo chiến dịch**. Với doanh nghiệp tự làm đã có chiến dịch, thêm **Điền vào phiếu giao việc Marketing**.
+- Hành động của người mua chỉ được điền khi lời viết nói rõ, ví dụ «đặt lịch». Không nói thì để trống cho người dùng chọn.
 
-Phiếu giao việc có thêm hai ô tuỳ chọn: trần chi phí truyền thông và số ngày tối đa. Hai ô này gửi `campaign_limits` mà máy chủ đã nhận từ trước.
+Phiếu giao việc có thêm hai ô tuỳ chọn: trần chi phí truyền thông và số ngày tối đa. Hai ô đi cùng nhau và gửi `campaign_limits` mà máy chủ đã nhận từ trước. Kế hoạch vượt hai số này bị từ chối lúc duyệt.
 
 ## 7. Hợp đồng dữ liệu
 
@@ -91,8 +92,8 @@ Phiếu giao việc có thêm hai ô tuỳ chọn: trần chi phí truyền thô
 
 ```json
 {"version": "amc.request-reading/1", "read_on": "2027-01-02",
- "fields": [{"id": "budget", "label": "Ngân sách", "state": "read", "value": "30000000",
-             "quotes": ["30 triệu"], "note": null, "question": "…", "who": "…"}],
+ "fields": [{"id": "budget", "label": "Trần chi phí truyền thông (đồng)", "needed": true,
+             "state": "read", "value": "30000000", "quotes": ["30 triệu"], "note": null, "question": "…", "who": "…"}],
  "buyer_action": "appointment", "brand_id": null, "unread": ["…"], "hint": null}
 ```
 
@@ -113,7 +114,10 @@ Giai đoạn 2 lưu bản đọc vào nhật ký lệnh đang có (`KnowledgeCom
 | Kế hoạch dài hơn 180 ngày hoặc trên 1 tỷ đồng | `check`, nói giới hạn hiện có của phiếu. |
 | Mất mạng, máy chủ bận | Giữ nguyên chữ đã gõ, cho thử lại. |
 | Phiếu đích đã có chữ | Hỏi trước khi thay. |
-| Câu hỏi «vì sao quảng cáo không có đơn» | Chỉ sang Câu hỏi tối ưu, không dựng mục tiêu giả. |
+| Câu hỏi «vì sao quảng cáo không có đơn» | Nói cần số liệu trước, chỉ sang phần Số liệu đã nhập rồi Câu hỏi tối ưu. Không dựng mục tiêu giả. |
+| «Tôi có 10 triệu» | `check`: điền 10 triệu, nói rõ chưa biết tiền này dùng vào việc gì. |
+| «Đợt trước chạy Facebook 10 triệu trong 1 tháng» | Chuyện đã qua: không lấy làm ngân sách, thời gian hay mục tiêu. |
+| «Xưởng ở Bình Dương» | `check`: đó là nơi bán, hỏi khách ở đâu. |
 
 Văn bản không vào nhật ký kiểm toán hay nhật ký lỗi. Khối nhắc không nhập số điện thoại và tên khách.
 
@@ -149,3 +153,17 @@ Văn bản không vào nhật ký kiểm toán hay nhật ký lỗi. Khối nh�
 | 15. Dừng, lùi, bàn giao | Dừng nếu cần migration, tệp đóng băng hoặc mô hình. Lùi bằng hoàn nguyên commit, không có dữ liệu phải dọn. Bàn giao cho người điều phối để kiểm độc lập và chạy PostgreSQL. |
 
 Trường bổ sung theo V2.0 §13. Đội `advice`, một người ghi. Tệp sở hữu: `app/request_reading.py`, `app/static/request-reader.js`, `app/static/request-reader.css`, `tests/test_request_reading.py`, `tests/browser_request_reading.py`; sửa nhỏ ở `app/main.py`, `app/static/index.html`, `app/static/app.js`, `app/static/marketing-brief.js`. Ngân sách gọi mô hình 0. Người kiểm: người điều phối hoặc đội `journeys`. Thứ tự tích hợp: sau khi các đội khác đã gộp thay đổi ở `index.html`.
+
+## 11. Kết quả giai đoạn 1 · 02/01/2027
+
+Người có quyền soạn viết một đoạn, xem từng ý hệ thống đọc được kèm chữ gốc, sửa, rồi điền sẵn phiếu tạo chiến dịch hoặc phiếu giao việc Marketing. Chưa bấm nút của phiếu thì chưa có gì được tạo.
+
+| Kiểm | Kết quả |
+|---|---|
+| Bộ câu, `tests/request_reading_cases.py` | 77 câu của nhiều ngành, có câu không dấu và tiếng lóng. 190 giá trị ghi «Đã đọc» đã so từng câu. 121 giá trị ghi «Cần xem lại» đều có lý do. |
+| Câu mới, chưa dùng khi viết quy tắc | Lượt thử cuối có 14 câu, 33 giá trị ghi «Đã đọc», 1 giá trị sai: «hạn chế Facebook» bị đọc thành kênh muốn chạy. Đã sửa và đưa vào bộ câu. |
+| API và quyền | `tests/test_request_reading.py`: người ngoài, người chỉ xem và khách của agency nhận 404; không dòng nào được ghi; chữ không lọt vào lỗi hay nhật ký. |
+| Trình duyệt | `tests/browser_request_reading.py`: đi hết bằng bàn phím ở 1440, 820 và 390 px. Ảnh sáng và tối ở `evidence/AD-28/T12/`. |
+| Trần của kế hoạch | Kế hoạch vượt hai giới hạn bị từ chối, kiểm ở `tests/test_campaign_commission.py` có từ trước. |
+
+**Giới hạn.** Bộ câu do đội phát triển tự viết, chưa có câu của người dùng thật. Câu lạ vẫn có thể bị đọc sai dù ghi «Đã đọc», nên người dùng phải xem lại từng ô trước khi bấm. Bản đọc chưa được lưu. Khách của agency chưa dùng được. Chưa có đề xuất hướng làm.

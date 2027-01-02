@@ -24,6 +24,8 @@
   <script src="/static/campaign-engine.js" defer></script>
   <link rel="stylesheet" href="/static/rival-prices.css">
   <script src="/static/rival-prices.js" defer></script>
+  <link rel="stylesheet" href="/static/request-reader.css">
+  <script src="/static/request-reader.js" defer></script>
   <link rel="stylesheet" href="/static/optimization-questions.css">
   <script src="/static/optimization-questions.js" defer></script>
   <script src="/static/campaign-role-desk.js" defer></script>
@@ -445,6 +447,15 @@
           <form id="campaign-form" class="panel"><h4>Chiến dịch</h4><label>Thương hiệu<select name="brand_id" id="campaign-brand" required></select></label><label>Tên chiến dịch<input name="name" required minlength="2"></label><label>Mục tiêu<input name="objective" required minlength="5"></label><label>Brief<textarea name="brief" rows="3" minlength="10" required></textarea></label><button type="submit">Tạo chiến dịch</button></form>
         </div>
         <div data-screen="campaigns" class="section-head"><div><h2>Chiến dịch & nhiệm vụ</h2></div></div>
+        <section id="request-reader" data-screen="campaigns" class="panel" aria-labelledby="request-reader-title" hidden>
+          <h2 id="request-reader-title">Yêu cầu bằng lời</h2>
+          <details id="request-reader-new"><summary>Viết yêu cầu</summary>
+            <p class="work-intro">Viết điều bạn muốn như nói với đồng nghiệp: bán gì, cho ai, ở đâu, bao nhiêu tiền, trong bao lâu. AMC tách thành từng ô để bạn sửa. Chưa có gì được tạo hay lưu. Đừng ghi tên hay số điện thoại của khách.</p>
+            <form id="request-reader-form"><label>Yêu cầu của bạn<textarea name="text" rows="5" minlength="10" maxlength="4000" required></textarea></label><button type="submit">Đọc yêu cầu</button></form>
+            <p id="request-reader-notice" role="status" aria-live="polite" tabindex="-1"></p>
+            <div id="request-reader-result"></div>
+          </details>
+        </section>
         <div data-screen="campaigns" class="panel"><div id="campaigns-list" class="empty">Chưa có chiến dịch. Tạo khách hàng, thương hiệu và chiến dịch trong Thiết lập nghiệp vụ.</div></div>
         <section id="quarter-strategy" data-screen="campaigns" class="engine-card" aria-labelledby="quarter-title" hidden>
           <h3 id="quarter-title">Chiến lược quý</h3>

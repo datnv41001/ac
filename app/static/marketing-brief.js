@@ -73,15 +73,28 @@ function taskIntentForm(parent, seed, onSubmit, options={}) {
   field('requirements','Yêu cầu thực hiện, mỗi dòng một ý','textarea');
   field('exclusions','Cụm từ cấm xuất hiện, mỗi dòng một cụm (tuỳ chọn)','textarea');
   field('acceptance_criteria','Tiêu chí chấp nhận, mỗi dòng một ý','textarea');
+  // The planner refuses a plan above these two numbers, so they are given together or not at all.
+  const limits=options.limits ? {max_media_budget_vnd:[0,1e9,'Trần chi phí truyền thông, đồng (tuỳ chọn)'],max_duration_days:[1,180,'Số ngày chạy tối đa (tuỳ chọn)']} : {};
+  for(const [name,[least,most,label]] of Object.entries(limits)){
+    const input=field(name,label);input.type='number';input.min=least;input.max=most;input.step=1;
+  }
   const save=document.createElement('button'), note=document.createElement('p');
   save.type='button';save.textContent=options.button || 'Xác nhận yêu cầu công việc';note.setAttribute('role','status');
   box.append(save,note);
   let key=crypto.randomUUID();
   fields.addEventListener('input',()=>{key=crypto.randomUUID();save.disabled=false;});
   save.onclick=async()=>{
-    const intent={};
+    const intent={}, limited=Object.keys(limits).filter(k=>controls[k].value.trim()||!controls[k].validity.valid);
     for(const [k,control] of Object.entries(controls)){
       const v=control.value.trim();
+      if(k in limits){
+        if(!limited.length)continue;
+        if(!v||!control.checkValidity()){
+          note.textContent=control.parentElement.firstChild.textContent+': điền số nguyên từ '+limits[k][0]+' đến '+limits[k][1].toLocaleString('vi-VN')+'. Hai giới hạn đi cùng nhau.';
+          control.focus();return;
+        }
+        (intent.campaign_limits??={})[k]=Number(v);continue;
+      }
       if(k==='buyer_input' && !v)continue;
       if(!v && k!=='exclusions'){note.textContent='Bổ sung trường '+control.parentElement.firstChild.textContent+'.';control.focus();return;}
       if(k==='campaign')continue;

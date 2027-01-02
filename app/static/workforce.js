@@ -260,7 +260,7 @@ function createWorkforce(root, api, notify, onActivity=()=>{}) {
       taskIntentForm(box,{},async(intent,campaign,key)=>{
         await api(base+'/internal-tasks','POST',{key,campaign_id:campaign,intent});
         if(ticket===revision)await reload();
-      },{campaigns});
+      },{campaigns,limits:true});
       const guide=node(box,'p','Sau khi ghi nhận mục đích, mở brief đã ghim sản phẩm trong Hồ sơ doanh nghiệp để kiểm tra căn cứ và giao việc.');
       const link=node(guide,'a','Mở hồ sơ doanh nghiệp');link.href='#/knowledge';
     }

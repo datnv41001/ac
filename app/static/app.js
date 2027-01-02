@@ -130,12 +130,13 @@
     return true;
   },params=>restoreCampaignPlan(params,true));
   const command = createCommandCenter(api,screens);
+  const requestReader = createRequestReader(api,{go:view=>screens.navigate(view),say:msg});
   const translations = createTranslationDesk(api,screens.params);
   const unsaved = createUnsavedGuard({open:view=>screens.navigate(view)});
   const ownerOverview = createOwnerOverview(api,unsaved,(tenant,item,active)=>
     workforce.openWaiting(tenant,item,active,()=>screens.navigate('workforce')));
   // refresh() draws the other panels again and leaves these forms as they are.
-  const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile';
+  const refreshKeeps = '#workspace-forms,#onboarding,#knowledge-edit,#knowledge-new-brief,#weekly-report,#icp-profile,#request-reader';
   $('engine-select').addEventListener('change',()=>{
     const campaign=state.campaigns.find(c=>c.id===$('engine-select').value);
     screens.context(campaign?.brand_id || '',campaign?.id || '');
@@ -500,6 +501,7 @@
       ? [...state.clients.map(c => c.name), ...state.brands.map(b => b.name)].join(' · ')
       : '';
     option(state.clients, 'brand-client', 'Chọn khách hàng'); option(state.brands, 'campaign-brand', 'Chọn thương hiệu');
+    requestReader.scope(state.tenantId,state.role,state.campaigns,state.brands);
     campaignLab.scope(state.tenantId, state.readOnly ? [] : state.campaigns);
     quarterStrategy.scope(state.tenantId,state.role,state.campaigns,state.brands,state.userId,manualRefresh);
     campaignEngine.scope(state.tenantId, state.role, state.readOnly ? [] : state.campaigns, state.userId);

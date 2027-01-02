@@ -1,0 +1,7 @@
+#request-reader-result{min-width:0;overflow-wrap:anywhere}
+#request-reader-result .item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.4rem 1rem;align-items:start}
+#request-reader-result .item > :is(p,small){grid-column:1/-1;margin:0}
+#request-reader-result .item > label{grid-area:1/1/2/-1}
+#request-reader-result .item > .state-chip{grid-area:1/2;justify-self:end}
+#request-reader :is(button,input,summary){min-height:44px}
+.request-reader-go{display:flex;flex-wrap:wrap;gap:.6rem;margin-top:1rem}

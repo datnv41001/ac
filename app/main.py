@@ -34,6 +34,7 @@ from .rival_prices import router as rival_prices_router
 from .claim_sheets import router as claim_sheets_router
 from .community_desk import router as community_desk_router
 from .brand_memory import router as brand_memory_router
+from .request_reading import router as request_reading_router
 from .reply_drafts import router as reply_drafts_router
 from .ad_accounts import router as ad_accounts_router
 from .contact_sequences import router as contact_sequences_router
@@ -184,6 +185,7 @@ app.include_router(reply_drafts_router)
 app.include_router(contact_sequences_router)
 app.include_router(lead_desk_router)
 app.include_router(rfq_links_router)
+app.include_router(request_reading_router)
 app.include_router(ad_accounts_router)
 app.include_router(localization_router)
 app.include_router(campaign_role_router)
